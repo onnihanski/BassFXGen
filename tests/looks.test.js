@@ -82,3 +82,10 @@ test('knobAngle turns from -135 to +135 degrees', () => {
   assert.equal(knobAngle(1), 135);
   assert.equal(knobAngle(2), 135);
 });
+
+test('plateInk picks a readable text colour for every name plate', async () => {
+  const { plateInk } = await import('../js/pedal.js');
+  for (const [id, l] of Object.entries(lookData.looks)) {
+    if (l.plate) assert.ok(contrastRatio(plateInk(l.plate), l.plate) >= 4.5, id);
+  }
+});

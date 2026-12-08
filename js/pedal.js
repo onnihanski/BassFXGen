@@ -6,7 +6,7 @@ export const FALLBACK_LOOK = { shape: 'stomp', body: '#4a4f55', ink: '#ffffff', 
 // The look of one effect, with its shape's width and knob columns filled in.
 export function lookFor(effectId, lookData) {
   const look = lookData.looks[effectId] ?? FALLBACK_LOOK;
-  const shape = lookData.shapes[look.shape] ?? lookData.shapes.stomp;
+  const shape = lookData.shapes[look.shape] ?? lookData.shapes.stomp ?? { width: 176, columns: 2 };
   return { ...look, width: shape.width, columns: shape.columns };
 }
 
@@ -29,6 +29,11 @@ export function knobAngle(position) {
 
 function clamp01(x) {
   return Math.min(1, Math.max(0, x));
+}
+
+// Text colour for a name plate: white or near-black, whichever reads better.
+export function plateInk(plateHex) {
+  return contrastRatio('#ffffff', plateHex) >= contrastRatio('#111111', plateHex) ? '#ffffff' : '#111111';
 }
 
 // WCAG contrast ratio between two #rrggbb colours.

@@ -3,6 +3,7 @@
 import { generateRandom, generateFromStyle, formatValue, recipeToText } from './generator.js';
 import { randomSeed } from './random.js';
 import { MAX_EFFECTS } from './rules.js';
+import { lookFor, knobPosition, knobAngle, plateInk } from './pedal.js';
 import {
   makeFavourite, addFavourite, renameFavourite, removeFavourite,
   favouriteToRecipe, loadFavourites, saveFavourites,
@@ -39,6 +40,7 @@ const els = {
 let effects = [];
 let effectsById = new Map();
 let styles = null;
+let looks = { shapes: {}, looks: {} };
 let currentRecipe = null;
 let favourites = [];
 let renamingId = null;      // favourite whose name is being edited
@@ -56,15 +58,57 @@ function el(tag, className, text) {
   return node;
 }
 
+// One knob (or a fader on an EQ) showing where the value sits in its range.
+function renderKnob(param, value) {
+  const cell = el('div', 'knob');
+  const position = knobPosition(param, value);
+  const cap = el('span', 'knob-cap');
+  cap.setAttribute('aria-hidden', 'true');
+  cap.style.setProperty('--angle', `${knobAngle(position)}deg`);
+  cap.style.setProperty('--pos', String(position));
+  cap.append(el('span', 'knob-pointer'));
+  const text = formatValue(param, value);
+  // Long list values like "OD-BOOST" get smaller type so they fit under the knob.
+  const valueEl = el('span', text.length > 6 ? 'knob-value long' : 'knob-value', text);
+  cell.append(cap, el('span', 'knob-name', param.name), valueEl);
+  return cell;
+}
+
+// One effect, drawn as its own pedal from looks.json.
 function renderSlot(slot, index) {
-  const li = el('li', slot.locked ? 'slot locked' : 'slot');
-  li.append(el('span', 'slot-no', String(index + 1)));
+  const look = lookFor(slot.effectId, looks);
+  const li = el('li', slot.locked ? 'pedal locked' : 'pedal');
+  li.dataset.shape = look.shape;
+  li.dataset.knob = look.knob;
+  li.dataset.font = look.font;
+  li.style.setProperty('--body', look.body);
+  li.style.setProperty('--ink', look.ink);
+  li.style.setProperty('--width', `${look.width}px`);
+  li.style.setProperty('--columns', String(look.columns));
+  if (look.plate) {
+    li.style.setProperty('--plate', look.plate);
+    li.style.setProperty('--plate-ink', plateInk(look.plate));
+  }
+  if (look.frame) li.style.setProperty('--frame', look.frame);
 
-  const title = el('div', 'slot-title');
-  title.append(el('span', 'slot-name', slot.name), el('span', 'slot-category', slot.category));
-  li.append(title);
+  const top = el('div', 'pedal-top');
+  const led = el('span', 'led');
+  led.setAttribute('aria-hidden', 'true');
+  top.append(el('span', 'slot-no', String(index + 1)), led);
+  li.append(top);
 
-  // Locking is part of mode B only.
+  const knobs = el('div', 'knobs');
+  for (const param of effectsById.get(slot.effectId).params) {
+    knobs.append(renderKnob(param, slot.values[param.name]));
+  }
+  li.append(knobs);
+
+  const plate = el('div', 'plate');
+  // A zero-width space after "+" lets names like PHASER+DISTORTION wrap there.
+  plate.append(el('span', 'slot-name', slot.name.replaceAll('+', '+\u200b')), el('span', 'slot-category', slot.category));
+  li.append(plate);
+
+  // Locking is part of mode B only: the footswitch locks the pedal.
   if (currentMode() === 'random') {
     const lock = el('button', 'lock', slot.locked ? 'Locked' : 'Lock');
     lock.type = 'button';
@@ -73,14 +117,6 @@ function renderSlot(slot, index) {
     lock.addEventListener('click', () => toggleLock(index));
     li.append(lock);
   }
-
-  const knobs = el('dl', 'knobs');
-  for (const param of effectsById.get(slot.effectId).params) {
-    const knob = el('div', 'knob');
-    knob.append(el('dt', '', param.name), el('dd', '', formatValue(param, slot.values[param.name])));
-    knobs.append(knob);
-  }
-  li.append(knobs);
   return li;
 }
 
@@ -97,8 +133,8 @@ function toggleLock(index) {
 }
 
 function renderEmptySlot(index) {
-  const li = el('li', 'slot empty');
-  li.append(el('span', 'slot-no', String(index + 1)), el('span', '', 'Empty slot'));
+  const li = el('li', 'pedal empty');
+  li.append(el('span', 'slot-no', String(index + 1)), el('span', 'empty-text', 'Empty slot'));
   return li;
 }
 
@@ -387,9 +423,10 @@ function initFavourites() {
 
 async function init() {
   try {
-    [effects, styles] = await Promise.all([
+    [effects, styles, looks] = await Promise.all([
       loadJson('data/effects.json').then((d) => d.effects),
       loadJson('data/styles.json'),
+      loadJson('data/looks.json'),
     ]);
   } catch (err) {
     els.status.textContent = `Could not load the data (${err.message}). Start a local server.`;

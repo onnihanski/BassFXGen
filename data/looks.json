@@ -34,7 +34,7 @@
       "columns": 4
     },
     "eq": {
-      "width": 300,
+      "width": 360,
       "columns": 8
     },
     "synth": {
@@ -546,7 +546,7 @@
       "ink": "#edf2f4",
       "knob": "chrome",
       "font": "tall",
-      "plate": "#ef233c"
+      "plate": "#d90429"
     },
     "bass-synthesizer": {
       "shape": "synth",
