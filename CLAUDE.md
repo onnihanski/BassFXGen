@@ -41,7 +41,8 @@ tests/
   (esim. DYNAMICS, FILTER, DRIVE, AMP, PREAMP, MOD, SFX, DELAY, REVERB – käytä PDF:n luokkia),
   `params`: lista, jossa joko `{ name, type: "range", min, max, decimals? }`
   tai `{ name, type: "list", values: [...] }`.
-  PDF ei kerro oletusarvoja, joten `default`-kenttää ei ole (avoin kysymys).
+  PDF ei kerro oletusarvoja, joten `default`-kenttää ei käytetä (päätetty).
+  Generaattori valitsee arvot itse tyylipohjan tai arvonnan perusteella.
 - Tee data ensin pienelle osajoukolle (~10 efektiä), testaa, ja laajenna sitten.
 
 ## Pedaalin rajoitukset (säännöt)
