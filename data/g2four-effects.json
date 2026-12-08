@@ -1,0 +1,172 @@
+{
+  "source": "docs/E_G2FOUR_EffectsList.pdf (ZOOM G2 FOUR / G2X FOUR Effect Types and Parameters, 2024)",
+  "notes": [
+    "First subset of the G2 Four list (14 effects, every category). The rest comes in a later step.",
+    "Same format as data/effects.json. Param names are written as in the PDF (e.g. ATTCK, PRESENC).",
+    "Effects marked with a blue star in the PDF are Handy Guitar Lab additional effects; none are in this subset.",
+    "Delay TIME is listed as 1 - 599, 600 - 4000 and tempo note values; like the B2 data it is a 1-4000 range and the note values are left out.",
+    "OUTPUT VOLUME PEDAL is left out: it has no parameters and its level is not stored in the patch."
+  ],
+  "effects": [
+    {
+      "id": "compressor",
+      "name": "COMPRESSOR",
+      "category": "DYNAMICS",
+      "params": [
+        { "name": "SENSE", "type": "range", "min": 0, "max": 10 },
+        { "name": "ATTCK", "type": "list", "values": ["SLOW", "FAST"] },
+        { "name": "TONE", "type": "range", "min": 0, "max": 10 },
+        { "name": "VOL", "type": "range", "min": 0, "max": 100 }
+      ]
+    },
+    {
+      "id": "noise-gate",
+      "name": "NOISE GATE",
+      "category": "DYNAMICS",
+      "params": [
+        { "name": "DETCT", "type": "list", "values": ["GTRIN", "EFXIN"] },
+        { "name": "DEPTH", "type": "range", "min": 0, "max": 100 },
+        { "name": "THRSH", "type": "range", "min": 0, "max": 100 },
+        { "name": "DECAY", "type": "range", "min": 0, "max": 100 }
+      ]
+    },
+    {
+      "id": "auto-wah",
+      "name": "AUTO WAH",
+      "category": "FILTER",
+      "params": [
+        { "name": "MODE", "type": "list", "values": ["DOWN", "UP"] },
+        { "name": "SENSE", "type": "range", "min": 1, "max": 10 },
+        { "name": "RESO", "type": "range", "min": 0, "max": 10 },
+        { "name": "VOL", "type": "range", "min": 0, "max": 100 }
+      ]
+    },
+    {
+      "id": "zen-o-drive",
+      "name": "ZEN O.DRIVE",
+      "category": "DRIVE",
+      "params": [
+        { "name": "GAIN", "type": "range", "min": 0, "max": 100 },
+        { "name": "TONE", "type": "range", "min": 0, "max": 100 },
+        { "name": "VOICE", "type": "range", "min": 0, "max": 100 },
+        { "name": "VOL", "type": "range", "min": 0, "max": 100 }
+      ]
+    },
+    {
+      "id": "distortion-one",
+      "name": "DISTORTION ONE",
+      "category": "DRIVE",
+      "params": [
+        { "name": "GAIN", "type": "range", "min": 0, "max": 100 },
+        { "name": "TONE", "type": "range", "min": 0, "max": 100 },
+        { "name": "VOL", "type": "range", "min": 0, "max": 100 },
+        { "name": "COMP", "type": "list", "values": ["ORIGINAL", "MODIFY"] }
+      ]
+    },
+    {
+      "id": "chorus-one",
+      "name": "CHORUS ONE",
+      "category": "MODULATION",
+      "params": [
+        { "name": "DEPTH", "type": "range", "min": 0, "max": 100 },
+        { "name": "RATE", "type": "range", "min": 0, "max": 100 },
+        { "name": "TONE", "type": "range", "min": 0, "max": 100 },
+        { "name": "MIX", "type": "range", "min": 0, "max": 100 }
+      ]
+    },
+    {
+      "id": "tri-chorus",
+      "name": "TRI CHORUS",
+      "category": "MODULATION",
+      "params": [
+        { "name": "DEPTH", "type": "range", "min": 0, "max": 100 },
+        { "name": "SPEED", "type": "range", "min": 0, "max": 100 },
+        { "name": "TONE", "type": "range", "min": 0, "max": 100 },
+        { "name": "MIX", "type": "range", "min": 0, "max": 100 }
+      ]
+    },
+    {
+      "id": "delay",
+      "name": "DELAY",
+      "category": "DELAY",
+      "params": [
+        { "name": "TIME", "type": "range", "min": 1, "max": 4000 },
+        { "name": "MODE", "type": "list", "values": ["SHORT", "LONG"] },
+        { "name": "REPEAT", "type": "range", "min": 0, "max": 100 },
+        { "name": "MIX", "type": "range", "min": 0, "max": 100 }
+      ]
+    },
+    {
+      "id": "room-reverb",
+      "name": "ROOM REVERB",
+      "category": "REVERB",
+      "params": [
+        { "name": "PRE DLY", "type": "range", "min": 1, "max": 100 },
+        { "name": "DECAY", "type": "range", "min": 1, "max": 30 },
+        { "name": "MIX", "type": "range", "min": 0, "max": 100 },
+        { "name": "TAIL", "type": "list", "values": ["OFF", "ON"] }
+      ]
+    },
+    {
+      "id": "bomber",
+      "name": "BOMBER",
+      "category": "SFX",
+      "params": [
+        { "name": "DECAY", "type": "range", "min": 1, "max": 100 },
+        { "name": "TONE", "type": "range", "min": 0, "max": 10 },
+        { "name": "MIX", "type": "range", "min": 0, "max": 100 },
+        { "name": "ON/OFF", "type": "list", "values": ["LATCH", "TRGGR"] }
+      ]
+    },
+    {
+      "id": "ms-800",
+      "name": "MS 800",
+      "category": "AMP",
+      "params": [
+        { "name": "INPUT", "type": "list", "values": ["LO", "HI"] },
+        { "name": "BASS", "type": "range", "min": 0, "max": 100 },
+        { "name": "MID", "type": "range", "min": 0, "max": 100 },
+        { "name": "TREBLE", "type": "range", "min": 0, "max": 100 },
+        { "name": "PRESENC", "type": "range", "min": 0, "max": 100 },
+        { "name": "GAIN", "type": "range", "min": 0, "max": 100 },
+        { "name": "VOL", "type": "range", "min": 0, "max": 100 }
+      ]
+    },
+    {
+      "id": "fd-b-man",
+      "name": "FD B-MAN",
+      "category": "AMP",
+      "params": [
+        { "name": "INPUT", "type": "list", "values": ["NORMAL", "BRIGHT"] },
+        { "name": "BASS", "type": "range", "min": 10, "max": 120 },
+        { "name": "MID", "type": "range", "min": 10, "max": 120 },
+        { "name": "TREBLE", "type": "range", "min": 10, "max": 120 },
+        { "name": "PRESENC", "type": "range", "min": 10, "max": 120 },
+        { "name": "GAIN", "type": "range", "min": 10, "max": 120 },
+        { "name": "VOL", "type": "range", "min": 10, "max": 120 }
+      ]
+    },
+    {
+      "id": "pedal-volume",
+      "name": "PEDAL VOLUME",
+      "category": "PEDAL",
+      "params": [
+        { "name": "VOL", "type": "range", "min": 0, "max": 100 },
+        { "name": "MIN", "type": "range", "min": 0, "max": 100 },
+        { "name": "MAX", "type": "range", "min": 0, "max": 100 },
+        { "name": "CURVE", "type": "list", "values": ["A", "B"] }
+      ]
+    },
+    {
+      "id": "black-wah",
+      "name": "BLACK WAH",
+      "category": "PEDAL",
+      "params": [
+        { "name": "FREQ", "type": "range", "min": 0, "max": 100 },
+        { "name": "RANGE", "type": "range", "min": 0, "max": 100 },
+        { "name": "DRY", "type": "range", "min": 0, "max": 100 },
+        { "name": "VOL", "type": "range", "min": 0, "max": 100 }
+      ]
+    }
+  ]
+}
