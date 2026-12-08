@@ -40,7 +40,8 @@ for (const effect of data.effects) {
         assert.ok(p.min < p.max, `${p.name}: min must be below max`);
         if ('decimals' in p) assert.ok(Number.isInteger(p.decimals) && p.decimals > 0);
       } else if (p.type === 'list') {
-        assert.ok(p.values.length >= 2, `${p.name}: list needs 2+ values`);
+        // One value is allowed: a fixed setting, e.g. DUAL DELAY MODE is always TIME.
+        assert.ok(p.values.length >= 1, `${p.name}: list needs at least one value`);
         assert.equal(new Set(p.values).size, p.values.length);
       } else {
         assert.fail(`${p.name}: unknown type ${p.type}`);
@@ -48,3 +49,8 @@ for (const effect of data.effects) {
     }
   });
 }
+
+test('all effects from the Effects List are in the data', () => {
+  // 104 effects in the PDF, minus OUTPUT VOLUME PEDAL (no parameters).
+  assert.equal(data.effects.length, 103);
+});
