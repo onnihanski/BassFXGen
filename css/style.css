@@ -619,6 +619,9 @@ button.small.danger { border-color: var(--danger); color: var(--danger); font-we
 .pedal[data-shape="big"] { border-radius: 10px; }
 .pedal[data-shape="big"] .face { min-height: 310px; }
 .pedal[data-shape="eq"] { border-radius: 8px; }
+/* Seven or eight frequency knobs in a row: smaller labels so "800Hz" and
+   "3.2kHz" don't run together. */
+.pedal[data-shape="eq"] .knob-name { font-size: 0.6rem; letter-spacing: -0.03em; }
 .pedal[data-shape="synth"] { border-radius: 6px; }
 .pedal[data-shape="tape"] { border-radius: 20px; }
 
@@ -1055,3 +1058,4 @@ body.app {
   box-shadow: 0 0 0 6px rgba(242, 180, 90, 0.18);
 }
 .addon-all { margin: 0 0 8px; font-weight: 600; }
+.midi-section [hidden] { display: none; }

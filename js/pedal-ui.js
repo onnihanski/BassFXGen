@@ -27,7 +27,39 @@ const els = {
   status: document.getElementById('midi-status'),
   log: document.getElementById('midi-log'),
   copyLog: document.getElementById('midi-copy-log'),
+  help: document.getElementById('midi-help'),
+  confirmRow: document.getElementById('midi-confirm-row'),
+  liveRow: document.getElementById('midi-live-row'),
+  slotRow: document.getElementById('midi-slot-row'),
 };
+
+// The help text for a pedal that can take recipes over MIDI (now the B2 Four),
+// and for one that can't yet (the G2 Four: its effect IDs are not known).
+function helpText(profile) {
+  if (!profile.midiPath) {
+    return `Sending recipes to the ${profile.name} is not possible yet, because its effect numbers ` +
+      `are not known. You can connect the ${profile.name} with USB and back up all its patches to a file; ` +
+      'that changes nothing on the pedal. The MIDI log below helps to add the pedal later.';
+  }
+  return `Connect the ${profile.name} to this computer with USB. The recipe goes into the patch ` +
+    "that is selected on the pedal. AUTO SAVE is on by default, so that patch is overwritten: " +
+    "first select a patch you don't need, or turn AUTO SAVE off (manual p. 77). " +
+    '"Read patch from pedal" copies the selected patch onto the recipe card, and "Back up all patches" ' +
+    'saves every patch to a file. Neither changes anything on the pedal. After a backup, the recipe can ' +
+    'be saved into an empty memory slot (named "Empty"); other slots are never written.';
+}
+
+// Shows only the controls the selected pedal can use.
+function showProfile(profile) {
+  const text = helpText(profile);
+  if (els.help.textContent !== text) els.help.textContent = text;
+  const canSend = Boolean(profile.midiPath);
+  for (const node of [els.confirmRow, els.liveRow, els.send, els.read, els.slotRow]) node.hidden = !canSend;
+  if (!canSend) {
+    els.confirm.checked = false;
+    els.live.checked = false;
+  }
+}
 
 let connection = null;
 let firmware = '';
@@ -390,9 +422,11 @@ export function initPedal(getRecipe, effectsById, getProfile, onRecipe) {
   els.level.addEventListener('input', () => kickLive());
   els.copyLog.addEventListener('click', copyLog);
   updateButtons(getRecipe);
+  showProfile(getProfile());
   return {
-    // Call whenever the recipe on the card changes (a roll, a knob, an edit).
+    // Call whenever the recipe or the selected pedal changes (a roll, a knob, an edit).
     refresh: () => {
+      showProfile(getProfile());
       updateButtons(getRecipe);
       kickLive();
     },
