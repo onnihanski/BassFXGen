@@ -1,0 +1,47 @@
+// Pedalboard helpers: how an effect is drawn. Pure functions, no DOM, so they can be tested.
+
+// Used if an effect has no entry in looks.json (e.g. a newly added effect).
+export const FALLBACK_LOOK = { shape: 'stomp', body: '#4a4f55', ink: '#ffffff', knob: 'black', font: 'condensed' };
+
+// The look of one effect, with its shape's width and knob columns filled in.
+export function lookFor(effectId, lookData) {
+  const look = lookData.looks[effectId] ?? FALLBACK_LOOK;
+  const shape = lookData.shapes[look.shape] ?? lookData.shapes.stomp;
+  return { ...look, width: shape.width, columns: shape.columns };
+}
+
+// Where a knob points, from 0 (fully left) to 1 (fully right).
+// A range param uses its min–max; a list param uses the value's place in the list.
+export function knobPosition(param, value) {
+  if (param.type === 'range') {
+    if (param.max === param.min) return 0;
+    return clamp01((value - param.min) / (param.max - param.min));
+  }
+  const i = param.values.indexOf(value);
+  if (i < 0 || param.values.length < 2) return 0;
+  return i / (param.values.length - 1);
+}
+
+// Knob pointer angle in degrees: -135 (min) to +135 (max), like a real pot.
+export function knobAngle(position) {
+  return Math.round(-135 + clamp01(position) * 270);
+}
+
+function clamp01(x) {
+  return Math.min(1, Math.max(0, x));
+}
+
+// WCAG contrast ratio between two #rrggbb colours.
+export function contrastRatio(hexA, hexB) {
+  const [la, lb] = [luminance(hexA), luminance(hexB)];
+  return (Math.max(la, lb) + 0.05) / (Math.min(la, lb) + 0.05);
+}
+
+function luminance(hex) {
+  const n = parseInt(hex.slice(1), 16);
+  const ch = [(n >> 16) & 255, (n >> 8) & 255, n & 255].map((c) => {
+    const s = c / 255;
+    return s <= 0.03928 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4;
+  });
+  return 0.2126 * ch[0] + 0.7152 * ch[1] + 0.0722 * ch[2];
+}

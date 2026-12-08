@@ -1,0 +1,849 @@
+{
+  "notes": [
+    "How each effect is drawn on the pedalboard. These are design choices, not data from the Zoom PDF.",
+    "shape: the enclosure (see shapes). body: CSS background. ink: text colour on the body.",
+    "knob: knob cap style. font: lettering style. plate: name plate colour (optional). frame: tolex colour around an amp head (optional)."
+  ],
+  "shapes": {
+    "mini": {
+      "width": 150,
+      "columns": 2
+    },
+    "stomp": {
+      "width": 176,
+      "columns": 2
+    },
+    "round": {
+      "width": 190,
+      "columns": 2
+    },
+    "big": {
+      "width": 214,
+      "columns": 2
+    },
+    "twin": {
+      "width": 230,
+      "columns": 3
+    },
+    "wide": {
+      "width": 268,
+      "columns": 4
+    },
+    "rack": {
+      "width": 300,
+      "columns": 4
+    },
+    "eq": {
+      "width": 300,
+      "columns": 8
+    },
+    "synth": {
+      "width": 290,
+      "columns": 4
+    },
+    "tape": {
+      "width": 240,
+      "columns": 2
+    },
+    "treadle": {
+      "width": 170,
+      "columns": 2
+    },
+    "head": {
+      "width": 350,
+      "columns": 4
+    }
+  },
+  "knobs": [
+    "black",
+    "cream",
+    "chrome",
+    "red",
+    "white",
+    "gold",
+    "amber",
+    "slider"
+  ],
+  "fonts": [
+    "condensed",
+    "block",
+    "script",
+    "serif",
+    "mono",
+    "rounded",
+    "tall",
+    "stencil"
+  ],
+  "looks": {
+    "dynamic-compressor": {
+      "shape": "stomp",
+      "body": "#2f6db5",
+      "ink": "#ffffff",
+      "knob": "black",
+      "font": "condensed"
+    },
+    "black-optical-compressor": {
+      "shape": "stomp",
+      "body": "linear-gradient(160deg, #2b2b2b, #111111)",
+      "ink": "#e9e4d6",
+      "knob": "chrome",
+      "font": "tall",
+      "plate": "#e9e4d6"
+    },
+    "optical-compressor": {
+      "shape": "stomp",
+      "body": "linear-gradient(160deg, #f6f2e6, #ddd4bd)",
+      "ink": "#1c1f1d",
+      "knob": "chrome",
+      "font": "tall",
+      "plate": "#1c1f1d"
+    },
+    "dual-compressor": {
+      "shape": "twin",
+      "body": "linear-gradient(90deg, #2d5f8a 50%, #24506f 50%)",
+      "ink": "#ffffff",
+      "knob": "white",
+      "font": "condensed"
+    },
+    "multiband-compressor": {
+      "shape": "twin",
+      "body": "#3a3f46",
+      "ink": "#9fe3ff",
+      "knob": "black",
+      "font": "mono",
+      "plate": "#9fe3ff"
+    },
+    "glam-compressor": {
+      "shape": "stomp",
+      "body": "linear-gradient(135deg, #f7b6d2, #c77dff)",
+      "ink": "#2a0f35",
+      "knob": "white",
+      "font": "script"
+    },
+    "160-compressor": {
+      "shape": "rack",
+      "body": "linear-gradient(#c9ccce, #9da2a6)",
+      "ink": "#1c1f1d",
+      "knob": "black",
+      "font": "condensed",
+      "plate": "#1c1f1d"
+    },
+    "1176-limiter": {
+      "shape": "rack",
+      "body": "linear-gradient(#2a2a2a, #161616)",
+      "ink": "#f0f0f0",
+      "knob": "chrome",
+      "font": "serif",
+      "plate": "#5e6b75"
+    },
+    "zoom-noise-reduction": {
+      "shape": "mini",
+      "body": "#d9dde1",
+      "ink": "#1c1f1d",
+      "knob": "black",
+      "font": "tall"
+    },
+    "slow-attack": {
+      "shape": "stomp",
+      "body": "linear-gradient(180deg, #8ec5e8, #e6f3fb)",
+      "ink": "#123048",
+      "knob": "white",
+      "font": "script"
+    },
+    "bass-auto-wah": {
+      "shape": "stomp",
+      "body": "#e0a92a",
+      "ink": "#1c1f1d",
+      "knob": "cream",
+      "font": "block"
+    },
+    "envelope-filter": {
+      "shape": "stomp",
+      "body": "radial-gradient(circle at 30% 20%, #b77be0, #5a2a86 70%)",
+      "ink": "#ffffff",
+      "knob": "cream",
+      "font": "script"
+    },
+    "auto-filter": {
+      "shape": "stomp",
+      "body": "#ff8a3d",
+      "ink": "#1c1f1d",
+      "knob": "black",
+      "font": "rounded"
+    },
+    "z-tron-filter": {
+      "shape": "stomp",
+      "body": "linear-gradient(160deg, #1a1a1a, #3d3d3d)",
+      "ink": "#ffd23f",
+      "knob": "gold",
+      "font": "block",
+      "plate": "#ffd23f"
+    },
+    "bass-cry-filter": {
+      "shape": "stomp",
+      "body": "#b3123b",
+      "ink": "#ffffff",
+      "knob": "black",
+      "font": "script"
+    },
+    "envelope-generator-filter": {
+      "shape": "twin",
+      "body": "linear-gradient(135deg, #1f6f6b, #0f3e3c)",
+      "ink": "#d7fff8",
+      "knob": "white",
+      "font": "mono"
+    },
+    "sequence-filter": {
+      "shape": "stomp",
+      "body": "repeating-linear-gradient(90deg, #2c2c54 0 18px, #3d3d75 18px 36px)",
+      "ink": "#7cf0c4",
+      "knob": "black",
+      "font": "mono"
+    },
+    "bass-graphic-eq": {
+      "shape": "eq",
+      "body": "#e7e7e2",
+      "ink": "#1c1f1d",
+      "knob": "slider",
+      "font": "condensed",
+      "plate": "#1c1f1d"
+    },
+    "stereo-bass-graphic-eq": {
+      "shape": "eq",
+      "body": "#2b2f36",
+      "ink": "#e7e7e2",
+      "knob": "slider",
+      "font": "condensed",
+      "plate": "#6b7480"
+    },
+    "bass-parametric-eq": {
+      "shape": "stomp",
+      "body": "#5d6d7e",
+      "ink": "#ffffff",
+      "knob": "white",
+      "font": "tall"
+    },
+    "low-eq": {
+      "shape": "mini",
+      "body": "#7a4b2a",
+      "ink": "#ffe8cc",
+      "knob": "cream",
+      "font": "condensed"
+    },
+    "high-eq": {
+      "shape": "mini",
+      "body": "#f2e3a0",
+      "ink": "#3a2f00",
+      "knob": "black",
+      "font": "condensed"
+    },
+    "splitter": {
+      "shape": "mini",
+      "body": "#4f5b66",
+      "ink": "#ffffff",
+      "knob": "red",
+      "font": "tall"
+    },
+    "exciter": {
+      "shape": "stomp",
+      "body": "linear-gradient(135deg, #ffe259, #ffa751)",
+      "ink": "#3b1c00",
+      "knob": "black",
+      "font": "block"
+    },
+    "ep-drive": {
+      "shape": "mini",
+      "body": "#9b2d2d",
+      "ink": "#f6e6c8",
+      "knob": "cream",
+      "font": "serif"
+    },
+    "rc-drive": {
+      "shape": "stomp",
+      "body": "#d6d0c4",
+      "ink": "#1c1f1d",
+      "knob": "black",
+      "font": "condensed",
+      "plate": "#c0392b"
+    },
+    "bass-ts-drive": {
+      "shape": "stomp",
+      "body": "#3fb56f",
+      "ink": "#0b2a17",
+      "knob": "black",
+      "font": "tall"
+    },
+    "bass-over-drive": {
+      "shape": "stomp",
+      "body": "#efc417",
+      "ink": "#1c1f1d",
+      "knob": "black",
+      "font": "block",
+      "plate": "#1c1f1d"
+    },
+    "blueberry-drive": {
+      "shape": "stomp",
+      "body": "radial-gradient(circle at 30% 30%, #5b6fd6, #2a2f7a 75%)",
+      "ink": "#ffffff",
+      "knob": "cream",
+      "font": "rounded"
+    },
+    "dark-overdrive": {
+      "shape": "stomp",
+      "body": "#1e1e24",
+      "ink": "#b9a7ff",
+      "knob": "black",
+      "font": "serif"
+    },
+    "squeak-distortion": {
+      "shape": "mini",
+      "body": "#ff5fa2",
+      "ink": "#2a0016",
+      "knob": "white",
+      "font": "rounded"
+    },
+    "voodoo-b-distortion": {
+      "shape": "stomp",
+      "body": "#3c1f4a",
+      "ink": "#f2c14e",
+      "knob": "gold",
+      "font": "script"
+    },
+    "bass-octave-fuzz": {
+      "shape": "stomp",
+      "body": "linear-gradient(180deg, #c0c4c8, #8f959a)",
+      "ink": "#1c1f1d",
+      "knob": "black",
+      "font": "block"
+    },
+    "new-york-muff-fuzz": {
+      "shape": "big",
+      "body": "#e9e6df",
+      "ink": "#b0121b",
+      "knob": "black",
+      "font": "serif",
+      "plate": "#b0121b"
+    },
+    "bass-fuzz-smile": {
+      "shape": "round",
+      "body": "#d8342c",
+      "ink": "#ffffff",
+      "knob": "black",
+      "font": "rounded"
+    },
+    "bass-metal-drive": {
+      "shape": "stomp",
+      "body": "repeating-radial-gradient(circle at 40% 40%, #2a2a2a 0 3px, #202020 3px 6px)",
+      "ink": "#ff6a2a",
+      "knob": "black",
+      "font": "stencil",
+      "plate": "#ff6a2a"
+    },
+    "ts-boost-drive": {
+      "shape": "wide",
+      "body": "linear-gradient(90deg, #2e9e5b 50%, #1d5f9e 50%)",
+      "ink": "#ffffff",
+      "knob": "cream",
+      "font": "tall"
+    },
+    "bass-driver-preamp": {
+      "shape": "wide",
+      "body": "repeating-linear-gradient(90deg, #c9ccce 0 2px, #b8bbbe 2px 4px)",
+      "ink": "#1c1f1d",
+      "knob": "black",
+      "font": "tall"
+    },
+    "di-plus-preamp": {
+      "shape": "wide",
+      "body": "#1f2a44",
+      "ink": "#e8edf7",
+      "knob": "chrome",
+      "font": "condensed"
+    },
+    "dark-preamp": {
+      "shape": "wide",
+      "body": "linear-gradient(#3a2a1e, #241911)",
+      "ink": "#f1e4cc",
+      "knob": "cream",
+      "font": "tall"
+    },
+    "clear-driver-preamp": {
+      "shape": "wide",
+      "body": "#e9f1f4",
+      "ink": "#18394a",
+      "knob": "black",
+      "font": "condensed",
+      "plate": "#18394a"
+    },
+    "1073-preamp": {
+      "shape": "rack",
+      "body": "#56677a",
+      "ink": "#ffffff",
+      "knob": "red",
+      "font": "serif",
+      "plate": "#3d4b56"
+    },
+    "solid-preamp": {
+      "shape": "rack",
+      "body": "#d9d4c7",
+      "ink": "#2b2b2b",
+      "knob": "black",
+      "font": "tall",
+      "plate": "#2b2b2b"
+    },
+    "di-5-preamp": {
+      "shape": "stomp",
+      "body": "#c4472f",
+      "ink": "#ffffff",
+      "knob": "black",
+      "font": "condensed"
+    },
+    "sb-preamp-1": {
+      "shape": "stomp",
+      "body": "#2c2c2c",
+      "ink": "#ffffff",
+      "knob": "chrome",
+      "font": "serif"
+    },
+    "bbb-preamp": {
+      "shape": "stomp",
+      "body": "#3d6b3a",
+      "ink": "#f4f0d8",
+      "knob": "cream",
+      "font": "block"
+    },
+    "super-low-preamp": {
+      "shape": "wide",
+      "body": "linear-gradient(135deg, #0b0b0b, #2a1b4d)",
+      "ink": "#c9b6ff",
+      "knob": "black",
+      "font": "block"
+    },
+    "djent-preamp": {
+      "shape": "wide",
+      "body": "#111111",
+      "ink": "#00e0c6",
+      "knob": "black",
+      "font": "stencil",
+      "plate": "#00e0c6"
+    },
+    "clone-chorus": {
+      "shape": "stomp",
+      "body": "#4aa0b5",
+      "ink": "#0b1f29",
+      "knob": "black",
+      "font": "condensed"
+    },
+    "chorus-one": {
+      "shape": "stomp",
+      "body": "#5fc1df",
+      "ink": "#0f2a44",
+      "knob": "black",
+      "font": "script"
+    },
+    "tri-chorus": {
+      "shape": "stomp",
+      "body": "linear-gradient(120deg, #7bdff2 0 33%, #b2f7ef 33% 66%, #f7d6e0 66%)",
+      "ink": "#1c2a3a",
+      "knob": "white",
+      "font": "rounded"
+    },
+    "bass-stereo-chorus": {
+      "shape": "twin",
+      "body": "#1d4e89",
+      "ink": "#d6ecff",
+      "knob": "chrome",
+      "font": "tall"
+    },
+    "bass-vintage-flanger": {
+      "shape": "stomp",
+      "body": "linear-gradient(160deg, #7d8b4a, #4f5a2a)",
+      "ink": "#f2edd0",
+      "knob": "cream",
+      "font": "serif"
+    },
+    "kick-flanger": {
+      "shape": "twin",
+      "body": "#ff6b35",
+      "ink": "#1c1f1d",
+      "knob": "black",
+      "font": "block"
+    },
+    "bass-detune": {
+      "shape": "mini",
+      "body": "#c5b8e8",
+      "ink": "#2a1f4a",
+      "knob": "black",
+      "font": "rounded"
+    },
+    "tremolo": {
+      "shape": "stomp",
+      "body": "#147a6f",
+      "ink": "#ffffff",
+      "knob": "cream",
+      "font": "script"
+    },
+    "phaser": {
+      "shape": "mini",
+      "body": "#f46d1b",
+      "ink": "#1c1f1d",
+      "knob": "black",
+      "font": "block"
+    },
+    "bass-phaser": {
+      "shape": "stomp",
+      "body": "#8a1c7c",
+      "ink": "#ffd6f5",
+      "knob": "white",
+      "font": "rounded"
+    },
+    "the-vibe": {
+      "shape": "big",
+      "body": "radial-gradient(circle at 50% 40%, #6a3d2a, #2d160c 75%)",
+      "ink": "#f0d9a8",
+      "knob": "cream",
+      "font": "script"
+    },
+    "bass-octaver": {
+      "shape": "stomp",
+      "body": "#3b5bdb",
+      "ink": "#ffffff",
+      "knob": "black",
+      "font": "condensed"
+    },
+    "bass-analog-octaver": {
+      "shape": "stomp",
+      "body": "#5c4033",
+      "ink": "#f5deb3",
+      "knob": "cream",
+      "font": "serif"
+    },
+    "pitchshift": {
+      "shape": "stomp",
+      "body": "#c9272a",
+      "ink": "#ffffff",
+      "knob": "black",
+      "font": "block"
+    },
+    "bass-mono-pitch-shifter": {
+      "shape": "stomp",
+      "body": "#f8f9fa",
+      "ink": "#c1121f",
+      "knob": "red",
+      "font": "tall",
+      "plate": "#c1121f"
+    },
+    "harmony-pitch-shifter": {
+      "shape": "twin",
+      "body": "linear-gradient(135deg, #48cae4, #0077b6)",
+      "ink": "#ffffff",
+      "knob": "white",
+      "font": "script"
+    },
+    "bass-polyphonic-pitch-shifter": {
+      "shape": "twin",
+      "body": "#2b2d42",
+      "ink": "#edf2f4",
+      "knob": "chrome",
+      "font": "tall",
+      "plate": "#ef233c"
+    },
+    "bass-synthesizer": {
+      "shape": "synth",
+      "body": "linear-gradient(#e9e4d6, #cfc8b4)",
+      "ink": "#1c1f1d",
+      "knob": "black",
+      "font": "condensed",
+      "plate": "#1c1f1d"
+    },
+    "z-synthesizer": {
+      "shape": "synth",
+      "body": "#1a1a2e",
+      "ink": "#ff9f1c",
+      "knob": "amber",
+      "font": "mono",
+      "plate": "#ff9f1c"
+    },
+    "bass-talk-synthesizer": {
+      "shape": "synth",
+      "body": "#6c2bd9",
+      "ink": "#f3e8ff",
+      "knob": "white",
+      "font": "rounded"
+    },
+    "delay": {
+      "shape": "stomp",
+      "body": "#f2f1ec",
+      "ink": "#1e7a73",
+      "knob": "red",
+      "font": "tall",
+      "plate": "#1e7a73"
+    },
+    "analog-delay": {
+      "shape": "stomp",
+      "body": "#3f6e3a",
+      "ink": "#e8f5d0",
+      "knob": "cream",
+      "font": "serif"
+    },
+    "tape-echo": {
+      "shape": "tape",
+      "body": "linear-gradient(#a3472f, #7d3320)",
+      "ink": "#f6e7cf",
+      "knob": "cream",
+      "font": "serif",
+      "plate": "#f6e7cf"
+    },
+    "dual-delay": {
+      "shape": "wide",
+      "body": "linear-gradient(90deg, #264653 50%, #2a9d8f 50%)",
+      "ink": "#ffffff",
+      "knob": "white",
+      "font": "condensed"
+    },
+    "reverse-delay": {
+      "shape": "stomp",
+      "body": "#e9c46a",
+      "ink": "#264653",
+      "knob": "black",
+      "font": "script"
+    },
+    "modulation-delay": {
+      "shape": "stomp",
+      "body": "linear-gradient(135deg, #4361ee, #7209b7)",
+      "ink": "#ffffff",
+      "knob": "white",
+      "font": "rounded"
+    },
+    "hold-delay": {
+      "shape": "wide",
+      "body": "#14213d",
+      "ink": "#fca311",
+      "knob": "amber",
+      "font": "mono",
+      "plate": "#fca311"
+    },
+    "room-reverb": {
+      "shape": "stomp",
+      "body": "#3e5c84",
+      "ink": "#ffffff",
+      "knob": "cream",
+      "font": "tall"
+    },
+    "brght-room-reverb": {
+      "shape": "stomp",
+      "body": "#a9d6e5",
+      "ink": "#012a4a",
+      "knob": "black",
+      "font": "tall"
+    },
+    "spring-reverb": {
+      "shape": "big",
+      "body": "repeating-linear-gradient(45deg, #1d1d1d 0 4px, #2a2a2a 4px 8px)",
+      "ink": "#e7d7a7",
+      "knob": "chrome",
+      "font": "script",
+      "plate": "#b08d3c"
+    },
+    "plate-reverb": {
+      "shape": "stomp",
+      "body": "linear-gradient(180deg, #dfe3e6, #aeb5ba)",
+      "ink": "#2b2b2b",
+      "knob": "black",
+      "font": "serif"
+    },
+    "hall-reverb": {
+      "shape": "stomp",
+      "body": "#4a2c6b",
+      "ink": "#f0e6ff",
+      "knob": "gold",
+      "font": "serif"
+    },
+    "brght-hall-reverb": {
+      "shape": "stomp",
+      "body": "#f7f3e9",
+      "ink": "#4a2c6b",
+      "knob": "gold",
+      "font": "serif",
+      "plate": "#4a2c6b"
+    },
+    "hd-hall-reverb": {
+      "shape": "twin",
+      "body": "#0d1b2a",
+      "ink": "#e0e1dd",
+      "knob": "chrome",
+      "font": "tall",
+      "plate": "#415a77"
+    },
+    "air-reverb": {
+      "shape": "stomp",
+      "body": "linear-gradient(180deg, #caf0f8, #90e0ef)",
+      "ink": "#03045e",
+      "knob": "white",
+      "font": "rounded"
+    },
+    "loop-roll": {
+      "shape": "stomp",
+      "body": "#ffbe0b",
+      "ink": "#1c1f1d",
+      "knob": "black",
+      "font": "block"
+    },
+    "phaser-distortion": {
+      "shape": "stomp",
+      "body": "linear-gradient(90deg, #f46d1b 50%, #b0121b 50%)",
+      "ink": "#ffffff",
+      "knob": "black",
+      "font": "stencil"
+    },
+    "fretless-simulator": {
+      "shape": "stomp",
+      "body": "linear-gradient(160deg, #b5835a, #7a5230)",
+      "ink": "#fff3e0",
+      "knob": "cream",
+      "font": "script"
+    },
+    "bomber": {
+      "shape": "stomp",
+      "body": "#556b2f",
+      "ink": "#f0e68c",
+      "knob": "black",
+      "font": "stencil",
+      "plate": "#f0e68c"
+    },
+    "pedal-volume": {
+      "shape": "treadle",
+      "body": "#2b2b2b",
+      "ink": "#ffffff",
+      "knob": "black",
+      "font": "condensed"
+    },
+    "bass-wah": {
+      "shape": "treadle",
+      "body": "#1a1a1a",
+      "ink": "#e0a92a",
+      "knob": "black",
+      "font": "script"
+    },
+    "bass-pedal-pitch": {
+      "shape": "treadle",
+      "body": "#b3123b",
+      "ink": "#ffffff",
+      "knob": "black",
+      "font": "block"
+    },
+    "bass-pedal-mono-pitch": {
+      "shape": "treadle",
+      "body": "#e9ecef",
+      "ink": "#b3123b",
+      "knob": "red",
+      "font": "tall"
+    },
+    "pedal-resonance": {
+      "shape": "treadle",
+      "body": "#3a506b",
+      "ink": "#ffffff",
+      "knob": "black",
+      "font": "rounded"
+    },
+    "fliptop": {
+      "shape": "head",
+      "body": "#eeeae0",
+      "ink": "#1b2a3a",
+      "knob": "chrome",
+      "font": "script",
+      "plate": "#24344a",
+      "frame": "#24344a"
+    },
+    "ampg-svt": {
+      "shape": "head",
+      "body": "linear-gradient(#cfd2d4, #a9aeb2)",
+      "ink": "#111111",
+      "knob": "black",
+      "font": "block",
+      "plate": "#111111",
+      "frame": "#161616"
+    },
+    "ag-750": {
+      "shape": "head",
+      "body": "linear-gradient(#d4d7d9, #a9aeb2)",
+      "ink": "#1c1f1d",
+      "knob": "black",
+      "font": "condensed",
+      "plate": "#161616",
+      "frame": "#161616"
+    },
+    "smr400": {
+      "shape": "head",
+      "body": "#1d1d1d",
+      "ink": "#e5e5e5",
+      "knob": "chrome",
+      "font": "tall",
+      "plate": "#3a3a3a",
+      "frame": "#0e0e0e"
+    },
+    "ebh360": {
+      "shape": "head",
+      "body": "#262626",
+      "ink": "#f2f2f2",
+      "knob": "chrome",
+      "font": "block",
+      "plate": "#3a3a3a",
+      "frame": "#0e0e0e"
+    },
+    "mini-mark-b": {
+      "shape": "head",
+      "body": "#141414",
+      "ink": "#e8e3d3",
+      "knob": "black",
+      "font": "script",
+      "plate": "#2a2a2a",
+      "frame": "#3b2a1e"
+    },
+    "te400smx": {
+      "shape": "head",
+      "body": "#d6dbe0",
+      "ink": "#0d2a4a",
+      "knob": "black",
+      "font": "tall",
+      "plate": "#0d2a4a",
+      "frame": "#1a1a1a"
+    },
+    "b-man100": {
+      "shape": "head",
+      "body": "repeating-linear-gradient(90deg, #d8c7a0 0 3px, #cdbb92 3px 6px)",
+      "ink": "#3b2a1e",
+      "knob": "cream",
+      "font": "script",
+      "plate": "#3b2a1e",
+      "frame": "#7a5a3a"
+    },
+    "ac-370": {
+      "shape": "head",
+      "body": "#7a1f1f",
+      "ink": "#f2e6d0",
+      "knob": "cream",
+      "font": "serif",
+      "plate": "#2a2a2a",
+      "frame": "#1a1a1a"
+    },
+    "sun-cb": {
+      "shape": "head",
+      "body": "#e9c46a",
+      "ink": "#3d2b1f",
+      "knob": "black",
+      "font": "rounded",
+      "plate": "#3d2b1f",
+      "frame": "#2d2d2d"
+    },
+    "monotone": {
+      "shape": "head",
+      "body": "#2b2b2b",
+      "ink": "#ff6b6b",
+      "knob": "chrome",
+      "font": "stencil",
+      "plate": "#e63946",
+      "frame": "#0e0e0e"
+    }
+  }
+}
