@@ -27,6 +27,7 @@ css/style.css
 js/main.js          käyttöliittymä
 js/generator.js     generointilogiikka (puhdas, ei DOM:ia → testattava)
 js/rules.js         ketjun järjestys- ja rajoitussäännöt
+js/random.js        siemennettävä satunnaislukugeneraattori (mulberry32)
 data/effects.json   pedaalin efektit ja parametrit
 data/styles.json    tyylipohjat (genre, soittotyyli, sointi)
 docs/               Zoomin viralliset PDF:t (Effects List, Operation Manual)
