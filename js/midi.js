@@ -25,6 +25,7 @@ export class PedalConnection {
     this.log = log;
     this.waiters = [];
     this.pedal = null;
+    this.onUnsolicited = null; // called with messages nobody was waiting for
     this.input.onmidimessage = (event) => this.onMessage(event.data);
   }
 
@@ -36,6 +37,8 @@ export class PedalConnection {
       const [waiter] = this.waiters.splice(index, 1);
       clearTimeout(waiter.timer);
       waiter.resolve(data);
+    } else if (this.onUnsolicited) {
+      this.onUnsolicited(data);
     }
   }
 
@@ -117,23 +120,29 @@ const EMPTY_SLOT_TIMEOUT_MS = 500;
 // answer (see expectedReply), so the pedal is not flooded.
 // Returns { sent, accepted, unchanged: [label], failed: [label] }:
 // unchanged = no echo, which the pedal does when it already had that value.
-export async function sendMessages(connection, messages, onProgress = () => {}) {
+// options.echoTimeout: how long to wait for an echo that may not come (live
+// mode waits less, as echoes come within ~70 ms). Returns { sent, accepted,
+// unchanged, failed, ok }, where ok[i] is false only if messages[i] needed a reply and got none.
+export async function sendMessages(connection, messages, onProgress = () => {}, options = {}) {
   const failed = [];
   const unchanged = [];
+  const ok = [];
   let accepted = 0;
   for (const [i, { bytes, label, optional }] of messages.entries()) {
     const expected = expectedReply(bytes);
     const required = expected.required && !optional;
     // A real effect change answers with a patch dump in ~100 ms; an optional one
     // (emptying a slot that may be empty already) gets a medium wait.
-    const timeout = optional ? EMPTY_SLOT_TIMEOUT_MS : expected.required ? undefined : OPTIONAL_REPLY_TIMEOUT_MS;
+    const echoTimeout = options.echoTimeout ?? OPTIONAL_REPLY_TIMEOUT_MS;
+    const timeout = optional ? EMPTY_SLOT_TIMEOUT_MS : expected.required ? undefined : echoTimeout;
     const reply = await connection.request(bytes, expected.match, label, timeout);
     if (reply) accepted += 1;
     else if (required) failed.push(label);
     else unchanged.push(label);
+    ok.push(Boolean(reply) || !required);
     onProgress(i + 1, messages.length);
   }
-  return { sent: messages.length, accepted, unchanged, failed };
+  return { sent: messages.length, accepted, unchanged, failed, ok };
 }
 
 // Ask for the current patch (64 13) and wait for the dump (64 12).

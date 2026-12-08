@@ -8,6 +8,7 @@ import {
   parseCurrentPatchDump, parsePTCF, patchToRecipe, makeBackup, isEmptyPatch, buildPatch,
 } from './zoom-patch.js';
 import { recipeToMessages, checkPatchName, rawValue, toHex } from './zoom-sysex.js';
+import { liveDiff, applySent, applyIncoming } from './live-sync.js';
 
 const MAX_LOG_LINES = 500;
 
@@ -18,7 +19,7 @@ const els = {
   send: document.getElementById('midi-send'),
   read: document.getElementById('midi-read'),
   backup: document.getElementById('midi-backup'),
-  audition: document.getElementById('midi-audition'),
+  live: document.getElementById('midi-live'),
   slot: document.getElementById('midi-slot'),
   write: document.getElementById('midi-write'),
   name: document.getElementById('midi-name'),
@@ -34,6 +35,27 @@ let backedUp = null; // { patchesPerBank } after a backup in this session
 const midiMaps = new Map(); // midiPath -> effects
 let busy = false;
 const logLines = [];
+
+// Live mode (see live-sync.js): what we believe the pedal's current patch has
+// (null = unknown), whether a change is waiting, and the running sync.
+const LIVE_ECHO_TIMEOUT_MS = 150;
+let known = null;
+let liveWanted = false;
+let liveLoop = null;
+let kickLive = () => {}; // set by initPedal
+
+// Let a running live sync finish before another job talks to the pedal.
+async function startJob(getRecipe) {
+  if (liveLoop) await liveLoop;
+  busy = true;
+  updateButtons(getRecipe);
+}
+
+function endJob(getRecipe) {
+  busy = false;
+  updateButtons(getRecipe);
+  if (liveWanted) kickLive();
+}
 
 function log(direction, bytes, note) {
   logLines.push(formatLogLine(direction, bytes, note));
@@ -52,14 +74,16 @@ function updateButtons(getRecipe) {
 }
 
 async function onConnect(getRecipe) {
-  busy = true;
-  updateButtons(getRecipe);
+  await startJob(getRecipe);
+  known = null;
   els.status.textContent = 'Connecting…';
   if (connection) connection.close();
   connection = null;
   try {
     const result = await connectPedal(log);
     connection = result.connection;
+    // A knob turned on the pedal, or a patch change there, updates what we know.
+    connection.onUnsolicited = (data) => { known = applyIncoming(known, data); };
     const { identity } = result;
     firmware = identity.version;
     if (identity.pedal) {
@@ -73,8 +97,7 @@ async function onConnect(getRecipe) {
     els.device.textContent = '';
     els.status.textContent = err.message;
   }
-  busy = false;
-  updateButtons(getRecipe);
+  endJob(getRecipe);
 }
 
 async function loadMidiMap(path) {
@@ -128,12 +151,9 @@ async function onSend(getRecipe, effectsById, profile, recipe = getRecipe()) {
     els.status.textContent = extras.error;
     return;
   }
-  busy = true;
-  updateButtons(getRecipe);
+  await startJob(getRecipe);
   try {
-    const map = await loadMidiMap(profile.midiPath);
-    const messages = recipeToMessages(recipe, effectsById, map, connection.pedal.deviceId,
-      { ...extras, clearSlotsUpTo: connection.pedal.maxEffects });
+    const messages = await recipeMessages(recipe, effectsById, profile, extras);
     log('info', null, `Sending recipe (seed ${recipe.seed}), ${messages.length} messages`);
     const result = await sendMessages(connection, messages, (done, total) => {
       els.status.textContent = `Sending… ${done}/${total}`;
@@ -146,30 +166,57 @@ async function onSend(getRecipe, effectsById, profile, recipe = getRecipe()) {
       : `Sent, but the pedal did not answer ${result.failed.length} of ${result.sent} messages ` +
         `(first: ${result.failed[0]}). Copy the MIDI log and share it.`;
     if (result.unchanged.length) log('info', null, `No echo (value already set): ${result.unchanged.join('; ')}`);
+    known = applySent(null, messages, result.ok);
   } catch (err) {
     els.status.textContent = `Sending failed: ${err.message}`;
     log('info', null, `Error: ${err.message}`);
   }
-  busy = false;
-  updateButtons(getRecipe);
-  if (auditionQueued) {
-    auditionQueued = false;
-    onSend(getRecipe, effectsById, profile);
-  }
+  endJob(getRecipe);
 }
 
-// Audition: send each newly rolled recipe right away. While a send is running,
-// only the newest roll is queued, so quick rolls don't pile up.
-let auditionQueued = false;
-function onRecipeChanged(getRecipe, effectsById, profile) {
-  const recipe = getRecipe();
-  if (!els.audition.checked || !els.confirm.checked || !connection?.pedal || !recipe) return;
-  if (recipe.seed === null) return; // read from the pedal: it is already there
-  if (busy) {
-    auditionQueued = true;
-    return;
+// All messages that put this recipe (and name/level extras) into the current patch.
+async function recipeMessages(recipe, effectsById, profile, extras = {}) {
+  const map = await loadMidiMap(profile.midiPath);
+  return recipeToMessages(recipe, effectsById, map, connection.pedal.deviceId,
+    { ...extras, clearSlotsUpTo: connection.pedal.maxEffects });
+}
+
+function liveOn() {
+  return els.live.checked && els.confirm.checked && Boolean(connection?.pedal);
+}
+
+// Live mode: after any change on the card, send only what differs from the
+// pedal. While a change is being sent, newer changes wait, and only the newest
+// value of each knob goes out next, so a fast knob drag doesn't pile up.
+async function runLive(getRecipe, effectsById, getProfile) {
+  while (liveWanted && liveOn() && !busy) {
+    liveWanted = false;
+    const recipe = getRecipe();
+    if (!recipe) break;
+    const profile = getProfile();
+    const problem = profileProblem(profile);
+    if (problem) {
+      els.status.textContent = problem;
+      break;
+    }
+    // A name or level that can't be sent yet (e.g. half typed) is left out.
+    const { error, ...extras } = nameAndLevel(connection.pedal);
+    try {
+      const messages = liveDiff(await recipeMessages(recipe, effectsById, profile, error ? {} : extras), known);
+      if (messages.length === 0) continue;
+      if (known === null) els.status.textContent = 'Live: sending the whole recipe…';
+      const result = await sendMessages(connection, messages, undefined, { echoTimeout: LIVE_ECHO_TIMEOUT_MS });
+      known = applySent(known, messages, result.ok);
+      const what = messages.length === 1 ? messages[0].label : `${messages.length} changes`;
+      els.status.textContent = result.failed.length === 0
+        ? `Live: sent ${what}.${error ? ` ${error}` : ''}`
+        : `Live: the pedal did not answer "${result.failed[0]}". Copy the MIDI log and share it.`;
+    } catch (err) {
+      els.status.textContent = `Live sending failed: ${err.message}`;
+      log('info', null, `Error: ${err.message}`);
+      break;
+    }
   }
-  onSend(getRecipe, effectsById, profile);
 }
 
 async function onRead(getRecipe, effects, profile, onRecipe) {
@@ -179,8 +226,7 @@ async function onRead(getRecipe, effects, profile, onRecipe) {
     els.status.textContent = problem;
     return;
   }
-  busy = true;
-  updateButtons(getRecipe);
+  await startJob(getRecipe);
   els.status.textContent = 'Reading the current patch…';
   try {
     const map = await loadMidiMap(profile.midiPath);
@@ -192,6 +238,12 @@ async function onRead(getRecipe, effects, profile, onRecipe) {
     const { recipe, notes } = patchToRecipe(parsePTCF(parsed.data), effects, map, profile.id);
     if (recipe.slots.length === 0) throw new Error('the patch has no effects this page knows');
     els.name.value = recipe.patchName;
+    // The pedal has exactly this now, so live mode starts from here.
+    const nameOk = checkPatchName(recipe.patchName, connection.pedal.nameLength) === null;
+    const extras = nameOk ? { name: recipe.patchName, nameLength: connection.pedal.nameLength } : {};
+    const messages = recipeToMessages(recipe, new Map(effects.map((e) => [e.id, e])), map,
+      connection.pedal.deviceId, { ...extras, clearSlotsUpTo: connection.pedal.maxEffects });
+    known = applySent(null, messages, messages.map(() => true));
     onRecipe(recipe, notes);
     els.status.textContent = `Read "${recipe.patchName}" from the pedal.`;
     log('info', null, `Read patch "${recipe.patchName}": ${recipe.slots.map((s) => s.name).join(', ')}`);
@@ -199,8 +251,7 @@ async function onRead(getRecipe, effects, profile, onRecipe) {
     els.status.textContent = `Reading failed: ${err.message}. Copy the MIDI log and share it.`;
     log('info', null, `Error: ${err.message}`);
   }
-  busy = false;
-  updateButtons(getRecipe);
+  endJob(getRecipe);
 }
 
 // After a backup: offer the empty memory slots for "Save recipe to this slot".
@@ -238,8 +289,7 @@ async function onWrite(getRecipe, effectsById, profile) {
   }
   const [bank, program] = els.slot.value.split(':').map(Number);
   const number = bank * backedUp.patchesPerBank + program + 1;
-  busy = true;
-  updateButtons(getRecipe);
+  await startJob(getRecipe);
   try {
     const map = await loadMidiMap(profile.midiPath);
     els.status.textContent = `Checking that patch ${number} is still empty…`;
@@ -263,8 +313,7 @@ async function onWrite(getRecipe, effectsById, profile) {
     els.status.textContent = `Saving failed: ${err.message}.`;
     log('info', null, `Error: ${err.message}`);
   }
-  busy = false;
-  updateButtons(getRecipe);
+  endJob(getRecipe);
 }
 
 function downloadJson(object, fileName) {
@@ -281,8 +330,7 @@ function downloadJson(object, fileName) {
 
 async function onBackup(getRecipe) {
   if (!connection?.pedal) return;
-  busy = true;
-  updateButtons(getRecipe);
+  await startJob(getRecipe);
   els.status.textContent = 'Backing up…';
   try {
     const { info, patches, failed } = await downloadAllPatches(connection, (done, total) => {
@@ -303,8 +351,7 @@ async function onBackup(getRecipe) {
     els.status.textContent = `Backup failed: ${err.message}. Copy the MIDI log and share it.`;
     log('info', null, `Error: ${err.message}`);
   }
-  busy = false;
-  updateButtons(getRecipe);
+  endJob(getRecipe);
 }
 
 async function copyLog() {
@@ -324,18 +371,31 @@ export function initPedal(getRecipe, effectsById, getProfile, onRecipe) {
     els.connect.disabled = true;
     els.status.textContent = 'This browser has no Web MIDI, so the pedal cannot be reached from here.';
   }
+  kickLive = () => {
+    if (!liveOn() || !getRecipe()) return;
+    liveWanted = true;
+    if (!liveLoop && !busy) {
+      liveLoop = runLive(getRecipe, effectsById(), getProfile).finally(() => { liveLoop = null; });
+    }
+  };
   els.connect.addEventListener('click', () => onConnect(getRecipe));
   els.send.addEventListener('click', () => onSend(getRecipe, effectsById(), getProfile()));
   els.read.addEventListener('click', () => onRead(getRecipe, [...effectsById().values()], getProfile(), onRecipe));
   els.backup.addEventListener('click', () => onBackup(getRecipe));
   els.slot.addEventListener('change', () => updateButtons(getRecipe));
   els.write.addEventListener('click', () => onWrite(getRecipe, effectsById(), getProfile()));
-  els.confirm.addEventListener('change', () => updateButtons(getRecipe));
+  els.confirm.addEventListener('change', () => { updateButtons(getRecipe); kickLive(); });
+  els.live.addEventListener('change', () => kickLive());
+  els.name.addEventListener('input', () => kickLive());
+  els.level.addEventListener('input', () => kickLive());
   els.copyLog.addEventListener('click', copyLog);
   updateButtons(getRecipe);
   return {
-    refresh: () => updateButtons(getRecipe),
-    // Call after a new roll (not after a lock change).
-    recipeChanged: () => onRecipeChanged(getRecipe, effectsById(), getProfile()),
+    // Call whenever the recipe on the card changes (a roll, a knob, an edit).
+    refresh: () => {
+      updateButtons(getRecipe);
+      kickLive();
+    },
+    recipeChanged: () => kickLive(),
   };
 }
