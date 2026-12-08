@@ -22,6 +22,8 @@ const els = {
   seedForm: document.getElementById('seed-form'),
   seedInput: document.getElementById('seed-input'),
   includePedal: document.getElementById('include-pedal'),
+  addons: document.getElementById('addons'),
+  addonList: document.getElementById('addon-list'),
   recipeSeed: document.getElementById('recipe-seed'),
   copy: document.getElementById('copy'),
   slots: document.getElementById('slots'),
@@ -154,6 +156,49 @@ function saveSelectedPedal(id) {
   }
 }
 
+// Add-on effects (e.g. Handy Guitar Lab effects on the G2 Four) are only used once
+// the user ticks them as installed. Remembered per pedal.
+function addonKey() {
+  return `${pedal.id}.installedAddons`;
+}
+
+function loadInstalledAddons() {
+  try {
+    const list = JSON.parse(localStorage.getItem(addonKey()) ?? '[]');
+    return Array.isArray(list) ? list.filter((id) => effectsById.get(id)?.addon) : [];
+  } catch {
+    return [];
+  }
+}
+
+function saveInstalledAddons() {
+  try {
+    localStorage.setItem(addonKey(), JSON.stringify(installedAddons()));
+  } catch {
+    // Not remembered; the ticks still work for this visit.
+  }
+}
+
+function installedAddons() {
+  return [...els.addonList.querySelectorAll('input:checked')].map((input) => input.value);
+}
+
+function renderAddons() {
+  const addons = effects.filter((e) => e.addon);
+  els.addons.hidden = addons.length === 0;
+  const installed = new Set(loadInstalledAddons());
+  els.addonList.replaceChildren(...addons.map((effect) => {
+    const label = el('label', 'option');
+    const input = el('input');
+    input.type = 'checkbox';
+    input.value = effect.id;
+    input.checked = installed.has(effect.id);
+    input.addEventListener('change', saveInstalledAddons);
+    label.append(input, ` ${effect.name} (${effect.category})`);
+    return label;
+  }));
+}
+
 function saveIncludePedal(value) {
   try {
     localStorage.setItem(PEDAL_KEY, String(value));
@@ -178,7 +223,9 @@ function styleChoice() {
 function show(seed) {
   currentRecipe = currentMode() === 'style'
     ? generateFromStyle(effects, styles, seed, styleChoice())
-    : generateRandom(effects, seed, { pedal, locked: lockedSlots(), includePedal: els.includePedal.checked });
+    : generateRandom(effects, seed, {
+      pedal, locked: lockedSlots(), includePedal: els.includePedal.checked, installedAddons: installedAddons(),
+    });
   render(currentRecipe);
   els.seedInput.value = String(seed);
   els.status.textContent = '';
@@ -462,6 +509,7 @@ async function usePedal(p) {
     document.querySelector('input[name="mode"][value="random"]').checked = true;
   }
 
+  renderAddons();
   currentRecipe = null; // a recipe for the other pedal doesn't carry over
   loadPedalFavourites();
   return true;

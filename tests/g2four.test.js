@@ -103,3 +103,22 @@ test('an old favourite without a pedal is read as B2 Four', () => {
   assert.equal(checkFavourite(fav, b2ById).favourite.recipe.pedal, 'b2four');
   assert.equal(checkFavourite(fav, byId, { pedal: G2 }).favourite, null);
 });
+
+test('G2 add-on effects are skipped unless installed', () => {
+  const addons = effects.filter((e) => e.addon).map((e) => e.id);
+  assert.ok(addons.length > 0);
+  const seen = new Set();
+  for (let seed = 0; seed < 300; seed++) {
+    for (const s of generateRandom(effects, seed, { pedal: G2 }).slots) {
+      assert.ok(!addons.includes(s.effectId), `seed ${seed}: ${s.effectId} is not installed`);
+    }
+    const installed = ['chorus', 'spot-booster'];
+    for (const s of generateRandom(effects, seed, { pedal: G2, installedAddons: installed }).slots) {
+      if (byId.get(s.effectId).addon) {
+        assert.ok(installed.includes(s.effectId), `seed ${seed}: ${s.effectId}`);
+        seen.add(s.effectId);
+      }
+    }
+  }
+  assert.deepEqual([...seen].sort(), ['chorus', 'spot-booster']);
+});

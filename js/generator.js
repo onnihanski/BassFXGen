@@ -26,6 +26,8 @@ export function randomValues(effect, rng) {
 //   between 3 and the pedal's maximum without a pedal effect (never fewer than the locked slots).
 // options.locked: slots to keep as they are, effect and values ("keep this effect").
 //   They are re-sorted with the new effects, so their slot number can change.
+// options.installedAddons: ids of add-on effects ("addon": true in the data, e.g. the
+//   G2 Four's Handy Guitar Lab effects) that the user has installed. Other add-ons are skipped.
 // options.includePedal: also pick PEDAL effects. Off by default, because they
 //   need an expression pedal to do anything.
 // Returns { seed, slots: [{ effectId, name, category, values, locked }] }.
@@ -49,6 +51,7 @@ export function generateRandom(effects, seed, options = {}) {
     slot: { ...slot, values: { ...slot.values }, locked: true },
   }));
   const lockedIds = new Set(locked.map((slot) => slot.effectId));
+  const installed = new Set(options.installedAddons ?? []);
 
   // Only effects whose category has a place in the order can be used,
   // and each effect at most once.
@@ -56,6 +59,7 @@ export function generateRandom(effects, seed, options = {}) {
     effects.filter((e) =>
       categoryRank(e.category, pedal) !== -1 &&
       !lockedIds.has(e.id) &&
+      (!e.addon || installed.has(e.id)) &&
       (options.includePedal || e.category !== 'PEDAL'))
   );
   for (const effect of pool) {

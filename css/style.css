@@ -207,3 +207,8 @@ button.primary {
 .fav-rename input { flex: 1 1 12em; }
 
 .file-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+
+.addons { flex-basis: 100%; }
+.addons summary { cursor: pointer; color: var(--muted); }
+.addons .note { color: var(--muted); font-size: 0.9em; margin: 8px 0; }
+.addon-list { display: flex; flex-wrap: wrap; gap: 6px 20px; }
