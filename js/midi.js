@@ -108,6 +108,7 @@ export async function connectPedal(log) {
 }
 
 const OPTIONAL_REPLY_TIMEOUT_MS = 300; // echoes came within ~70 ms on a real pedal
+const EMPTY_SLOT_TIMEOUT_MS = 500;
 
 // Send the messages from recipeToMessages() one at a time and wait for each
 // answer (see expectedReply), so the pedal is not flooded.
@@ -117,10 +118,13 @@ export async function sendMessages(connection, messages, onProgress = () => {}) 
   const failed = [];
   const unchanged = [];
   let accepted = 0;
-  for (const [i, { bytes, label }] of messages.entries()) {
-    const { match, required } = expectedReply(bytes);
-    const reply = await connection.request(bytes, match, label,
-      required ? undefined : OPTIONAL_REPLY_TIMEOUT_MS);
+  for (const [i, { bytes, label, optional }] of messages.entries()) {
+    const expected = expectedReply(bytes);
+    const required = expected.required && !optional;
+    // A real effect change answers with a patch dump in ~100 ms; an optional one
+    // (emptying a slot that may be empty already) gets a medium wait.
+    const timeout = optional ? EMPTY_SLOT_TIMEOUT_MS : expected.required ? undefined : OPTIONAL_REPLY_TIMEOUT_MS;
+    const reply = await connection.request(bytes, expected.match, label, timeout);
     if (reply) accepted += 1;
     else if (required) failed.push(label);
     else unchanged.push(label);

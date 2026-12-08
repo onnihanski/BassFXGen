@@ -16,6 +16,7 @@ const els = {
   send: document.getElementById('midi-send'),
   read: document.getElementById('midi-read'),
   backup: document.getElementById('midi-backup'),
+  audition: document.getElementById('midi-audition'),
   name: document.getElementById('midi-name'),
   level: document.getElementById('midi-level'),
   status: document.getElementById('midi-status'),
@@ -108,8 +109,7 @@ function profileProblem(profile) {
   return null;
 }
 
-async function onSend(getRecipe, effectsById, profile) {
-  const recipe = getRecipe();
+async function onSend(getRecipe, effectsById, profile, recipe = getRecipe()) {
   if (!recipe || !connection?.pedal) return;
   const problem = profileProblem(profile);
   if (problem) {
@@ -125,7 +125,8 @@ async function onSend(getRecipe, effectsById, profile) {
   updateButtons(getRecipe);
   try {
     const map = await loadMidiMap(profile.midiPath);
-    const messages = recipeToMessages(recipe, effectsById, map, connection.pedal.deviceId, extras);
+    const messages = recipeToMessages(recipe, effectsById, map, connection.pedal.deviceId,
+      { ...extras, clearSlotsUpTo: connection.pedal.maxEffects });
     log('info', null, `Sending recipe (seed ${recipe.seed}), ${messages.length} messages`);
     const result = await sendMessages(connection, messages, (done, total) => {
       els.status.textContent = `Sending… ${done}/${total}`;
@@ -144,6 +145,24 @@ async function onSend(getRecipe, effectsById, profile) {
   }
   busy = false;
   updateButtons(getRecipe);
+  if (auditionQueued) {
+    auditionQueued = false;
+    onSend(getRecipe, effectsById, profile);
+  }
+}
+
+// Audition: send each newly rolled recipe right away. While a send is running,
+// only the newest roll is queued, so quick rolls don't pile up.
+let auditionQueued = false;
+function onRecipeChanged(getRecipe, effectsById, profile) {
+  const recipe = getRecipe();
+  if (!els.audition.checked || !els.confirm.checked || !connection?.pedal || !recipe) return;
+  if (recipe.seed === null) return; // read from the pedal: it is already there
+  if (busy) {
+    auditionQueued = true;
+    return;
+  }
+  onSend(getRecipe, effectsById, profile);
 }
 
 async function onRead(getRecipe, effects, profile, onRecipe) {
@@ -240,5 +259,9 @@ export function initPedal(getRecipe, effectsById, getProfile, onRecipe) {
   els.confirm.addEventListener('change', () => updateButtons(getRecipe));
   els.copyLog.addEventListener('click', copyLog);
   updateButtons(getRecipe);
-  return { refresh: () => updateButtons(getRecipe) };
+  return {
+    refresh: () => updateButtons(getRecipe),
+    // Call after a new roll (not after a lock change).
+    recipeChanged: () => onRecipeChanged(getRecipe, effectsById(), getProfile()),
+  };
 }

@@ -217,6 +217,7 @@ export function pedalSlotFor(recipeIndex, recipeLength, firstSlotIsInput = true)
 
 // All messages that put a recipe into the pedal's current patch, in order.
 // effectsById: Map of effects.json effects; midiMap: zoom-b2four-midi.json "effects".
+// options.clearSlotsUpTo: empty the pedal slots after the recipe, up to this many slots.
 // options.name / options.level: also set the patch name (padded to
 // options.nameLength) and level; leave them out to keep what the pedal has.
 // Returns [{ bytes, label }], where label says in words what the message does.
@@ -255,5 +256,18 @@ export function recipeToMessages(recipe, effectsById, midiMap, deviceId, options
       label: `${where}: effect on`,
     });
   });
+  // GUESS: an empty slot has effect ID 0 (as in the patch dumps), so setting
+  // ID 0 empties the slots after the recipe and no old effects are left over.
+  // If the slot was empty already the pedal may not answer, so it is optional.
+  if (options.clearSlotsUpTo !== undefined) {
+    for (let index = recipe.slots.length; index < options.clearSlotsUpTo; index++) {
+      const pedalSlot = pedalSlotFor(index, options.clearSlotsUpTo, firstSlotIsInput);
+      messages.push({
+        bytes: paramEdit(deviceId, pedalSlot, PARAM_EFFECT_ID, 0),
+        label: `Pedal slot ${pedalSlot}: empty`,
+        optional: true,
+      });
+    }
+  }
   return messages;
 }

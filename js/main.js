@@ -253,6 +253,7 @@ function show(seed) {
   render(currentRecipe);
   els.seedInput.value = String(seed);
   els.status.textContent = '';
+  pedalUi?.recipeChanged();
 }
 
 // A recipe read from the pedal (pedal-ui.js). It replaces the card like a new
