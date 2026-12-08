@@ -1,7 +1,8 @@
 // Web MIDI connection to a Zoom pedal. Browser only (uses navigator.requestMIDIAccess).
 // The message formats are in zoom-sysex.js; this file only sends, receives and logs.
 
-import { IDENTITY_REQUEST, parseIdentityReply, expectedReply, toHex } from './zoom-sysex.js';
+import { IDENTITY_REQUEST, parseIdentityReply, expectedReply, isCurrentPatchDump, toHex } from './zoom-sysex.js';
+import { requestCurrentPatch } from './zoom-patch.js';
 
 const REPLY_TIMEOUT_MS = 1000;
 
@@ -124,6 +125,17 @@ export async function sendMessages(connection, messages, onProgress = () => {}) 
     onProgress(i + 1, messages.length);
   }
   return { sent: messages.length, accepted, unchanged, failed };
+}
+
+// Ask for the current patch (64 13) and wait for the dump (64 12).
+// Resolves to the dump message, or null if the pedal did not answer.
+export function readCurrentPatch(connection) {
+  return connection.request(
+    requestCurrentPatch(connection.pedal.deviceId),
+    isCurrentPatchDump,
+    'Read current patch',
+    3000,
+  );
 }
 
 const LOG_MAX_BYTES = 40; // patch dumps are ~1000 bytes; shorten them in the log

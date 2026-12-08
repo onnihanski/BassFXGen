@@ -1,7 +1,8 @@
 // UI for the "Pedal (MIDI)" section: connect, send the recipe, show the MIDI log.
 // Experimental: the Zoom protocol is reverse engineered (see zoom-sysex.js).
 
-import { connectPedal, sendMessages, formatLogLine, midiSupported } from './midi.js';
+import { connectPedal, sendMessages, readCurrentPatch, formatLogLine, midiSupported } from './midi.js';
+import { parseCurrentPatchDump, parsePTCF, patchToRecipe } from './zoom-patch.js';
 import { recipeToMessages, checkPatchName, toHex } from './zoom-sysex.js';
 
 const MAX_LOG_LINES = 500;
@@ -11,6 +12,7 @@ const els = {
   device: document.getElementById('midi-device'),
   confirm: document.getElementById('midi-confirm'),
   send: document.getElementById('midi-send'),
+  read: document.getElementById('midi-read'),
   name: document.getElementById('midi-name'),
   level: document.getElementById('midi-level'),
   status: document.getElementById('midi-status'),
@@ -33,6 +35,7 @@ function log(direction, bytes, note) {
 function updateButtons(getRecipe) {
   els.connect.disabled = busy || !midiSupported();
   els.send.disabled = busy || !connection || !connection.pedal || !els.confirm.checked || !getRecipe();
+  els.read.disabled = busy || !connection || !connection.pedal;
 }
 
 async function onConnect(getRecipe) {
@@ -90,15 +93,21 @@ function nameAndLevel(pedal) {
   return result;
 }
 
+// null if the selected pedal profile can talk to the connected pedal, otherwise the reason.
+function profileProblem(profile) {
+  if (!profile.midiPath) return `MIDI for the ${profile.name} is not possible yet. It works for the B2 Four.`;
+  if (connection.pedal.name !== profile.midiName) {
+    return `The page is set to the ${profile.name}, but the connected pedal is a ${connection.pedal.name}.`;
+  }
+  return null;
+}
+
 async function onSend(getRecipe, effectsById, profile) {
   const recipe = getRecipe();
   if (!recipe || !connection?.pedal) return;
-  if (!profile.midiPath) {
-    els.status.textContent = `Sending to the ${profile.name} is not possible yet. It works for the B2 Four.`;
-    return;
-  }
-  if (connection.pedal.name !== profile.midiName) {
-    els.status.textContent = `The recipe is for the ${profile.name}, but the connected pedal is a ${connection.pedal.name}.`;
+  const problem = profileProblem(profile);
+  if (problem) {
+    els.status.textContent = problem;
     return;
   }
   const extras = nameAndLevel(connection.pedal);
@@ -131,6 +140,37 @@ async function onSend(getRecipe, effectsById, profile) {
   updateButtons(getRecipe);
 }
 
+async function onRead(getRecipe, effects, profile, onRecipe) {
+  if (!connection?.pedal) return;
+  const problem = profileProblem(profile);
+  if (problem) {
+    els.status.textContent = problem;
+    return;
+  }
+  busy = true;
+  updateButtons(getRecipe);
+  els.status.textContent = 'Reading the current patch…';
+  try {
+    const map = await loadMidiMap(profile.midiPath);
+    const dump = await readCurrentPatch(connection);
+    if (!dump) throw new Error('the pedal did not send the patch');
+    const parsed = parseCurrentPatchDump(dump);
+    if (!parsed) throw new Error('the patch data was not in the expected format');
+    if (!parsed.checksumOk) throw new Error('the patch data was damaged on the way (checksum)');
+    const { recipe, notes } = patchToRecipe(parsePTCF(parsed.data), effects, map, profile.id);
+    if (recipe.slots.length === 0) throw new Error('the patch has no effects this page knows');
+    els.name.value = recipe.patchName;
+    onRecipe(recipe, notes);
+    els.status.textContent = `Read "${recipe.patchName}" from the pedal.`;
+    log('info', null, `Read patch "${recipe.patchName}": ${recipe.slots.map((s) => s.name).join(', ')}`);
+  } catch (err) {
+    els.status.textContent = `Reading failed: ${err.message}. Copy the MIDI log and share it.`;
+    log('info', null, `Error: ${err.message}`);
+  }
+  busy = false;
+  updateButtons(getRecipe);
+}
+
 async function copyLog() {
   try {
     await navigator.clipboard.writeText(logLines.join('\n'));
@@ -141,14 +181,16 @@ async function copyLog() {
 }
 
 // getRecipe(): the recipe on the card now (or null); effectsById(): its effects;
-// getProfile(): the selected pedal profile (pedals.js). Call refresh() when they change.
-export function initPedal(getRecipe, effectsById, getProfile) {
+// getProfile(): the selected pedal profile (pedals.js); onRecipe(recipe, notes):
+// show a recipe read from the pedal. Call refresh() when they change.
+export function initPedal(getRecipe, effectsById, getProfile, onRecipe) {
   if (!midiSupported()) {
     els.connect.disabled = true;
     els.status.textContent = 'This browser has no Web MIDI, so the pedal cannot be reached from here.';
   }
   els.connect.addEventListener('click', () => onConnect(getRecipe));
   els.send.addEventListener('click', () => onSend(getRecipe, effectsById(), getProfile()));
+  els.read.addEventListener('click', () => onRead(getRecipe, [...effectsById().values()], getProfile(), onRecipe));
   els.confirm.addEventListener('change', () => updateButtons(getRecipe));
   els.copyLog.addEventListener('click', copyLog);
   updateButtons(getRecipe);
