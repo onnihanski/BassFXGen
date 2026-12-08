@@ -37,6 +37,7 @@ js/midi.js          Web MIDI -yhteys pedaaliin, vaihe 2
 js/pedal-ui.js      "Pedal (MIDI)" -osio sivulla, vaihe 2
 data/effects.json   pedaalin efektit ja parametrit
 data/styles.json    tyylipohjat (genre, soittotyyli, sointi)
+data/g2four-styles.json  G2 Fourin tyylipohjat (sama muoto)
 data/zoom-b2four-midi.json  Zoomin efekti-ID:t ja nuppien raakaarvot (lähde: thammer/zoom-explorer, MIT; ei Zoomin)
 docs/               Zoomin viralliset PDF:t (Effects List, Operation Manual)
 tests/
@@ -68,6 +69,8 @@ tests/
 - PEDAL-efektit jätetään resepteistä pois oletuksena, koska ne tarvitsevat
   ilmaisinpedaalin (ZOOM FP02M, manuaali s. 56). Generaattorin valinta `includePedal`.
 - Jos käyttäjä ilmoittaa, ettei pedaali hyväksynyt yhdistelmää, lisää siitä sääntö `rules.js`:ään.
+- Generoinnissa gain-tyyppiset nupit (GAIN, DRIVE, FUZZ, SUSTAIN, BOOST, DIST) ovat enintään 25 taustakohinan välttämiseksi
+  (`GAIN_CAP` generator.js:ssä, #44). Käsin muokattuna arvo voi olla suurempi.
 
 ## Toiminnot (vaihe 1)
 

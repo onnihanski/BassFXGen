@@ -1,0 +1,258 @@
+{
+  "notes": [
+    "Mode A templates for the G2 Four, same format as styles.json. Effect ids and param names come from g2four-effects.json.",
+    "All values are musical guesses (starting points), not from Zoom's PDF. Templates use only built-in effects, never add-ons.",
+    "Gain-type knobs are capped at 25 when generating (js/generator.js GAIN_CAP)."
+  ],
+  "genres": [
+    {
+      "id": "clean",
+      "label": "Clean",
+      "slots": [
+        {
+          "chance": 0.6,
+          "choices": [
+            { "effect": "compressor", "values": { "SENSE": 5, "ATTCK": "FAST", "TONE": 5, "VOL": 70 } }
+          ]
+        },
+        {
+          "choices": [
+            { "effect": "fd-b-man", "values": { "INPUT": "NORMAL", "BASS": 60, "MID": 55, "TREBLE": 65, "PRESENC": 55, "GAIN": 20, "VOL": 75 } },
+            { "effect": "ms-800", "values": { "INPUT": "LO", "BASS": 55, "MID": 55, "TREBLE": 60, "PRESENC": 50, "GAIN": 10, "VOL": 65 } }
+          ]
+        },
+        {
+          "chance": 0.3,
+          "choices": [
+            { "effect": "chorus-one", "values": { "DEPTH": 35, "RATE": 30, "TONE": 60, "MIX": 25 } }
+          ]
+        },
+        {
+          "chance": 0.5,
+          "choices": [
+            { "effect": "room-reverb", "values": { "PRE DLY": 10, "DECAY": 8, "MIX": 20, "TAIL": "OFF" } }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "blues",
+      "label": "Blues",
+      "slots": [
+        {
+          "choices": [
+            { "effect": "zen-o-drive", "values": { "GAIN": 20, "TONE": 50, "VOICE": 45, "VOL": 70 } }
+          ]
+        },
+        {
+          "choices": [
+            { "effect": "fd-b-man", "values": { "INPUT": "NORMAL", "BASS": 55, "MID": 60, "TREBLE": 55, "PRESENC": 50, "GAIN": 25, "VOL": 75 } }
+          ]
+        },
+        {
+          "chance": 0.5,
+          "choices": [
+            { "effect": "room-reverb", "values": { "PRE DLY": 10, "DECAY": 8, "MIX": 15, "TAIL": "OFF" } }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rock",
+      "label": "Rock",
+      "slots": [
+        {
+          "chance": 0.3,
+          "choices": [
+            { "effect": "noise-gate", "values": { "DETCT": "GTRIN", "DEPTH": 70, "THRSH": 40, "DECAY": 30 } }
+          ]
+        },
+        {
+          "choices": [
+            { "effect": "distortion-one", "values": { "GAIN": 25, "TONE": 55, "VOL": 70, "COMP": "ORIGINAL" } },
+            { "effect": "zen-o-drive", "values": { "GAIN": 25, "TONE": 55, "VOICE": 55, "VOL": 70 } }
+          ]
+        },
+        {
+          "choices": [
+            { "effect": "ms-800", "values": { "INPUT": "HI", "BASS": 60, "MID": 55, "TREBLE": 60, "PRESENC": 55, "GAIN": 25, "VOL": 65 } }
+          ]
+        },
+        {
+          "chance": 0.3,
+          "choices": [
+            { "effect": "delay", "values": { "TIME": 350, "MODE": "SHORT", "REPEAT": 20, "MIX": 15 } }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "metal",
+      "label": "Metal",
+      "slots": [
+        {
+          "choices": [
+            { "effect": "noise-gate", "values": { "DETCT": "GTRIN", "DEPTH": 70, "THRSH": 40, "DECAY": 30 } }
+          ]
+        },
+        {
+          "choices": [
+            { "effect": "distortion-one", "values": { "GAIN": 25, "TONE": 60, "VOL": 65, "COMP": "MODIFY" } }
+          ]
+        },
+        {
+          "choices": [
+            { "effect": "ms-800", "values": { "INPUT": "HI", "BASS": 60, "MID": 40, "TREBLE": 65, "PRESENC": 60, "GAIN": 25, "VOL": 65 } }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "punk",
+      "label": "Punk",
+      "slots": [
+        {
+          "choices": [
+            { "effect": "distortion-one", "values": { "GAIN": 25, "TONE": 60, "VOL": 70, "COMP": "ORIGINAL" } }
+          ]
+        },
+        {
+          "choices": [
+            { "effect": "ms-800", "values": { "INPUT": "HI", "BASS": 55, "MID": 60, "TREBLE": 60, "PRESENC": 55, "GAIN": 25, "VOL": 65 } },
+            { "effect": "fd-b-man", "values": { "INPUT": "NORMAL", "BASS": 60, "MID": 65, "TREBLE": 60, "PRESENC": 55, "GAIN": 25, "VOL": 75 } }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "funk",
+      "label": "Funk",
+      "slots": [
+        {
+          "choices": [
+            { "effect": "compressor", "values": { "SENSE": 6, "ATTCK": "FAST", "TONE": 5, "VOL": 70 } }
+          ]
+        },
+        {
+          "chance": 0.6,
+          "choices": [
+            { "effect": "auto-wah", "values": { "MODE": "UP", "SENSE": 6, "RESO": 6, "VOL": 70 } }
+          ]
+        },
+        {
+          "choices": [
+            { "effect": "fd-b-man", "values": { "INPUT": "NORMAL", "BASS": 50, "MID": 50, "TREBLE": 70, "PRESENC": 60, "GAIN": 15, "VOL": 75 } }
+          ]
+        },
+        {
+          "chance": 0.3,
+          "choices": [
+            { "effect": "chorus-one", "values": { "DEPTH": 30, "RATE": 30, "TONE": 60, "MIX": 20 } }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ambient",
+      "label": "Ambient",
+      "slots": [
+        {
+          "chance": 0.5,
+          "choices": [
+            { "effect": "compressor", "values": { "SENSE": 4, "ATTCK": "SLOW", "TONE": 5, "VOL": 70 } }
+          ]
+        },
+        {
+          "chance": 0.6,
+          "choices": [
+            { "effect": "ms-800", "values": { "INPUT": "LO", "BASS": 50, "MID": 50, "TREBLE": 55, "PRESENC": 50, "GAIN": 10, "VOL": 65 } }
+          ]
+        },
+        {
+          "choices": [
+            { "effect": "tri-chorus", "values": { "DEPTH": 50, "SPEED": 20, "TONE": 55, "MIX": 35 } }
+          ]
+        },
+        {
+          "choices": [
+            { "effect": "delay", "values": { "TIME": 500, "MODE": "SHORT", "REPEAT": 45, "MIX": 30 } }
+          ]
+        },
+        {
+          "choices": [
+            { "effect": "room-reverb", "values": { "PRE DLY": 30, "DECAY": 25, "MIX": 35, "TAIL": "ON" } }
+          ]
+        }
+      ]
+    }
+  ],
+  "playingStyles": [
+    {
+      "id": "pick",
+      "label": "Pick",
+      "adjust": {"TREBLE": 0.05, "PRESENC": 0.05}
+    },
+    {
+      "id": "fingers",
+      "label": "Fingers",
+      "adjust": {"BASS": 0.05, "TREBLE": -0.05}
+    },
+    {
+      "id": "strumming",
+      "label": "Strumming",
+      "adjust": {"MID": -0.05},
+      "add": [
+        {
+          "choices": [
+            { "effect": "compressor", "values": { "SENSE": 4, "ATTCK": "SLOW", "TONE": 5, "VOL": 70 } }
+          ]
+        }
+      ]
+    }
+  ],
+  "tones": [
+    {
+      "id": "warm",
+      "label": "Warm",
+      "adjust": {"BASS": 0.1, "TREBLE": -0.15, "TONE": -0.15, "PRESENC": -0.1}
+    },
+    {
+      "id": "bright",
+      "label": "Bright",
+      "adjust": {"TREBLE": 0.15, "TONE": 0.15, "PRESENC": 0.15}
+    },
+    {
+      "id": "dirty",
+      "label": "Dirty",
+      "adjust": {"GAIN": 0.25},
+      "add": [
+        {
+          "choices": [
+            { "effect": "zen-o-drive", "values": { "GAIN": 25, "TONE": 50, "VOICE": 50, "VOL": 70 } }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "soft",
+      "label": "Soft",
+      "adjust": {"GAIN": -0.2, "TREBLE": -0.1, "TONE": -0.1}
+    },
+    {
+      "id": "spacey",
+      "label": "Spacey",
+      "add": [
+        {
+          "choices": [
+            { "effect": "delay", "values": { "TIME": 450, "MODE": "SHORT", "REPEAT": 35, "MIX": 25 } }
+          ]
+        },
+        {
+          "choices": [
+            { "effect": "room-reverb", "values": { "PRE DLY": 30, "DECAY": 20, "MIX": 30, "TAIL": "ON" } }
+          ]
+        }
+      ]
+    }
+  ]
+}
