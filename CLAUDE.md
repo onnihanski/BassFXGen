@@ -1,0 +1,87 @@
+# B2 Four -sävygeneraattori
+
+Selainsovellus, joka generoi patch-reseptejä Zoom B2 Four -bassoefektipedaalille.
+Käyttäjä näppäilee reseptin pedaaliin käsin. Vaihe 1 ei kommunikoi pedaalin kanssa lainkaan.
+
+## Työskentelytapa
+
+- Käyttäjä opettelee Claude Codea tällä projektilla. Tee yksi pieni, toimiva askel kerrallaan
+  ja kerro lyhyesti suomeksi, mitä muutit ja miksi.
+- Kysy ennen kuin lisäät riippuvuuksia (npm-paketteja) tai build-työkaluja.
+- Käyttöliittymän tekstit ovat suomeksi. Koodi, muuttujat ja kommentit englanniksi.
+
+## Tekniikka
+
+- Pelkkä HTML + CSS + JavaScript (ES-moduulit), ei frameworkia eikä build-vaihetta.
+- Paikallinen palvelin: `python -m http.server 8000` → http://localhost:8000
+  (ES-moduulit eivät toimi file://-osoitteesta.)
+- Kehitysselain: Firefox (Windows).
+- Testit: Noden sisäänrakennettu testiajuri (`node --test`) generaattorin logiikalle.
+
+## Rakenne
+
+```
+index.html
+css/style.css
+js/main.js          käyttöliittymä
+js/generator.js     generointilogiikka (puhdas, ei DOM:ia → testattava)
+js/rules.js         ketjun järjestys- ja rajoitussäännöt
+data/effects.json   pedaalin efektit ja parametrit
+data/styles.json    tyylipohjat (genre, soittotyyli, sointi)
+docs/               Zoomin viralliset PDF:t (Effects List, Operation Manual)
+tests/
+```
+
+## Data: effects.json
+
+- Lähde on AINOA: Zoomin "B2 FOUR Effects List" -PDF kansiossa `docs/`.
+  Älä keksi efektien nimiä, parametreja tai arvoalueita. Jos jokin on epäselvä, kysy käyttäjältä.
+- Jokaisella efektillä: `id`, `name` (kuten pedaalin näytöllä), `category`
+  (esim. DYNAMICS, FILTER, DRIVE, AMP, PREAMP, MOD, SFX, DELAY, REVERB – käytä PDF:n luokkia),
+  `params`: lista `{ name, min, max, default }`.
+- Tee data ensin pienelle osajoukolle (~10 efektiä), testaa, ja laajenna sitten.
+
+## Pedaalin rajoitukset (säännöt)
+
+- Patchissa enintään 5 efektiä.
+- Enintään yksi AMP-efekti (vahvistinmalli); preamp-mallien määrä tarkistetaan manuaalista.
+- Järjestys oletuksena: dynamiikka/viritys → suodin → särö → preamp/amp → modulaatio → delay → reverb.
+  Sääntö saa poiketa tästä vain, jos tyylipohja sanoo niin.
+- Jos käyttäjä ilmoittaa, ettei pedaali hyväksynyt yhdistelmää, lisää siitä sääntö `rules.js`:ään.
+
+## Toiminnot (vaihe 1)
+
+1. **Tyylipohja (tila A):** pudotusvalikot
+   - Genre (esim. funk, rock, metal, soul/Motown, jazz, reggae, pop, punk)
+   - Soittotyyli (sormet, plektra, slap)
+   - Sointi (lämmin, kirkas, likainen, pehmeä, tyhjä = ei valintaa)
+   Generaattori valitsee `styles.json`-pohjasta ketjun ja arvot, joihin lisätään pieni
+   satunnaisvaihtelu, jotta samoilla valinnoilla saa useita versioita.
+2. **Arvonta (tila B):** täysin satunnainen, mutta sääntöjen mukainen ketju.
+   Valinnaisesti lukitaan yksittäisiä paikkoja ("pidä tämä efekti, arvo muut uudelleen").
+3. **Reseptikortti:** paikat 1–5, efektin nimi, luokka ja jokaisen nupin arvo.
+   Painike "Kopioi tekstinä".
+4. **Suosikit:** tallennus localStorageen (kääri try/catchiin), nimeäminen ja poisto.
+5. **Tuonti/vienti:** suosikit JSON-tiedostona.
+
+## Testattavat asiat
+
+- Ketjussa ei koskaan yli 5 efektiä eikä yli yhtä AMP-efektiä.
+- Kaikki parametriarvot ovat effects.json:n min–max-alueella.
+- Järjestys noudattaa sääntöjä.
+- Sama siemenluku (seed) tuottaa saman reseptin (käytä siemennettävää satunnaislukugeneraattoria).
+
+## EI tässä vaiheessa
+
+- Ei MIDI-yhteyttä pedaaliin, ei SysEx-viestejä.
+- Ei efektitiedostojen (ZD2) tai laiteohjelmiston käsittelyä.
+- Ei vapaan tekstin syötettä eikä tekoäly-API:a.
+
+## Muistiinpanot vaiheeseen 2 (myöhemmin)
+
+- Suora lähetys pedaaliin Web MIDI API:lla (`navigator.requestMIDIAccess({ sysex: true })`).
+- Firefox vaatii Web MIDI:lle sivustokohtaisen lupalisäosan; localhostissa sitä ei pitäisi tarvita.
+- B2 Fourin SysEx-protokollaa ei ole virallisesti dokumentoitu. Lähtökohdat:
+  github.com/mungewell/zoom-zt2 (issue #64) ja github.com/thammer/zoom-explorer.
+- Tunnista laite ensin Identity Request -viestillä `F0 7E 7F 06 01 F7`.
+- Varmuuskopioi kaikki patchit ennen kirjoittamista ja kirjoita vain tyhjään paikkaan.
