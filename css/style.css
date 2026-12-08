@@ -910,3 +910,7 @@ body.app {
 .rate #like[aria-pressed="true"] svg { fill: currentColor; }
 .rate #dislike[aria-pressed="true"] { color: #9aa4b5; border-color: #9aa4b5; }
 .rate #dislike[aria-pressed="true"] svg { fill: currentColor; }
+
+/* Room for a full 10-digit seed in the sidebar: no spin buttons. */
+.app .seed-form input { padding-inline: 10px; font-variant-numeric: tabular-nums; -moz-appearance: textfield; appearance: textfield; }
+.app .seed-form input::-webkit-inner-spin-button, .app .seed-form input::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
