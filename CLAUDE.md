@@ -8,6 +8,8 @@ Käyttäjä näppäilee reseptin pedaaliin käsin. Vaihe 1 ei kommunikoi pedaali
 - Käyttäjä opettelee Claude Codea tällä projektilla. Tee yksi pieni, toimiva askel kerrallaan
   ja kerro lyhyesti englanniksi, mitä muutit ja miksi.
 - Claude Coden työskentelykieli (vastaukset, selitykset, commit-viestit) on englanti.
+- Edistymistä seurataan GitHub-issueissa (milestonet "Phase 1" ja "Phase 2").
+  Viittaa issueen commit-viestissä ("Closes #N"), ja tee uusi issue, jos työhön tulee uusi askel.
 - Kysy ennen kuin lisäät riippuvuuksia (npm-paketteja) tai build-työkaluja.
 - Käyttöliittymän tekstit ovat suomeksi. Koodi, muuttujat ja kommentit englanniksi.
 
