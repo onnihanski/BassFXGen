@@ -6,7 +6,8 @@ Käyttäjä näppäilee reseptin pedaaliin käsin. Vaihe 1 ei kommunikoi pedaali
 ## Työskentelytapa
 
 - Käyttäjä opettelee Claude Codea tällä projektilla. Tee yksi pieni, toimiva askel kerrallaan
-  ja kerro lyhyesti suomeksi, mitä muutit ja miksi.
+  ja kerro lyhyesti englanniksi, mitä muutit ja miksi.
+- Claude Coden työskentelykieli (vastaukset, selitykset, commit-viestit) on englanti.
 - Kysy ennen kuin lisäät riippuvuuksia (npm-paketteja) tai build-työkaluja.
 - Käyttöliittymän tekstit ovat suomeksi. Koodi, muuttujat ja kommentit englanniksi.
 
