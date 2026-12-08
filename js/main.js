@@ -8,8 +8,10 @@ import {
   favouriteToRecipe, loadFavourites, saveFavourites,
   exportFavourites, parseFavouritesFile, checkFavourites, mergeFavourites, MAX_SEED,
 } from './favourites.js';
+import { rateRecipe, ratingOf, effectWeights, loadRatings, saveRatings } from './ratings.js';
 
 const PEDAL_KEY = 'b2four.includePedal';
+const USE_RATINGS_KEY = 'b2four.useRatings';
 
 const els = {
   roll: document.getElementById('roll'),
@@ -34,6 +36,11 @@ const els = {
   exportFav: document.getElementById('export-fav'),
   importFav: document.getElementById('import-fav'),
   importFile: document.getElementById('import-file'),
+  like: document.getElementById('like'),
+  dislike: document.getElementById('dislike'),
+  useRatings: document.getElementById('use-ratings'),
+  ratingsCount: document.getElementById('ratings-count'),
+  resetRatings: document.getElementById('reset-ratings'),
 };
 
 let effects = [];
@@ -43,6 +50,8 @@ let currentRecipe = null;
 let favourites = [];
 let renamingId = null;      // favourite whose name is being edited
 let confirmDeleteId = null; // favourite whose "Delete" was clicked once
+let ratings = [];
+let confirmReset = false;    // "Reset ratings" was clicked once
 
 // 'style' = mode A (style template), 'random' = mode B (random).
 function currentMode() {
@@ -110,26 +119,28 @@ function render(recipe) {
   els.slots.replaceChildren(...items);
 
   const lockedCount = recipe.slots.filter((s) => s.locked).length;
-  const parts = [recipe.style?.label, `seed ${recipe.seed}`, lockedCount ? `${lockedCount} locked` : ''];
+  const parts = [recipe.style?.label, `seed ${recipe.seed}`, lockedCount ? `${lockedCount} locked` : '', recipe.biased ? 'leaned to ratings' : ''];
   els.recipeSeed.textContent = parts.filter(Boolean).join(', ');
   updateRollLabel();
+  renderRating();
   els.copy.disabled = false;
   els.saveFav.disabled = false;
 }
 
-// The expression pedal choice is remembered between visits. localStorage can
-// throw (e.g. blocked storage), and then the choice just isn't remembered.
-function loadIncludePedal() {
+// Checkbox choices are remembered between visits. localStorage can throw
+// (e.g. blocked storage), and then the choice just isn't remembered.
+function loadFlag(key, fallback) {
   try {
-    return localStorage.getItem(PEDAL_KEY) === 'true';
+    const value = localStorage.getItem(key);
+    return value === null ? fallback : value === 'true';
   } catch {
-    return false;
+    return fallback;
   }
 }
 
-function saveIncludePedal(value) {
+function saveFlag(key, value) {
   try {
-    localStorage.setItem(PEDAL_KEY, String(value));
+    localStorage.setItem(key, String(value));
   } catch {
     // Not saved; the checkbox still works for this visit.
   }
@@ -147,11 +158,19 @@ function styleChoice() {
   return { genre: els.genre.value, playingStyle: els.playingStyle.value, tone: els.tone.value };
 }
 
+// Weights from ratings, or undefined when the bias is off or nothing is rated
+// (then the generator works exactly as without ratings).
+function currentWeights() {
+  return els.useRatings.checked && ratings.length ? effectWeights(ratings, effects) : undefined;
+}
+
 // Makes a recipe in the current mode. In mode B, locked slots are kept.
 function show(seed) {
+  const weights = currentWeights();
   currentRecipe = currentMode() === 'style'
-    ? generateFromStyle(effects, styles, seed, styleChoice())
-    : generateRandom(effects, seed, { locked: lockedSlots(), includePedal: els.includePedal.checked });
+    ? generateFromStyle(effects, styles, seed, styleChoice(), { weights })
+    : generateRandom(effects, seed, { locked: lockedSlots(), includePedal: els.includePedal.checked, weights });
+  if (weights) currentRecipe.biased = true;
   render(currentRecipe);
   els.seedInput.value = String(seed);
   els.status.textContent = '';
@@ -206,6 +225,75 @@ async function loadJson(path) {
   const response = await fetch(path);
   if (!response.ok) throw new Error(`${path}: HTTP ${response.status}`);
   return response.json();
+}
+
+// --- Ratings ---
+
+function renderRating() {
+  const value = currentRecipe ? ratingOf(ratings, currentRecipe) : 0;
+  els.like.setAttribute('aria-pressed', String(value === 1));
+  els.dislike.setAttribute('aria-pressed', String(value === -1));
+  els.like.disabled = els.dislike.disabled = !currentRecipe;
+}
+
+function renderRatingsBar() {
+  const likes = ratings.filter((r) => r.value === 1).length;
+  els.ratingsCount.textContent = ratings.length
+    ? `${likes} liked, ${ratings.length - likes} disliked`
+    : 'No ratings yet';
+  els.resetRatings.disabled = ratings.length === 0;
+  els.resetRatings.textContent = confirmReset ? 'Confirm reset' : 'Reset ratings';
+  els.resetRatings.classList.toggle('danger', confirmReset);
+}
+
+function commitRatings(list, message) {
+  ratings = list;
+  const ok = storage() !== null && saveRatings(storage(), ratings);
+  renderRating();
+  renderRatingsBar();
+  els.status.textContent = ok
+    ? message
+    : 'Could not save ratings in the browser (localStorage is not available). They are lost when the page is closed.';
+}
+
+// Clicking the pressed button again takes the rating away.
+function rate(value) {
+  if (!currentRecipe) return;
+  const next = ratingOf(ratings, currentRecipe) === value ? 0 : value;
+  confirmReset = false;
+  const message = next === 1 ? 'Liked. Future rolls lean toward these effects.'
+    : next === -1 ? 'Disliked. Future rolls use these effects less.'
+    : 'Rating removed.';
+  commitRatings(rateRecipe(ratings, currentRecipe, next), message);
+}
+
+function resetRatings() {
+  if (!confirmReset) {
+    confirmReset = true;
+    renderRatingsBar();
+    return;
+  }
+  confirmReset = false;
+  commitRatings([], 'All ratings deleted.');
+}
+
+function initRatings() {
+  const store = storage();
+  const { ratings: loaded, ok } = store ? loadRatings(store) : { ratings: [], ok: false };
+  ratings = loaded;
+  if (!ok) els.status.textContent = 'Could not read saved ratings from the browser.';
+  els.useRatings.checked = loadFlag(USE_RATINGS_KEY, true);
+  els.useRatings.addEventListener('change', () => saveFlag(USE_RATINGS_KEY, els.useRatings.checked));
+  els.like.addEventListener('click', () => rate(1));
+  els.dislike.addEventListener('click', () => rate(-1));
+  els.resetRatings.addEventListener('click', resetRatings);
+  els.resetRatings.addEventListener('blur', () => {
+    if (confirmReset) {
+      confirmReset = false;
+      renderRatingsBar();
+    }
+  });
+  renderRatingsBar();
 }
 
 // --- Favourites ---
@@ -399,8 +487,10 @@ async function init() {
   effectsById = new Map(effects.map((e) => [e.id, e]));
   initFavourites();
 
-  els.includePedal.checked = loadIncludePedal();
-  els.includePedal.addEventListener('change', () => saveIncludePedal(els.includePedal.checked));
+  initRatings();
+
+  els.includePedal.checked = loadFlag(PEDAL_KEY, false);
+  els.includePedal.addEventListener('change', () => saveFlag(PEDAL_KEY, els.includePedal.checked));
 
   els.roll.addEventListener('click', () => show(randomSeed()));
   els.copy.addEventListener('click', copyRecipe);
