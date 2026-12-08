@@ -19,7 +19,7 @@ const els = {
 };
 
 let connection = null;
-let midiMap = null;
+const midiMaps = new Map(); // midiPath -> effects
 let busy = false;
 const logLines = [];
 
@@ -60,13 +60,13 @@ async function onConnect(getRecipe) {
   updateButtons(getRecipe);
 }
 
-async function loadMidiMap() {
-  if (!midiMap) {
-    const response = await fetch('data/zoom-b2four-midi.json');
-    if (!response.ok) throw new Error(`data/zoom-b2four-midi.json: HTTP ${response.status}`);
-    midiMap = (await response.json()).effects;
+async function loadMidiMap(path) {
+  if (!midiMaps.has(path)) {
+    const response = await fetch(path);
+    if (!response.ok) throw new Error(`${path}: HTTP ${response.status}`);
+    midiMaps.set(path, (await response.json()).effects);
   }
-  return midiMap;
+  return midiMaps.get(path);
 }
 
 // The name and level fields: { name?, level? } (empty = keep), or { error }.
@@ -90,11 +90,15 @@ function nameAndLevel(pedal) {
   return result;
 }
 
-async function onSend(getRecipe, effectsById) {
+async function onSend(getRecipe, effectsById, profile) {
   const recipe = getRecipe();
   if (!recipe || !connection?.pedal) return;
-  if (connection.pedal.name !== 'B2 FOUR') {
-    els.status.textContent = `Sending is only made for the B2 FOUR so far, not the ${connection.pedal.name}.`;
+  if (!profile.midiPath) {
+    els.status.textContent = `Sending to the ${profile.name} is not possible yet. It works for the B2 Four.`;
+    return;
+  }
+  if (connection.pedal.name !== profile.midiName) {
+    els.status.textContent = `The recipe is for the ${profile.name}, but the connected pedal is a ${connection.pedal.name}.`;
     return;
   }
   const extras = nameAndLevel(connection.pedal);
@@ -105,7 +109,7 @@ async function onSend(getRecipe, effectsById) {
   busy = true;
   updateButtons(getRecipe);
   try {
-    const map = await loadMidiMap();
+    const map = await loadMidiMap(profile.midiPath);
     const messages = recipeToMessages(recipe, effectsById, map, connection.pedal.deviceId, extras);
     log('info', null, `Sending recipe (seed ${recipe.seed}), ${messages.length} messages`);
     const result = await sendMessages(connection, messages, (done, total) => {
@@ -136,14 +140,15 @@ async function copyLog() {
   }
 }
 
-// getRecipe(): the recipe on the card now (or null). Call refresh() when it changes.
-export function initPedal(getRecipe, effectsById) {
+// getRecipe(): the recipe on the card now (or null); effectsById(): its effects;
+// getProfile(): the selected pedal profile (pedals.js). Call refresh() when they change.
+export function initPedal(getRecipe, effectsById, getProfile) {
   if (!midiSupported()) {
     els.connect.disabled = true;
     els.status.textContent = 'This browser has no Web MIDI, so the pedal cannot be reached from here.';
   }
   els.connect.addEventListener('click', () => onConnect(getRecipe));
-  els.send.addEventListener('click', () => onSend(getRecipe, effectsById()));
+  els.send.addEventListener('click', () => onSend(getRecipe, effectsById(), getProfile()));
   els.confirm.addEventListener('change', () => updateButtons(getRecipe));
   els.copyLog.addEventListener('click', copyLog);
   updateButtons(getRecipe);

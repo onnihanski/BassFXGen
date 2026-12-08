@@ -79,6 +79,8 @@ button.primary {
 .mode-switch legend { float: left; margin-right: 4px; color: var(--muted); }
 .mode-switch label { display: flex; align-items: center; gap: 6px; cursor: pointer; }
 .mode-switch input { accent-color: var(--accent); }
+.mode-switch label:has(input:disabled) { opacity: 0.5; cursor: default; }
+.mode-switch .note { color: var(--muted); font-size: 0.9em; }
 
 .style-controls {
   display: flex;
@@ -103,7 +105,12 @@ button.primary {
   gap: 12px;
   margin-bottom: 12px;
 }
-.recipe-head button { margin-left: auto; }
+.rate { display: flex; gap: 6px; margin-left: auto; }
+.rate button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); font-weight: 600; }
+.ratings-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.muted { color: var(--muted); }
+button.small { font-size: 0.85rem; padding: 6px 12px; }
+button.small.danger { border-color: var(--accent); color: var(--accent); font-weight: 600; }
 .seed-tag { color: var(--muted); font-variant-numeric: tabular-nums; }
 
 .slots {
@@ -224,3 +231,9 @@ button.primary {
   max-height: 16em; overflow: auto; font-size: 0.8rem; line-height: 1.4;
   padding: 8px; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; white-space: pre-wrap;
 }
+.addons { flex-basis: 100%; }
+.addons summary { cursor: pointer; color: var(--muted); }
+.addons .note { color: var(--muted); font-size: 0.9em; margin: 8px 0; }
+.addon-list { display: flex; flex-wrap: wrap; gap: 6px 20px; }
+.pedal-select { display: flex; align-items: center; gap: 8px; margin: 0 0 16px; color: var(--muted); }
+.pedal-select select { color: var(--text); }
