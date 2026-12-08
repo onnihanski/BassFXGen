@@ -3,6 +3,8 @@
 import { generateRandom, generateFromStyle, formatValue, recipeToText } from './generator.js';
 import { randomSeed } from './random.js';
 import { PEDALS, DEFAULT_PEDAL } from './pedals.js';
+import { lookFor } from './pedal.js';
+import { renderPedal, markRowEnds } from './pedal-view.js';
 import {
   makeFavourite, addFavourite, renameFavourite, removeFavourite,
   favouriteToRecipe, loadFavourites, saveFavourites,
@@ -57,6 +59,7 @@ let effects = [];
 let effectsById = new Map();
 let styles = null;      // style templates of the current pedal, null if it has none
 const dataCache = new Map(); // pedal id -> { effects, styles }
+let looks = { shapes: {}, looks: {} }; // how each effect is drawn (data/looks.json)
 let currentRecipe = null;
 let favourites = [];
 let renamingId = null;      // favourite whose name is being edited
@@ -77,32 +80,13 @@ function el(tag, className, text) {
   return node;
 }
 
+// One effect, drawn as its own pedal (js/pedal-view.js, looks from looks.json).
 function renderSlot(slot, index) {
-  const li = el('li', slot.locked ? 'slot locked' : 'slot');
-  li.append(el('span', 'slot-no', String(index + 1)));
-
-  const title = el('div', 'slot-title');
-  title.append(el('span', 'slot-name', slot.name), el('span', 'slot-category', slot.category));
-  li.append(title);
-
-  // Locking is part of mode B only.
-  if (currentMode() === 'random') {
-    const lock = el('button', 'lock', slot.locked ? 'Locked' : 'Lock');
-    lock.type = 'button';
-    lock.setAttribute('aria-pressed', String(slot.locked));
-    lock.setAttribute('aria-label', `${slot.locked ? 'Unlock' : 'Lock'} ${slot.name}`);
-    lock.addEventListener('click', () => toggleLock(index));
-    li.append(lock);
-  }
-
-  const knobs = el('dl', 'knobs');
-  for (const param of effectsById.get(slot.effectId).params) {
-    const knob = el('div', 'knob');
-    knob.append(el('dt', '', param.name), el('dd', '', formatValue(param, slot.values[param.name])));
-    knobs.append(knob);
-  }
-  li.append(knobs);
-  return li;
+  return renderPedal(slot, effectsById.get(slot.effectId), lookFor(slot.effectId, looks), {
+    number: index + 1,
+    lockable: currentMode() === 'random',
+    onLock: () => toggleLock(index),
+  });
 }
 
 function lockedSlots() {
@@ -118,8 +102,8 @@ function toggleLock(index) {
 }
 
 function renderEmptySlot(index) {
-  const li = el('li', 'slot empty');
-  li.append(el('span', 'slot-no', String(index + 1)), el('span', '', 'Empty slot'));
+  const li = el('li', 'pedal empty');
+  li.append(el('span', 'slot-no', String(index + 1)), el('span', 'empty-text', 'Empty slot'));
   return li;
 }
 
@@ -132,6 +116,7 @@ function render(recipe) {
     items.push(recipe.slots[i] ? renderSlot(recipe.slots[i], i) : renderEmptySlot(i));
   }
   els.slots.replaceChildren(...items);
+  markRowEnds(els.slots);
 
   const lockedCount = recipe.slots.filter((s) => s.locked).length;
   const parts = [recipe.style?.label, `seed ${recipe.seed}`, lockedCount ? `${lockedCount} locked` : '', recipe.biased ? 'leaned to ratings' : ''];
@@ -624,7 +609,16 @@ async function onPedalChange(event) {
   }
 }
 
+// Rows of pedals change when the window is resized, and with them the cables.
+new ResizeObserver(() => markRowEnds(els.slots)).observe(els.slots);
+
 async function init() {
+  // Pedal looks are only decoration: without them every effect gets a plain fallback look.
+  try {
+    looks = await loadJson('data/looks.json');
+  } catch {
+    // keep the empty looks
+  }
   initFavourites();
   // Falls back to the B2 Four if the remembered pedal's data can't be loaded.
   const first = loadSelectedPedal();

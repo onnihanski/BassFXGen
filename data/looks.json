@@ -1,0 +1,1349 @@
+{
+  "notes": [
+    "How each effect is drawn on the pedalboard. These are design choices, not data from the Zoom PDF.",
+    "shape: the enclosure (see shapes). body: CSS background. ink: text colour on the body.",
+    "knob: knob cap style. font: lettering style. plate: name plate colour (optional). frame: tolex colour around an amp head (optional).",
+    "finish: surface texture over the body. decal: how the name is printed (panel, stripe, outline, badge or script).",
+    "art: optional artwork printed on the body (see arts), in the accent colour.",
+    "illustration: optional signature drawing on the body (js/pedal-art.js), in illustrationColour, else the accent colour or ink."
+  ],
+  "shapes": {
+    "mini": {
+      "width": 150,
+      "columns": 2
+    },
+    "stomp": {
+      "width": 176,
+      "columns": 2
+    },
+    "round": {
+      "width": 190,
+      "columns": 2
+    },
+    "big": {
+      "width": 214,
+      "columns": 2
+    },
+    "twin": {
+      "width": 230,
+      "columns": 3
+    },
+    "wide": {
+      "width": 268,
+      "columns": 4
+    },
+    "rack": {
+      "width": 300,
+      "columns": 4
+    },
+    "eq": {
+      "width": 360,
+      "columns": 8
+    },
+    "synth": {
+      "width": 290,
+      "columns": 4
+    },
+    "tape": {
+      "width": 240,
+      "columns": 2
+    },
+    "treadle": {
+      "width": 200,
+      "columns": 2
+    },
+    "head": {
+      "width": 350,
+      "columns": 4
+    }
+  },
+  "knobs": [
+    "black",
+    "cream",
+    "chrome",
+    "red",
+    "white",
+    "gold",
+    "amber",
+    "slider"
+  ],
+  "finishes": [
+    "gloss",
+    "matte",
+    "hammer",
+    "sparkle",
+    "brushed",
+    "relic",
+    "anodized",
+    "crinkle"
+  ],
+  "decals": [
+    "panel",
+    "stripe",
+    "outline",
+    "badge",
+    "script"
+  ],
+  "arts": [
+    "flames",
+    "bolt",
+    "star",
+    "swirl",
+    "halftone",
+    "sunburst",
+    "pinstripe",
+    "racing",
+    "checker",
+    "rings",
+    "synthwave",
+    "waves",
+    "diagonal"
+  ],
+  "fonts": [
+    "condensed",
+    "block",
+    "script",
+    "serif",
+    "mono",
+    "rounded",
+    "tall",
+    "stencil"
+  ],
+  "looks": {
+    "dynamic-compressor": {
+      "shape": "stomp",
+      "body": "#2f6db5",
+      "ink": "#ffffff",
+      "knob": "black",
+      "font": "condensed",
+      "finish": "gloss",
+      "decal": "panel",
+      "art": "racing",
+      "accent": "#ffffff"
+    },
+    "black-optical-compressor": {
+      "shape": "stomp",
+      "body": "linear-gradient(160deg, #2b2b2b, #111111)",
+      "ink": "#e9e4d6",
+      "knob": "chrome",
+      "font": "tall",
+      "finish": "matte",
+      "decal": "outline",
+      "plate": "#e9e4d6"
+    },
+    "optical-compressor": {
+      "shape": "stomp",
+      "body": "linear-gradient(160deg, #f6f2e6, #ddd4bd)",
+      "ink": "#1c1f1d",
+      "knob": "chrome",
+      "font": "tall",
+      "finish": "gloss",
+      "decal": "badge",
+      "plate": "#1c1f1d"
+    },
+    "dual-compressor": {
+      "shape": "twin",
+      "body": "linear-gradient(90deg, #2d5f8a 50%, #24506f 50%)",
+      "ink": "#ffffff",
+      "knob": "white",
+      "font": "condensed",
+      "finish": "anodized",
+      "decal": "stripe"
+    },
+    "multiband-compressor": {
+      "shape": "twin",
+      "body": "#3a3f46",
+      "ink": "#9fe3ff",
+      "knob": "black",
+      "font": "mono",
+      "finish": "brushed",
+      "decal": "outline",
+      "plate": "#9fe3ff"
+    },
+    "glam-compressor": {
+      "shape": "stomp",
+      "body": "linear-gradient(135deg, #f7b6d2, #c77dff)",
+      "ink": "#2a0f35",
+      "knob": "white",
+      "font": "script",
+      "finish": "sparkle",
+      "decal": "script",
+      "art": "star",
+      "accent": "#ffffff",
+      "illustration": "diamond"
+    },
+    "160-compressor": {
+      "shape": "rack",
+      "body": "linear-gradient(#c9ccce, #9da2a6)",
+      "ink": "#1c1f1d",
+      "knob": "black",
+      "font": "condensed",
+      "finish": "brushed",
+      "decal": "panel",
+      "plate": "#1c1f1d"
+    },
+    "1176-limiter": {
+      "shape": "rack",
+      "body": "linear-gradient(#2a2a2a, #161616)",
+      "ink": "#f0f0f0",
+      "knob": "chrome",
+      "font": "serif",
+      "finish": "crinkle",
+      "decal": "badge",
+      "plate": "#5e6b75"
+    },
+    "zoom-noise-reduction": {
+      "shape": "mini",
+      "body": "#d9dde1",
+      "ink": "#1c1f1d",
+      "knob": "black",
+      "font": "tall",
+      "finish": "matte",
+      "decal": "stripe"
+    },
+    "slow-attack": {
+      "shape": "stomp",
+      "body": "linear-gradient(180deg, #8ec5e8, #e6f3fb)",
+      "ink": "#123048",
+      "knob": "white",
+      "font": "script",
+      "finish": "gloss",
+      "decal": "script",
+      "illustration": "snail"
+    },
+    "bass-auto-wah": {
+      "shape": "stomp",
+      "body": "#e0a92a",
+      "ink": "#1c1f1d",
+      "knob": "cream",
+      "font": "block",
+      "finish": "hammer",
+      "decal": "stripe",
+      "art": "halftone",
+      "accent": "#1c1f1d"
+    },
+    "envelope-filter": {
+      "shape": "stomp",
+      "body": "radial-gradient(circle at 30% 20%, #b77be0, #5a2a86 70%)",
+      "ink": "#ffffff",
+      "knob": "cream",
+      "font": "script",
+      "finish": "sparkle",
+      "decal": "script",
+      "art": "swirl",
+      "accent": "#f7b2ff"
+    },
+    "auto-filter": {
+      "shape": "stomp",
+      "body": "#ff8a3d",
+      "ink": "#1c1f1d",
+      "knob": "black",
+      "font": "rounded",
+      "finish": "gloss",
+      "decal": "badge",
+      "art": "sunburst",
+      "accent": "#ffffff"
+    },
+    "z-tron-filter": {
+      "shape": "stomp",
+      "body": "linear-gradient(160deg, #1a1a1a, #3d3d3d)",
+      "ink": "#ffd23f",
+      "knob": "gold",
+      "font": "block",
+      "finish": "crinkle",
+      "decal": "outline",
+      "art": "halftone",
+      "accent": "#ffd23f",
+      "plate": "#ffd23f"
+    },
+    "bass-cry-filter": {
+      "shape": "stomp",
+      "body": "#b3123b",
+      "ink": "#ffffff",
+      "knob": "black",
+      "font": "script",
+      "finish": "gloss",
+      "decal": "script",
+      "art": "flames",
+      "accent": "#ffd1dc",
+      "illustration": "tear"
+    },
+    "envelope-generator-filter": {
+      "shape": "twin",
+      "body": "linear-gradient(135deg, #1f6f6b, #0f3e3c)",
+      "ink": "#d7fff8",
+      "knob": "white",
+      "font": "mono",
+      "finish": "anodized",
+      "decal": "outline"
+    },
+    "sequence-filter": {
+      "shape": "stomp",
+      "body": "repeating-linear-gradient(90deg, #2c2c54 0 18px, #3d3d75 18px 36px)",
+      "ink": "#7cf0c4",
+      "knob": "black",
+      "font": "mono",
+      "finish": "matte",
+      "decal": "panel",
+      "illustration": "tower"
+    },
+    "bass-graphic-eq": {
+      "shape": "eq",
+      "body": "#e7e7e2",
+      "ink": "#1c1f1d",
+      "knob": "slider",
+      "font": "condensed",
+      "finish": "brushed",
+      "decal": "stripe",
+      "plate": "#1c1f1d"
+    },
+    "stereo-bass-graphic-eq": {
+      "shape": "eq",
+      "body": "#2b2f36",
+      "ink": "#e7e7e2",
+      "knob": "slider",
+      "font": "condensed",
+      "finish": "anodized",
+      "decal": "stripe",
+      "plate": "#6b7480"
+    },
+    "bass-parametric-eq": {
+      "shape": "stomp",
+      "body": "#5d6d7e",
+      "ink": "#ffffff",
+      "knob": "white",
+      "font": "tall",
+      "finish": "brushed",
+      "decal": "panel"
+    },
+    "low-eq": {
+      "shape": "mini",
+      "body": "#7a4b2a",
+      "ink": "#ffe8cc",
+      "knob": "cream",
+      "font": "condensed",
+      "finish": "relic",
+      "decal": "badge"
+    },
+    "high-eq": {
+      "shape": "mini",
+      "body": "#f2e3a0",
+      "ink": "#3a2f00",
+      "knob": "black",
+      "font": "condensed",
+      "finish": "gloss",
+      "decal": "badge"
+    },
+    "splitter": {
+      "shape": "mini",
+      "body": "#4f5b66",
+      "ink": "#ffffff",
+      "knob": "red",
+      "font": "tall",
+      "finish": "hammer",
+      "decal": "panel"
+    },
+    "exciter": {
+      "shape": "stomp",
+      "body": "linear-gradient(135deg, #ffe259, #ffa751)",
+      "ink": "#3b1c00",
+      "knob": "black",
+      "font": "block",
+      "finish": "sparkle",
+      "decal": "stripe",
+      "art": "sunburst",
+      "accent": "#ffffff",
+      "illustration": "atom"
+    },
+    "ep-drive": {
+      "shape": "mini",
+      "body": "#9b2d2d",
+      "ink": "#f6e6c8",
+      "knob": "cream",
+      "font": "serif",
+      "finish": "relic",
+      "decal": "script",
+      "art": "pinstripe",
+      "accent": "#f6e6c8"
+    },
+    "rc-drive": {
+      "shape": "stomp",
+      "body": "#d6d0c4",
+      "ink": "#1c1f1d",
+      "knob": "black",
+      "font": "condensed",
+      "finish": "matte",
+      "decal": "badge",
+      "plate": "#c0392b"
+    },
+    "bass-ts-drive": {
+      "shape": "stomp",
+      "body": "#3fb56f",
+      "ink": "#0b2a17",
+      "knob": "black",
+      "font": "tall",
+      "finish": "gloss",
+      "decal": "stripe",
+      "art": "racing",
+      "accent": "#0b2a17"
+    },
+    "bass-over-drive": {
+      "shape": "stomp",
+      "body": "#efc417",
+      "ink": "#1c1f1d",
+      "knob": "black",
+      "font": "block",
+      "finish": "gloss",
+      "decal": "panel",
+      "art": "bolt",
+      "accent": "#1c1f1d",
+      "plate": "#1c1f1d"
+    },
+    "blueberry-drive": {
+      "shape": "stomp",
+      "body": "radial-gradient(circle at 30% 30%, #5b6fd6, #2a2f7a 75%)",
+      "ink": "#ffffff",
+      "knob": "cream",
+      "font": "rounded",
+      "finish": "sparkle",
+      "decal": "badge",
+      "art": "halftone",
+      "accent": "#9fb3ff",
+      "illustration": "blueberry",
+      "illustrationColour": "#141e5c"
+    },
+    "dark-overdrive": {
+      "shape": "stomp",
+      "body": "#1e1e24",
+      "ink": "#b9a7ff",
+      "knob": "black",
+      "font": "serif",
+      "finish": "matte",
+      "decal": "script",
+      "illustration": "bat"
+    },
+    "squeak-distortion": {
+      "shape": "mini",
+      "body": "#ff5fa2",
+      "ink": "#2a0016",
+      "knob": "white",
+      "font": "rounded",
+      "finish": "gloss",
+      "decal": "badge",
+      "art": "checker",
+      "accent": "#ffffff",
+      "illustration": "mouse"
+    },
+    "voodoo-b-distortion": {
+      "shape": "stomp",
+      "body": "#3c1f4a",
+      "ink": "#f2c14e",
+      "knob": "gold",
+      "font": "script",
+      "finish": "sparkle",
+      "decal": "script",
+      "art": "rings",
+      "accent": "#f2c14e",
+      "illustration": "tiki"
+    },
+    "bass-octave-fuzz": {
+      "shape": "stomp",
+      "body": "linear-gradient(180deg, #c0c4c8, #8f959a)",
+      "ink": "#1c1f1d",
+      "knob": "black",
+      "font": "block",
+      "finish": "hammer",
+      "decal": "outline"
+    },
+    "new-york-muff-fuzz": {
+      "shape": "big",
+      "body": "#e9e6df",
+      "ink": "#b0121b",
+      "knob": "black",
+      "font": "serif",
+      "finish": "relic",
+      "decal": "stripe",
+      "art": "rings",
+      "accent": "#b0121b",
+      "plate": "#b0121b",
+      "illustration": "skyline"
+    },
+    "bass-fuzz-smile": {
+      "shape": "round",
+      "body": "#d8342c",
+      "ink": "#ffffff",
+      "knob": "black",
+      "font": "rounded",
+      "finish": "hammer",
+      "decal": "badge",
+      "art": "sunburst",
+      "accent": "#ffb3a6",
+      "illustration": "smiley",
+      "illustrationColour": "#ffd23f"
+    },
+    "bass-metal-drive": {
+      "shape": "stomp",
+      "body": "repeating-radial-gradient(circle at 40% 40%, #2a2a2a 0 3px, #202020 3px 6px)",
+      "ink": "#ff6a2a",
+      "knob": "black",
+      "font": "stencil",
+      "finish": "crinkle",
+      "decal": "stripe",
+      "art": "flames",
+      "accent": "#ff6a2a",
+      "plate": "#ff6a2a",
+      "illustration": "skull"
+    },
+    "ts-boost-drive": {
+      "shape": "wide",
+      "body": "linear-gradient(90deg, #2e9e5b 50%, #1d5f9e 50%)",
+      "ink": "#ffffff",
+      "knob": "cream",
+      "font": "tall",
+      "finish": "gloss",
+      "decal": "panel"
+    },
+    "bass-driver-preamp": {
+      "shape": "wide",
+      "body": "repeating-linear-gradient(90deg, #c9ccce 0 2px, #b8bbbe 2px 4px)",
+      "ink": "#1c1f1d",
+      "knob": "black",
+      "font": "tall",
+      "finish": "brushed",
+      "decal": "outline"
+    },
+    "di-plus-preamp": {
+      "shape": "wide",
+      "body": "#1f2a44",
+      "ink": "#e8edf7",
+      "knob": "chrome",
+      "font": "condensed",
+      "finish": "anodized",
+      "decal": "panel"
+    },
+    "dark-preamp": {
+      "shape": "wide",
+      "body": "linear-gradient(#3a2a1e, #241911)",
+      "ink": "#f1e4cc",
+      "knob": "cream",
+      "font": "tall",
+      "finish": "relic",
+      "decal": "badge",
+      "art": "pinstripe",
+      "accent": "#f1e4cc"
+    },
+    "clear-driver-preamp": {
+      "shape": "wide",
+      "body": "#e9f1f4",
+      "ink": "#18394a",
+      "knob": "black",
+      "font": "condensed",
+      "finish": "gloss",
+      "decal": "outline",
+      "plate": "#18394a"
+    },
+    "1073-preamp": {
+      "shape": "rack",
+      "body": "#56677a",
+      "ink": "#ffffff",
+      "knob": "red",
+      "font": "serif",
+      "finish": "hammer",
+      "decal": "badge",
+      "plate": "#3d4b56"
+    },
+    "solid-preamp": {
+      "shape": "rack",
+      "body": "#d9d4c7",
+      "ink": "#2b2b2b",
+      "knob": "black",
+      "font": "tall",
+      "finish": "brushed",
+      "decal": "stripe",
+      "plate": "#2b2b2b"
+    },
+    "di-5-preamp": {
+      "shape": "stomp",
+      "body": "#c4472f",
+      "ink": "#ffffff",
+      "knob": "black",
+      "font": "condensed",
+      "finish": "hammer",
+      "decal": "panel"
+    },
+    "sb-preamp-1": {
+      "shape": "stomp",
+      "body": "#2c2c2c",
+      "ink": "#ffffff",
+      "knob": "chrome",
+      "font": "serif",
+      "finish": "matte",
+      "decal": "script"
+    },
+    "bbb-preamp": {
+      "shape": "stomp",
+      "body": "#3d6b3a",
+      "ink": "#f4f0d8",
+      "knob": "cream",
+      "font": "block",
+      "finish": "relic",
+      "decal": "stripe"
+    },
+    "super-low-preamp": {
+      "shape": "wide",
+      "body": "linear-gradient(135deg, #0b0b0b, #2a1b4d)",
+      "ink": "#c9b6ff",
+      "knob": "black",
+      "font": "block",
+      "finish": "sparkle",
+      "decal": "outline",
+      "art": "synthwave",
+      "accent": "#c9b6ff",
+      "illustration": "planet"
+    },
+    "djent-preamp": {
+      "shape": "wide",
+      "body": "#111111",
+      "ink": "#00e0c6",
+      "knob": "black",
+      "font": "stencil",
+      "finish": "crinkle",
+      "decal": "stripe",
+      "art": "synthwave",
+      "accent": "#00e0c6",
+      "plate": "#00e0c6"
+    },
+    "clone-chorus": {
+      "shape": "stomp",
+      "body": "#4aa0b5",
+      "ink": "#0b1f29",
+      "knob": "black",
+      "font": "condensed",
+      "finish": "hammer",
+      "decal": "panel",
+      "art": "waves",
+      "accent": "#0b1f29"
+    },
+    "chorus-one": {
+      "shape": "stomp",
+      "body": "#5fc1df",
+      "ink": "#0f2a44",
+      "knob": "black",
+      "font": "script",
+      "finish": "gloss",
+      "decal": "script",
+      "art": "waves",
+      "accent": "#ffffff",
+      "illustration": "heart"
+    },
+    "tri-chorus": {
+      "shape": "stomp",
+      "body": "linear-gradient(120deg, #7bdff2 0 33%, #b2f7ef 33% 66%, #f7d6e0 66%)",
+      "ink": "#1c2a3a",
+      "knob": "white",
+      "font": "rounded",
+      "finish": "gloss",
+      "decal": "badge",
+      "illustration": "palm"
+    },
+    "bass-stereo-chorus": {
+      "shape": "twin",
+      "body": "#1d4e89",
+      "ink": "#d6ecff",
+      "knob": "chrome",
+      "font": "tall",
+      "finish": "anodized",
+      "decal": "outline",
+      "art": "rings",
+      "accent": "#d6ecff"
+    },
+    "bass-vintage-flanger": {
+      "shape": "stomp",
+      "body": "linear-gradient(160deg, #7d8b4a, #4f5a2a)",
+      "ink": "#f2edd0",
+      "knob": "cream",
+      "font": "serif",
+      "finish": "relic",
+      "decal": "script",
+      "art": "diagonal",
+      "accent": "#f2edd0"
+    },
+    "kick-flanger": {
+      "shape": "twin",
+      "body": "#ff6b35",
+      "ink": "#1c1f1d",
+      "knob": "black",
+      "font": "block",
+      "finish": "gloss",
+      "decal": "stripe",
+      "art": "racing",
+      "accent": "#1c1f1d",
+      "illustration": "rocket"
+    },
+    "bass-detune": {
+      "shape": "mini",
+      "body": "#c5b8e8",
+      "ink": "#2a1f4a",
+      "knob": "black",
+      "font": "rounded",
+      "finish": "matte",
+      "decal": "badge"
+    },
+    "tremolo": {
+      "shape": "stomp",
+      "body": "#147a6f",
+      "ink": "#ffffff",
+      "knob": "cream",
+      "font": "script",
+      "finish": "sparkle",
+      "decal": "script",
+      "art": "waves",
+      "accent": "#ffffff"
+    },
+    "phaser": {
+      "shape": "mini",
+      "body": "#f46d1b",
+      "ink": "#1c1f1d",
+      "knob": "black",
+      "font": "block",
+      "finish": "gloss",
+      "decal": "stripe",
+      "art": "swirl",
+      "accent": "#1c1f1d"
+    },
+    "bass-phaser": {
+      "shape": "stomp",
+      "body": "#8a1c7c",
+      "ink": "#ffd6f5",
+      "knob": "white",
+      "font": "rounded",
+      "finish": "sparkle",
+      "decal": "badge",
+      "art": "swirl",
+      "accent": "#ffd6f5"
+    },
+    "the-vibe": {
+      "shape": "big",
+      "body": "radial-gradient(circle at 50% 40%, #6a3d2a, #2d160c 75%)",
+      "ink": "#f0d9a8",
+      "knob": "cream",
+      "font": "script",
+      "finish": "relic",
+      "decal": "script",
+      "art": "swirl",
+      "accent": "#f0d9a8",
+      "illustration": "eye"
+    },
+    "bass-octaver": {
+      "shape": "stomp",
+      "body": "#3b5bdb",
+      "ink": "#ffffff",
+      "knob": "black",
+      "font": "condensed",
+      "finish": "gloss",
+      "decal": "stripe",
+      "art": "racing",
+      "accent": "#ffffff",
+      "illustration": "octopus"
+    },
+    "bass-analog-octaver": {
+      "shape": "stomp",
+      "body": "#5c4033",
+      "ink": "#f5deb3",
+      "knob": "cream",
+      "font": "serif",
+      "finish": "relic",
+      "decal": "script"
+    },
+    "pitchshift": {
+      "shape": "stomp",
+      "body": "#c9272a",
+      "ink": "#ffffff",
+      "knob": "black",
+      "font": "block",
+      "finish": "gloss",
+      "decal": "badge",
+      "art": "diagonal",
+      "accent": "#ffffff"
+    },
+    "bass-mono-pitch-shifter": {
+      "shape": "stomp",
+      "body": "#f8f9fa",
+      "ink": "#c1121f",
+      "knob": "red",
+      "font": "tall",
+      "finish": "matte",
+      "decal": "outline",
+      "plate": "#c1121f"
+    },
+    "harmony-pitch-shifter": {
+      "shape": "twin",
+      "body": "linear-gradient(135deg, #48cae4, #0077b6)",
+      "ink": "#ffffff",
+      "knob": "white",
+      "font": "script",
+      "finish": "sparkle",
+      "decal": "script",
+      "art": "star",
+      "accent": "#ffffff"
+    },
+    "bass-polyphonic-pitch-shifter": {
+      "shape": "twin",
+      "body": "#2b2d42",
+      "ink": "#edf2f4",
+      "knob": "chrome",
+      "font": "tall",
+      "finish": "anodized",
+      "decal": "panel",
+      "plate": "#d90429"
+    },
+    "bass-synthesizer": {
+      "shape": "synth",
+      "body": "linear-gradient(#e9e4d6, #cfc8b4)",
+      "ink": "#1c1f1d",
+      "knob": "black",
+      "font": "condensed",
+      "finish": "brushed",
+      "decal": "stripe",
+      "art": "pinstripe",
+      "accent": "#1c1f1d",
+      "plate": "#1c1f1d"
+    },
+    "z-synthesizer": {
+      "shape": "synth",
+      "body": "#1a1a2e",
+      "ink": "#ff9f1c",
+      "knob": "amber",
+      "font": "mono",
+      "finish": "matte",
+      "decal": "outline",
+      "art": "synthwave",
+      "accent": "#ff9f1c",
+      "plate": "#ff9f1c"
+    },
+    "bass-talk-synthesizer": {
+      "shape": "synth",
+      "body": "#6c2bd9",
+      "ink": "#f3e8ff",
+      "knob": "white",
+      "font": "rounded",
+      "finish": "sparkle",
+      "decal": "badge",
+      "art": "halftone",
+      "accent": "#f3e8ff",
+      "illustration": "lips",
+      "illustrationColour": "#ff3d8b"
+    },
+    "delay": {
+      "shape": "stomp",
+      "body": "#f2f1ec",
+      "ink": "#1e7a73",
+      "knob": "red",
+      "font": "tall",
+      "finish": "gloss",
+      "decal": "stripe",
+      "plate": "#1e7a73"
+    },
+    "analog-delay": {
+      "shape": "stomp",
+      "body": "#3f6e3a",
+      "ink": "#e8f5d0",
+      "knob": "cream",
+      "font": "serif",
+      "finish": "hammer",
+      "decal": "script",
+      "art": "rings",
+      "accent": "#e8f5d0"
+    },
+    "tape-echo": {
+      "shape": "tape",
+      "body": "linear-gradient(#a3472f, #7d3320)",
+      "ink": "#f6e7cf",
+      "knob": "cream",
+      "font": "serif",
+      "finish": "relic",
+      "decal": "badge",
+      "art": "pinstripe",
+      "accent": "#f6e7cf",
+      "plate": "#f6e7cf"
+    },
+    "dual-delay": {
+      "shape": "wide",
+      "body": "linear-gradient(90deg, #264653 50%, #2a9d8f 50%)",
+      "ink": "#ffffff",
+      "knob": "white",
+      "font": "condensed",
+      "finish": "anodized",
+      "decal": "panel"
+    },
+    "reverse-delay": {
+      "shape": "stomp",
+      "body": "#e9c46a",
+      "ink": "#264653",
+      "knob": "black",
+      "font": "script",
+      "finish": "sparkle",
+      "decal": "script",
+      "art": "diagonal",
+      "accent": "#264653",
+      "illustration": "reverse"
+    },
+    "modulation-delay": {
+      "shape": "stomp",
+      "body": "linear-gradient(135deg, #4361ee, #7209b7)",
+      "ink": "#ffffff",
+      "knob": "white",
+      "font": "rounded",
+      "finish": "sparkle",
+      "decal": "badge",
+      "art": "star",
+      "accent": "#ffffff"
+    },
+    "hold-delay": {
+      "shape": "wide",
+      "body": "#14213d",
+      "ink": "#fca311",
+      "knob": "amber",
+      "font": "mono",
+      "finish": "matte",
+      "decal": "outline",
+      "plate": "#fca311",
+      "illustration": "hourglass"
+    },
+    "room-reverb": {
+      "shape": "stomp",
+      "body": "#3e5c84",
+      "ink": "#ffffff",
+      "knob": "cream",
+      "font": "tall",
+      "finish": "gloss",
+      "decal": "panel",
+      "illustration": "ghost"
+    },
+    "brght-room-reverb": {
+      "shape": "stomp",
+      "body": "#a9d6e5",
+      "ink": "#012a4a",
+      "knob": "black",
+      "font": "tall",
+      "finish": "gloss",
+      "decal": "stripe"
+    },
+    "spring-reverb": {
+      "shape": "big",
+      "body": "repeating-linear-gradient(45deg, #1d1d1d 0 4px, #2a2a2a 4px 8px)",
+      "ink": "#e7d7a7",
+      "knob": "chrome",
+      "font": "script",
+      "finish": "crinkle",
+      "decal": "script",
+      "art": "pinstripe",
+      "accent": "#e7d7a7",
+      "plate": "#b08d3c",
+      "illustration": "spring"
+    },
+    "plate-reverb": {
+      "shape": "stomp",
+      "body": "linear-gradient(180deg, #dfe3e6, #aeb5ba)",
+      "ink": "#2b2b2b",
+      "knob": "black",
+      "font": "serif",
+      "finish": "brushed",
+      "decal": "badge"
+    },
+    "hall-reverb": {
+      "shape": "stomp",
+      "body": "#4a2c6b",
+      "ink": "#f0e6ff",
+      "knob": "gold",
+      "font": "serif",
+      "finish": "sparkle",
+      "decal": "script",
+      "art": "star",
+      "accent": "#f0e6ff",
+      "illustration": "cathedral"
+    },
+    "brght-hall-reverb": {
+      "shape": "stomp",
+      "body": "#f7f3e9",
+      "ink": "#4a2c6b",
+      "knob": "gold",
+      "font": "serif",
+      "finish": "gloss",
+      "decal": "outline",
+      "plate": "#4a2c6b"
+    },
+    "hd-hall-reverb": {
+      "shape": "twin",
+      "body": "#0d1b2a",
+      "ink": "#e0e1dd",
+      "knob": "chrome",
+      "font": "tall",
+      "finish": "anodized",
+      "decal": "stripe",
+      "plate": "#415a77"
+    },
+    "air-reverb": {
+      "shape": "stomp",
+      "body": "linear-gradient(180deg, #caf0f8, #90e0ef)",
+      "ink": "#03045e",
+      "knob": "white",
+      "font": "rounded",
+      "finish": "gloss",
+      "decal": "badge",
+      "art": "waves",
+      "accent": "#03045e",
+      "illustration": "moon"
+    },
+    "loop-roll": {
+      "shape": "stomp",
+      "body": "#ffbe0b",
+      "ink": "#1c1f1d",
+      "knob": "black",
+      "font": "block",
+      "finish": "gloss",
+      "decal": "stripe",
+      "art": "checker",
+      "accent": "#1c1f1d",
+      "illustration": "infinity"
+    },
+    "phaser-distortion": {
+      "shape": "stomp",
+      "body": "linear-gradient(90deg, #f46d1b 50%, #b0121b 50%)",
+      "ink": "#ffffff",
+      "knob": "black",
+      "font": "stencil",
+      "finish": "crinkle",
+      "decal": "panel",
+      "art": "bolt",
+      "accent": "#ffe14d"
+    },
+    "fretless-simulator": {
+      "shape": "stomp",
+      "body": "linear-gradient(160deg, #b5835a, #7a5230)",
+      "ink": "#fff3e0",
+      "knob": "cream",
+      "font": "script",
+      "finish": "relic",
+      "decal": "script",
+      "illustration": "neck"
+    },
+    "bomber": {
+      "shape": "stomp",
+      "body": "#556b2f",
+      "ink": "#f0e68c",
+      "knob": "black",
+      "font": "stencil",
+      "finish": "crinkle",
+      "decal": "stripe",
+      "art": "bolt",
+      "accent": "#f0e68c",
+      "plate": "#f0e68c",
+      "illustration": "plane"
+    },
+    "pedal-volume": {
+      "shape": "treadle",
+      "body": "#2b2b2b",
+      "ink": "#ffffff",
+      "knob": "black",
+      "font": "condensed",
+      "finish": "matte",
+      "decal": "panel"
+    },
+    "bass-wah": {
+      "shape": "treadle",
+      "body": "#1a1a1a",
+      "ink": "#e0a92a",
+      "knob": "black",
+      "font": "script",
+      "finish": "crinkle",
+      "decal": "script"
+    },
+    "bass-pedal-pitch": {
+      "shape": "treadle",
+      "body": "#b3123b",
+      "ink": "#ffffff",
+      "knob": "black",
+      "font": "block",
+      "finish": "gloss",
+      "decal": "stripe"
+    },
+    "bass-pedal-mono-pitch": {
+      "shape": "treadle",
+      "body": "#e9ecef",
+      "ink": "#b3123b",
+      "knob": "red",
+      "font": "tall",
+      "finish": "matte",
+      "decal": "badge"
+    },
+    "pedal-resonance": {
+      "shape": "treadle",
+      "body": "#3a506b",
+      "ink": "#ffffff",
+      "knob": "black",
+      "font": "rounded",
+      "finish": "anodized",
+      "decal": "outline"
+    },
+    "fliptop": {
+      "shape": "head",
+      "body": "#eeeae0",
+      "ink": "#1b2a3a",
+      "knob": "chrome",
+      "font": "script",
+      "finish": "gloss",
+      "decal": "script",
+      "plate": "#24344a",
+      "frame": "#24344a"
+    },
+    "ampg-svt": {
+      "shape": "head",
+      "body": "linear-gradient(#cfd2d4, #a9aeb2)",
+      "ink": "#111111",
+      "knob": "black",
+      "font": "block",
+      "finish": "brushed",
+      "decal": "badge",
+      "plate": "#111111",
+      "frame": "#161616"
+    },
+    "ag-750": {
+      "shape": "head",
+      "body": "linear-gradient(#d4d7d9, #a9aeb2)",
+      "ink": "#1c1f1d",
+      "knob": "black",
+      "font": "condensed",
+      "finish": "brushed",
+      "decal": "stripe",
+      "plate": "#161616",
+      "frame": "#161616"
+    },
+    "smr400": {
+      "shape": "head",
+      "body": "#1d1d1d",
+      "ink": "#e5e5e5",
+      "knob": "chrome",
+      "font": "tall",
+      "finish": "matte",
+      "decal": "outline",
+      "plate": "#3a3a3a",
+      "frame": "#0e0e0e"
+    },
+    "ebh360": {
+      "shape": "head",
+      "body": "#262626",
+      "ink": "#f2f2f2",
+      "knob": "chrome",
+      "font": "block",
+      "finish": "matte",
+      "decal": "badge",
+      "plate": "#3a3a3a",
+      "frame": "#0e0e0e"
+    },
+    "mini-mark-b": {
+      "shape": "head",
+      "body": "#141414",
+      "ink": "#e8e3d3",
+      "knob": "black",
+      "font": "script",
+      "finish": "matte",
+      "decal": "script",
+      "plate": "#2a2a2a",
+      "frame": "#3b2a1e"
+    },
+    "te400smx": {
+      "shape": "head",
+      "body": "#d6dbe0",
+      "ink": "#0d2a4a",
+      "knob": "black",
+      "font": "tall",
+      "finish": "brushed",
+      "decal": "panel",
+      "plate": "#0d2a4a",
+      "frame": "#1a1a1a"
+    },
+    "b-man100": {
+      "shape": "head",
+      "body": "repeating-linear-gradient(90deg, #d8c7a0 0 3px, #cdbb92 3px 6px)",
+      "ink": "#3b2a1e",
+      "knob": "cream",
+      "font": "script",
+      "finish": "relic",
+      "decal": "script",
+      "plate": "#3b2a1e",
+      "frame": "#7a5a3a"
+    },
+    "ac-370": {
+      "shape": "head",
+      "body": "#7a1f1f",
+      "ink": "#f2e6d0",
+      "knob": "cream",
+      "font": "serif",
+      "finish": "gloss",
+      "decal": "outline",
+      "plate": "#2a2a2a",
+      "frame": "#1a1a1a"
+    },
+    "sun-cb": {
+      "shape": "head",
+      "body": "#e9c46a",
+      "ink": "#3d2b1f",
+      "knob": "black",
+      "font": "rounded",
+      "finish": "gloss",
+      "decal": "badge",
+      "art": "sunburst",
+      "accent": "#3d2b1f",
+      "plate": "#3d2b1f",
+      "frame": "#2d2d2d",
+      "illustration": "sun",
+      "illustrationColour": "#6b3a10"
+    },
+    "monotone": {
+      "shape": "head",
+      "body": "#2b2b2b",
+      "ink": "#ff6b6b",
+      "knob": "chrome",
+      "font": "stencil",
+      "finish": "crinkle",
+      "decal": "stripe",
+      "art": "checker",
+      "accent": "#ff6b6b",
+      "plate": "#e63946",
+      "frame": "#0e0e0e"
+    },
+    "compressor": {
+      "shape": "stomp",
+      "body": "#1f4e79",
+      "ink": "#ffffff",
+      "knob": "white",
+      "font": "condensed",
+      "finish": "gloss",
+      "decal": "panel",
+      "art": "racing",
+      "accent": "#ffffff"
+    },
+    "noise-gate": {
+      "shape": "mini",
+      "body": "#2f3437",
+      "ink": "#b8f2e6",
+      "knob": "black",
+      "font": "mono",
+      "finish": "matte",
+      "decal": "stripe",
+      "plate": "#b8f2e6"
+    },
+    "auto-wah": {
+      "shape": "stomp",
+      "body": "#ff9f1c",
+      "ink": "#1c1f1d",
+      "knob": "black",
+      "font": "script",
+      "finish": "sparkle",
+      "decal": "script",
+      "art": "halftone",
+      "accent": "#1c1f1d",
+      "illustration": "tornado"
+    },
+    "zen-o-drive": {
+      "shape": "stomp",
+      "body": "#f4efe1",
+      "ink": "#1c3d5a",
+      "knob": "gold",
+      "font": "serif",
+      "finish": "gloss",
+      "decal": "badge",
+      "plate": "#1c3d5a",
+      "illustration": "enso"
+    },
+    "distortion-one": {
+      "shape": "mini",
+      "body": "#f2d024",
+      "ink": "#111111",
+      "knob": "black",
+      "font": "block",
+      "finish": "gloss",
+      "decal": "panel",
+      "art": "bolt",
+      "accent": "#111111",
+      "plate": "#111111"
+    },
+    "ms-800": {
+      "shape": "head",
+      "body": "#141414",
+      "ink": "#d4af37",
+      "knob": "gold",
+      "font": "script",
+      "finish": "brushed",
+      "decal": "script",
+      "plate": "#2a2a2a",
+      "frame": "#4a3b22"
+    },
+    "fd-b-man": {
+      "shape": "head",
+      "body": "repeating-linear-gradient(90deg, #e2cfa5 0 3px, #d6c294 3px 6px)",
+      "ink": "#3b2a1e",
+      "knob": "cream",
+      "font": "serif",
+      "finish": "relic",
+      "decal": "script",
+      "plate": "#5a1e1e",
+      "frame": "#6b4b2e"
+    },
+    "black-wah": {
+      "shape": "treadle",
+      "body": "#0f0f0f",
+      "ink": "#ffffff",
+      "knob": "black",
+      "font": "stencil",
+      "finish": "crinkle",
+      "decal": "script",
+      "art": "flames",
+      "accent": "#ff3b24"
+    },
+    "resonance-filter": {
+      "shape": "stomp",
+      "body": "radial-gradient(circle at 70% 30%, #ff477e, #7a0f3a 75%)",
+      "ink": "#ffffff",
+      "knob": "white",
+      "font": "rounded",
+      "finish": "sparkle",
+      "decal": "badge",
+      "art": "swirl",
+      "accent": "#ffd1dc"
+    },
+    "bg-grid-drive": {
+      "shape": "stomp",
+      "body": "repeating-linear-gradient(0deg, #1b1b1b 0 10px, #262626 10px 11px), #1b1b1b",
+      "ink": "#9be564",
+      "knob": "black",
+      "font": "mono",
+      "finish": "matte",
+      "decal": "outline",
+      "plate": "#9be564"
+    },
+    "spot-booster": {
+      "shape": "mini",
+      "body": "#c8102e",
+      "ink": "#ffffff",
+      "knob": "chrome",
+      "font": "tall",
+      "finish": "hammer",
+      "decal": "badge",
+      "art": "star",
+      "accent": "#ffffff"
+    },
+    "chorus": {
+      "shape": "stomp",
+      "body": "#9ad1d4",
+      "ink": "#0b2e33",
+      "knob": "black",
+      "font": "rounded",
+      "finish": "gloss",
+      "decal": "script",
+      "art": "waves",
+      "accent": "#0b2e33"
+    }
+  }
+}
