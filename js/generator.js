@@ -24,6 +24,8 @@ export function randomValues(effect, rng) {
 //   (never fewer than the locked slots).
 // options.locked: slots to keep as they are, effect and values ("pidä tämä efekti").
 //   They are re-sorted with the new effects, so their slot number can change.
+// options.includePedal: also pick PEDAL effects. Off by default, because they
+//   need an expression pedal (ZOOM FP02M) to do anything.
 // Returns { seed, slots: [{ effectId, name, category, values, locked }] }.
 export function generateRandom(effects, seed, options = {}) {
   const locked = options.locked ?? [];
@@ -48,7 +50,10 @@ export function generateRandom(effects, seed, options = {}) {
   // Only effects whose category has a place in the order can be used,
   // and each effect at most once.
   const pool = rng.shuffle(
-    effects.filter((e) => categoryRank(e.category) !== -1 && !lockedIds.has(e.id))
+    effects.filter((e) =>
+      categoryRank(e.category) !== -1 &&
+      !lockedIds.has(e.id) &&
+      (options.includePedal || e.category !== 'PEDAL'))
   );
   for (const effect of pool) {
     if (chosen.length === size) break;

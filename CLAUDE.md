@@ -55,8 +55,12 @@ tests/
   Manuaali ei rajoita PREAMP-efektien määrää.
 - Liian raskas yhdistelmä antaa pedaalissa "PROCESS OVERFLOW" -varoituksen (manuaali s. 36);
   rajoja ei ole dokumentoitu, joten niistä tehdään sääntöjä käyttäjän ilmoitusten mukaan.
-- Järjestys oletuksena: dynamiikka/viritys → suodin → särö → preamp/amp → modulaatio → delay → reverb.
+- Järjestys oletuksena (PDF:n luokat):
+  DYNAMICS → PITCH SHIFT → SYNTH → FILTER → PEDAL → SFX → DRIVE → PREAMP → BASS AMP
+  → MODULATION → DELAY → REVERB.
   Sääntö saa poiketa tästä vain, jos tyylipohja sanoo niin.
+- PEDAL-efektit jätetään resepteistä pois oletuksena, koska ne tarvitsevat
+  ilmaisinpedaalin (ZOOM FP02M, manuaali s. 56). Generaattorin valinta `includePedal`.
 - Jos käyttäjä ilmoittaa, ettei pedaali hyväksynyt yhdistelmää, lisää siitä sääntö `rules.js`:ään.
 
 ## Toiminnot (vaihe 1)

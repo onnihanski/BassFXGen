@@ -125,3 +125,15 @@ test('recipeToText notes locked slots', () => {
   const text = recipeToText(generateRandom(effects, 77, { locked }), byId);
   assert.ok(text.startsWith('B2 Four -resepti (siemen 77, 2 lukittua)'));
 });
+
+test('PEDAL effects are left out unless includePedal is set', () => {
+  const wah = {
+    id: 'test-wah', name: 'TEST WAH', category: 'PEDAL',
+    params: [{ name: 'FREQ', type: 'range', min: 0, max: 100 }],
+  };
+  const withPedal = [...effects, wah];
+  const has = (recipe) => recipe.slots.some((s) => s.category === 'PEDAL');
+
+  assert.ok(SEEDS.every((seed) => !has(generateRandom(withPedal, seed))));
+  assert.ok(SEEDS.some((seed) => has(generateRandom(withPedal, seed, { includePedal: true }))));
+});

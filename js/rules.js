@@ -8,11 +8,15 @@ export const MAX_PER_CATEGORY = {
   PEDAL: 1,
 };
 
-// Default signal order (CLAUDE.md). Categories missing from this list
-// (PITCH SHIFT, SYNTH, SFX, PEDAL) have no agreed place yet.
+// Default signal order (CLAUDE.md). Pitch and synth effects come early because
+// they track notes best on a clean signal; wah-type PEDAL and SFX come before DRIVE.
 export const CATEGORY_ORDER = [
   'DYNAMICS',
+  'PITCH SHIFT',
+  'SYNTH',
   'FILTER',
+  'PEDAL',
+  'SFX',
   'DRIVE',
   'PREAMP',
   'BASS AMP',

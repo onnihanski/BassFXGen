@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { validateChain, isValidValue, categoryRank } from '../js/rules.js';
+import { validateChain, isValidValue, categoryRank, CATEGORY_ORDER } from '../js/rules.js';
 
 const { effects } = JSON.parse(
   readFileSync(new URL('../data/effects.json', import.meta.url), 'utf8')
@@ -58,4 +58,11 @@ test('out-of-range and wrong-step values are rejected', () => {
   const bad = slot('chorus-one');
   bad.values.MIX = 150;
   assert.ok(validateChain([bad], byId).some((e) => e.includes('MIX')));
+});
+
+test('category order matches CLAUDE.md', () => {
+  assert.deepEqual(CATEGORY_ORDER, [
+    'DYNAMICS', 'PITCH SHIFT', 'SYNTH', 'FILTER', 'PEDAL', 'SFX',
+    'DRIVE', 'PREAMP', 'BASS AMP', 'MODULATION', 'DELAY', 'REVERB',
+  ]);
 });
