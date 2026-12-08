@@ -213,8 +213,8 @@ button.small.danger { border-color: var(--accent); color: var(--accent); font-we
 
 .file-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
 
-.pedal { margin-top: 40px; }
-.pedal h2 { display: flex; align-items: center; gap: 10px; }
+.midi-section { margin-top: 40px; }
+.midi-section h2 { display: flex; align-items: center; gap: 10px; }
 .badge {
   font-size: 0.7rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase;
   border: 1px solid currentColor; border-radius: 999px; padding: 2px 8px; color: var(--muted);
