@@ -9,6 +9,7 @@ import {
   exportFavourites, parseFavouritesFile, checkFavourites, mergeFavourites, MAX_SEED,
 } from './favourites.js';
 import { rateRecipe, ratingOf, effectWeights, loadRatings, saveRatings } from './ratings.js';
+import { initPedal } from './pedal-ui.js';
 
 const PEDAL_KEY = 'b2four.includePedal';
 const SELECTED_PEDAL_KEY = 'bassfxgen.pedal';
@@ -62,6 +63,7 @@ let renamingId = null;      // favourite whose name is being edited
 let confirmDeleteId = null; // favourite whose "Delete" was clicked once
 let ratings = [];
 let confirmReset = false;    // "Reset ratings" was clicked once
+let pedalUi = null;          // "Pedal (MIDI)" section, see pedal-ui.js
 
 // 'style' = mode A (style template), 'random' = mode B (random).
 function currentMode() {
@@ -138,6 +140,7 @@ function render(recipe) {
   renderRating();
   els.copy.disabled = false;
   els.saveFav.disabled = false;
+  pedalUi?.refresh();
 }
 
 // Checkbox choices are remembered between visits. localStorage can throw
@@ -631,6 +634,7 @@ async function init() {
     return;
   }
   els.pedalSelect.addEventListener('change', onPedalChange);
+  pedalUi = initPedal(() => currentRecipe, () => effectsById, () => pedal);
 
   initRatings();
 

@@ -7,6 +7,9 @@ export const PEDALS = {
     name: 'B2 Four',
     effectsPath: 'data/effects.json',
     stylesPath: 'data/styles.json',
+    // Web MIDI: the name in the pedal's identity reply, and the effect IDs and raw values.
+    midiName: 'B2 FOUR',
+    midiPath: 'data/zoom-b2four-midi.json',
     // Operation Manual: up to 5 effects per patch.
     maxEffects: 5,
     // Effects outside the PEDAL category. On the B2 the pedal effect is one of the 5.
@@ -25,6 +28,8 @@ export const PEDALS = {
     name: 'G2 Four',
     effectsPath: 'data/g2four-effects.json',
     stylesPath: null, // no G2 style templates yet, so mode A is B2-only
+    midiName: 'G2/G2X FOUR',
+    midiPath: null, // no G2 effect IDs yet, so sending over MIDI is B2-only
     // G2 FOUR Operation Manual p. 22 and 35: 6 effects plus 1 pedal effect.
     maxEffects: 7,
     maxOtherEffects: 6,

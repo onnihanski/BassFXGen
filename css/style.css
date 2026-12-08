@@ -213,6 +213,24 @@ button.small.danger { border-color: var(--accent); color: var(--accent); font-we
 
 .file-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
 
+.pedal { margin-top: 40px; }
+.pedal h2 { display: flex; align-items: center; gap: 10px; }
+.badge {
+  font-size: 0.7rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase;
+  border: 1px solid currentColor; border-radius: 999px; padding: 2px 8px; color: var(--muted);
+}
+.hint { color: var(--muted); margin: 0 0 12px; max-width: 46em; }
+.pedal-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 8px 0; }
+.midi-device { color: var(--muted); }
+.pedal-fields { display: flex; flex-wrap: wrap; gap: 8px 16px; margin: 8px 0; }
+.pedal-fields label { display: flex; flex-direction: column; gap: 4px; font-size: 0.9rem; }
+#midi-name { width: 14em; }
+#midi-level { width: 6em; }
+.midi-log { margin-top: 12px; }
+.midi-log pre {
+  max-height: 16em; overflow: auto; font-size: 0.8rem; line-height: 1.4;
+  padding: 8px; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; white-space: pre-wrap;
+}
 .addons { flex-basis: 100%; }
 .addons summary { cursor: pointer; color: var(--muted); }
 .addons .note { color: var(--muted); font-size: 0.9em; margin: 8px 0; }

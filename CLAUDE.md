@@ -31,8 +31,12 @@ js/main.js          käyttöliittymä
 js/generator.js     generointilogiikka (puhdas, ei DOM:ia → testattava)
 js/rules.js         ketjun järjestys- ja rajoitussäännöt
 js/random.js        siemennettävä satunnaislukugeneraattori (mulberry32)
+js/zoom-sysex.js    Zoomin SysEx-viestit (puhdas, testattava), vaihe 2
+js/midi.js          Web MIDI -yhteys pedaaliin, vaihe 2
+js/pedal-ui.js      "Pedal (MIDI)" -osio sivulla, vaihe 2
 data/effects.json   pedaalin efektit ja parametrit
 data/styles.json    tyylipohjat (genre, soittotyyli, sointi)
+data/zoom-b2four-midi.json  Zoomin efekti-ID:t ja nuppien raakaarvot (lähde: thammer/zoom-explorer, MIT; ei Zoomin)
 docs/               Zoomin viralliset PDF:t (Effects List, Operation Manual)
 tests/
 ```
@@ -100,3 +104,8 @@ tests/
   github.com/mungewell/zoom-zt2 (issue #64) ja github.com/thammer/zoom-explorer.
 - Tunnista laite ensin Identity Request -viestillä `F0 7E 7F 06 01 F7`.
 - Varmuuskopioi kaikki patchit ennen kirjoittamista ja kirjoita vain tyhjään paikkaan.
+- Ensimmäinen versio (2026-12-08) lähettää reseptin pedaalin valittuun patchiin parametriviesteillä
+  (`64 20 00`). AUTO SAVE on oletuksena päällä, joten käyttäjä valitsee ensin patchin, jonka saa ylikirjoittaa.
+  Arvaukset (esim. paikkojen järjestys) on merkitty koodiin sanalla GUESS ja issueen #23.
+- Lähetys asettaa myös patchin nimen ja tason, jos käyttäjä antaa ne (päätetty 2026-12-08, #32).
+  Pedaalista luettu patch avautuu muokattavana reseptinä, mutta ei tallennu suosikiksi automaattisesti (#24).
