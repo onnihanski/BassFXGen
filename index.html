@@ -10,12 +10,30 @@
 <body>
   <header class="site-header">
     <h1>B2 Four -sävygeneraattori</h1>
-    <p class="lead">Arvo patch-resepti Zoom B2 Four -pedaaliin ja näppäile se pedaaliin käsin.</p>
+    <p class="lead">Luo patch-resepti Zoom B2 Four -pedaaliin tyylipohjasta tai arpomalla ja näppäile se pedaaliin käsin.</p>
   </header>
 
   <main>
-    <section class="controls" aria-label="Arvonta">
-      <button type="button" id="roll" class="primary">Arvo uusi resepti</button>
+    <fieldset class="mode-switch">
+      <legend>Tila</legend>
+      <label><input type="radio" name="mode" value="style" checked> Tyylipohja</label>
+      <label><input type="radio" name="mode" value="random"> Arvonta</label>
+    </fieldset>
+
+    <section id="style-controls" class="style-controls" aria-label="Tyylipohja">
+      <label>Genre
+        <select id="genre"></select>
+      </label>
+      <label>Soittotyyli
+        <select id="playing-style"></select>
+      </label>
+      <label>Sointi
+        <select id="tone"></select>
+      </label>
+    </section>
+
+    <section class="controls" aria-label="Luonti">
+      <button type="button" id="roll" class="primary">Luo resepti</button>
 
       <form id="seed-form" class="seed-form">
         <label for="seed-input">Siemen</label>

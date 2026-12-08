@@ -1,6 +1,6 @@
 // UI: loads the effect data, rolls recipes and renders the recipe card.
 
-import { generateRandom, formatValue, recipeToText } from './generator.js';
+import { generateRandom, generateFromStyle, formatValue, recipeToText } from './generator.js';
 import { randomSeed } from './random.js';
 import { MAX_EFFECTS } from './rules.js';
 import {
@@ -20,6 +20,11 @@ const els = {
   copy: document.getElementById('copy'),
   slots: document.getElementById('slots'),
   status: document.getElementById('status'),
+  modeInputs: document.querySelectorAll('input[name="mode"]'),
+  styleControls: document.getElementById('style-controls'),
+  genre: document.getElementById('genre'),
+  playingStyle: document.getElementById('playing-style'),
+  tone: document.getElementById('tone'),
   saveForm: document.getElementById('save-form'),
   favName: document.getElementById('fav-name'),
   saveFav: document.getElementById('save-fav'),
@@ -33,11 +38,16 @@ const els = {
 
 let effects = [];
 let effectsById = new Map();
+let styles = null;
 let currentRecipe = null;
-
 let favourites = [];
 let renamingId = null;      // favourite whose name is being edited
 let confirmDeleteId = null; // favourite whose "Poista" was clicked once
+
+// 'style' = mode A (tyylipohja), 'random' = mode B (arvonta).
+function currentMode() {
+  return document.querySelector('input[name="mode"]:checked').value;
+}
 
 function el(tag, className, text) {
   const node = document.createElement(tag);
@@ -54,12 +64,15 @@ function renderSlot(slot, index) {
   title.append(el('span', 'slot-name', slot.name), el('span', 'slot-category', slot.category));
   li.append(title);
 
-  const lock = el('button', 'lock', slot.locked ? 'Lukittu' : 'Lukitse');
-  lock.type = 'button';
-  lock.setAttribute('aria-pressed', String(slot.locked));
-  lock.setAttribute('aria-label', `${slot.locked ? 'Vapauta' : 'Lukitse'} ${slot.name}`);
-  lock.addEventListener('click', () => toggleLock(index));
-  li.append(lock);
+  // Locking is part of mode B only.
+  if (currentMode() === 'random') {
+    const lock = el('button', 'lock', slot.locked ? 'Lukittu' : 'Lukitse');
+    lock.type = 'button';
+    lock.setAttribute('aria-pressed', String(slot.locked));
+    lock.setAttribute('aria-label', `${slot.locked ? 'Vapauta' : 'Lukitse'} ${slot.name}`);
+    lock.addEventListener('click', () => toggleLock(index));
+    li.append(lock);
+  }
 
   const knobs = el('dl', 'knobs');
   for (const param of effectsById.get(slot.effectId).params) {
@@ -97,10 +110,9 @@ function render(recipe) {
   els.slots.replaceChildren(...items);
 
   const lockedCount = recipe.slots.filter((s) => s.locked).length;
-  els.recipeSeed.textContent = lockedCount
-    ? `siemen ${recipe.seed}, ${lockedCount} lukittua`
-    : `siemen ${recipe.seed}`;
-  els.roll.textContent = lockedCount ? 'Arvo muut uudelleen' : 'Arvo uusi resepti';
+  const parts = [recipe.style?.label, `siemen ${recipe.seed}`, lockedCount ? `${lockedCount} lukittua` : ''];
+  els.recipeSeed.textContent = parts.filter(Boolean).join(', ');
+  updateRollLabel();
   els.copy.disabled = false;
   els.saveFav.disabled = false;
 }
@@ -123,12 +135,23 @@ function saveIncludePedal(value) {
   }
 }
 
-// Rolls a recipe; locked slots from the current recipe are kept.
+function updateRollLabel() {
+  if (currentMode() === 'style') {
+    els.roll.textContent = 'Luo resepti';
+  } else {
+    els.roll.textContent = lockedSlots().length ? 'Arvo muut uudelleen' : 'Arvo uusi resepti';
+  }
+}
+
+function styleChoice() {
+  return { genre: els.genre.value, playingStyle: els.playingStyle.value, tone: els.tone.value };
+}
+
+// Makes a recipe in the current mode. In mode B, locked slots are kept.
 function show(seed) {
-  currentRecipe = generateRandom(effects, seed, {
-    locked: lockedSlots(),
-    includePedal: els.includePedal.checked,
-  });
+  currentRecipe = currentMode() === 'style'
+    ? generateFromStyle(effects, styles, seed, styleChoice())
+    : generateRandom(effects, seed, { locked: lockedSlots(), includePedal: els.includePedal.checked });
   render(currentRecipe);
   els.seedInput.value = String(seed);
   els.status.textContent = '';
@@ -161,6 +184,28 @@ async function copyRecipe() {
   els.status.textContent = ok
     ? 'Resepti kopioitu leikepöydälle.'
     : 'Kopiointi ei onnistunut. Selain ei antanut lupaa leikepöytään.';
+}
+
+function fillSelect(select, items, emptyLabel) {
+  const options = items.map((item) => new Option(item.label, item.id));
+  if (emptyLabel) options.unshift(new Option(emptyLabel, ''));
+  select.replaceChildren(...options);
+}
+
+function onModeChange() {
+  const styleMode = currentMode() === 'style';
+  els.styleControls.hidden = !styleMode;
+  // Locks belong to mode B; drop them when switching so they don't come back unexpectedly.
+  if (currentRecipe) {
+    for (const slot of currentRecipe.slots) slot.locked = false;
+  }
+  show(randomSeed());
+}
+
+async function loadJson(path) {
+  const response = await fetch(path);
+  if (!response.ok) throw new Error(`${path}: HTTP ${response.status}`);
+  return response.json();
 }
 
 // --- Favourites ---
@@ -342,11 +387,12 @@ function initFavourites() {
 
 async function init() {
   try {
-    const response = await fetch('data/effects.json');
-    if (!response.ok) throw new Error(`HTTP ${response.status}`);
-    effects = (await response.json()).effects;
+    [effects, styles] = await Promise.all([
+      loadJson('data/effects.json').then((d) => d.effects),
+      loadJson('data/styles.json'),
+    ]);
   } catch (err) {
-    els.status.textContent = `Efektidatan lataus epäonnistui (${err.message}). Käynnistä paikallinen palvelin.`;
+    els.status.textContent = `Datan lataus epäonnistui (${err.message}). Käynnistä paikallinen palvelin.`;
     els.roll.disabled = true;
     return;
   }
@@ -358,6 +404,14 @@ async function init() {
 
   els.roll.addEventListener('click', () => show(randomSeed()));
   els.copy.addEventListener('click', copyRecipe);
+
+  fillSelect(els.genre, styles.genres);
+  fillSelect(els.playingStyle, styles.playingStyles, '(ei valintaa)');
+  fillSelect(els.tone, styles.tones, '(ei valintaa)');
+  for (const select of [els.genre, els.playingStyle, els.tone]) {
+    select.addEventListener('change', () => show(randomSeed()));
+  }
+  for (const input of els.modeInputs) input.addEventListener('change', onModeChange);
   els.seedForm.addEventListener('submit', (event) => {
     event.preventDefault();
     const seed = Number(els.seedInput.value);
@@ -368,7 +422,7 @@ async function init() {
     show(seed);
   });
 
-  show(randomSeed());
+  onModeChange();
 }
 
 init();
