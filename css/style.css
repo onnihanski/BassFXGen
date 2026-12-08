@@ -212,3 +212,5 @@ button.primary {
 .addons summary { cursor: pointer; color: var(--muted); }
 .addons .note { color: var(--muted); font-size: 0.9em; margin: 8px 0; }
 .addon-list { display: flex; flex-wrap: wrap; gap: 6px 20px; }
+.pedal-select { display: flex; align-items: center; gap: 8px; margin: 0 0 16px; color: var(--muted); }
+.pedal-select select { color: var(--text); }

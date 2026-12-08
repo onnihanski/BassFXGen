@@ -14,11 +14,12 @@
   </header>
 
   <main>
-    <fieldset class="mode-switch">
-      <legend>Pedal</legend>
-      <label><input type="radio" name="pedal" value="b2four" checked> B2 Four (bass)</label>
-      <label><input type="radio" name="pedal" value="g2four"> G2 Four (guitar)</label>
-    </fieldset>
+    <label class="pedal-select">Pedal
+      <select id="pedal">
+        <option value="b2four" selected>B2 Four (bass)</option>
+        <option value="g2four">G2 Four (guitar)</option>
+      </select>
+    </label>
 
     <fieldset class="mode-switch">
       <legend>Mode</legend>

@@ -15,7 +15,7 @@ const SELECTED_PEDAL_KEY = 'bassfxgen.pedal';
 const els = {
   title: document.getElementById('app-title'),
   pedalName: document.getElementById('pedal-name'),
-  pedalInputs: document.querySelectorAll('input[name="pedal"]'),
+  pedalSelect: document.getElementById('pedal'),
   styleModeInput: document.querySelector('input[name="mode"][value="style"]'),
   styleModeNote: document.getElementById('style-mode-note'),
   roll: document.getElementById('roll'),
@@ -492,7 +492,7 @@ async function usePedal(p) {
   pedal = p;
   ({ effects, styles } = data);
   effectsById = new Map(effects.map((e) => [e.id, e]));
-  for (const input of els.pedalInputs) input.checked = input.value === p.id;
+  els.pedalSelect.value = p.id;
 
   els.title.textContent = `${p.name} Tone Generator`;
   document.title = `${p.name} Tone Generator`;
@@ -521,7 +521,7 @@ async function onPedalChange(event) {
     saveSelectedPedal(p.id);
     onModeChange();
   } else {
-    for (const input of els.pedalInputs) input.checked = input.value === pedal.id;
+    els.pedalSelect.value = pedal.id;
   }
 }
 
@@ -534,7 +534,7 @@ async function init() {
     els.roll.disabled = true;
     return;
   }
-  for (const input of els.pedalInputs) input.addEventListener('change', onPedalChange);
+  els.pedalSelect.addEventListener('change', onPedalChange);
 
   els.includePedal.checked = loadIncludePedal();
   els.includePedal.addEventListener('change', () => saveIncludePedal(els.includePedal.checked));
