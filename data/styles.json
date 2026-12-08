@@ -1,0 +1,165 @@
+{
+  "notes": [
+    "Mode A templates. Effect ids and param names come from effects.json; the values are musical starting points, not from the PDF.",
+    "genre.slots: the chain. Each slot has 'choices' (one is picked) and an optional 'chance' (0-1, default 1) of being used at all.",
+    "A choice is { effect, values }. A range value is a number; a list value is one of the effect's values, or an array of them to pick from.",
+    "Params a choice leaves out get the middle of the range (range) or the first value (list).",
+    "playingStyles and tones are modifiers: 'adjust' moves every param with that name by a fraction of its range (0.1 = 10 %),",
+    "'set' sets a list param where the effect has it, and 'add' adds slots if the chain has room and no effect of that category yet."
+  ],
+  "genres": [
+    {
+      "id": "funk",
+      "label": "Funk",
+      "slots": [
+        {
+          "choices": [
+            { "effect": "dynamic-compressor", "values": { "SENSE": 6, "ATTACK": "FAST", "TONE": 60, "VOL": 70 } },
+            { "effect": "optical-compressor", "values": { "DRIVE": 5, "LO": 50, "HI": 60, "VOL": 70 } }
+          ]
+        },
+        {
+          "chance": 0.6,
+          "choices": [
+            { "effect": "envelope-filter", "values": { "THRSHLD": 40, "ATTACK": 60, "MODE": "UP", "VOL": 70 } },
+            { "effect": "bass-auto-wah", "values": { "SENSE": [4, 5, 6], "RESO": 6, "DRY": 30, "VOL": 70 } }
+          ]
+        },
+        {
+          "choices": [
+            { "effect": "ag-750", "values": { "BASS": 55, "MID": 45, "TREBLE": 60, "GAIN": 30, "BRIGHT": "ON", "DEEP": "OFF", "VOL": 70, "BLEND": 100 } },
+            { "effect": "te400smx", "values": { "STYLE": "FINGER", "BASS": 3, "MID": -2, "TREBLE": 4, "GAIN": 30, "SHAPE": "OFF", "VOL": 70, "BLEND": 100 } }
+          ]
+        },
+        {
+          "chance": 0.3,
+          "choices": [
+            { "effect": "chorus-one", "values": { "DEPTH": 40, "RATE": 30, "TONE": 60, "MIX": 30 } }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rock",
+      "label": "Rock",
+      "slots": [
+        {
+          "chance": 0.7,
+          "choices": [
+            { "effect": "dynamic-compressor", "values": { "SENSE": 4, "ATTACK": "SLOW", "TONE": 50, "VOL": 70 } }
+          ]
+        },
+        {
+          "choices": [
+            { "effect": "bass-over-drive", "values": { "GAIN": 45, "TONE": 55, "BALANCE": 60, "VOL": 70 } },
+            { "effect": "blueberry-drive", "values": { "GAIN": 40, "TONE": 55, "BLEND": 60, "VOL": 70 } }
+          ]
+        },
+        {
+          "choices": [
+            { "effect": "ampg-svt", "values": { "BASS": 4, "MID-FREQ": ["500 Hz", "800 Hz"], "MID": 2, "TREBLE": 2, "GAIN": 50, "ULTRA": "OFF", "VOL": 70, "BLEND": 100 } },
+            { "effect": "b-man100", "values": { "BASS": 60, "MID-FREQ": ["500 Hz", "800 Hz"], "MID": 60, "TREBLE": 55, "GAIN": 50, "DEEP": "OFF", "VOL": 70, "BLEND": 100 } }
+          ]
+        },
+        {
+          "chance": 0.3,
+          "choices": [
+            { "effect": "room-reverb", "values": { "PRE DLY": 10, "DECAY": 6, "MIX": 15, "TAIL": "OFF" } }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "metal",
+      "label": "Metal",
+      "slots": [
+        {
+          "choices": [
+            { "effect": "zoom-noise-reduction", "values": { "DETECT": "GTRIN", "DEPTH": 70, "THRSHLD": 40, "DECAY": 30 } }
+          ]
+        },
+        {
+          "chance": 0.6,
+          "choices": [
+            { "effect": "160-compressor", "values": { "THRSHLD": -20, "RATIO": 4, "KNEE": "HARD", "VOL": 70 } }
+          ]
+        },
+        {
+          "choices": [
+            { "effect": "bass-metal-drive", "values": { "GAIN": 70, "TONE": 55, "BALANCE": 60, "VOL": 65 } },
+            { "effect": "dark-overdrive", "values": { "GAIN": 65, "ATTACK": "BOOST", "BLEND": 55, "VOL": 65 } }
+          ]
+        },
+        {
+          "choices": [
+            { "effect": "djent-preamp", "values": { "BASS": 60, "LO-MID": 45, "HI-MID": 65, "TREBLE": 60, "HIBOOST": "ON", "LOCUT": "40 Hz", "GAIN": 55, "VOL": 65 } },
+            { "effect": "dark-preamp", "values": { "BASS": 60, "LO-MID": 40, "HI-MID": 65, "TREBLE": 55, "BLEND": 70, "GAIN": 60, "VOL": 65, "BOOST": "LO+HI" } }
+          ]
+        },
+        {
+          "chance": 0.5,
+          "choices": [
+            { "effect": "ampg-svt", "values": { "BASS": 5, "MID-FREQ": "800 Hz", "MID": -3, "TREBLE": 4, "GAIN": 60, "ULTRA": "OFF", "VOL": 65, "BLEND": 100 } }
+          ]
+        }
+      ]
+    }
+  ],
+  "playingStyles": [
+    {
+      "id": "fingers",
+      "label": "Sormet",
+      "set": { "STYLE": "FINGER" },
+      "adjust": { "BASS": 0.05, "TREBLE": -0.05 }
+    },
+    {
+      "id": "pick",
+      "label": "Plektra",
+      "set": { "STYLE": "PICK" },
+      "adjust": { "MID": 0.1, "TREBLE": 0.05 }
+    },
+    {
+      "id": "slap",
+      "label": "Slap",
+      "set": { "STYLE": "SLAP" },
+      "adjust": { "BASS": 0.1, "MID": -0.15, "TREBLE": 0.15 },
+      "add": [
+        {
+          "choices": [
+            { "effect": "dynamic-compressor", "values": { "SENSE": 7, "ATTACK": "FAST", "TONE": 65, "VOL": 70 } }
+          ]
+        }
+      ]
+    }
+  ],
+  "tones": [
+    {
+      "id": "warm",
+      "label": "Lämmin",
+      "adjust": { "BASS": 0.1, "TREBLE": -0.15, "TONE": -0.15, "PRESENC": -0.1 }
+    },
+    {
+      "id": "bright",
+      "label": "Kirkas",
+      "set": { "BRIGHT": "ON" },
+      "adjust": { "TREBLE": 0.15, "TONE": 0.15, "PRESENC": 0.15 }
+    },
+    {
+      "id": "dirty",
+      "label": "Likainen",
+      "adjust": { "GAIN": 0.25 },
+      "add": [
+        {
+          "choices": [
+            { "effect": "bass-over-drive", "values": { "GAIN": 55, "TONE": 50, "BALANCE": 50, "VOL": 70 } }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "soft",
+      "label": "Pehmeä",
+      "adjust": { "GAIN": -0.2, "TREBLE": -0.1, "TONE": -0.1 }
+    }
+  ]
+}
