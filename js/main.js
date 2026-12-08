@@ -9,10 +9,13 @@ import {
   exportFavourites, parseFavouritesFile, checkFavourites, mergeFavourites, MAX_SEED,
 } from './favourites.js';
 
+const PEDAL_KEY = 'b2four.includePedal';
+
 const els = {
   roll: document.getElementById('roll'),
   seedForm: document.getElementById('seed-form'),
   seedInput: document.getElementById('seed-input'),
+  includePedal: document.getElementById('include-pedal'),
   recipeSeed: document.getElementById('recipe-seed'),
   copy: document.getElementById('copy'),
   slots: document.getElementById('slots'),
@@ -102,9 +105,30 @@ function render(recipe) {
   els.saveFav.disabled = false;
 }
 
+// The expression pedal choice is remembered between visits. localStorage can
+// throw (e.g. blocked storage), and then the choice just isn't remembered.
+function loadIncludePedal() {
+  try {
+    return localStorage.getItem(PEDAL_KEY) === 'true';
+  } catch {
+    return false;
+  }
+}
+
+function saveIncludePedal(value) {
+  try {
+    localStorage.setItem(PEDAL_KEY, String(value));
+  } catch {
+    // Not saved; the checkbox still works for this visit.
+  }
+}
+
 // Rolls a recipe; locked slots from the current recipe are kept.
 function show(seed) {
-  currentRecipe = generateRandom(effects, seed, { locked: lockedSlots() });
+  currentRecipe = generateRandom(effects, seed, {
+    locked: lockedSlots(),
+    includePedal: els.includePedal.checked,
+  });
   render(currentRecipe);
   els.seedInput.value = String(seed);
   els.status.textContent = '';
@@ -328,6 +352,9 @@ async function init() {
   }
   effectsById = new Map(effects.map((e) => [e.id, e]));
   initFavourites();
+
+  els.includePedal.checked = loadIncludePedal();
+  els.includePedal.addEventListener('change', () => saveIncludePedal(els.includePedal.checked));
 
   els.roll.addEventListener('click', () => show(randomSeed()));
   els.copy.addEventListener('click', copyRecipe);

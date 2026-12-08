@@ -3,9 +3,9 @@
 
 import { MAX_EFFECTS, validateChain } from './rules.js';
 
-export const STORAGE_KEY = 'bassfxgen.favourites';
+export const STORAGE_KEY = 'b2four.favourites';
 export const MAX_NAME_LENGTH = 60;
-export const FILE_FORMAT = 'bassfxgen-favourites';
+export const FILE_FORMAT = 'b2four.favourites';
 export const FILE_VERSION = 1;
 export const MAX_SEED = 4294967295;
 
