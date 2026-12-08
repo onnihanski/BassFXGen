@@ -25,6 +25,7 @@
       <legend>Mode</legend>
       <div class="segmented">
         <label><input type="radio" name="mode" value="style" checked> Style</label>
+        <label><input type="radio" name="mode" value="describe"> Describe</label>
         <label><input type="radio" name="mode" value="random"> Random</label>
         <label><input type="radio" name="mode" value="build"> Build</label>
       </div>
@@ -41,6 +42,16 @@
       <label>Tone
         <select id="tone"></select>
       </label>
+    </section>
+
+    <section id="describe-controls" class="describe-controls" aria-label="Describe your tone" hidden>
+      <label for="describe-text">Describe your tone</label>
+      <textarea id="describe-text" rows="3" maxlength="300" autocomplete="off" spellcheck="false"
+                placeholder="e.g. warm 80s chorus, fingers, a touch of grit"></textarea>
+      <p class="note">Genres, playing styles, sound words (warm, growly, scooped), effects (fuzz, chorus,
+        slapback), "no reverb", "very" / "a little", and some well-known bassists. Press Enter to create.</p>
+      <div id="describe-examples" class="chips" role="group" aria-label="Examples"></div>
+      <div id="describe-result" class="describe-result" aria-live="polite"></div>
     </section>
 
     <section class="controls" aria-label="Create">
