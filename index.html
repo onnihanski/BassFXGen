@@ -46,12 +46,25 @@
         <input id="include-pedal" type="checkbox">
         I have an expression pedal (FP02M)
       </label>
+
+      <div class="ratings-bar">
+        <label class="option">
+          <input id="use-ratings" type="checkbox">
+          Lean rolls toward my ratings
+        </label>
+        <span id="ratings-count" class="muted"></span>
+        <button type="button" id="reset-ratings" class="small">Reset ratings</button>
+      </div>
     </section>
 
     <section class="recipe" aria-labelledby="recipe-title">
       <div class="recipe-head">
         <h2 id="recipe-title">Recipe</h2>
         <span id="recipe-seed" class="seed-tag"></span>
+        <div class="rate" role="group" aria-label="Rate this recipe">
+          <button type="button" id="like" aria-pressed="false" disabled>👍 Like</button>
+          <button type="button" id="dislike" aria-pressed="false" disabled>👎 Dislike</button>
+        </div>
         <button type="button" id="copy" disabled>Copy as text</button>
       </div>
       <ol id="slots" class="slots"></ol>

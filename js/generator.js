@@ -26,6 +26,9 @@ export function randomValues(effect, rng) {
 //   They are re-sorted with the new effects, so their slot number can change.
 // options.includePedal: also pick PEDAL effects. Off by default, because they
 //   need an expression pedal (ZOOM FP02M) to do anything.
+// options.weights: optional Map effectId -> weight (> 0) from ratings (js/ratings.js).
+//   Effects with a bigger weight come up more often. Without it the result is
+//   exactly what it was before ratings existed, so old seeds still reproduce.
 // Returns { seed, slots: [{ effectId, name, category, values, locked }] }.
 export function generateRandom(effects, seed, options = {}) {
   const locked = options.locked ?? [];
@@ -49,12 +52,13 @@ export function generateRandom(effects, seed, options = {}) {
 
   // Only effects whose category has a place in the order can be used,
   // and each effect at most once.
-  const pool = rng.shuffle(
-    effects.filter((e) =>
-      categoryRank(e.category) !== -1 &&
-      !lockedIds.has(e.id) &&
-      (options.includePedal || e.category !== 'PEDAL'))
-  );
+  const usable = effects.filter((e) =>
+    categoryRank(e.category) !== -1 &&
+    !lockedIds.has(e.id) &&
+    (options.includePedal || e.category !== 'PEDAL'));
+  const pool = options.weights
+    ? weightedShuffle(usable, (e) => weightOf(options.weights, e.id), rng)
+    : rng.shuffle(usable);
   for (const effect of pool) {
     if (chosen.length === size) break;
     if (categoryFits(effect.category, chosen.map((c) => c.category))) {
@@ -76,6 +80,8 @@ export function generateRandom(effects, seed, options = {}) {
 // choice: { genre, playingStyle?, tone? } as ids; playingStyle and tone may be empty.
 // options.variation: random variation as a fraction of each range (default 0.05),
 //   so the same choices give a few different versions.
+// options.weights: optional Map effectId -> weight from ratings; where a template
+//   slot has several choices, heavier ones are picked more often.
 // Returns { seed, style: { genre, playingStyle, tone, label }, slots }.
 export const DEFAULT_VARIATION = 0.05;
 
@@ -99,7 +105,9 @@ export function generateFromStyle(effects, styles, seed, choice, options = {}) {
         !(onlyNewCategory && used.includes(effect.category));
     });
     if (candidates.length === 0 || chosen.length === MAX_EFFECTS) return;
-    const pick = rng.pick(candidates);
+    const pick = options.weights
+      ? weightedPick(candidates, (c) => weightOf(options.weights, c.effect), rng)
+      : rng.pick(candidates);
     chosen.push({ effect: effectsById.get(pick.effect), values: pick.values ?? {} });
   };
   for (const slot of genre.slots) {
@@ -124,6 +132,32 @@ export function generateFromStyle(effects, styles, seed, choice, options = {}) {
     style: { genre: genre.id, playingStyle: playingStyle?.id ?? '', tone: tone?.id ?? '', label },
     slots,
   };
+}
+
+// Weight of an effect; unknown or invalid weights count as 1.
+function weightOf(weights, id) {
+  const w = weights.get(id);
+  return typeof w === 'number' && w > 0 && Number.isFinite(w) ? w : 1;
+}
+
+// Weighted random order (Efraimidis–Spirakis): each item gets the key u^(1/w)
+// and the biggest keys come first. Uses one rng draw per item.
+export function weightedShuffle(items, weight, rng) {
+  return items
+    .map((item, i) => ({ item, i, key: rng.next() ** (1 / weight(item)) }))
+    .sort((a, b) => b.key - a.key || a.i - b.i)
+    .map(({ item }) => item);
+}
+
+// One item, chosen with probability proportional to its weight. One rng draw.
+export function weightedPick(items, weight, rng) {
+  const ws = items.map(weight);
+  let r = rng.next() * ws.reduce((a, b) => a + b, 0);
+  for (let i = 0; i < items.length; i++) {
+    r -= ws[i];
+    if (r < 0) return items[i];
+  }
+  return items[items.length - 1];
 }
 
 function findStyle(list, id, what) {
@@ -185,7 +219,9 @@ export function recipeToText(recipe, effectsById) {
   const lockedCount = recipe.slots.filter((s) => s.locked).length;
   const lockNote = lockedCount ? `, ${lockedCount} locked` : '';
   const styleNote = recipe.style ? `: ${recipe.style.label}` : '';
-  const lines = [`B2 Four recipe${styleNote} (seed ${recipe.seed}${lockNote})`];
+  // With the ratings bias on, the seed alone doesn't recreate the recipe either.
+  const biasNote = recipe.biased ? ', leaned to ratings' : '';
+  const lines = [`B2 Four recipe${styleNote} (seed ${recipe.seed}${lockNote}${biasNote})`];
   recipe.slots.forEach((slot, i) => {
     const effect = effectsById.get(slot.effectId);
     const knobs = effect.params
