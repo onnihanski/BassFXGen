@@ -30,7 +30,7 @@ export function makeFavourite(recipe, name, { id = newId(), now = new Date() } =
 }
 
 export function defaultName(recipe) {
-  return `Resepti ${recipe.seed}`;
+  return `Recipe ${recipe.seed}`;
 }
 
 export function cleanName(name) {

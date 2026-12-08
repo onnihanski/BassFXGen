@@ -52,7 +52,7 @@ test('makeFavourite copies the recipe without lock state', () => {
 });
 
 test('an empty name falls back to the seed, long names are cut', () => {
-  assert.equal(makeFavourite(recipe(7), '   ', { id: 'a', now: NOW }).name, 'Resepti 7');
+  assert.equal(makeFavourite(recipe(7), '   ', { id: 'a', now: NOW }).name, 'Recipe 7');
   assert.equal(makeFavourite(recipe(7), '  Iso   basso ', { id: 'a', now: NOW }).name, 'Iso basso');
   assert.equal(makeFavourite(recipe(7), 'x'.repeat(200), { id: 'a', now: NOW }).name.length, MAX_NAME_LENGTH);
 });
@@ -188,7 +188,7 @@ test('imported favourites are cleaned', () => {
   const expected = fav(42);
   assert.equal(typeof favourite.id, 'string');
   assert.notEqual(favourite.id, '123');
-  assert.equal(favourite.name, 'Resepti 42');
+  assert.equal(favourite.name, 'Recipe 42');
   assert.equal(favourite.savedAt, NOW.toISOString());
   assert.ok(!('extra' in favourite));
   assert.deepEqual(favourite.recipe, expected.recipe);
