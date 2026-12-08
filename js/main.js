@@ -32,6 +32,7 @@ const els = {
   includePedal: document.getElementById('include-pedal'),
   addons: document.getElementById('addons'),
   addonList: document.getElementById('addon-list'),
+  addonAll: document.getElementById('addon-all'),
   recipeSeed: document.getElementById('recipe-seed'),
   copy: document.getElementById('copy'),
   slots: document.getElementById('slots'),
@@ -553,6 +554,20 @@ function saveInstalledAddons() {
   }
 }
 
+// "Select all" is ticked when every add-on is, and half-ticked when only some are.
+function updateAddonAll() {
+  const boxes = [...els.addonList.querySelectorAll('input')];
+  const ticked = boxes.filter((box) => box.checked).length;
+  els.addonAll.checked = boxes.length > 0 && ticked === boxes.length;
+  els.addonAll.indeterminate = ticked > 0 && ticked < boxes.length;
+}
+
+function selectAllAddons() {
+  for (const box of els.addonList.querySelectorAll('input')) box.checked = els.addonAll.checked;
+  updateAddonAll();
+  saveInstalledAddons();
+}
+
 function installedAddons() {
   return [...els.addonList.querySelectorAll('input:checked')].map((input) => input.value);
 }
@@ -567,10 +582,14 @@ function renderAddons() {
     input.type = 'checkbox';
     input.value = effect.id;
     input.checked = installed.has(effect.id);
-    input.addEventListener('change', saveInstalledAddons);
+    input.addEventListener('change', () => {
+      updateAddonAll();
+      saveInstalledAddons();
+    });
     label.append(input, ` ${effect.name} (${effect.category})`);
     return label;
   }));
+  updateAddonAll();
 }
 
 function saveFlag(key, value) {
@@ -1013,6 +1032,7 @@ async function onPedalChange(event) {
 new ResizeObserver(() => markRowEnds(els.slots)).observe(els.slots);
 
 async function init() {
+  els.addonAll.addEventListener('change', selectAllAddons);
   // Pedal looks are only decoration: without them every effect gets a plain fallback look.
   try {
     looks = await loadJson('data/looks.json');
