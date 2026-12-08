@@ -13,6 +13,7 @@ import {
 } from './favourites.js';
 import { rateRecipe, ratingOf, effectWeights, loadRatings, saveRatings } from './ratings.js';
 import { initPedal } from './pedal-ui.js';
+import { libraryGroups, categoryCounts, startValues } from './library.js';
 
 const PEDAL_KEY = 'b2four.includePedal';
 const SELECTED_PEDAL_KEY = 'bassfxgen.pedal';
@@ -56,6 +57,12 @@ const els = {
   editChain: document.getElementById('edit-chain'),
   patchName: document.getElementById('midi-name'),
   patchLevel: document.getElementById('midi-level'),
+  library: document.getElementById('library'),
+  libraryCount: document.getElementById('library-count'),
+  librarySearch: document.getElementById('library-search'),
+  libraryFilters: document.getElementById('library-filters'),
+  libraryList: document.getElementById('library-list'),
+  libraryStatus: document.getElementById('library-status'),
 };
 
 let pedal = DEFAULT_PEDAL;
@@ -72,8 +79,9 @@ let ratings = [];
 let confirmReset = false;    // "Reset ratings" was clicked once
 let pedalUi = null;          // "Pedal (MIDI)" section, see pedal-ui.js
 let editingChain = false;    // "Edit chain" is on: swap, add, remove and move pedals
+let libraryCategory = '';    // category chip picked in the pedal library ('' = all)
 
-// 'style' = mode A (style template), 'random' = mode B (random).
+// 'style' = mode A (style template), 'random' = mode B (random), 'build' = by hand from the pedal library.
 function currentMode() {
   return document.querySelector('input[name="mode"]:checked').value;
 }
@@ -167,7 +175,7 @@ function renderEditBar(index) {
     iconButton('right', `Move ${name} later in the chain`, () => changeChain(moveSlot(slots, index, 1), index + 1),
       !canMove(slots, index, 1, effectsById, pedal), ORDER_NOTE),
     iconButton('remove', `Remove ${name}`, () => changeChain(removeSlot(slots, index), Math.max(0, index - 1)),
-      slots.length <= 1, 'A recipe needs at least one effect'),
+      slots.length <= 1 && currentMode() !== 'build', 'A recipe needs at least one effect'),
   );
   return bar;
 }
@@ -217,6 +225,7 @@ function markEdited() {
 }
 
 function recipeOrigin(recipe) {
+  if (recipe.built) return recipe.slots.length ? 'built by hand' : 'empty: pick pedals from the library below';
   if (recipe.edited) return 'edited';
   return recipe.seed === null ? 'read from the pedal' : `seed ${recipe.seed}`;
 }
@@ -261,12 +270,109 @@ function render(recipe) {
   renderRecipeMeta(recipe);
   updateRollLabel();
   renderRating();
-  els.copy.disabled = false;
-  els.editChain.disabled = false;
+  const empty = recipe.slots.length === 0;
+  els.copy.disabled = empty;
+  els.editChain.disabled = empty;
   els.patchName.value = recipe.patchName ?? '';
   els.patchLevel.value = recipe.level ?? '';
-  els.saveFav.disabled = false;
+  els.saveFav.disabled = empty;
   pedalUi?.refresh();
+  if (currentMode() === 'build') renderLibrary();
+}
+
+// --- Pedal library (Build mode): pick pedals to build a tone by hand ---
+
+function libraryOptions() {
+  return { includePedal: els.includePedal.checked, installedAddons: installedAddons() };
+}
+
+function renderLibraryFilters() {
+  if (!pedal.categoryOrder.includes(libraryCategory)) libraryCategory = '';
+  const chip = (category, label) => {
+    const button = el('button', 'chip', label);
+    button.type = 'button';
+    button.setAttribute('aria-pressed', String(libraryCategory === category));
+    button.addEventListener('click', () => {
+      libraryCategory = category;
+      renderLibraryFilters();
+      renderLibrary();
+    });
+    return button;
+  };
+  els.libraryFilters.replaceChildren(
+    chip('', `All ${effects.length}`),
+    ...categoryCounts(effects, pedal).map(({ category, count }) => chip(category, `${category} ${count}`)),
+  );
+}
+
+function libraryItem({ effect, blocker }) {
+  const item = el('li', 'lib-item');
+  const inChain = currentRecipe.slots.filter((s) => s.effectId === effect.id).length;
+  item.classList.toggle('blocked', Boolean(blocker) && !inChain);
+  item.classList.toggle('in-chain', inChain > 0);
+  const board = el('ul', 'lib-pedal');
+  const slot = { name: effect.name, category: effect.category, values: startValues(effect), locked: false };
+  board.append(renderPedal(slot, effect, lookFor(effect.id, looks)));
+  board.setAttribute('aria-hidden', 'true');
+  item.append(board);
+  if (inChain) item.append(el('span', 'lib-badge', inChain > 1 ? `In the chain \u00d7${inChain}` : 'In the chain'));
+  if (blocker && inChain) {
+    // Already there: the badge says enough.
+  } else if (blocker) {
+    // The reason stands where the button would be; the name is for screen readers.
+    const reason = el('span', 'lib-reason', blocker);
+    reason.setAttribute('aria-label', `${effect.name}: ${blocker}`);
+    item.append(reason);
+  } else {
+    const add = el('button', 'lib-add', 'Add to chain');
+    add.type = 'button';
+    add.setAttribute('aria-label', `Add ${effect.name} (${effect.category}) to the chain`);
+    add.addEventListener('click', () => addFromLibrary(effect));
+    item.append(add);
+  }
+  return item;
+}
+
+function renderLibrary() {
+  if (!currentRecipe) return;
+  const groups = libraryGroups(effects, currentRecipe.slots, effectsById, pedal,
+    { category: libraryCategory, search: els.librarySearch.value, ...libraryOptions() });
+  const sections = groups.map(({ category, effects: list }) => {
+    const section = el('section', 'lib-group');
+    const list_ = el('ul', 'lib-grid');
+    list_.append(...list.map(libraryItem));
+    section.append(el('h3', 'side-heading', `${category} (${list.length})`), list_);
+    return section;
+  });
+  if (!sections.length) sections.push(el('p', 'muted', 'No pedals match.'));
+  els.libraryList.replaceChildren(...sections);
+  const shown = groups.reduce((n, g) => n + g.effects.length, 0);
+  const max = els.includePedal.checked ? pedal.maxEffects : pedal.maxOtherEffects;
+  els.libraryCount.textContent = `${shown} ${shown === 1 ? "pedal" : "pedals"} · ${currentRecipe.slots.length} of ${max} in the chain`;
+}
+
+function addFromLibrary(effect) {
+  const slots = addEffect(currentRecipe.slots, effect, startValues(effect), pedal);
+  const index = slots.findIndex((s) => s.effectId === effect.id && !currentRecipe.slots.includes(s));
+  currentRecipe.slots = slots;
+  markEdited();
+  render(currentRecipe);
+  els.libraryStatus.textContent = `${effect.name} added to slot ${index + 1}.`;
+}
+
+// Build mode starts from the recipe on the card, so a roll can be finished by
+// hand; "Start over" empties the chain.
+function startBuild(keep) {
+  if (keep && currentRecipe) {
+    for (const slot of currentRecipe.slots) slot.locked = false;
+  } else {
+    currentRecipe = { pedal: pedal.id, seed: null, edited: true, built: true, slots: [] };
+  }
+  els.seedInput.value = '';
+  els.status.textContent = '';
+  els.libraryStatus.textContent = '';
+  renderLibraryFilters();
+  render(currentRecipe);
 }
 
 // Checkbox choices are remembered between visits. localStorage can throw
@@ -348,7 +454,9 @@ function saveFlag(key, value) {
 }
 
 function updateRollLabel() {
-  if (currentMode() === 'style') {
+  if (currentMode() === 'build') {
+    els.roll.textContent = 'Start over';
+  } else if (currentMode() === 'style') {
     els.roll.textContent = 'Create recipe';
   } else {
     els.roll.textContent = lockedSlots().length ? 'Reroll the others' : 'Roll a new recipe';
@@ -429,8 +537,16 @@ function fillSelect(select, items, emptyLabel) {
 }
 
 function onModeChange() {
-  const styleMode = currentMode() === 'style';
-  els.styleControls.hidden = !styleMode;
+  const mode = currentMode();
+  els.styleControls.hidden = mode !== 'style';
+  els.seedForm.hidden = mode === 'build';
+  els.library.hidden = mode !== 'build';
+  if (mode === 'build') {
+    // Edit chain is on while building, for moving and removing pedals.
+    if (!editingChain) toggleEditChain();
+    startBuild(true);
+    return;
+  }
   // Locks belong to mode B; drop them when switching so they don't come back unexpectedly.
   if (currentRecipe) {
     for (const slot of currentRecipe.slots) slot.locked = false;
@@ -791,7 +907,9 @@ async function init() {
   els.includePedal.checked = loadFlag(PEDAL_KEY, false);
   els.includePedal.addEventListener('change', () => saveFlag(PEDAL_KEY, els.includePedal.checked));
 
-  els.roll.addEventListener('click', () => show(randomSeed()));
+  els.roll.addEventListener('click', () => (currentMode() === 'build' ? startBuild(false) : show(randomSeed())));
+  els.librarySearch.addEventListener('input', renderLibrary);
+  els.includePedal.addEventListener('change', () => currentRecipe && render(currentRecipe));
   els.copy.addEventListener('click', copyRecipe);
   // Patch name and level belong to the recipe: copied, saved with favourites
   // and sent to the pedal (pedal-ui.js reads the same fields).
