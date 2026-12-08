@@ -72,6 +72,91 @@ export function generateRandom(effects, seed, options = {}) {
   return { seed, slots };
 }
 
+// Mode A: a chain from a style template (data/styles.json).
+// choice: { genre, playingStyle?, tone? } as ids; playingStyle and tone may be empty.
+// options.variation: random variation as a fraction of each range (default 0.05),
+//   so the same choices give a few different versions.
+// Returns { seed, style: { genre, playingStyle, tone, label }, slots }.
+export const DEFAULT_VARIATION = 0.05;
+
+export function generateFromStyle(effects, styles, seed, choice, options = {}) {
+  const genre = findStyle(styles.genres, choice.genre, 'genre');
+  const playingStyle = choice.playingStyle ? findStyle(styles.playingStyles, choice.playingStyle, 'playing style') : null;
+  const tone = choice.tone ? findStyle(styles.tones, choice.tone, 'tone') : null;
+  const modifiers = [playingStyle, tone].filter(Boolean);
+  const variation = options.variation ?? DEFAULT_VARIATION;
+  const effectsById = new Map(effects.map((e) => [e.id, e]));
+  const rng = createRng(seed);
+
+  // Genre slots first, then slots the modifiers add.
+  const chosen = [];
+  const tryAdd = (slot, onlyNewCategory) => {
+    const used = chosen.map((c) => c.effect.category);
+    const candidates = slot.choices.filter((c) => {
+      const effect = effectsById.get(c.effect);
+      if (!effect) throw new Error(`unknown effect in styles.json: ${c.effect}`);
+      return !chosen.some((x) => x.effect.id === effect.id) && categoryFits(effect.category, used) &&
+        !(onlyNewCategory && used.includes(effect.category));
+    });
+    if (candidates.length === 0 || chosen.length === MAX_EFFECTS) return;
+    const pick = rng.pick(candidates);
+    chosen.push({ effect: effectsById.get(pick.effect), values: pick.values ?? {} });
+  };
+  for (const slot of genre.slots) {
+    // Draw the chance even for slots that always play, so the sequence stays stable.
+    if (rng.next() < (slot.chance ?? 1)) tryAdd(slot, false);
+  }
+  for (const modifier of modifiers) {
+    for (const slot of modifier.add ?? []) tryAdd(slot, true);
+  }
+
+  const slots = sortByOrder(chosen.map((c) => ({ ...c, category: c.effect.category }))).map((c) => ({
+    effectId: c.effect.id,
+    name: c.effect.name,
+    category: c.effect.category,
+    values: styleValues(c.effect, c.values, modifiers, variation, rng),
+    locked: false,
+  }));
+
+  const label = [genre, playingStyle, tone].filter(Boolean).map((s) => s.label).join(', ');
+  return {
+    seed,
+    style: { genre: genre.id, playingStyle: playingStyle?.id ?? '', tone: tone?.id ?? '', label },
+    slots,
+  };
+}
+
+function findStyle(list, id, what) {
+  const style = list.find((s) => s.id === id);
+  if (!style) throw new RangeError(`unknown ${what}: ${id}`);
+  return style;
+}
+
+// Values for one effect: template value, then modifiers, then a little variation.
+function styleValues(effect, templateValues, modifiers, variation, rng) {
+  const values = {};
+  for (const param of effect.params) {
+    let value = templateValues[param.name];
+    if (param.type === 'list') {
+      if (Array.isArray(value)) value = rng.pick(value);
+      for (const m of modifiers) {
+        const set = m.set?.[param.name];
+        if (set !== undefined && param.values.includes(set)) value = set;
+      }
+      values[param.name] = value ?? param.values[0];
+    } else {
+      const span = param.max - param.min;
+      let number = value ?? (param.min + param.max) / 2;
+      for (const m of modifiers) number += (m.adjust?.[param.name] ?? 0) * span;
+      number += (rng.next() * 2 - 1) * variation * span;
+      const factor = 10 ** (param.decimals ?? 0);
+      const rounded = Math.round(number * factor) / factor;
+      values[param.name] = Math.min(param.max, Math.max(param.min, rounded));
+    }
+  }
+  return values;
+}
+
 function checkLocked(locked) {
   if (locked.length > MAX_EFFECTS) {
     throw new RangeError(`too many locked slots: ${locked.length} > ${MAX_EFFECTS}`);
@@ -99,7 +184,8 @@ export function recipeToText(recipe, effectsById) {
   // With locked slots the seed alone doesn't recreate the recipe, so say so.
   const lockedCount = recipe.slots.filter((s) => s.locked).length;
   const lockNote = lockedCount ? `, ${lockedCount} locked` : '';
-  const lines = [`B2 Four recipe (seed ${recipe.seed}${lockNote})`];
+  const styleNote = recipe.style ? `: ${recipe.style.label}` : '';
+  const lines = [`B2 Four recipe${styleNote} (seed ${recipe.seed}${lockNote})`];
   recipe.slots.forEach((slot, i) => {
     const effect = effectsById.get(slot.effectId);
     const knobs = effect.params

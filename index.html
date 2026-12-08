@@ -10,12 +10,30 @@
 <body>
   <header class="site-header">
     <h1>B2 Four Tone Generator</h1>
-    <p class="lead">Generate a patch recipe for the Zoom B2 Four and enter it on the pedal by hand.</p>
+    <p class="lead">Create a patch recipe for the Zoom B2 Four from a style template or at random, then enter it on the pedal by hand.</p>
   </header>
 
   <main>
-    <section class="controls" aria-label="Random roll">
-      <button type="button" id="roll" class="primary">Roll a new recipe</button>
+    <fieldset class="mode-switch">
+      <legend>Mode</legend>
+      <label><input type="radio" name="mode" value="style" checked> Style template</label>
+      <label><input type="radio" name="mode" value="random"> Random</label>
+    </fieldset>
+
+    <section id="style-controls" class="style-controls" aria-label="Style template">
+      <label>Genre
+        <select id="genre"></select>
+      </label>
+      <label>Playing style
+        <select id="playing-style"></select>
+      </label>
+      <label>Tone
+        <select id="tone"></select>
+      </label>
+    </section>
+
+    <section class="controls" aria-label="Create">
+      <button type="button" id="roll" class="primary">Create recipe</button>
 
       <form id="seed-form" class="seed-form">
         <label for="seed-input">Seed</label>
