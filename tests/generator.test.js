@@ -61,8 +61,15 @@ test('recipeToText lists every slot and knob', () => {
   });
 });
 
+// A seed only recreates a recipe with the same effect data, so this check uses
+// the first 10 effects the data had when the expected recipe was recorded.
+const FIRST_TEN = [
+  'dynamic-compressor', 'envelope-filter', 'bass-over-drive', 'dark-overdrive', 'bass-driver-preamp',
+  'chorus-one', 'analog-delay', 'room-reverb', 'fliptop', 'ag-750',
+].map((id) => byId.get(id));
+
 test('seed 42 still gives the same recipe as before locking existed', () => {
-  const { slots } = generateRandom(effects, 42);
+  const { slots } = generateRandom(FIRST_TEN, 42);
   assert.deepEqual(slots.map((s) => s.effectId), ['dynamic-compressor', 'bass-over-drive', 'ag-750', 'analog-delay']);
   assert.deepEqual(slots[0].values, { SENSE: 2, ATTACK: 'FAST', TONE: 75, VOL: 31 });
   assert.equal(slots[3].values.TIME, 743);
