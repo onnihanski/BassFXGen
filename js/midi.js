@@ -2,7 +2,9 @@
 // The message formats are in zoom-sysex.js; this file only sends, receives and logs.
 
 import { IDENTITY_REQUEST, parseIdentityReply, expectedReply, isCurrentPatchDump, toHex } from './zoom-sysex.js';
-import { requestCurrentPatch } from './zoom-patch.js';
+import {
+  requestCurrentPatch, requestBankInfo, isBankInfo, parseBankInfo, requestSlotPatch, parseSlotPatchDump, isSlotPatchDump,
+} from './zoom-patch.js';
 
 const REPLY_TIMEOUT_MS = 1000;
 
@@ -136,6 +138,38 @@ export function readCurrentPatch(connection) {
     'Read current patch',
     3000,
   );
+}
+
+// Download every memory slot (read only, nothing is written to the pedal).
+// Returns { info, patches: [{ bank, program, data }], failed: [number] }.
+export async function downloadAllPatches(connection, onProgress = () => {}) {
+  const id = connection.pedal.deviceId;
+  const reply = await connection.request(requestBankInfo(id), isBankInfo, 'Bank/patch info');
+  const info = reply && parseBankInfo(reply);
+  if (!info || !info.patchCount || !info.patchesPerBank) {
+    throw new Error('the pedal did not say how many patches it has');
+  }
+  const patches = [];
+  const failed = [];
+  for (let n = 0; n < info.patchCount; n++) {
+    const bank = Math.floor(n / info.patchesPerBank);
+    const program = n % info.patchesPerBank;
+    const dump = await connection.request(
+      requestSlotPatch(id, bank, program),
+      (data) => {
+        if (!isSlotPatchDump(data)) return false;
+        const p = parseSlotPatchDump(data);
+        return p !== null && p.bank === bank && p.program === program;
+      },
+      `Read patch ${n + 1}`,
+      3000,
+    );
+    const parsed = dump && parseSlotPatchDump(dump);
+    if (parsed && parsed.checksumOk) patches.push({ bank, program, data: parsed.data });
+    else failed.push(n + 1);
+    onProgress(n + 1, info.patchCount);
+  }
+  return { info, patches, failed };
 }
 
 const LOG_MAX_BYTES = 40; // patch dumps are ~1000 bytes; shorten them in the log

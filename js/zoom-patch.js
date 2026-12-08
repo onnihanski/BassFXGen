@@ -48,17 +48,62 @@ export function zoomChecksum(data) {
   return (~crc32(data)) >>> 0;
 }
 
-// Current-patch dump: F0 52 00 <id> 64 12 00 <length LSB> <length MSB>
-//   <patch, 7-bit packed> <checksum, 5 bytes> F7
+// The packed patch and checksum at the end of a dump, from index start:
+// <length LSB> <length MSB> <patch, 7-bit packed> <checksum, 5 bytes> F7.
 // length is the size of the unpacked patch. Returns { data, checksumOk } or null.
-export function parseCurrentPatchDump(message) {
-  const m = Array.from(message);
-  if (m.length < 16 || m[0] !== 0xf0 || m[4] !== 0x64 || m[5] !== 0x12 || m.at(-1) !== 0xf7) return null;
-  const length = m[7] | (m[8] << 7);
-  const data = sevenToEight(m.slice(9, -6)).slice(0, length);
+function unpackDump(m, start) {
+  const length = m[start] | (m[start + 1] << 7);
+  const data = sevenToEight(m.slice(start + 2, -6)).slice(0, length);
   if (data.length !== length) return null;
   const sent = m.slice(-6, -1).reduce((sum, b, i) => sum + b * 2 ** (7 * i), 0);
   return { data, checksumOk: sent === zoomChecksum(data) };
+}
+
+// Current-patch dump: F0 52 00 <id> 64 12 00 <length 2> <patch> <checksum 5> F7
+export function parseCurrentPatchDump(message) {
+  const m = Array.from(message);
+  if (m.length < 16 || m[0] !== 0xf0 || m[4] !== 0x64 || m[5] !== 0x12 || m.at(-1) !== 0xf7) return null;
+  return unpackDump(m, 7);
+}
+
+// --- Memory slots (bank and program) -----------------------------------------
+// GUESSES from zoom-explorer's MS Plus notes; the 45 00 dump format was seen on
+// a real B2 FOUR (it sends one by itself when AUTO SAVE stores a patch).
+
+// Ask how many patches there are: F0 52 00 <id> 44 F7, answered with
+// F0 52 00 <id> 43 <count 2> <patch length 2> <unknown 2> <patches per bank 2> ... F7 (2 = LSB, MSB, 7 bits each)
+export const requestBankInfo = (deviceId) => [0xf0, 0x52, 0x00, deviceId, 0x44, 0xf7];
+
+export function isBankInfo(message) {
+  return message.length > 13 && message[1] === 0x52 && message[4] === 0x43;
+}
+
+export function parseBankInfo(message) {
+  const m = Array.from(message);
+  if (!isBankInfo(m)) return null;
+  const two = (i) => m[i] | (m[i + 1] << 7);
+  return { patchCount: two(5), patchLength: two(7), patchesPerBank: two(11) };
+}
+
+const lsbMsb = (n) => [n & 0x7f, (n >> 7) & 0x7f];
+
+// Ask for the patch in a memory slot: F0 52 00 <id> 46 00 00 <bank 2> <program 2> F7
+export function requestSlotPatch(deviceId, bank, program) {
+  return [0xf0, 0x52, 0x00, deviceId, 0x46, 0x00, 0x00, ...lsbMsb(bank), ...lsbMsb(program), 0xf7];
+}
+
+// Memory-slot dump: F0 52 00 <id> 45 00 00 <bank 2> <program 2> <length 2> <patch> <checksum 5> F7
+export function isSlotPatchDump(message) {
+  return message.length > 20 && message[1] === 0x52 && message[4] === 0x45 && message[5] === 0x00;
+}
+
+// Returns { bank, program, data, checksumOk } or null.
+export function parseSlotPatchDump(message) {
+  const m = Array.from(message);
+  if (!isSlotPatchDump(m) || m.at(-1) !== 0xf7) return null;
+  const unpacked = unpackDump(m, 11);
+  if (!unpacked) return null;
+  return { bank: m[7] | (m[8] << 7), program: m[9] | (m[10] << 7), ...unpacked };
 }
 
 const readU32 = (d, at) => (d[at] | (d[at + 1] << 8) | (d[at + 2] << 16) | (d[at + 3] << 24)) >>> 0;
@@ -212,6 +257,45 @@ export function patchToRecipe(patch, effects, midiMap, pedalId) {
   }
   const recipe = { pedal: pedalId, seed: null, source: 'pedal', patchName: patch.name, slots };
   return { recipe, notes };
+}
+
+// --- Backup file -----------------------------------------------------------
+
+export const BACKUP_FORMAT = 'bassfxgen.zoom-backup';
+export const BACKUP_VERSION = 1;
+
+const toHexString = (data) => Array.from(data, (b) => b.toString(16).padStart(2, '0')).join('');
+
+export function hexToBytes(text) {
+  if (typeof text !== 'string' || text.length % 2 !== 0 || /[^0-9a-f]/i.test(text)) return null;
+  return Uint8Array.from(text.match(/../g) ?? [], (h) => parseInt(h, 16));
+}
+
+// A backup of every memory slot, as a JSON-ready object. patches:
+// [{ bank, program, data (8-bit PTCF) }]. Each entry keeps the whole patch as
+// hex, so it can be written back unchanged; name and effects are for reading.
+export function makeBackup({ pedalName, firmware, patchesPerBank, patches, now = new Date() }) {
+  return {
+    format: BACKUP_FORMAT,
+    version: BACKUP_VERSION,
+    pedal: pedalName,
+    firmware,
+    createdAt: now.toISOString(),
+    patchesPerBank,
+    patches: patches.map(({ bank, program, data }) => {
+      let name = '';
+      let effectIds = [];
+      try {
+        const patch = parsePTCF(data);
+        name = patch.name;
+        effectIds = patch.effects.filter((e) => !isSkippedId(e.zoomId))
+          .map((e) => `0x${e.zoomId.toString(16).toUpperCase().padStart(8, '0')}`);
+      } catch {
+        // Keep the raw data even if it can't be read here.
+      }
+      return { number: bank * patchesPerBank + program + 1, bank, program, name, effectIds, data: toHexString(data) };
+    }),
+  };
 }
 
 // Ask for the current patch: F0 52 00 <id> 64 13 F7 (answered with 64 12).

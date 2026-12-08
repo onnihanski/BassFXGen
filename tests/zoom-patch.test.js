@@ -100,3 +100,55 @@ test('random recipes: list values and min/max survive the round trip exactly', (
 test('request message', () => {
   assert.equal(toHex(requestCurrentPatch(0x6e)), 'F0 52 00 6E 64 13 F7');
 });
+
+import { requestBankInfo, parseBankInfo, requestSlotPatch, parseSlotPatchDump, makeBackup, hexToBytes } from '../js/zoom-patch.js';
+
+function slotDump(i) {
+  const d = fixtures.slotDumps;
+  const [head, tail] = d.dumps[i].hex.split(' ... ').map((t) => t.split(' ').map((h) => parseInt(h, 16)));
+  return [...head, ...new Array(d.totalLength - head.length - tail.length).fill(0), ...tail];
+}
+
+test('bank info request and reply (zoom-explorer MS-50G+ example)', () => {
+  assert.equal(toHex(requestBankInfo(0x6e)), 'F0 52 00 6E 44 F7');
+  const reply = 'F0 52 00 6E 43 64 00 50 06 64 00 0A 00 02 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 F7'
+    .split(' ').map((h) => parseInt(h, 16));
+  assert.deepEqual(parseBankInfo(reply), { patchCount: 100, patchLength: 848, patchesPerBank: 10 });
+});
+
+test('slot patch request', () => {
+  assert.equal(toHex(requestSlotPatch(0x6e, 25, 6)), 'F0 52 00 6E 46 00 00 19 00 06 00 F7');
+  assert.equal(toHex(requestSlotPatch(0x6e, 200, 0)), 'F0 52 00 6E 46 00 00 48 01 00 00 F7');
+});
+
+test('real slot dump (auto-save): bank, program, checksum and the three effects', () => {
+  const parsed = parseSlotPatchDump(slotDump(0));
+  assert.equal(parsed.bank, 25);
+  assert.equal(parsed.program, 6);
+  assert.equal(parsed.checksumOk, true);
+  const { recipe } = patchToRecipe(parsePTCF(parsed.data), effects, midi, 'b2four');
+  assert.deepEqual(recipe.slots.map((s) => s.effectId), ['zoom-noise-reduction', 'dark-overdrive', 'dark-preamp']);
+  // Saved after all edits, so DARK PREAMP has the sent values
+  assert.deepEqual(recipe.slots[2].values, {
+    BASS: 61, 'LO-MID': 40, 'HI-MID': 65, TREBLE: 59, BLEND: 68, GAIN: 86, VOL: 66, BOOST: 'LO+HI',
+  });
+});
+
+test('backup keeps every patch byte for byte, with name and number', () => {
+  const parsed = parseSlotPatchDump(slotDump(0));
+  const backup = makeBackup({
+    pedalName: 'B2 FOUR', firmware: '1.00', patchesPerBank: 10,
+    patches: [{ bank: 25, program: 6, data: parsed.data }, { bank: 0, program: 0, data: new Uint8Array(4) }],
+    now: new Date('2026-12-08T17:00:00Z'),
+  });
+  const text = JSON.stringify(backup);
+  const back = JSON.parse(text);
+  assert.equal(back.format, 'bassfxgen.zoom-backup');
+  assert.equal(back.patches[0].number, 257);
+  assert.equal(back.patches[0].name, 'Tididi');
+  assert.deepEqual(back.patches[0].effectIds, ['0x01000090', '0x03000060', '0x04000030']);
+  assert.deepEqual(Array.from(hexToBytes(back.patches[0].data)), Array.from(parsed.data));
+  // Unreadable data is still kept
+  assert.equal(back.patches[1].name, '');
+  assert.equal(back.patches[1].data, '00000000');
+});

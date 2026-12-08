@@ -91,7 +91,8 @@
       <p class="hint">Connect the B2 Four to this computer with USB. The recipe goes into the patch
         that is selected on the pedal. AUTO SAVE is on by default, so that patch is overwritten:
         first select a patch you don't need, or turn AUTO SAVE off (manual p. 77).
-        "Read patch from pedal" copies the selected patch onto the recipe card; it changes nothing on the pedal.</p>
+        "Read patch from pedal" copies the selected patch onto the recipe card, and "Back up all patches"
+        saves every patch to a file. Neither changes anything on the pedal.</p>
       <div class="pedal-actions">
         <button type="button" id="midi-connect">Connect to pedal</button>
         <span id="midi-device" class="midi-device"></span>
@@ -111,6 +112,7 @@
       <div class="pedal-actions">
         <button type="button" id="midi-send" disabled>Send recipe to pedal</button>
         <button type="button" id="midi-read" disabled>Read patch from pedal</button>
+        <button type="button" id="midi-backup" disabled>Back up all patches</button>
       </div>
       <p id="midi-status" class="status" role="status" aria-live="polite"></p>
       <details class="midi-log">

@@ -1,8 +1,10 @@
 // UI for the "Pedal (MIDI)" section: connect, send the recipe, show the MIDI log.
 // Experimental: the Zoom protocol is reverse engineered (see zoom-sysex.js).
 
-import { connectPedal, sendMessages, readCurrentPatch, formatLogLine, midiSupported } from './midi.js';
-import { parseCurrentPatchDump, parsePTCF, patchToRecipe } from './zoom-patch.js';
+import {
+  connectPedal, sendMessages, readCurrentPatch, downloadAllPatches, formatLogLine, midiSupported,
+} from './midi.js';
+import { parseCurrentPatchDump, parsePTCF, patchToRecipe, makeBackup } from './zoom-patch.js';
 import { recipeToMessages, checkPatchName, toHex } from './zoom-sysex.js';
 
 const MAX_LOG_LINES = 500;
@@ -13,6 +15,7 @@ const els = {
   confirm: document.getElementById('midi-confirm'),
   send: document.getElementById('midi-send'),
   read: document.getElementById('midi-read'),
+  backup: document.getElementById('midi-backup'),
   name: document.getElementById('midi-name'),
   level: document.getElementById('midi-level'),
   status: document.getElementById('midi-status'),
@@ -21,6 +24,7 @@ const els = {
 };
 
 let connection = null;
+let firmware = '';
 const midiMaps = new Map(); // midiPath -> effects
 let busy = false;
 const logLines = [];
@@ -36,6 +40,7 @@ function updateButtons(getRecipe) {
   els.connect.disabled = busy || !midiSupported();
   els.send.disabled = busy || !connection || !connection.pedal || !els.confirm.checked || !getRecipe();
   els.read.disabled = busy || !connection || !connection.pedal;
+  els.backup.disabled = els.read.disabled;
 }
 
 async function onConnect(getRecipe) {
@@ -48,6 +53,7 @@ async function onConnect(getRecipe) {
     const result = await connectPedal(log);
     connection = result.connection;
     const { identity } = result;
+    firmware = identity.version;
     if (identity.pedal) {
       els.device.textContent = `${identity.pedal.name}, firmware ${identity.version}`;
       els.status.textContent = 'Pedal connected.';
@@ -171,6 +177,45 @@ async function onRead(getRecipe, effects, profile, onRecipe) {
   updateButtons(getRecipe);
 }
 
+function downloadJson(object, fileName) {
+  const blob = new Blob([JSON.stringify(object, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = fileName;
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+async function onBackup(getRecipe) {
+  if (!connection?.pedal) return;
+  busy = true;
+  updateButtons(getRecipe);
+  els.status.textContent = 'Backing up…';
+  try {
+    const { info, patches, failed } = await downloadAllPatches(connection, (done, total) => {
+      els.status.textContent = `Backing up… ${done}/${total}`;
+    });
+    const backup = makeBackup({
+      pedalName: connection.pedal.name, firmware, patchesPerBank: info.patchesPerBank, patches,
+    });
+    const day = backup.createdAt.slice(0, 10);
+    downloadJson(backup, `${connection.pedal.name.replace(/[^A-Za-z0-9]+/g, '-').toLowerCase()}-backup-${day}.json`);
+    els.status.textContent = failed.length === 0
+      ? `Saved all ${patches.length} patches to a file.`
+      : `Saved ${patches.length} of ${info.patchCount} patches. Not read: ${failed.slice(0, 10).join(', ')}` +
+        `${failed.length > 10 ? ' …' : ''}. Copy the MIDI log and share it.`;
+    log('info', null, `Backup: ${info.patchCount} patches, ${info.patchesPerBank} per bank, ${failed.length} failed`);
+  } catch (err) {
+    els.status.textContent = `Backup failed: ${err.message}. Copy the MIDI log and share it.`;
+    log('info', null, `Error: ${err.message}`);
+  }
+  busy = false;
+  updateButtons(getRecipe);
+}
+
 async function copyLog() {
   try {
     await navigator.clipboard.writeText(logLines.join('\n'));
@@ -191,6 +236,7 @@ export function initPedal(getRecipe, effectsById, getProfile, onRecipe) {
   els.connect.addEventListener('click', () => onConnect(getRecipe));
   els.send.addEventListener('click', () => onSend(getRecipe, effectsById(), getProfile()));
   els.read.addEventListener('click', () => onRead(getRecipe, [...effectsById().values()], getProfile(), onRecipe));
+  els.backup.addEventListener('click', () => onBackup(getRecipe));
   els.confirm.addEventListener('change', () => updateButtons(getRecipe));
   els.copyLog.addEventListener('click', copyLog);
   updateButtons(getRecipe);
