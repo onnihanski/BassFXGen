@@ -1,46 +1,31 @@
-// Chain rules for the Zoom B2 FOUR. Pure functions, no DOM.
+// Chain rules for the supported Zoom pedals. Pure functions, no DOM.
 
-export const MAX_EFFECTS = 5;
+import { DEFAULT_PEDAL } from './pedals.js';
 
-// Operation Manual p. 35: one effect per patch from the amp and pedal categories.
-export const MAX_PER_CATEGORY = {
-  'BASS AMP': 1,
-  PEDAL: 1,
-};
+// The functions take a pedal profile (js/pedals.js); without one they use the B2 Four.
+export const MAX_EFFECTS = DEFAULT_PEDAL.maxEffects;
+export const MAX_PER_CATEGORY = DEFAULT_PEDAL.maxPerCategory;
+export const CATEGORY_ORDER = DEFAULT_PEDAL.categoryOrder;
 
-// Default signal order (CLAUDE.md). Pitch and synth effects come early because
-// they track notes best on a clean signal; wah-type PEDAL and SFX come before DRIVE.
-export const CATEGORY_ORDER = [
-  'DYNAMICS',
-  'PITCH SHIFT',
-  'SYNTH',
-  'FILTER',
-  'PEDAL',
-  'SFX',
-  'DRIVE',
-  'PREAMP',
-  'BASS AMP',
-  'MODULATION',
-  'DELAY',
-  'REVERB',
-];
-
-export function categoryRank(category) {
-  return CATEGORY_ORDER.indexOf(category);
+export function categoryRank(category, pedal = DEFAULT_PEDAL) {
+  return pedal.categoryOrder.indexOf(category);
 }
 
 // True if one more effect of this category fits next to the given categories.
-export function categoryFits(category, usedCategories) {
-  const limit = MAX_PER_CATEGORY[category];
+export function categoryFits(category, usedCategories, pedal = DEFAULT_PEDAL) {
+  if (usedCategories.length >= pedal.maxEffects) return false;
+  if (category !== 'PEDAL' &&
+      usedCategories.filter((c) => c !== 'PEDAL').length >= pedal.maxOtherEffects) return false;
+  const limit = pedal.maxPerCategory[category];
   if (limit === undefined) return true;
   return usedCategories.filter((c) => c === category).length < limit;
 }
 
 // Stable sort of effects (anything with a `category`) into the default order.
-export function sortByOrder(items) {
+export function sortByOrder(items, pedal = DEFAULT_PEDAL) {
   return items
     .map((item, i) => ({ item, i }))
-    .sort((a, b) => categoryRank(a.item.category) - categoryRank(b.item.category) || a.i - b.i)
+    .sort((a, b) => categoryRank(a.item.category, pedal) - categoryRank(b.item.category, pedal) || a.i - b.i)
     .map(({ item }) => item);
 }
 
@@ -53,10 +38,14 @@ export function isValidValue(param, value) {
 
 // Checks a recipe's slots against the rules. Returns a list of problems; empty = valid.
 // Each slot: { effectId, values: { PARAM_NAME: value } }.
-export function validateChain(slots, effectsById) {
+export function validateChain(slots, effectsById, pedal = DEFAULT_PEDAL) {
   const errors = [];
-  if (slots.length > MAX_EFFECTS) {
-    errors.push(`too many effects: ${slots.length} > ${MAX_EFFECTS}`);
+  if (slots.length > pedal.maxEffects) {
+    errors.push(`too many effects: ${slots.length} > ${pedal.maxEffects}`);
+  }
+  const others = slots.filter((s) => effectsById.get(s.effectId)?.category !== 'PEDAL').length;
+  if (others > pedal.maxOtherEffects && pedal.maxOtherEffects < pedal.maxEffects) {
+    errors.push(`too many effects besides the pedal effect: ${others} > ${pedal.maxOtherEffects}`);
   }
 
   const used = [];
@@ -67,12 +56,13 @@ export function validateChain(slots, effectsById) {
       errors.push(`slot ${i + 1}: unknown effect ${slot.effectId}`);
       return;
     }
-    if (!categoryFits(effect.category, used)) {
+    const limit = pedal.maxPerCategory[effect.category];
+    if (limit !== undefined && used.filter((c) => c === effect.category).length >= limit) {
       errors.push(`slot ${i + 1}: too many ${effect.category} effects`);
     }
     used.push(effect.category);
 
-    const rank = categoryRank(effect.category);
+    const rank = categoryRank(effect.category, pedal);
     if (rank === -1) {
       errors.push(`slot ${i + 1}: category ${effect.category} has no place in the order`);
     } else if (rank < prevRank) {
