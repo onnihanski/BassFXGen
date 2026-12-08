@@ -6,7 +6,31 @@ import { DEFAULT_PEDAL } from './pedals.js';
 
 const DEFAULT_MIN_SIZE = 3;
 
+// Gain cap (#44): generated recipes keep every gain-type knob at or below this,
+// because high gain on the pedal adds background noise. Knobs edited by hand can
+// still go higher. options.gainCap changes it; null turns the cap off.
+export const GAIN_CAP = 25;
+// Params that add gain or distortion. EQ band GAIN (dB, at most +20) is never above
+// the cap, so it needs no exception. Compressor/limiter INPUT is left out on purpose:
+// it sets how hard they compress, not distortion.
+export const GAIN_PARAMS = ['GAIN', 'DRIVE', 'FUZZ', 'SUSTAIN', 'BOOST', 'DIST'];
+
+// The param as the generator may use it: a gain param has its range (or numeric
+// list values, like Sun CB's DIST) cut down to the cap. Other params are unchanged.
+// If the whole range is above the cap, the param is left alone.
+export function cappedParam(param, cap = GAIN_CAP) {
+  if (cap === null || cap === undefined || !GAIN_PARAMS.includes(param.name)) return param;
+  if (param.type === 'list') {
+    const values = param.values.filter((v) => !(Number(v) > cap));
+    return values.length && values.length < param.values.length ? { ...param, values } : param;
+  }
+  if (param.max <= cap || param.min > cap) return param;
+  return { ...param, max: cap };
+}
+
 // A random valid value for one parameter.
+// The rng is drawn the same number of times with or without the cap,
+// so a seed picks the same effects either way.
 export function randomValue(param, rng) {
   if (param.type === 'list') return rng.pick(param.values);
   const factor = 10 ** (param.decimals ?? 0);
@@ -14,9 +38,9 @@ export function randomValue(param, rng) {
   return Math.round((param.min * factor + rng.int(0, steps))) / factor;
 }
 
-export function randomValues(effect, rng) {
+export function randomValues(effect, rng, cap = GAIN_CAP) {
   const values = {};
-  for (const param of effect.params) values[param.name] = randomValue(param, rng);
+  for (const param of effect.params) values[param.name] = randomValue(cappedParam(param, cap), rng);
   return values;
 }
 
@@ -33,6 +57,7 @@ export function randomValues(effect, rng) {
 // options.weights: optional Map effectId -> weight (> 0) from ratings (js/ratings.js).
 //   Effects with a bigger weight come up more often. Without it the result is
 //   exactly what it was before ratings existed, so old seeds still reproduce.
+// options.gainCap: highest value for gain-type knobs (default GAIN_CAP, null = no cap).
 // Returns { seed, slots: [{ effectId, name, category, values, locked }] }.
 export function generateRandom(effects, seed, options = {}) {
   const pedal = options.pedal ?? DEFAULT_PEDAL;
@@ -77,7 +102,7 @@ export function generateRandom(effects, seed, options = {}) {
     effectId: c.effect.id,
     name: c.effect.name,
     category: c.effect.category,
-    values: randomValues(c.effect, rng),
+    values: randomValues(c.effect, rng, options.gainCap === undefined ? GAIN_CAP : options.gainCap),
     locked: false,
   });
   return { pedal: pedal.id, seed, slots };
@@ -89,6 +114,8 @@ export function generateRandom(effects, seed, options = {}) {
 //   so the same choices give a few different versions.
 // options.weights: optional Map effectId -> weight from ratings; where a template
 //   slot has several choices, heavier ones are picked more often.
+// options.pedal: pedal profile (default B2 Four); styles must be that pedal's templates.
+// options.gainCap: as in generateRandom.
 // Returns { seed, style: { genre, playingStyle, tone, label }, slots }.
 export const DEFAULT_VARIATION = 0.05;
 
@@ -98,6 +125,8 @@ export function generateFromStyle(effects, styles, seed, choice, options = {}) {
   const tone = choice.tone ? findStyle(styles.tones, choice.tone, 'tone') : null;
   const modifiers = [playingStyle, tone].filter(Boolean);
   const variation = options.variation ?? DEFAULT_VARIATION;
+  const pedal = options.pedal ?? DEFAULT_PEDAL;
+  const cap = options.gainCap === undefined ? GAIN_CAP : options.gainCap;
   const effectsById = new Map(effects.map((e) => [e.id, e]));
   const rng = createRng(seed);
 
@@ -107,11 +136,11 @@ export function generateFromStyle(effects, styles, seed, choice, options = {}) {
     const used = chosen.map((c) => c.effect.category);
     const candidates = slot.choices.filter((c) => {
       const effect = effectsById.get(c.effect);
-      if (!effect) throw new Error(`unknown effect in styles.json: ${c.effect}`);
-      return !chosen.some((x) => x.effect.id === effect.id) && categoryFits(effect.category, used) &&
+      if (!effect) throw new Error(`unknown effect in style templates: ${c.effect}`);
+      return !chosen.some((x) => x.effect.id === effect.id) && categoryFits(effect.category, used, pedal) &&
         !(onlyNewCategory && used.includes(effect.category));
     });
-    if (candidates.length === 0 || chosen.length === DEFAULT_PEDAL.maxEffects) return;
+    if (candidates.length === 0 || chosen.length === pedal.maxOtherEffects) return;
     const pick = options.weights
       ? weightedPick(candidates, (c) => weightOf(options.weights, c.effect), rng)
       : rng.pick(candidates);
@@ -125,17 +154,17 @@ export function generateFromStyle(effects, styles, seed, choice, options = {}) {
     for (const slot of modifier.add ?? []) tryAdd(slot, true);
   }
 
-  const slots = sortByOrder(chosen.map((c) => ({ ...c, category: c.effect.category }))).map((c) => ({
+  const slots = sortByOrder(chosen.map((c) => ({ ...c, category: c.effect.category })), pedal).map((c) => ({
     effectId: c.effect.id,
     name: c.effect.name,
     category: c.effect.category,
-    values: styleValues(c.effect, c.values, modifiers, variation, rng),
+    values: styleValues(c.effect, c.values, modifiers, variation, rng, cap),
     locked: false,
   }));
 
   const label = [genre, playingStyle, tone].filter(Boolean).map((s) => s.label).join(', ');
   return {
-    pedal: DEFAULT_PEDAL.id,
+    pedal: pedal.id,
     seed,
     style: { genre: genre.id, playingStyle: playingStyle?.id ?? '', tone: tone?.id ?? '', label },
     slots,
@@ -174,10 +203,12 @@ function findStyle(list, id, what) {
   return style;
 }
 
-// Values for one effect: template value, then modifiers, then a little variation.
-function styleValues(effect, templateValues, modifiers, variation, rng) {
+// Values for one effect: template value, then modifiers, then a little variation,
+// then the gain cap. The cap uses no rng draws, so it doesn't change which effects a seed picks.
+function styleValues(effect, templateValues, modifiers, variation, rng, cap) {
   const values = {};
-  for (const param of effect.params) {
+  for (const fullParam of effect.params) {
+    const param = cappedParam(fullParam, cap);
     let value = templateValues[param.name];
     if (param.type === 'list') {
       if (Array.isArray(value)) value = rng.pick(value);
@@ -185,7 +216,10 @@ function styleValues(effect, templateValues, modifiers, variation, rng) {
         const set = m.set?.[param.name];
         if (set !== undefined && param.values.includes(set)) value = set;
       }
-      values[param.name] = value ?? param.values[0];
+      value = value ?? param.values[0];
+      // A template list value above the cap becomes the highest value under it.
+      if (!param.values.includes(value)) value = param.values.filter((v) => Number(v) <= cap).at(-1) ?? param.values[0];
+      values[param.name] = value;
     } else {
       const span = param.max - param.min;
       let number = value ?? (param.min + param.max) / 2;

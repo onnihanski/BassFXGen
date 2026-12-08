@@ -251,7 +251,7 @@ function currentWeights() {
 function show(seed) {
   const weights = currentWeights();
   currentRecipe = currentMode() === 'style'
-    ? generateFromStyle(effects, styles, seed, styleChoice(), { weights })
+    ? generateFromStyle(effects, styles, seed, styleChoice(), { pedal, weights })
     : generateRandom(effects, seed, {
       pedal, locked: lockedSlots(), includePedal: els.includePedal.checked,
       installedAddons: installedAddons(), weights,

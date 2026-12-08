@@ -27,7 +27,7 @@ export const PEDALS = {
     id: 'g2four',
     name: 'G2 Four',
     effectsPath: 'data/g2four-effects.json',
-    stylesPath: null, // no G2 style templates yet, so mode A is B2-only
+    stylesPath: 'data/g2four-styles.json',
     midiName: 'G2/G2X FOUR',
     midiPath: null, // no G2 effect IDs yet, so sending over MIDI is B2-only
     // G2 FOUR Operation Manual p. 22 and 35: 6 effects plus 1 pedal effect.
