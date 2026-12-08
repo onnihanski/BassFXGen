@@ -37,10 +37,10 @@ function renderSlot(slot, index) {
   title.append(el('span', 'slot-name', slot.name), el('span', 'slot-category', slot.category));
   li.append(title);
 
-  const lock = el('button', 'lock', slot.locked ? 'Lukittu' : 'Lukitse');
+  const lock = el('button', 'lock', slot.locked ? 'Locked' : 'Lock');
   lock.type = 'button';
   lock.setAttribute('aria-pressed', String(slot.locked));
-  lock.setAttribute('aria-label', `${slot.locked ? 'Vapauta' : 'Lukitse'} ${slot.name}`);
+  lock.setAttribute('aria-label', `${slot.locked ? 'Unlock' : 'Lock'} ${slot.name}`);
   lock.addEventListener('click', () => toggleLock(index));
   li.append(lock);
 
@@ -68,7 +68,7 @@ function toggleLock(index) {
 
 function renderEmptySlot(index) {
   const li = el('li', 'slot empty');
-  li.append(el('span', 'slot-no', String(index + 1)), el('span', '', 'Tyhjä paikka'));
+  li.append(el('span', 'slot-no', String(index + 1)), el('span', '', 'Empty slot'));
   return li;
 }
 
@@ -81,9 +81,9 @@ function render(recipe) {
 
   const lockedCount = recipe.slots.filter((s) => s.locked).length;
   els.recipeSeed.textContent = lockedCount
-    ? `siemen ${recipe.seed}, ${lockedCount} lukittua`
-    : `siemen ${recipe.seed}`;
-  els.roll.textContent = lockedCount ? 'Arvo muut uudelleen' : 'Arvo uusi resepti';
+    ? `seed ${recipe.seed}, ${lockedCount} locked`
+    : `seed ${recipe.seed}`;
+  els.roll.textContent = lockedCount ? 'Reroll the others' : 'Roll a new recipe';
   els.copy.disabled = false;
 }
 
@@ -141,8 +141,8 @@ async function copyRecipe() {
     ok = copyWithTextarea(text);
   }
   els.status.textContent = ok
-    ? 'Resepti kopioitu leikepöydälle.'
-    : 'Kopiointi ei onnistunut. Selain ei antanut lupaa leikepöytään.';
+    ? 'Recipe copied to the clipboard.'
+    : 'Copy failed. The browser did not allow clipboard access.';
 }
 
 async function init() {
@@ -151,7 +151,7 @@ async function init() {
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     effects = (await response.json()).effects;
   } catch (err) {
-    els.status.textContent = `Efektidatan lataus epäonnistui (${err.message}). Käynnistä paikallinen palvelin.`;
+    els.status.textContent = `Could not load the effect data (${err.message}). Start a local server.`;
     els.roll.disabled = true;
     return;
   }
@@ -166,7 +166,7 @@ async function init() {
     event.preventDefault();
     const seed = Number(els.seedInput.value);
     if (els.seedInput.value === '' || !Number.isInteger(seed) || seed < 0 || seed > MAX_SEED) {
-      els.status.textContent = `Siemenen pitää olla kokonaisluku väliltä 0–${MAX_SEED}.`;
+      els.status.textContent = `The seed must be a whole number from 0 to ${MAX_SEED}.`;
       return;
     }
     show(seed);

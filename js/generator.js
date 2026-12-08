@@ -22,7 +22,7 @@ export function randomValues(effect, rng) {
 // Mode B: a fully random chain that follows the rules.
 // options.size: number of effects (1–5); default is random between 3 and 5
 //   (never fewer than the locked slots).
-// options.locked: slots to keep as they are, effect and values ("pidä tämä efekti").
+// options.locked: slots to keep as they are, effect and values ("keep this effect").
 //   They are re-sorted with the new effects, so their slot number can change.
 // options.includePedal: also pick PEDAL effects. Off by default, because they
 //   need an expression pedal (ZOOM FP02M) to do anything.
@@ -94,12 +94,12 @@ export function formatValue(param, value) {
   return value.toFixed(param.decimals ?? 0);
 }
 
-// Plain-text recipe for the "Kopioi tekstinä" button.
+// Plain-text recipe for the "Copy as text" button.
 export function recipeToText(recipe, effectsById) {
   // With locked slots the seed alone doesn't recreate the recipe, so say so.
   const lockedCount = recipe.slots.filter((s) => s.locked).length;
-  const lockNote = lockedCount ? `, ${lockedCount} lukittua` : '';
-  const lines = [`B2 Four -resepti (siemen ${recipe.seed}${lockNote})`];
+  const lockNote = lockedCount ? `, ${lockedCount} locked` : '';
+  const lines = [`B2 Four recipe (seed ${recipe.seed}${lockNote})`];
   recipe.slots.forEach((slot, i) => {
     const effect = effectsById.get(slot.effectId);
     const knobs = effect.params
