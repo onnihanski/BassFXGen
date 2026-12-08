@@ -152,3 +152,19 @@ test('copy text says when a recipe was edited by hand (#38)', () => {
   assert.match(text.split('\n')[0], /\(edited\)/);
   assert.doesNotMatch(text, /seed null/);
 });
+
+test('copy text marks an effect that is off (#38)', () => {
+  const effectsById = new Map(effects.map((e) => [e.id, e]));
+  const recipe = generateRandom(effects, 5);
+  recipe.slots[0].off = true;
+  const lines = recipeToText(recipe, effectsById).split('\n');
+  assert.match(lines[1], /\(off\)$/);
+  assert.doesNotMatch(lines[3], /\(off\)/);
+});
+
+test('copy text includes the patch name and level when set (#38)', () => {
+  const effectsById = new Map(effects.map((e) => [e.id, e]));
+  const recipe = { ...generateRandom(effects, 5), patchName: 'Dub', level: 90 };
+  assert.equal(recipeToText(recipe, effectsById).split('\n')[1], 'Patch name: Dub · Level: 90');
+  assert.doesNotMatch(recipeToText(generateRandom(effects, 5), effectsById), /Patch name|Level:/);
+});
