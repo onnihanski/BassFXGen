@@ -19,6 +19,10 @@ import { linkValues } from './param-grid.js';
 const PEDAL_KEY = 'b2four.includePedal';
 const SELECTED_PEDAL_KEY = 'bassfxgen.pedal';
 const USE_RATINGS_KEY = 'b2four.useRatings';
+const HIDE_BLOCKED_KEY = 'bassfxgen.libraryHideBlocked';
+// Phone-sized screens: smaller library cards and folded categories (#58).
+// Matches the narrow-screen rule in style.css.
+const narrowScreen = window.matchMedia('(max-width: 640px)');
 
 const els = {
   title: document.getElementById('app-title'),
@@ -62,6 +66,7 @@ const els = {
   library: document.getElementById('library'),
   libraryCount: document.getElementById('library-count'),
   librarySearch: document.getElementById('library-search'),
+  libraryHide: document.getElementById('library-hide'),
   libraryFilters: document.getElementById('library-filters'),
   libraryList: document.getElementById('library-list'),
   libraryStatus: document.getElementById('library-status'),
@@ -84,6 +89,9 @@ let pedalUi = null;          // "Pedal (MIDI)" section, see pedal-ui.js
 let editingChain = false;    // "Edit chain" is on: swap, add, remove and move pedals
 let libraryCategory = '';    // category chip picked in the pedal library ('' = all)
 let draggedEffect = null;    // library pedal being dragged onto the chain
+// Library categories the user opened or closed by hand: category -> open.
+// Without an entry, a category is open on wide screens and folded on phones.
+const libraryOpen = new Map();
 let draggedSlot = null;      // index of a pedal on the board being dragged onto another slot
 let pressedOn = null;        // where the last press on a board pedal started
 
@@ -368,6 +376,12 @@ function libraryOptions() {
   return { includePedal: els.includePedal.checked, installedAddons: installedAddons() };
 }
 
+// Searching or picking a category chip opens what it finds.
+function libraryGroupOpen(category) {
+  if (libraryCategory || els.librarySearch.value.trim()) return true;
+  return libraryOpen.get(category) ?? !narrowScreen.matches;
+}
+
 function renderLibraryFilters() {
   if (!pedal.categoryOrder.includes(libraryCategory)) libraryCategory = '';
   const chip = (category, label) => {
@@ -394,9 +408,13 @@ function libraryItem({ effect, blocker }) {
   item.classList.toggle('in-chain', inChain > 0);
   const board = el('ul', 'lib-pedal');
   const slot = { name: effect.name, category: effect.category, values: startValues(effect), locked: false };
-  board.append(renderPedal(slot, effect, lookFor(effect.id, looks)));
+  const look = lookFor(effect.id, looks);
+  board.append(renderPedal(slot, effect, look));
   board.setAttribute('aria-hidden', 'true');
   item.append(board);
+  item.classList.toggle('wide', look.width > 260);
+  // On a phone the pedal is too small to read its name, so it is written below.
+  item.append(el('span', 'lib-name', effect.name));
   if (inChain) item.append(el('span', 'lib-badge', inChain > 1 ? `In the chain \u00d7${inChain}` : 'In the chain'));
   if (blocker && inChain) {
     // Already there: the badge says enough.
@@ -406,7 +424,8 @@ function libraryItem({ effect, blocker }) {
     reason.setAttribute('aria-label', `${effect.name}: ${blocker}`);
     item.append(reason);
   } else {
-    const add = el('button', 'lib-add', 'Add to chain');
+    const add = el('button', 'lib-add', 'Add');
+    add.append(el('span', 'lib-add-more', ' to chain'));
     add.type = 'button';
     add.setAttribute('aria-label', `Add ${effect.name} (${effect.category}) to the chain`);
     add.addEventListener('click', () => addFromLibrary(effect));
@@ -439,12 +458,21 @@ function libraryItem({ effect, blocker }) {
 function renderLibrary() {
   if (!currentRecipe) return;
   const groups = libraryGroups(effects, currentRecipe.slots, effectsById, pedal,
-    { category: libraryCategory, search: els.librarySearch.value, ...libraryOptions() });
+    { category: libraryCategory, search: els.librarySearch.value, hideBlocked: els.libraryHide.checked, ...libraryOptions() });
+  // Each category folds. A folded one draws its pedals only when it is opened,
+  // which keeps redraws quick with 150 pedals.
   const sections = groups.map(({ category, effects: list }) => {
-    const section = el('section', 'lib-group');
+    const section = el('details', 'lib-group');
+    const summary = el('summary', 'side-heading', `${category} (${list.length})`);
     const list_ = el('ul', 'lib-grid');
-    list_.append(...list.map(libraryItem));
-    section.append(el('h3', 'side-heading', `${category} (${list.length})`), list_);
+    const fill = () => {
+      if (section.open && !list_.childElementCount) list_.append(...list.map(libraryItem));
+    };
+    summary.addEventListener('click', () => libraryOpen.set(category, !section.open));
+    section.addEventListener('toggle', fill);
+    section.open = libraryGroupOpen(category);
+    fill();
+    section.append(summary, list_);
     return section;
   });
   if (!sections.length) sections.push(el('p', 'muted', 'No pedals match.'));
@@ -1057,6 +1085,11 @@ async function init() {
 
   els.roll.addEventListener('click', () => (currentMode() === 'build' ? startBuild(false) : show(randomSeed())));
   els.librarySearch.addEventListener('input', renderLibrary);
+  els.libraryHide.checked = loadFlag(HIDE_BLOCKED_KEY, false);
+  els.libraryHide.addEventListener('change', () => {
+    saveFlag(HIDE_BLOCKED_KEY, els.libraryHide.checked);
+    renderLibrary();
+  });
   initChainDrop();
   els.includePedal.addEventListener('change', () => currentRecipe && render(currentRecipe));
   els.copy.addEventListener('click', copyRecipe);
