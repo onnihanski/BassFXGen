@@ -228,3 +228,16 @@ test('merge appends new favourites and skips exact duplicates', () => {
   assert.equal(list[2].recipe.seed, 3);
   assert.equal(existing.length, 2, 'the old list is not changed');
 });
+
+test('an edited recipe keeps its edited mark through save, load and import (#38)', () => {
+  const recipe = { ...generateRandom(effects, 7), seed: null, edited: true };
+  const fav = makeFavourite(recipe, '', { id: 'e1', now: NOW });
+  assert.equal(fav.name, 'Edited recipe');
+  assert.equal(fav.recipe.edited, true);
+  assert.equal(favouriteToRecipe(fav).edited, true);
+  const { favourite, errors } = checkFavourite(JSON.parse(JSON.stringify(fav)), byId, { now: NOW });
+  assert.deepEqual(errors, []);
+  assert.equal(favourite.recipe.edited, true);
+  // A generated recipe has no mark.
+  assert.equal('edited' in makeFavourite(generateRandom(effects, 7), 'x').recipe, false);
+});

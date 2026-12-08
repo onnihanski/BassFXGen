@@ -17,7 +17,8 @@ export const FILE_VERSION = 1;
 export const MAX_SEED = 4294967295;
 
 // A favourite: { id, name, savedAt (ISO time), recipe: { pedal, seed, slots } }.
-// seed is null for a recipe read from the pedal (it was not generated).
+// seed is null for a recipe read from the pedal (it was not generated) or edited
+// by hand (edited: true, issue #38).
 // recipe.pedal is the pedal id; favourites saved before G2 support have none and are B2 Four.
 // Slots keep effectId, name, category and values; the lock state is not saved,
 // because it only matters while re-rolling.
@@ -29,6 +30,7 @@ export function makeFavourite(recipe, name, { id = newId(), now = new Date() } =
     recipe: {
       pedal: recipe.pedal ?? DEFAULT_PEDAL.id,
       seed: recipe.seed,
+      ...(recipe.edited ? { edited: true } : {}),
       slots: recipe.slots.map((s) => ({
         effectId: s.effectId,
         name: s.name,
@@ -40,6 +42,7 @@ export function makeFavourite(recipe, name, { id = newId(), now = new Date() } =
 }
 
 export function defaultName(recipe) {
+  if (recipe.edited) return 'Edited recipe';
   if (recipe.seed === null) return cleanName(recipe.patchName ?? '') || 'Patch from pedal';
   return `Recipe ${recipe.seed}`;
 }
@@ -69,6 +72,7 @@ export function favouriteToRecipe(favourite) {
   return {
     pedal: favourite.recipe.pedal ?? DEFAULT_PEDAL.id,
     seed: favourite.recipe.seed,
+    ...(favourite.recipe.edited ? { edited: true } : {}),
     slots: favourite.recipe.slots.map((s) => ({ ...s, values: { ...s.values }, locked: false })),
   };
 }
@@ -157,6 +161,7 @@ export function checkFavourite(raw, effectsById, { now = new Date(), pedal = DEF
     recipe: {
       pedal: pedal.id,
       seed: recipe.seed,
+      ...(recipe.edited === true && recipe.seed === null ? { edited: true } : {}),
       slots: recipe.slots.map((s) => {
         const effect = effectsById.get(s.effectId);
         const values = {};

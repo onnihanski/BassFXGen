@@ -1,14 +1,16 @@
 :root {
   /* The pedalboard is a dark visual world, so one palette in every theme. */
   color-scheme: dark;
-  --bg: #1c1f1d;
-  --surface: #2a2e2b;
-  --field: #161917;
-  --text: #f1ede4;
-  --muted: #c9c3b6;
-  --line: #4a504b;
-  --accent: #e2412b;
-  --accent-text: #ffffff;
+  --bg: #131417;
+  --surface: #191a1e;
+  --field: #111215;
+  --text: #e8e6e1;
+  --muted: #a9a7a0;
+  --line: #2f3137;
+  --edge: #26282d;
+  --accent: #f2b45a;
+  --accent-text: #1a1408;
+  --danger: #ff8a78;
   --board: #3b3226;
   --rail: #2a231a;
   --led-on: #ff3b24;
@@ -51,16 +53,16 @@ button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px s
 
 button.primary {
   background: var(--accent);
-  border: 3px solid #f3c5bd;
-  border-radius: 999px;
+  border: 0;
+  border-radius: 10px;
   color: var(--accent-text);
   font-weight: 700;
-  font-size: 1.1rem;
-  min-height: 52px;
-  padding: 10px 26px;
-  box-shadow: 0 4px 0 #8f2517;
+  font-size: 1rem;
+  min-height: 48px;
+  padding: 10px 22px;
 }
-button.primary:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 2px 0 #8f2517; }
+button.primary:hover:not(:disabled) { filter: brightness(1.08); }
+button.primary:active:not(:disabled) { transform: translateY(1px); }
 
 .controls {
   display: flex;
@@ -129,7 +131,7 @@ button.primary:active:not(:disabled) { transform: translateY(2px); box-shadow: 0
 .ratings-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
 .muted { color: var(--muted); }
 button.small { font-size: 0.85rem; padding: 6px 12px; }
-button.small.danger { border-color: var(--accent); color: var(--accent); font-weight: 600; }
+button.small.danger { border-color: var(--danger); color: var(--danger); font-weight: 600; }
 .seed-tag { color: var(--muted); font-variant-numeric: tabular-nums; }
 
 /* --- Pedalboard: each effect is its own pedal (looks from data/looks.json) --- */
@@ -763,7 +765,7 @@ button.small.danger { border-color: var(--accent); color: var(--accent); font-we
 .fav-meta { font-size: 0.85rem; color: var(--muted); overflow-wrap: anywhere; }
 .fav-actions { display: flex; flex-wrap: wrap; gap: 6px; }
 .fav-actions button { font-size: 0.85rem; padding: 6px 12px; }
-.fav-actions button.danger { border-color: var(--accent); color: #ff9c8c; font-weight: 600; }
+.fav-actions button.danger { border-color: var(--danger); color: var(--danger); font-weight: 600; }
 .fav-rename { display: flex; flex-wrap: wrap; gap: 6px; flex: 1 1 18em; }
 .fav-rename input { flex: 1 1 12em; }
 
@@ -817,3 +819,98 @@ button.small.danger { border-color: var(--accent); color: var(--accent); font-we
 .pedal[data-illo] .knob-name, .pedal[data-illo] .knob-value {
   text-shadow: 0 0 3px var(--base), 0 0 6px var(--base), 0 0 10px var(--base);
 }
+
+/* Turnable controls (issue #38): drag up or down, or use the arrow keys. */
+.pedal .knob.live { cursor: ns-resize; touch-action: none; user-select: none; border-radius: 8px; }
+.pedal .knob.live.toggle, .pedal .knob.live.selector { cursor: pointer; }
+.pedal .knob.live:hover .knob-cap { filter: brightness(1.12); }
+.pedal .knob.live:focus-visible { outline: 2px solid var(--led-on, #ff5a4e); outline-offset: 2px; }
+.pedal .knob.live.turning .knob-value { text-decoration: underline; text-underline-offset: 3px; }
+
+
+/* --- Studio sidebar layout (issue #41): controls on the left, the
+   pedalboard, favourites and MIDI on the right. One column when narrow. --- */
+body.app {
+  max-width: none;
+  padding: 0;
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr);
+}
+.sidebar {
+  position: sticky; top: 0; align-self: start;
+  height: 100vh; overflow-y: auto;
+  display: flex; flex-direction: column; gap: 22px;
+  padding: 28px 24px 32px;
+  background: var(--surface);
+  border-right: 1px solid var(--edge);
+}
+.app h1 { font-size: 1.25rem; margin: 0 0 4px; }
+.app .lead { margin: 0; font-size: 0.85rem; line-height: 1.45; }
+.side-heading, .app .mode-switch legend, .app .pedal-select {
+  font-size: 0.72rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted);
+}
+.app .pedal-select { display: flex; flex-direction: column; align-items: stretch; gap: 8px; margin: 0; }
+.app .pedal-select select { text-transform: none; letter-spacing: normal; font-size: 0.95rem; font-weight: 400; }
+.app select, .app input[type="text"], .app input[type="number"] { border-color: var(--line); }
+
+.app .mode-switch { display: flex; flex-direction: column; gap: 8px; margin: 0; }
+.app .mode-switch legend { float: none; padding: 0 0 8px; margin: 0; }
+.segmented {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  padding: 3px; gap: 3px;
+  background: var(--field); border: 1px solid var(--line); border-radius: 10px;
+}
+.app .segmented label {
+  position: relative; justify-content: center; min-height: 38px; padding: 0 10px;
+  border: 0; border-radius: 8px; color: var(--muted);
+}
+.app .segmented label:has(input:checked) { background: #2b2d33; color: #fff; font-weight: 600; }
+.app .segmented label:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 1px; }
+.app .segmented input { position: absolute; opacity: 0; pointer-events: none; }
+
+.app .style-controls { flex-direction: column; flex-wrap: nowrap; gap: 14px; margin: 0; }
+.app .style-controls select { min-width: 0; width: 100%; }
+
+.app .controls { flex-direction: column; flex-wrap: nowrap; align-items: stretch; gap: 12px; margin: 0; padding: 0; background: none; border: 0; }
+.app .seed-form { gap: 8px; }
+.app .seed-form input { flex: 1; width: auto; min-width: 0; }
+
+.settings { display: flex; flex-direction: column; gap: 14px; padding-top: 20px; border-top: 1px solid var(--edge); font-size: 0.9rem; }
+.settings .option { align-items: flex-start; }
+.settings .option input { margin-top: 0.25em; flex: none; }
+.settings .ratings-bar { gap: 6px 10px; }
+.settings .addon-list { flex-direction: column; }
+
+.workspace { min-width: 0; padding: 28px 32px 56px; display: flex; flex-direction: column; gap: 24px; }
+.app .recipe-head { margin-bottom: 16px; }
+.app .recipe-head h2 { font-size: 1.35rem; }
+.app .rate button, .app #copy { min-height: 40px; padding: 6px 14px; border-radius: 10px; background: transparent; }
+.app .rate button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
+
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: 20px; align-items: start; }
+.app .favourites, .app .midi-section {
+  margin: 0; padding: 20px;
+  background: var(--surface); border: 1px solid var(--edge); border-radius: var(--radius);
+}
+.app .midi-section .hint { font-size: 0.88rem; line-height: 1.5; }
+.app .fav { background: var(--field); border-color: var(--edge); }
+
+@media (max-width: 860px) {
+  body.app { grid-template-columns: minmax(0, 1fr); }
+  .sidebar { position: static; height: auto; border-right: 0; border-bottom: 1px solid var(--edge); }
+  .workspace { padding: 20px 16px 48px; }
+  .cards { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Like / dislike: a heart and a broken heart. A pressed one is filled. */
+.app .rate .icon-button { width: 44px; padding: 0; display: grid; place-items: center; }
+.rate .icon-button svg { display: block; }
+.rate #like[aria-pressed="true"] { color: #ff5d73; border-color: #ff5d73; }
+.rate #like[aria-pressed="true"] svg { fill: currentColor; }
+.rate #dislike[aria-pressed="true"] { color: #9aa4b5; border-color: #9aa4b5; }
+.rate #dislike[aria-pressed="true"] svg { fill: currentColor; }
+
+/* Room for a full 10-digit seed in the sidebar: no spin buttons. */
+.app .seed-form input { padding-inline: 10px; font-variant-numeric: tabular-nums; -moz-appearance: textfield; appearance: textfield; }
+.app .seed-form input::-webkit-inner-spin-button, .app .seed-form input::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }

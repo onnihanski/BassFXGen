@@ -144,3 +144,11 @@ test('PEDAL effects are left out unless includePedal is set', () => {
   assert.ok(SEEDS.every((seed) => !has(generateRandom(withPedal, seed))));
   assert.ok(SEEDS.some((seed) => has(generateRandom(withPedal, seed, { includePedal: true }))));
 });
+
+test('copy text says when a recipe was edited by hand (#38)', () => {
+  const effectsById = new Map(effects.map((e) => [e.id, e]));
+  const recipe = { ...generateRandom(effects, 5), seed: null, edited: true };
+  const text = recipeToText(recipe, effectsById);
+  assert.match(text.split('\n')[0], /\(edited\)/);
+  assert.doesNotMatch(text, /seed null/);
+});

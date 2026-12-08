@@ -7,14 +7,14 @@
   <link rel="stylesheet" href="css/style.css">
   <script type="module" src="js/main.js"></script>
 </head>
-<body>
-  <header class="site-header">
-    <h1 id="app-title">B2 Four Tone Generator</h1>
-    <p class="lead">Create a patch recipe for the Zoom <span id="pedal-name">B2 Four</span> from a style template or at random, then enter it on the pedal by hand.</p>
-  </header>
+<body class="app">
+  <aside class="sidebar" aria-label="Create a recipe">
+    <header class="site-header">
+      <h1 id="app-title">B2 Four Tone Generator</h1>
+      <p class="lead">Patch recipes for the Zoom <span id="pedal-name">B2 Four</span>, to enter on the pedal by hand.</p>
+    </header>
 
-  <main>
-    <label class="pedal-select">Pedal
+    <label class="side-field pedal-select">Pedal
       <select id="pedal">
         <option value="b2four" selected>B2 Four (bass)</option>
         <option value="g2four">G2 Four (guitar)</option>
@@ -23,8 +23,10 @@
 
     <fieldset class="mode-switch">
       <legend>Mode</legend>
-      <label><input type="radio" name="mode" value="style" checked> Style template</label>
-      <label><input type="radio" name="mode" value="random"> Random</label>
+      <div class="segmented">
+        <label><input type="radio" name="mode" value="style" checked> Style</label>
+        <label><input type="radio" name="mode" value="random"> Random</label>
+      </div>
       <span id="style-mode-note" class="note" hidden>No style templates for this pedal yet.</span>
     </fieldset>
 
@@ -47,20 +49,16 @@
         <label for="seed-input">Seed</label>
         <input id="seed-input" type="number" min="0" max="4294967295" step="1" inputmode="numeric"
                placeholder="e.g. 42">
-        <button type="submit">Generate from seed</button>
+        <button type="submit">Load</button>
       </form>
+    </section>
 
+    <section class="settings" aria-labelledby="settings-title">
+      <h2 id="settings-title" class="side-heading">Settings</h2>
       <label class="option">
         <input id="include-pedal" type="checkbox">
         I have an expression pedal (FP02M, or the G2X Four's built-in pedal)
       </label>
-
-      <details id="addons" class="addons" hidden>
-        <summary>Handy Guitar Lab add-on effects</summary>
-        <p class="note">These effects are not on the pedal until you add them with Handy Guitar Lab.
-          Tick the ones you have installed; the others are left out of recipes.</p>
-        <div id="addon-list" class="addon-list"></div>
-      </details>
 
       <div class="ratings-bar">
         <label class="option">
@@ -70,15 +68,24 @@
         <span id="ratings-count" class="muted"></span>
         <button type="button" id="reset-ratings" class="small">Reset ratings</button>
       </div>
-    </section>
 
+      <details id="addons" class="addons" hidden>
+        <summary>Handy Guitar Lab add-on effects</summary>
+        <p class="note">These effects are not on the pedal until you add them with Handy Guitar Lab.
+          Tick the ones you have installed; the others are left out of recipes.</p>
+        <div id="addon-list" class="addon-list"></div>
+      </details>
+    </section>
+  </aside>
+
+  <main class="workspace">
     <section class="recipe" aria-labelledby="recipe-title">
       <div class="recipe-head">
         <h2 id="recipe-title">Recipe</h2>
         <span id="recipe-seed" class="seed-tag"></span>
         <div class="rate" role="group" aria-label="Rate this recipe">
-          <button type="button" id="like" aria-pressed="false" disabled>👍 Like</button>
-          <button type="button" id="dislike" aria-pressed="false" disabled>👎 Dislike</button>
+          <button type="button" id="like" class="icon-button" aria-pressed="false" aria-label="Like" title="Like" disabled><svg viewBox="0 0 24 24" width="20" height="20" overflow="visible" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.2-9.4C1.6 7.7 3.9 4.5 7.2 4.5c2 0 3.6 1.1 4.8 2.8 1.2-1.7 2.8-2.8 4.8-2.8 3.3 0 5.6 3.2 4.4 6.6-1.7 4.8-9.2 9.4-9.2 9.4z"/></svg></button>
+          <button type="button" id="dislike" class="icon-button" aria-pressed="false" aria-label="Dislike" title="Dislike" disabled><svg viewBox="-2.5 1.4 29 24" width="24" height="20" overflow="visible" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 7.3 C10.8 5.6 9.2 4.5 7.2 4.5 C3.9 4.5 1.6 7.7 2.8 11.1 C4.5 15.9 12 20.5 12 20.5 L11.4 17 L13.2 13.6 L10.4 11 Z" transform="translate(-1.4 0.4) rotate(-10 12 20.5)"/><path d="M12 7.3 C13.2 5.6 14.8 4.5 16.8 4.5 C20.1 4.5 22.4 7.7 21.2 11.1 C19.5 15.9 12 20.5 12 20.5 L11.4 17 L13.2 13.6 L10.4 11 Z" transform="translate(1.4 0.4) rotate(10 12 20.5)"/></svg></button>
         </div>
         <button type="button" id="copy" disabled>Copy as text</button>
       </div>
@@ -86,69 +93,71 @@
       <p id="status" class="status" role="status" aria-live="polite"></p>
     </section>
 
-    <section class="midi-section" aria-labelledby="pedal-title">
-      <h2 id="pedal-title">Pedal (MIDI) <span class="badge">Experimental</span></h2>
-      <p class="hint">Connect the B2 Four to this computer with USB. The recipe goes into the patch
-        that is selected on the pedal. AUTO SAVE is on by default, so that patch is overwritten:
-        first select a patch you don't need, or turn AUTO SAVE off (manual p. 77).
-        "Read patch from pedal" copies the selected patch onto the recipe card, and "Back up all patches"
-        saves every patch to a file. Neither changes anything on the pedal. After a backup, the recipe can
-        be saved into an empty memory slot (named "Empty"); other slots are never written.</p>
-      <div class="pedal-actions">
-        <button type="button" id="midi-connect">Connect to pedal</button>
-        <span id="midi-device" class="midi-device"></span>
-      </div>
-      <label class="option">
-        <input id="midi-confirm" type="checkbox">
-        The selected patch on the pedal may be overwritten
-      </label>
-      <label class="option">
-        <input id="midi-audition" type="checkbox">
-        Audition: send each new recipe to the pedal right away
-      </label>
-      <div class="pedal-fields">
-        <label>Patch name
-          <input id="midi-name" type="text" maxlength="14" autocomplete="off" placeholder="Keep the current name">
-        </label>
-        <label>Patch level
-          <input id="midi-level" type="number" min="0" max="100" step="1" inputmode="numeric" placeholder="Keep">
-        </label>
-      </div>
-      <div class="pedal-actions">
-        <button type="button" id="midi-send" disabled>Send recipe to pedal</button>
-        <button type="button" id="midi-read" disabled>Read patch from pedal</button>
-        <button type="button" id="midi-backup" disabled>Back up all patches</button>
-      </div>
-      <div class="pedal-actions">
-        <label>Empty slot
-          <select id="midi-slot" disabled><option value="">Back up first</option></select>
-        </label>
-        <button type="button" id="midi-write" disabled>Save recipe to this slot</button>
-      </div>
-      <p id="midi-status" class="status" role="status" aria-live="polite"></p>
-      <details class="midi-log">
-        <summary>MIDI log</summary>
-        <pre id="midi-log"></pre>
-        <button type="button" id="midi-copy-log">Copy log</button>
-      </details>
-    </section>
 
-    <section class="favourites" aria-labelledby="fav-title">
-      <h2 id="fav-title">Favourites</h2>
-      <form id="save-form" class="save-form">
-        <label for="fav-name">Name</label>
-        <input id="fav-name" type="text" maxlength="60" placeholder="e.g. Funk slap">
-        <button type="submit" id="save-fav" disabled>Save as favourite</button>
-      </form>
-      <div class="file-actions">
-        <button type="button" id="export-fav" disabled>Export to JSON file</button>
-        <button type="button" id="import-fav">Import from JSON file</button>
-        <input type="file" id="import-file" accept=".json,application/json" hidden>
-      </div>
-      <p id="fav-empty" class="fav-empty">No favourites yet.</p>
-      <ul id="fav-list" class="fav-list"></ul>
-      <p id="fav-status" class="status" role="status" aria-live="polite"></p>
-    </section>
+    <div class="cards">
+      <section class="favourites" aria-labelledby="fav-title">
+        <h2 id="fav-title">Favourites</h2>
+        <form id="save-form" class="save-form">
+          <label for="fav-name">Name</label>
+          <input id="fav-name" type="text" maxlength="60" placeholder="e.g. Funk slap">
+          <button type="submit" id="save-fav" disabled>Save as favourite</button>
+        </form>
+        <div class="file-actions">
+          <button type="button" id="export-fav" disabled>Export to JSON file</button>
+          <button type="button" id="import-fav">Import from JSON file</button>
+          <input type="file" id="import-file" accept=".json,application/json" hidden>
+        </div>
+        <p id="fav-empty" class="fav-empty">No favourites yet.</p>
+        <ul id="fav-list" class="fav-list"></ul>
+        <p id="fav-status" class="status" role="status" aria-live="polite"></p>
+      </section>
+      <section class="midi-section" aria-labelledby="pedal-title">
+        <h2 id="pedal-title">Pedal (MIDI) <span class="badge">Experimental</span></h2>
+        <p class="hint">Connect the B2 Four to this computer with USB. The recipe goes into the patch
+          that is selected on the pedal. AUTO SAVE is on by default, so that patch is overwritten:
+          first select a patch you don't need, or turn AUTO SAVE off (manual p. 77).
+          "Read patch from pedal" copies the selected patch onto the recipe card, and "Back up all patches"
+          saves every patch to a file. Neither changes anything on the pedal. After a backup, the recipe can
+          be saved into an empty memory slot (named "Empty"); other slots are never written.</p>
+        <div class="pedal-actions">
+          <button type="button" id="midi-connect">Connect to pedal</button>
+          <span id="midi-device" class="midi-device"></span>
+        </div>
+        <label class="option">
+          <input id="midi-confirm" type="checkbox">
+          The selected patch on the pedal may be overwritten
+        </label>
+        <label class="option">
+          <input id="midi-audition" type="checkbox">
+          Audition: send each new recipe to the pedal right away
+        </label>
+        <div class="pedal-fields">
+          <label>Patch name
+            <input id="midi-name" type="text" maxlength="14" autocomplete="off" placeholder="Keep the current name">
+          </label>
+          <label>Patch level
+            <input id="midi-level" type="number" min="0" max="100" step="1" inputmode="numeric" placeholder="Keep">
+          </label>
+        </div>
+        <div class="pedal-actions">
+          <button type="button" id="midi-send" disabled>Send recipe to pedal</button>
+          <button type="button" id="midi-read" disabled>Read patch from pedal</button>
+          <button type="button" id="midi-backup" disabled>Back up all patches</button>
+        </div>
+        <div class="pedal-actions">
+          <label>Empty slot
+            <select id="midi-slot" disabled><option value="">Back up first</option></select>
+          </label>
+          <button type="button" id="midi-write" disabled>Save recipe to this slot</button>
+        </div>
+        <p id="midi-status" class="status" role="status" aria-live="polite"></p>
+        <details class="midi-log">
+          <summary>MIDI log</summary>
+          <pre id="midi-log"></pre>
+          <button type="button" id="midi-copy-log">Copy log</button>
+        </details>
+      </section>
+    </div>
   </main>
 </body>
 </html>

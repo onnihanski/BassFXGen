@@ -57,3 +57,43 @@ function luminance(hex) {
   });
   return 0.2126 * ch[0] + 0.7152 * ch[1] + 0.0722 * ch[2];
 }
+
+// --- Turning a control (issue #38) ---
+
+// Smallest step of a range setting: 1, or 0.1 for one with a decimal.
+export function stepSize(param) {
+  return 10 ** -(param.decimals ?? 0);
+}
+
+function roundTo(value, decimals = 0) {
+  return Number(value.toFixed(decimals));
+}
+
+// The setting `steps` steps away from value (negative = down), kept in range.
+// With wrap, a list goes round from its last value back to its first
+// (a click on a switch or selector).
+export function stepValue(param, value, steps, { wrap = false } = {}) {
+  if (param.type === 'list') {
+    const n = param.values.length;
+    const i = Math.max(0, param.values.indexOf(value)) + steps;
+    const next = wrap ? ((i % n) + n) % n : Math.min(n - 1, Math.max(0, i));
+    return param.values[next];
+  }
+  const raw = value + steps * stepSize(param);
+  return roundTo(Math.min(param.max, Math.max(param.min, raw)), param.decimals);
+}
+
+// The setting at a position 0..1 of the control's travel (dragging a knob).
+export function valueAtPosition(param, position) {
+  const pos = clamp01(position);
+  if (param.type === 'list') return param.values[Math.round(pos * (param.values.length - 1))];
+  const step = stepSize(param);
+  const raw = param.min + Math.round((pos * (param.max - param.min)) / step) * step;
+  return roundTo(Math.min(param.max, Math.max(param.min, raw)), param.decimals);
+}
+
+// Steps for Page Up / Page Down: a tenth of the travel, at least one step.
+export function pageSteps(param) {
+  if (param.type === 'list') return 1;
+  return Math.max(1, Math.round((param.max - param.min) / stepSize(param) / 10));
+}

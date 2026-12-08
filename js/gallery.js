@@ -60,7 +60,7 @@ function render() {
     ol.className = 'slots';
     for (const { effect, pedals } of list) {
       const slot = { name: effect.name, category: `${effect.category} · ${pedals.join(' + ')}`, values: sampleValues(effect), locked: false };
-      ol.append(renderPedal(slot, effect, lookFor(effect.id, looks)));
+      ol.append(renderPedal(slot, effect, lookFor(effect.id, looks), { onChange: () => {} }));
     }
     section.append(h2, ol);
     sections.push(section);
