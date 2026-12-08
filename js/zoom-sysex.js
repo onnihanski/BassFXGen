@@ -209,8 +209,8 @@ export function rawValue(param, spec, value) {
   throw new Error(`Unknown raw value type "${spec.raw}"`);
 }
 
-// GUESS: slot 0 on the pedal is the first effect in the chain (input side).
-// The order is checked on the real pedal before we rely on it.
+// Slot 0 on the pedal is the first effect in the chain (input side):
+// checked on a real B2 FOUR, 2026-12-08.
 export function pedalSlotFor(recipeIndex, recipeLength, firstSlotIsInput = true) {
   return firstSlotIsInput ? recipeIndex : recipeLength - 1 - recipeIndex;
 }
