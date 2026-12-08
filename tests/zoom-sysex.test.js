@@ -213,3 +213,11 @@ test('slots after a short recipe are emptied (effect ID 0), as optional messages
     `F0 52 00 6E 64 20 00 0${slot} 01 00 00 00 00 00 F7`));
   assert.equal(recipeToMessages(recipe, effectsById, midi, B2).filter((m) => m.optional).length, 0);
 });
+
+test('an effect turned off is sent with the on/off parameter at 0 (#38)', () => {
+  const recipe = generateRandom(effects, 3);
+  recipe.slots[1].off = true;
+  const labels = recipeToMessages(recipe, effectsById, midi, B2).map((m) => m.label);
+  assert.ok(labels.includes('Slot 1 (pedal slot 0): effect on'));
+  assert.ok(labels.includes('Slot 2 (pedal slot 1): effect off'));
+});

@@ -253,8 +253,8 @@ export function recipeToMessages(recipe, effectsById, midiMap, deviceId, options
       });
     });
     messages.push({
-      bytes: paramEdit(deviceId, pedalSlot, PARAM_ON_OFF, 1),
-      label: `${where}: effect on`,
+      bytes: paramEdit(deviceId, pedalSlot, PARAM_ON_OFF, slot.off ? 0 : 1),
+      label: `${where}: effect ${slot.off ? 'off' : 'on'}`,
     });
   });
   // GUESS: an empty slot has effect ID 0 (as in the patch dumps), so setting

@@ -1,7 +1,8 @@
 // UI: loads the effect data, rolls recipes and renders the recipe card.
 
-import { generateRandom, generateFromStyle, formatValue, recipeToText } from './generator.js';
-import { randomSeed } from './random.js';
+import { generateRandom, generateFromStyle, formatValue, recipeToText, randomValues } from './generator.js';
+import { randomSeed, createRng } from './random.js';
+import { swapEffect, addEffect, removeSlot, moveSlot, canMove, effectChoices } from './chain-edit.js';
 import { PEDALS, DEFAULT_PEDAL } from './pedals.js';
 import { lookFor } from './pedal.js';
 import { renderPedal, markRowEnds } from './pedal-view.js';
@@ -52,6 +53,9 @@ const els = {
   useRatings: document.getElementById('use-ratings'),
   ratingsCount: document.getElementById('ratings-count'),
   resetRatings: document.getElementById('reset-ratings'),
+  editChain: document.getElementById('edit-chain'),
+  patchName: document.getElementById('midi-name'),
+  patchLevel: document.getElementById('midi-level'),
 };
 
 let pedal = DEFAULT_PEDAL;
@@ -67,6 +71,7 @@ let confirmDeleteId = null; // favourite whose "Delete" was clicked once
 let ratings = [];
 let confirmReset = false;    // "Reset ratings" was clicked once
 let pedalUi = null;          // "Pedal (MIDI)" section, see pedal-ui.js
+let editingChain = false;    // "Edit chain" is on: swap, add, remove and move pedals
 
 // 'style' = mode A (style template), 'random' = mode B (random).
 function currentMode() {
@@ -82,18 +87,126 @@ function el(tag, className, text) {
 
 // One effect, drawn as its own pedal (js/pedal-view.js, looks from looks.json).
 function renderSlot(slot, index) {
-  return renderPedal(slot, effectsById.get(slot.effectId), lookFor(slot.effectId, looks), {
+  const li = renderPedal(slot, effectsById.get(slot.effectId), lookFor(slot.effectId, looks), {
     number: index + 1,
     lockable: currentMode() === 'random',
     onLock: () => toggleLock(index),
+    onToggle: () => toggleOn(index),
     onChange: (paramName, value) => editValue(index, paramName, value),
   });
+  if (editingChain) li.append(renderEditBar(index));
+  return li;
+}
+
+// --- Editing the chain (issue #38) ---
+
+const ICONS = {
+  left: '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>',
+  right: '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>',
+  remove: '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+};
+
+function iconButton(icon, label, onClick, disabled, disabledTitle = label) {
+  const button = el('button', 'edit-icon');
+  button.type = 'button';
+  button.innerHTML = ICONS[icon]; // constant markup
+  button.setAttribute('aria-label', label);
+  button.title = disabled ? disabledTitle : label;
+  button.disabled = disabled;
+  button.addEventListener('click', onClick);
+  return button;
+}
+
+// A menu of effects by category; ones the rules don't allow are greyed out.
+function effectSelect(index, label) {
+  const select = el('select', 'edit-effect');
+  select.setAttribute('aria-label', label);
+  if (index === null) select.append(new Option('Add an effect…', '', true, true));
+  const groups = effectChoices(effects, currentRecipe.slots, index, effectsById, pedal,
+    { includePedal: els.includePedal.checked, installedAddons: installedAddons() });
+  for (const { category, effects: list } of groups) {
+    const group = el('optgroup');
+    group.label = category;
+    for (const { effect, ok } of list) {
+      const option = new Option(effect.name, effect.id);
+      const current = index !== null && currentRecipe.slots[index].effectId === effect.id;
+      option.disabled = !ok && !current;
+      option.selected = current;
+      group.append(option);
+    }
+    select.append(group);
+  }
+  // The native menu sits invisibly over a label that can wrap long names.
+  const pick = el('span', 'edit-pick');
+  const text = index === null ? 'Add an effect…' : currentRecipe.slots[index].name;
+  pick.append(el('span', 'edit-pick-text', text.replaceAll('+', '+\u200b')), select);
+  pick.insertAdjacentHTML('beforeend', '<svg class="edit-pick-arrow" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>');
+  select.addEventListener('change', () => {
+    const effect = effectsById.get(select.value);
+    if (!effect) return;
+    // A new effect starts with random knob values, like a fresh roll.
+    const values = randomValues(effect, createRng(randomSeed()));
+    const slots = index === null
+      ? addEffect(currentRecipe.slots, effect, values, pedal)
+      : swapEffect(currentRecipe.slots, index, effect, values, pedal);
+    changeChain(slots, slots.findIndex((s) => s.effectId === effect.id && !currentRecipe.slots.includes(s)));
+  });
+  return pick;
+}
+
+const ORDER_NOTE = 'Effects keep the default chain order, so only effects of the same kind can swap places';
+
+function renderEditBar(index) {
+  const slots = currentRecipe.slots;
+  const name = slots[index].name;
+  const bar = el('div', 'edit-bar');
+  bar.append(
+    effectSelect(index, `Effect in slot ${index + 1}`),
+    iconButton('left', `Move ${name} earlier in the chain`, () => changeChain(moveSlot(slots, index, -1), index - 1),
+      !canMove(slots, index, -1, effectsById, pedal), ORDER_NOTE),
+    iconButton('right', `Move ${name} later in the chain`, () => changeChain(moveSlot(slots, index, 1), index + 1),
+      !canMove(slots, index, 1, effectsById, pedal), ORDER_NOTE),
+    iconButton('remove', `Remove ${name}`, () => changeChain(removeSlot(slots, index), Math.max(0, index - 1)),
+      slots.length <= 1, 'A recipe needs at least one effect'),
+  );
+  return bar;
+}
+
+// Put the edited chain on the card and keep keyboard focus near the change.
+function changeChain(slots, focusIndex) {
+  currentRecipe.slots = slots;
+  markEdited();
+  render(currentRecipe);
+  const target = els.slots.children[Math.max(0, focusIndex)];
+  target?.querySelector('.edit-effect')?.focus();
+}
+
+function toggleEditChain() {
+  editingChain = !editingChain;
+  els.editChain.setAttribute('aria-pressed', String(editingChain));
+  els.editChain.textContent = editingChain ? 'Done' : 'Edit chain';
+  els.slots.classList.toggle('editing', editingChain);
+  if (currentRecipe) render(currentRecipe);
+}
+
+// The footswitch: turn the effect on or off.
+function toggleOn(index) {
+  const slot = currentRecipe.slots[index];
+  slot.off = !slot.off;
+  if (!slot.off) delete slot.off;
+  markEdited();
+  render(currentRecipe);
+  els.slots.children[index].querySelector('.footswitch').focus();
 }
 
 // A knob turned on the recipe card (issue #38). An edited recipe has no seed
 // any more (the seed can't recreate it), so it shows as edited and can't be rated.
 function editValue(index, paramName, value) {
   currentRecipe.slots[index].values[paramName] = value;
+  markEdited();
+}
+
+function markEdited() {
   if (!currentRecipe.edited) {
     currentRecipe.edited = true;
     currentRecipe.seed = null;
@@ -123,12 +236,14 @@ function toggleLock(index) {
   slot.locked = !slot.locked;
   render(currentRecipe);
   // Keep keyboard focus on the same lock button after re-rendering.
-  els.slots.children[index].querySelector('.lock').focus();
+  els.slots.children[index].querySelector('.lock-toggle').focus();
 }
 
 function renderEmptySlot(index) {
   const li = el('li', 'pedal empty');
   li.append(el('span', 'slot-no', String(index + 1)), el('span', 'empty-text', 'Empty slot'));
+  // While editing, the first empty slot offers new effects (they go to their place in the order).
+  if (editingChain && index === currentRecipe.slots.length) li.append(effectSelect(null, 'Add an effect'));
   return li;
 }
 
@@ -147,6 +262,9 @@ function render(recipe) {
   updateRollLabel();
   renderRating();
   els.copy.disabled = false;
+  els.editChain.disabled = false;
+  els.patchName.value = recipe.patchName ?? '';
+  els.patchLevel.value = recipe.level ?? '';
   els.saveFav.disabled = false;
   pedalUi?.refresh();
 }
@@ -675,6 +793,21 @@ async function init() {
 
   els.roll.addEventListener('click', () => show(randomSeed()));
   els.copy.addEventListener('click', copyRecipe);
+  // Patch name and level belong to the recipe: copied, saved with favourites
+  // and sent to the pedal (pedal-ui.js reads the same fields).
+  els.patchName.addEventListener('input', () => {
+    if (!currentRecipe) return;
+    const name = els.patchName.value;
+    if (name.trim()) currentRecipe.patchName = name;
+    else delete currentRecipe.patchName;
+  });
+  els.patchLevel.addEventListener('input', () => {
+    if (!currentRecipe) return;
+    const level = Number(els.patchLevel.value);
+    if (els.patchLevel.value.trim() !== '' && Number.isInteger(level) && level >= 0 && level <= 100) currentRecipe.level = level;
+    else delete currentRecipe.level;
+  });
+  els.editChain.addEventListener('click', toggleEditChain);
 
   for (const select of [els.genre, els.playingStyle, els.tone]) {
     select.addEventListener('change', () => show(randomSeed()));

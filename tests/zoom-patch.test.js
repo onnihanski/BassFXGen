@@ -209,3 +209,15 @@ test('slot write message has the same layout as the pedal\'s own slot dump', () 
   assert.equal(parsed.checksumOk, true);
   assert.deepEqual(Array.from(parsed.data), Array.from(data));
 });
+
+test('an effect turned off is written off and reads back off (#38)', () => {
+  const recipe = generateRandom(effects, 3);
+  recipe.slots[0].off = true;
+  const built = buildPatch(hexToBytes(saved.empty.data), recipe, byId, midi, 'Off test', rawValue);
+  const patch = parsePTCF(built);
+  assert.equal(patch.effects[0].on, false);
+  assert.equal(patch.effects[1].on, true);
+  const back = patchToRecipe(patch, effects, midi, 'b2four').recipe;
+  assert.equal(back.slots[0].off, true);
+  assert.equal('off' in back.slots[1], false);
+});

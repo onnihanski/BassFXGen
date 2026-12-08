@@ -241,3 +241,26 @@ test('an edited recipe keeps its edited mark through save, load and import (#38)
   // A generated recipe has no mark.
   assert.equal('edited' in makeFavourite(generateRandom(effects, 7), 'x').recipe, false);
 });
+
+test('an effect turned off stays off in favourites and imports (#38)', () => {
+  const recipe = generateRandom(effects, 7);
+  recipe.slots[0].off = true;
+  const fav = makeFavourite(recipe, 'Off', { id: 'o1', now: NOW });
+  assert.equal(fav.recipe.slots[0].off, true);
+  assert.equal('off' in fav.recipe.slots[1], false);
+  assert.equal(favouriteToRecipe(fav).slots[0].off, true);
+  const { favourite } = checkFavourite(JSON.parse(JSON.stringify(fav)), byId, { now: NOW });
+  assert.equal(favourite.recipe.slots[0].off, true);
+});
+
+test('patch name and level are kept with a favourite (#38)', () => {
+  const recipe = { ...generateRandom(effects, 7), patchName: 'Funky', level: 80 };
+  const fav = makeFavourite(recipe, '', { id: 'p1', now: NOW });
+  assert.equal(fav.name, 'Funky');
+  assert.equal(fav.recipe.patchName, 'Funky');
+  assert.equal(fav.recipe.level, 80);
+  assert.equal(favouriteToRecipe(fav).level, 80);
+  const { favourite } = checkFavourite({ ...JSON.parse(JSON.stringify(fav)), recipe: { ...fav.recipe, level: 300 } }, byId, { now: NOW });
+  assert.equal(favourite.recipe.patchName, 'Funky');
+  assert.equal('level' in favourite.recipe, false);
+});
