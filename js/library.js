@@ -3,6 +3,7 @@
 // Edit chain (chain-edit.js), and each refusal gets a short reason for the UI.
 
 import { addEffect } from './chain-edit.js';
+import { snapToGrid, linkValues } from './param-grid.js';
 import { validateChain, categoryRank } from './rules.js';
 
 // Starting knob values for a pedal picked from the library: the middle of each
@@ -14,11 +15,10 @@ export function startValues(effect) {
     if (param.type === 'list') {
       values[param.name] = param.values[0];
     } else {
-      const factor = 10 ** (param.decimals ?? 0);
-      values[param.name] = Math.round(((param.min + param.max) / 2) * factor) / factor;
+      values[param.name] = snapToGrid(param, (param.min + param.max) / 2);
     }
   }
-  return values;
+  return linkValues(effect, values);
 }
 
 // Why an effect can't be added to the chain, or null if it can.

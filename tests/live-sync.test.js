@@ -114,7 +114,8 @@ test('a message the pedal did not confirm is sent again next time', () => {
 test('a knob turned on the pedal updates what is known', () => {
   const recipe = sample();
   const known = syncedWith(recipe);
-  const ack = paramEdit(B2, 0, 2, 7);
+  const ack = paramEdit(B2, 0, 2, 0);
+  ack[9] = known.get('0:2').startsWith('9 ') ? 10 : 9; // a value the pedal didn't have
   ack[6] = 0x01; // the pedal's echo form
   const next = applyIncoming(known, ack);
   assert.notEqual(next.get('0:2'), known.get('0:2'));

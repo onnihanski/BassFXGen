@@ -42,7 +42,7 @@ test('template effects, params and values exist in effects.json', () => {
         const param = effect.params.find((p) => p.name === name);
         assert.ok(param, `${choice.effect}: unknown param ${name}`);
         for (const v of Array.isArray(value) ? value : [value]) {
-          assert.ok(isValidValue(param, v), `${choice.effect} ${name}: ${v}`);
+          assert.ok(isValidValue(param, v, { ...choice.values, [name]: v }), `${choice.effect} ${name}: ${v}`);
         }
       }
     }

@@ -1,5 +1,7 @@
 // Pedalboard helpers: how an effect is drawn. Pure functions, no DOM, so they can be tested.
 
+import { gridOf, snapToGrid } from './param-grid.js';
+
 // Used if an effect has no entry in looks.json (e.g. a newly added effect).
 export const FALLBACK_LOOK = { shape: 'stomp', body: '#4a4f55', ink: '#ffffff', knob: 'black', font: 'condensed' };
 
@@ -65,10 +67,6 @@ export function stepSize(param) {
   return 10 ** -(param.decimals ?? 0);
 }
 
-function roundTo(value, decimals = 0) {
-  return Number(value.toFixed(decimals));
-}
-
 // The setting `steps` steps away from value (negative = down), kept in range.
 // With wrap, a list goes round from its last value back to its first
 // (a click on a switch or selector).
@@ -79,21 +77,21 @@ export function stepValue(param, value, steps, { wrap = false } = {}) {
     const next = wrap ? ((i % n) + n) % n : Math.min(n - 1, Math.max(0, i));
     return param.values[next];
   }
-  const raw = value + steps * stepSize(param);
-  return roundTo(Math.min(param.max, Math.max(param.min, raw)), param.decimals);
+  // Move along the values the pedal really has (param-grid.js).
+  const grid = gridOf(param);
+  const here = grid.indexOf(snapToGrid(param, value));
+  return grid[Math.min(grid.length - 1, Math.max(0, here + steps))];
 }
 
 // The setting at a position 0..1 of the control's travel (dragging a knob).
 export function valueAtPosition(param, position) {
   const pos = clamp01(position);
   if (param.type === 'list') return param.values[Math.round(pos * (param.values.length - 1))];
-  const step = stepSize(param);
-  const raw = param.min + Math.round((pos * (param.max - param.min)) / step) * step;
-  return roundTo(Math.min(param.max, Math.max(param.min, raw)), param.decimals);
+  return snapToGrid(param, param.min + pos * (param.max - param.min));
 }
 
 // Steps for Page Up / Page Down: a tenth of the travel, at least one step.
 export function pageSteps(param) {
   if (param.type === 'list') return 1;
-  return Math.max(1, Math.round((param.max - param.min) / stepSize(param) / 10));
+  return Math.max(1, Math.round((gridOf(param).length - 1) / 10));
 }

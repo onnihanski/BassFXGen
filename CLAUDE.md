@@ -36,6 +36,7 @@ js/zoom-patch.js    pedaalin patch-datan (PTCF) purku reseptiksi (puhdas, testat
 js/midi.js          Web MIDI -yhteys pedaaliin, vaihe 2
 js/pedal-ui.js      "Pedal (MIDI)" -osio sivulla, vaihe 2
 js/live-sync.js     Live-tila: lähettää pedaaliin vain muuttuneet parametrit (puhdas, testattava)
+js/param-grid.js    nuppien todelliset askeleet (step/steps/stepsByMode, #27) (puhdas, testattava)
 data/effects.json   pedaalin efektit ja parametrit
 data/styles.json    tyylipohjat (genre, soittotyyli, sointi)
 data/g2four-styles.json  G2 Fourin tyylipohjat (sama muoto)
@@ -53,6 +54,9 @@ tests/
   `params`: lista, jossa joko `{ name, type: "range", min, max, decimals? }`
   tai `{ name, type: "list", values: [...] }`.
   PDF ei kerro oletusarvoja, joten `default`-kenttää ei käytetä (päätetty).
+- Range-nupin askel on 1 (tai 0.1, jos `decimals`), ellei sillä ole `step`, `steps` (osat omilla askelillaan)
+  tai `stepsByMode` (viiveen TIME: SHORT 1–599 ms 1 ms:n askelin, LONG 600 ms alkaen 10 ms:n askelin; MODE seuraa TIMEa).
+  Askeleet tarkistettu pedaalista (#27), lähde data/zoom-b2four-midi.json.
   Generaattori valitsee arvot itse tyylipohjan tai arvonnan perusteella.
 - Tee data ensin pienelle osajoukolle (~10 efektiä), testaa, ja laajenna sitten.
 

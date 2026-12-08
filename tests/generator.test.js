@@ -72,7 +72,8 @@ test('seed 42 still gives the same recipe as before locking existed', () => {
   const { slots } = generateRandom(FIRST_TEN, 42);
   assert.deepEqual(slots.map((s) => s.effectId), ['dynamic-compressor', 'bass-over-drive', 'ag-750', 'analog-delay']);
   assert.deepEqual(slots[0].values, { SENSE: 2, ATTACK: 'FAST', TONE: 75, VOL: 31 });
-  assert.equal(slots[3].values.TIME, 743);
+  // Was 743 before #27: above 600 ms the pedal's delay TIME moves in 10 ms steps.
+  assert.equal(slots[3].values.TIME, 175);
   assert.ok(slots.every((s) => s.locked === false));
 });
 
