@@ -46,11 +46,16 @@ ES modules don't load from a `file://` address, so use a local server.
 - Firefox asks you to install a small site permission add-on the first time a site uses MIDI.
 - Safari has no Web MIDI.
 
-## Credits
+## License and credits
 
-The B2 Four MIDI effect IDs and knob values in `data/zoom-b2four-midi.json` come from
-[thammer/zoom-explorer](https://github.com/thammer/zoom-explorer) (MIT). Protocol notes also from
-[mungewell/zoom-zt2](https://github.com/mungewell/zoom-zt2).
+The code is released under the [MIT License](LICENSE).
+
+- The B2 Four MIDI effect IDs and knob values in `data/zoom-b2four-midi.json` come from
+  [thammer/zoom-explorer](https://github.com/thammer/zoom-explorer),
+  Copyright (c) 2024-2025 Thomas Hammer, MIT License.
+- Protocol notes also from [mungewell/zoom-zt2](https://github.com/mungewell/zoom-zt2) (MIT).
+- The PDFs in `docs/` are Zoom's own manuals and effect lists. They are not covered by this
+  project's license.
 
 ## Disclaimer
 
