@@ -1,7 +1,8 @@
 // Recipe generation. Pure functions, no DOM, so they can be tested with node --test.
 
 import { createRng } from './random.js';
-import { MAX_EFFECTS, categoryFits, categoryRank, sortByOrder } from './rules.js';
+import { categoryFits, categoryRank, sortByOrder } from './rules.js';
+import { DEFAULT_PEDAL } from './pedals.js';
 
 const DEFAULT_MIN_SIZE = 3;
 
@@ -20,24 +21,28 @@ export function randomValues(effect, rng) {
 }
 
 // Mode B: a fully random chain that follows the rules.
-// options.size: number of effects (1–5); default is random between 3 and 5
-//   (never fewer than the locked slots).
+// options.pedal: pedal profile from js/pedals.js (default B2 Four).
+// options.size: number of effects (1 to the pedal's maximum); default is random
+//   between 3 and the pedal's maximum without a pedal effect (never fewer than the locked slots).
 // options.locked: slots to keep as they are, effect and values ("keep this effect").
 //   They are re-sorted with the new effects, so their slot number can change.
+// options.installedAddons: ids of add-on effects ("addon": true in the data, e.g. the
+//   G2 Four's Handy Guitar Lab effects) that the user has installed. Other add-ons are skipped.
 // options.includePedal: also pick PEDAL effects. Off by default, because they
-//   need an expression pedal (ZOOM FP02M) to do anything.
+//   need an expression pedal to do anything.
 // options.weights: optional Map effectId -> weight (> 0) from ratings (js/ratings.js).
 //   Effects with a bigger weight come up more often. Without it the result is
 //   exactly what it was before ratings existed, so old seeds still reproduce.
 // Returns { seed, slots: [{ effectId, name, category, values, locked }] }.
 export function generateRandom(effects, seed, options = {}) {
+  const pedal = options.pedal ?? DEFAULT_PEDAL;
   const locked = options.locked ?? [];
-  checkLocked(locked);
+  checkLocked(locked, pedal);
 
   const rng = createRng(seed);
-  const size = options.size ?? rng.int(Math.max(DEFAULT_MIN_SIZE, locked.length), MAX_EFFECTS);
-  if (!Number.isInteger(size) || size < 1 || size > MAX_EFFECTS) {
-    throw new RangeError(`size must be 1–${MAX_EFFECTS}, got ${size}`);
+  const size = options.size ?? rng.int(Math.max(DEFAULT_MIN_SIZE, locked.length), pedal.maxOtherEffects);
+  if (!Number.isInteger(size) || size < 1 || size > pedal.maxEffects) {
+    throw new RangeError(`size must be 1–${pedal.maxEffects}, got ${size}`);
   }
   if (size < locked.length) {
     throw new RangeError(`size ${size} is smaller than the ${locked.length} locked slots`);
@@ -49,31 +54,33 @@ export function generateRandom(effects, seed, options = {}) {
     slot: { ...slot, values: { ...slot.values }, locked: true },
   }));
   const lockedIds = new Set(locked.map((slot) => slot.effectId));
+  const installed = new Set(options.installedAddons ?? []);
 
   // Only effects whose category has a place in the order can be used,
   // and each effect at most once.
   const usable = effects.filter((e) =>
-    categoryRank(e.category) !== -1 &&
+    categoryRank(e.category, pedal) !== -1 &&
     !lockedIds.has(e.id) &&
+    (!e.addon || installed.has(e.id)) &&
     (options.includePedal || e.category !== 'PEDAL'));
   const pool = options.weights
     ? weightedShuffle(usable, (e) => weightOf(options.weights, e.id), rng)
     : rng.shuffle(usable);
   for (const effect of pool) {
     if (chosen.length === size) break;
-    if (categoryFits(effect.category, chosen.map((c) => c.category))) {
+    if (categoryFits(effect.category, chosen.map((c) => c.category), pedal)) {
       chosen.push({ category: effect.category, effect });
     }
   }
 
-  const slots = sortByOrder(chosen).map((c) => c.slot ?? {
+  const slots = sortByOrder(chosen, pedal).map((c) => c.slot ?? {
     effectId: c.effect.id,
     name: c.effect.name,
     category: c.effect.category,
     values: randomValues(c.effect, rng),
     locked: false,
   });
-  return { seed, slots };
+  return { pedal: pedal.id, seed, slots };
 }
 
 // Mode A: a chain from a style template (data/styles.json).
@@ -104,7 +111,7 @@ export function generateFromStyle(effects, styles, seed, choice, options = {}) {
       return !chosen.some((x) => x.effect.id === effect.id) && categoryFits(effect.category, used) &&
         !(onlyNewCategory && used.includes(effect.category));
     });
-    if (candidates.length === 0 || chosen.length === MAX_EFFECTS) return;
+    if (candidates.length === 0 || chosen.length === DEFAULT_PEDAL.maxEffects) return;
     const pick = options.weights
       ? weightedPick(candidates, (c) => weightOf(options.weights, c.effect), rng)
       : rng.pick(candidates);
@@ -128,6 +135,7 @@ export function generateFromStyle(effects, styles, seed, choice, options = {}) {
 
   const label = [genre, playingStyle, tone].filter(Boolean).map((s) => s.label).join(', ');
   return {
+    pedal: DEFAULT_PEDAL.id,
     seed,
     style: { genre: genre.id, playingStyle: playingStyle?.id ?? '', tone: tone?.id ?? '', label },
     slots,
@@ -191,13 +199,13 @@ function styleValues(effect, templateValues, modifiers, variation, rng) {
   return values;
 }
 
-function checkLocked(locked) {
-  if (locked.length > MAX_EFFECTS) {
-    throw new RangeError(`too many locked slots: ${locked.length} > ${MAX_EFFECTS}`);
+function checkLocked(locked, pedal) {
+  if (locked.length > pedal.maxEffects) {
+    throw new RangeError(`too many locked slots: ${locked.length} > ${pedal.maxEffects}`);
   }
   const used = [];
   for (const slot of locked) {
-    if (!categoryFits(slot.category, used)) {
+    if (!categoryFits(slot.category, used, pedal)) {
       throw new RangeError(`too many locked ${slot.category} effects`);
     }
     used.push(slot.category);
@@ -214,14 +222,14 @@ export function formatValue(param, value) {
 }
 
 // Plain-text recipe for the "Copy as text" button.
-export function recipeToText(recipe, effectsById) {
+export function recipeToText(recipe, effectsById, pedal = DEFAULT_PEDAL) {
   // With locked slots the seed alone doesn't recreate the recipe, so say so.
   const lockedCount = recipe.slots.filter((s) => s.locked).length;
   const lockNote = lockedCount ? `, ${lockedCount} locked` : '';
   const styleNote = recipe.style ? `: ${recipe.style.label}` : '';
   // With the ratings bias on, the seed alone doesn't recreate the recipe either.
   const biasNote = recipe.biased ? ', leaned to ratings' : '';
-  const lines = [`B2 Four recipe${styleNote} (seed ${recipe.seed}${lockNote}${biasNote})`];
+  const lines = [`${pedal.name} recipe${styleNote} (seed ${recipe.seed}${lockNote}${biasNote})`];
   recipe.slots.forEach((slot, i) => {
     const effect = effectsById.get(slot.effectId);
     const knobs = effect.params

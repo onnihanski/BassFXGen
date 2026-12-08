@@ -79,6 +79,8 @@ button.primary {
 .mode-switch legend { float: left; margin-right: 4px; color: var(--muted); }
 .mode-switch label { display: flex; align-items: center; gap: 6px; cursor: pointer; }
 .mode-switch input { accent-color: var(--accent); }
+.mode-switch label:has(input:disabled) { opacity: 0.5; cursor: default; }
+.mode-switch .note { color: var(--muted); font-size: 0.9em; }
 
 .style-controls {
   display: flex;
@@ -210,3 +212,10 @@ button.small.danger { border-color: var(--accent); color: var(--accent); font-we
 .fav-rename input { flex: 1 1 12em; }
 
 .file-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+
+.addons { flex-basis: 100%; }
+.addons summary { cursor: pointer; color: var(--muted); }
+.addons .note { color: var(--muted); font-size: 0.9em; margin: 8px 0; }
+.addon-list { display: flex; flex-wrap: wrap; gap: 6px 20px; }
+.pedal-select { display: flex; align-items: center; gap: 8px; margin: 0 0 16px; color: var(--muted); }
+.pedal-select select { color: var(--text); }

@@ -1,15 +1,23 @@
 // Favourite recipes: list functions, JSON import/export and localStorage helpers.
 // No DOM, so everything here can be tested with node --test.
 
-import { MAX_EFFECTS, validateChain } from './rules.js';
+import { validateChain } from './rules.js';
+import { DEFAULT_PEDAL } from './pedals.js';
 
 export const STORAGE_KEY = 'b2four.favourites';
+
+// Each pedal keeps its own list, so switching pedals never drops favourites.
+// The B2 Four keeps the original key, so existing favourites stay where they are.
+export function storageKey(pedal = DEFAULT_PEDAL) {
+  return `${pedal.id}.favourites`;
+}
 export const MAX_NAME_LENGTH = 60;
 export const FILE_FORMAT = 'b2four.favourites';
 export const FILE_VERSION = 1;
 export const MAX_SEED = 4294967295;
 
-// A favourite: { id, name, savedAt (ISO time), recipe: { seed, slots } }.
+// A favourite: { id, name, savedAt (ISO time), recipe: { pedal, seed, slots } }.
+// recipe.pedal is the pedal id; favourites saved before G2 support have none and are B2 Four.
 // Slots keep effectId, name, category and values; the lock state is not saved,
 // because it only matters while re-rolling.
 export function makeFavourite(recipe, name, { id = newId(), now = new Date() } = {}) {
@@ -18,6 +26,7 @@ export function makeFavourite(recipe, name, { id = newId(), now = new Date() } =
     name: cleanName(name) || defaultName(recipe),
     savedAt: now.toISOString(),
     recipe: {
+      pedal: recipe.pedal ?? DEFAULT_PEDAL.id,
       seed: recipe.seed,
       slots: recipe.slots.map((s) => ({
         effectId: s.effectId,
@@ -56,6 +65,7 @@ export function removeFavourite(list, id) {
 // The favourite as a recipe for the recipe card: all slots unlocked.
 export function favouriteToRecipe(favourite) {
   return {
+    pedal: favourite.recipe.pedal ?? DEFAULT_PEDAL.id,
     seed: favourite.recipe.seed,
     slots: favourite.recipe.slots.map((s) => ({ ...s, values: { ...s.values }, locked: false })),
   };
@@ -70,9 +80,9 @@ function newId() {
 // so both helpers catch errors and report them instead of throwing.
 
 // Returns { favourites, ok }. Broken stored data gives an empty list and ok: false.
-export function loadFavourites(storage) {
+export function loadFavourites(storage, pedal = DEFAULT_PEDAL) {
   try {
-    const text = storage.getItem(STORAGE_KEY);
+    const text = storage.getItem(storageKey(pedal));
     if (text === null) return { favourites: [], ok: true };
     const data = JSON.parse(text);
     if (!Array.isArray(data)) return { favourites: [], ok: false };
@@ -83,9 +93,9 @@ export function loadFavourites(storage) {
 }
 
 // Returns true if the list was saved.
-export function saveFavourites(storage, list) {
+export function saveFavourites(storage, list, pedal = DEFAULT_PEDAL) {
   try {
-    storage.setItem(STORAGE_KEY, JSON.stringify(list));
+    storage.setItem(storageKey(pedal), JSON.stringify(list));
     return true;
   } catch {
     return false;
@@ -112,24 +122,29 @@ function isPlainObject(x) {
 // Checks one favourite from a file or from localStorage against effects.json
 // and the chain rules. Returns { favourite, errors }: a cleaned copy (name and
 // category taken from effects.json, unknown keys dropped) or a list of problems.
-export function checkFavourite(raw, effectsById, { now = new Date() } = {}) {
+// options.pedal: the pedal the list belongs to (default B2 Four); a recipe for another pedal is rejected.
+export function checkFavourite(raw, effectsById, { now = new Date(), pedal = DEFAULT_PEDAL } = {}) {
   const errors = [];
   if (!isPlainObject(raw)) return { favourite: null, errors: ['not an object'] };
   const recipe = raw.recipe;
   if (!isPlainObject(recipe)) return { favourite: null, errors: ['recipe is missing'] };
 
+  const recipePedal = recipe.pedal ?? DEFAULT_PEDAL.id;
+  if (recipePedal !== pedal.id) {
+    return { favourite: null, errors: [`recipe is for another pedal (${recipePedal})`] };
+  }
   if (!Number.isInteger(recipe.seed) || recipe.seed < 0 || recipe.seed > MAX_SEED) {
     errors.push(`invalid seed ${recipe.seed}`);
   }
-  if (!Array.isArray(recipe.slots) || recipe.slots.length < 1 || recipe.slots.length > MAX_EFFECTS) {
-    errors.push(`recipe must have 1–${MAX_EFFECTS} slots`);
+  if (!Array.isArray(recipe.slots) || recipe.slots.length < 1 || recipe.slots.length > pedal.maxEffects) {
+    errors.push(`recipe must have 1–${pedal.maxEffects} slots`);
     return { favourite: null, errors };
   }
   if (!recipe.slots.every((s) => isPlainObject(s) && typeof s.effectId === 'string' && isPlainObject(s.values))) {
     errors.push('every slot needs an effectId and values');
     return { favourite: null, errors };
   }
-  errors.push(...validateChain(recipe.slots, effectsById));
+  errors.push(...validateChain(recipe.slots, effectsById, pedal));
   if (errors.length) return { favourite: null, errors };
 
   const savedAt = new Date(typeof raw.savedAt === 'string' ? raw.savedAt : NaN);
@@ -138,6 +153,7 @@ export function checkFavourite(raw, effectsById, { now = new Date() } = {}) {
     name: cleanName(raw.name) || defaultName(recipe),
     savedAt: Number.isNaN(savedAt.getTime()) ? now.toISOString() : savedAt.toISOString(),
     recipe: {
+      pedal: pedal.id,
       seed: recipe.seed,
       slots: recipe.slots.map((s) => {
         const effect = effectsById.get(s.effectId);

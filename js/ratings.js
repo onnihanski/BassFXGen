@@ -3,6 +3,12 @@
 // (localStorage in the browser) so they can be tested.
 
 export const RATINGS_KEY = 'b2four.ratings';
+
+// Each pedal has its own ratings (effect ids can repeat between pedals).
+// The B2 Four keeps the original key.
+export function ratingsKey(pedalId = 'b2four') {
+  return `${pedalId}.ratings`;
+}
 export const MAX_RATINGS = 500;
 
 // Tuning (a first guess, adjust after use): one Like counts fully for each
@@ -71,9 +77,9 @@ function isRating(r) {
 
 // Returns { ratings, ok }. ok is false if storage threw or held broken JSON.
 // Invalid entries are dropped quietly.
-export function loadRatings(storage) {
+export function loadRatings(storage, pedalId) {
   try {
-    const raw = storage.getItem(RATINGS_KEY);
+    const raw = storage.getItem(ratingsKey(pedalId));
     if (raw === null) return { ratings: [], ok: true };
     const data = JSON.parse(raw);
     if (!Array.isArray(data)) return { ratings: [], ok: false };
@@ -84,9 +90,9 @@ export function loadRatings(storage) {
 }
 
 // Returns true if saved.
-export function saveRatings(storage, list) {
+export function saveRatings(storage, list, pedalId) {
   try {
-    storage.setItem(RATINGS_KEY, JSON.stringify(list));
+    storage.setItem(ratingsKey(pedalId), JSON.stringify(list));
     return true;
   } catch {
     return false;
