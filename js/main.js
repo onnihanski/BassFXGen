@@ -70,7 +70,7 @@ function renderKnob(param, value) {
   const text = formatValue(param, value);
   // Long list values like "OD-BOOST" get smaller type so they fit under the knob.
   const valueEl = el('span', text.length > 6 ? 'knob-value long' : 'knob-value', text);
-  cell.append(cap, el('span', 'knob-name', param.name), valueEl);
+  cell.append(cap, el('span', param.name.length > 6 ? 'knob-name long' : 'knob-name', param.name), valueEl);
   return cell;
 }
 

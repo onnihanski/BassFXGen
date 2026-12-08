@@ -117,6 +117,7 @@ button.primary:active:not(:disabled) { transform: translateY(2px); box-shadow: 0
 
 .recipe-head {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 12px;
   margin-bottom: 12px;
@@ -133,7 +134,7 @@ button.primary:active:not(:disabled) { transform: translateY(2px); box-shadow: 0
   display: flex;
   flex-wrap: wrap;
   align-items: flex-end;
-  gap: 24px 14px;
+  gap: 24px 12px;
   background: var(--board);
   border-radius: 16px;
   border-bottom: 12px solid var(--rail);
@@ -225,7 +226,8 @@ button.primary:active:not(:disabled) { transform: translateY(2px); box-shadow: 0
   border: 2px solid rgba(0, 0, 0, 0.3);
 }
 .knob-pointer { width: 3px; height: 13px; margin-top: 2px; border-radius: 2px; background: var(--pointer, #f5f1e8); }
-.knob-name { font-size: 0.78rem; font-weight: 600; line-height: 1.1; overflow-wrap: anywhere; }
+.knob-name { font-size: 0.78rem; font-weight: 600; line-height: 1.1; white-space: nowrap; }
+.knob-name.long { font-size: 0.68rem; letter-spacing: -0.02em; }
 .knob-value { font-size: 0.95rem; font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .knob-value.long { font-size: 0.75rem; white-space: normal; overflow-wrap: anywhere; }
 
@@ -310,7 +312,7 @@ button.primary:active:not(:disabled) { transform: translateY(2px); box-shadow: 0
 .lock[aria-pressed="true"] { background: var(--led-on); border-color: #ffb3a6; color: #ffffff; box-shadow: inset 0 3px 0 rgba(0, 0, 0, 0.3); }
 
 .pedal.empty {
-  width: 150px;
+  width: 120px;
   min-height: 220px;
   justify-content: center;
   align-items: center;
@@ -322,7 +324,13 @@ button.primary:active:not(:disabled) { transform: translateY(2px); box-shadow: 0
 
 .status { min-height: 1.5em; color: var(--muted); margin: 12px 0 0; }
 
-.favourites { margin-top: 40px; }
+.favourites {
+  margin-top: 32px;
+  padding: 20px;
+  background: var(--surface);
+  border: 1px solid #3a3f3b;
+  border-radius: var(--radius);
+}
 .favourites h2 { margin-bottom: 12px; }
 
 .save-form { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 16px; }
@@ -337,9 +345,9 @@ button.primary:active:not(:disabled) { transform: translateY(2px); box-shadow: 0
   flex-wrap: wrap;
   align-items: center;
   gap: 8px 14px;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
+  background: var(--field);
+  border: 1px solid #3a3f3b;
+  border-radius: 10px;
   padding: 10px 14px;
 }
 .fav-info { flex: 1 1 18em; min-width: 0; }
@@ -347,7 +355,7 @@ button.primary:active:not(:disabled) { transform: translateY(2px); box-shadow: 0
 .fav-meta { font-size: 0.85rem; color: var(--muted); overflow-wrap: anywhere; }
 .fav-actions { display: flex; flex-wrap: wrap; gap: 6px; }
 .fav-actions button { font-size: 0.85rem; padding: 6px 12px; }
-.fav-actions button.danger { border-color: var(--accent); color: var(--accent); font-weight: 600; }
+.fav-actions button.danger { border-color: var(--accent); color: #ff9c8c; font-weight: 600; }
 .fav-rename { display: flex; flex-wrap: wrap; gap: 6px; flex: 1 1 18em; }
 .fav-rename input { flex: 1 1 12em; }
 
