@@ -2,7 +2,8 @@
   "notes": [
     "How each effect is drawn on the pedalboard. These are design choices, not data from the Zoom PDF.",
     "shape: the enclosure (see shapes). body: CSS background. ink: text colour on the body.",
-    "knob: knob cap style. font: lettering style. plate: name plate colour (optional). frame: tolex colour around an amp head (optional)."
+    "knob: knob cap style. font: lettering style. plate: name plate colour (optional). frame: tolex colour around an amp head (optional).",
+    "finish: surface texture over the body. decal: how the name is printed (panel, stripe, outline, badge or script)."
   ],
   "shapes": {
     "mini": {
@@ -64,6 +65,23 @@
     "amber",
     "slider"
   ],
+  "finishes": [
+    "gloss",
+    "matte",
+    "hammer",
+    "sparkle",
+    "brushed",
+    "relic",
+    "anodized",
+    "crinkle"
+  ],
+  "decals": [
+    "panel",
+    "stripe",
+    "outline",
+    "badge",
+    "script"
+  ],
   "fonts": [
     "condensed",
     "block",
@@ -80,7 +98,9 @@
       "body": "#2f6db5",
       "ink": "#ffffff",
       "knob": "black",
-      "font": "condensed"
+      "font": "condensed",
+      "finish": "gloss",
+      "decal": "panel"
     },
     "black-optical-compressor": {
       "shape": "stomp",
@@ -88,6 +108,8 @@
       "ink": "#e9e4d6",
       "knob": "chrome",
       "font": "tall",
+      "finish": "matte",
+      "decal": "outline",
       "plate": "#e9e4d6"
     },
     "optical-compressor": {
@@ -96,6 +118,8 @@
       "ink": "#1c1f1d",
       "knob": "chrome",
       "font": "tall",
+      "finish": "gloss",
+      "decal": "badge",
       "plate": "#1c1f1d"
     },
     "dual-compressor": {
@@ -103,7 +127,9 @@
       "body": "linear-gradient(90deg, #2d5f8a 50%, #24506f 50%)",
       "ink": "#ffffff",
       "knob": "white",
-      "font": "condensed"
+      "font": "condensed",
+      "finish": "anodized",
+      "decal": "stripe"
     },
     "multiband-compressor": {
       "shape": "twin",
@@ -111,6 +137,8 @@
       "ink": "#9fe3ff",
       "knob": "black",
       "font": "mono",
+      "finish": "brushed",
+      "decal": "outline",
       "plate": "#9fe3ff"
     },
     "glam-compressor": {
@@ -118,7 +146,9 @@
       "body": "linear-gradient(135deg, #f7b6d2, #c77dff)",
       "ink": "#2a0f35",
       "knob": "white",
-      "font": "script"
+      "font": "script",
+      "finish": "sparkle",
+      "decal": "script"
     },
     "160-compressor": {
       "shape": "rack",
@@ -126,6 +156,8 @@
       "ink": "#1c1f1d",
       "knob": "black",
       "font": "condensed",
+      "finish": "brushed",
+      "decal": "panel",
       "plate": "#1c1f1d"
     },
     "1176-limiter": {
@@ -134,6 +166,8 @@
       "ink": "#f0f0f0",
       "knob": "chrome",
       "font": "serif",
+      "finish": "crinkle",
+      "decal": "badge",
       "plate": "#5e6b75"
     },
     "zoom-noise-reduction": {
@@ -141,35 +175,45 @@
       "body": "#d9dde1",
       "ink": "#1c1f1d",
       "knob": "black",
-      "font": "tall"
+      "font": "tall",
+      "finish": "matte",
+      "decal": "stripe"
     },
     "slow-attack": {
       "shape": "stomp",
       "body": "linear-gradient(180deg, #8ec5e8, #e6f3fb)",
       "ink": "#123048",
       "knob": "white",
-      "font": "script"
+      "font": "script",
+      "finish": "gloss",
+      "decal": "script"
     },
     "bass-auto-wah": {
       "shape": "stomp",
       "body": "#e0a92a",
       "ink": "#1c1f1d",
       "knob": "cream",
-      "font": "block"
+      "font": "block",
+      "finish": "hammer",
+      "decal": "stripe"
     },
     "envelope-filter": {
       "shape": "stomp",
       "body": "radial-gradient(circle at 30% 20%, #b77be0, #5a2a86 70%)",
       "ink": "#ffffff",
       "knob": "cream",
-      "font": "script"
+      "font": "script",
+      "finish": "sparkle",
+      "decal": "script"
     },
     "auto-filter": {
       "shape": "stomp",
       "body": "#ff8a3d",
       "ink": "#1c1f1d",
       "knob": "black",
-      "font": "rounded"
+      "font": "rounded",
+      "finish": "gloss",
+      "decal": "badge"
     },
     "z-tron-filter": {
       "shape": "stomp",
@@ -177,6 +221,8 @@
       "ink": "#ffd23f",
       "knob": "gold",
       "font": "block",
+      "finish": "crinkle",
+      "decal": "outline",
       "plate": "#ffd23f"
     },
     "bass-cry-filter": {
@@ -184,21 +230,27 @@
       "body": "#b3123b",
       "ink": "#ffffff",
       "knob": "black",
-      "font": "script"
+      "font": "script",
+      "finish": "gloss",
+      "decal": "script"
     },
     "envelope-generator-filter": {
       "shape": "twin",
       "body": "linear-gradient(135deg, #1f6f6b, #0f3e3c)",
       "ink": "#d7fff8",
       "knob": "white",
-      "font": "mono"
+      "font": "mono",
+      "finish": "anodized",
+      "decal": "outline"
     },
     "sequence-filter": {
       "shape": "stomp",
       "body": "repeating-linear-gradient(90deg, #2c2c54 0 18px, #3d3d75 18px 36px)",
       "ink": "#7cf0c4",
       "knob": "black",
-      "font": "mono"
+      "font": "mono",
+      "finish": "matte",
+      "decal": "panel"
     },
     "bass-graphic-eq": {
       "shape": "eq",
@@ -206,6 +258,8 @@
       "ink": "#1c1f1d",
       "knob": "slider",
       "font": "condensed",
+      "finish": "brushed",
+      "decal": "stripe",
       "plate": "#1c1f1d"
     },
     "stereo-bass-graphic-eq": {
@@ -214,6 +268,8 @@
       "ink": "#e7e7e2",
       "knob": "slider",
       "font": "condensed",
+      "finish": "anodized",
+      "decal": "stripe",
       "plate": "#6b7480"
     },
     "bass-parametric-eq": {
@@ -221,42 +277,54 @@
       "body": "#5d6d7e",
       "ink": "#ffffff",
       "knob": "white",
-      "font": "tall"
+      "font": "tall",
+      "finish": "brushed",
+      "decal": "panel"
     },
     "low-eq": {
       "shape": "mini",
       "body": "#7a4b2a",
       "ink": "#ffe8cc",
       "knob": "cream",
-      "font": "condensed"
+      "font": "condensed",
+      "finish": "relic",
+      "decal": "badge"
     },
     "high-eq": {
       "shape": "mini",
       "body": "#f2e3a0",
       "ink": "#3a2f00",
       "knob": "black",
-      "font": "condensed"
+      "font": "condensed",
+      "finish": "gloss",
+      "decal": "badge"
     },
     "splitter": {
       "shape": "mini",
       "body": "#4f5b66",
       "ink": "#ffffff",
       "knob": "red",
-      "font": "tall"
+      "font": "tall",
+      "finish": "hammer",
+      "decal": "panel"
     },
     "exciter": {
       "shape": "stomp",
       "body": "linear-gradient(135deg, #ffe259, #ffa751)",
       "ink": "#3b1c00",
       "knob": "black",
-      "font": "block"
+      "font": "block",
+      "finish": "sparkle",
+      "decal": "stripe"
     },
     "ep-drive": {
       "shape": "mini",
       "body": "#9b2d2d",
       "ink": "#f6e6c8",
       "knob": "cream",
-      "font": "serif"
+      "font": "serif",
+      "finish": "relic",
+      "decal": "script"
     },
     "rc-drive": {
       "shape": "stomp",
@@ -264,6 +332,8 @@
       "ink": "#1c1f1d",
       "knob": "black",
       "font": "condensed",
+      "finish": "matte",
+      "decal": "badge",
       "plate": "#c0392b"
     },
     "bass-ts-drive": {
@@ -271,7 +341,9 @@
       "body": "#3fb56f",
       "ink": "#0b2a17",
       "knob": "black",
-      "font": "tall"
+      "font": "tall",
+      "finish": "gloss",
+      "decal": "stripe"
     },
     "bass-over-drive": {
       "shape": "stomp",
@@ -279,6 +351,8 @@
       "ink": "#1c1f1d",
       "knob": "black",
       "font": "block",
+      "finish": "gloss",
+      "decal": "panel",
       "plate": "#1c1f1d"
     },
     "blueberry-drive": {
@@ -286,35 +360,45 @@
       "body": "radial-gradient(circle at 30% 30%, #5b6fd6, #2a2f7a 75%)",
       "ink": "#ffffff",
       "knob": "cream",
-      "font": "rounded"
+      "font": "rounded",
+      "finish": "sparkle",
+      "decal": "badge"
     },
     "dark-overdrive": {
       "shape": "stomp",
       "body": "#1e1e24",
       "ink": "#b9a7ff",
       "knob": "black",
-      "font": "serif"
+      "font": "serif",
+      "finish": "matte",
+      "decal": "script"
     },
     "squeak-distortion": {
       "shape": "mini",
       "body": "#ff5fa2",
       "ink": "#2a0016",
       "knob": "white",
-      "font": "rounded"
+      "font": "rounded",
+      "finish": "gloss",
+      "decal": "badge"
     },
     "voodoo-b-distortion": {
       "shape": "stomp",
       "body": "#3c1f4a",
       "ink": "#f2c14e",
       "knob": "gold",
-      "font": "script"
+      "font": "script",
+      "finish": "sparkle",
+      "decal": "script"
     },
     "bass-octave-fuzz": {
       "shape": "stomp",
       "body": "linear-gradient(180deg, #c0c4c8, #8f959a)",
       "ink": "#1c1f1d",
       "knob": "black",
-      "font": "block"
+      "font": "block",
+      "finish": "hammer",
+      "decal": "outline"
     },
     "new-york-muff-fuzz": {
       "shape": "big",
@@ -322,6 +406,8 @@
       "ink": "#b0121b",
       "knob": "black",
       "font": "serif",
+      "finish": "relic",
+      "decal": "stripe",
       "plate": "#b0121b"
     },
     "bass-fuzz-smile": {
@@ -329,7 +415,9 @@
       "body": "#d8342c",
       "ink": "#ffffff",
       "knob": "black",
-      "font": "rounded"
+      "font": "rounded",
+      "finish": "hammer",
+      "decal": "badge"
     },
     "bass-metal-drive": {
       "shape": "stomp",
@@ -337,6 +425,8 @@
       "ink": "#ff6a2a",
       "knob": "black",
       "font": "stencil",
+      "finish": "crinkle",
+      "decal": "stripe",
       "plate": "#ff6a2a"
     },
     "ts-boost-drive": {
@@ -344,28 +434,36 @@
       "body": "linear-gradient(90deg, #2e9e5b 50%, #1d5f9e 50%)",
       "ink": "#ffffff",
       "knob": "cream",
-      "font": "tall"
+      "font": "tall",
+      "finish": "gloss",
+      "decal": "panel"
     },
     "bass-driver-preamp": {
       "shape": "wide",
       "body": "repeating-linear-gradient(90deg, #c9ccce 0 2px, #b8bbbe 2px 4px)",
       "ink": "#1c1f1d",
       "knob": "black",
-      "font": "tall"
+      "font": "tall",
+      "finish": "brushed",
+      "decal": "outline"
     },
     "di-plus-preamp": {
       "shape": "wide",
       "body": "#1f2a44",
       "ink": "#e8edf7",
       "knob": "chrome",
-      "font": "condensed"
+      "font": "condensed",
+      "finish": "anodized",
+      "decal": "panel"
     },
     "dark-preamp": {
       "shape": "wide",
       "body": "linear-gradient(#3a2a1e, #241911)",
       "ink": "#f1e4cc",
       "knob": "cream",
-      "font": "tall"
+      "font": "tall",
+      "finish": "relic",
+      "decal": "badge"
     },
     "clear-driver-preamp": {
       "shape": "wide",
@@ -373,6 +471,8 @@
       "ink": "#18394a",
       "knob": "black",
       "font": "condensed",
+      "finish": "gloss",
+      "decal": "outline",
       "plate": "#18394a"
     },
     "1073-preamp": {
@@ -381,6 +481,8 @@
       "ink": "#ffffff",
       "knob": "red",
       "font": "serif",
+      "finish": "hammer",
+      "decal": "badge",
       "plate": "#3d4b56"
     },
     "solid-preamp": {
@@ -389,6 +491,8 @@
       "ink": "#2b2b2b",
       "knob": "black",
       "font": "tall",
+      "finish": "brushed",
+      "decal": "stripe",
       "plate": "#2b2b2b"
     },
     "di-5-preamp": {
@@ -396,28 +500,36 @@
       "body": "#c4472f",
       "ink": "#ffffff",
       "knob": "black",
-      "font": "condensed"
+      "font": "condensed",
+      "finish": "hammer",
+      "decal": "panel"
     },
     "sb-preamp-1": {
       "shape": "stomp",
       "body": "#2c2c2c",
       "ink": "#ffffff",
       "knob": "chrome",
-      "font": "serif"
+      "font": "serif",
+      "finish": "matte",
+      "decal": "script"
     },
     "bbb-preamp": {
       "shape": "stomp",
       "body": "#3d6b3a",
       "ink": "#f4f0d8",
       "knob": "cream",
-      "font": "block"
+      "font": "block",
+      "finish": "relic",
+      "decal": "stripe"
     },
     "super-low-preamp": {
       "shape": "wide",
       "body": "linear-gradient(135deg, #0b0b0b, #2a1b4d)",
       "ink": "#c9b6ff",
       "knob": "black",
-      "font": "block"
+      "font": "block",
+      "finish": "sparkle",
+      "decal": "outline"
     },
     "djent-preamp": {
       "shape": "wide",
@@ -425,6 +537,8 @@
       "ink": "#00e0c6",
       "knob": "black",
       "font": "stencil",
+      "finish": "crinkle",
+      "decal": "stripe",
       "plate": "#00e0c6"
     },
     "clone-chorus": {
@@ -432,98 +546,126 @@
       "body": "#4aa0b5",
       "ink": "#0b1f29",
       "knob": "black",
-      "font": "condensed"
+      "font": "condensed",
+      "finish": "hammer",
+      "decal": "panel"
     },
     "chorus-one": {
       "shape": "stomp",
       "body": "#5fc1df",
       "ink": "#0f2a44",
       "knob": "black",
-      "font": "script"
+      "font": "script",
+      "finish": "gloss",
+      "decal": "script"
     },
     "tri-chorus": {
       "shape": "stomp",
       "body": "linear-gradient(120deg, #7bdff2 0 33%, #b2f7ef 33% 66%, #f7d6e0 66%)",
       "ink": "#1c2a3a",
       "knob": "white",
-      "font": "rounded"
+      "font": "rounded",
+      "finish": "gloss",
+      "decal": "badge"
     },
     "bass-stereo-chorus": {
       "shape": "twin",
       "body": "#1d4e89",
       "ink": "#d6ecff",
       "knob": "chrome",
-      "font": "tall"
+      "font": "tall",
+      "finish": "anodized",
+      "decal": "outline"
     },
     "bass-vintage-flanger": {
       "shape": "stomp",
       "body": "linear-gradient(160deg, #7d8b4a, #4f5a2a)",
       "ink": "#f2edd0",
       "knob": "cream",
-      "font": "serif"
+      "font": "serif",
+      "finish": "relic",
+      "decal": "script"
     },
     "kick-flanger": {
       "shape": "twin",
       "body": "#ff6b35",
       "ink": "#1c1f1d",
       "knob": "black",
-      "font": "block"
+      "font": "block",
+      "finish": "gloss",
+      "decal": "stripe"
     },
     "bass-detune": {
       "shape": "mini",
       "body": "#c5b8e8",
       "ink": "#2a1f4a",
       "knob": "black",
-      "font": "rounded"
+      "font": "rounded",
+      "finish": "matte",
+      "decal": "badge"
     },
     "tremolo": {
       "shape": "stomp",
       "body": "#147a6f",
       "ink": "#ffffff",
       "knob": "cream",
-      "font": "script"
+      "font": "script",
+      "finish": "sparkle",
+      "decal": "script"
     },
     "phaser": {
       "shape": "mini",
       "body": "#f46d1b",
       "ink": "#1c1f1d",
       "knob": "black",
-      "font": "block"
+      "font": "block",
+      "finish": "gloss",
+      "decal": "stripe"
     },
     "bass-phaser": {
       "shape": "stomp",
       "body": "#8a1c7c",
       "ink": "#ffd6f5",
       "knob": "white",
-      "font": "rounded"
+      "font": "rounded",
+      "finish": "sparkle",
+      "decal": "badge"
     },
     "the-vibe": {
       "shape": "big",
       "body": "radial-gradient(circle at 50% 40%, #6a3d2a, #2d160c 75%)",
       "ink": "#f0d9a8",
       "knob": "cream",
-      "font": "script"
+      "font": "script",
+      "finish": "relic",
+      "decal": "script"
     },
     "bass-octaver": {
       "shape": "stomp",
       "body": "#3b5bdb",
       "ink": "#ffffff",
       "knob": "black",
-      "font": "condensed"
+      "font": "condensed",
+      "finish": "gloss",
+      "decal": "stripe"
     },
     "bass-analog-octaver": {
       "shape": "stomp",
       "body": "#5c4033",
       "ink": "#f5deb3",
       "knob": "cream",
-      "font": "serif"
+      "font": "serif",
+      "finish": "relic",
+      "decal": "script"
     },
     "pitchshift": {
       "shape": "stomp",
       "body": "#c9272a",
       "ink": "#ffffff",
       "knob": "black",
-      "font": "block"
+      "font": "block",
+      "finish": "gloss",
+      "decal": "badge"
     },
     "bass-mono-pitch-shifter": {
       "shape": "stomp",
@@ -531,6 +673,8 @@
       "ink": "#c1121f",
       "knob": "red",
       "font": "tall",
+      "finish": "matte",
+      "decal": "outline",
       "plate": "#c1121f"
     },
     "harmony-pitch-shifter": {
@@ -538,7 +682,9 @@
       "body": "linear-gradient(135deg, #48cae4, #0077b6)",
       "ink": "#ffffff",
       "knob": "white",
-      "font": "script"
+      "font": "script",
+      "finish": "sparkle",
+      "decal": "script"
     },
     "bass-polyphonic-pitch-shifter": {
       "shape": "twin",
@@ -546,6 +692,8 @@
       "ink": "#edf2f4",
       "knob": "chrome",
       "font": "tall",
+      "finish": "anodized",
+      "decal": "panel",
       "plate": "#d90429"
     },
     "bass-synthesizer": {
@@ -554,6 +702,8 @@
       "ink": "#1c1f1d",
       "knob": "black",
       "font": "condensed",
+      "finish": "brushed",
+      "decal": "stripe",
       "plate": "#1c1f1d"
     },
     "z-synthesizer": {
@@ -562,6 +712,8 @@
       "ink": "#ff9f1c",
       "knob": "amber",
       "font": "mono",
+      "finish": "matte",
+      "decal": "outline",
       "plate": "#ff9f1c"
     },
     "bass-talk-synthesizer": {
@@ -569,7 +721,9 @@
       "body": "#6c2bd9",
       "ink": "#f3e8ff",
       "knob": "white",
-      "font": "rounded"
+      "font": "rounded",
+      "finish": "sparkle",
+      "decal": "badge"
     },
     "delay": {
       "shape": "stomp",
@@ -577,6 +731,8 @@
       "ink": "#1e7a73",
       "knob": "red",
       "font": "tall",
+      "finish": "gloss",
+      "decal": "stripe",
       "plate": "#1e7a73"
     },
     "analog-delay": {
@@ -584,7 +740,9 @@
       "body": "#3f6e3a",
       "ink": "#e8f5d0",
       "knob": "cream",
-      "font": "serif"
+      "font": "serif",
+      "finish": "hammer",
+      "decal": "script"
     },
     "tape-echo": {
       "shape": "tape",
@@ -592,6 +750,8 @@
       "ink": "#f6e7cf",
       "knob": "cream",
       "font": "serif",
+      "finish": "relic",
+      "decal": "badge",
       "plate": "#f6e7cf"
     },
     "dual-delay": {
@@ -599,21 +759,27 @@
       "body": "linear-gradient(90deg, #264653 50%, #2a9d8f 50%)",
       "ink": "#ffffff",
       "knob": "white",
-      "font": "condensed"
+      "font": "condensed",
+      "finish": "anodized",
+      "decal": "panel"
     },
     "reverse-delay": {
       "shape": "stomp",
       "body": "#e9c46a",
       "ink": "#264653",
       "knob": "black",
-      "font": "script"
+      "font": "script",
+      "finish": "sparkle",
+      "decal": "script"
     },
     "modulation-delay": {
       "shape": "stomp",
       "body": "linear-gradient(135deg, #4361ee, #7209b7)",
       "ink": "#ffffff",
       "knob": "white",
-      "font": "rounded"
+      "font": "rounded",
+      "finish": "sparkle",
+      "decal": "badge"
     },
     "hold-delay": {
       "shape": "wide",
@@ -621,6 +787,8 @@
       "ink": "#fca311",
       "knob": "amber",
       "font": "mono",
+      "finish": "matte",
+      "decal": "outline",
       "plate": "#fca311"
     },
     "room-reverb": {
@@ -628,14 +796,18 @@
       "body": "#3e5c84",
       "ink": "#ffffff",
       "knob": "cream",
-      "font": "tall"
+      "font": "tall",
+      "finish": "gloss",
+      "decal": "panel"
     },
     "brght-room-reverb": {
       "shape": "stomp",
       "body": "#a9d6e5",
       "ink": "#012a4a",
       "knob": "black",
-      "font": "tall"
+      "font": "tall",
+      "finish": "gloss",
+      "decal": "stripe"
     },
     "spring-reverb": {
       "shape": "big",
@@ -643,6 +815,8 @@
       "ink": "#e7d7a7",
       "knob": "chrome",
       "font": "script",
+      "finish": "crinkle",
+      "decal": "script",
       "plate": "#b08d3c"
     },
     "plate-reverb": {
@@ -650,14 +824,18 @@
       "body": "linear-gradient(180deg, #dfe3e6, #aeb5ba)",
       "ink": "#2b2b2b",
       "knob": "black",
-      "font": "serif"
+      "font": "serif",
+      "finish": "brushed",
+      "decal": "badge"
     },
     "hall-reverb": {
       "shape": "stomp",
       "body": "#4a2c6b",
       "ink": "#f0e6ff",
       "knob": "gold",
-      "font": "serif"
+      "font": "serif",
+      "finish": "sparkle",
+      "decal": "script"
     },
     "brght-hall-reverb": {
       "shape": "stomp",
@@ -665,6 +843,8 @@
       "ink": "#4a2c6b",
       "knob": "gold",
       "font": "serif",
+      "finish": "gloss",
+      "decal": "outline",
       "plate": "#4a2c6b"
     },
     "hd-hall-reverb": {
@@ -673,6 +853,8 @@
       "ink": "#e0e1dd",
       "knob": "chrome",
       "font": "tall",
+      "finish": "anodized",
+      "decal": "stripe",
       "plate": "#415a77"
     },
     "air-reverb": {
@@ -680,28 +862,36 @@
       "body": "linear-gradient(180deg, #caf0f8, #90e0ef)",
       "ink": "#03045e",
       "knob": "white",
-      "font": "rounded"
+      "font": "rounded",
+      "finish": "gloss",
+      "decal": "badge"
     },
     "loop-roll": {
       "shape": "stomp",
       "body": "#ffbe0b",
       "ink": "#1c1f1d",
       "knob": "black",
-      "font": "block"
+      "font": "block",
+      "finish": "gloss",
+      "decal": "stripe"
     },
     "phaser-distortion": {
       "shape": "stomp",
       "body": "linear-gradient(90deg, #f46d1b 50%, #b0121b 50%)",
       "ink": "#ffffff",
       "knob": "black",
-      "font": "stencil"
+      "font": "stencil",
+      "finish": "crinkle",
+      "decal": "panel"
     },
     "fretless-simulator": {
       "shape": "stomp",
       "body": "linear-gradient(160deg, #b5835a, #7a5230)",
       "ink": "#fff3e0",
       "knob": "cream",
-      "font": "script"
+      "font": "script",
+      "finish": "relic",
+      "decal": "script"
     },
     "bomber": {
       "shape": "stomp",
@@ -709,6 +899,8 @@
       "ink": "#f0e68c",
       "knob": "black",
       "font": "stencil",
+      "finish": "crinkle",
+      "decal": "stripe",
       "plate": "#f0e68c"
     },
     "pedal-volume": {
@@ -716,35 +908,45 @@
       "body": "#2b2b2b",
       "ink": "#ffffff",
       "knob": "black",
-      "font": "condensed"
+      "font": "condensed",
+      "finish": "matte",
+      "decal": "panel"
     },
     "bass-wah": {
       "shape": "treadle",
       "body": "#1a1a1a",
       "ink": "#e0a92a",
       "knob": "black",
-      "font": "script"
+      "font": "script",
+      "finish": "crinkle",
+      "decal": "script"
     },
     "bass-pedal-pitch": {
       "shape": "treadle",
       "body": "#b3123b",
       "ink": "#ffffff",
       "knob": "black",
-      "font": "block"
+      "font": "block",
+      "finish": "gloss",
+      "decal": "stripe"
     },
     "bass-pedal-mono-pitch": {
       "shape": "treadle",
       "body": "#e9ecef",
       "ink": "#b3123b",
       "knob": "red",
-      "font": "tall"
+      "font": "tall",
+      "finish": "matte",
+      "decal": "badge"
     },
     "pedal-resonance": {
       "shape": "treadle",
       "body": "#3a506b",
       "ink": "#ffffff",
       "knob": "black",
-      "font": "rounded"
+      "font": "rounded",
+      "finish": "anodized",
+      "decal": "outline"
     },
     "fliptop": {
       "shape": "head",
@@ -752,6 +954,8 @@
       "ink": "#1b2a3a",
       "knob": "chrome",
       "font": "script",
+      "finish": "gloss",
+      "decal": "script",
       "plate": "#24344a",
       "frame": "#24344a"
     },
@@ -761,6 +965,8 @@
       "ink": "#111111",
       "knob": "black",
       "font": "block",
+      "finish": "brushed",
+      "decal": "badge",
       "plate": "#111111",
       "frame": "#161616"
     },
@@ -770,6 +976,8 @@
       "ink": "#1c1f1d",
       "knob": "black",
       "font": "condensed",
+      "finish": "brushed",
+      "decal": "stripe",
       "plate": "#161616",
       "frame": "#161616"
     },
@@ -779,6 +987,8 @@
       "ink": "#e5e5e5",
       "knob": "chrome",
       "font": "tall",
+      "finish": "matte",
+      "decal": "outline",
       "plate": "#3a3a3a",
       "frame": "#0e0e0e"
     },
@@ -788,6 +998,8 @@
       "ink": "#f2f2f2",
       "knob": "chrome",
       "font": "block",
+      "finish": "matte",
+      "decal": "badge",
       "plate": "#3a3a3a",
       "frame": "#0e0e0e"
     },
@@ -797,6 +1009,8 @@
       "ink": "#e8e3d3",
       "knob": "black",
       "font": "script",
+      "finish": "matte",
+      "decal": "script",
       "plate": "#2a2a2a",
       "frame": "#3b2a1e"
     },
@@ -806,6 +1020,8 @@
       "ink": "#0d2a4a",
       "knob": "black",
       "font": "tall",
+      "finish": "brushed",
+      "decal": "panel",
       "plate": "#0d2a4a",
       "frame": "#1a1a1a"
     },
@@ -815,6 +1031,8 @@
       "ink": "#3b2a1e",
       "knob": "cream",
       "font": "script",
+      "finish": "relic",
+      "decal": "script",
       "plate": "#3b2a1e",
       "frame": "#7a5a3a"
     },
@@ -824,6 +1042,8 @@
       "ink": "#f2e6d0",
       "knob": "cream",
       "font": "serif",
+      "finish": "gloss",
+      "decal": "outline",
       "plate": "#2a2a2a",
       "frame": "#1a1a1a"
     },
@@ -833,6 +1053,8 @@
       "ink": "#3d2b1f",
       "knob": "black",
       "font": "rounded",
+      "finish": "gloss",
+      "decal": "badge",
       "plate": "#3d2b1f",
       "frame": "#2d2d2d"
     },
@@ -842,6 +1064,8 @@
       "ink": "#ff6b6b",
       "knob": "chrome",
       "font": "stencil",
+      "finish": "crinkle",
+      "decal": "stripe",
       "plate": "#e63946",
       "frame": "#0e0e0e"
     },
@@ -850,7 +1074,9 @@
       "body": "#1f4e79",
       "ink": "#ffffff",
       "knob": "white",
-      "font": "condensed"
+      "font": "condensed",
+      "finish": "gloss",
+      "decal": "panel"
     },
     "noise-gate": {
       "shape": "mini",
@@ -858,6 +1084,8 @@
       "ink": "#b8f2e6",
       "knob": "black",
       "font": "mono",
+      "finish": "matte",
+      "decal": "stripe",
       "plate": "#b8f2e6"
     },
     "auto-wah": {
@@ -865,7 +1093,9 @@
       "body": "#ff9f1c",
       "ink": "#1c1f1d",
       "knob": "black",
-      "font": "script"
+      "font": "script",
+      "finish": "sparkle",
+      "decal": "script"
     },
     "zen-o-drive": {
       "shape": "stomp",
@@ -873,6 +1103,8 @@
       "ink": "#1c3d5a",
       "knob": "gold",
       "font": "serif",
+      "finish": "gloss",
+      "decal": "badge",
       "plate": "#1c3d5a"
     },
     "distortion-one": {
@@ -881,6 +1113,8 @@
       "ink": "#111111",
       "knob": "black",
       "font": "block",
+      "finish": "gloss",
+      "decal": "panel",
       "plate": "#111111"
     },
     "ms-800": {
@@ -889,6 +1123,8 @@
       "ink": "#d4af37",
       "knob": "gold",
       "font": "script",
+      "finish": "brushed",
+      "decal": "script",
       "plate": "#2a2a2a",
       "frame": "#4a3b22"
     },
@@ -898,6 +1134,8 @@
       "ink": "#3b2a1e",
       "knob": "cream",
       "font": "serif",
+      "finish": "relic",
+      "decal": "script",
       "plate": "#5a1e1e",
       "frame": "#6b4b2e"
     },
@@ -906,14 +1144,18 @@
       "body": "#0f0f0f",
       "ink": "#ffffff",
       "knob": "black",
-      "font": "stencil"
+      "font": "stencil",
+      "finish": "crinkle",
+      "decal": "script"
     },
     "resonance-filter": {
       "shape": "stomp",
       "body": "radial-gradient(circle at 70% 30%, #ff477e, #7a0f3a 75%)",
       "ink": "#ffffff",
       "knob": "white",
-      "font": "rounded"
+      "font": "rounded",
+      "finish": "sparkle",
+      "decal": "badge"
     },
     "bg-grid-drive": {
       "shape": "stomp",
@@ -921,6 +1163,8 @@
       "ink": "#9be564",
       "knob": "black",
       "font": "mono",
+      "finish": "matte",
+      "decal": "outline",
       "plate": "#9be564"
     },
     "spot-booster": {
@@ -928,14 +1172,18 @@
       "body": "#c8102e",
       "ink": "#ffffff",
       "knob": "chrome",
-      "font": "tall"
+      "font": "tall",
+      "finish": "hammer",
+      "decal": "badge"
     },
     "chorus": {
       "shape": "stomp",
       "body": "#9ad1d4",
       "ink": "#0b2e33",
       "knob": "black",
-      "font": "rounded"
+      "font": "rounded",
+      "finish": "gloss",
+      "decal": "script"
     }
   }
 }

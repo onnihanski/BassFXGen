@@ -137,144 +137,295 @@ button.small.danger { border-color: var(--accent); color: var(--accent); font-we
 .slots {
   list-style: none;
   margin: 0;
-  padding: 18px 16px 22px;
+  padding: 26px 22px 30px;
   display: flex;
   flex-wrap: wrap;
   align-items: flex-end;
-  gap: 24px 12px;
-  background: var(--board);
-  border-radius: 16px;
-  border-bottom: 12px solid var(--rail);
-  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.06);
+  gap: 30px 20px;
+  /* An aluminium pedalboard: slats with dark gaps, a lip at the front. */
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.05), transparent 30%),
+    repeating-linear-gradient(180deg, #3a3e42 0 3px, #2c3034 3px 52px, #121416 52px 60px);
+  border-radius: 14px;
+  border-bottom: 14px solid #1a1c1f;
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.08), 0 10px 24px rgba(0, 0, 0, 0.4);
 }
 
+/* li.pedal is the shell (shadow, jacks, amp-head tolex); .face is the enclosure. */
 .pedal {
-  --frame: transparent;
-  --plate: rgba(0, 0, 0, 0.24);
+  --frame: #161616;
+  --plate: rgba(0, 0, 0, 0.26);
   --plate-ink: var(--ink);
+  --pointer: #f5f1e8;
+  position: relative;
   width: var(--width, 176px);
   max-width: 100%;
-  min-height: 280px;
+  display: flex;
+  border-radius: 14px;
+  box-shadow: 0 7px 0 rgba(0, 0, 0, 0.55), 0 16px 20px rgba(0, 0, 0, 0.45);
+}
+.pedal.locked { outline: 3px solid var(--led-on); outline-offset: 6px; }
+
+.face {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  min-height: 290px;
   display: flex;
   flex-direction: column;
   gap: 10px;
-  padding: 12px;
-  border-radius: 14px;
+  padding: 14px 12px 12px;
+  border-radius: inherit;
   background: var(--body);
   color: var(--ink);
-  box-shadow: 0 8px 0 rgba(0, 0, 0, 0.4), inset 0 2px 0 rgba(255, 255, 255, 0.18);
+  /* Bevelled metal edge: light top-left, dark bottom-right. */
+  box-shadow:
+    inset 2px 2px 1px rgba(255, 255, 255, 0.35),
+    inset -2px -3px 2px rgba(0, 0, 0, 0.4),
+    inset 0 0 0 1px rgba(0, 0, 0, 0.25);
 }
-.pedal.locked { outline: 3px solid var(--led-on); outline-offset: 4px; }
+.face > * { position: relative; z-index: 1; }
 
-.pedal[data-shape="mini"] { min-height: 250px; }
-.pedal[data-shape="round"] { border-radius: 96px 96px 18px 18px; padding-top: 22px; }
-.pedal[data-shape="big"] { min-height: 300px; border-radius: 10px; }
-.pedal[data-shape="rack"] { border-radius: 4px; min-height: 230px; box-shadow: 0 8px 0 rgba(0, 0, 0, 0.4), inset 10px 0 0 rgba(0, 0, 0, 0.18), inset -10px 0 0 rgba(0, 0, 0, 0.18); padding-inline: 20px; }
-.pedal[data-shape="eq"] { min-height: 260px; border-radius: 8px; }
-.pedal[data-shape="synth"] { border-radius: 6px; }
-.pedal[data-shape="synth"]::after {
+/* Surface finish laid over the body colour. */
+.face::before {
   content: "";
-  height: 22px;
-  border-radius: 3px;
-  background: repeating-linear-gradient(90deg, #f7f5ee 0 13px, #1a1a1a 13px 15px);
-  order: 3;
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 0;
 }
-.pedal[data-shape="tape"] { border-radius: 20px; }
-.pedal[data-shape="tape"]::before {
-  content: "";
-  height: 46px;
-  order: 1;
+.pedal[data-finish="gloss"] .face::before { background: linear-gradient(155deg, rgba(255, 255, 255, 0.3) 0 14%, rgba(255, 255, 255, 0.06) 34%, transparent 50%, rgba(0, 0, 0, 0.12)); }
+.pedal[data-finish="matte"] .face::before { background: linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(0, 0, 0, 0.14)); }
+.pedal[data-finish="hammer"] .face::before {
+  /* Hammertone: overlapping dimples of uneven size. */
   background:
-    radial-gradient(circle at 25% 50%, #222 0 6px, #c9c2b0 7px 18px, transparent 19px),
-    radial-gradient(circle at 75% 50%, #222 0 6px, #c9c2b0 7px 18px, transparent 19px);
+    radial-gradient(circle at 35% 35%, rgba(255, 255, 255, 0.13) 0 1.5px, transparent 3.5px) 0 0 / 7px 8px,
+    radial-gradient(circle at 60% 60%, rgba(0, 0, 0, 0.16) 0 2.5px, transparent 4.5px) 3px 2px / 13px 11px,
+    radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.08) 0 3px, transparent 6px) 6px 5px / 17px 19px,
+    linear-gradient(160deg, rgba(255, 255, 255, 0.16), transparent 45%);
 }
-.pedal[data-shape="treadle"] { border-radius: 10px 10px 6px 6px; min-height: 320px; }
-.pedal[data-shape="treadle"]::after {
-  content: "";
-  height: 70px;
-  order: 3;
-  border-radius: 6px;
-  background: repeating-linear-gradient(0deg, #111 0 6px, #2c2c2c 6px 12px);
-  transform: perspective(200px) rotateX(18deg);
+.pedal[data-finish="sparkle"] .face::before {
+  background:
+    radial-gradient(circle, rgba(255, 255, 255, 0.85) 0 0.6px, transparent 1.1px) 0 0 / 7px 7px,
+    radial-gradient(circle, rgba(255, 255, 255, 0.5) 0 0.7px, transparent 1.3px) 3px 4px / 11px 13px,
+    radial-gradient(circle, rgba(255, 240, 200, 0.6) 0 0.5px, transparent 1px) 5px 1px / 5px 9px,
+    linear-gradient(155deg, rgba(255, 255, 255, 0.3) 0 12%, transparent 40%);
 }
-.pedal[data-shape="head"] {
-  min-height: 250px;
-  border-radius: 8px;
-  border: 10px solid var(--frame);
-  border-top-width: 20px;
+.pedal[data-finish="brushed"] .face::before {
+  background:
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.07) 0 1px, rgba(0, 0, 0, 0.06) 1px 2px, transparent 2px 3px),
+    linear-gradient(100deg, transparent 20%, rgba(255, 255, 255, 0.22) 45%, transparent 70%);
+}
+.pedal[data-finish="relic"] .face::before {
+  background:
+    radial-gradient(ellipse at 0 100%, rgba(255, 255, 255, 0.28), transparent 28%),
+    radial-gradient(ellipse at 100% 0, rgba(255, 255, 255, 0.22), transparent 22%),
+    repeating-linear-gradient(115deg, transparent 0 23px, rgba(255, 255, 255, 0.12) 23px 24px, transparent 24px 61px),
+    linear-gradient(180deg, rgba(60, 40, 10, 0.1), rgba(0, 0, 0, 0.2));
+}
+.pedal[data-finish="anodized"] .face::before { background: linear-gradient(170deg, rgba(255, 255, 255, 0.35) 0 6%, transparent 30%, rgba(0, 0, 0, 0.1) 70%, rgba(255, 255, 255, 0.12)); }
+.pedal[data-finish="crinkle"] .face::before {
+  /* Wrinkle paint: fine irregular grain. */
+  background:
+    radial-gradient(ellipse 2px 1px, rgba(0, 0, 0, 0.22), transparent) 0 0 / 5px 4px,
+    radial-gradient(ellipse 1px 2px, rgba(255, 255, 255, 0.1), transparent) 2px 1px / 6px 7px,
+    radial-gradient(ellipse 3px 1.5px, rgba(0, 0, 0, 0.14), transparent) 1px 3px / 9px 8px,
+    linear-gradient(180deg, rgba(255, 255, 255, 0.07), rgba(0, 0, 0, 0.12));
 }
 
-.pedal-top { display: flex; justify-content: space-between; align-items: center; order: 0; }
+/* Hardware: jacks on the sides (signal goes in on the right), power socket on top, screws. */
+.jack {
+  position: absolute;
+  top: 64px;
+  width: 10px;
+  height: 26px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #0d0d0d, #4a4a4a 45%, #1a1a1a);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.5);
+}
+.jack-in { right: -10px; }
+.jack-out { left: -10px; }
+.dc {
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  width: 18px;
+  height: 9px;
+  margin-left: -9px;
+  border-radius: 3px 3px 0 0;
+  background: linear-gradient(#3a3a3a, #0d0d0d);
+}
+.screws {
+  position: absolute;
+  inset: 5px;
+  z-index: 2;
+  pointer-events: none;
+  --screw: radial-gradient(circle, #1f2326 0 0.8px, #f2f4f5 1.4px, #a9afb4 3px, #5d646a 4.2px, transparent 4.8px);
+  background: var(--screw) top left / 10px 10px no-repeat, var(--screw) top right / 10px 10px no-repeat,
+    var(--screw) bottom left / 10px 10px no-repeat, var(--screw) bottom right / 10px 10px no-repeat;
+}
+.pedal[data-shape="round"] .screws,
+.pedal[data-shape="head"] .screws,
+.pedal[data-shape="head"] .jack,
+.pedal[data-shape="head"] .dc,
+.pedal[data-shape="treadle"] .dc { display: none; }
+
+.pedal-top { display: flex; justify-content: space-between; align-items: center; padding-inline: 6px; }
 .slot-no { font-weight: 800; font-size: 1.3rem; line-height: 1; opacity: 0.85; font-variant-numeric: tabular-nums; }
 .led {
   width: 12px;
   height: 12px;
   border-radius: 50%;
-  background: var(--led-off);
-  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.6), 0 0 0 2px rgba(0, 0, 0, 0.3);
+  background: radial-gradient(circle at 40% 35%, #8a2a22 0 2px, var(--led-off) 4px);
+  box-shadow: 0 0 0 3px #c4c9cd, 0 0 0 4px rgba(0, 0, 0, 0.5), inset 0 1px 2px rgba(0, 0, 0, 0.6);
 }
-.pedal.locked .led { background: var(--led-on); box-shadow: 0 0 10px var(--led-on), 0 0 0 2px rgba(0, 0, 0, 0.3); }
+.pedal.locked .led {
+  background: radial-gradient(circle at 40% 35%, #fff2ee 0 2px, var(--led-on) 5px);
+  box-shadow: 0 0 0 3px #c4c9cd, 0 0 0 4px rgba(0, 0, 0, 0.5), 0 0 14px 3px var(--led-on);
+}
+
+/* --- Controls --- */
 
 .knobs {
-  order: 2;
   display: grid;
   grid-template-columns: repeat(var(--columns, 2), minmax(0, 1fr));
-  gap: 10px 4px;
+  gap: 8px 2px;
+  order: 2;
 }
-.knob { display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 0; text-align: center; }
+.knob { display: flex; flex-direction: column; align-items: center; gap: 1px; min-width: 0; text-align: center; }
+.knob-name { font-size: 0.78rem; font-weight: 700; line-height: 1.1; white-space: nowrap; }
+.knob-name.long { font-size: 0.66rem; letter-spacing: -0.02em; }
+.knob-value { font-size: 0.95rem; font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.knob-value.long { font-size: 0.72rem; white-space: normal; overflow-wrap: anywhere; }
+
+.dial {
+  position: relative;
+  width: 50px;
+  height: 50px;
+  display: grid;
+  place-items: center;
+}
+/* Printed scale: 11 ticks from 7 o'clock to 5 o'clock. */
+.dial::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: repeating-conic-gradient(from -136.5deg, currentColor 0 3deg, transparent 3deg 27deg);
+  -webkit-mask: radial-gradient(circle, transparent 0 20px, #000 21px 24px, transparent 25px), conic-gradient(from -137deg, #000 0 274deg, transparent 274deg);
+  -webkit-mask-composite: source-in;
+  mask: radial-gradient(circle, transparent 0 20px, #000 21px 24px, transparent 25px), conic-gradient(from -137deg, #000 0 274deg, transparent 274deg);
+  mask-composite: intersect;
+  opacity: 0.8;
+}
+/* Light falls from the top left whichever way the knob turns. */
+.dial::after {
+  content: "";
+  position: absolute;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 28%, rgba(255, 255, 255, 0.45), rgba(255, 255, 255, 0.08) 35%, transparent 60%);
+  pointer-events: none;
+}
 .knob-cap {
-  width: 38px;
-  height: 38px;
+  --center: #1e1e1e;
+  --knurl-a: #0c0c0c;
+  --knurl-b: #3d3d3d;
+  position: relative;
+  width: 34px;
+  height: 34px;
   border-radius: 50%;
   display: flex;
   justify-content: center;
   transform: rotate(var(--angle));
-  box-shadow: 0 3px 0 rgba(0, 0, 0, 0.35);
-  border: 2px solid rgba(0, 0, 0, 0.3);
+  background:
+    radial-gradient(circle, var(--center) 0 58%, rgba(0, 0, 0, 0.35) 60%, transparent 63%),
+    repeating-conic-gradient(var(--knurl-a) 0 5deg, var(--knurl-b) 5deg 10deg);
+  box-shadow: 0 3px 3px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(0, 0, 0, 0.4);
 }
-.knob-pointer { width: 3px; height: 13px; margin-top: 2px; border-radius: 2px; background: var(--pointer, #f5f1e8); }
-.knob-name { font-size: 0.78rem; font-weight: 600; line-height: 1.1; white-space: nowrap; }
-.knob-name.long { font-size: 0.68rem; letter-spacing: -0.02em; }
-.knob-value { font-size: 0.95rem; font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.knob-value.long { font-size: 0.75rem; white-space: normal; overflow-wrap: anywhere; }
+.knob-pointer { width: 3px; height: 42%; margin-top: 1px; border-radius: 2px; background: var(--pointer); }
 
-.pedal[data-shape="wide"] .knob-cap,
-.pedal[data-shape="rack"] .knob-cap,
-.pedal[data-shape="synth"] .knob-cap,
-.pedal[data-shape="head"] .knob-cap { width: 34px; height: 34px; }
+.pedal[data-knob="cream"] .knob-cap { --center: #efe6cf; --knurl-a: #c9bc9b; --knurl-b: #f7f0dd; --pointer: #1c1f1d; }
+.pedal[data-knob="chrome"] .knob-cap { --center: #d9dde0; --knurl-a: #7c8388; --knurl-b: #f4f6f7; --pointer: #1c1f1d; }
+.pedal[data-knob="chrome"] .knob-cap { background: radial-gradient(circle, transparent 0 58%, rgba(0, 0, 0, 0.35) 60%, transparent 63%), conic-gradient(from 30deg, #f4f6f7, #8d9499, #eef1f2, #7c8388, #f4f6f7) center / 62% 62% no-repeat, repeating-conic-gradient(#7c8388 0 5deg, #f4f6f7 5deg 10deg); }
+.pedal[data-knob="red"] .knob-cap { --center: #c3271a; --knurl-a: #7d1208; --knurl-b: #e4553f; }
+.pedal[data-knob="white"] .knob-cap { --center: #f6f6f4; --knurl-a: #bdbdbd; --knurl-b: #ffffff; --pointer: #1c1f1d; }
+.pedal[data-knob="gold"] .knob-cap { --center: #e2bd52; --knurl-a: #9c7414; --knurl-b: #fff1b8; --pointer: #2a1a00; }
+.pedal[data-knob="amber"] .knob-cap { --center: #1a1408; --knurl-a: #3a2a10; --knurl-b: #7a5a20; --pointer: #ffb347; box-shadow: 0 3px 3px rgba(0, 0, 0, 0.55), 0 0 0 2px #ffb347; }
 
-.pedal[data-knob="black"] .knob-cap { background: radial-gradient(circle at 35% 30%, #555, #0d0d0d 70%); border-color: rgba(255, 255, 255, 0.25); }
-.pedal[data-knob="cream"] .knob-cap { --pointer: #1c1f1d; background: radial-gradient(circle at 35% 30%, #fffaf0, #d8ccb0 75%); }
-.pedal[data-knob="chrome"] .knob-cap { --pointer: #1c1f1d; background: conic-gradient(from 20deg, #f4f6f7, #8d9499, #eef1f2, #7c8388, #f4f6f7); }
-.pedal[data-knob="red"] .knob-cap { background: radial-gradient(circle at 35% 30%, #ff7d6b, #a3200e 75%); }
-.pedal[data-knob="white"] .knob-cap { --pointer: #1c1f1d; background: radial-gradient(circle at 35% 30%, #ffffff, #d9d9d9 75%); }
-.pedal[data-knob="gold"] .knob-cap { --pointer: #2a1a00; background: radial-gradient(circle at 35% 30%, #fff1b8, #c9971c 75%); }
-.pedal[data-knob="amber"] .knob-cap { --pointer: #ffb347; background: radial-gradient(circle at 35% 30%, #4a3a20, #120c02 75%); border-color: #ffb347; }
+.pedal[data-shape="wide"] .dial,
+.pedal[data-shape="rack"] .dial,
+.pedal[data-shape="synth"] .dial,
+.pedal[data-shape="head"] .dial { transform: scale(0.88); margin: -3px; }
 
-/* EQ faders: a track with a cap at the value's height instead of a turning knob. */
-.pedal[data-knob="slider"] .knob-cap {
-  width: 10px;
-  height: 64px;
-  border-radius: 5px;
+/* Selector knob for longer lists: a pointer ("chicken head") cap. */
+.pedal .selector .knob-cap {
+  width: 22px;
+  height: 40px;
+  border-radius: 50% 50% 45% 45% / 30% 30% 70% 70%;
+  background: linear-gradient(90deg, #050505, #3a3a3a 45%, #0a0a0a);
+}
+.pedal .selector .knob-pointer { height: 60%; background: #f5f1e8; }
+
+/* Two or three choices: a bat-lever toggle switch. */
+.toggle .dial::before { display: none; }
+.toggle .dial::after { display: none; }
+.pedal .toggle .knob-cap {
+  width: 20px;
+  height: 20px;
+  margin-top: 18px;
   transform: none;
-  position: relative;
-  background: rgba(0, 0, 0, 0.55);
-  border: none;
-  box-shadow: none;
+  background: radial-gradient(circle, #2a2a2a 0 3px, #eef1f2 4px, #9aa1a6 7px, #5d646a 10px);
 }
-.pedal[data-knob="slider"] .knob-pointer {
+.toggle .knob-pointer {
   position: absolute;
-  left: -6px;
-  bottom: calc(var(--pos) * 52px);
+  bottom: 50%;
+  left: 50%;
+  width: 5px;
+  height: 24px;
+  margin: 0 0 0 -2.5px;
+  transform-origin: 50% 100%;
+  transform: rotate(var(--tilt));
+  border-radius: 3px 3px 1px 1px;
+  background: linear-gradient(90deg, #7d848a, #f8f9fa 50%, #7d848a);
+  box-shadow: 1px 2px 2px rgba(0, 0, 0, 0.45);
+}
+
+/* EQ faders: a slot with a cap at the value's height. */
+.fader .dial { width: 26px; height: 72px; }
+.fader .dial::before {
+  border-radius: 0;
+  -webkit-mask: none;
+  mask: none;
+  background: repeating-linear-gradient(0deg, currentColor 0 1px, transparent 1px 10px) left / 4px 100% no-repeat,
+    repeating-linear-gradient(0deg, currentColor 0 1px, transparent 1px 10px) right / 4px 100% no-repeat;
+}
+.fader .dial::after { display: none; }
+.pedal .fader .knob-cap {
+  width: 6px;
+  height: 66px;
+  border-radius: 3px;
+  transform: none;
+  background: #0b0b0b;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.8), 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+.fader .knob-pointer {
+  position: absolute;
+  left: -8px;
+  bottom: calc(var(--pos) * 54px);
   width: 22px;
   height: 12px;
   margin: 0;
-  border-radius: 3px;
-  background: linear-gradient(#f4f6f7, #9aa1a6);
-  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.4);
+  border-radius: 2px;
+  background: linear-gradient(#ffffff, #c4c9cd 45%, #2a2a2a 48% 52%, #c4c9cd 55%, #8d949a);
+  box-shadow: 0 2px 2px rgba(0, 0, 0, 0.5);
 }
-.pedal[data-knob="slider"] .knob-name { font-size: 0.68rem; white-space: nowrap; letter-spacing: -0.02em; }
-.pedal[data-knob="slider"] .knob-value { font-size: 0.8rem; }
+.fader .knob-name { font-size: 0.66rem; letter-spacing: -0.02em; }
+.fader .knob-value { font-size: 0.78rem; }
+
+/* --- Name plate (decal) --- */
 
 .plate {
   order: 4;
@@ -288,9 +439,16 @@ button.small.danger { border-color: var(--accent); color: var(--accent); font-we
   border-radius: 6px;
   background: var(--plate);
   color: var(--plate-ink);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.35), 0 1px 0 rgba(255, 255, 255, 0.15);
 }
+.pedal[data-decal="stripe"] .plate { margin-inline: -12px; border-radius: 0; padding-block: 8px; box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.18), inset 0 -2px 0 rgba(0, 0, 0, 0.25); }
+.pedal[data-decal="outline"] .plate { background: transparent; color: var(--ink); border: 2px solid currentColor; box-shadow: none; }
+.pedal[data-decal="badge"] .plate { border-radius: 999px; padding-inline: 14px; box-shadow: 0 0 0 2px #d9dde0, 0 0 0 3px rgba(0, 0, 0, 0.45), inset 0 1px 2px rgba(0, 0, 0, 0.35); }
+.pedal[data-decal="script"] .plate { background: transparent; color: var(--ink); border-radius: 0; border-bottom: 2px solid currentColor; box-shadow: none; padding-inline: 0; }
+.pedal[data-decal="script"] .slot-name { font-size: 1.2rem; }
+
 .slot-name { font-size: 1.05rem; line-height: 1.15; overflow-wrap: break-word; }
-.slot-category { font-size: 0.75rem; opacity: 0.9; letter-spacing: 0.04em; }
+.slot-category { font-size: 0.72rem; opacity: 0.9; letter-spacing: 0.06em; }
 
 /* Lettering styles, from system fonts (no downloads). */
 .pedal[data-font="condensed"] .slot-name { font-family: "Bahnschrift SemiCondensed", "Arial Narrow", "Roboto Condensed", sans-serif; font-weight: 700; font-stretch: condensed; }
@@ -302,29 +460,147 @@ button.small.danger { border-color: var(--accent); color: var(--accent); font-we
 .pedal[data-font="tall"] .slot-name { font-family: Bahnschrift, "Franklin Gothic Medium", "Arial Narrow", sans-serif; font-weight: 600; letter-spacing: 0.1em; }
 .pedal[data-font="stencil"] .slot-name { font-family: Stencil, Impact, "Arial Black", sans-serif; letter-spacing: 0.03em; }
 
-/* The footswitch locks the pedal in Random mode. */
+/* --- Footswitch: locks the pedal in Random mode --- */
+
 .lock {
   order: 5;
   align-self: center;
-  min-width: 5.5em;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
   min-height: 44px;
-  border-radius: 999px;
-  border: 3px solid #cfd3d0;
-  background: linear-gradient(#e5e8e6, #9aa09c);
-  color: #1c1f1d;
+  padding: 6px 10px 2px;
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+  color: inherit;
   font-weight: 700;
-  box-shadow: 0 3px 0 rgba(0, 0, 0, 0.45);
 }
-.lock:hover:not(:disabled) { border-color: #ffffff; }
-.lock[aria-pressed="true"] { background: var(--led-on); border-color: #ffb3a6; color: #ffffff; box-shadow: inset 0 3px 0 rgba(0, 0, 0, 0.3); }
+.lock:hover:not(:disabled) { background: rgba(0, 0, 0, 0.12); }
+.stomp {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 38% 32%, #ffffff 0 7%, #dfe3e6 22%, #9aa1a6 58%, #5d646a 100%);
+  /* Hex nut and washer around the switch dome. */
+  box-shadow: 0 0 0 5px #b4babf, 0 0 0 6px #6e757b, 0 0 0 9px rgba(0, 0, 0, 0.22), 0 4px 6px 6px rgba(0, 0, 0, 0.3);
+  transition: transform 80ms;
+}
+.lock:active .stomp { transform: translateY(1px) scale(0.96); }
+.lock-text {
+  margin-top: 4px;
+  padding: 1px 10px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  letter-spacing: 0.04em;
+  background: rgba(0, 0, 0, 0.6);
+  color: #ffffff;
+}
+.lock[aria-pressed="true"] .lock-text { background: var(--led-on); }
+@media (prefers-reduced-motion: reduce) { .stomp { transition: none; } }
+
+/* --- Shapes --- */
+
+.pedal[data-shape="mini"] .face { min-height: 260px; }
+.pedal[data-shape="round"] { border-radius: 96px 96px 18px 18px; }
+.pedal[data-shape="round"] .face { padding-top: 30px; }
+.pedal[data-shape="big"] { border-radius: 10px; }
+.pedal[data-shape="big"] .face { min-height: 310px; }
+.pedal[data-shape="eq"] { border-radius: 8px; }
+.pedal[data-shape="synth"] { border-radius: 6px; }
+.pedal[data-shape="tape"] { border-radius: 20px; }
+
+/* Rack unit: ears with oblong mounting holes. */
+.pedal[data-shape="rack"] { border-radius: 4px; }
+.pedal[data-shape="rack"] .face { min-height: 240px; padding-inline: 28px; box-shadow: inset 2px 2px 1px rgba(255, 255, 255, 0.35), inset -2px -3px 2px rgba(0, 0, 0, 0.4), inset 18px 0 0 rgba(0, 0, 0, 0.16), inset -18px 0 0 rgba(0, 0, 0, 0.16); }
+.pedal[data-shape="rack"] .screws {
+  inset: 14px 4px;
+  --hole: radial-gradient(ellipse 5px 3px, #0b0b0b 0 90%, transparent 100%);
+  background: var(--hole) top left / 12px 8px no-repeat, var(--hole) top right / 12px 8px no-repeat,
+    var(--hole) bottom left / 12px 8px no-repeat, var(--hole) bottom right / 12px 8px no-repeat;
+}
+
+/* Amp head: tolex covering, handle, metal corners, a front panel with piping. */
+.pedal[data-shape="head"] {
+  padding: 22px 12px 14px;
+  border-radius: 10px;
+  background-color: var(--frame);
+  background-image:
+    radial-gradient(rgba(255, 255, 255, 0.08) 0.8px, transparent 1.2px),
+    radial-gradient(rgba(0, 0, 0, 0.3) 0.8px, transparent 1.4px),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.1), rgba(0, 0, 0, 0.25));
+  background-size: 4px 4px, 5px 5px, 100% 100%;
+}
+.pedal[data-shape="head"] .face { min-height: 250px; border-radius: 4px; outline: 2px solid rgba(255, 255, 255, 0.3); outline-offset: 3px; }
+.handle {
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  width: 110px;
+  height: 18px;
+  margin-left: -55px;
+  border-radius: 9px 9px 3px 3px;
+  background: linear-gradient(#3a3a3a, #0d0d0d);
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.15), -10px 6px 0 -4px #b4babf, 10px 6px 0 -4px #b4babf;
+}
+.corners {
+  position: absolute;
+  inset: -3px;
+  pointer-events: none;
+  z-index: 2;
+  --corner: #c9ced2;
+  background:
+    radial-gradient(circle at 0 0, #f4f6f7 0 4px, var(--corner) 6px 13px, transparent 14px) top left / 16px 16px no-repeat,
+    radial-gradient(circle at 100% 0, #f4f6f7 0 4px, var(--corner) 6px 13px, transparent 14px) top right / 16px 16px no-repeat,
+    radial-gradient(circle at 0 100%, #f4f6f7 0 4px, var(--corner) 6px 13px, transparent 14px) bottom left / 16px 16px no-repeat,
+    radial-gradient(circle at 100% 100%, #f4f6f7 0 4px, var(--corner) 6px 13px, transparent 14px) bottom right / 16px 16px no-repeat;
+}
+.vents { order: 1; height: 10px; border-radius: 2px; background: repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.5) 0 16px, transparent 16px 20px); }
+
+/* Expression pedal: a rocker with a rubber tread and a hinge. */
+.pedal[data-shape="treadle"] { border-radius: 10px 10px 6px 6px; }
+.pedal[data-shape="treadle"] .face { min-height: 330px; }
+.tread {
+  order: 3;
+  height: 92px;
+  border-radius: 8px;
+  border: 3px solid #a3aab0;
+  background: repeating-linear-gradient(0deg, #101010 0 5px, #2c2c2c 5px 8px);
+  box-shadow: 0 6px 0 -1px #5a6066, inset 0 2px 4px rgba(0, 0, 0, 0.6);
+  transform: perspective(240px) rotateX(16deg);
+}
+
+/* Tape echo: a window onto two reels. */
+.reels {
+  order: 1;
+  height: 56px;
+  border-radius: 8px;
+  background:
+    radial-gradient(circle at 25% 50%, #1b1b1b 0 4px, #e9e9e9 5px 7px, #2b2b2b 8px 9px, #b9ab8a 10px 20px, #3b2f1e 21px, transparent 22px),
+    radial-gradient(circle at 75% 50%, #1b1b1b 0 4px, #e9e9e9 5px 7px, #2b2b2b 8px 9px, #b9ab8a 10px 20px, #3b2f1e 21px, transparent 22px),
+    rgba(0, 0, 0, 0.45);
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.6), 0 0 0 2px rgba(255, 255, 255, 0.2);
+}
+
+/* Synth: a little keyboard strip. */
+.keys {
+  order: 3;
+  height: 28px;
+  border-radius: 3px;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 9px, #111 9px 16px, transparent 16px 28px) top / 100% 58% no-repeat,
+    repeating-linear-gradient(90deg, #f7f5ee 0 12px, #2a2a2a 12px 14px);
+  box-shadow: inset 0 2px 3px rgba(0, 0, 0, 0.5);
+}
 
 .pedal.empty {
   width: 100px;
   min-height: 220px;
+  flex-direction: column;
   justify-content: center;
   align-items: center;
-  background: transparent;
-  border: 2px dashed var(--line);
+  border: 2px dashed #5a6066;
   color: var(--muted);
   box-shadow: none;
 }
