@@ -3,6 +3,10 @@
 import { generateRandom, formatValue, recipeToText } from './generator.js';
 import { randomSeed } from './random.js';
 import { MAX_EFFECTS } from './rules.js';
+import {
+  makeFavourite, addFavourite, renameFavourite, removeFavourite,
+  favouriteToRecipe, loadFavourites, saveFavourites,
+} from './favourites.js';
 
 const MAX_SEED = 4294967295;
 
@@ -14,11 +18,21 @@ const els = {
   copy: document.getElementById('copy'),
   slots: document.getElementById('slots'),
   status: document.getElementById('status'),
+  saveForm: document.getElementById('save-form'),
+  favName: document.getElementById('fav-name'),
+  saveFav: document.getElementById('save-fav'),
+  favEmpty: document.getElementById('fav-empty'),
+  favList: document.getElementById('fav-list'),
+  favStatus: document.getElementById('fav-status'),
 };
 
 let effects = [];
 let effectsById = new Map();
 let currentRecipe = null;
+
+let favourites = [];
+let renamingId = null;      // favourite whose name is being edited
+let confirmDeleteId = null; // favourite whose "Poista" was clicked once
 
 function el(tag, className, text) {
   const node = document.createElement(tag);
@@ -83,6 +97,7 @@ function render(recipe) {
     : `siemen ${recipe.seed}`;
   els.roll.textContent = lockedCount ? 'Arvo muut uudelleen' : 'Arvo uusi resepti';
   els.copy.disabled = false;
+  els.saveFav.disabled = false;
 }
 
 // Rolls a recipe; locked slots from the current recipe are kept.
@@ -122,6 +137,132 @@ async function copyRecipe() {
     : 'Kopiointi ei onnistunut. Selain ei antanut lupaa leikepöytään.';
 }
 
+// --- Favourites ---
+
+function storage() {
+  try {
+    return window.localStorage;
+  } catch {
+    return null; // e.g. cookies blocked: reading localStorage itself throws
+  }
+}
+
+// Saves the list and shows an error if the browser refused.
+function commitFavourites(list, message) {
+  favourites = list;
+  const ok = storage() !== null && saveFavourites(storage(), favourites);
+  renderFavourites();
+  els.favStatus.textContent = ok
+    ? message
+    : 'Tallennus selaimeen epäonnistui (localStorage ei ole käytettävissä). Muutos häviää, kun sivu suljetaan.';
+}
+
+function formatDate(iso) {
+  const date = new Date(iso);
+  return Number.isNaN(date.getTime()) ? '' : date.toLocaleDateString('fi-FI');
+}
+
+function favouriteMeta(fav) {
+  const chain = fav.recipe.slots.map((s) => s.name).join(' → ');
+  return [`siemen ${fav.recipe.seed}`, formatDate(fav.savedAt), chain].filter(Boolean).join(' · ');
+}
+
+function renderFavourite(fav) {
+  const li = el('li', 'fav');
+
+  if (fav.id === renamingId) {
+    const form = el('form', 'fav-rename');
+    const input = el('input');
+    input.type = 'text';
+    input.maxLength = 60;
+    input.value = fav.name;
+    input.setAttribute('aria-label', 'Uusi nimi');
+    const save = el('button', '', 'Tallenna nimi');
+    save.type = 'submit';
+    const cancel = el('button', '', 'Peruuta');
+    cancel.type = 'button';
+    cancel.addEventListener('click', () => {
+      renamingId = null;
+      renderFavourites();
+    });
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      renamingId = null;
+      commitFavourites(renameFavourite(favourites, fav.id, input.value), 'Nimi vaihdettu.');
+    });
+    form.append(input, save, cancel);
+    li.append(form);
+    queueMicrotask(() => input.select());
+    return li;
+  }
+
+  const info = el('div', 'fav-info');
+  info.append(el('div', 'fav-name', fav.name), el('div', 'fav-meta', favouriteMeta(fav)));
+
+  const actions = el('div', 'fav-actions');
+  const open = el('button', '', 'Avaa');
+  open.addEventListener('click', () => openFavourite(fav));
+  const rename = el('button', '', 'Nimeä uudelleen');
+  rename.addEventListener('click', () => {
+    renamingId = fav.id;
+    confirmDeleteId = null;
+    renderFavourites();
+  });
+  const confirming = fav.id === confirmDeleteId;
+  const del = el('button', confirming ? 'danger' : '', confirming ? 'Vahvista poisto' : 'Poista');
+  del.addEventListener('click', () => {
+    if (confirming) {
+      confirmDeleteId = null;
+      commitFavourites(removeFavourite(favourites, fav.id), `Suosikki "${fav.name}" poistettu.`);
+    } else {
+      confirmDeleteId = fav.id;
+      renderFavourites();
+      els.favList.querySelector('.danger')?.focus();
+    }
+  });
+  for (const button of [open, rename, del]) {
+    button.type = 'button';
+    button.setAttribute('aria-label', `${button.textContent}: ${fav.name}`);
+  }
+  actions.append(open, rename, del);
+
+  li.append(info, actions);
+  return li;
+}
+
+function renderFavourites() {
+  els.favList.replaceChildren(...favourites.map(renderFavourite));
+  els.favEmpty.hidden = favourites.length > 0;
+}
+
+function openFavourite(fav) {
+  currentRecipe = favouriteToRecipe(fav);
+  render(currentRecipe);
+  els.seedInput.value = String(currentRecipe.seed);
+  els.status.textContent = `Suosikki "${fav.name}" avattu.`;
+  els.slots.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function saveCurrent(event) {
+  event.preventDefault();
+  if (!currentRecipe) return;
+  const fav = makeFavourite(currentRecipe, els.favName.value);
+  els.favName.value = '';
+  confirmDeleteId = null;
+  commitFavourites(addFavourite(favourites, fav), `Tallennettu suosikiksi: "${fav.name}".`);
+}
+
+function initFavourites() {
+  const store = storage();
+  const { favourites: loaded, ok } = store ? loadFavourites(store) : { favourites: [], ok: false };
+  favourites = loaded;
+  renderFavourites();
+  if (!ok) {
+    els.favStatus.textContent = 'Tallennettuja suosikkeja ei voitu lukea selaimesta.';
+  }
+  els.saveForm.addEventListener('submit', saveCurrent);
+}
+
 async function init() {
   try {
     const response = await fetch('data/effects.json');
@@ -133,6 +274,7 @@ async function init() {
     return;
   }
   effectsById = new Map(effects.map((e) => [e.id, e]));
+  initFavourites();
 
   els.roll.addEventListener('click', () => show(randomSeed()));
   els.copy.addEventListener('click', copyRecipe);

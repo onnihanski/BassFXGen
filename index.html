@@ -34,6 +34,18 @@
       <ol id="slots" class="slots"></ol>
       <p id="status" class="status" role="status" aria-live="polite"></p>
     </section>
+
+    <section class="favourites" aria-labelledby="fav-title">
+      <h2 id="fav-title">Suosikit</h2>
+      <form id="save-form" class="save-form">
+        <label for="fav-name">Nimi</label>
+        <input id="fav-name" type="text" maxlength="60" placeholder="esim. Funk-slap">
+        <button type="submit" id="save-fav" disabled>Tallenna suosikiksi</button>
+      </form>
+      <p id="fav-empty" class="fav-empty">Ei vielä suosikkeja.</p>
+      <ul id="fav-list" class="fav-list"></ul>
+      <p id="fav-status" class="status" role="status" aria-live="polite"></p>
+    </section>
   </main>
 </body>
 </html>
