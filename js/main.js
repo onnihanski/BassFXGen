@@ -14,6 +14,7 @@ import {
 import { rateRecipe, ratingOf, effectWeights, loadRatings, saveRatings } from './ratings.js';
 import { initPedal } from './pedal-ui.js';
 import { libraryGroups, categoryCounts, startValues } from './library.js';
+import { linkValues } from './param-grid.js';
 
 const PEDAL_KEY = 'b2four.includePedal';
 const SELECTED_PEDAL_KEY = 'bassfxgen.pedal';
@@ -281,7 +282,15 @@ function toggleOn(index) {
 // A knob turned on the recipe card (issue #38). An edited recipe has no seed
 // any more (the seed can't recreate it), so it shows as edited and can't be rated.
 function editValue(index, paramName, value) {
-  currentRecipe.slots[index].values[paramName] = value;
+  const slot = currentRecipe.slots[index];
+  const before = { ...slot.values, [paramName]: value };
+  // Delay MODE follows TIME, and TIME follows a MODE change (param-grid.js).
+  slot.values = linkValues(effectsById.get(slot.effectId), before, paramName);
+  for (const [name, v] of Object.entries(slot.values)) {
+    if (name !== paramName && v !== before[name]) {
+      els.slots.children[index]?.querySelector(`[data-param="${CSS.escape(name)}"]`)?.setValue?.(v);
+    }
+  }
   markEdited();
 }
 

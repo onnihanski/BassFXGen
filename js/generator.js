@@ -3,6 +3,7 @@
 import { createRng } from './random.js';
 import { categoryFits, categoryRank, sortByOrder } from './rules.js';
 import { DEFAULT_PEDAL } from './pedals.js';
+import { gridOf, snapToGrid, linkValues } from './param-grid.js';
 
 const DEFAULT_MIN_SIZE = 3;
 
@@ -33,15 +34,14 @@ export function cappedParam(param, cap = GAIN_CAP) {
 // so a seed picks the same effects either way.
 export function randomValue(param, rng) {
   if (param.type === 'list') return rng.pick(param.values);
-  const factor = 10 ** (param.decimals ?? 0);
-  const steps = Math.round((param.max - param.min) * factor);
-  return Math.round((param.min * factor + rng.int(0, steps))) / factor;
+  // One draw, like rng.int(0, steps): plain 1 or 0.1 steps give the same values as before.
+  return rng.pick(gridOf(param));
 }
 
 export function randomValues(effect, rng, cap = GAIN_CAP) {
   const values = {};
   for (const param of effect.params) values[param.name] = randomValue(cappedParam(param, cap), rng);
-  return values;
+  return linkValues(effect, values);
 }
 
 // Mode B: a fully random chain that follows the rules.
@@ -225,12 +225,10 @@ function styleValues(effect, templateValues, modifiers, variation, rng, cap) {
       let number = value ?? (param.min + param.max) / 2;
       for (const m of modifiers) number += (m.adjust?.[param.name] ?? 0) * span;
       number += (rng.next() * 2 - 1) * variation * span;
-      const factor = 10 ** (param.decimals ?? 0);
-      const rounded = Math.round(number * factor) / factor;
-      values[param.name] = Math.min(param.max, Math.max(param.min, rounded));
+      values[param.name] = snapToGrid(param, Math.min(param.max, Math.max(param.min, number)));
     }
   }
-  return values;
+  return linkValues(effect, values);
 }
 
 function checkLocked(locked, pedal) {

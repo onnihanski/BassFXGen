@@ -4,9 +4,9 @@
     "The PDF lists no default values, so params have no 'default' (decided).",
     "Param type 'range': whole numbers from min to max; 'decimals' is set when the PDF writes the range with decimals (e.g. -20.0 - 20.0).",
     "Param type 'list': one of the listed values. Ranges with a gap or extra values (e.g. -10 - -1, 1 - 10 or OFF, 1 - 6) are written out as lists.",
-    "Delay MODE also has tempo-synced note values, which the PDF shows only as icons; only SHORT and LONG are listed here.",
+    "Delay MODE also has tempo-synced note values (BPM SYNC); they are not used (decided, #14), so only SHORT and LONG are listed here.",
     "OUTPUT VOLUME PEDAL is left out: it has no parameters and its level is not stored in the patch.",
-    "Decimal knobs use 0.1 steps (decided); if the pedal steps differently, the user rounds.",
+    "Range knobs move in steps of 1 (0.1 with decimals) unless they have 'step', 'steps' (parts with their own step) or 'stepsByMode' (delay TIME: 1 ms steps to 599 ms in MODE SHORT, 10 ms steps from 600 ms in LONG). Checked on the pedal by the user (#27); see js/param-grid.js.",
     "Values the PDF lists only by their ends were read from the pedal by the user: frequency (Hz) knobs, ENVELOPE GENERATOR FILTER TYPE, DUAL DELAY DEPTH and SUN CB DIST.",
     "DUAL DELAY MODE is always TIME (decided), so it is a list with one value."
   ],
@@ -206,13 +206,13 @@
       "name": "BASS GRAPHIC EQ",
       "category": "FILTER",
       "params": [
-        { "name": "50Hz", "type": "range", "min": -12, "max": 12, "decimals": 1 },
-        { "name": "120Hz", "type": "range", "min": -12, "max": 12, "decimals": 1 },
-        { "name": "400Hz", "type": "range", "min": -12, "max": 12, "decimals": 1 },
-        { "name": "500Hz", "type": "range", "min": -12, "max": 12, "decimals": 1 },
-        { "name": "800Hz", "type": "range", "min": -12, "max": 12, "decimals": 1 },
-        { "name": "4.5kHz", "type": "range", "min": -12, "max": 12, "decimals": 1 },
-        { "name": "10kHz", "type": "range", "min": -12, "max": 12, "decimals": 1 },
+        { "name": "50Hz", "type": "range", "min": -12, "max": 12, "decimals": 1, "step": 0.5 },
+        { "name": "120Hz", "type": "range", "min": -12, "max": 12, "decimals": 1, "step": 0.5 },
+        { "name": "400Hz", "type": "range", "min": -12, "max": 12, "decimals": 1, "step": 0.5 },
+        { "name": "500Hz", "type": "range", "min": -12, "max": 12, "decimals": 1, "step": 0.5 },
+        { "name": "800Hz", "type": "range", "min": -12, "max": 12, "decimals": 1, "step": 0.5 },
+        { "name": "4.5kHz", "type": "range", "min": -12, "max": 12, "decimals": 1, "step": 0.5 },
+        { "name": "10kHz", "type": "range", "min": -12, "max": 12, "decimals": 1, "step": 0.5 },
         { "name": "VOL", "type": "range", "min": 0, "max": 100 }
       ]
     },
@@ -221,13 +221,13 @@
       "name": "STEREO BASS GRAPHIC EQ",
       "category": "FILTER",
       "params": [
-        { "name": "50Hz", "type": "range", "min": -12, "max": 12, "decimals": 1 },
-        { "name": "120Hz", "type": "range", "min": -12, "max": 12, "decimals": 1 },
-        { "name": "400Hz", "type": "range", "min": -12, "max": 12, "decimals": 1 },
-        { "name": "500Hz", "type": "range", "min": -12, "max": 12, "decimals": 1 },
-        { "name": "800Hz", "type": "range", "min": -12, "max": 12, "decimals": 1 },
-        { "name": "4.5kHz", "type": "range", "min": -12, "max": 12, "decimals": 1 },
-        { "name": "10kHz", "type": "range", "min": -12, "max": 12, "decimals": 1 },
+        { "name": "50Hz", "type": "range", "min": -12, "max": 12, "decimals": 1, "step": 0.5 },
+        { "name": "120Hz", "type": "range", "min": -12, "max": 12, "decimals": 1, "step": 0.5 },
+        { "name": "400Hz", "type": "range", "min": -12, "max": 12, "decimals": 1, "step": 0.5 },
+        { "name": "500Hz", "type": "range", "min": -12, "max": 12, "decimals": 1, "step": 0.5 },
+        { "name": "800Hz", "type": "range", "min": -12, "max": 12, "decimals": 1, "step": 0.5 },
+        { "name": "4.5kHz", "type": "range", "min": -12, "max": 12, "decimals": 1, "step": 0.5 },
+        { "name": "10kHz", "type": "range", "min": -12, "max": 12, "decimals": 1, "step": 0.5 },
         { "name": "VOL", "type": "range", "min": 0, "max": 100 }
       ]
     },
@@ -237,8 +237,8 @@
       "category": "FILTER",
       "params": [
         { "name": "FREQ", "type": "list", "values": ["20 Hz", "25 Hz", "32 Hz", "40 Hz", "50 Hz", "63 Hz", "70 Hz", "80 Hz", "100 Hz", "120 Hz", "140 Hz", "150 Hz", "160 Hz", "180 Hz", "200 Hz", "250 Hz", "300 Hz", "350 Hz", "400 Hz", "450 Hz", "500 Hz", "630 Hz", "800 Hz", "1.0 kHz", "1.2 kHz", "1.6 kHz", "2.0 kHz", "2.5 kHz", "3.0 kHz", "3.6 kHz", "4.0 kHz", "4.5 kHz", "6.3 kHz", "8.0 kHz", "10 kHz", "12 kHz", "16 kHz", "20 kHz"] },
-        { "name": "Q", "type": "range", "min": 0.5, "max": 16, "decimals": 1 },
-        { "name": "GAIN", "type": "range", "min": -20, "max": 20, "decimals": 1 },
+        { "name": "Q", "type": "range", "min": 0.5, "max": 16, "decimals": 1, "steps": [{ "from": 0.5, "to": 5, "step": 0.1 }, { "from": 5.5, "to": 16, "step": 0.5 }] },
+        { "name": "GAIN", "type": "range", "min": -20, "max": 20, "decimals": 1, "step": 0.5 },
         { "name": "VOL", "type": "range", "min": 0, "max": 100 }
       ]
     },
@@ -249,7 +249,7 @@
       "params": [
         { "name": "TYPE", "type": "list", "values": ["SHELF", "HPF"] },
         { "name": "FREQ", "type": "list", "values": ["20 Hz", "30 Hz", "40 Hz", "50 Hz", "60 Hz", "70 Hz", "80 Hz", "90 Hz", "100 Hz", "110 Hz", "120 Hz", "130 Hz", "140 Hz", "150 Hz", "160 Hz", "170 Hz", "180 Hz", "190 Hz", "200 Hz", "210 Hz", "220 Hz", "230 Hz", "240 Hz", "250 Hz", "260 Hz", "270 Hz", "280 Hz", "290 Hz", "300 Hz", "310 Hz", "320 Hz", "330 Hz", "340 Hz", "350 Hz", "360 Hz", "370 Hz", "380 Hz", "390 Hz", "400 Hz", "410 Hz", "420 Hz", "430 Hz", "440 Hz", "450 Hz", "460 Hz", "470 Hz", "480 Hz", "490 Hz", "500 Hz", "520 Hz", "540 Hz", "560 Hz", "580 Hz", "600 Hz", "620 Hz", "640 Hz"] },
-        { "name": "GAIN", "type": "range", "min": -12, "max": 12, "decimals": 1 },
+        { "name": "GAIN", "type": "range", "min": -12, "max": 12, "decimals": 1, "step": 0.5 },
         { "name": "VOL", "type": "range", "min": 0, "max": 100 }
       ]
     },
@@ -260,7 +260,7 @@
       "params": [
         { "name": "TYPE", "type": "list", "values": ["SHELF", "LPF"] },
         { "name": "FREQ", "type": "list", "values": ["500 Hz", "600 Hz", "700 Hz", "800 Hz", "900 Hz", "1.0 kHz", "1.2 kHz", "1.4 kHz", "1.6 kHz", "1.8 kHz", "2.0 kHz", "2.2 kHz", "2.4 kHz", "2.6 kHz", "2.8 kHz", "3.0 kHz", "3.2 kHz", "3.4 kHz", "3.6 kHz", "3.8 kHz", "4.0 kHz", "4.2 kHz", "4.4 kHz", "4.6 kHz", "4.8 kHz", "5.0 kHz", "5.2 kHz", "5.4 kHz", "5.6 kHz", "5.8 kHz", "6.0 kHz", "6.2 kHz", "6.4 kHz", "6.6 kHz", "6.8 kHz", "7.0 kHz", "7.2 kHz", "7.4 kHz", "7.6 kHz", "7.8 kHz", "8.0 kHz", "8.2 kHz", "8.4 kHz", "8.6 kHz", "8.8 kHz", "9.0 kHz", "9.2 kHz", "9.4 kHz", "9.6 kHz", "9.8 kHz", "10 kHz", "12 kHz", "14 kHz", "16 kHz", "18 kHz", "20 kHz"] },
-        { "name": "GAIN", "type": "range", "min": -12, "max": 12, "decimals": 1 },
+        { "name": "GAIN", "type": "range", "min": -12, "max": 12, "decimals": 1, "step": 0.5 },
         { "name": "VOL", "type": "range", "min": 0, "max": 100 }
       ]
     },
@@ -270,8 +270,8 @@
       "category": "FILTER",
       "params": [
         { "name": "FREQ", "type": "list", "values": ["80 Hz", "100 Hz", "125 Hz", "160 Hz", "200 Hz", "250 Hz", "315 Hz", "400 Hz", "500 Hz", "630 Hz", "800 Hz", "1.0 kHz", "1.3 kHz", "1.6 kHz", "2.0 kHz", "2.5 kHz"] },
-        { "name": "LO", "type": "range", "min": 0, "max": 100 },
-        { "name": "HI", "type": "range", "min": 0, "max": 100 },
+        { "name": "LO", "type": "range", "min": 0, "max": 100, "step": 2 },
+        { "name": "HI", "type": "range", "min": 0, "max": 100, "step": 2 },
         { "name": "VOL", "type": "range", "min": 0, "max": 100 }
       ]
     },
@@ -498,7 +498,7 @@
       "name": "1073 PREAMP",
       "category": "PREAMP",
       "params": [
-        { "name": "GAIN", "type": "range", "min": 20, "max": 50 },
+        { "name": "GAIN", "type": "range", "min": 20, "max": 50, "step": 5 },
         { "name": "BASS-F", "type": "list", "values": ["55 Hz", "220 Hz"] },
         { "name": "BASS", "type": "range", "min": -50, "max": 50 },
         { "name": "MID-F", "type": "list", "values": ["350 Hz", "700 Hz", "1.6 kHz", "3.2 kHz"] },
@@ -516,9 +516,9 @@
         { "name": "GAIN", "type": "range", "min": 0, "max": 100 },
         { "name": "HARMNIC", "type": "range", "min": 0, "max": 100 },
         { "name": "LOTYPE", "type": "list", "values": ["SHELF", "PEQ"] },
-        { "name": "LO-FREQ", "type": "list", "values": ["40 Hz", "41 Hz", "42 Hz", "43 Hz", "44 Hz", "45 Hz", "46 Hz", "47 Hz", "48 Hz", "49 Hz", "50 Hz", "51 Hz", "52 Hz", "53 Hz", "54 Hz", "55 Hz", "56 Hz", "57 Hz", "58 Hz", "59 Hz", "60 Hz", "61 Hz", "62 Hz", "66 Hz", "69 Hz", "73 Hz", "76 Hz", "80 Hz", "83 Hz", "86 Hz", "90 Hz", "93 Hz", "97 Hz", "101 Hz", "106 Hz", "110 Hz", "115 Hz", "120 Hz", "124 Hz", "129 Hz", "133 Hz", "138 Hz", "142 Hz", "146 Hz", "149 Hz", "153 Hz", "156 Hz", "160 Hz", "163 Hz", "166 Hz", "170 Hz", "173 Hz", "177 Hz", "182 Hz", "188 Hz", "194 Hz", "199 Hz", "205 Hz", "211 Hz", "217 Hz", "222 Hz", "228 Hz", "234 Hz", "245 Hz", "257 Hz", "268 Hz", "280 Hz", "291 Hz", "302 Hz", "314 Hz", "325 Hz", "337 Hz", "348 Hz", "360 Hz", "371 Hz", "382 Hz", "394 Hz", "405 Hz", "417 Hz", "428 Hz", "440 Hz", "451 Hz", "462 Hz", "472 Hz", "481 Hz", "490 Hz", "499 Hz", "508 Hz", "517 Hz", "526 Hz", "536 Hz", "545 Hz", "554 Hz", "558 Hz", "563 Hz", "568 Hz", "572 Hz", "577 Hz", "581 Hz", "586 Hz", "590 Hz", "595 Hz", "600 Hz"] },
+        { "name": "LO-FREQ", "type": "list", "values": ["40 Hz", "41 Hz", "42 Hz", "43 Hz", "44 Hz", "45 Hz", "46 Hz", "47 Hz", "49 Hz", "50 Hz", "51 Hz", "52 Hz", "53 Hz", "54 Hz", "56 Hz", "57 Hz", "58 Hz", "59 Hz", "60 Hz", "61 Hz", "62 Hz", "66 Hz", "69 Hz", "73 Hz", "76 Hz", "80 Hz", "83 Hz", "86 Hz", "90 Hz", "93 Hz", "97 Hz", "101 Hz", "106 Hz", "110 Hz", "115 Hz", "120 Hz", "124 Hz", "129 Hz", "133 Hz", "138 Hz", "142 Hz", "146 Hz", "149 Hz", "153 Hz", "156 Hz", "160 Hz", "163 Hz", "166 Hz", "170 Hz", "173 Hz", "177 Hz", "182 Hz", "188 Hz", "194 Hz", "199 Hz", "205 Hz", "211 Hz", "217 Hz", "222 Hz", "228 Hz", "234 Hz", "245 Hz", "257 Hz", "268 Hz", "280 Hz", "291 Hz", "302 Hz", "314 Hz", "325 Hz", "337 Hz", "348 Hz", "360 Hz", "371 Hz", "382 Hz", "394 Hz", "405 Hz", "417 Hz", "428 Hz", "440 Hz", "451 Hz", "462 Hz", "472 Hz", "481 Hz", "490 Hz", "499 Hz", "508 Hz", "517 Hz", "526 Hz", "536 Hz", "545 Hz", "554 Hz", "558 Hz", "563 Hz", "568 Hz", "572 Hz", "577 Hz", "581 Hz", "586 Hz", "590 Hz", "595 Hz", "600 Hz"] },
         { "name": "LO", "type": "range", "min": -50, "max": 50 },
-        { "name": "HI-FREQ", "type": "list", "values": ["1.5 kHz", "1.6 kHz", "1.7 kHz", "1.8 kHz", "1.9 kHz", "2.0 kHz", "2.1 kHz", "2.2 kHz", "2.3 kHz", "2.4 kHz", "2.5 kHz", "2.6 kHz", "2.7 kHz", "2.8 kHz", "2.9 kHz", "3.0 kHz", "3.1 kHz", "3.2 kHz", "3.3 kHz", "3.4 kHz", "3.5 kHz", "3.6 kHz", "3.8 kHz", "4.0 kHz", "4.2 kHz", "4.4 kHz", "4.6 kHz", "4.8 kHz", "5.0 kHz", "5.2 kHz", "5.4 kHz", "5.6 kHz", "5.7 kHz", "5.9 kHz", "6.1 kHz", "6.3 kHz", "6.5 kHz", "6.7 kHz", "6.9 kHz", "7.1 kHz", "7.3 kHz", "7.5 kHz", "7.7 kHz", "7.9 kHz", "8.1 kHz", "8.3 kHz", "8.5 kHz", "8.7 kHz", "8.9 kHz", "9.1 kHz", "9.3 kHz", "9.5 kHz", "9.6 kHz", "9.8 kHz", "10 kHz", "10.2 kHz", "10.4 kHz", "10.6 kHz", "10.8 kHz", "11 kHz", "11.2 kHz", "11.5 kHz", "11.8 kHz", "12.1 kHz", "12.4 kHz", "12.7 kHz", "13 kHz", "13.3 kHz", "13.6 kHz", "13.8 kHz", "14.1 kHz", "14.5 kHz", "14.9 kHz", "15.3 kHz", "15.7 kHz", "16.1 kHz", "16.5 kHz", "16.9 kHz", "17.3 kHz", "17.7 kHz", "18 kHz", "18.2 kHz", "18.4 kHz", "18.6 kHz", "18.8 kHz", "19 kHz", "19.2 kHz", "19.4 kHz", "19.6 kHz", "19.8 kHz", "20 kHz", "20.2 kHz", "20.4 kHz", "20.6 kHz", "20.8 kHz", "21 kHz", "21.2 kHz", "21.4 kHz", "21.6 kHz", "21.8 kHz", "22 kHz"] },
+        { "name": "HI-FREQ", "type": "list", "values": ["1.5 kHz", "1.6 kHz", "1.7 kHz", "1.8 kHz", "1.9 kHz", "2.0 kHz", "2.1 kHz", "2.2 kHz", "2.3 kHz", "2.4 kHz", "2.5 kHz", "2.6 kHz", "2.7 kHz", "2.8 kHz", "2.9 kHz", "3.0 kHz", "3.1 kHz", "3.2 kHz", "3.3 kHz", "3.4 kHz", "3.5 kHz", "3.6 kHz", "3.8 kHz", "4.0 kHz", "4.2 kHz", "4.4 kHz", "4.6 kHz", "4.8 kHz", "5.0 kHz", "5.2 kHz", "5.4 kHz", "5.6 kHz", "5.7 kHz", "5.9 kHz", "6.1 kHz", "6.3 kHz", "6.5 kHz", "6.7 kHz", "6.9 kHz", "7.1 kHz", "7.3 kHz", "7.5 kHz", "7.7 kHz", "7.9 kHz", "8.1 kHz", "8.3 kHz", "8.5 kHz", "8.7 kHz", "8.9 kHz", "9.1 kHz", "9.3 kHz", "9.5 kHz", "9.6 kHz", "9.8 kHz", "10.0 kHz", "10.2 kHz", "10.4 kHz", "10.6 kHz", "10.8 kHz", "11.0 kHz", "11.2 kHz", "11.5 kHz", "11.8 kHz", "12.1 kHz", "12.4 kHz", "12.7 kHz", "13.0 kHz", "13.3 kHz", "13.6 kHz", "13.8 kHz", "14.1 kHz", "14.5 kHz", "14.9 kHz", "15.3 kHz", "15.7 kHz", "16.1 kHz", "16.5 kHz", "16.9 kHz", "17.3 kHz", "17.7 kHz", "18.0 kHz", "18.2 kHz", "18.4 kHz", "18.6 kHz", "18.8 kHz", "19.0 kHz", "19.2 kHz", "19.4 kHz", "19.6 kHz", "19.8 kHz", "20.0 kHz", "20.2 kHz", "20.4 kHz", "20.6 kHz", "20.8 kHz", "21.0 kHz", "21.2 kHz", "21.4 kHz", "21.6 kHz", "21.8 kHz", "22.0 kHz"] },
         { "name": "HI", "type": "range", "min": -50, "max": 50 },
         { "name": "VOL", "type": "range", "min": 0, "max": 100 }
       ]
@@ -660,7 +660,7 @@
       "name": "BASS DETUNE",
       "category": "MODULATION",
       "params": [
-        { "name": "CENT", "type": "range", "min": -50, "max": 50 },
+        { "name": "CENT", "type": "range", "min": -50, "max": 50, "step": 2 },
         { "name": "PRE DLY", "type": "range", "min": 0, "max": 50 },
         { "name": "TONE", "type": "range", "min": 0, "max": 10 },
         { "name": "MIX", "type": "range", "min": 0, "max": 100 }
@@ -770,7 +770,7 @@
       "name": "BASS POLYPHONIC PITCH SHIFTER",
       "category": "PITCH SHIFT",
       "params": [
-        { "name": "SHIFT", "type": "range", "min": -24, "max": 12 },
+        { "name": "SHIFT", "type": "range", "min": -24, "max": 12, "steps": [{ "from": -24 }, { "from": -12, "to": -1, "step": 1 }, { "from": 1, "to": 12, "step": 1 }] },
         { "name": "TONE", "type": "range", "min": 0, "max": 100 },
         { "name": "WET", "type": "range", "min": 0, "max": 100 },
         { "name": "DRY", "type": "range", "min": 0, "max": 100 }
@@ -826,7 +826,7 @@
       "name": "DELAY",
       "category": "DELAY",
       "params": [
-        { "name": "TIME", "type": "range", "min": 1, "max": 4000 },
+        { "name": "TIME", "type": "range", "min": 1, "max": 4000, "stepsByMode": { "param": "MODE", "SHORT": [{ "from": 1, "to": 599, "step": 1 }], "LONG": [{ "from": 600, "to": 4000, "step": 10 }] } },
         { "name": "MODE", "type": "list", "values": ["SHORT", "LONG"] },
         { "name": "REPEAT", "type": "range", "min": 0, "max": 100 },
         { "name": "MIX", "type": "range", "min": 0, "max": 100 }
@@ -837,7 +837,7 @@
       "name": "ANALOG DELAY",
       "category": "DELAY",
       "params": [
-        { "name": "TIME", "type": "range", "min": 1, "max": 4000 },
+        { "name": "TIME", "type": "range", "min": 1, "max": 4000, "stepsByMode": { "param": "MODE", "SHORT": [{ "from": 1, "to": 599, "step": 1 }], "LONG": [{ "from": 600, "to": 4000, "step": 10 }] } },
         { "name": "MODE", "type": "list", "values": ["SHORT", "LONG"] },
         { "name": "REPEAT", "type": "range", "min": 0, "max": 100 },
         { "name": "MIX", "type": "range", "min": 0, "max": 100 }
@@ -848,7 +848,7 @@
       "name": "TAPE ECHO",
       "category": "DELAY",
       "params": [
-        { "name": "TIME", "type": "range", "min": 1, "max": 2000 },
+        { "name": "TIME", "type": "range", "min": 1, "max": 2000, "stepsByMode": { "param": "MODE", "SHORT": [{ "from": 1, "to": 599, "step": 1 }], "LONG": [{ "from": 600, "to": 2000, "step": 10 }] } },
         { "name": "MODE", "type": "list", "values": ["SHORT", "LONG"] },
         { "name": "REPEAT", "type": "range", "min": 0, "max": 100 },
         { "name": "MIX", "type": "range", "min": 0, "max": 100 }
@@ -859,8 +859,8 @@
       "name": "DUAL DELAY",
       "category": "DELAY",
       "params": [
-        { "name": "TIMEA", "type": "range", "min": 0, "max": 1490 },
-        { "name": "TIMEB", "type": "range", "min": 0, "max": 1490 },
+        { "name": "TIMEA", "type": "range", "min": 0, "max": 1490, "steps": [{ "from": 0, "to": 599, "step": 1 }, { "from": 600, "to": 1490, "step": 10 }] },
+        { "name": "TIMEB", "type": "range", "min": 0, "max": 1490, "steps": [{ "from": 0, "to": 599, "step": 1 }, { "from": 600, "to": 1490, "step": 10 }] },
         { "name": "MODE", "type": "list", "values": ["TIME"] },
         { "name": "BALANCE", "type": "range", "min": 0, "max": 100 },
         { "name": "REP A", "type": "range", "min": 0, "max": 110 },
@@ -874,7 +874,7 @@
       "name": "REVERSE DELAY",
       "category": "DELAY",
       "params": [
-        { "name": "TIME", "type": "range", "min": 10, "max": 2000 },
+        { "name": "TIME", "type": "range", "min": 10, "max": 2000, "stepsByMode": { "param": "MODE", "SHORT": [{ "from": 10, "to": 599, "step": 1 }], "LONG": [{ "from": 600, "to": 2000, "step": 10 }] } },
         { "name": "MODE", "type": "list", "values": ["SHORT", "LONG"] },
         { "name": "REPEAT", "type": "range", "min": 0, "max": 100 },
         { "name": "BALANCE", "type": "range", "min": 0, "max": 100 }
@@ -885,7 +885,7 @@
       "name": "MODULATION DELAY",
       "category": "DELAY",
       "params": [
-        { "name": "TIME", "type": "range", "min": 1, "max": 2000 },
+        { "name": "TIME", "type": "range", "min": 1, "max": 2000, "stepsByMode": { "param": "MODE", "SHORT": [{ "from": 1, "to": 599, "step": 1 }], "LONG": [{ "from": 600, "to": 2000, "step": 10 }] } },
         { "name": "MODE", "type": "list", "values": ["SHORT", "LONG"] },
         { "name": "REPEAT", "type": "range", "min": 0, "max": 100 },
         { "name": "MIX", "type": "range", "min": 0, "max": 100 }
@@ -896,7 +896,7 @@
       "name": "HOLD DELAY",
       "category": "DELAY",
       "params": [
-        { "name": "TIME", "type": "range", "min": 1, "max": 4000 },
+        { "name": "TIME", "type": "range", "min": 1, "max": 4000, "stepsByMode": { "param": "MODE", "SHORT": [{ "from": 1, "to": 599, "step": 1 }], "LONG": [{ "from": 600, "to": 4000, "step": 10 }] } },
         { "name": "MODE", "type": "list", "values": ["SHORT", "LONG"] },
         { "name": "REPEAT", "type": "range", "min": 0, "max": 100 },
         { "name": "HI-DMP", "type": "range", "min": 0, "max": 10 },
@@ -1099,9 +1099,9 @@
       "category": "BASS AMP",
       "params": [
         { "name": "BRIGHT", "type": "list", "values": ["OFF", "ON"] },
-        { "name": "TREBLE", "type": "range", "min": -20, "max": 20, "decimals": 1 },
-        { "name": "MID", "type": "range", "min": -20, "max": 20, "decimals": 1 },
-        { "name": "BASS", "type": "range", "min": -20, "max": 20, "decimals": 1 },
+        { "name": "TREBLE", "type": "range", "min": -20, "max": 20, "decimals": 1, "step": 0.5 },
+        { "name": "MID", "type": "range", "min": -20, "max": 20, "decimals": 1, "step": 0.5 },
+        { "name": "BASS", "type": "range", "min": -20, "max": 20, "decimals": 1, "step": 0.5 },
         { "name": "GAIN", "type": "range", "min": 0, "max": 100 },
         { "name": "ULTRA", "type": "list", "values": ["OFF", "HI", "LOW", "BOTH"] },
         { "name": "VOL", "type": "range", "min": 0, "max": 100 },
@@ -1113,10 +1113,10 @@
       "name": "AMPG SVT",
       "category": "BASS AMP",
       "params": [
-        { "name": "BASS", "type": "range", "min": -20, "max": 20, "decimals": 1 },
+        { "name": "BASS", "type": "range", "min": -20, "max": 20, "decimals": 1, "step": 0.5 },
         { "name": "MID-FREQ", "type": "list", "values": ["32 Hz", "40 Hz", "50 Hz", "63 Hz", "70 Hz", "80 Hz", "100 Hz", "120 Hz", "140 Hz", "150 Hz", "160 Hz", "180 Hz", "200 Hz", "220 Hz", "250 Hz", "300 Hz", "350 Hz", "400 Hz", "450 Hz", "500 Hz", "630 Hz", "800 Hz", "1.0 kHz", "1.2 kHz", "1.6 kHz", "2.0 kHz", "2.5 kHz", "3.0 kHz", "3.6 kHz", "4.0 kHz", "4.5 kHz", "6.3 kHz"] },
-        { "name": "MID", "type": "range", "min": -20, "max": 20, "decimals": 1 },
-        { "name": "TREBLE", "type": "range", "min": -20, "max": 20, "decimals": 1 },
+        { "name": "MID", "type": "range", "min": -20, "max": 20, "decimals": 1, "step": 0.5 },
+        { "name": "TREBLE", "type": "range", "min": -20, "max": 20, "decimals": 1, "step": 0.5 },
         { "name": "GAIN", "type": "range", "min": 0, "max": 100 },
         { "name": "ULTRA", "type": "list", "values": ["OFF", "LOW", "HI", "BOTH", "CUT"] },
         { "name": "VOL", "type": "range", "min": 0, "max": 100 },
@@ -1143,10 +1143,10 @@
       "name": "SMR400",
       "category": "BASS AMP",
       "params": [
-        { "name": "BASS", "type": "range", "min": -15, "max": 15, "decimals": 1 },
+        { "name": "BASS", "type": "range", "min": -15, "max": 15, "decimals": 1, "step": 0.5 },
         { "name": "MID-FREQ", "type": "list", "values": ["32 Hz", "40 Hz", "50 Hz", "63 Hz", "70 Hz", "80 Hz", "100 Hz", "120 Hz", "140 Hz", "150 Hz", "160 Hz", "180 Hz", "200 Hz", "220 Hz", "250 Hz", "300 Hz", "350 Hz", "400 Hz", "450 Hz", "500 Hz", "630 Hz", "800 Hz", "1.0 kHz", "1.2 kHz", "1.6 kHz", "2.0 kHz", "2.5 kHz", "3.0 kHz", "3.6 kHz", "4.0 kHz", "4.5 kHz", "6.3 kHz"] },
-        { "name": "MID", "type": "range", "min": -15, "max": 15, "decimals": 1 },
-        { "name": "TREBLE", "type": "range", "min": -15, "max": 15, "decimals": 1 },
+        { "name": "MID", "type": "range", "min": -15, "max": 15, "decimals": 1, "step": 0.5 },
+        { "name": "TREBLE", "type": "range", "min": -15, "max": 15, "decimals": 1, "step": 0.5 },
         { "name": "GAIN", "type": "range", "min": 0, "max": 100 },
         { "name": "ENHANCE", "type": "range", "min": 0, "max": 100 },
         { "name": "VOL", "type": "range", "min": 0, "max": 100 },
@@ -1158,9 +1158,9 @@
       "name": "EBH360",
       "category": "BASS AMP",
       "params": [
-        { "name": "BASS", "type": "range", "min": -10, "max": 10, "decimals": 1 },
-        { "name": "MID", "type": "range", "min": -10, "max": 10, "decimals": 1 },
-        { "name": "TREBLE", "type": "range", "min": -10, "max": 10, "decimals": 1 },
+        { "name": "BASS", "type": "range", "min": -10, "max": 10, "decimals": 1, "step": 0.5 },
+        { "name": "MID", "type": "range", "min": -10, "max": 10, "decimals": 1, "step": 0.5 },
+        { "name": "TREBLE", "type": "range", "min": -10, "max": 10, "decimals": 1, "step": 0.5 },
         { "name": "BRIGHT", "type": "range", "min": 0, "max": 100 },
         { "name": "DRIVE", "type": "range", "min": 0, "max": 100 },
         { "name": "VOL", "type": "range", "min": 0, "max": 100 },
@@ -1186,9 +1186,9 @@
       "category": "BASS AMP",
       "params": [
         { "name": "STYLE", "type": "list", "values": ["PICK", "SLAP", "FINGER"] },
-        { "name": "BASS", "type": "range", "min": -15, "max": 15, "decimals": 1 },
-        { "name": "MID", "type": "range", "min": -15, "max": 15, "decimals": 1 },
-        { "name": "TREBLE", "type": "range", "min": -15, "max": 15, "decimals": 1 },
+        { "name": "BASS", "type": "range", "min": -15, "max": 15, "decimals": 1, "step": 0.5 },
+        { "name": "MID", "type": "range", "min": -15, "max": 15, "decimals": 1, "step": 0.5 },
+        { "name": "TREBLE", "type": "range", "min": -15, "max": 15, "decimals": 1, "step": 0.5 },
         { "name": "GAIN", "type": "range", "min": 0, "max": 100 },
         { "name": "SHAPE", "type": "list", "values": ["OFF", 1, 2] },
         { "name": "VOL", "type": "range", "min": 0, "max": 100 },

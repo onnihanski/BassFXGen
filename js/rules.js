@@ -1,6 +1,7 @@
 // Chain rules for the supported Zoom pedals. Pure functions, no DOM.
 
 import { DEFAULT_PEDAL } from './pedals.js';
+import { isOnGrid } from './param-grid.js';
 
 // The functions take a pedal profile (js/pedals.js); without one they use the B2 Four.
 export const MAX_EFFECTS = DEFAULT_PEDAL.maxEffects;
@@ -29,11 +30,11 @@ export function sortByOrder(items, pedal = DEFAULT_PEDAL) {
     .map(({ item }) => item);
 }
 
-export function isValidValue(param, value) {
+// values: the effect's other settings, for knobs whose steps depend on one
+// (delay TIME on MODE); without them any mode's steps are accepted.
+export function isValidValue(param, value, values = null) {
   if (param.type === 'list') return param.values.includes(value);
-  if (typeof value !== 'number' || value < param.min || value > param.max) return false;
-  const factor = 10 ** (param.decimals ?? 0);
-  return Math.abs(value * factor - Math.round(value * factor)) < 1e-9;
+  return isOnGrid(param, value, values);
 }
 
 // Checks a recipe's slots against the rules. Returns a list of problems; empty = valid.
@@ -75,7 +76,7 @@ export function validateChain(slots, effectsById, pedal = DEFAULT_PEDAL, { check
     prevRank = Math.max(prevRank, rank);
 
     for (const param of effect.params) {
-      if (!isValidValue(param, slot.values[param.name])) {
+      if (!isValidValue(param, slot.values[param.name], slot.values)) {
         errors.push(`slot ${i + 1}: ${effect.name} ${param.name} has invalid value ${slot.values[param.name]}`);
       }
     }

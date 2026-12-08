@@ -62,7 +62,13 @@ function renderKnob(param, value, look, onChange) {
     }
   };
   show(value);
+  cell.dataset.param = param.name;
   if (!onChange) return cell;
+  // For a setting that changes because another one did (delay MODE and TIME).
+  cell.setValue = (v) => {
+    current = v;
+    show(v);
+  };
 
   const set = (v) => {
     if (v === current || v === undefined) return;

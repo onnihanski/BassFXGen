@@ -514,7 +514,7 @@
         {
           "choices": [
             { "effect": "modulation-delay", "values": { "TIME": 500, "MODE": "SHORT", "REPEAT": 40, "MIX": 30 } },
-            { "effect": "reverse-delay", "values": { "TIME": 600, "MODE": "SHORT", "REPEAT": 30, "BALANCE": 30 } }
+            { "effect": "reverse-delay", "values": { "TIME": 600, "MODE": "LONG", "REPEAT": 30, "BALANCE": 30 } }
           ]
         },
         {
