@@ -3,8 +3,12 @@
 import { generateRandom, formatValue, recipeToText } from './generator.js';
 import { randomSeed } from './random.js';
 import { MAX_EFFECTS } from './rules.js';
+import {
+  makeFavourite, addFavourite, renameFavourite, removeFavourite,
+  favouriteToRecipe, loadFavourites, saveFavourites,
+  exportFavourites, parseFavouritesFile, checkFavourites, mergeFavourites, MAX_SEED,
+} from './favourites.js';
 
-const MAX_SEED = 4294967295;
 const PEDAL_KEY = 'b2four.includePedal';
 
 const els = {
@@ -16,11 +20,24 @@ const els = {
   copy: document.getElementById('copy'),
   slots: document.getElementById('slots'),
   status: document.getElementById('status'),
+  saveForm: document.getElementById('save-form'),
+  favName: document.getElementById('fav-name'),
+  saveFav: document.getElementById('save-fav'),
+  favEmpty: document.getElementById('fav-empty'),
+  favList: document.getElementById('fav-list'),
+  favStatus: document.getElementById('fav-status'),
+  exportFav: document.getElementById('export-fav'),
+  importFav: document.getElementById('import-fav'),
+  importFile: document.getElementById('import-file'),
 };
 
 let effects = [];
 let effectsById = new Map();
 let currentRecipe = null;
+
+let favourites = [];
+let renamingId = null;      // favourite whose name is being edited
+let confirmDeleteId = null; // favourite whose "Poista" was clicked once
 
 function el(tag, className, text) {
   const node = document.createElement(tag);
@@ -85,6 +102,7 @@ function render(recipe) {
     : `siemen ${recipe.seed}`;
   els.roll.textContent = lockedCount ? 'Arvo muut uudelleen' : 'Arvo uusi resepti';
   els.copy.disabled = false;
+  els.saveFav.disabled = false;
 }
 
 // The expression pedal choice is remembered between visits. localStorage can
@@ -145,6 +163,183 @@ async function copyRecipe() {
     : 'Kopiointi ei onnistunut. Selain ei antanut lupaa leikepöytään.';
 }
 
+// --- Favourites ---
+
+function storage() {
+  try {
+    return window.localStorage;
+  } catch {
+    return null; // e.g. cookies blocked: reading localStorage itself throws
+  }
+}
+
+// Saves the list and shows an error if the browser refused.
+function commitFavourites(list, message) {
+  favourites = list;
+  const ok = storage() !== null && saveFavourites(storage(), favourites);
+  renderFavourites();
+  els.favStatus.textContent = ok
+    ? message
+    : 'Tallennus selaimeen epäonnistui (localStorage ei ole käytettävissä). Muutos häviää, kun sivu suljetaan.';
+}
+
+function formatDate(iso) {
+  const date = new Date(iso);
+  return Number.isNaN(date.getTime()) ? '' : date.toLocaleDateString('fi-FI');
+}
+
+function favouriteMeta(fav) {
+  const chain = fav.recipe.slots.map((s) => s.name).join(' → ');
+  return [`siemen ${fav.recipe.seed}`, formatDate(fav.savedAt), chain].filter(Boolean).join(' · ');
+}
+
+function renderFavourite(fav) {
+  const li = el('li', 'fav');
+
+  if (fav.id === renamingId) {
+    const form = el('form', 'fav-rename');
+    const input = el('input');
+    input.type = 'text';
+    input.maxLength = 60;
+    input.value = fav.name;
+    input.setAttribute('aria-label', 'Uusi nimi');
+    const save = el('button', '', 'Tallenna nimi');
+    save.type = 'submit';
+    const cancel = el('button', '', 'Peruuta');
+    cancel.type = 'button';
+    cancel.addEventListener('click', () => {
+      renamingId = null;
+      renderFavourites();
+    });
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      renamingId = null;
+      commitFavourites(renameFavourite(favourites, fav.id, input.value), 'Nimi vaihdettu.');
+    });
+    form.append(input, save, cancel);
+    li.append(form);
+    queueMicrotask(() => input.select());
+    return li;
+  }
+
+  const info = el('div', 'fav-info');
+  info.append(el('div', 'fav-name', fav.name), el('div', 'fav-meta', favouriteMeta(fav)));
+
+  const actions = el('div', 'fav-actions');
+  const open = el('button', '', 'Avaa');
+  open.addEventListener('click', () => openFavourite(fav));
+  const rename = el('button', '', 'Nimeä uudelleen');
+  rename.addEventListener('click', () => {
+    renamingId = fav.id;
+    confirmDeleteId = null;
+    renderFavourites();
+  });
+  const confirming = fav.id === confirmDeleteId;
+  const del = el('button', confirming ? 'danger' : '', confirming ? 'Vahvista poisto' : 'Poista');
+  del.addEventListener('click', () => {
+    if (confirming) {
+      confirmDeleteId = null;
+      commitFavourites(removeFavourite(favourites, fav.id), `Suosikki "${fav.name}" poistettu.`);
+    } else {
+      confirmDeleteId = fav.id;
+      renderFavourites();
+      els.favList.querySelector('.danger')?.focus();
+    }
+  });
+  for (const button of [open, rename, del]) {
+    button.type = 'button';
+    button.setAttribute('aria-label', `${button.textContent}: ${fav.name}`);
+  }
+  actions.append(open, rename, del);
+
+  li.append(info, actions);
+  return li;
+}
+
+function renderFavourites() {
+  els.favList.replaceChildren(...favourites.map(renderFavourite));
+  els.favEmpty.hidden = favourites.length > 0;
+  els.exportFav.disabled = favourites.length === 0;
+}
+
+// "1 suosikki", "2 suosikkia" (Finnish partitive after numbers other than 1).
+function countFavourites(n) {
+  return `${n} ${n === 1 ? 'suosikki' : 'suosikkia'}`;
+}
+
+function exportToFile() {
+  const blob = new Blob([exportFavourites(favourites)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = el('a');
+  a.href = url;
+  a.download = `b2four-suosikit-${new Date().toISOString().slice(0, 10)}.json`;
+  document.body.append(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  els.favStatus.textContent = `${countFavourites(favourites.length)} viety tiedostoon.`;
+}
+
+async function importFromFile() {
+  const file = els.importFile.files[0];
+  els.importFile.value = ''; // so the same file can be picked again
+  if (!file) return;
+
+  let text;
+  try {
+    text = await file.text();
+  } catch {
+    els.favStatus.textContent = 'Tiedoston lukeminen epäonnistui.';
+    return;
+  }
+  const result = parseFavouritesFile(text, effectsById);
+  if (result.error) {
+    els.favStatus.textContent = `Tiedosto "${file.name}" ei ole suosikkitiedosto (JSON), joten mitään ei tuotu.`;
+    return;
+  }
+  const { list, added, duplicates } = mergeFavourites(favourites, result.favourites);
+  const parts = [`Tuotu ${countFavourites(added)}.`];
+  if (duplicates) parts.push(`${duplicates} oli jo listalla.`);
+  if (result.skipped) parts.push(`${result.skipped} ohitettiin virheellisinä.`);
+  commitFavourites(list, parts.join(' '));
+}
+
+function openFavourite(fav) {
+  currentRecipe = favouriteToRecipe(fav);
+  render(currentRecipe);
+  els.seedInput.value = String(currentRecipe.seed);
+  els.status.textContent = `Suosikki "${fav.name}" avattu.`;
+  els.slots.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function saveCurrent(event) {
+  event.preventDefault();
+  if (!currentRecipe) return;
+  const fav = makeFavourite(currentRecipe, els.favName.value);
+  els.favName.value = '';
+  confirmDeleteId = null;
+  commitFavourites(addFavourite(favourites, fav), `Tallennettu suosikiksi: "${fav.name}".`);
+}
+
+function initFavourites() {
+  const store = storage();
+  const { favourites: loaded, ok } = store ? loadFavourites(store) : { favourites: [], ok: false };
+  // Stored favourites are checked like imported ones, so a recipe that no
+  // longer matches effects.json can't break the page.
+  const { favourites: valid, skipped } = checkFavourites(loaded, effectsById);
+  favourites = valid;
+  renderFavourites();
+  if (!ok) {
+    els.favStatus.textContent = 'Tallennettuja suosikkeja ei voitu lukea selaimesta.';
+  } else if (skipped) {
+    els.favStatus.textContent = `Tallennetuista suosikeista ohitettiin ${skipped}, koska niiden tiedot eivät enää kelpaa.`;
+  }
+  els.saveForm.addEventListener('submit', saveCurrent);
+  els.exportFav.addEventListener('click', exportToFile);
+  els.importFav.addEventListener('click', () => els.importFile.click());
+  els.importFile.addEventListener('change', importFromFile);
+}
+
 async function init() {
   try {
     const response = await fetch('data/effects.json');
@@ -156,6 +351,7 @@ async function init() {
     return;
   }
   effectsById = new Map(effects.map((e) => [e.id, e]));
+  initFavourites();
 
   els.includePedal.checked = loadIncludePedal();
   els.includePedal.addEventListener('change', () => saveIncludePedal(els.includePedal.checked));
