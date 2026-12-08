@@ -26,6 +26,7 @@
       <div class="segmented">
         <label><input type="radio" name="mode" value="style" checked> Style</label>
         <label><input type="radio" name="mode" value="random"> Random</label>
+        <label><input type="radio" name="mode" value="build"> Build</label>
       </div>
       <span id="style-mode-note" class="note" hidden>No style templates for this pedal yet.</span>
     </fieldset>
@@ -100,6 +101,20 @@
       </div>
       <ol id="slots" class="slots"></ol>
       <p id="status" class="status" role="status" aria-live="polite"></p>
+    </section>
+
+    <section id="library" class="library" aria-labelledby="library-title" hidden>
+      <div class="library-head">
+        <h2 id="library-title">Pedal library</h2>
+        <span id="library-count" class="muted"></span>
+        <input id="library-search" type="search" placeholder="Search pedals" aria-label="Search pedals" autocomplete="off">
+      </div>
+      <p class="hint">Drag pedals onto the chain above (or press Add to chain) to build your own tone.
+        Each one goes to its place in the chain; then turn its knobs.</p>
+      <div id="library-filters" class="chips" role="group" aria-label="Show category"></div>
+      <div id="library-list" class="library-list"></div>
+      <div id="drop-dock" class="drop-dock" hidden aria-hidden="true"></div>
+      <p id="library-status" class="status" role="status" aria-live="polite"></p>
     </section>
 
 

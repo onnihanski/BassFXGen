@@ -955,3 +955,59 @@ body.app {
 .slots.editing .pedal.empty { width: 150px; }
 #edit-chain[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
 .app #edit-chain { min-height: 40px; padding: 6px 14px; border-radius: 10px; background: transparent; }
+
+/* --- Pedal library (Build mode): every pedal of the selected pedal, drawn
+   smaller, to pick by hand. --- */
+.app .segmented { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.app .seed-form[hidden] { display: none; }
+.app .library {
+  margin: 0; padding: 20px;
+  background: var(--surface); border: 1px solid var(--edge); border-radius: var(--radius);
+}
+.library-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+.library-head h2 { margin: 0; font-size: 1.35rem; }
+.library-head input { margin-left: auto; width: 16em; }
+.library .hint { margin: 8px 0 14px; font-size: 0.88rem; color: var(--muted); }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 18px; }
+.chip {
+  min-height: 32px; padding: 4px 12px; border-radius: 999px;
+  background: transparent; border: 1px solid var(--line); color: var(--muted);
+  font-size: 0.78rem; font-weight: 600; letter-spacing: 0.04em;
+}
+.chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-text); }
+.lib-group + .lib-group { margin-top: 22px; }
+.lib-group h3 { margin: 0 0 10px; }
+.lib-grid { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-end; }
+.lib-item { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.lib-pedal {
+  list-style: none; margin: 0; padding: 0; display: flex;
+  zoom: 0.62; pointer-events: none;
+}
+/* No patch cables or slot numbers between library pedals. */
+.lib-pedal .pedal .cable { display: none; }
+.lib-item.blocked .lib-pedal { opacity: 0.38; filter: grayscale(0.7); }
+.lib-add { min-height: 34px; padding: 4px 14px; border-radius: 9px; font-size: 0.85rem; }
+.lib-add:not(:disabled) { border-color: var(--accent); color: var(--accent); background: transparent; }
+.lib-add:not(:disabled):hover { background: var(--accent); color: var(--accent-text); }
+.lib-badge {
+  padding: 3px 10px; border-radius: 999px; background: var(--accent); color: var(--accent-text);
+  font-size: 0.72rem; font-weight: 700; letter-spacing: 0.04em;
+}
+.lib-item.in-chain .lib-pedal { outline: 3px solid var(--accent); outline-offset: 8px; border-radius: 12px; }
+.lib-reason { min-height: 34px; display: flex; align-items: center; justify-content: center; max-width: 150px; font-size: 0.75rem; line-height: 1.3; color: var(--muted); text-align: center; }
+@media (max-width: 860px) { .library-head input { margin-left: 0; width: 100%; } }
+
+/* Dragging a library pedal onto the chain. */
+.lib-item[draggable="true"] { cursor: grab; }
+.lib-item.dragging { opacity: 0.45; }
+.slots.drop-ready { outline: 2px dashed var(--accent); outline-offset: -6px; }
+.slots.drop-over { outline-style: solid; outline-width: 3px; box-shadow: inset 0 0 0 999px rgba(242, 180, 90, 0.08); }
+.drop-dock {
+  position: fixed; z-index: 50; top: 16px; left: 50%; transform: translateX(-50%);
+  width: min(560px, calc(100vw - 32px)); padding: 22px 20px;
+  border: 2px dashed var(--accent); border-radius: 14px;
+  background: rgba(19, 20, 23, 0.94); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
+  color: var(--accent); font-weight: 600; text-align: center;
+}
+.drop-dock[hidden] { display: none; }
+.drop-dock.drop-over { border-style: solid; background: #2a2216; }
