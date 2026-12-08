@@ -179,3 +179,5 @@ button.primary {
 .fav-actions button.danger { border-color: var(--accent); color: var(--accent); font-weight: 600; }
 .fav-rename { display: flex; flex-wrap: wrap; gap: 6px; flex: 1 1 18em; }
 .fav-rename input { flex: 1 1 12em; }
+
+.file-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }

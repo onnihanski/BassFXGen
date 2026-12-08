@@ -1,8 +1,13 @@
-// Favourite recipes. Pure list functions plus small localStorage helpers.
+// Favourite recipes: list functions, JSON import/export and localStorage helpers.
 // No DOM, so everything here can be tested with node --test.
+
+import { MAX_EFFECTS, validateChain } from './rules.js';
 
 export const STORAGE_KEY = 'bassfxgen.favourites';
 export const MAX_NAME_LENGTH = 60;
+export const FILE_FORMAT = 'bassfxgen-favourites';
+export const FILE_VERSION = 1;
+export const MAX_SEED = 4294967295;
 
 // A favourite: { id, name, savedAt (ISO time), recipe: { seed, slots } }.
 // Slots keep effectId, name, category and values; the lock state is not saved,
@@ -85,4 +90,120 @@ export function saveFavourites(storage, list) {
   } catch {
     return false;
   }
+}
+
+// --- Import and export ---
+
+// The exported file. Wrapped in an object with a format tag and version,
+// so a later version of the app can recognise and convert old files.
+export function exportFavourites(list, now = new Date()) {
+  return JSON.stringify({
+    format: FILE_FORMAT,
+    version: FILE_VERSION,
+    exportedAt: now.toISOString(),
+    favourites: list,
+  }, null, 2);
+}
+
+function isPlainObject(x) {
+  return typeof x === 'object' && x !== null && !Array.isArray(x);
+}
+
+// Checks one favourite from a file or from localStorage against effects.json
+// and the chain rules. Returns { favourite, errors }: a cleaned copy (name and
+// category taken from effects.json, unknown keys dropped) or a list of problems.
+export function checkFavourite(raw, effectsById, { now = new Date() } = {}) {
+  const errors = [];
+  if (!isPlainObject(raw)) return { favourite: null, errors: ['not an object'] };
+  const recipe = raw.recipe;
+  if (!isPlainObject(recipe)) return { favourite: null, errors: ['recipe is missing'] };
+
+  if (!Number.isInteger(recipe.seed) || recipe.seed < 0 || recipe.seed > MAX_SEED) {
+    errors.push(`invalid seed ${recipe.seed}`);
+  }
+  if (!Array.isArray(recipe.slots) || recipe.slots.length < 1 || recipe.slots.length > MAX_EFFECTS) {
+    errors.push(`recipe must have 1–${MAX_EFFECTS} slots`);
+    return { favourite: null, errors };
+  }
+  if (!recipe.slots.every((s) => isPlainObject(s) && typeof s.effectId === 'string' && isPlainObject(s.values))) {
+    errors.push('every slot needs an effectId and values');
+    return { favourite: null, errors };
+  }
+  errors.push(...validateChain(recipe.slots, effectsById));
+  if (errors.length) return { favourite: null, errors };
+
+  const savedAt = new Date(typeof raw.savedAt === 'string' ? raw.savedAt : NaN);
+  const favourite = {
+    id: typeof raw.id === 'string' && raw.id ? raw.id : newId(),
+    name: cleanName(raw.name) || defaultName(recipe),
+    savedAt: Number.isNaN(savedAt.getTime()) ? now.toISOString() : savedAt.toISOString(),
+    recipe: {
+      seed: recipe.seed,
+      slots: recipe.slots.map((s) => {
+        const effect = effectsById.get(s.effectId);
+        const values = {};
+        for (const param of effect.params) values[param.name] = s.values[param.name];
+        return { effectId: effect.id, name: effect.name, category: effect.category, values };
+      }),
+    },
+  };
+  return { favourite, errors: [] };
+}
+
+// Keeps the valid favourites of a list and counts the rest.
+export function checkFavourites(list, effectsById, options) {
+  const favourites = [];
+  let skipped = 0;
+  for (const raw of list) {
+    const { favourite } = checkFavourite(raw, effectsById, options);
+    if (favourite) favourites.push(favourite);
+    else skipped++;
+  }
+  return { favourites, skipped };
+}
+
+// Reads an imported file's text. Accepts the exported format or a bare array.
+// Returns { favourites, skipped } or { error } if the file isn't usable at all.
+export function parseFavouritesFile(text, effectsById, options) {
+  let data;
+  try {
+    data = JSON.parse(text);
+  } catch {
+    return { error: 'not JSON' };
+  }
+  let list;
+  if (Array.isArray(data)) {
+    list = data;
+  } else if (isPlainObject(data) && data.format === FILE_FORMAT && Array.isArray(data.favourites)) {
+    if (data.version !== FILE_VERSION) return { error: `unsupported version ${data.version}` };
+    list = data.favourites;
+  } else {
+    return { error: 'not a favourites file' };
+  }
+  return checkFavourites(list, effectsById, options);
+}
+
+function sameRecipe(a, b) {
+  return JSON.stringify(a.recipe) === JSON.stringify(b.recipe);
+}
+
+// Adds imported favourites after the existing ones. An exact copy of a recipe
+// already in the list is skipped; a clashing id with a different recipe gets a new id.
+// Returns { list, added, duplicates }.
+export function mergeFavourites(existing, imported, { makeId = newId } = {}) {
+  const list = [...existing];
+  const ids = new Set(existing.map((f) => f.id));
+  let added = 0;
+  let duplicates = 0;
+  for (const fav of imported) {
+    if (list.some((f) => sameRecipe(f, fav))) {
+      duplicates++;
+      continue;
+    }
+    const id = ids.has(fav.id) ? makeId() : fav.id;
+    ids.add(id);
+    list.push({ ...fav, id });
+    added++;
+  }
+  return { list, added, duplicates };
 }

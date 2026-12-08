@@ -5,11 +5,14 @@ import { generateRandom } from '../js/generator.js';
 import {
   STORAGE_KEY, MAX_NAME_LENGTH, makeFavourite, addFavourite, renameFavourite,
   removeFavourite, favouriteToRecipe, loadFavourites, saveFavourites,
+  exportFavourites, parseFavouritesFile, checkFavourite, checkFavourites, mergeFavourites,
+  FILE_FORMAT, FILE_VERSION,
 } from '../js/favourites.js';
 
 const { effects } = JSON.parse(
   readFileSync(new URL('../data/effects.json', import.meta.url), 'utf8')
 );
+const byId = new Map(effects.map((e) => [e.id, e]));
 const NOW = new Date('2026-12-08T12:00:00Z');
 
 // In-memory stand-in for localStorage.
@@ -97,4 +100,131 @@ test('broken stored data or blocked storage does not throw', () => {
   assert.deepEqual(loadFavourites(memoryStorage({ [STORAGE_KEY]: '{"a":1}' })), { favourites: [], ok: false });
   assert.deepEqual(loadFavourites(throwingStorage), { favourites: [], ok: false });
   assert.equal(saveFavourites(throwingStorage, []), false);
+});
+
+// --- Import and export (#11) ---
+
+function fav(seed, id = `id-${seed}`, name = `Fav ${seed}`) {
+  return makeFavourite(recipe(seed), name, { id, now: NOW });
+}
+
+function withRecipe(change) {
+  const f = structuredClone(fav(42));
+  change(f.recipe);
+  return f;
+}
+
+test('export and import round-trip', () => {
+  const list = [fav(1), fav(2), fav(3)];
+  const text = exportFavourites(list, NOW);
+  const data = JSON.parse(text);
+  assert.equal(data.format, FILE_FORMAT);
+  assert.equal(data.version, FILE_VERSION);
+  assert.equal(data.exportedAt, NOW.toISOString());
+  assert.deepEqual(parseFavouritesFile(text, byId), { favourites: list, skipped: 0 });
+});
+
+test('a bare array of favourites is accepted too', () => {
+  const list = [fav(1)];
+  assert.deepEqual(parseFavouritesFile(JSON.stringify(list), byId), { favourites: list, skipped: 0 });
+});
+
+test('files that are not favourites files are rejected', () => {
+  assert.deepEqual(parseFavouritesFile('not json', byId), { error: 'not JSON' });
+  assert.deepEqual(parseFavouritesFile('{"a":1}', byId), { error: 'not a favourites file' });
+  assert.deepEqual(parseFavouritesFile('42', byId), { error: 'not a favourites file' });
+  const future = JSON.stringify({ format: FILE_FORMAT, version: 99, favourites: [] });
+  assert.deepEqual(parseFavouritesFile(future, byId), { error: 'unsupported version 99' });
+});
+
+test('invalid recipes are skipped, valid ones kept', () => {
+  const firstParam = (r) => byId.get(r.slots[0].effectId).params[0];
+  const broken = [
+    null,
+    'text',
+    { name: 'no recipe' },
+    withRecipe((r) => { r.seed = -1; }),
+    withRecipe((r) => { r.seed = 1.5; }),
+    withRecipe((r) => { r.slots = []; }),
+    withRecipe((r) => { r.slots = Array(6).fill(r.slots[0]); }),
+    withRecipe((r) => { r.slots[0].effectId = 'NOT_AN_EFFECT'; }),
+    withRecipe((r) => { delete r.slots[0].values; }),
+    withRecipe((r) => { r.slots[0] = 'slot'; }),
+    withRecipe((r) => { r.slots.reverse(); }),
+    withRecipe((r) => {
+      const p = firstParam(r);
+      r.slots[0].values[p.name] = p.type === 'list' ? 'NOPE' : p.max + 1;
+    }),
+    withRecipe((r) => { delete r.slots[0].values[firstParam(r).name]; }),
+  ];
+  const good = [fav(1), fav(2)];
+  const text = exportFavourites([good[0], ...broken, good[1]], NOW);
+  assert.deepEqual(parseFavouritesFile(text, byId), { favourites: good, skipped: broken.length });
+});
+
+test('two amps in one imported recipe are rejected', () => {
+  const amps = effects.filter((e) => e.category === 'BASS AMP').slice(0, 2);
+  const slots = amps.map((e) => ({
+    effectId: e.id,
+    values: Object.fromEntries(e.params.map((p) => [p.name, p.type === 'list' ? p.values[0] : p.min])),
+  }));
+  const { favourite, errors } = checkFavourite({ name: 'x', recipe: { seed: 1, slots } }, byId);
+  assert.equal(favourite, null);
+  assert.ok(errors.some((e) => e.includes('too many BASS AMP')));
+});
+
+test('imported favourites are cleaned', () => {
+  const raw = structuredClone(fav(42));
+  raw.id = 123;
+  raw.name = '   ';
+  raw.savedAt = 'yesterday';
+  raw.extra = 'dropped';
+  raw.recipe.slots[0].name = 'Wrong name';
+  raw.recipe.slots[0].category = 'REVERB';
+  raw.recipe.slots[0].locked = true;
+  raw.recipe.slots[0].values.EXTRA = 5;
+
+  const { favourite } = checkFavourite(raw, byId, { now: NOW });
+  const expected = fav(42);
+  assert.equal(typeof favourite.id, 'string');
+  assert.notEqual(favourite.id, '123');
+  assert.equal(favourite.name, 'Resepti 42');
+  assert.equal(favourite.savedAt, NOW.toISOString());
+  assert.ok(!('extra' in favourite));
+  assert.deepEqual(favourite.recipe, expected.recipe);
+});
+
+test('imported values stay within effects.json ranges', () => {
+  const list = Array.from({ length: 200 }, (_, i) => fav(i * 104729 + 3));
+  const { favourites } = parseFavouritesFile(exportFavourites(list, NOW), byId);
+  assert.equal(favourites.length, 200);
+  for (const f of favourites) {
+    for (const slot of f.recipe.slots) {
+      for (const p of byId.get(slot.effectId).params) {
+        const v = slot.values[p.name];
+        if (p.type === 'list') assert.ok(p.values.includes(v));
+        else assert.ok(v >= p.min && v <= p.max);
+      }
+    }
+  }
+});
+
+test('checkFavourites counts what it drops', () => {
+  assert.deepEqual(checkFavourites([fav(1), {}, fav(2)], byId), { favourites: [fav(1), fav(2)], skipped: 1 });
+});
+
+test('merge appends new favourites and skips exact duplicates', () => {
+  const existing = [fav(1), fav(2)];
+  const copyOf1 = { ...fav(1), id: 'other', name: 'Same recipe' };
+  const sameIdNewRecipe = fav(3, 'id-1');
+  const fresh = fav(4);
+  let n = 0;
+  const { list, added, duplicates } = mergeFavourites(
+    existing, [copyOf1, sameIdNewRecipe, fresh], { makeId: () => `new-${++n}` }
+  );
+  assert.equal(added, 2);
+  assert.equal(duplicates, 1);
+  assert.deepEqual(list.map((f) => f.id), ['id-1', 'id-2', 'new-1', 'id-4']);
+  assert.equal(list[2].recipe.seed, 3);
+  assert.equal(existing.length, 2, 'the old list is not changed');
 });
