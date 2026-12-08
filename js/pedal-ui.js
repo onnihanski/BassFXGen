@@ -2,7 +2,7 @@
 // Experimental: the Zoom protocol is reverse engineered (see zoom-sysex.js).
 
 import { connectPedal, sendMessages, formatLogLine, midiSupported } from './midi.js';
-import { recipeToMessages, toHex } from './zoom-sysex.js';
+import { recipeToMessages, checkPatchName, toHex } from './zoom-sysex.js';
 
 const MAX_LOG_LINES = 500;
 
@@ -11,6 +11,8 @@ const els = {
   device: document.getElementById('midi-device'),
   confirm: document.getElementById('midi-confirm'),
   send: document.getElementById('midi-send'),
+  name: document.getElementById('midi-name'),
+  level: document.getElementById('midi-level'),
   status: document.getElementById('midi-status'),
   log: document.getElementById('midi-log'),
   copyLog: document.getElementById('midi-copy-log'),
@@ -67,6 +69,27 @@ async function loadMidiMap() {
   return midiMap;
 }
 
+// The name and level fields: { name?, level? } (empty = keep), or { error }.
+function nameAndLevel(pedal) {
+  const result = {};
+  const name = els.name.value;
+  if (name.trim() !== '') {
+    const error = checkPatchName(name, pedal.nameLength);
+    if (error) return { error };
+    result.name = name;
+    result.nameLength = pedal.nameLength;
+  }
+  const levelText = els.level.value.trim();
+  if (levelText !== '') {
+    const level = Number(levelText);
+    if (!Number.isInteger(level) || level < 0 || level > pedal.maxLevel) {
+      return { error: `The patch level must be a whole number from 0 to ${pedal.maxLevel}.` };
+    }
+    result.level = level;
+  }
+  return result;
+}
+
 async function onSend(getRecipe, effectsById) {
   const recipe = getRecipe();
   if (!recipe || !connection?.pedal) return;
@@ -74,11 +97,16 @@ async function onSend(getRecipe, effectsById) {
     els.status.textContent = `Sending is only made for the B2 FOUR so far, not the ${connection.pedal.name}.`;
     return;
   }
+  const extras = nameAndLevel(connection.pedal);
+  if (extras.error) {
+    els.status.textContent = extras.error;
+    return;
+  }
   busy = true;
   updateButtons(getRecipe);
   try {
     const map = await loadMidiMap();
-    const messages = recipeToMessages(recipe, effectsById, map, connection.pedal.deviceId);
+    const messages = recipeToMessages(recipe, effectsById, map, connection.pedal.deviceId, extras);
     log('info', null, `Sending recipe (seed ${recipe.seed}), ${messages.length} messages`);
     const result = await sendMessages(connection, messages, (done, total) => {
       els.status.textContent = `Sending… ${done}/${total}`;

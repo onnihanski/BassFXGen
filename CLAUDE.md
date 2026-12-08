@@ -107,3 +107,5 @@ tests/
 - Ensimmäinen versio (2026-12-08) lähettää reseptin pedaalin valittuun patchiin parametriviesteillä
   (`64 20 00`). AUTO SAVE on oletuksena päällä, joten käyttäjä valitsee ensin patchin, jonka saa ylikirjoittaa.
   Arvaukset (esim. paikkojen järjestys) on merkitty koodiin sanalla GUESS ja issueen #23.
+- Lähetys asettaa myös patchin nimen ja tason, jos käyttäjä antaa ne (päätetty 2026-12-08, #32).
+  Pedaalista luettu patch avautuu muokattavana reseptinä, mutta ei tallennu suosikiksi automaattisesti (#24).

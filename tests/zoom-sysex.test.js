@@ -5,6 +5,7 @@ import { readFileSync } from 'node:fs';
 import {
   IDENTITY_REQUEST, parseIdentityReply, encode7, decode7, paramEdit, parseParamAck,
   editEnable, rawValue, recipeToMessages, pedalSlotFor, toHex,
+  checkPatchName, patchNameMessages, patchLevelMessage,
 } from '../js/zoom-sysex.js';
 import { generateRandom } from '../js/generator.js';
 
@@ -135,4 +136,35 @@ test('a recipe becomes edit enable + effect, knobs and on for each slot', () => 
     assert.equal(first[8], 1);
     assert.equal(decode7(first.slice(9, 14)), Number(midi[recipe.slots[0].effectId].zoomId));
   }
+});
+
+test('patch names: allowed characters and length', () => {
+  assert.equal(checkPatchName("Funk slap_2 !%&'+,-.=", 32), null);
+  assert.equal(checkPatchName('Funk', 16), null);
+  assert.match(checkPatchName('Ääni', 16), /only have/);
+  assert.match(checkPatchName('x'.repeat(17), 16), /at most 16/);
+});
+
+test('patch name is one message per character, padded with spaces', () => {
+  const msgs = patchNameMessages(B2, 'Ab', 4);
+  assert.deepEqual(msgs.map(toHex), [
+    'F0 52 00 6E 64 20 00 5F 00 41 00 00 00 00 F7',
+    'F0 52 00 6E 64 20 00 5F 01 62 00 00 00 00 F7',
+    'F0 52 00 6E 64 20 00 5F 02 20 00 00 00 00 F7',
+    'F0 52 00 6E 64 20 00 5F 03 20 00 00 00 00 F7',
+  ]);
+});
+
+test('patch level message', () => {
+  assert.equal(toHex(patchLevelMessage(B2, 80)), 'F0 52 00 6E 64 20 00 64 00 50 00 00 00 00 F7');
+});
+
+test('name and level are sent only when given, right after edit enable', () => {
+  const recipe = generateRandom(effects, 7);
+  const plain = recipeToMessages(recipe, effectsById, midi, B2);
+  const full = recipeToMessages(recipe, effectsById, midi, B2, { name: 'Test', nameLength: 16, level: 90 });
+  assert.equal(full.length, plain.length + 16 + 1);
+  assert.equal(full[1].bytes[7], 0x5f);
+  assert.equal(full[17].bytes[7], 0x64);
+  assert.equal(full[17].bytes[9], 90);
 });

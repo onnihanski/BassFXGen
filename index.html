@@ -71,6 +71,14 @@
         <input id="midi-confirm" type="checkbox">
         The selected patch on the pedal may be overwritten
       </label>
+      <div class="pedal-fields">
+        <label>Patch name
+          <input id="midi-name" type="text" maxlength="16" autocomplete="off" placeholder="Keep the current name">
+        </label>
+        <label>Patch level
+          <input id="midi-level" type="number" min="0" max="100" step="1" inputmode="numeric" placeholder="Keep">
+        </label>
+      </div>
       <div class="pedal-actions">
         <button type="button" id="midi-send" disabled>Send recipe to pedal</button>
       </div>

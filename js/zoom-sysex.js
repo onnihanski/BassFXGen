@@ -14,9 +14,11 @@ export const IDENTITY_REQUEST = [0xf0, 0x7e, 0x7f, 0x06, 0x01, 0xf7];
 // Pedals we know by their identity reply: family code and model number
 // (both 2 bytes, LSB first). Source: zoom-explorer src/miditools.ts.
 // The device ID is the byte used in Zoom's own messages (F0 52 00 <id> ...).
+// nameLength and maxLevel are GUESSES for the B2 FOUR: zoom-explorer knows a
+// 16-character name for the G2 FOUR, and the patch level range is not documented.
 export const KNOWN_PEDALS = [
-  { name: 'B2 FOUR', family: [0x6e, 0x00], model: [0x21, 0x00], deviceId: 0x6e, maxEffects: 5 },
-  { name: 'G2/G2X FOUR', family: [0x6e, 0x00], model: [0x1c, 0x00], deviceId: 0x6e, maxEffects: 5 },
+  { name: 'B2 FOUR', family: [0x6e, 0x00], model: [0x21, 0x00], deviceId: 0x6e, maxEffects: 5, nameLength: 16, maxLevel: 100 },
+  { name: 'G2/G2X FOUR', family: [0x6e, 0x00], model: [0x1c, 0x00], deviceId: 0x6e, maxEffects: 6, nameLength: 16, maxLevel: 100 },
 ];
 
 const hex2 = (b) => b.toString(16).toUpperCase().padStart(2, '0');
@@ -86,6 +88,36 @@ export function parseParamAck(data) {
   return { slot: d[7], param: d[8], value: decode7(d.slice(9, 14)) };
 }
 
+// --- Patch name and level ---------------------------------------------------
+
+// Characters the pedal allows in a patch name (manual p. 44).
+const NAME_CHARS = /^[!%&'+,\-.=_ A-Za-z0-9]*$/;
+
+// null if the name can be sent, otherwise the reason in words.
+export function checkPatchName(name, maxLength) {
+  if (name.length > maxLength) return `The name can have at most ${maxLength} characters.`;
+  if (!NAME_CHARS.test(name)) {
+    return "The name can only have A–Z, a–z, 0–9, spaces and ! % & ' + , - . = _";
+  }
+  return null;
+}
+
+// One message per character: F0 52 00 <id> 64 20 00 5F <index> <ASCII> 00 00 00 00 F7.
+// This is the same layout as a parameter edit with "slot" 5F, so the pedal
+// should acknowledge it the same way. The name is padded with spaces so no
+// letters of the old name are left at the end (GUESS).
+export const NAME_SLOT = 0x5f;
+export function patchNameMessages(deviceId, name, length) {
+  return [...name.padEnd(length, ' ')].map((ch, i) => paramEdit(deviceId, NAME_SLOT, i, ch.charCodeAt(0)));
+}
+
+// F0 52 00 <id> 64 20 00 64 00 <level> 00 00 00 00 F7
+export const PATCH_SLOT = 0x64;
+export const PATCH_PARAM_LEVEL = 0x00;
+export function patchLevelMessage(deviceId, level) {
+  return paramEdit(deviceId, PATCH_SLOT, PATCH_PARAM_LEVEL, level);
+}
+
 // --- Recipe values to the pedal's raw values ---------------------------------
 
 const normalise = (text) => String(text).replace(/\s+/g, '').toUpperCase();
@@ -146,10 +178,21 @@ export function pedalSlotFor(recipeIndex, recipeLength, firstSlotIsInput = true)
 
 // All messages that put a recipe into the pedal's current patch, in order.
 // effectsById: Map of effects.json effects; midiMap: zoom-b2four-midi.json "effects".
+// options.name / options.level: also set the patch name (padded to
+// options.nameLength) and level; leave them out to keep what the pedal has.
 // Returns [{ bytes, label }], where label says in words what the message does.
 export function recipeToMessages(recipe, effectsById, midiMap, deviceId, options = {}) {
   const firstSlotIsInput = options.firstSlotIsInput ?? true;
   const messages = [{ bytes: editEnable(deviceId), label: 'Parameter edit enable' }];
+  if (options.name !== undefined) {
+    const length = options.nameLength ?? options.name.length;
+    patchNameMessages(deviceId, options.name, length).forEach((bytes, i) => {
+      messages.push({ bytes, label: `Patch name character ${i + 1}` });
+    });
+  }
+  if (options.level !== undefined) {
+    messages.push({ bytes: patchLevelMessage(deviceId, options.level), label: `Patch level = ${options.level}` });
+  }
   recipe.slots.forEach((slot, index) => {
     const effect = effectsById.get(slot.effectId);
     const map = midiMap[slot.effectId];
