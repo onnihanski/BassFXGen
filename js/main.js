@@ -2,7 +2,7 @@
 
 import { generateRandom, generateFromStyle, formatValue, recipeToText, randomValues } from './generator.js';
 import { randomSeed, createRng } from './random.js';
-import { swapEffect, addEffect, removeSlot, moveSlot, canMove, effectChoices } from './chain-edit.js';
+import { swapEffect, addEffect, removeSlot, moveSlot, canMove, swapSlots, effectChoices } from './chain-edit.js';
 import { PEDALS, DEFAULT_PEDAL } from './pedals.js';
 import { lookFor } from './pedal.js';
 import { renderPedal, markRowEnds } from './pedal-view.js';
@@ -82,6 +82,8 @@ let pedalUi = null;          // "Pedal (MIDI)" section, see pedal-ui.js
 let editingChain = false;    // "Edit chain" is on: swap, add, remove and move pedals
 let libraryCategory = '';    // category chip picked in the pedal library ('' = all)
 let draggedEffect = null;    // library pedal being dragged onto the chain
+let draggedSlot = null;      // index of a pedal on the board being dragged onto another slot
+let pressedOn = null;        // where the last press on a board pedal started
 
 // 'style' = mode A (style template), 'random' = mode B (random), 'build' = by hand from the pedal library.
 function currentMode() {
@@ -105,7 +107,76 @@ function renderSlot(slot, index) {
     onChange: (paramName, value) => editValue(index, paramName, value),
   });
   if (editingChain) li.append(renderEditBar(index));
+  makeSlotDraggable(li, index);
   return li;
+}
+
+// --- Dragging pedals between slots on the board ---
+// Drop a pedal on another pedal and they change places; drop it on an empty
+// slot and it moves to the end of the chain. The pedal itself allows any
+// order (manual p. 39), so every swap is allowed.
+
+const GRAB_EXCLUDE = '.knob, button, select, input, .edit-bar';
+
+function makeSlotDraggable(li, index) {
+  li.draggable = true;
+  li.classList.add('grabbable');
+  li.addEventListener('pointerdown', (event) => { pressedOn = event.target; }, true);
+  li.addEventListener('dragstart', (event) => {
+    // Knobs, switches and the edit bar keep their own dragging and clicks.
+    if (pressedOn?.closest?.(GRAB_EXCLUDE)) {
+      event.preventDefault();
+      return;
+    }
+    draggedSlot = index;
+    event.dataTransfer.effectAllowed = 'move';
+    event.dataTransfer.setData('text/plain', currentRecipe.slots[index].name);
+    li.classList.add('dragging');
+    els.slots.classList.add('reordering');
+  });
+  li.addEventListener('dragend', endSlotDrag);
+  addSlotDropTarget(li, index);
+}
+
+function addSlotDropTarget(li, index) {
+  li.addEventListener('dragover', (event) => {
+    if (draggedSlot === null || draggedSlot === index) return;
+    event.preventDefault();
+    event.dataTransfer.dropEffect = 'move';
+    for (const other of els.slots.querySelectorAll('.swap-target')) if (other !== li) other.classList.remove('swap-target');
+    li.classList.add('swap-target');
+  });
+  li.addEventListener('dragleave', (event) => {
+    // relatedTarget is often null while dragging over child elements, so only a
+    // real move out clears the mark (dragover on another slot clears it too).
+    if (event.relatedTarget && !li.contains(event.relatedTarget)) li.classList.remove('swap-target');
+  });
+  li.addEventListener('drop', (event) => {
+    if (draggedSlot === null) return;
+    event.preventDefault();
+    event.stopPropagation();
+    const from = draggedSlot;
+    endSlotDrag();
+    const slots = currentRecipe.slots;
+    if (index < slots.length) {
+      const names = [slots[from].name, slots[index].name];
+      changeChain(swapSlots(slots, from, index), index);
+      els.status.textContent = `${names[0]} and ${names[1]} changed places.`;
+    } else {
+      // An empty slot: to the end of the chain.
+      const moved = [...slots.filter((_, i) => i !== from), slots[from]];
+      changeChain(moved, moved.length - 1);
+      els.status.textContent = `${slots[from].name} moved to slot ${moved.length}.`;
+    }
+  });
+}
+
+function endSlotDrag() {
+  draggedSlot = null;
+  els.slots.classList.remove('reordering');
+  for (const item of els.slots.querySelectorAll('.dragging, .swap-target')) {
+    item.classList.remove('dragging', 'swap-target');
+  }
 }
 
 // --- Editing the chain (issue #38) ---
@@ -158,13 +229,11 @@ function effectSelect(index, label) {
     const values = randomValues(effect, createRng(randomSeed()));
     const slots = index === null
       ? addEffect(currentRecipe.slots, effect, values, pedal)
-      : swapEffect(currentRecipe.slots, index, effect, values, pedal);
+      : swapEffect(currentRecipe.slots, index, effect, values);
     changeChain(slots, slots.findIndex((s) => s.effectId === effect.id && !currentRecipe.slots.includes(s)));
   });
   return pick;
 }
-
-const ORDER_NOTE = 'Effects keep the default chain order, so only effects of the same kind can swap places';
 
 function renderEditBar(index) {
   const slots = currentRecipe.slots;
@@ -173,9 +242,9 @@ function renderEditBar(index) {
   bar.append(
     effectSelect(index, `Effect in slot ${index + 1}`),
     iconButton('left', `Move ${name} earlier in the chain`, () => changeChain(moveSlot(slots, index, -1), index - 1),
-      !canMove(slots, index, -1, effectsById, pedal), ORDER_NOTE),
+      !canMove(slots, index, -1)),
     iconButton('right', `Move ${name} later in the chain`, () => changeChain(moveSlot(slots, index, 1), index + 1),
-      !canMove(slots, index, 1, effectsById, pedal), ORDER_NOTE),
+      !canMove(slots, index, 1)),
     iconButton('remove', `Remove ${name}`, () => changeChain(removeSlot(slots, index), Math.max(0, index - 1)),
       slots.length <= 1 && currentMode() !== 'build', 'A recipe needs at least one effect'),
   );
@@ -255,6 +324,7 @@ function renderEmptySlot(index) {
   li.append(el('span', 'slot-no', String(index + 1)), el('span', 'empty-text', 'Empty slot'));
   // While editing, the first empty slot offers new effects (they go to their place in the order).
   if (editingChain && index === currentRecipe.slots.length) li.append(effectSelect(null, 'Add an effect'));
+  addSlotDropTarget(li, index);
   return li;
 }
 

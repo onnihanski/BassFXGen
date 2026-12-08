@@ -38,7 +38,11 @@ export function isValidValue(param, value) {
 
 // Checks a recipe's slots against the rules. Returns a list of problems; empty = valid.
 // Each slot: { effectId, values: { PARAM_NAME: value } }.
-export function validateChain(slots, effectsById, pedal = DEFAULT_PEDAL) {
+// options.checkOrder (default true): also require the default category order.
+// Generated recipes keep it; on the pedal itself effects "can be reordered as
+// desired" (B2 FOUR manual p. 39, G2 FOUR p. 38), so a chain edited by hand,
+// a favourite or a patch read from the pedal is checked with checkOrder: false.
+export function validateChain(slots, effectsById, pedal = DEFAULT_PEDAL, { checkOrder = true } = {}) {
   const errors = [];
   if (slots.length > pedal.maxEffects) {
     errors.push(`too many effects: ${slots.length} > ${pedal.maxEffects}`);
@@ -65,7 +69,7 @@ export function validateChain(slots, effectsById, pedal = DEFAULT_PEDAL) {
     const rank = categoryRank(effect.category, pedal);
     if (rank === -1) {
       errors.push(`slot ${i + 1}: category ${effect.category} has no place in the order`);
-    } else if (rank < prevRank) {
+    } else if (checkOrder && rank < prevRank) {
       errors.push(`slot ${i + 1}: ${effect.category} is out of order`);
     }
     prevRank = Math.max(prevRank, rank);

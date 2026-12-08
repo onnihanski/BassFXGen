@@ -1011,3 +1011,15 @@ body.app {
 }
 .drop-dock[hidden] { display: none; }
 .drop-dock.drop-over { border-style: solid; background: #2a2216; }
+
+/* Dragging a pedal on the board onto another slot: they change places. */
+.slots .pedal.grabbable:not(.empty) .plate,
+.slots .pedal.grabbable:not(.empty) .pedal-top { cursor: grab; }
+.slots .pedal.dragging { opacity: 0.4; }
+.slots.reordering .pedal:not(.dragging) { transition: transform 0.12s; }
+.slots .pedal.swap-target { transform: translateY(-6px); }
+.slots .pedal.swap-target::after {
+  content: ""; position: absolute; inset: -8px; z-index: 7; pointer-events: none;
+  border: 3px solid var(--accent); border-radius: 14px;
+  box-shadow: 0 0 0 6px rgba(242, 180, 90, 0.18);
+}

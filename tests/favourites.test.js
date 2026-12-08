@@ -150,7 +150,6 @@ test('invalid recipes are skipped, valid ones kept', () => {
     withRecipe((r) => { r.slots[0].effectId = 'NOT_AN_EFFECT'; }),
     withRecipe((r) => { delete r.slots[0].values; }),
     withRecipe((r) => { r.slots[0] = 'slot'; }),
-    withRecipe((r) => { r.slots.reverse(); }),
     withRecipe((r) => {
       const p = firstParam(r);
       r.slots[0].values[p.name] = p.type === 'list' ? 'NOPE' : p.max + 1;
@@ -263,4 +262,12 @@ test('patch name and level are kept with a favourite (#38)', () => {
   const { favourite } = checkFavourite({ ...JSON.parse(JSON.stringify(fav)), recipe: { ...fav.recipe, level: 300 } }, byId, { now: NOW });
   assert.equal(favourite.recipe.patchName, 'Funky');
   assert.equal('level' in favourite.recipe, false);
+});
+
+test('a chain reordered by hand loads (the pedal allows any order)', () => {
+  const reordered = withRecipe((r) => { r.slots.reverse(); });
+  const text = exportFavourites([reordered], NOW);
+  const { favourites, skipped } = parseFavouritesFile(text, byId);
+  assert.equal(skipped, 0);
+  assert.deepEqual(favourites[0].recipe.slots.map((s) => s.effectId), reordered.recipe.slots.map((s) => s.effectId));
 });
