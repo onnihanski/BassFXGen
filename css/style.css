@@ -1023,7 +1023,7 @@ body.app {
   .lib-pedal { zoom: 0.36; }
   /* Amp heads, racks and wide pedals are drawn smaller to fit one column. */
   .lib-item.wide .lib-pedal { zoom: 0.26; }
-  .lib-item.in-chain .lib-pedal { outline-width: 8px; outline-offset: 16px; border-radius: 30px; }
+  .lib-item.in-chain .lib-pedal { outline-width: 8px; outline-offset: 16px; border-radius: 30px; margin-bottom: 18px; }
   .lib-name { display: block; max-width: 100%; font-size: 0.72rem; font-weight: 600; line-height: 1.2; text-align: center; overflow-wrap: anywhere; }
   .lib-add { min-height: 32px; padding: 4px 16px; font-size: 0.8rem; }
   .lib-add-more { display: none; }
