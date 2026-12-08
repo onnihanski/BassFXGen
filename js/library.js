@@ -43,7 +43,7 @@ export function addBlocker(effect, slots, effectsById, pedal, options = {}) {
   }
   // Anything else the rules refuse (kept as a safety net).
   const trial = addEffect(slots, effect, startValues(effect), pedal);
-  const errors = validateChain(trial, effectsById, pedal).filter((e) => !e.includes('invalid value'));
+  const errors = validateChain(trial, effectsById, pedal, { checkOrder: false }).filter((e) => !e.includes('invalid value'));
   return errors.length ? errors[0] : null;
 }
 

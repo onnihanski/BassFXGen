@@ -164,7 +164,8 @@ export function checkFavourite(raw, effectsById, { now = new Date(), pedal = DEF
     errors.push('every slot needs an effectId and values');
     return { favourite: null, errors };
   }
-  errors.push(...validateChain(recipe.slots, effectsById, pedal));
+  // Any order: the chain may have been reordered by hand, or read from the pedal.
+  errors.push(...validateChain(recipe.slots, effectsById, pedal, { checkOrder: false }));
   if (errors.length) return { favourite: null, errors };
 
   const savedAt = new Date(typeof raw.savedAt === 'string' ? raw.savedAt : NaN);

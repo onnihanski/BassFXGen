@@ -41,6 +41,8 @@ test('two amps are rejected', () => {
 test('wrong order is rejected', () => {
   const chain = ['room-reverb', 'dynamic-compressor'].map(slot);
   assert.ok(validateChain(chain, byId).some((e) => e.includes('out of order')));
+  // A chain reordered by hand: order is not checked, everything else still is.
+  assert.ok(!validateChain(chain, byId, undefined, { checkOrder: false }).some((e) => e.includes('out of order')));
 });
 
 test('out-of-range and wrong-step values are rejected', () => {

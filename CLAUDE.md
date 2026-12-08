@@ -67,6 +67,8 @@ tests/
   DYNAMICS → PITCH SHIFT → SYNTH → FILTER → PEDAL → SFX → DRIVE → PREAMP → BASS AMP
   → MODULATION → DELAY → REVERB.
   Sääntö saa poiketa tästä vain, jos tyylipohja sanoo niin.
+  Käsin muokattaessa järjestys on vapaa (pedaalissa efektit voi järjestää haluamallaan tavalla,
+  B2 manuaali s. 39, G2 s. 38): validateChain(..., { checkOrder: false }) suosikeille ja käsin muokatulle ketjulle (#50).
 - PEDAL-efektit jätetään resepteistä pois oletuksena, koska ne tarvitsevat
   ilmaisinpedaalin (ZOOM FP02M, manuaali s. 56). Generaattorin valinta `includePedal`.
 - Jos käyttäjä ilmoittaa, ettei pedaali hyväksynyt yhdistelmää, lisää siitä sääntö `rules.js`:ään.
