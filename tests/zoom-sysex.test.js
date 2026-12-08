@@ -1,0 +1,138 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+
+import {
+  IDENTITY_REQUEST, parseIdentityReply, encode7, decode7, paramEdit, parseParamAck,
+  editEnable, rawValue, recipeToMessages, pedalSlotFor, toHex,
+} from '../js/zoom-sysex.js';
+import { generateRandom } from '../js/generator.js';
+
+const effects = JSON.parse(readFileSync(new URL('../data/effects.json', import.meta.url))).effects;
+const midi = JSON.parse(readFileSync(new URL('../data/zoom-b2four-midi.json', import.meta.url))).effects;
+const effectsById = new Map(effects.map((e) => [e.id, e]));
+
+const B2 = 0x6e;
+
+test('identity request is the universal one', () => {
+  assert.equal(toHex(IDENTITY_REQUEST), 'F0 7E 7F 06 01 F7');
+});
+
+test('identity reply of a B2 FOUR is recognised', () => {
+  // Same layout as the MS-50G+ example in zoom-explorer, with the B2 FOUR model 21 00.
+  const reply = [0xf0, 0x7e, 0x00, 0x06, 0x02, 0x52, 0x6e, 0x00, 0x21, 0x00, 0x31, 0x2e, 0x31, 0x30, 0xf7];
+  const id = parseIdentityReply(reply);
+  assert.equal(id.pedal.name, 'B2 FOUR');
+  assert.equal(id.version, '1.10');
+});
+
+test('unknown devices and other messages are not taken for a pedal', () => {
+  const other = [0xf0, 0x7e, 0x00, 0x06, 0x02, 0x41, 0x6e, 0x00, 0x21, 0x00, 0x31, 0x2e, 0x30, 0x30, 0xf7];
+  assert.equal(parseIdentityReply(other).pedal, null);
+  assert.equal(parseIdentityReply([0xf0, 0x52, 0x00, 0x6e, 0x00, 0x00, 0xf7]), null);
+});
+
+test('encode7 and decode7 round trip, all bytes below 0x80', () => {
+  for (const v of [0, 1, 127, 128, 16383, 0x0a000010, 0x0c000060]) {
+    const bytes = encode7(v);
+    assert.equal(bytes.length, 5);
+    assert.ok(bytes.every((b) => b < 0x80));
+    assert.equal(decode7(bytes), v);
+  }
+  assert.throws(() => encode7(-1));
+  assert.throws(() => encode7(1.5));
+});
+
+test('parameter edit message has the documented layout', () => {
+  // zoom-explorer README: F0 52 00 6E 64 20 00 <slot> <param> <LSB> <MSB> 00 00 00 F7
+  assert.equal(toHex(paramEdit(B2, 2, 3, 200)), 'F0 52 00 6E 64 20 00 02 03 48 01 00 00 00 F7');
+  assert.equal(toHex(editEnable(B2)), 'F0 52 00 6E 50 F7');
+});
+
+test('acknowledgement is parsed', () => {
+  const ack = [0xf0, 0x52, 0x00, 0x6e, 0x64, 0x20, 0x01, 0x02, 0x03, 0x48, 0x01, 0x00, 0x00, 0x00, 0xf7];
+  assert.deepEqual(parseParamAck(ack), { slot: 2, param: 3, value: 200 });
+  assert.equal(parseParamAck(paramEdit(B2, 2, 3, 200)), null); // our own request is not an ack
+});
+
+test('every effect in effects.json has MIDI data with one entry per parameter', () => {
+  for (const effect of effects) {
+    const map = midi[effect.id];
+    assert.ok(map, `${effect.id} has no MIDI data`);
+    assert.match(map.zoomId, /^0x[0-9A-F]{8}$/);
+    assert.deepEqual(map.params.map((p) => p.name), effect.params.map((p) => p.name), effect.id);
+  }
+});
+
+test('Zoom effect IDs are unique', () => {
+  const ids = Object.values(midi).map((m) => m.zoomId);
+  assert.equal(new Set(ids).size, ids.length);
+});
+
+// Every value effects.json allows, for a parameter.
+function allValues(param) {
+  if (param.type === 'list') return param.values;
+  const factor = 10 ** (param.decimals ?? 0);
+  const steps = Math.round((param.max - param.min) * factor);
+  return Array.from({ length: steps + 1 }, (_, i) => Math.round(param.min * factor + i) / factor);
+}
+
+test('every allowed value maps to a raw value inside the pedal range, in order', () => {
+  for (const effect of effects) {
+    effect.params.forEach((param, i) => {
+      const spec = midi[effect.id].params[i];
+      const raws = allValues(param).map((v) => rawValue(param, spec, v));
+      for (const raw of raws) {
+        assert.ok(Number.isInteger(raw) && raw >= 0, `${effect.id} ${param.name}: raw ${raw}`);
+        if (spec.values) assert.ok(raw < spec.values.length, `${effect.id} ${param.name}: raw ${raw}`);
+      }
+      // Numeric ranges never go backwards (rounding may repeat a raw value).
+      if (param.type === 'range') {
+        for (let j = 1; j < raws.length; j++) {
+          assert.ok(raws[j] >= raws[j - 1], `${effect.id} ${param.name} not in order at ${j}`);
+        }
+      }
+    });
+  }
+});
+
+test('raw values for known cases', () => {
+  const p = (id, name) => {
+    const effect = effectsById.get(id);
+    const i = effect.params.findIndex((x) => x.name === name);
+    return [effect.params[i], midi[id].params[i]];
+  };
+  assert.equal(rawValue(...p('dynamic-compressor', 'ATTACK'), 'FAST'), 1);
+  assert.equal(rawValue(...p('dynamic-compressor', 'TONE'), 37), 37);
+  // GEQ: the pedal steps 0.5 dB, so 1.2 rounds to 1.0 = raw 26 from -12.0
+  assert.equal(rawValue(...p('bass-graphic-eq', '50Hz'), 1.2), 26);
+  // Delay: 1–600 ms in 1 ms steps, then 10 ms steps
+  assert.equal(rawValue(...p('delay', 'TIME'), 600), 599);
+  assert.equal(rawValue(...p('delay', 'TIME'), 610), 600);
+  assert.equal(rawValue(...p('delay', 'TIME'), 612), 600);
+  assert.equal(rawValue(...p('dual-compressor', 'FREQ'), '1.0 kHz'), rawValue(...p('dual-compressor', 'FREQ'), '1.0kHz'));
+});
+
+test('slot order guess and its reverse', () => {
+  assert.deepEqual([0, 1, 2].map((i) => pedalSlotFor(i, 3)), [0, 1, 2]);
+  assert.deepEqual([0, 1, 2].map((i) => pedalSlotFor(i, 3, false)), [2, 1, 0]);
+});
+
+test('a recipe becomes edit enable + effect, knobs and on for each slot', () => {
+  for (let seed = 1; seed <= 200; seed++) {
+    const recipe = generateRandom(effects, seed, { includePedal: true });
+    const messages = recipeToMessages(recipe, effectsById, midi, B2);
+    const knobs = recipe.slots.reduce((n, s) => n + effectsById.get(s.effectId).params.length, 0);
+    assert.equal(messages.length, 1 + recipe.slots.length * 2 + knobs);
+    assert.deepEqual(messages[0].bytes, editEnable(B2));
+    for (const { bytes } of messages) {
+      assert.equal(bytes[0], 0xf0);
+      assert.equal(bytes.at(-1), 0xf7);
+      assert.ok(bytes.slice(1, -1).every((b) => b >= 0 && b < 0x80), `seed ${seed}: data byte >= 0x80`);
+    }
+    // The first slot's first message sets the effect ID.
+    const first = messages[1].bytes;
+    assert.equal(first[8], 1);
+    assert.equal(decode7(first.slice(9, 14)), Number(midi[recipe.slots[0].effectId].zoomId));
+  }
+});
