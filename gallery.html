@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pedal gallery</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/gallery.js"></script>
+</head>
+<body class="gallery-page">
+  <header class="site-header">
+    <h1>Pedal gallery</h1>
+    <p class="lead">Every effect, drawn the way the tone generator shows it. Knob settings are sample values. <a href="index.html">Back to the generator</a></p>
+  </header>
+  <main>
+    <div class="gallery-filters">
+      <label>Pedal
+        <select id="gallery-pedal">
+          <option value="all">B2 Four and G2 Four</option>
+          <option value="b2four">B2 Four (bass)</option>
+          <option value="g2four">G2 Four (guitar)</option>
+        </select>
+      </label>
+      <label>Category
+        <select id="gallery-category"><option value="">All categories</option></select>
+      </label>
+      <span id="gallery-count" class="seed-tag"></span>
+    </div>
+    <div id="gallery"></div>
+    <p id="gallery-status" class="status" role="status"></p>
+  </main>
+</body>
+</html>

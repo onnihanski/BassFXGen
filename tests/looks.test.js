@@ -36,6 +36,10 @@ test('every look uses a known shape, knob and font, and valid colours', () => {
     assert.ok(lookData.fonts.includes(l.font), `${id} font ${l.font}`);
     assert.ok(lookData.finishes.includes(l.finish), `${id} finish ${l.finish}`);
     assert.ok(lookData.decals.includes(l.decal), `${id} decal ${l.decal}`);
+    if (l.art) {
+      assert.ok(lookData.arts.includes(l.art), `${id} art ${l.art}`);
+      assert.match(l.accent, HEX, `${id} accent`);
+    }
     assert.match(l.ink, HEX, `${id} ink`);
     assert.equal(typeof l.body, 'string', `${id} body`);
     assert.ok(!/[;{}<>]|url\(/i.test(l.body), `${id} body must be a plain CSS background`);

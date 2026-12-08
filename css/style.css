@@ -141,11 +141,12 @@ button.small.danger { border-color: var(--accent); color: var(--accent); font-we
   display: flex;
   flex-wrap: wrap;
   align-items: flex-end;
-  gap: 30px 20px;
+  gap: 30px 22px;
   /* An aluminium pedalboard: slats with dark gaps, a lip at the front. */
   background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.05), transparent 30%),
-    repeating-linear-gradient(180deg, #3a3e42 0 3px, #2c3034 3px 52px, #121416 52px 60px);
+    radial-gradient(ellipse 70% 55% at 35% 0%, rgba(255, 240, 210, 0.12), transparent 70%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.05), transparent 30%, rgba(0, 0, 0, 0.25)),
+    repeating-linear-gradient(180deg, #474c51 0 2px, #2f3337 2px 50px, #191b1e 50px 52px, #0c0d0f 52px 60px);
   border-radius: 14px;
   border-bottom: 14px solid #1a1c1f;
   box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.08), 0 10px 24px rgba(0, 0, 0, 0.4);
@@ -162,7 +163,16 @@ button.small.danger { border-color: var(--accent); color: var(--accent); font-we
   max-width: 100%;
   display: flex;
   border-radius: 14px;
-  box-shadow: 0 7px 0 rgba(0, 0, 0, 0.55), 0 16px 20px rgba(0, 0, 0, 0.45);
+  --side: color-mix(in srgb, var(--base, #444) 55%, #000);
+  --side-dark: color-mix(in srgb, var(--base, #444) 30%, #000);
+  /* The enclosure's front wall (a few px of solid metal), then its shadow on
+     the board: a tight contact shadow and a long soft one to the lower right. */
+  box-shadow:
+    0 1px 0 var(--side), 0 2px 0 var(--side), 0 3px 0 var(--side), 0 4px 0 var(--side),
+    0 5px 0 var(--side), 0 6px 0 var(--side), 0 7px 0 var(--side-dark), 0 8px 0 var(--side-dark),
+    0 10px 3px rgba(0, 0, 0, 0.6),
+    8px 22px 22px rgba(0, 0, 0, 0.55),
+    16px 40px 50px rgba(0, 0, 0, 0.3);
 }
 .pedal.locked { outline: 3px solid var(--led-on); outline-offset: 6px; }
 
@@ -184,26 +194,38 @@ button.small.danger { border-color: var(--accent); color: var(--accent); font-we
     inset -2px -3px 2px rgba(0, 0, 0, 0.4),
     inset 0 0 0 1px rgba(0, 0, 0, 0.25);
 }
-.face > * { position: relative; z-index: 1; }
+.face > * { position: relative; z-index: 2; }
 
-/* Surface finish laid over the body colour. */
+/* Surface finish laid over the body colour and artwork. */
 .face::before {
   content: "";
   position: absolute;
   inset: 0;
   border-radius: inherit;
   pointer-events: none;
-  z-index: 0;
+  z-index: 1;
 }
-.pedal[data-finish="gloss"] .face::before { background: linear-gradient(155deg, rgba(255, 255, 255, 0.3) 0 14%, rgba(255, 255, 255, 0.06) 34%, transparent 50%, rgba(0, 0, 0, 0.12)); }
+/* A soft reflection of the room light across the top of every enclosure. */
+.face::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 3;
+  background: linear-gradient(170deg, rgba(255, 255, 255, 0.16) 0 8%, transparent 26%);
+  mix-blend-mode: screen;
+}
+.pedal[data-finish="gloss"] .face::before { background: linear-gradient(118deg, transparent 0 18%, rgba(255, 255, 255, 0.28) 19% 24%, transparent 25% 30%, rgba(255, 255, 255, 0.12) 31% 33%, transparent 34%), linear-gradient(155deg, rgba(255, 255, 255, 0.22) 0 10%, transparent 45%, rgba(0, 0, 0, 0.18)); }
 .pedal[data-finish="matte"] .face::before { background: linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(0, 0, 0, 0.14)); }
 .pedal[data-finish="hammer"] .face::before {
-  /* Hammertone: overlapping dimples of uneven size. */
+  /* Hammertone: soft dimples of uneven size, lit from the top left. */
   background:
-    radial-gradient(circle at 35% 35%, rgba(255, 255, 255, 0.13) 0 1.5px, transparent 3.5px) 0 0 / 7px 8px,
-    radial-gradient(circle at 60% 60%, rgba(0, 0, 0, 0.16) 0 2.5px, transparent 4.5px) 3px 2px / 13px 11px,
-    radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.08) 0 3px, transparent 6px) 6px 5px / 17px 19px,
-    linear-gradient(160deg, rgba(255, 255, 255, 0.16), transparent 45%);
+    radial-gradient(circle at 40% 40%, rgba(255, 255, 255, 0.09), transparent 3px) 0 0 / 7px 8px,
+    radial-gradient(circle at 60% 60%, rgba(0, 0, 0, 0.13), transparent 4px) 3px 2px / 11px 13px,
+    radial-gradient(circle at 45% 45%, rgba(255, 255, 255, 0.07), transparent 6px) 6px 5px / 17px 19px,
+    radial-gradient(circle at 55% 55%, rgba(0, 0, 0, 0.1), transparent 7px) 9px 3px / 23px 21px,
+    linear-gradient(160deg, rgba(255, 255, 255, 0.18), transparent 45%, rgba(0, 0, 0, 0.12));
 }
 .pedal[data-finish="sparkle"] .face::before {
   background:
@@ -234,6 +256,46 @@ button.small.danger { border-color: var(--accent); color: var(--accent); font-we
     linear-gradient(180deg, rgba(255, 255, 255, 0.07), rgba(0, 0, 0, 0.12));
 }
 
+/* --- Artwork printed on the body, in the effect's accent colour --- */
+.art { position: absolute; inset: 0; z-index: 0; border-radius: inherit; overflow: hidden; pointer-events: none; --a: var(--accent-art, #ffffff); }
+.pedal:not([data-art]) .art { display: none; }
+.pedal[data-art="sunburst"] .art { background: repeating-conic-gradient(from 0deg at 50% 32%, var(--a) 0 7deg, transparent 7deg 15deg); opacity: 0.22; -webkit-mask: radial-gradient(circle at 50% 32%, #000 10%, transparent 75%); mask: radial-gradient(circle at 50% 32%, #000 10%, transparent 75%); }
+.pedal[data-art="racing"] .art { background: linear-gradient(90deg, transparent 36%, var(--a) 36% 44%, transparent 44% 56%, var(--a) 56% 64%, transparent 64%); opacity: 0.3; }
+.pedal[data-art="pinstripe"] .art { background: repeating-linear-gradient(90deg, var(--a) 0 1px, transparent 1px 11px); opacity: 0.18; }
+.pedal[data-art="checker"] .art { background: conic-gradient(var(--a) 25%, transparent 0 50%, var(--a) 0 75%, transparent 0) 0 100% / 18px 18px; opacity: 0.35; -webkit-mask: linear-gradient(transparent 62%, #000 64%); mask: linear-gradient(transparent 62%, #000 64%); }
+.pedal[data-art="rings"] .art { background: repeating-radial-gradient(circle at 50% 36%, var(--a) 0 2px, transparent 2px 13px); opacity: 0.2; -webkit-mask: radial-gradient(circle at 50% 36%, #000 30%, transparent 80%); mask: radial-gradient(circle at 50% 36%, #000 30%, transparent 80%); }
+.pedal[data-art="waves"] .art { background: repeating-radial-gradient(ellipse 140% 70% at 50% 115%, transparent 0 12px, var(--a) 12px 15px); opacity: 0.22; }
+.pedal[data-art="halftone"] .art { background: radial-gradient(circle, var(--a) 0 2.6px, transparent 3px) 0 0 / 9px 9px; opacity: 0.32; -webkit-mask: linear-gradient(160deg, #000, transparent 70%); mask: linear-gradient(160deg, #000, transparent 70%); }
+.pedal[data-art="diagonal"] .art { background: linear-gradient(125deg, transparent 52%, var(--a) 52% 60%, transparent 60% 64%, var(--a) 64% 66%, transparent 66%); opacity: 0.35; }
+.pedal[data-art="swirl"] .art { background: repeating-conic-gradient(from 0deg at 50% 40%, var(--a) 0 10deg, transparent 10deg 30deg), repeating-radial-gradient(circle at 50% 40%, transparent 0 9px, var(--a) 9px 11px); opacity: 0.18; -webkit-mask: radial-gradient(circle at 50% 40%, #000 20%, transparent 78%); mask: radial-gradient(circle at 50% 40%, #000 20%, transparent 78%); }
+.pedal[data-art="flames"] .art::before,
+.pedal[data-art="flames"] .art::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 48%;
+  background: linear-gradient(0deg, var(--a) 10%, #ff9f1c 55%, #ffd23f);
+  clip-path: polygon(0 100%, 0 62%, 7% 80%, 12% 40%, 19% 72%, 25% 22%, 33% 66%, 40% 38%, 47% 78%, 55% 12%, 62% 64%, 69% 34%, 77% 76%, 84% 30%, 91% 70%, 96% 48%, 100% 66%, 100% 100%);
+  opacity: 0.55;
+}
+.pedal[data-art="flames"] .art::after {
+  height: 30%;
+  background: linear-gradient(0deg, #ffd23f, #fff3b0);
+  clip-path: polygon(0 100%, 0 70%, 9% 85%, 16% 45%, 24% 80%, 31% 30%, 39% 75%, 48% 40%, 56% 82%, 64% 25%, 72% 70%, 80% 45%, 88% 85%, 95% 55%, 100% 75%, 100% 100%);
+  opacity: 0.45;
+}
+.pedal[data-art="bolt"] .art::before { content: ""; position: absolute; inset: 8% 10%; background: var(--a); opacity: 0.22; clip-path: polygon(58% 0, 20% 52%, 46% 52%, 30% 100%, 80% 40%, 53% 40%, 72% 0); }
+.pedal[data-art="star"] .art::before { content: ""; position: absolute; left: 50%; top: 30%; width: 190px; height: 190px; margin: -95px 0 0 -95px; background: var(--a); opacity: 0.2; clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%); }
+.pedal[data-art="synthwave"] .art {
+  background:
+    repeating-linear-gradient(180deg, transparent 0 9px, var(--a) 9px 10px) 0 100% / 100% 34% no-repeat,
+    repeating-linear-gradient(90deg, transparent 0 22px, var(--a) 22px 23px) 0 100% / 100% 34% no-repeat,
+    repeating-linear-gradient(180deg, var(--a) 0 5px, transparent 5px 8px) 50% 4% / 36% 9% no-repeat;
+  opacity: 0.3;
+}
+
 /* Hardware: jacks on the sides (signal goes in on the right), power socket on top, screws. */
 .jack {
   position: absolute;
@@ -244,8 +306,8 @@ button.small.danger { border-color: var(--accent); color: var(--accent); font-we
   background: linear-gradient(90deg, #0d0d0d, #4a4a4a 45%, #1a1a1a);
   box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.5);
 }
-.jack-in { right: -10px; }
-.jack-out { left: -10px; }
+.jack-in { left: -10px; }
+.jack-out { right: -10px; }
 .dc {
   position: absolute;
   top: -8px;
@@ -265,6 +327,35 @@ button.small.danger { border-color: var(--accent); color: var(--accent); font-we
   background: var(--screw) top left / 10px 10px no-repeat, var(--screw) top right / 10px 10px no-repeat,
     var(--screw) bottom left / 10px 10px no-repeat, var(--screw) bottom right / 10px 10px no-repeat;
 }
+/* Patch cable: leaves the out jack, loops down and into the next pedal's in jack. */
+.cable {
+  position: absolute;
+  top: 72px;
+  right: -30px;
+  width: 40px;
+  height: 46px;
+  border: 6px solid #141517;
+  border-top: none;
+  border-radius: 0 0 22px 22px;
+  z-index: 3;
+  box-shadow: 0 6px 6px rgba(0, 0, 0, 0.45), inset 0 -2px 0 rgba(255, 255, 255, 0.12);
+}
+.cable::before,
+.cable::after {
+  content: "";
+  position: absolute;
+  top: -10px;
+  width: 12px;
+  height: 16px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #7d848a, #f4f6f7 45%, #8d949a);
+}
+.cable::before { left: -9px; }
+.cable::after { right: -9px; }
+.pedal.row-end .cable,
+.pedal.empty .cable,
+.gallery-page .cable { display: none; }
+
 .pedal[data-shape="round"] .screws,
 .pedal[data-shape="head"] .screws,
 .pedal[data-shape="head"] .jack,
@@ -282,7 +373,7 @@ button.small.danger { border-color: var(--accent); color: var(--accent); font-we
 }
 .pedal.locked .led {
   background: radial-gradient(circle at 40% 35%, #fff2ee 0 2px, var(--led-on) 5px);
-  box-shadow: 0 0 0 3px #c4c9cd, 0 0 0 4px rgba(0, 0, 0, 0.5), 0 0 14px 3px var(--led-on);
+  box-shadow: 0 0 0 3px #c4c9cd, 0 0 0 4px rgba(0, 0, 0, 0.5), 0 0 14px 4px var(--led-on), 0 0 40px 10px rgba(255, 59, 36, 0.35);
 }
 
 /* --- Controls --- */
@@ -319,41 +410,43 @@ button.small.danger { border-color: var(--accent); color: var(--accent); font-we
   mask-composite: intersect;
   opacity: 0.8;
 }
-/* Light falls from the top left whichever way the knob turns. */
-.dial::after {
-  content: "";
-  position: absolute;
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
-  background: radial-gradient(circle at 35% 28%, rgba(255, 255, 255, 0.45), rgba(255, 255, 255, 0.08) 35%, transparent 60%);
-  pointer-events: none;
-}
 .knob-cap {
   --center: #1e1e1e;
   --knurl-a: #0c0c0c;
   --knurl-b: #3d3d3d;
+  --skirt: #050505;
   position: relative;
   width: 34px;
   height: 34px;
   border-radius: 50%;
-  display: flex;
-  justify-content: center;
-  transform: rotate(var(--angle));
   background:
     radial-gradient(circle, var(--center) 0 58%, rgba(0, 0, 0, 0.35) 60%, transparent 63%),
     repeating-conic-gradient(var(--knurl-a) 0 5deg, var(--knurl-b) 5deg 10deg);
-  box-shadow: 0 3px 3px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(0, 0, 0, 0.4);
+  /* The knob is a short cylinder: its side, then its shadow on the enclosure. */
+  box-shadow:
+    0 1px 0 var(--skirt), 0 2px 0 var(--skirt), 0 3px 0 var(--skirt), 0 4px 0 var(--skirt),
+    0 5px 2px rgba(0, 0, 0, 0.5), 4px 9px 9px rgba(0, 0, 0, 0.45);
+  transform: translateY(-3px);
 }
-.knob-pointer { width: 3px; height: 42%; margin-top: 1px; border-radius: 2px; background: var(--pointer); }
+/* Light falls on the cap from the top left, whichever way the knob is turned. */
+.knob-cap::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 26%, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.1) 32%, transparent 58%);
+  pointer-events: none;
+}
+.knob-turn { position: absolute; inset: 0; display: flex; justify-content: center; transform: rotate(var(--angle)); }
+.knob-pointer { width: 3px; height: 42%; margin-top: 1px; border-radius: 2px; background: var(--pointer); box-shadow: 0 0 1px rgba(0, 0, 0, 0.4); }
 
-.pedal[data-knob="cream"] .knob-cap { --center: #efe6cf; --knurl-a: #c9bc9b; --knurl-b: #f7f0dd; --pointer: #1c1f1d; }
-.pedal[data-knob="chrome"] .knob-cap { --center: #d9dde0; --knurl-a: #7c8388; --knurl-b: #f4f6f7; --pointer: #1c1f1d; }
+.pedal[data-knob="cream"] .knob-cap { --center: #efe6cf; --knurl-a: #c9bc9b; --knurl-b: #f7f0dd; --skirt: #8f8160; --pointer: #1c1f1d; }
+.pedal[data-knob="chrome"] .knob-cap { --center: #d9dde0; --knurl-a: #7c8388; --knurl-b: #f4f6f7; --skirt: #4d5459; --pointer: #1c1f1d; }
 .pedal[data-knob="chrome"] .knob-cap { background: radial-gradient(circle, transparent 0 58%, rgba(0, 0, 0, 0.35) 60%, transparent 63%), conic-gradient(from 30deg, #f4f6f7, #8d9499, #eef1f2, #7c8388, #f4f6f7) center / 62% 62% no-repeat, repeating-conic-gradient(#7c8388 0 5deg, #f4f6f7 5deg 10deg); }
-.pedal[data-knob="red"] .knob-cap { --center: #c3271a; --knurl-a: #7d1208; --knurl-b: #e4553f; }
-.pedal[data-knob="white"] .knob-cap { --center: #f6f6f4; --knurl-a: #bdbdbd; --knurl-b: #ffffff; --pointer: #1c1f1d; }
-.pedal[data-knob="gold"] .knob-cap { --center: #e2bd52; --knurl-a: #9c7414; --knurl-b: #fff1b8; --pointer: #2a1a00; }
-.pedal[data-knob="amber"] .knob-cap { --center: #1a1408; --knurl-a: #3a2a10; --knurl-b: #7a5a20; --pointer: #ffb347; box-shadow: 0 3px 3px rgba(0, 0, 0, 0.55), 0 0 0 2px #ffb347; }
+.pedal[data-knob="red"] .knob-cap { --center: #c3271a; --knurl-a: #7d1208; --knurl-b: #e4553f; --skirt: #5a0c05; }
+.pedal[data-knob="white"] .knob-cap { --center: #f6f6f4; --knurl-a: #bdbdbd; --knurl-b: #ffffff; --skirt: #8a8a8a; --pointer: #1c1f1d; }
+.pedal[data-knob="gold"] .knob-cap { --center: #e2bd52; --knurl-a: #9c7414; --knurl-b: #fff1b8; --skirt: #6e500c; --pointer: #2a1a00; }
+.pedal[data-knob="amber"] .knob-cap { --center: #1a1408; --knurl-a: #3a2a10; --knurl-b: #7a5a20; --skirt: #000000; --pointer: #ffb347; outline: 2px solid #ffb347; outline-offset: -1px; }
 
 .pedal[data-shape="wide"] .dial,
 .pedal[data-shape="rack"] .dial,
@@ -366,18 +459,24 @@ button.small.danger { border-color: var(--accent); color: var(--accent); font-we
   height: 40px;
   border-radius: 50% 50% 45% 45% / 30% 30% 70% 70%;
   background: linear-gradient(90deg, #050505, #3a3a3a 45%, #0a0a0a);
+  transform: rotate(var(--angle));
+  box-shadow: 0 3px 0 #000, 4px 7px 8px rgba(0, 0, 0, 0.5);
 }
+.pedal .selector .knob-turn { transform: none; }
 .pedal .selector .knob-pointer { height: 60%; background: #f5f1e8; }
 
 /* Two or three choices: a bat-lever toggle switch. */
 .toggle .dial::before { display: none; }
 .toggle .dial::after { display: none; }
+.pedal .toggle .knob-turn, .pedal .fader .knob-turn { transform: none; }
+.toggle .knob-cap::after, .fader .knob-cap::after { display: none; }
 .pedal .toggle .knob-cap {
   width: 20px;
   height: 20px;
   margin-top: 18px;
   transform: none;
   background: radial-gradient(circle, #2a2a2a 0 3px, #eef1f2 4px, #9aa1a6 7px, #5d646a 10px);
+  box-shadow: 0 2px 0 #3b4146, 3px 5px 6px rgba(0, 0, 0, 0.5);
 }
 .toggle .knob-pointer {
   position: absolute;
@@ -390,7 +489,7 @@ button.small.danger { border-color: var(--accent); color: var(--accent); font-we
   transform: rotate(var(--tilt));
   border-radius: 3px 3px 1px 1px;
   background: linear-gradient(90deg, #7d848a, #f8f9fa 50%, #7d848a);
-  box-shadow: 1px 2px 2px rgba(0, 0, 0, 0.45);
+  box-shadow: 5px 6px 4px rgba(0, 0, 0, 0.4);
 }
 
 /* EQ faders: a slot with a cap at the value's height. */
@@ -408,6 +507,7 @@ button.small.danger { border-color: var(--accent); color: var(--accent); font-we
   height: 66px;
   border-radius: 3px;
   transform: none;
+  --skirt: transparent;
   background: #0b0b0b;
   box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.8), 0 1px 0 rgba(255, 255, 255, 0.2);
 }
@@ -447,7 +547,7 @@ button.small.danger { border-color: var(--accent); color: var(--accent); font-we
 .pedal[data-decal="script"] .plate { background: transparent; color: var(--ink); border-radius: 0; border-bottom: 2px solid currentColor; box-shadow: none; padding-inline: 0; }
 .pedal[data-decal="script"] .slot-name { font-size: 1.2rem; }
 
-.slot-name { font-size: 1.05rem; line-height: 1.15; overflow-wrap: break-word; }
+.slot-name { font-size: 1.05rem; line-height: 1.15; overflow-wrap: break-word; text-shadow: 0 1px 0 rgba(0, 0, 0, 0.25); }
 .slot-category { font-size: 0.72rem; opacity: 0.9; letter-spacing: 0.06em; }
 
 /* Lettering styles, from system fonts (no downloads). */
@@ -484,10 +584,15 @@ button.small.danger { border-color: var(--accent); color: var(--accent); font-we
   border-radius: 50%;
   background: radial-gradient(circle at 38% 32%, #ffffff 0 7%, #dfe3e6 22%, #9aa1a6 58%, #5d646a 100%);
   /* Hex nut and washer around the switch dome. */
-  box-shadow: 0 0 0 5px #b4babf, 0 0 0 6px #6e757b, 0 0 0 9px rgba(0, 0, 0, 0.22), 0 4px 6px 6px rgba(0, 0, 0, 0.3);
-  transition: transform 80ms;
+  box-shadow:
+    0 2px 0 #7d848a, 0 4px 0 #5d646a,
+    0 0 0 5px #b4babf, 0 2px 0 5px #8d949a, 0 4px 0 5px #5d646a, 0 0 0 9px rgba(0, 0, 0, 0.22),
+    6px 12px 12px 4px rgba(0, 0, 0, 0.45);
+  transform: translateY(-4px);
+  transition: transform 80ms, box-shadow 80ms;
 }
-.lock:active .stomp { transform: translateY(1px) scale(0.96); }
+.stomp.still { order: 5; align-self: center; margin: 10px 0 8px; }
+.lock:active .stomp { transform: translateY(-1px); box-shadow: 0 1px 0 #5d646a, 0 0 0 5px #b4babf, 0 1px 0 5px #5d646a, 3px 6px 8px 3px rgba(0, 0, 0, 0.45); }
 .lock-text {
   margin-top: 4px;
   padding: 1px 10px;
@@ -650,3 +755,10 @@ button.small.danger { border-color: var(--accent); color: var(--accent); font-we
 .addon-list { display: flex; flex-wrap: wrap; gap: 6px 20px; }
 .pedal-select { display: flex; align-items: center; gap: 8px; margin: 0 0 16px; color: var(--muted); }
 .pedal-select select { color: var(--text); }
+
+/* --- Gallery page --- */
+.gallery-filters { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px 20px; margin-bottom: 24px; }
+.gallery-filters label { display: flex; flex-direction: column; gap: 4px; color: var(--muted); font-size: 0.9rem; }
+.gallery-group { margin-bottom: 36px; }
+.gallery-group h2 { margin-bottom: 14px; }
+.lead a { color: var(--text); }

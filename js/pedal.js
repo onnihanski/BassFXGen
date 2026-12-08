@@ -36,6 +36,13 @@ export function plateInk(plateHex) {
   return contrastRatio('#ffffff', plateHex) >= contrastRatio('#111111', plateHex) ? '#ffffff' : '#111111';
 }
 
+// The main colour of a body: the first #rrggbb in its CSS background.
+// Used for the enclosure's side walls.
+export function baseColour(body) {
+  const m = /#[0-9a-f]{6}/i.exec(body);
+  return m ? m[0] : '#444444';
+}
+
 // WCAG contrast ratio between two #rrggbb colours.
 export function contrastRatio(hexA, hexB) {
   const [la, lb] = [luminance(hexA), luminance(hexB)];

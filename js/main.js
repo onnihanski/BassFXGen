@@ -3,7 +3,8 @@
 import { generateRandom, generateFromStyle, formatValue, recipeToText } from './generator.js';
 import { randomSeed } from './random.js';
 import { PEDALS, DEFAULT_PEDAL } from './pedals.js';
-import { lookFor, knobPosition, knobAngle, plateInk } from './pedal.js';
+import { lookFor } from './pedal.js';
+import { renderPedal, markRowEnds } from './pedal-view.js';
 import {
   makeFavourite, addFavourite, renameFavourite, removeFavourite,
   favouriteToRecipe, loadFavourites, saveFavourites,
@@ -77,105 +78,13 @@ function el(tag, className, text) {
   return node;
 }
 
-// Decoration only: hidden from screen readers.
-function deco(className) {
-  const span = el('span', className);
-  span.setAttribute('aria-hidden', 'true');
-  return span;
-}
-
-// One control showing where the value sits in its range. Settings with two or
-// three choices are toggle switches, longer lists are pointer (selector) knobs,
-// numbers are knobs with a scale, or faders on the graphic EQs.
-function renderKnob(param, value, look) {
-  const position = knobPosition(param, value);
-  const isList = param.type === 'list';
-  let kind = 'knob';
-  if (look.knob === 'slider' && !isList) kind = 'knob fader';
-  else if (isList && param.values.length <= 3) kind = 'knob toggle';
-  else if (isList) kind = 'knob selector';
-  const cell = el('div', kind);
-
-  const dial = deco('dial');
-  dial.style.setProperty('--angle', `${knobAngle(position)}deg`);
-  dial.style.setProperty('--pos', String(position));
-  // A toggle lever leans left, stands up, or leans right.
-  dial.style.setProperty('--tilt', `${Math.round((position * 2 - 1) * 32)}deg`);
-  const cap = el('span', 'knob-cap');
-  cap.append(el('span', 'knob-pointer'));
-  dial.append(cap);
-
-  const text = formatValue(param, value);
-  // Long names and values like "OD-BOOST" get smaller type so they fit.
-  const name = el('span', param.name.length > 6 ? 'knob-name long' : 'knob-name', param.name);
-  const valueEl = el('span', text.length > 6 ? 'knob-value long' : 'knob-value', text);
-  cell.append(dial, name, valueEl);
-  return cell;
-}
-
-// Extra hardware drawn for some enclosure shapes.
-function shapeExtras(shape) {
-  switch (shape) {
-    case 'tape': return [deco('reels')];
-    case 'synth': return [deco('keys')];
-    case 'treadle': return [deco('tread')];
-    case 'head': return [deco('vents')];
-    default: return [];
-  }
-}
-
-// One effect, drawn as its own pedal from looks.json.
+// One effect, drawn as its own pedal (js/pedal-view.js, looks from looks.json).
 function renderSlot(slot, index) {
-  const look = lookFor(slot.effectId, looks);
-  const li = el('li', slot.locked ? 'pedal locked' : 'pedal');
-  li.dataset.shape = look.shape;
-  li.dataset.knob = look.knob;
-  li.dataset.font = look.font;
-  li.dataset.finish = look.finish ?? 'gloss';
-  li.dataset.decal = look.decal ?? 'panel';
-  li.style.setProperty('--body', look.body);
-  li.style.setProperty('--ink', look.ink);
-  li.style.setProperty('--width', `${look.width}px`);
-  li.style.setProperty('--columns', String(look.columns));
-  if (look.plate) {
-    li.style.setProperty('--plate', look.plate);
-    li.style.setProperty('--plate-ink', plateInk(look.plate));
-  }
-  if (look.frame) li.style.setProperty('--frame', look.frame);
-
-  // Hardware around the enclosure: jacks (signal enters on the right), power
-  // socket, screws or rack ears, amp-head handle and corners.
-  li.append(deco('jack jack-in'), deco('jack jack-out'), deco('dc'), deco('screws'));
-  if (look.shape === 'head') li.append(deco('handle'), deco('corners'));
-
-  const face = el('div', 'face');
-  const top = el('div', 'pedal-top');
-  top.append(el('span', 'slot-no', String(index + 1)), deco('led'));
-  face.append(top, ...shapeExtras(look.shape));
-
-  const knobs = el('div', 'knobs');
-  for (const param of effectsById.get(slot.effectId).params) {
-    knobs.append(renderKnob(param, slot.values[param.name], look));
-  }
-  face.append(knobs);
-
-  const plate = el('div', 'plate');
-  // A zero-width space after "+" lets names like PHASER+DISTORTION wrap there.
-  plate.append(el('span', 'slot-name', slot.name.replaceAll('+', '+\u200b')), el('span', 'slot-category', slot.category));
-  face.append(plate);
-
-  // Locking is part of mode B only: the footswitch locks the pedal.
-  if (currentMode() === 'random') {
-    const lock = el('button', 'lock');
-    lock.type = 'button';
-    lock.setAttribute('aria-pressed', String(slot.locked));
-    lock.setAttribute('aria-label', `${slot.locked ? 'Unlock' : 'Lock'} ${slot.name}`);
-    lock.append(deco('stomp'), el('span', 'lock-text', slot.locked ? 'Locked' : 'Lock'));
-    lock.addEventListener('click', () => toggleLock(index));
-    face.append(lock);
-  }
-  li.append(face);
-  return li;
+  return renderPedal(slot, effectsById.get(slot.effectId), lookFor(slot.effectId, looks), {
+    number: index + 1,
+    lockable: currentMode() === 'random',
+    onLock: () => toggleLock(index),
+  });
 }
 
 function lockedSlots() {
@@ -205,6 +114,7 @@ function render(recipe) {
     items.push(recipe.slots[i] ? renderSlot(recipe.slots[i], i) : renderEmptySlot(i));
   }
   els.slots.replaceChildren(...items);
+  markRowEnds(els.slots);
 
   const lockedCount = recipe.slots.filter((s) => s.locked).length;
   const parts = [recipe.style?.label, `seed ${recipe.seed}`, lockedCount ? `${lockedCount} locked` : '', recipe.biased ? 'leaned to ratings' : ''];
@@ -695,6 +605,9 @@ async function onPedalChange(event) {
     els.pedalSelect.value = pedal.id;
   }
 }
+
+// Rows of pedals change when the window is resized, and with them the cables.
+new ResizeObserver(() => markRowEnds(els.slots)).observe(els.slots);
 
 async function init() {
   // Pedal looks are only decoration: without them every effect gets a plain fallback look.
