@@ -204,3 +204,12 @@ test('real pedal: name characters and patch level are optional echoes, edit enab
   assert.equal(enable.required, true);
   assert.ok(enable.match(fromHex('F0 52 00 6E 00 00 F7')));
 });
+
+test('slots after a short recipe are emptied (effect ID 0), as optional messages', () => {
+  const recipe = { seed: 1, slots: generateRandom(effects, 3).slots.slice(0, 2) };
+  const msgs = recipeToMessages(recipe, effectsById, midi, B2, { clearSlotsUpTo: 5 });
+  const clears = msgs.filter((m) => m.optional);
+  assert.deepEqual(clears.map((m) => toHex(m.bytes)), [2, 3, 4].map((slot) =>
+    `F0 52 00 6E 64 20 00 0${slot} 01 00 00 00 00 00 F7`));
+  assert.equal(recipeToMessages(recipe, effectsById, midi, B2).filter((m) => m.optional).length, 0);
+});

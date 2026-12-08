@@ -32,6 +32,7 @@ js/generator.js     generointilogiikka (puhdas, ei DOM:ia → testattava)
 js/rules.js         ketjun järjestys- ja rajoitussäännöt
 js/random.js        siemennettävä satunnaislukugeneraattori (mulberry32)
 js/zoom-sysex.js    Zoomin SysEx-viestit (puhdas, testattava), vaihe 2
+js/zoom-patch.js    pedaalin patch-datan (PTCF) purku reseptiksi (puhdas, testattava), vaihe 2
 js/midi.js          Web MIDI -yhteys pedaaliin, vaihe 2
 js/pedal-ui.js      "Pedal (MIDI)" -osio sivulla, vaihe 2
 data/effects.json   pedaalin efektit ja parametrit

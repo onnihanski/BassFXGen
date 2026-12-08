@@ -3,7 +3,8 @@
  "notes": [
   "raw: index = position in effects.json values list (or value - min for ranges)",
   "raw: linear = round((value - start) / step)",
-  "raw: table = position of the value text in values (spaces ignored, case ignored)"
+  "raw: table = position of the value text in values (spaces ignored, case ignored)",
+  "hiddenDefaults: knobs the pedal stores but does not show, with the value it uses (all bass amps: index 8 = 2). Written when a whole patch is built."
  ],
  "effects": {
   "dynamic-compressor": {
@@ -9296,6 +9297,12 @@
      "name": "BLEND",
      "raw": "index"
     }
+   ],
+   "hiddenDefaults": [
+    {
+     "index": 8,
+     "default": 2
+    }
    ]
   },
   "ampg-svt": {
@@ -9343,6 +9350,12 @@
      "name": "BLEND",
      "raw": "index"
     }
+   ],
+   "hiddenDefaults": [
+    {
+     "index": 8,
+     "default": 2
+    }
    ]
   },
   "ag-750": {
@@ -9380,6 +9393,12 @@
     {
      "name": "BLEND",
      "raw": "index"
+    }
+   ],
+   "hiddenDefaults": [
+    {
+     "index": 8,
+     "default": 2
     }
    ]
   },
@@ -9427,6 +9446,12 @@
     {
      "name": "BLEND",
      "raw": "index"
+    }
+   ],
+   "hiddenDefaults": [
+    {
+     "index": 8,
+     "default": 2
     }
    ]
   },
@@ -9548,6 +9573,12 @@
      "name": "BLEND",
      "raw": "index"
     }
+   ],
+   "hiddenDefaults": [
+    {
+     "index": 8,
+     "default": 2
+    }
    ]
   },
   "b-man100": {
@@ -9586,6 +9617,12 @@
      "name": "BLEND",
      "raw": "index"
     }
+   ],
+   "hiddenDefaults": [
+    {
+     "index": 8,
+     "default": 2
+    }
    ]
   },
   "ac-370": {
@@ -9623,6 +9660,12 @@
     {
      "name": "BLEND",
      "raw": "index"
+    }
+   ],
+   "hiddenDefaults": [
+    {
+     "index": 8,
+     "default": 2
     }
    ]
   },

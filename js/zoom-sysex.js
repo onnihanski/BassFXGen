@@ -14,10 +14,11 @@ export const IDENTITY_REQUEST = [0xf0, 0x7e, 0x7f, 0x06, 0x01, 0xf7];
 // Pedals we know by their identity reply: family code and model number
 // (both 2 bytes, LSB first). Source: zoom-explorer src/miditools.ts.
 // The device ID is the byte used in Zoom's own messages (F0 52 00 <id> ...).
-// nameLength 16 was checked on a B2 FOUR (2026-12-08). maxLevel is a GUESS:
+// nameLength: the NAME chunk has 16 bytes, but patches saved by the B2 FOUR hold
+// 14 characters and two zero bytes (all 300 patches in a backup, 2026-12-08). maxLevel is a GUESS:
 // the patch level range is not documented.
 export const KNOWN_PEDALS = [
-  { name: 'B2 FOUR', family: [0x6e, 0x00], model: [0x21, 0x00], deviceId: 0x6e, maxEffects: 5, nameLength: 16, maxLevel: 100 },
+  { name: 'B2 FOUR', family: [0x6e, 0x00], model: [0x21, 0x00], deviceId: 0x6e, maxEffects: 5, nameLength: 14, maxLevel: 100 },
   { name: 'G2/G2X FOUR', family: [0x6e, 0x00], model: [0x1c, 0x00], deviceId: 0x6e, maxEffects: 6, nameLength: 16, maxLevel: 100 },
 ];
 
@@ -217,6 +218,7 @@ export function pedalSlotFor(recipeIndex, recipeLength, firstSlotIsInput = true)
 
 // All messages that put a recipe into the pedal's current patch, in order.
 // effectsById: Map of effects.json effects; midiMap: zoom-b2four-midi.json "effects".
+// options.clearSlotsUpTo: empty the pedal slots after the recipe, up to this many slots.
 // options.name / options.level: also set the patch name (padded to
 // options.nameLength) and level; leave them out to keep what the pedal has.
 // Returns [{ bytes, label }], where label says in words what the message does.
@@ -255,5 +257,18 @@ export function recipeToMessages(recipe, effectsById, midiMap, deviceId, options
       label: `${where}: effect on`,
     });
   });
+  // GUESS: an empty slot has effect ID 0 (as in the patch dumps), so setting
+  // ID 0 empties the slots after the recipe and no old effects are left over.
+  // If the slot was empty already the pedal may not answer, so it is optional.
+  if (options.clearSlotsUpTo !== undefined) {
+    for (let index = recipe.slots.length; index < options.clearSlotsUpTo; index++) {
+      const pedalSlot = pedalSlotFor(index, options.clearSlotsUpTo, firstSlotIsInput);
+      messages.push({
+        bytes: paramEdit(deviceId, pedalSlot, PARAM_EFFECT_ID, 0),
+        label: `Pedal slot ${pedalSlot}: empty`,
+        optional: true,
+      });
+    }
+  }
   return messages;
 }

@@ -119,7 +119,8 @@ function render(recipe) {
   markRowEnds(els.slots);
 
   const lockedCount = recipe.slots.filter((s) => s.locked).length;
-  const parts = [recipe.style?.label, `seed ${recipe.seed}`, lockedCount ? `${lockedCount} locked` : '', recipe.biased ? 'leaned to ratings' : ''];
+  const origin = recipe.seed === null ? 'read from the pedal' : `seed ${recipe.seed}`;
+  const parts = [recipe.style?.label, origin, lockedCount ? `${lockedCount} locked` : '', recipe.biased ? 'leaned to ratings' : ''];
   els.recipeSeed.textContent = parts.filter(Boolean).join(', ');
   updateRollLabel();
   renderRating();
@@ -237,6 +238,19 @@ function show(seed) {
   render(currentRecipe);
   els.seedInput.value = String(seed);
   els.status.textContent = '';
+  pedalUi?.recipeChanged();
+}
+
+// A recipe read from the pedal (pedal-ui.js). It replaces the card like a new
+// roll, but is not saved as a favourite unless the user saves it.
+function showPedalRecipe(recipe, notes) {
+  currentRecipe = recipe;
+  render(currentRecipe);
+  els.seedInput.value = '';
+  els.favName.value = recipe.patchName ?? '';
+  els.status.textContent = notes.length
+    ? `Patch "${recipe.patchName}" read from the pedal. ${notes.join('. ')}.`
+    : `Patch "${recipe.patchName}" read from the pedal.`;
 }
 
 // Older copy method for browsers that block navigator.clipboard.
@@ -296,7 +310,8 @@ function renderRating() {
   const value = currentRecipe ? ratingOf(ratings, currentRecipe) : 0;
   els.like.setAttribute('aria-pressed', String(value === 1));
   els.dislike.setAttribute('aria-pressed', String(value === -1));
-  els.like.disabled = els.dislike.disabled = !currentRecipe;
+  // Ratings are keyed by seed, so a patch read from the pedal can't be rated.
+  els.like.disabled = els.dislike.disabled = !currentRecipe || currentRecipe.seed === null;
 }
 
 function renderRatingsBar() {
@@ -392,7 +407,8 @@ function formatDate(iso) {
 
 function favouriteMeta(fav) {
   const chain = fav.recipe.slots.map((s) => s.name).join(' → ');
-  return [`seed ${fav.recipe.seed}`, formatDate(fav.savedAt), chain].filter(Boolean).join(' · ');
+  const origin = fav.recipe.seed === null ? 'from the pedal' : `seed ${fav.recipe.seed}`;
+  return [origin, formatDate(fav.savedAt), chain].filter(Boolean).join(' · ');
 }
 
 function renderFavourite(fav) {
@@ -509,7 +525,7 @@ async function importFromFile() {
 function openFavourite(fav) {
   currentRecipe = favouriteToRecipe(fav);
   render(currentRecipe);
-  els.seedInput.value = String(currentRecipe.seed);
+  els.seedInput.value = currentRecipe.seed === null ? '' : String(currentRecipe.seed);
   els.status.textContent = `Favourite "${fav.name}" opened.`;
   els.slots.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
@@ -628,7 +644,7 @@ async function init() {
     return;
   }
   els.pedalSelect.addEventListener('change', onPedalChange);
-  pedalUi = initPedal(() => currentRecipe, () => effectsById, () => pedal);
+  pedalUi = initPedal(() => currentRecipe, () => effectsById, () => pedal, showPedalRecipe);
 
   initRatings();
 
