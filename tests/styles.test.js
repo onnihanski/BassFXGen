@@ -135,6 +135,6 @@ test('unknown style ids are refused', () => {
 
 test('recipeToText names the style', () => {
   const recipe = generateFromStyle(effects, styles, 7, { genre: 'funk', playingStyle: 'slap', tone: 'bright' });
-  assert.equal(recipe.style.label, 'Funk, Slap, Kirkas');
-  assert.equal(recipeToText(recipe, byId).split('\n')[0], 'B2 Four -resepti: Funk, Slap, Kirkas (siemen 7)');
+  assert.equal(recipe.style.label, 'Funk, Slap, Bright');
+  assert.equal(recipeToText(recipe, byId).split('\n')[0], 'B2 Four recipe: Funk, Slap, Bright (seed 7)');
 });

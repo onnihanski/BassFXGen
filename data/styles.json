@@ -108,13 +108,13 @@
   "playingStyles": [
     {
       "id": "fingers",
-      "label": "Sormet",
+      "label": "Fingers",
       "set": { "STYLE": "FINGER" },
       "adjust": { "BASS": 0.05, "TREBLE": -0.05 }
     },
     {
       "id": "pick",
-      "label": "Plektra",
+      "label": "Pick",
       "set": { "STYLE": "PICK" },
       "adjust": { "MID": 0.1, "TREBLE": 0.05 }
     },
@@ -135,18 +135,18 @@
   "tones": [
     {
       "id": "warm",
-      "label": "Lämmin",
+      "label": "Warm",
       "adjust": { "BASS": 0.1, "TREBLE": -0.15, "TONE": -0.15, "PRESENC": -0.1 }
     },
     {
       "id": "bright",
-      "label": "Kirkas",
+      "label": "Bright",
       "set": { "BRIGHT": "ON" },
       "adjust": { "TREBLE": 0.15, "TONE": 0.15, "PRESENC": 0.15 }
     },
     {
       "id": "dirty",
-      "label": "Likainen",
+      "label": "Dirty",
       "adjust": { "GAIN": 0.25 },
       "add": [
         {
@@ -158,7 +158,7 @@
     },
     {
       "id": "soft",
-      "label": "Pehmeä",
+      "label": "Soft",
       "adjust": { "GAIN": -0.2, "TREBLE": -0.1, "TONE": -0.1 }
     }
   ]

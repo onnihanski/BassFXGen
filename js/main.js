@@ -42,9 +42,9 @@ let styles = null;
 let currentRecipe = null;
 let favourites = [];
 let renamingId = null;      // favourite whose name is being edited
-let confirmDeleteId = null; // favourite whose "Poista" was clicked once
+let confirmDeleteId = null; // favourite whose "Delete" was clicked once
 
-// 'style' = mode A (tyylipohja), 'random' = mode B (arvonta).
+// 'style' = mode A (style template), 'random' = mode B (random).
 function currentMode() {
   return document.querySelector('input[name="mode"]:checked').value;
 }
@@ -66,10 +66,10 @@ function renderSlot(slot, index) {
 
   // Locking is part of mode B only.
   if (currentMode() === 'random') {
-    const lock = el('button', 'lock', slot.locked ? 'Lukittu' : 'Lukitse');
+    const lock = el('button', 'lock', slot.locked ? 'Locked' : 'Lock');
     lock.type = 'button';
     lock.setAttribute('aria-pressed', String(slot.locked));
-    lock.setAttribute('aria-label', `${slot.locked ? 'Vapauta' : 'Lukitse'} ${slot.name}`);
+    lock.setAttribute('aria-label', `${slot.locked ? 'Unlock' : 'Lock'} ${slot.name}`);
     lock.addEventListener('click', () => toggleLock(index));
     li.append(lock);
   }
@@ -98,7 +98,7 @@ function toggleLock(index) {
 
 function renderEmptySlot(index) {
   const li = el('li', 'slot empty');
-  li.append(el('span', 'slot-no', String(index + 1)), el('span', '', 'Tyhjä paikka'));
+  li.append(el('span', 'slot-no', String(index + 1)), el('span', '', 'Empty slot'));
   return li;
 }
 
@@ -110,7 +110,7 @@ function render(recipe) {
   els.slots.replaceChildren(...items);
 
   const lockedCount = recipe.slots.filter((s) => s.locked).length;
-  const parts = [recipe.style?.label, `siemen ${recipe.seed}`, lockedCount ? `${lockedCount} lukittua` : ''];
+  const parts = [recipe.style?.label, `seed ${recipe.seed}`, lockedCount ? `${lockedCount} locked` : ''];
   els.recipeSeed.textContent = parts.filter(Boolean).join(', ');
   updateRollLabel();
   els.copy.disabled = false;
@@ -137,9 +137,9 @@ function saveIncludePedal(value) {
 
 function updateRollLabel() {
   if (currentMode() === 'style') {
-    els.roll.textContent = 'Luo resepti';
+    els.roll.textContent = 'Create recipe';
   } else {
-    els.roll.textContent = lockedSlots().length ? 'Arvo muut uudelleen' : 'Arvo uusi resepti';
+    els.roll.textContent = lockedSlots().length ? 'Reroll the others' : 'Roll a new recipe';
   }
 }
 
@@ -182,8 +182,8 @@ async function copyRecipe() {
     ok = copyWithTextarea(text);
   }
   els.status.textContent = ok
-    ? 'Resepti kopioitu leikepöydälle.'
-    : 'Kopiointi ei onnistunut. Selain ei antanut lupaa leikepöytään.';
+    ? 'Recipe copied to the clipboard.'
+    : 'Copy failed. The browser did not allow clipboard access.';
 }
 
 function fillSelect(select, items, emptyLabel) {
@@ -225,17 +225,17 @@ function commitFavourites(list, message) {
   renderFavourites();
   els.favStatus.textContent = ok
     ? message
-    : 'Tallennus selaimeen epäonnistui (localStorage ei ole käytettävissä). Muutos häviää, kun sivu suljetaan.';
+    : 'Could not save in the browser (localStorage is not available). The change is lost when the page is closed.';
 }
 
 function formatDate(iso) {
   const date = new Date(iso);
-  return Number.isNaN(date.getTime()) ? '' : date.toLocaleDateString('fi-FI');
+  return Number.isNaN(date.getTime()) ? '' : date.toLocaleDateString('en-GB');
 }
 
 function favouriteMeta(fav) {
   const chain = fav.recipe.slots.map((s) => s.name).join(' → ');
-  return [`siemen ${fav.recipe.seed}`, formatDate(fav.savedAt), chain].filter(Boolean).join(' · ');
+  return [`seed ${fav.recipe.seed}`, formatDate(fav.savedAt), chain].filter(Boolean).join(' · ');
 }
 
 function renderFavourite(fav) {
@@ -247,10 +247,10 @@ function renderFavourite(fav) {
     input.type = 'text';
     input.maxLength = 60;
     input.value = fav.name;
-    input.setAttribute('aria-label', 'Uusi nimi');
-    const save = el('button', '', 'Tallenna nimi');
+    input.setAttribute('aria-label', 'New name');
+    const save = el('button', '', 'Save name');
     save.type = 'submit';
-    const cancel = el('button', '', 'Peruuta');
+    const cancel = el('button', '', 'Cancel');
     cancel.type = 'button';
     cancel.addEventListener('click', () => {
       renamingId = null;
@@ -259,7 +259,7 @@ function renderFavourite(fav) {
     form.addEventListener('submit', (event) => {
       event.preventDefault();
       renamingId = null;
-      commitFavourites(renameFavourite(favourites, fav.id, input.value), 'Nimi vaihdettu.');
+      commitFavourites(renameFavourite(favourites, fav.id, input.value), 'Name changed.');
     });
     form.append(input, save, cancel);
     li.append(form);
@@ -271,20 +271,20 @@ function renderFavourite(fav) {
   info.append(el('div', 'fav-name', fav.name), el('div', 'fav-meta', favouriteMeta(fav)));
 
   const actions = el('div', 'fav-actions');
-  const open = el('button', '', 'Avaa');
+  const open = el('button', '', 'Open');
   open.addEventListener('click', () => openFavourite(fav));
-  const rename = el('button', '', 'Nimeä uudelleen');
+  const rename = el('button', '', 'Rename');
   rename.addEventListener('click', () => {
     renamingId = fav.id;
     confirmDeleteId = null;
     renderFavourites();
   });
   const confirming = fav.id === confirmDeleteId;
-  const del = el('button', confirming ? 'danger' : '', confirming ? 'Vahvista poisto' : 'Poista');
+  const del = el('button', confirming ? 'danger' : '', confirming ? 'Confirm delete' : 'Delete');
   del.addEventListener('click', () => {
     if (confirming) {
       confirmDeleteId = null;
-      commitFavourites(removeFavourite(favourites, fav.id), `Suosikki "${fav.name}" poistettu.`);
+      commitFavourites(removeFavourite(favourites, fav.id), `Favourite "${fav.name}" deleted.`);
     } else {
       confirmDeleteId = fav.id;
       renderFavourites();
@@ -307,9 +307,9 @@ function renderFavourites() {
   els.exportFav.disabled = favourites.length === 0;
 }
 
-// "1 suosikki", "2 suosikkia" (Finnish partitive after numbers other than 1).
+// "1 favourite", "2 favourites".
 function countFavourites(n) {
-  return `${n} ${n === 1 ? 'suosikki' : 'suosikkia'}`;
+  return `${n} ${n === 1 ? 'favourite' : 'favourites'}`;
 }
 
 function exportToFile() {
@@ -317,12 +317,12 @@ function exportToFile() {
   const url = URL.createObjectURL(blob);
   const a = el('a');
   a.href = url;
-  a.download = `b2four-suosikit-${new Date().toISOString().slice(0, 10)}.json`;
+  a.download = `b2four-favourites-${new Date().toISOString().slice(0, 10)}.json`;
   document.body.append(a);
   a.click();
   a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
-  els.favStatus.textContent = `${countFavourites(favourites.length)} viety tiedostoon.`;
+  els.favStatus.textContent = `${countFavourites(favourites.length)} exported to file.`;
 }
 
 async function importFromFile() {
@@ -334,18 +334,18 @@ async function importFromFile() {
   try {
     text = await file.text();
   } catch {
-    els.favStatus.textContent = 'Tiedoston lukeminen epäonnistui.';
+    els.favStatus.textContent = 'Could not read the file.';
     return;
   }
   const result = parseFavouritesFile(text, effectsById);
   if (result.error) {
-    els.favStatus.textContent = `Tiedosto "${file.name}" ei ole suosikkitiedosto (JSON), joten mitään ei tuotu.`;
+    els.favStatus.textContent = `File "${file.name}" is not a favourites file (JSON), so nothing was imported.`;
     return;
   }
   const { list, added, duplicates } = mergeFavourites(favourites, result.favourites);
-  const parts = [`Tuotu ${countFavourites(added)}.`];
-  if (duplicates) parts.push(`${duplicates} oli jo listalla.`);
-  if (result.skipped) parts.push(`${result.skipped} ohitettiin virheellisinä.`);
+  const parts = [`Imported ${countFavourites(added)}.`];
+  if (duplicates) parts.push(`${duplicates} already in the list.`);
+  if (result.skipped) parts.push(`${result.skipped} skipped as invalid.`);
   commitFavourites(list, parts.join(' '));
 }
 
@@ -353,7 +353,7 @@ function openFavourite(fav) {
   currentRecipe = favouriteToRecipe(fav);
   render(currentRecipe);
   els.seedInput.value = String(currentRecipe.seed);
-  els.status.textContent = `Suosikki "${fav.name}" avattu.`;
+  els.status.textContent = `Favourite "${fav.name}" opened.`;
   els.slots.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
@@ -363,7 +363,7 @@ function saveCurrent(event) {
   const fav = makeFavourite(currentRecipe, els.favName.value);
   els.favName.value = '';
   confirmDeleteId = null;
-  commitFavourites(addFavourite(favourites, fav), `Tallennettu suosikiksi: "${fav.name}".`);
+  commitFavourites(addFavourite(favourites, fav), `Saved as favourite: "${fav.name}".`);
 }
 
 function initFavourites() {
@@ -375,9 +375,9 @@ function initFavourites() {
   favourites = valid;
   renderFavourites();
   if (!ok) {
-    els.favStatus.textContent = 'Tallennettuja suosikkeja ei voitu lukea selaimesta.';
+    els.favStatus.textContent = 'Could not read saved favourites from the browser.';
   } else if (skipped) {
-    els.favStatus.textContent = `Tallennetuista suosikeista ohitettiin ${skipped}, koska niiden tiedot eivät enää kelpaa.`;
+    els.favStatus.textContent = `Skipped ${skipped} saved favourites because their data is no longer valid.`;
   }
   els.saveForm.addEventListener('submit', saveCurrent);
   els.exportFav.addEventListener('click', exportToFile);
@@ -392,7 +392,7 @@ async function init() {
       loadJson('data/styles.json'),
     ]);
   } catch (err) {
-    els.status.textContent = `Datan lataus epäonnistui (${err.message}). Käynnistä paikallinen palvelin.`;
+    els.status.textContent = `Could not load the data (${err.message}). Start a local server.`;
     els.roll.disabled = true;
     return;
   }
@@ -406,8 +406,8 @@ async function init() {
   els.copy.addEventListener('click', copyRecipe);
 
   fillSelect(els.genre, styles.genres);
-  fillSelect(els.playingStyle, styles.playingStyles, '(ei valintaa)');
-  fillSelect(els.tone, styles.tones, '(ei valintaa)');
+  fillSelect(els.playingStyle, styles.playingStyles, '(none)');
+  fillSelect(els.tone, styles.tones, '(none)');
   for (const select of [els.genre, els.playingStyle, els.tone]) {
     select.addEventListener('change', () => show(randomSeed()));
   }
@@ -416,7 +416,7 @@ async function init() {
     event.preventDefault();
     const seed = Number(els.seedInput.value);
     if (els.seedInput.value === '' || !Number.isInteger(seed) || seed < 0 || seed > MAX_SEED) {
-      els.status.textContent = `Siemenen pitää olla kokonaisluku väliltä 0–${MAX_SEED}.`;
+      els.status.textContent = `The seed must be a whole number from 0 to ${MAX_SEED}.`;
       return;
     }
     show(seed);

@@ -1,76 +1,76 @@
 <!DOCTYPE html>
-<html lang="fi">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>B2 Four -sävygeneraattori</title>
+  <title>B2 Four Tone Generator</title>
   <link rel="stylesheet" href="css/style.css">
   <script type="module" src="js/main.js"></script>
 </head>
 <body>
   <header class="site-header">
-    <h1>B2 Four -sävygeneraattori</h1>
-    <p class="lead">Luo patch-resepti Zoom B2 Four -pedaaliin tyylipohjasta tai arpomalla ja näppäile se pedaaliin käsin.</p>
+    <h1>B2 Four Tone Generator</h1>
+    <p class="lead">Create a patch recipe for the Zoom B2 Four from a style template or at random, then enter it on the pedal by hand.</p>
   </header>
 
   <main>
     <fieldset class="mode-switch">
-      <legend>Tila</legend>
-      <label><input type="radio" name="mode" value="style" checked> Tyylipohja</label>
-      <label><input type="radio" name="mode" value="random"> Arvonta</label>
+      <legend>Mode</legend>
+      <label><input type="radio" name="mode" value="style" checked> Style template</label>
+      <label><input type="radio" name="mode" value="random"> Random</label>
     </fieldset>
 
-    <section id="style-controls" class="style-controls" aria-label="Tyylipohja">
+    <section id="style-controls" class="style-controls" aria-label="Style template">
       <label>Genre
         <select id="genre"></select>
       </label>
-      <label>Soittotyyli
+      <label>Playing style
         <select id="playing-style"></select>
       </label>
-      <label>Sointi
+      <label>Tone
         <select id="tone"></select>
       </label>
     </section>
 
-    <section class="controls" aria-label="Luonti">
-      <button type="button" id="roll" class="primary">Luo resepti</button>
+    <section class="controls" aria-label="Create">
+      <button type="button" id="roll" class="primary">Create recipe</button>
 
       <form id="seed-form" class="seed-form">
-        <label for="seed-input">Siemen</label>
+        <label for="seed-input">Seed</label>
         <input id="seed-input" type="number" min="0" max="4294967295" step="1" inputmode="numeric"
-               placeholder="esim. 42">
-        <button type="submit">Luo siemenestä</button>
+               placeholder="e.g. 42">
+        <button type="submit">Generate from seed</button>
       </form>
 
       <label class="option">
         <input id="include-pedal" type="checkbox">
-        Minulla on ilmaisinpedaali (FP02M)
+        I have an expression pedal (FP02M)
       </label>
     </section>
 
     <section class="recipe" aria-labelledby="recipe-title">
       <div class="recipe-head">
-        <h2 id="recipe-title">Resepti</h2>
+        <h2 id="recipe-title">Recipe</h2>
         <span id="recipe-seed" class="seed-tag"></span>
-        <button type="button" id="copy" disabled>Kopioi tekstinä</button>
+        <button type="button" id="copy" disabled>Copy as text</button>
       </div>
       <ol id="slots" class="slots"></ol>
       <p id="status" class="status" role="status" aria-live="polite"></p>
     </section>
 
     <section class="favourites" aria-labelledby="fav-title">
-      <h2 id="fav-title">Suosikit</h2>
+      <h2 id="fav-title">Favourites</h2>
       <form id="save-form" class="save-form">
-        <label for="fav-name">Nimi</label>
-        <input id="fav-name" type="text" maxlength="60" placeholder="esim. Funk-slap">
-        <button type="submit" id="save-fav" disabled>Tallenna suosikiksi</button>
+        <label for="fav-name">Name</label>
+        <input id="fav-name" type="text" maxlength="60" placeholder="e.g. Funk slap">
+        <button type="submit" id="save-fav" disabled>Save as favourite</button>
       </form>
       <div class="file-actions">
-        <button type="button" id="export-fav" disabled>Vie JSON-tiedostoon</button>
-        <button type="button" id="import-fav">Tuo JSON-tiedostosta</button>
+        <button type="button" id="export-fav" disabled>Export to JSON file</button>
+        <button type="button" id="import-fav">Import from JSON file</button>
         <input type="file" id="import-file" accept=".json,application/json" hidden>
       </div>
-      <p id="fav-empty" class="fav-empty">Ei vielä suosikkeja.</p>
+      <p id="fav-empty" class="fav-empty">No favourites yet.</p>
       <ul id="fav-list" class="fav-list"></ul>
       <p id="fav-status" class="status" role="status" aria-live="polite"></p>
     </section>

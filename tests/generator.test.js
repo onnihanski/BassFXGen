@@ -53,7 +53,7 @@ test('formatValue keeps the PDF decimals', () => {
 test('recipeToText lists every slot and knob', () => {
   const recipe = generateRandom(effects, 7, { size: 3 });
   const lines = recipeToText(recipe, byId).split('\n');
-  assert.equal(lines[0], 'B2 Four -resepti (siemen 7)');
+  assert.equal(lines[0], 'B2 Four recipe (seed 7)');
   assert.equal(lines.length, 1 + 3 * 2);
   recipe.slots.forEach((slot, i) => {
     assert.ok(lines[1 + i * 2].startsWith(`${i + 1}. ${slot.name}`));
@@ -130,7 +130,7 @@ test('impossible locks are rejected', () => {
 test('recipeToText notes locked slots', () => {
   const locked = generateRandom(effects, 5).slots.slice(0, 2);
   const text = recipeToText(generateRandom(effects, 77, { locked }), byId);
-  assert.ok(text.startsWith('B2 Four -resepti (siemen 77, 2 lukittua)'));
+  assert.ok(text.startsWith('B2 Four recipe (seed 77, 2 locked)'));
 });
 
 test('PEDAL effects are left out unless includePedal is set', () => {

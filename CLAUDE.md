@@ -11,7 +11,8 @@ Käyttäjä näppäilee reseptin pedaaliin käsin. Vaihe 1 ei kommunikoi pedaali
 - Edistymistä seurataan GitHub-issueissa (milestonet "Phase 1" ja "Phase 2").
   Viittaa issueen commit-viestissä ("Closes #N"), ja tee uusi issue, jos työhön tulee uusi askel.
 - Kysy ennen kuin lisäät riippuvuuksia (npm-paketteja) tai build-työkaluja.
-- Käyttöliittymän tekstit ovat suomeksi. Koodi, muuttujat ja kommentit englanniksi.
+- Käyttöliittymän tekstit (myös styles.json:n tyylinimet) ovat englanniksi (päätetty 2026-12-08).
+  Efektien ja parametrien nimet pysyvät kuten Zoomin PDF:ssä. Koodi, muuttujat ja kommentit englanniksi.
 
 ## Tekniikka
 
@@ -74,7 +75,7 @@ tests/
 2. **Arvonta (tila B):** täysin satunnainen, mutta sääntöjen mukainen ketju.
    Valinnaisesti lukitaan yksittäisiä paikkoja ("pidä tämä efekti, arvo muut uudelleen").
 3. **Reseptikortti:** paikat 1–5, efektin nimi, luokka ja jokaisen nupin arvo.
-   Painike "Kopioi tekstinä".
+   Painike "Copy as text".
 4. **Suosikit:** tallennus localStorageen (kääri try/catchiin), nimeäminen ja poisto.
 5. **Tuonti/vienti:** suosikit JSON-tiedostona.
 
