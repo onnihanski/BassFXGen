@@ -902,3 +902,12 @@ body.app {
   .workspace { padding: 20px 16px 48px; }
   .cards { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* Like / dislike: a heart and a broken heart. A pressed one is filled. */
+.app .rate .icon-button { width: 44px; padding: 0; display: grid; place-items: center; }
+.rate .icon-button svg { display: block; }
+.rate #like[aria-pressed="true"] { color: #ff5d73; border-color: #ff5d73; }
+.rate #like[aria-pressed="true"] svg { fill: currentColor; }
+.rate #dislike[aria-pressed="true"] { color: #9aa4b5; border-color: #9aa4b5; }
+.rate #dislike[aria-pressed="true"] svg { fill: currentColor; }
+.rate #dislike .crack { stroke: var(--bg); }
