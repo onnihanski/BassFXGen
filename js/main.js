@@ -15,6 +15,7 @@ import { rateRecipe, ratingOf, effectWeights, loadRatings, saveRatings } from '.
 import { initPedal } from './pedal-ui.js';
 import { libraryGroups, categoryCounts, startValues } from './library.js';
 import { linkValues } from './param-grid.js';
+import { encodeRecipe, decodeRecipe, linkPedalId } from './share-link.js';
 
 const PEDAL_KEY = 'b2four.includePedal';
 const SELECTED_PEDAL_KEY = 'bassfxgen.pedal';
@@ -39,6 +40,7 @@ const els = {
   addonAll: document.getElementById('addon-all'),
   recipeSeed: document.getElementById('recipe-seed'),
   copy: document.getElementById('copy'),
+  copyLink: document.getElementById('copy-link'),
   slots: document.getElementById('slots'),
   status: document.getElementById('status'),
   modeInputs: document.querySelectorAll('input[name="mode"]'),
@@ -94,6 +96,8 @@ let draggedEffect = null;    // library pedal being dragged onto the chain
 const libraryOpen = new Map();
 let draggedSlot = null;      // index of a pedal on the board being dragged onto another slot
 let pressedOn = null;        // where the last press on a board pedal started
+let writtenHash = '';        // the share link this page last put in the address
+let linkTimer = null;        // a pending address update (knob turns come in bursts)
 
 // 'style' = mode A (style template), 'random' = mode B (random), 'build' = by hand from the pedal library.
 function currentMode() {
@@ -311,6 +315,7 @@ function markEdited() {
     renderRating();
   }
   pedalUi?.refresh();
+  updateLink();
 }
 
 function recipeOrigin(recipe) {
@@ -362,12 +367,14 @@ function render(recipe) {
   renderRating();
   const empty = recipe.slots.length === 0;
   els.copy.disabled = empty;
+  els.copyLink.disabled = empty;
   els.editChain.disabled = empty;
   els.patchName.value = recipe.patchName ?? '';
   els.patchLevel.value = recipe.level ?? '';
   els.saveFav.disabled = empty;
   pedalUi?.refresh();
   if (currentMode() === 'build') renderLibrary();
+  updateLink();
 }
 
 // --- Pedal library (Build mode): pick pedals to build a tone by hand ---
@@ -690,9 +697,7 @@ function copyWithTextarea(text) {
   return ok;
 }
 
-async function copyRecipe() {
-  if (!currentRecipe) return;
-  const text = recipeToText(currentRecipe, effectsById, pedal);
+async function copyText(text, done) {
   let ok = false;
   try {
     await navigator.clipboard.writeText(text);
@@ -700,9 +705,71 @@ async function copyRecipe() {
   } catch {
     ok = copyWithTextarea(text);
   }
-  els.status.textContent = ok
-    ? 'Recipe copied to the clipboard.'
-    : 'Copy failed. The browser did not allow clipboard access.';
+  els.status.textContent = ok ? done : 'Copy failed. The browser did not allow clipboard access.';
+}
+
+async function copyRecipe() {
+  if (!currentRecipe) return;
+  await copyText(recipeToText(currentRecipe, effectsById, pedal), 'Recipe copied to the clipboard.');
+}
+
+// --- Share links (#56): the recipe lives in the page address (js/share-link.js) ---
+
+function shareHash() {
+  return currentRecipe?.slots.length ? `#${encodeRecipe(currentRecipe, effectsById, pedal)}` : '';
+}
+
+// Puts the current recipe in the address without adding a history entry, so a
+// reload keeps it. Waits a moment, because Firefox limits how often a page may
+// change its address and a knob drag changes it many times a second.
+function updateLink() {
+  clearTimeout(linkTimer);
+  linkTimer = setTimeout(writeLink, 300);
+}
+
+function writeLink() {
+  clearTimeout(linkTimer);
+  linkTimer = null;
+  const hash = shareHash();
+  if (hash === writtenHash && hash === location.hash) return;
+  writtenHash = hash;
+  try {
+    history.replaceState(history.state, '', hash || `${location.pathname}${location.search}`);
+  } catch {
+    // The address stays as it was; the recipe card still works.
+  }
+}
+
+async function copyShareLink() {
+  if (!currentRecipe?.slots.length) return;
+  writeLink();
+  await copyText(`${location.origin}${location.pathname}${location.search}${shareHash()}`,
+    'Share link copied. Anyone who opens it gets this recipe.');
+}
+
+// Opens the recipe in a share link. Returns true if it was opened; false if the
+// address holds no link or a bad one (then the status line says why).
+async function openLink(hash) {
+  const id = linkPedalId(hash);
+  if (id === null) return false;
+  const fail = (reason) => {
+    els.status.textContent = `This share link can't be opened: ${reason}.`;
+    return false;
+  };
+  const linkPedal = PEDALS[id];
+  if (!linkPedal) return fail(`it is for a pedal this app doesn't know (${id})`);
+  if (linkPedal !== pedal) {
+    if (!(await usePedal(linkPedal))) return false;
+    onModeChange(); // the switch cleared the card; roll one in case the link is bad
+  }
+  const { recipe, error } = decodeRecipe(hash, effectsById, pedal);
+  if (error) return fail(error);
+  currentRecipe = recipe;
+  render(currentRecipe);
+  els.seedInput.value = recipe.seed === null ? '' : String(recipe.seed);
+  els.status.textContent = 'Recipe opened from a share link.';
+  pedalUi?.recipeChanged();
+  return true;
 }
 
 function fillSelect(select, items, emptyLabel) {
@@ -1068,8 +1135,9 @@ async function init() {
     // keep the empty looks
   }
   initFavourites();
-  // Falls back to the B2 Four if the remembered pedal's data can't be loaded.
-  const first = loadSelectedPedal();
+  // A share link in the address picks the pedal; otherwise the remembered one.
+  // Falls back to the B2 Four if that pedal's data can't be loaded.
+  const first = PEDALS[linkPedalId(location.hash)] ?? loadSelectedPedal();
   const ok = await usePedal(first) || (first !== DEFAULT_PEDAL && await usePedal(DEFAULT_PEDAL));
   if (!ok) {
     els.roll.disabled = true;
@@ -1093,6 +1161,7 @@ async function init() {
   initChainDrop();
   els.includePedal.addEventListener('change', () => currentRecipe && render(currentRecipe));
   els.copy.addEventListener('click', copyRecipe);
+  els.copyLink.addEventListener('click', copyShareLink);
   // Patch name and level belong to the recipe: copied, saved with favourites
   // and sent to the pedal (pedal-ui.js reads the same fields).
   els.patchName.addEventListener('input', () => {
@@ -1100,12 +1169,14 @@ async function init() {
     const name = els.patchName.value;
     if (name.trim()) currentRecipe.patchName = name;
     else delete currentRecipe.patchName;
+    updateLink();
   });
   els.patchLevel.addEventListener('input', () => {
     if (!currentRecipe) return;
     const level = Number(els.patchLevel.value);
     if (els.patchLevel.value.trim() !== '' && Number.isInteger(level) && level >= 0 && level <= 100) currentRecipe.level = level;
     else delete currentRecipe.level;
+    updateLink();
   });
   els.editChain.addEventListener('click', toggleEditChain);
 
@@ -1124,6 +1195,13 @@ async function init() {
   });
 
   onModeChange();
+  // A link pasted into the address bar of an open page only changes the hash.
+  window.addEventListener('hashchange', () => {
+    if (location.hash !== writtenHash) openLink(location.hash);
+  });
+  // A reload right after a knob turn keeps that turn.
+  window.addEventListener('pagehide', () => linkTimer && writeLink());
+  await openLink(location.hash);
 }
 
 init();
