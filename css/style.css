@@ -887,6 +887,31 @@ body.app {
 .settings .ratings-bar { gap: 6px 10px; }
 .settings .addon-list { flex-direction: column; }
 
+/* Match from audio (sidebar) */
+.match { display: flex; flex-direction: column; gap: 12px; padding-top: 20px; border-top: 1px solid var(--edge); font-size: 0.9rem; }
+.match .side-heading { display: flex; align-items: center; gap: 8px; margin: 0; }
+.match .side-heading .badge { font-size: 0.62rem; letter-spacing: 0.04em; }
+.match .note { margin: 0; color: var(--muted); line-height: 1.45; }
+.match-file { display: flex; flex-direction: column; gap: 6px; color: var(--muted); }
+.match-file input { color: var(--text); font-size: 0.85rem; max-width: 100%; }
+.match audio { width: 100%; height: 36px; }
+.match-range { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: end; }
+.match-range[hidden], .match audio[hidden] { display: none; }
+.match-range label { display: flex; flex-direction: column; gap: 4px; color: var(--muted); }
+.match-range input { width: 100%; min-width: 0; }
+.match-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.match-actions button { flex: 1 1 auto; }
+.match .status { margin: 0; min-height: 0; }
+.match-findings { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.match-findings:empty { display: none; }
+.match-findings li { display: grid; grid-template-columns: 1fr auto; gap: 2px 8px; padding: 8px 10px; background: var(--field); border: 1px solid var(--line); border-radius: 8px; }
+.match-findings strong { font-weight: 600; }
+.match-findings li > span:not(.confidence) { grid-column: 1 / -1; color: var(--muted); }
+.match-findings .confidence { grid-row: 1; grid-column: 2; font-size: 0.72rem; color: var(--muted); }
+.match-findings .confidence.high { color: var(--accent); }
+.match-findings .confidence.low { opacity: 0.75; }
+.match-findings li.warning { display: block; border-color: var(--accent); color: var(--text); }
+
 .workspace { min-width: 0; padding: 28px 32px 56px; display: flex; flex-direction: column; gap: 24px; }
 .app .recipe-head { margin-bottom: 16px; }
 .app .recipe-head h2 { font-size: 1.35rem; }

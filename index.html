@@ -65,6 +65,29 @@
       </form>
     </section>
 
+    <section class="match" aria-labelledby="match-title">
+      <h2 id="match-title" class="side-heading">Match from audio <span class="badge">Experimental</span></h2>
+      <p class="note">Load a song or, better, an isolated <span id="match-instrument">bass</span> track, and the
+        app guesses a recipe that sounds like it. The file stays on this computer; nothing is uploaded.
+        It's a rough starting point, not a copy.</p>
+      <label class="match-file">Audio file
+        <input id="match-file" type="file" accept="audio/*,.mp3,.wav,.ogg,.m4a,.flac">
+      </label>
+      <audio id="match-player" controls preload="metadata" hidden></audio>
+      <div id="match-range" class="match-range" hidden>
+        <label>Start (s) <input id="match-start" type="number" min="0" step="0.1" inputmode="decimal"></label>
+        <button type="button" id="match-start-here" class="small">Start here</button>
+        <label>End (s) <input id="match-end" type="number" min="0" step="0.1" inputmode="decimal"></label>
+        <button type="button" id="match-end-here" class="small">End here</button>
+      </div>
+      <div class="match-actions">
+        <button type="button" id="match-run" disabled>Match this part</button>
+        <button type="button" id="match-again" hidden>Another version</button>
+      </div>
+      <p id="match-status" class="status" role="status" aria-live="polite"></p>
+      <ul id="match-findings" class="match-findings" aria-label="What was heard"></ul>
+    </section>
+
     <section class="settings" aria-labelledby="settings-title">
       <h2 id="settings-title" class="side-heading">Settings</h2>
       <label class="option">

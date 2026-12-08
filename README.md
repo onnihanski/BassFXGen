@@ -22,6 +22,10 @@ see below).
 - **Favourites** saved in the browser, with JSON import and export.
 - **Ratings:** like or dislike recipes, and let later rolls lean toward what you like.
 - **Seeds:** the same seed always gives the same recipe.
+- **Match from audio, experimental:** load a song or an isolated track, pick a part, and the app
+  guesses a recipe from what it hears (tone balance, drive, compression, modulation, delay,
+  reverb, octave). The file is analysed in the browser and never uploaded. It's a rough starting
+  point, and an isolated bass or guitar track works much better than a full mix.
 - **Pedal gallery** (`gallery.html`): every effect drawn the way the app shows it.
 - **Pedal (MIDI), experimental, B2 Four only:** send a recipe to the pedal, read a patch back,
   back up all patches to a file, save into an empty slot, and Live mode, where every roll and

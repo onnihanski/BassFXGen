@@ -250,3 +250,15 @@ test('"a touch of grit" drives less than "very dirty", both under the gain cap',
   assert.ok(light < heavy, `${light} < ${heavy}`);
   assert.ok(heavy <= GAIN_CAP);
 });
+
+test('the profile from a description works with the audio matcher (js/tone-profile.js)', async () => {
+  const { recipeFromProfile } = await import('../js/tone-profile.js');
+  for (const data of PEDAL_DATA) {
+    const byId = byIdOf(data);
+    const { profile } = describeTone('warm, very fuzzy, chorus, slapback, hall reverb, octave down', vocab, data.styles);
+    const recipe = recipeFromProfile(data.effects, profile, 7, { pedal: data.pedal });
+    assert.deepEqual(validateChain(recipe.slots, byId, data.pedal), [], data.pedal.name);
+    assert.ok(recipe.slots.some((s) => s.effectId.includes('fuzz')), `${data.pedal.name}: fuzz`);
+    assert.ok(recipe.slots.some((s) => s.effectId.includes('chorus')), `${data.pedal.name}: chorus`);
+  }
+});
