@@ -261,7 +261,9 @@ export function recipeToText(recipe, effectsById, pedal = DEFAULT_PEDAL) {
   const styleNote = recipe.style ? `: ${recipe.style.label}` : '';
   // With the ratings bias on, the seed alone doesn't recreate the recipe either.
   const biasNote = recipe.biased ? ', leaned to ratings' : '';
-  const origin = recipe.edited ? 'edited' : recipe.seed === null ? 'read from the pedal' : `seed ${recipe.seed}`;
+  const origin = recipe.edited ? 'edited'
+    : recipe.matched ? `matched from ${recipe.matched}`
+    : recipe.seed === null ? 'read from the pedal' : `seed ${recipe.seed}`;
   const lines = [`${pedal.name} recipe${styleNote} (${origin}${lockNote}${biasNote})`];
   const patch = [recipe.patchName ? `Patch name: ${recipe.patchName}` : '', recipe.level !== undefined ? `Level: ${recipe.level}` : ''];
   if (patch.some(Boolean)) lines.push(patch.filter(Boolean).join(' · '));

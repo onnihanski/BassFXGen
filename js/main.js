@@ -16,6 +16,7 @@ import { initPedal } from './pedal-ui.js';
 import { libraryGroups, categoryCounts, startValues } from './library.js';
 import { linkValues } from './param-grid.js';
 import { encodeRecipe, decodeRecipe, linkPedalId } from './share-link.js';
+import { initMatch } from './match-ui.js';
 
 const PEDAL_KEY = 'b2four.includePedal';
 const SELECTED_PEDAL_KEY = 'bassfxgen.pedal';
@@ -83,6 +84,7 @@ let confirmDeleteId = null; // favourite whose "Delete" was clicked once
 let ratings = [];
 let confirmReset = false;    // "Reset ratings" was clicked once
 let pedalUi = null;          // "Pedal (MIDI)" section, see pedal-ui.js
+let matchUi = null;          // "Match from audio" section, see match-ui.js
 let editingChain = false;    // "Edit chain" is on: swap, add, remove and move pedals
 let libraryCategory = '';    // category chip picked in the pedal library ('' = all)
 let draggedEffect = null;    // library pedal being dragged onto the chain
@@ -313,6 +315,7 @@ function markEdited() {
 function recipeOrigin(recipe) {
   if (recipe.built) return recipe.slots.length ? 'built by hand' : 'empty: pick pedals from the library below';
   if (recipe.edited) return 'edited';
+  if (recipe.matched) return `matched from ${recipe.matched}`;
   return recipe.seed === null ? 'read from the pedal' : `seed ${recipe.seed}`;
 }
 
@@ -653,6 +656,15 @@ function showPedalRecipe(recipe, notes) {
   els.status.textContent = notes.length
     ? `Patch "${recipe.patchName}" read from the pedal. ${notes.join('. ')}.`
     : `Patch "${recipe.patchName}" read from the pedal.`;
+}
+
+// A recipe matched from an audio clip (match-ui.js). Like a pedal read, it has no seed.
+function showMatchedRecipe(recipe, message) {
+  currentRecipe = recipe;
+  render(currentRecipe);
+  els.seedInput.value = '';
+  els.status.textContent = message;
+  pedalUi?.recipeChanged();
 }
 
 // Older copy method for browsers that block navigator.clipboard.
@@ -1079,6 +1091,7 @@ async function usePedal(p) {
   }
 
   renderAddons();
+  matchUi?.pedalChanged();
   currentRecipe = null; // a recipe for the other pedal doesn't carry over
   loadPedalFavourites();
   loadPedalRatings();
@@ -1117,6 +1130,9 @@ async function init() {
   }
   els.pedalSelect.addEventListener('change', onPedalChange);
   pedalUi = initPedal(() => currentRecipe, () => effectsById, () => pedal, showPedalRecipe);
+  matchUi = initMatch({
+    getPedal: () => pedal, getEffects: () => effects, getInstalledAddons: installedAddons, showRecipe: showMatchedRecipe,
+  });
 
   initRatings();
 
