@@ -6,7 +6,8 @@
     "Param type 'list': one of the listed values. Ranges with a gap or extra values (e.g. -10 - -1, 1 - 10 or OFF, 1 - 6) are written out as lists.",
     "Delay MODE also has tempo-synced note values, which the PDF shows only as icons; only SHORT and LONG are listed here.",
     "OUTPUT VOLUME PEDAL is left out: it has no parameters and its level is not stored in the patch.",
-    "Not added yet (open questions in issue #7): effects with frequency (Hz) knobs, SUN CB (DIST OFF - 100), ENVELOPE GENERATOR FILTER (TYPE HPF2 - LPF4), DUAL DELAY."
+    "Values not listed in the PDF were read from the pedal by the user: the amps' MID-FREQ (32 Hz - 6.3 kHz) and SUN CB DIST (OFF, then 0 - 100).",
+    "Not added yet (open questions in issue #7): other effects with frequency (Hz) knobs, ENVELOPE GENERATOR FILTER (TYPE HPF2 - LPF4), DUAL DELAY."
   ],
   "effects": [
     {
@@ -941,6 +942,21 @@
       ]
     },
     {
+      "id": "ampg-svt",
+      "name": "AMPG SVT",
+      "category": "BASS AMP",
+      "params": [
+        { "name": "BASS", "type": "range", "min": -20, "max": 20, "decimals": 1 },
+        { "name": "MID-FREQ", "type": "list", "values": ["32 Hz", "40 Hz", "50 Hz", "63 Hz", "70 Hz", "80 Hz", "100 Hz", "120 Hz", "140 Hz", "150 Hz", "160 Hz", "180 Hz", "200 Hz", "220 Hz", "250 Hz", "300 Hz", "350 Hz", "400 Hz", "450 Hz", "500 Hz", "630 Hz", "800 Hz", "1.0 kHz", "1.2 kHz", "1.6 kHz", "2.0 kHz", "2.5 kHz", "3.0 kHz", "3.6 kHz", "4.0 kHz", "4.5 kHz", "6.3 kHz"] },
+        { "name": "MID", "type": "range", "min": -20, "max": 20, "decimals": 1 },
+        { "name": "TREBLE", "type": "range", "min": -20, "max": 20, "decimals": 1 },
+        { "name": "GAIN", "type": "range", "min": 0, "max": 100 },
+        { "name": "ULTRA", "type": "list", "values": ["OFF", "LOW", "HI", "BOTH", "CUT"] },
+        { "name": "VOL", "type": "range", "min": 0, "max": 100 },
+        { "name": "BLEND", "type": "range", "min": 0, "max": 100 }
+      ]
+    },
+    {
       "id": "ag-750",
       "name": "AG 750",
       "category": "BASS AMP",
@@ -951,6 +967,21 @@
         { "name": "GAIN", "type": "range", "min": 0, "max": 100 },
         { "name": "BRIGHT", "type": "list", "values": ["OFF", "ON"] },
         { "name": "DEEP", "type": "list", "values": ["OFF", "ON"] },
+        { "name": "VOL", "type": "range", "min": 0, "max": 100 },
+        { "name": "BLEND", "type": "range", "min": 0, "max": 100 }
+      ]
+    },
+    {
+      "id": "smr400",
+      "name": "SMR400",
+      "category": "BASS AMP",
+      "params": [
+        { "name": "BASS", "type": "range", "min": -15, "max": 15, "decimals": 1 },
+        { "name": "MID-FREQ", "type": "list", "values": ["32 Hz", "40 Hz", "50 Hz", "63 Hz", "70 Hz", "80 Hz", "100 Hz", "120 Hz", "140 Hz", "150 Hz", "160 Hz", "180 Hz", "200 Hz", "220 Hz", "250 Hz", "300 Hz", "350 Hz", "400 Hz", "450 Hz", "500 Hz", "630 Hz", "800 Hz", "1.0 kHz", "1.2 kHz", "1.6 kHz", "2.0 kHz", "2.5 kHz", "3.0 kHz", "3.6 kHz", "4.0 kHz", "4.5 kHz", "6.3 kHz"] },
+        { "name": "MID", "type": "range", "min": -15, "max": 15, "decimals": 1 },
+        { "name": "TREBLE", "type": "range", "min": -15, "max": 15, "decimals": 1 },
+        { "name": "GAIN", "type": "range", "min": 0, "max": 100 },
+        { "name": "ENHANCE", "type": "range", "min": 0, "max": 100 },
         { "name": "VOL", "type": "range", "min": 0, "max": 100 },
         { "name": "BLEND", "type": "range", "min": 0, "max": 100 }
       ]
@@ -993,6 +1024,51 @@
         { "name": "TREBLE", "type": "range", "min": -15, "max": 15, "decimals": 1 },
         { "name": "GAIN", "type": "range", "min": 0, "max": 100 },
         { "name": "SHAPE", "type": "list", "values": ["OFF", 1, 2] },
+        { "name": "VOL", "type": "range", "min": 0, "max": 100 },
+        { "name": "BLEND", "type": "range", "min": 0, "max": 100 }
+      ]
+    },
+    {
+      "id": "b-man100",
+      "name": "B-MAN100",
+      "category": "BASS AMP",
+      "params": [
+        { "name": "BASS", "type": "range", "min": 10, "max": 100 },
+        { "name": "MID-FREQ", "type": "list", "values": ["32 Hz", "40 Hz", "50 Hz", "63 Hz", "70 Hz", "80 Hz", "100 Hz", "120 Hz", "140 Hz", "150 Hz", "160 Hz", "180 Hz", "200 Hz", "220 Hz", "250 Hz", "300 Hz", "350 Hz", "400 Hz", "450 Hz", "500 Hz", "630 Hz", "800 Hz", "1.0 kHz", "1.2 kHz", "1.6 kHz", "2.0 kHz", "2.5 kHz", "3.0 kHz", "3.6 kHz", "4.0 kHz", "4.5 kHz", "6.3 kHz"] },
+        { "name": "MID", "type": "range", "min": 10, "max": 100 },
+        { "name": "TREBLE", "type": "range", "min": 10, "max": 100 },
+        { "name": "GAIN", "type": "range", "min": 10, "max": 100 },
+        { "name": "DEEP", "type": "list", "values": ["OFF", "ON"] },
+        { "name": "VOL", "type": "range", "min": 10, "max": 100 },
+        { "name": "BLEND", "type": "range", "min": 0, "max": 100 }
+      ]
+    },
+    {
+      "id": "ac-370",
+      "name": "AC 370",
+      "category": "BASS AMP",
+      "params": [
+        { "name": "BASS", "type": "range", "min": 0, "max": 100 },
+        { "name": "MID-FREQ", "type": "list", "values": ["32 Hz", "40 Hz", "50 Hz", "63 Hz", "70 Hz", "80 Hz", "100 Hz", "120 Hz", "140 Hz", "150 Hz", "160 Hz", "180 Hz", "200 Hz", "220 Hz", "250 Hz", "300 Hz", "350 Hz", "400 Hz", "450 Hz", "500 Hz", "630 Hz", "800 Hz", "1.0 kHz", "1.2 kHz", "1.6 kHz", "2.0 kHz", "2.5 kHz", "3.0 kHz", "3.6 kHz", "4.0 kHz", "4.5 kHz", "6.3 kHz"] },
+        { "name": "MID", "type": "range", "min": 0, "max": 100 },
+        { "name": "TREBLE", "type": "range", "min": 0, "max": 100 },
+        { "name": "GAIN", "type": "range", "min": 0, "max": 100 },
+        { "name": "BRIGHT", "type": "list", "values": ["OFF", "ON"] },
+        { "name": "VOL", "type": "range", "min": 0, "max": 100 },
+        { "name": "BLEND", "type": "range", "min": 0, "max": 100 }
+      ]
+    },
+    {
+      "id": "sun-cb",
+      "name": "SUN CB",
+      "category": "BASS AMP",
+      "params": [
+        { "name": "INPUT", "type": "list", "values": ["NORMAL", "BRIGHT"] },
+        { "name": "BASS", "type": "range", "min": 0, "max": 100 },
+        { "name": "MID", "type": "range", "min": 0, "max": 100 },
+        { "name": "TREBLE", "type": "range", "min": 0, "max": 100 },
+        { "name": "DIST", "type": "list", "values": ["OFF", 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100] },
+        { "name": "HIBOOST", "type": "list", "values": ["OFF", "ON"] },
         { "name": "VOL", "type": "range", "min": 0, "max": 100 },
         { "name": "BLEND", "type": "range", "min": 0, "max": 100 }
       ]
