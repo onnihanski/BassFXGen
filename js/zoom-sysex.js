@@ -14,10 +14,11 @@ export const IDENTITY_REQUEST = [0xf0, 0x7e, 0x7f, 0x06, 0x01, 0xf7];
 // Pedals we know by their identity reply: family code and model number
 // (both 2 bytes, LSB first). Source: zoom-explorer src/miditools.ts.
 // The device ID is the byte used in Zoom's own messages (F0 52 00 <id> ...).
-// nameLength 16 was checked on a B2 FOUR (2026-12-08). maxLevel is a GUESS:
+// nameLength: the NAME chunk has 16 bytes, but patches saved by the B2 FOUR hold
+// 14 characters and two zero bytes (all 300 patches in a backup, 2026-12-08). maxLevel is a GUESS:
 // the patch level range is not documented.
 export const KNOWN_PEDALS = [
-  { name: 'B2 FOUR', family: [0x6e, 0x00], model: [0x21, 0x00], deviceId: 0x6e, maxEffects: 5, nameLength: 16, maxLevel: 100 },
+  { name: 'B2 FOUR', family: [0x6e, 0x00], model: [0x21, 0x00], deviceId: 0x6e, maxEffects: 5, nameLength: 14, maxLevel: 100 },
   { name: 'G2/G2X FOUR', family: [0x6e, 0x00], model: [0x1c, 0x00], deviceId: 0x6e, maxEffects: 6, nameLength: 16, maxLevel: 100 },
 ];
 

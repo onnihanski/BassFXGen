@@ -152,3 +152,60 @@ test('backup keeps every patch byte for byte, with name and number', () => {
   assert.equal(back.patches[1].name, '');
   assert.equal(back.patches[1].data, '00000000');
 });
+
+import { buildPatch, isEmptyPatch, slotWriteMessage } from '../js/zoom-patch.js';
+
+const saved = load('./fixtures/b2four-backup-patches.json');
+const byId = new Map(effects.map((e) => [e.id, e]));
+
+test('real backup: the empty slot is recognised, Tididi is not', () => {
+  assert.equal(isEmptyPatch(parsePTCF(hexToBytes(saved.empty.data))), true);
+  assert.equal(isEmptyPatch(parsePTCF(hexToBytes(saved.tididi.data))), false);
+});
+
+test('a patch built on the empty slot matches the pedal\'s own Tididi patch', () => {
+  const real = hexToBytes(saved.tididi.data);
+  const { recipe } = patchToRecipe(parsePTCF(real), effects, midi, 'b2four');
+  const built = buildPatch(hexToBytes(saved.empty.data), recipe, byId, midi, 'Tididi', rawValue);
+  const differ = [];
+  real.forEach((b, i) => { if (built[i] !== b) differ.push(i); });
+  // Only PRM2 bytes 246–248 differ: patch settings we don't set (level/tempo),
+  // which stay as in the empty slot.
+  assert.deepEqual(differ, [246, 247, 248]);
+});
+
+test('built patches read back as the same recipe, with amp hidden knobs set', () => {
+  const template = hexToBytes(saved.empty.data);
+  for (let seed = 1; seed <= 100; seed++) {
+    const recipe = generateRandom(effects, seed, { includePedal: true });
+    const built = buildPatch(template, recipe, byId, midi, `Seed ${seed}`, rawValue);
+    const patch = parsePTCF(built);
+    assert.equal(patch.name, `Seed ${seed}`);
+    const back = patchToRecipe(patch, effects, midi, 'b2four').recipe;
+    assert.deepEqual(back.slots.map((s) => s.effectId), recipe.slots.map((s) => s.effectId));
+    for (const [i, slot] of recipe.slots.entries()) {
+      const map = midi[slot.effectId];
+      for (const { index, default: value } of map.hiddenDefaults ?? []) {
+        assert.equal(patch.effects[i].raw[index], value);
+      }
+    }
+  }
+});
+
+test('names: 14 characters, padded with spaces, then two zero bytes', () => {
+  const built = buildPatch(hexToBytes(saved.empty.data), { slots: [] }, byId, midi, 'Funk', rawValue);
+  assert.equal(parsePTCF(built).name, 'Funk');
+  const at = Array.from(built).findIndex((b, i) => String.fromCharCode(...built.slice(i, i + 4)) === 'NAME') + 8;
+  assert.deepEqual(Array.from(built.slice(at, at + 16)), [...'Funk'].map((c) => c.charCodeAt(0)).concat(Array(10).fill(0x20), [0, 0]));
+});
+
+test('slot write message has the same layout as the pedal\'s own slot dump', () => {
+  const data = hexToBytes(saved.tididi.data);
+  const msg = slotWriteMessage(0x6e, 25, 6, data);
+  assert.ok(msg.slice(1, -1).every((b) => b < 0x80));
+  const parsed = parseSlotPatchDump(msg);
+  assert.equal(parsed.bank, 25);
+  assert.equal(parsed.program, 6);
+  assert.equal(parsed.checksumOk, true);
+  assert.deepEqual(Array.from(parsed.data), Array.from(data));
+});

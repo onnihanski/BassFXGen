@@ -123,6 +123,15 @@ function readBits(entry, start, width) {
   return value;
 }
 
+function writeBits(entry, start, width, value) {
+  for (let i = 0; i < width; i++) {
+    const bit = start + i;
+    const mask = 1 << (bit & 7);
+    if (Math.floor(value / 2 ** i) % 2) entry[bit >> 3] |= mask;
+    else entry[bit >> 3] &= ~mask;
+  }
+}
+
 // PTCF patch: "PTCF" <length> <version> <number of effects> <target> 6 bytes
 // <short name, 10 chars> <effect IDs, 4 bytes each> then chunks
 // (TXJ1, TXE1, EDTB = effect settings, PRM2, NAME = full name), each "<ID> <length> <data>".
@@ -156,6 +165,89 @@ export function parsePTCF(data) {
   const name = (chunks.has('NAME') ? readText(chunks.get('NAME'), 0, chunks.get('NAME').length) : shortName)
     .replace(/\0/g, '').trimEnd();
   return { name, effects };
+}
+
+// Where things are in a PTCF patch: { count, idsAt, chunks: Map(id -> { at, length }) }.
+function ptcfLayout(data) {
+  const total = readU32(data, 4);
+  const count = readU32(data, 12);
+  const chunks = new Map();
+  let at = 36 + 4 * count;
+  while (at + 8 <= total) {
+    const length = readU32(data, at + 4);
+    chunks.set(readText(data, at, 4), { at: at + 8, length });
+    at += 8 + length;
+  }
+  return { count, idsAt: 36, chunks };
+}
+
+// An empty memory slot: named "Empty" with no effects (as in a real backup:
+// all 43 empty slots looked like this).
+export function isEmptyPatch(patch) {
+  return patch.name === 'Empty' && patch.effects.every((e) => isSkippedId(e.zoomId));
+}
+
+const writeU32 = (d, at, v) => { d[at] = v & 0xff; d[at + 1] = (v >>> 8) & 0xff; d[at + 2] = (v >>> 16) & 0xff; d[at + 3] = (v >>> 24) & 0xff; };
+// text padded with spaces to padTo characters, then zero bytes up to length.
+const writeText = (d, at, length, text, padTo = length) => {
+  for (let i = 0; i < length; i++) d[at + i] = i < text.length ? text.charCodeAt(i) : i < padTo ? 0x20 : 0;
+};
+
+// A new patch with the recipe's effects, built on a patch from the pedal
+// (normally the empty slot it will be written to), so every part we don't
+// know about stays as the pedal made it. Effect slots after the recipe are
+// emptied; the last entry (BPM) is kept. Hidden knobs get the pedal's value
+// (hiddenDefaults), other unused bits stay 0.
+// rawValueFor(param, spec, value) is rawValue() from zoom-sysex.js.
+// name: at most nameLength characters (14 on the B2 FOUR: saved patches pad the
+// 16-byte NAME chunk to 14 characters with spaces and end it with two zero bytes).
+export function buildPatch(template, recipe, effectsById, midiMap, name, rawValueFor, nameLength = 14) {
+  const data = Uint8Array.from(template);
+  if (readText(data, 0, 4) !== 'PTCF') throw new Error('The template is not a Zoom patch');
+  const { count, idsAt, chunks } = ptcfLayout(data);
+  const edtb = chunks.get('EDTB');
+  if (!edtb || edtb.length < count * EDTB_ENTRY_SIZE) throw new Error('The template has no effect settings');
+  const effectSlots = count - 1; // the last entry is BPM
+  if (recipe.slots.length > effectSlots) throw new Error(`At most ${effectSlots} effects fit in a patch`);
+  for (let slot = 0; slot < effectSlots; slot++) {
+    const entry = new Uint8Array(EDTB_ENTRY_SIZE);
+    let zoomId = 0;
+    const recipeSlot = recipe.slots[slot];
+    if (recipeSlot) {
+      const effect = effectsById.get(recipeSlot.effectId);
+      const map = midiMap[recipeSlot.effectId];
+      if (!effect || !map) throw new Error(`No MIDI data for effect "${recipeSlot.effectId}"`);
+      zoomId = Number(map.zoomId);
+      writeBits(entry, 0, 1, 1);
+      writeBits(entry, 1, 29, zoomId);
+      let bit = 30;
+      const raws = effect.params.map((param, i) => rawValueFor(param, map.params[i], recipeSlot.values[param.name]));
+      for (const { index, default: value } of map.hiddenDefaults ?? []) raws[index] = value;
+      raws.forEach((raw, i) => {
+        writeBits(entry, bit, EDTB_PARAM_WIDTHS[i], raw ?? 0);
+        bit += EDTB_PARAM_WIDTHS[i];
+      });
+    } else {
+      writeBits(entry, 0, 1, 1); // empty entries in real patches have the on bit set
+    }
+    data.set(entry, edtb.at + slot * EDTB_ENTRY_SIZE);
+    writeU32(data, idsAt + 4 * slot, zoomId);
+  }
+  writeText(data, 26, 10, name.slice(0, 10));
+  const nameChunk = chunks.get('NAME');
+  if (nameChunk) writeText(data, nameChunk.at, nameChunk.length, name.slice(0, nameLength), nameLength);
+  return data;
+}
+
+// Store a patch in a memory slot: F0 52 00 <id> 45 00 00 <bank 2> <program 2>
+// <length 2> <patch, 7-bit packed> <checksum 5> F7. The same layout as the dump
+// the pedal sends; the pedal answers OK (00 00), per zoom-explorer.
+export function slotWriteMessage(deviceId, bank, program, data) {
+  const checksum = zoomChecksum(data);
+  return [
+    0xf0, 0x52, 0x00, deviceId, 0x45, 0x00, 0x00, ...lsbMsb(bank), ...lsbMsb(program), ...lsbMsb(data.length),
+    ...eightToSeven(data), ...[0, 7, 14, 21, 28].map((shift) => Math.floor(checksum / 2 ** shift) & 0x7f), 0xf7,
+  ];
 }
 
 // --- Raw values back to recipe values ---------------------------------------

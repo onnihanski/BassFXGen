@@ -1,9 +1,12 @@
 // Web MIDI connection to a Zoom pedal. Browser only (uses navigator.requestMIDIAccess).
 // The message formats are in zoom-sysex.js; this file only sends, receives and logs.
 
-import { IDENTITY_REQUEST, parseIdentityReply, expectedReply, isCurrentPatchDump, toHex } from './zoom-sysex.js';
+import {
+  IDENTITY_REQUEST, parseIdentityReply, expectedReply, isCurrentPatchDump, isZoomOk, toHex,
+} from './zoom-sysex.js';
 import {
   requestCurrentPatch, requestBankInfo, isBankInfo, parseBankInfo, requestSlotPatch, parseSlotPatchDump, isSlotPatchDump,
+  slotWriteMessage,
 } from './zoom-patch.js';
 
 const REPLY_TIMEOUT_MS = 1000;
@@ -144,6 +147,33 @@ export function readCurrentPatch(connection) {
   );
 }
 
+// Read one memory slot. Resolves to parseSlotPatchDump()'s result, or null.
+export async function readSlot(connection, bank, program, note = `Read bank ${bank} program ${program}`) {
+  const dump = await connection.request(
+    requestSlotPatch(connection.pedal.deviceId, bank, program),
+    (data) => {
+      if (!isSlotPatchDump(data)) return false;
+      const p = parseSlotPatchDump(data);
+      return p !== null && p.bank === bank && p.program === program;
+    },
+    note,
+    3000,
+  );
+  return dump && parseSlotPatchDump(dump);
+}
+
+// Store patch data in a memory slot (45 00). Resolves to true when the pedal
+// answers OK. This WRITES to the pedal: callers check the slot is empty first.
+export async function writeSlot(connection, bank, program, data) {
+  const reply = await connection.request(
+    slotWriteMessage(connection.pedal.deviceId, bank, program, data),
+    isZoomOk,
+    `Write bank ${bank} program ${program}`,
+    3000,
+  );
+  return reply !== null;
+}
+
 // Download every memory slot (read only, nothing is written to the pedal).
 // Returns { info, patches: [{ bank, program, data }], failed: [number] }.
 export async function downloadAllPatches(connection, onProgress = () => {}) {
@@ -158,17 +188,7 @@ export async function downloadAllPatches(connection, onProgress = () => {}) {
   for (let n = 0; n < info.patchCount; n++) {
     const bank = Math.floor(n / info.patchesPerBank);
     const program = n % info.patchesPerBank;
-    const dump = await connection.request(
-      requestSlotPatch(id, bank, program),
-      (data) => {
-        if (!isSlotPatchDump(data)) return false;
-        const p = parseSlotPatchDump(data);
-        return p !== null && p.bank === bank && p.program === program;
-      },
-      `Read patch ${n + 1}`,
-      3000,
-    );
-    const parsed = dump && parseSlotPatchDump(dump);
+    const parsed = await readSlot(connection, bank, program, `Read patch ${n + 1}`);
     if (parsed && parsed.checksumOk) patches.push({ bank, program, data: parsed.data });
     else failed.push(n + 1);
     onProgress(n + 1, info.patchCount);

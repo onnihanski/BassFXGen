@@ -2,10 +2,12 @@
 // Experimental: the Zoom protocol is reverse engineered (see zoom-sysex.js).
 
 import {
-  connectPedal, sendMessages, readCurrentPatch, downloadAllPatches, formatLogLine, midiSupported,
+  connectPedal, sendMessages, readCurrentPatch, downloadAllPatches, readSlot, writeSlot, formatLogLine, midiSupported,
 } from './midi.js';
-import { parseCurrentPatchDump, parsePTCF, patchToRecipe, makeBackup } from './zoom-patch.js';
-import { recipeToMessages, checkPatchName, toHex } from './zoom-sysex.js';
+import {
+  parseCurrentPatchDump, parsePTCF, patchToRecipe, makeBackup, isEmptyPatch, buildPatch,
+} from './zoom-patch.js';
+import { recipeToMessages, checkPatchName, rawValue, toHex } from './zoom-sysex.js';
 
 const MAX_LOG_LINES = 500;
 
@@ -17,6 +19,8 @@ const els = {
   read: document.getElementById('midi-read'),
   backup: document.getElementById('midi-backup'),
   audition: document.getElementById('midi-audition'),
+  slot: document.getElementById('midi-slot'),
+  write: document.getElementById('midi-write'),
   name: document.getElementById('midi-name'),
   level: document.getElementById('midi-level'),
   status: document.getElementById('midi-status'),
@@ -26,6 +30,7 @@ const els = {
 
 let connection = null;
 let firmware = '';
+let backedUp = null; // { patchesPerBank } after a backup in this session
 const midiMaps = new Map(); // midiPath -> effects
 let busy = false;
 const logLines = [];
@@ -42,6 +47,8 @@ function updateButtons(getRecipe) {
   els.send.disabled = busy || !connection || !connection.pedal || !els.confirm.checked || !getRecipe();
   els.read.disabled = busy || !connection || !connection.pedal;
   els.backup.disabled = els.read.disabled;
+  els.slot.disabled = els.read.disabled || els.slot.options.length === 0 || els.slot.value === '';
+  els.write.disabled = els.slot.disabled || !getRecipe();
 }
 
 async function onConnect(getRecipe) {
@@ -196,6 +203,70 @@ async function onRead(getRecipe, effects, profile, onRecipe) {
   updateButtons(getRecipe);
 }
 
+// After a backup: offer the empty memory slots for "Save recipe to this slot".
+function fillEmptySlots(patches, patchesPerBank) {
+  backedUp = { patchesPerBank };
+  const options = [];
+  for (const { bank, program, data } of patches) {
+    let empty = false;
+    try { empty = isEmptyPatch(parsePTCF(data)); } catch { empty = false; }
+    if (empty) {
+      const number = bank * patchesPerBank + program + 1;
+      options.push(new Option(`Patch ${number}`, `${bank}:${program}`));
+    }
+  }
+  if (options.length === 0) options.push(new Option('No empty slots', ''));
+  els.slot.replaceChildren(...options);
+}
+
+// Save the recipe into an empty memory slot. Safety: only after a backup in
+// this session, only to a slot the backup found empty, and the slot is read
+// again right before writing; it must still be empty.
+async function onWrite(getRecipe, effectsById, profile) {
+  const recipe = getRecipe();
+  if (!recipe || !connection?.pedal || !backedUp || els.slot.value === '') return;
+  const problem = profileProblem(profile);
+  if (problem) {
+    els.status.textContent = problem;
+    return;
+  }
+  const name = els.name.value.trim() || 'BassFXGen';
+  const nameError = checkPatchName(name, connection.pedal.nameLength);
+  if (nameError) {
+    els.status.textContent = nameError;
+    return;
+  }
+  const [bank, program] = els.slot.value.split(':').map(Number);
+  const number = bank * backedUp.patchesPerBank + program + 1;
+  busy = true;
+  updateButtons(getRecipe);
+  try {
+    const map = await loadMidiMap(profile.midiPath);
+    els.status.textContent = `Checking that patch ${number} is still empty…`;
+    const before = await readSlot(connection, bank, program);
+    if (!before || !before.checksumOk) throw new Error(`could not read patch ${number}`);
+    if (!isEmptyPatch(parsePTCF(before.data))) throw new Error(`patch ${number} is not empty any more, nothing was written`);
+    const data = buildPatch(before.data, recipe, effectsById, map, name, rawValue, connection.pedal.nameLength);
+    els.status.textContent = `Saving to patch ${number}…`;
+    log('info', null, `Writing "${name}" to patch ${number} (bank ${bank}, program ${program})`);
+    if (!(await writeSlot(connection, bank, program, data))) throw new Error('the pedal did not confirm the write');
+    // Read it back and compare byte for byte.
+    const after = await readSlot(connection, bank, program);
+    const same = after && after.checksumOk && after.data.length === data.length && after.data.every((b, i) => b === data[i]);
+    els.status.textContent = same
+      ? `Saved "${name}" to patch ${number}, and read it back unchanged.`
+      : `Saved "${name}" to patch ${number}, but reading it back gave different data. Copy the MIDI log and share it.`;
+    // The slot is not empty any more.
+    [...els.slot.options].find((o) => o.value === `${bank}:${program}`)?.remove();
+    if (els.slot.options.length === 0) els.slot.append(new Option('No empty slots', ''));
+  } catch (err) {
+    els.status.textContent = `Saving failed: ${err.message}.`;
+    log('info', null, `Error: ${err.message}`);
+  }
+  busy = false;
+  updateButtons(getRecipe);
+}
+
 function downloadJson(object, fileName) {
   const blob = new Blob([JSON.stringify(object, null, 2)], { type: 'application/json' });
   const url = URL.createObjectURL(blob);
@@ -220,6 +291,7 @@ async function onBackup(getRecipe) {
     const backup = makeBackup({
       pedalName: connection.pedal.name, firmware, patchesPerBank: info.patchesPerBank, patches,
     });
+    fillEmptySlots(patches, info.patchesPerBank);
     const day = backup.createdAt.slice(0, 10);
     downloadJson(backup, `${connection.pedal.name.replace(/[^A-Za-z0-9]+/g, '-').toLowerCase()}-backup-${day}.json`);
     els.status.textContent = failed.length === 0
@@ -256,6 +328,8 @@ export function initPedal(getRecipe, effectsById, getProfile, onRecipe) {
   els.send.addEventListener('click', () => onSend(getRecipe, effectsById(), getProfile()));
   els.read.addEventListener('click', () => onRead(getRecipe, [...effectsById().values()], getProfile(), onRecipe));
   els.backup.addEventListener('click', () => onBackup(getRecipe));
+  els.slot.addEventListener('change', () => updateButtons(getRecipe));
+  els.write.addEventListener('click', () => onWrite(getRecipe, effectsById(), getProfile()));
   els.confirm.addEventListener('change', () => updateButtons(getRecipe));
   els.copyLog.addEventListener('click', copyLog);
   updateButtons(getRecipe);

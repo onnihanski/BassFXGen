@@ -92,7 +92,8 @@
         that is selected on the pedal. AUTO SAVE is on by default, so that patch is overwritten:
         first select a patch you don't need, or turn AUTO SAVE off (manual p. 77).
         "Read patch from pedal" copies the selected patch onto the recipe card, and "Back up all patches"
-        saves every patch to a file. Neither changes anything on the pedal.</p>
+        saves every patch to a file. Neither changes anything on the pedal. After a backup, the recipe can
+        be saved into an empty memory slot (named "Empty"); other slots are never written.</p>
       <div class="pedal-actions">
         <button type="button" id="midi-connect">Connect to pedal</button>
         <span id="midi-device" class="midi-device"></span>
@@ -107,7 +108,7 @@
       </label>
       <div class="pedal-fields">
         <label>Patch name
-          <input id="midi-name" type="text" maxlength="16" autocomplete="off" placeholder="Keep the current name">
+          <input id="midi-name" type="text" maxlength="14" autocomplete="off" placeholder="Keep the current name">
         </label>
         <label>Patch level
           <input id="midi-level" type="number" min="0" max="100" step="1" inputmode="numeric" placeholder="Keep">
@@ -117,6 +118,12 @@
         <button type="button" id="midi-send" disabled>Send recipe to pedal</button>
         <button type="button" id="midi-read" disabled>Read patch from pedal</button>
         <button type="button" id="midi-backup" disabled>Back up all patches</button>
+      </div>
+      <div class="pedal-actions">
+        <label>Empty slot
+          <select id="midi-slot" disabled><option value="">Back up first</option></select>
+        </label>
+        <button type="button" id="midi-write" disabled>Save recipe to this slot</button>
       </div>
       <p id="midi-status" class="status" role="status" aria-live="polite"></p>
       <details class="midi-log">
