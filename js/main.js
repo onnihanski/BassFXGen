@@ -2,7 +2,7 @@
 
 import { generateRandom, generateFromStyle, formatValue, recipeToText } from './generator.js';
 import { randomSeed } from './random.js';
-import { MAX_EFFECTS } from './rules.js';
+import { PEDALS, DEFAULT_PEDAL } from './pedals.js';
 import {
   makeFavourite, addFavourite, renameFavourite, removeFavourite,
   favouriteToRecipe, loadFavourites, saveFavourites,
@@ -10,8 +10,14 @@ import {
 } from './favourites.js';
 
 const PEDAL_KEY = 'b2four.includePedal';
+const SELECTED_PEDAL_KEY = 'bassfxgen.pedal';
 
 const els = {
+  title: document.getElementById('app-title'),
+  pedalName: document.getElementById('pedal-name'),
+  pedalInputs: document.querySelectorAll('input[name="pedal"]'),
+  styleModeInput: document.querySelector('input[name="mode"][value="style"]'),
+  styleModeNote: document.getElementById('style-mode-note'),
   roll: document.getElementById('roll'),
   seedForm: document.getElementById('seed-form'),
   seedInput: document.getElementById('seed-input'),
@@ -36,9 +42,11 @@ const els = {
   importFile: document.getElementById('import-file'),
 };
 
+let pedal = DEFAULT_PEDAL;
 let effects = [];
 let effectsById = new Map();
-let styles = null;
+let styles = null;      // style templates of the current pedal, null if it has none
+const dataCache = new Map(); // pedal id -> { effects, styles }
 let currentRecipe = null;
 let favourites = [];
 let renamingId = null;      // favourite whose name is being edited
@@ -104,7 +112,10 @@ function renderEmptySlot(index) {
 
 function render(recipe) {
   const items = [];
-  for (let i = 0; i < MAX_EFFECTS; i++) {
+  // The G2 Four's 7th slot is only for a pedal effect, so it shows when the expression pedal is on.
+  const slotCount = Math.max(recipe.slots.length,
+    els.includePedal.checked ? pedal.maxEffects : pedal.maxOtherEffects);
+  for (let i = 0; i < slotCount; i++) {
     items.push(recipe.slots[i] ? renderSlot(recipe.slots[i], i) : renderEmptySlot(i));
   }
   els.slots.replaceChildren(...items);
@@ -124,6 +135,22 @@ function loadIncludePedal() {
     return localStorage.getItem(PEDAL_KEY) === 'true';
   } catch {
     return false;
+  }
+}
+
+function loadSelectedPedal() {
+  try {
+    return PEDALS[localStorage.getItem(SELECTED_PEDAL_KEY)] ?? DEFAULT_PEDAL;
+  } catch {
+    return DEFAULT_PEDAL;
+  }
+}
+
+function saveSelectedPedal(id) {
+  try {
+    localStorage.setItem(SELECTED_PEDAL_KEY, id);
+  } catch {
+    // Not remembered; the switch still works for this visit.
   }
 }
 
@@ -151,7 +178,7 @@ function styleChoice() {
 function show(seed) {
   currentRecipe = currentMode() === 'style'
     ? generateFromStyle(effects, styles, seed, styleChoice())
-    : generateRandom(effects, seed, { locked: lockedSlots(), includePedal: els.includePedal.checked });
+    : generateRandom(effects, seed, { pedal, locked: lockedSlots(), includePedal: els.includePedal.checked });
   render(currentRecipe);
   els.seedInput.value = String(seed);
   els.status.textContent = '';
@@ -173,7 +200,7 @@ function copyWithTextarea(text) {
 
 async function copyRecipe() {
   if (!currentRecipe) return;
-  const text = recipeToText(currentRecipe, effectsById);
+  const text = recipeToText(currentRecipe, effectsById, pedal);
   let ok = false;
   try {
     await navigator.clipboard.writeText(text);
@@ -221,7 +248,7 @@ function storage() {
 // Saves the list and shows an error if the browser refused.
 function commitFavourites(list, message) {
   favourites = list;
-  const ok = storage() !== null && saveFavourites(storage(), favourites);
+  const ok = storage() !== null && saveFavourites(storage(), favourites, pedal);
   renderFavourites();
   els.favStatus.textContent = ok
     ? message
@@ -317,7 +344,7 @@ function exportToFile() {
   const url = URL.createObjectURL(blob);
   const a = el('a');
   a.href = url;
-  a.download = `b2four-favourites-${new Date().toISOString().slice(0, 10)}.json`;
+  a.download = `${pedal.id}-favourites-${new Date().toISOString().slice(0, 10)}.json`;
   document.body.append(a);
   a.click();
   a.remove();
@@ -337,7 +364,7 @@ async function importFromFile() {
     els.favStatus.textContent = 'Could not read the file.';
     return;
   }
-  const result = parseFavouritesFile(text, effectsById);
+  const result = parseFavouritesFile(text, effectsById, { pedal });
   if (result.error) {
     els.favStatus.textContent = `File "${file.name}" is not a favourites file (JSON), so nothing was imported.`;
     return;
@@ -345,7 +372,7 @@ async function importFromFile() {
   const { list, added, duplicates } = mergeFavourites(favourites, result.favourites);
   const parts = [`Imported ${countFavourites(added)}.`];
   if (duplicates) parts.push(`${duplicates} already in the list.`);
-  if (result.skipped) parts.push(`${result.skipped} skipped as invalid.`);
+  if (result.skipped) parts.push(`${result.skipped} skipped as invalid or made for another pedal.`);
   commitFavourites(list, parts.join(' '));
 }
 
@@ -366,38 +393,100 @@ function saveCurrent(event) {
   commitFavourites(addFavourite(favourites, fav), `Saved as favourite: "${fav.name}".`);
 }
 
-function initFavourites() {
+// Loads the current pedal's favourites. Each pedal has its own list in localStorage.
+function loadPedalFavourites() {
   const store = storage();
-  const { favourites: loaded, ok } = store ? loadFavourites(store) : { favourites: [], ok: false };
+  const { favourites: loaded, ok } = store ? loadFavourites(store, pedal) : { favourites: [], ok: false };
   // Stored favourites are checked like imported ones, so a recipe that no
-  // longer matches effects.json can't break the page.
-  const { favourites: valid, skipped } = checkFavourites(loaded, effectsById);
+  // longer matches the effect data can't break the page.
+  const { favourites: valid, skipped } = checkFavourites(loaded, effectsById, { pedal });
   favourites = valid;
+  renamingId = null;
+  confirmDeleteId = null;
   renderFavourites();
+  els.favStatus.textContent = '';
   if (!ok) {
     els.favStatus.textContent = 'Could not read saved favourites from the browser.';
   } else if (skipped) {
     els.favStatus.textContent = `Skipped ${skipped} saved favourites because their data is no longer valid.`;
   }
+}
+
+function initFavourites() {
   els.saveForm.addEventListener('submit', saveCurrent);
   els.exportFav.addEventListener('click', exportToFile);
   els.importFav.addEventListener('click', () => els.importFile.click());
   els.importFile.addEventListener('change', importFromFile);
 }
 
-async function init() {
-  try {
-    [effects, styles] = await Promise.all([
-      loadJson('data/effects.json').then((d) => d.effects),
-      loadJson('data/styles.json'),
+// --- Pedal switch ---
+
+async function loadPedalData(p) {
+  if (!dataCache.has(p.id)) {
+    const [pedalEffects, pedalStyles] = await Promise.all([
+      loadJson(p.effectsPath).then((d) => d.effects),
+      p.stylesPath ? loadJson(p.stylesPath) : null,
     ]);
+    dataCache.set(p.id, { effects: pedalEffects, styles: pedalStyles });
+  }
+  return dataCache.get(p.id);
+}
+
+// Switches to a pedal: its effects, style templates, favourites and texts.
+// Returns false if its data could not be loaded.
+async function usePedal(p) {
+  let data;
+  try {
+    data = await loadPedalData(p);
   } catch (err) {
-    els.status.textContent = `Could not load the data (${err.message}). Start a local server.`;
+    els.status.textContent = `Could not load the ${p.name} data (${err.message}). Start a local server.`;
+    return false;
+  }
+  pedal = p;
+  ({ effects, styles } = data);
+  effectsById = new Map(effects.map((e) => [e.id, e]));
+  for (const input of els.pedalInputs) input.checked = input.value === p.id;
+
+  els.title.textContent = `${p.name} Tone Generator`;
+  document.title = `${p.name} Tone Generator`;
+  els.pedalName.textContent = p.name;
+
+  // Style templates exist for the B2 Four only so far.
+  els.styleModeInput.disabled = !styles;
+  els.styleModeNote.hidden = Boolean(styles);
+  if (styles) {
+    fillSelect(els.genre, styles.genres);
+    fillSelect(els.playingStyle, styles.playingStyles, '(none)');
+    fillSelect(els.tone, styles.tones, '(none)');
+  } else if (currentMode() === 'style') {
+    document.querySelector('input[name="mode"][value="random"]').checked = true;
+  }
+
+  currentRecipe = null; // a recipe for the other pedal doesn't carry over
+  loadPedalFavourites();
+  return true;
+}
+
+async function onPedalChange(event) {
+  const p = PEDALS[event.target.value];
+  if (await usePedal(p)) {
+    saveSelectedPedal(p.id);
+    onModeChange();
+  } else {
+    for (const input of els.pedalInputs) input.checked = input.value === pedal.id;
+  }
+}
+
+async function init() {
+  initFavourites();
+  // Falls back to the B2 Four if the remembered pedal's data can't be loaded.
+  const first = loadSelectedPedal();
+  const ok = await usePedal(first) || (first !== DEFAULT_PEDAL && await usePedal(DEFAULT_PEDAL));
+  if (!ok) {
     els.roll.disabled = true;
     return;
   }
-  effectsById = new Map(effects.map((e) => [e.id, e]));
-  initFavourites();
+  for (const input of els.pedalInputs) input.addEventListener('change', onPedalChange);
 
   els.includePedal.checked = loadIncludePedal();
   els.includePedal.addEventListener('change', () => saveIncludePedal(els.includePedal.checked));
@@ -405,9 +494,6 @@ async function init() {
   els.roll.addEventListener('click', () => show(randomSeed()));
   els.copy.addEventListener('click', copyRecipe);
 
-  fillSelect(els.genre, styles.genres);
-  fillSelect(els.playingStyle, styles.playingStyles, '(none)');
-  fillSelect(els.tone, styles.tones, '(none)');
   for (const select of [els.genre, els.playingStyle, els.tone]) {
     select.addEventListener('change', () => show(randomSeed()));
   }

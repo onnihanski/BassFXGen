@@ -79,6 +79,8 @@ button.primary {
 .mode-switch legend { float: left; margin-right: 4px; color: var(--muted); }
 .mode-switch label { display: flex; align-items: center; gap: 6px; cursor: pointer; }
 .mode-switch input { accent-color: var(--accent); }
+.mode-switch label:has(input:disabled) { opacity: 0.5; cursor: default; }
+.mode-switch .note { color: var(--muted); font-size: 0.9em; }
 
 .style-controls {
   display: flex;

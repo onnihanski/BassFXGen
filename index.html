@@ -9,15 +9,22 @@
 </head>
 <body>
   <header class="site-header">
-    <h1>B2 Four Tone Generator</h1>
-    <p class="lead">Create a patch recipe for the Zoom B2 Four from a style template or at random, then enter it on the pedal by hand.</p>
+    <h1 id="app-title">B2 Four Tone Generator</h1>
+    <p class="lead">Create a patch recipe for the Zoom <span id="pedal-name">B2 Four</span> from a style template or at random, then enter it on the pedal by hand.</p>
   </header>
 
   <main>
     <fieldset class="mode-switch">
+      <legend>Pedal</legend>
+      <label><input type="radio" name="pedal" value="b2four" checked> B2 Four (bass)</label>
+      <label><input type="radio" name="pedal" value="g2four"> G2 Four (guitar)</label>
+    </fieldset>
+
+    <fieldset class="mode-switch">
       <legend>Mode</legend>
       <label><input type="radio" name="mode" value="style" checked> Style template</label>
       <label><input type="radio" name="mode" value="random"> Random</label>
+      <span id="style-mode-note" class="note" hidden>No style templates for this pedal yet.</span>
     </fieldset>
 
     <section id="style-controls" class="style-controls" aria-label="Style template">
@@ -44,7 +51,7 @@
 
       <label class="option">
         <input id="include-pedal" type="checkbox">
-        I have an expression pedal (FP02M)
+        I have an expression pedal (FP02M, or the G2X Four's built-in pedal)
       </label>
     </section>
 
