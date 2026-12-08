@@ -1,0 +1,59 @@
+# BassFXGen
+
+A browser app that creates and edits patch recipes for the Zoom **B2 Four** bass pedal and the
+Zoom **G2 Four / G2X Four** guitar pedal. You get a chain of effects (up to five on the B2, six on
+the G2) with a value for every knob, and you enter it on the pedal by hand (or send it over USB,
+see below).
+
+**Try it:** https://onnihanski.github.io/BassFXGen/
+
+## Features
+
+- **Style mode:** pick a genre, playing style and tone, and get a chain that fits, with a little
+  random variation so each click gives a new version.
+- **Random mode:** a fully random chain that still follows the pedal's rules. Lock the slots you
+  like and roll the rest again.
+- **Build mode:** a pedal library to drag effects onto your own chain.
+- **Editable pedalboard:** turn knobs, reorder pedals and swap effects on the recipe card.
+  "Copy as text" copies the recipe.
+- **Favourites** saved in the browser, with JSON import and export.
+- **Ratings:** like or dislike recipes, and let later rolls lean toward what you like.
+- **Seeds:** the same seed always gives the same recipe.
+- **Pedal gallery** (`gallery.html`): every effect drawn the way the app shows it.
+- **Pedal (MIDI), experimental, B2 Four only:** send a recipe to the pedal, read a patch back,
+  back up all patches to a file, save into an empty slot, and Live mode, where every roll and
+  tweak plays on the pedal right away. The pedal's MIDI protocol is not documented by Zoom, so
+  back up your patches first.
+
+Effect names, parameters and ranges come from Zoom's Effects List PDFs in [`docs/`](docs/).
+
+## Run it locally
+
+No build step and no dependencies: plain HTML, CSS and JavaScript modules.
+
+```sh
+python -m http.server 8000   # then open http://localhost:8000
+npm test                     # runs the tests with Node's built-in test runner
+```
+
+ES modules don't load from a `file://` address, so use a local server.
+
+## Browser notes
+
+- Recipes work in any modern browser.
+- Web MIDI needs a secure page: the HTTPS site above or `localhost`.
+- Chrome and Edge ask for MIDI permission when you press "Connect to pedal".
+- Firefox asks you to install a small site permission add-on the first time a site uses MIDI.
+- Safari has no Web MIDI.
+
+## Credits
+
+The B2 Four MIDI effect IDs and knob values in `data/zoom-b2four-midi.json` come from
+[thammer/zoom-explorer](https://github.com/thammer/zoom-explorer) (MIT). Protocol notes also from
+[mungewell/zoom-zt2](https://github.com/mungewell/zoom-zt2).
+
+## Disclaimer
+
+This is an unofficial hobby project. It is not affiliated with, endorsed by or supported by
+ZOOM Corporation. "Zoom", "B2 Four" and "G2 Four" are trademarks of their owner. Changing patches
+over MIDI is at your own risk.
