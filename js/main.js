@@ -86,14 +86,29 @@ function renderSlot(slot, index) {
     number: index + 1,
     lockable: currentMode() === 'random',
     onLock: () => toggleLock(index),
+    onToggle: () => toggleOn(index),
     onChange: (paramName, value) => editValue(index, paramName, value),
   });
+}
+
+// The footswitch: turn the effect on or off.
+function toggleOn(index) {
+  const slot = currentRecipe.slots[index];
+  slot.off = !slot.off;
+  if (!slot.off) delete slot.off;
+  markEdited();
+  render(currentRecipe);
+  els.slots.children[index].querySelector('.footswitch').focus();
 }
 
 // A knob turned on the recipe card (issue #38). An edited recipe has no seed
 // any more (the seed can't recreate it), so it shows as edited and can't be rated.
 function editValue(index, paramName, value) {
   currentRecipe.slots[index].values[paramName] = value;
+  markEdited();
+}
+
+function markEdited() {
   if (!currentRecipe.edited) {
     currentRecipe.edited = true;
     currentRecipe.seed = null;
@@ -123,7 +138,7 @@ function toggleLock(index) {
   slot.locked = !slot.locked;
   render(currentRecipe);
   // Keep keyboard focus on the same lock button after re-rendering.
-  els.slots.children[index].querySelector('.lock').focus();
+  els.slots.children[index].querySelector('.lock-toggle').focus();
 }
 
 function renderEmptySlot(index) {

@@ -152,3 +152,12 @@ test('copy text says when a recipe was edited by hand (#38)', () => {
   assert.match(text.split('\n')[0], /\(edited\)/);
   assert.doesNotMatch(text, /seed null/);
 });
+
+test('copy text marks an effect that is off (#38)', () => {
+  const effectsById = new Map(effects.map((e) => [e.id, e]));
+  const recipe = generateRandom(effects, 5);
+  recipe.slots[0].off = true;
+  const lines = recipeToText(recipe, effectsById).split('\n');
+  assert.match(lines[1], /\(off\)$/);
+  assert.doesNotMatch(lines[3], /\(off\)/);
+});

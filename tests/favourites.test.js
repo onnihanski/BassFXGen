@@ -241,3 +241,14 @@ test('an edited recipe keeps its edited mark through save, load and import (#38)
   // A generated recipe has no mark.
   assert.equal('edited' in makeFavourite(generateRandom(effects, 7), 'x').recipe, false);
 });
+
+test('an effect turned off stays off in favourites and imports (#38)', () => {
+  const recipe = generateRandom(effects, 7);
+  recipe.slots[0].off = true;
+  const fav = makeFavourite(recipe, 'Off', { id: 'o1', now: NOW });
+  assert.equal(fav.recipe.slots[0].off, true);
+  assert.equal('off' in fav.recipe.slots[1], false);
+  assert.equal(favouriteToRecipe(fav).slots[0].off, true);
+  const { favourite } = checkFavourite(JSON.parse(JSON.stringify(fav)), byId, { now: NOW });
+  assert.equal(favourite.recipe.slots[0].off, true);
+});

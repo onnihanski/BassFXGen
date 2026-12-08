@@ -370,13 +370,27 @@ button.small.danger { border-color: var(--danger); color: var(--danger); font-we
   width: 12px;
   height: 12px;
   border-radius: 50%;
-  background: radial-gradient(circle at 40% 35%, #8a2a22 0 2px, var(--led-off) 4px);
-  box-shadow: 0 0 0 3px #c4c9cd, 0 0 0 4px rgba(0, 0, 0, 0.5), inset 0 1px 2px rgba(0, 0, 0, 0.6);
-}
-.pedal.locked .led {
   background: radial-gradient(circle at 40% 35%, #fff2ee 0 2px, var(--led-on) 5px);
   box-shadow: 0 0 0 3px #c4c9cd, 0 0 0 4px rgba(0, 0, 0, 0.5), 0 0 14px 4px var(--led-on), 0 0 40px 10px rgba(255, 59, 36, 0.35);
 }
+/* Off: dark LED, and the pedal a little dimmer. */
+.pedal.off .led {
+  background: radial-gradient(circle at 40% 35%, #8a2a22 0 2px, var(--led-off) 4px);
+  box-shadow: 0 0 0 3px #c4c9cd, 0 0 0 4px rgba(0, 0, 0, 0.5), inset 0 1px 2px rgba(0, 0, 0, 0.6);
+}
+.pedal.off .face { filter: brightness(0.72) saturate(0.7); }
+.pedal.off .footswitch { filter: brightness(1.25); }
+
+/* Lock (Random mode): a small padlock pill next to the slot number. */
+.lock-toggle {
+  display: inline-flex; align-items: center; gap: 4px;
+  min-height: 26px; padding: 2px 9px; margin-inline: auto 10px;
+  border: 0; border-radius: 999px;
+  background: rgba(0, 0, 0, 0.55); color: #fff;
+  font-size: 0.72rem; font-weight: 700; letter-spacing: 0.04em;
+}
+.lock-toggle:hover:not(:disabled) { background: rgba(0, 0, 0, 0.75); }
+.lock-toggle[aria-pressed="true"] { background: var(--led-on); }
 
 /* --- Controls --- */
 
@@ -562,9 +576,9 @@ button.small.danger { border-color: var(--danger); color: var(--danger); font-we
 .pedal[data-font="tall"] .slot-name { font-family: Bahnschrift, "Franklin Gothic Medium", "Arial Narrow", sans-serif; font-weight: 600; letter-spacing: 0.1em; }
 .pedal[data-font="stencil"] .slot-name { font-family: Stencil, Impact, "Arial Black", sans-serif; letter-spacing: 0.03em; }
 
-/* --- Footswitch: locks the pedal in Random mode --- */
+/* --- Footswitch: turns the effect on and off (LED lit = on) --- */
 
-.lock {
+.footswitch {
   order: 5;
   align-self: center;
   display: flex;
@@ -579,7 +593,7 @@ button.small.danger { border-color: var(--danger); color: var(--danger); font-we
   color: inherit;
   font-weight: 700;
 }
-.lock:hover:not(:disabled) { background: rgba(0, 0, 0, 0.12); }
+.footswitch:hover:not(:disabled) { background: rgba(0, 0, 0, 0.12); }
 .stomp {
   width: 34px;
   height: 34px;
@@ -594,17 +608,7 @@ button.small.danger { border-color: var(--danger); color: var(--danger); font-we
   transition: transform 80ms, box-shadow 80ms;
 }
 .stomp.still { order: 5; align-self: center; margin: 10px 0 8px; }
-.lock:active .stomp { transform: translateY(-1px); box-shadow: 0 1px 0 #5d646a, 0 0 0 5px #b4babf, 0 1px 0 5px #5d646a, 3px 6px 8px 3px rgba(0, 0, 0, 0.45); }
-.lock-text {
-  margin-top: 4px;
-  padding: 1px 10px;
-  border-radius: 999px;
-  font-size: 0.8rem;
-  letter-spacing: 0.04em;
-  background: rgba(0, 0, 0, 0.6);
-  color: #ffffff;
-}
-.lock[aria-pressed="true"] .lock-text { background: var(--led-on); }
+.footswitch:active .stomp { transform: translateY(-1px); box-shadow: 0 1px 0 #5d646a, 0 0 0 5px #b4babf, 0 1px 0 5px #5d646a, 3px 6px 8px 3px rgba(0, 0, 0, 0.45); }
 @media (prefers-reduced-motion: reduce) { .stomp { transition: none; } }
 
 /* --- Shapes --- */
@@ -671,7 +675,7 @@ button.small.danger { border-color: var(--danger); color: var(--danger); font-we
 .pedal[data-shape="treadle"] .face { min-height: 440px; }
 .pedal[data-shape="treadle"] .plate { order: 1; }
 .pedal[data-shape="treadle"] .knobs { order: 3; margin-top: 4px; }
-.pedal[data-shape="treadle"] .lock,
+.pedal[data-shape="treadle"] .footswitch,
 .pedal[data-shape="treadle"] .stomp.still { order: 5; }
 .tread {
   order: 2;

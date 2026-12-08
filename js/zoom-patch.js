@@ -218,7 +218,7 @@ export function buildPatch(template, recipe, effectsById, midiMap, name, rawValu
       const map = midiMap[recipeSlot.effectId];
       if (!effect || !map) throw new Error(`No MIDI data for effect "${recipeSlot.effectId}"`);
       zoomId = Number(map.zoomId);
-      writeBits(entry, 0, 1, 1);
+      writeBits(entry, 0, 1, recipeSlot.off ? 0 : 1);
       writeBits(entry, 1, 29, zoomId);
       let bit = 30;
       const raws = effect.params.map((param, i) => rawValueFor(param, map.params[i], recipeSlot.values[param.name]));
@@ -333,7 +333,6 @@ export function patchToRecipe(patch, effects, midiMap, pedalId) {
       notes.push(`Pedal slot ${slot + 1}: unknown effect 0x${zoomId.toString(16).toUpperCase()} left out`);
       continue;
     }
-    if (!on) notes.push(`${effect.name} is off on the pedal`);
     const values = {};
     effect.params.forEach((param, i) => {
       const result = valueFromRaw(param, midiMap[effectId].params[i], raw[i]);
@@ -345,7 +344,7 @@ export function patchToRecipe(patch, effects, midiMap, pedalId) {
         if (!result.exact) notes.push(`${effect.name} ${param.name}: rounded to ${result.value}`);
       }
     });
-    slots.push({ effectId, name: effect.name, category: effect.category, values, locked: false });
+    slots.push({ effectId, name: effect.name, category: effect.category, values, locked: false, ...(on ? {} : { off: true }) });
   }
   const recipe = { pedal: pedalId, seed: null, source: 'pedal', patchName: patch.name, slots };
   return { recipe, notes };

@@ -236,7 +236,7 @@ export function recipeToText(recipe, effectsById, pedal = DEFAULT_PEDAL) {
     const knobs = effect.params
       .map((p) => `${p.name} ${formatValue(p, slot.values[p.name])}`)
       .join(' · ');
-    lines.push(`${i + 1}. ${slot.name} [${slot.category}]`, `   ${knobs}`);
+    lines.push(`${i + 1}. ${slot.name} [${slot.category}]${slot.off ? ' (off)' : ''}`, `   ${knobs}`);
   });
   return lines.join('\n');
 }

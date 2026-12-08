@@ -117,6 +117,9 @@ function renderKnob(param, value, look, onChange) {
   return cell;
 }
 
+// A padlock, drawn from a constant string (no user data).
+const LOCK_ICON = '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/></svg>';
+
 // Extra hardware drawn for some enclosure shapes.
 function shapeExtras(shape) {
   switch (shape) {
@@ -129,10 +132,13 @@ function shapeExtras(shape) {
 }
 
 // slot: { name, category, values, locked }. effect: its effects.json entry.
-// options: number (slot number shown, or none), lockable, onLock,
+// options: number (slot number shown, or none), lockable, onLock, onToggle
+// (footswitch: effect on/off),
 // onChange(paramName, value) to make the knobs turnable.
 export function renderPedal(slot, effect, look, options = {}) {
-  const li = el('li', slot.locked ? 'pedal locked' : 'pedal');
+  const li = el('li', 'pedal');
+  li.classList.toggle('locked', Boolean(slot.locked));
+  li.classList.toggle('off', Boolean(slot.off));
   li.dataset.shape = look.shape;
   li.dataset.knob = look.knob;
   li.dataset.font = look.font;
@@ -167,7 +173,20 @@ export function renderPedal(slot, effect, look, options = {}) {
     face.append(illo);
   }
   const top = el('div', 'pedal-top');
-  top.append(el('span', 'slot-no', options.number ? String(options.number) : ''), deco('led'));
+  top.append(el('span', 'slot-no', options.number ? String(options.number) : ''));
+  // Lock (Random mode): keep this pedal when rolling again.
+  if (options.lockable) {
+    const lock = el('button', 'lock-toggle');
+    lock.type = 'button';
+    lock.setAttribute('aria-pressed', String(Boolean(slot.locked)));
+    lock.setAttribute('aria-label', `Lock ${slot.name}`);
+    lock.title = slot.locked ? 'Locked: kept when rolling again' : 'Lock: keep this pedal when rolling again';
+    lock.innerHTML = LOCK_ICON;
+    lock.append(slot.locked ? 'Locked' : 'Lock');
+    if (options.onLock) lock.addEventListener('click', options.onLock);
+    top.append(lock);
+  }
+  top.append(deco('led'));
   face.append(top, ...shapeExtras(look.shape));
 
   const knobs = el('div', 'knobs');
@@ -182,17 +201,18 @@ export function renderPedal(slot, effect, look, options = {}) {
   plate.append(el('span', 'slot-name', slot.name.replaceAll('+', '+​')), el('span', 'slot-category', slot.category));
   face.append(plate);
 
-  // The footswitch locks the pedal (Random mode only).
-  if (options.lockable) {
-    const lock = el('button', 'lock');
-    lock.type = 'button';
-    lock.setAttribute('aria-pressed', String(Boolean(slot.locked)));
-    lock.setAttribute('aria-label', `${slot.locked ? 'Unlock' : 'Lock'} ${slot.name}`);
-    lock.append(deco('stomp'), el('span', 'lock-text', slot.locked ? 'Locked' : 'Lock'));
-    if (options.onLock) lock.addEventListener('click', options.onLock);
-    face.append(lock);
+  // The footswitch turns the effect on and off, like on the real pedal; the
+  // LED shows which. Without onToggle it is only drawn.
+  if (options.onToggle) {
+    const footswitch = el('button', 'footswitch');
+    footswitch.type = 'button';
+    footswitch.setAttribute('aria-pressed', String(!slot.off));
+    footswitch.setAttribute('aria-label', `${slot.name} on`);
+    footswitch.title = slot.off ? 'Off: press to turn on' : 'On: press to turn off';
+    footswitch.append(deco('stomp'));
+    footswitch.addEventListener('click', options.onToggle);
+    face.append(footswitch);
   } else {
-    // Not lockable: still draw the footswitch, as decoration.
     face.append(deco('stomp still'));
   }
   li.append(face);
