@@ -73,6 +73,9 @@ button.primary {
 .seed-form label { color: var(--muted); }
 .seed-form input { width: 9.5em; }
 
+.option { display: flex; align-items: center; gap: 8px; cursor: pointer; }
+.option input { width: 1.1em; height: 1.1em; margin: 0; padding: 0; accent-color: var(--accent); }
+
 .recipe-head {
   display: flex;
   align-items: center;
