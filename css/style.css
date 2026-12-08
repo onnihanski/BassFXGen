@@ -918,3 +918,39 @@ body.app {
 /* Room for a full 10-digit seed in the sidebar: no spin buttons. */
 .app .seed-form input { padding-inline: 10px; font-variant-numeric: tabular-nums; -moz-appearance: textfield; appearance: textfield; }
 .app .seed-form input::-webkit-inner-spin-button, .app .seed-form input::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+
+/* --- Edit chain (issue #38): a bar at the top of each pedal, in space the
+   pedal makes for it, so nothing on the pedal is covered. --- */
+.slots.editing .pedal:not(.empty) .pedal-top { display: none; }
+.slots.editing .pedal:not(.empty) .face { padding-top: 96px; }
+.edit-bar {
+  position: absolute; z-index: 6; top: 10px; left: 10px; right: 10px;
+  display: flex; flex-wrap: wrap; align-items: center; gap: 4px;
+  padding: 4px; border-radius: 10px;
+  background: rgba(14, 15, 18, 0.9); box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+  color: #fff;
+}
+.edit-bar .edit-pick { flex: 1 0 100%; }
+.edit-bar .edit-icon:last-child { margin-left: auto; }
+.edit-pick {
+  position: relative; display: flex; align-items: center; gap: 6px;
+  min-height: 36px; padding: 4px 8px; border-radius: 7px;
+  background: #1d1f24; border: 1px solid #3a3d44; color: #fff;
+  font-size: 0.78rem; font-weight: 600; line-height: 1.2; text-align: left;
+}
+.edit-pick-text { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.edit-pick-arrow { flex: none; }
+.edit-pick select { position: absolute; inset: 0; width: 100%; height: 100%; min-height: 0; opacity: 0; cursor: pointer; }
+.edit-pick:focus-within { outline: 2px solid var(--accent); outline-offset: 1px; }
+.edit-pick:hover { border-color: #5a5e66; }
+.edit-icon {
+  flex: none; width: 34px; min-height: 30px; padding: 0;
+  display: grid; place-items: center; border-radius: 7px;
+  background: transparent; border: 0; color: #fff;
+}
+.edit-icon:hover:not(:disabled) { background: rgba(255, 255, 255, 0.12); }
+.edit-icon:disabled { opacity: 0.3; }
+.pedal.empty .edit-pick { width: 88%; margin-top: 10px; }
+.slots.editing .pedal.empty { width: 150px; }
+#edit-chain[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
+.app #edit-chain { min-height: 40px; padding: 6px 14px; border-radius: 10px; background: transparent; }
