@@ -54,6 +54,8 @@ const els = {
   ratingsCount: document.getElementById('ratings-count'),
   resetRatings: document.getElementById('reset-ratings'),
   editChain: document.getElementById('edit-chain'),
+  patchName: document.getElementById('midi-name'),
+  patchLevel: document.getElementById('midi-level'),
 };
 
 let pedal = DEFAULT_PEDAL;
@@ -261,6 +263,8 @@ function render(recipe) {
   renderRating();
   els.copy.disabled = false;
   els.editChain.disabled = false;
+  els.patchName.value = recipe.patchName ?? '';
+  els.patchLevel.value = recipe.level ?? '';
   els.saveFav.disabled = false;
   pedalUi?.refresh();
 }
@@ -789,6 +793,20 @@ async function init() {
 
   els.roll.addEventListener('click', () => show(randomSeed()));
   els.copy.addEventListener('click', copyRecipe);
+  // Patch name and level belong to the recipe: copied, saved with favourites
+  // and sent to the pedal (pedal-ui.js reads the same fields).
+  els.patchName.addEventListener('input', () => {
+    if (!currentRecipe) return;
+    const name = els.patchName.value;
+    if (name.trim()) currentRecipe.patchName = name;
+    else delete currentRecipe.patchName;
+  });
+  els.patchLevel.addEventListener('input', () => {
+    if (!currentRecipe) return;
+    const level = Number(els.patchLevel.value);
+    if (els.patchLevel.value.trim() !== '' && Number.isInteger(level) && level >= 0 && level <= 100) currentRecipe.level = level;
+    else delete currentRecipe.level;
+  });
   els.editChain.addEventListener('click', toggleEditChain);
 
   for (const select of [els.genre, els.playingStyle, els.tone]) {

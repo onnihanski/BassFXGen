@@ -784,8 +784,9 @@ button.small.danger { border-color: var(--danger); color: var(--danger); font-we
 .hint { color: var(--muted); margin: 0 0 12px; max-width: 46em; }
 .pedal-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 8px 0; }
 .midi-device { color: var(--muted); }
-.pedal-fields { display: flex; flex-wrap: wrap; gap: 8px 16px; margin: 8px 0; }
-.pedal-fields label { display: flex; flex-direction: column; gap: 4px; font-size: 0.9rem; }
+.patch-fields { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 8px 16px; margin: 0 0 14px; }
+.patch-fields label { display: flex; align-items: center; gap: 8px; font-size: 0.9rem; color: var(--muted); }
+.patch-fields input { min-height: 38px; padding: 6px 10px; }
 #midi-name { width: 14em; }
 #midi-level { width: 6em; }
 .midi-log { margin-top: 12px; }
