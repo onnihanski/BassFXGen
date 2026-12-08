@@ -63,6 +63,7 @@ const els = {
   libraryFilters: document.getElementById('library-filters'),
   libraryList: document.getElementById('library-list'),
   libraryStatus: document.getElementById('library-status'),
+  dropDock: document.getElementById('drop-dock'),
 };
 
 let pedal = DEFAULT_PEDAL;
@@ -80,6 +81,7 @@ let confirmReset = false;    // "Reset ratings" was clicked once
 let pedalUi = null;          // "Pedal (MIDI)" section, see pedal-ui.js
 let editingChain = false;    // "Edit chain" is on: swap, add, remove and move pedals
 let libraryCategory = '';    // category chip picked in the pedal library ('' = all)
+let draggedEffect = null;    // library pedal being dragged onto the chain
 
 // 'style' = mode A (style template), 'random' = mode B (random), 'build' = by hand from the pedal library.
 function currentMode() {
@@ -329,6 +331,27 @@ function libraryItem({ effect, blocker }) {
     add.setAttribute('aria-label', `Add ${effect.name} (${effect.category}) to the chain`);
     add.addEventListener('click', () => addFromLibrary(effect));
     item.append(add);
+    // Drag it onto the chain (mouse); the button stays for keyboard and touch.
+    item.draggable = true;
+    item.title = 'Drag onto the chain, or press Add to chain';
+    item.addEventListener('dragstart', (event) => {
+      draggedEffect = effect;
+      event.dataTransfer.effectAllowed = 'copy';
+      event.dataTransfer.setData('text/plain', effect.name); // Firefox needs data to start a drag
+      event.dataTransfer.setDragImage(board.firstChild, 40, 40);
+      item.classList.add('dragging');
+      els.slots.classList.add('drop-ready');
+      // The chain is often scrolled out of view, so a drop bar shows at the top too.
+      const index = addEffect(currentRecipe.slots, effect, startValues(effect), pedal).findIndex((s) => s.effectId === effect.id && !currentRecipe.slots.some((c) => c === s));
+      els.dropDock.textContent = `Drop here to add ${effect.name} to the chain (slot ${index + 1})`;
+      els.dropDock.hidden = false;
+    });
+    item.addEventListener('dragend', () => {
+      draggedEffect = null;
+      item.classList.remove('dragging');
+      els.slots.classList.remove('drop-ready', 'drop-over');
+      els.dropDock.hidden = true;
+    });
   }
   return item;
 }
@@ -358,6 +381,32 @@ function addFromLibrary(effect) {
   markEdited();
   render(currentRecipe);
   els.libraryStatus.textContent = `${effect.name} added to slot ${index + 1}.`;
+}
+
+// The chain on the recipe card takes pedals dropped from the library. Where
+// they land doesn't matter: each one goes to its place in the chain order.
+function initChainDrop() {
+  for (const zone of [els.slots, els.dropDock]) {
+    zone.addEventListener('dragover', (event) => {
+      if (!draggedEffect) return;
+      event.preventDefault();
+      event.dataTransfer.dropEffect = 'copy';
+      zone.classList.add('drop-over');
+    });
+    zone.addEventListener('dragleave', (event) => {
+      if (!zone.contains(event.relatedTarget)) zone.classList.remove('drop-over');
+    });
+    zone.addEventListener('drop', (event) => {
+      if (!draggedEffect) return;
+      event.preventDefault();
+      const effect = draggedEffect;
+      draggedEffect = null;
+      els.slots.classList.remove('drop-ready', 'drop-over');
+      els.dropDock.classList.remove('drop-over');
+      els.dropDock.hidden = true;
+      addFromLibrary(effect);
+    });
+  }
 }
 
 // Build mode starts from the recipe on the card, so a roll can be finished by
@@ -909,6 +958,7 @@ async function init() {
 
   els.roll.addEventListener('click', () => (currentMode() === 'build' ? startBuild(false) : show(randomSeed())));
   els.librarySearch.addEventListener('input', renderLibrary);
+  initChainDrop();
   els.includePedal.addEventListener('change', () => currentRecipe && render(currentRecipe));
   els.copy.addEventListener('click', copyRecipe);
   // Patch name and level belong to the recipe: copied, saved with favourites
