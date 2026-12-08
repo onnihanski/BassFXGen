@@ -16,6 +16,8 @@ import { initPedal } from './pedal-ui.js';
 import { libraryGroups, categoryCounts, startValues } from './library.js';
 import { linkValues } from './param-grid.js';
 import { encodeRecipe, decodeRecipe, linkPedalId } from './share-link.js';
+import { describeTone, recipeFromDescription } from './describe.js';
+import { initMatch } from './match-ui.js';
 
 const PEDAL_KEY = 'b2four.includePedal';
 const SELECTED_PEDAL_KEY = 'bassfxgen.pedal';
@@ -31,6 +33,11 @@ const els = {
   pedalSelect: document.getElementById('pedal'),
   styleModeInput: document.querySelector('input[name="mode"][value="style"]'),
   styleModeNote: document.getElementById('style-mode-note'),
+  describeModeInput: document.querySelector('input[name="mode"][value="describe"]'),
+  describeControls: document.getElementById('describe-controls'),
+  describeText: document.getElementById('describe-text'),
+  describeExamples: document.getElementById('describe-examples'),
+  describeResult: document.getElementById('describe-result'),
   roll: document.getElementById('roll'),
   seedForm: document.getElementById('seed-form'),
   seedInput: document.getElementById('seed-input'),
@@ -79,6 +86,7 @@ let pedal = DEFAULT_PEDAL;
 let effects = [];
 let effectsById = new Map();
 let styles = null;      // style templates of the current pedal, null if it has none
+let toneWords = null;   // vocabulary for Describe mode (data/tone-words.json), null if it didn't load
 const dataCache = new Map(); // pedal id -> { effects, styles }
 let looks = { shapes: {}, looks: {} }; // how each effect is drawn (data/looks.json)
 let currentRecipe = null;
@@ -88,6 +96,7 @@ let confirmDeleteId = null; // favourite whose "Delete" was clicked once
 let ratings = [];
 let confirmReset = false;    // "Reset ratings" was clicked once
 let pedalUi = null;          // "Pedal (MIDI)" section, see pedal-ui.js
+let matchUi = null;          // "Match from audio" section, see match-ui.js
 let editingChain = false;    // "Edit chain" is on: swap, add, remove and move pedals
 let libraryCategory = '';    // category chip picked in the pedal library ('' = all)
 let draggedEffect = null;    // library pedal being dragged onto the chain
@@ -99,7 +108,8 @@ let pressedOn = null;        // where the last press on a board pedal started
 let writtenHash = '';        // the share link this page last put in the address
 let linkTimer = null;        // a pending address update (knob turns come in bursts)
 
-// 'style' = mode A (style template), 'random' = mode B (random), 'build' = by hand from the pedal library.
+// 'style' = mode A (style template), 'describe' = from a text description,
+// 'random' = mode B (random), 'build' = by hand from the pedal library.
 function currentMode() {
   return document.querySelector('input[name="mode"]:checked').value;
 }
@@ -321,6 +331,7 @@ function markEdited() {
 function recipeOrigin(recipe) {
   if (recipe.built) return recipe.slots.length ? 'built by hand' : 'empty: pick pedals from the library below';
   if (recipe.edited) return 'edited';
+  if (recipe.matched) return `matched from ${recipe.matched}`;
   return recipe.seed === null ? 'read from the pedal' : `seed ${recipe.seed}`;
 }
 
@@ -638,7 +649,7 @@ function saveFlag(key, value) {
 function updateRollLabel() {
   if (currentMode() === 'build') {
     els.roll.textContent = 'Start over';
-  } else if (currentMode() === 'style') {
+  } else if (currentMode() === 'style' || currentMode() === 'describe') {
     els.roll.textContent = 'Create recipe';
   } else {
     els.roll.textContent = lockedSlots().length ? 'Reroll the others' : 'Roll a new recipe';
@@ -658,12 +669,26 @@ function currentWeights() {
 // Makes a recipe in the current mode. In mode B, locked slots are kept.
 function show(seed) {
   const weights = currentWeights();
-  currentRecipe = currentMode() === 'style'
-    ? generateFromStyle(effects, styles, seed, styleChoice(), { pedal, weights })
-    : generateRandom(effects, seed, {
-      pedal, locked: lockedSlots(), includePedal: els.includePedal.checked,
-      installedAddons: installedAddons(), weights,
+  if (currentMode() === 'describe') {
+    const text = els.describeText.value.trim();
+    if (!text) {
+      els.status.textContent = 'Describe the sound first, for example "warm 80s chorus".';
+      els.describeText.focus();
+      return;
+    }
+    const { recipe, description } = recipeFromDescription(effects, styles, toneWords, seed, text, {
+      pedal, weights, includePedal: els.includePedal.checked, installedAddons: installedAddons(),
     });
+    currentRecipe = recipe;
+    renderDescription(description);
+  } else {
+    currentRecipe = currentMode() === 'style'
+      ? generateFromStyle(effects, styles, seed, styleChoice(), { pedal, weights })
+      : generateRandom(effects, seed, {
+        pedal, locked: lockedSlots(), includePedal: els.includePedal.checked,
+        installedAddons: installedAddons(), weights,
+      });
+  }
   if (weights) currentRecipe.biased = true;
   render(currentRecipe);
   els.seedInput.value = String(seed);
@@ -681,6 +706,15 @@ function showPedalRecipe(recipe, notes) {
   els.status.textContent = notes.length
     ? `Patch "${recipe.patchName}" read from the pedal. ${notes.join('. ')}.`
     : `Patch "${recipe.patchName}" read from the pedal.`;
+}
+
+// A recipe matched from an audio clip (match-ui.js). Like a pedal read, it has no seed.
+function showMatchedRecipe(recipe, message) {
+  currentRecipe = recipe;
+  render(currentRecipe);
+  els.seedInput.value = '';
+  els.status.textContent = message;
+  pedalUi?.recipeChanged();
 }
 
 // Older copy method for browsers that block navigator.clipboard.
@@ -772,6 +806,70 @@ async function openLink(hash) {
   return true;
 }
 
+// --- Describe mode ---
+
+const DESCRIBE_EXAMPLES = [
+  'warm 80s chorus', 'growly pick rock, a touch of grit', 'very fuzzy stoner, no reverb',
+  'dub reggae with tape echo', 'Flea slap', 'clean jazz, a little more mids',
+];
+
+// What the description was understood as. description: describeTone's result,
+// or recipeFromDescription's (which also says which genre was used and why).
+function renderDescription(description) {
+  const parts = [];
+  if (description.understood.length) {
+    const list = el('ul', 'understood');
+    for (const { phrase, meaning } of description.understood) {
+      const li = el('li');
+      li.append(el('span', 'phrase', phrase), el('span', 'meaning', meaning));
+      list.append(li);
+    }
+    parts.push(el('h3', '', 'Understood'), list);
+  }
+  if (description.genreHow && description.genreHow !== 'named') {
+    const genre = styles.genres.find((g) => g.id === description.genre);
+    parts.push(el('p', 'describe-note', description.genreHow === 'fits'
+      ? `No genre named, so the recipe is built on ${genre.label}, which fits the words.`
+      : `No genre named, so the recipe is built on ${genre.label}. Add one (e.g. "funk") to steer it.`));
+  }
+  for (const note of description.notes ?? []) parts.push(el('p', 'describe-note', note));
+  if (description.unknown.length) {
+    parts.push(el('p', 'unknown', `Not understood: ${description.unknown.join(', ')}`));
+  }
+  els.describeResult.replaceChildren(...parts);
+}
+
+// While typing: show what the words mean, without making a recipe yet.
+function previewDescription() {
+  if (!toneWords || !styles) return;
+  const text = els.describeText.value.trim();
+  if (!text) {
+    els.describeResult.replaceChildren();
+    return;
+  }
+  renderDescription(describeTone(text, toneWords, styles));
+}
+
+function initDescribe() {
+  els.describeExamples.replaceChildren(...DESCRIBE_EXAMPLES.map((text) => {
+    const chip = el('button', 'chip', text);
+    chip.type = 'button';
+    chip.addEventListener('click', () => {
+      els.describeText.value = text;
+      show(randomSeed());
+    });
+    return chip;
+  }));
+  els.describeText.addEventListener('input', previewDescription);
+  els.describeText.addEventListener('keydown', (event) => {
+    // Enter creates the recipe; Shift+Enter still makes a new line.
+    if (event.key === 'Enter' && !event.shiftKey && !event.isComposing) {
+      event.preventDefault();
+      show(randomSeed());
+    }
+  });
+}
+
 function fillSelect(select, items, emptyLabel) {
   const options = items.map((item) => new Option(item.label, item.id));
   if (emptyLabel) options.unshift(new Option(emptyLabel, ''));
@@ -781,6 +879,7 @@ function fillSelect(select, items, emptyLabel) {
 function onModeChange() {
   const mode = currentMode();
   els.styleControls.hidden = mode !== 'style';
+  els.describeControls.hidden = mode !== 'describe';
   els.seedForm.hidden = mode === 'build';
   els.library.hidden = mode !== 'build';
   if (mode === 'build') {
@@ -792,6 +891,14 @@ function onModeChange() {
   // Locks belong to mode B; drop them when switching so they don't come back unexpectedly.
   if (currentRecipe) {
     for (const slot of currentRecipe.slots) slot.locked = false;
+  }
+  if (mode === 'describe' && !els.describeText.value.trim()) {
+    // Nothing to describe yet: keep the card as it is (an empty one after a
+    // pedal switch) and wait for words.
+    currentRecipe ??= { pedal: pedal.id, seed: null, edited: true, slots: [] };
+    render(currentRecipe);
+    els.describeText.focus();
+    return;
   }
   show(randomSeed());
 }
@@ -1095,18 +1202,20 @@ async function usePedal(p) {
   document.title = `${p.name} Tone Generator`;
   els.pedalName.textContent = p.name;
 
-  // Style templates exist for the B2 Four only so far.
+  // Describe mode builds on the style templates too.
   els.styleModeInput.disabled = !styles;
+  els.describeModeInput.disabled = !styles || !toneWords;
   els.styleModeNote.hidden = Boolean(styles);
   if (styles) {
     fillSelect(els.genre, styles.genres);
     fillSelect(els.playingStyle, styles.playingStyles, '(none)');
     fillSelect(els.tone, styles.tones, '(none)');
-  } else if (currentMode() === 'style') {
+  } else if (currentMode() === 'style' || currentMode() === 'describe') {
     document.querySelector('input[name="mode"][value="random"]').checked = true;
   }
 
   renderAddons();
+  matchUi?.pedalChanged();
   currentRecipe = null; // a recipe for the other pedal doesn't carry over
   loadPedalFavourites();
   loadPedalRatings();
@@ -1135,6 +1244,13 @@ async function init() {
     // keep the empty looks
   }
   initFavourites();
+  // Describe mode is optional: without its vocabulary the other modes still work.
+  try {
+    toneWords = await loadJson('data/tone-words.json');
+  } catch {
+    toneWords = null;
+  }
+  initDescribe();
   // A share link in the address picks the pedal; otherwise the remembered one.
   // Falls back to the B2 Four if that pedal's data can't be loaded.
   const first = PEDALS[linkPedalId(location.hash)] ?? loadSelectedPedal();
@@ -1145,6 +1261,9 @@ async function init() {
   }
   els.pedalSelect.addEventListener('change', onPedalChange);
   pedalUi = initPedal(() => currentRecipe, () => effectsById, () => pedal, showPedalRecipe);
+  matchUi = initMatch({
+    getPedal: () => pedal, getEffects: () => effects, getInstalledAddons: installedAddons, showRecipe: showMatchedRecipe,
+  });
 
   initRatings();
 

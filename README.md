@@ -11,6 +11,9 @@ see below).
 
 - **Style mode:** pick a genre, playing style and tone, and get a chain that fits, with a little
   random variation so each click gives a new version.
+- **Describe mode:** type a few words ("warm 80s chorus", "very fuzzy stoner, no reverb", "Flea slap")
+  and get a recipe. It runs fully in the browser on a hand-made vocabulary, with no AI service or API key,
+  and shows which words it understood.
 - **Random mode:** a fully random chain that still follows the pedal's rules. Lock the slots you
   like and roll the rest again.
 - **Build mode:** a pedal library to drag effects onto your own chain.
@@ -19,6 +22,10 @@ see below).
 - **Favourites** saved in the browser, with JSON import and export.
 - **Ratings:** like or dislike recipes, and let later rolls lean toward what you like.
 - **Seeds:** the same seed always gives the same recipe.
+- **Match from audio, experimental:** load a song or an isolated track, pick a part, and the app
+  guesses a recipe from what it hears (tone balance, drive, compression, modulation, delay,
+  reverb, octave). The file is analysed in the browser and never uploaded. It's a rough starting
+  point, and an isolated bass or guitar track works much better than a full mix.
 - **Pedal gallery** (`gallery.html`): every effect drawn the way the app shows it.
 - **Pedal (MIDI), experimental, B2 Four only:** send a recipe to the pedal, read a patch back,
   back up all patches to a file, save into an empty slot, and Live mode, where every roll and
