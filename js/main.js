@@ -5,11 +5,13 @@ import { randomSeed } from './random.js';
 import { MAX_EFFECTS } from './rules.js';
 
 const MAX_SEED = 4294967295;
+const PEDAL_KEY = 'b2four.includePedal';
 
 const els = {
   roll: document.getElementById('roll'),
   seedForm: document.getElementById('seed-form'),
   seedInput: document.getElementById('seed-input'),
+  includePedal: document.getElementById('include-pedal'),
   recipeSeed: document.getElementById('recipe-seed'),
   copy: document.getElementById('copy'),
   slots: document.getElementById('slots'),
@@ -98,6 +100,24 @@ function render(recipe) {
   els.copy.disabled = false;
 }
 
+// The expression pedal choice is remembered between visits. localStorage can
+// throw (e.g. blocked storage), and then the choice just isn't remembered.
+function loadIncludePedal() {
+  try {
+    return localStorage.getItem(PEDAL_KEY) === 'true';
+  } catch {
+    return false;
+  }
+}
+
+function saveIncludePedal(value) {
+  try {
+    localStorage.setItem(PEDAL_KEY, String(value));
+  } catch {
+    // Not saved; the checkbox still works for this visit.
+  }
+}
+
 function updateRollLabel() {
   if (currentMode() === 'style') {
     els.roll.textContent = 'Luo resepti';
@@ -114,7 +134,7 @@ function styleChoice() {
 function show(seed) {
   currentRecipe = currentMode() === 'style'
     ? generateFromStyle(effects, styles, seed, styleChoice())
-    : generateRandom(effects, seed, { locked: lockedSlots() });
+    : generateRandom(effects, seed, { locked: lockedSlots(), includePedal: els.includePedal.checked });
   render(currentRecipe);
   els.seedInput.value = String(seed);
   els.status.textContent = '';
@@ -183,6 +203,9 @@ async function init() {
     return;
   }
   effectsById = new Map(effects.map((e) => [e.id, e]));
+
+  els.includePedal.checked = loadIncludePedal();
+  els.includePedal.addEventListener('change', () => saveIncludePedal(els.includePedal.checked));
 
   els.roll.addEventListener('click', () => show(randomSeed()));
   els.copy.addEventListener('click', copyRecipe);
