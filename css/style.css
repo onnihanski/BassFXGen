@@ -92,7 +92,7 @@ button.primary {
 
 .slot {
   display: grid;
-  grid-template-columns: 2.5rem 1fr;
+  grid-template-columns: 2.5rem 1fr auto;
   gap: 4px 14px;
   background: var(--surface);
   border: 1px solid var(--line);
@@ -101,6 +101,25 @@ button.primary {
 }
 
 .slot.empty { background: var(--empty); color: var(--muted); }
+.slot.locked { border-color: var(--accent); box-shadow: inset 4px 0 0 var(--accent); }
+
+.slot-title { grid-column: 2; grid-row: 1; }
+.knobs { grid-column: 2; grid-row: 2; }
+
+.lock {
+  grid-column: 3;
+  grid-row: 1 / span 2;
+  align-self: center;
+  font-size: 0.85rem;
+  padding: 6px 12px;
+  min-width: 6.5em;
+}
+.lock[aria-pressed="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-text);
+  font-weight: 600;
+}
 
 .slot-no {
   grid-row: span 2;

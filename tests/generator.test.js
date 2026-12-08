@@ -60,3 +60,68 @@ test('recipeToText lists every slot and knob', () => {
     for (const name of Object.keys(slot.values)) assert.ok(lines[2 + i * 2].includes(name));
   });
 });
+
+test('seed 42 still gives the same recipe as before locking existed', () => {
+  const { slots } = generateRandom(effects, 42);
+  assert.deepEqual(slots.map((s) => s.effectId), ['dynamic-compressor', 'bass-over-drive', 'ag-750', 'analog-delay']);
+  assert.deepEqual(slots[0].values, { SENSE: 2, ATTACK: 'FAST', TONE: 75, VOL: 31 });
+  assert.equal(slots[3].values.TIME, 743);
+  assert.ok(slots.every((s) => s.locked === false));
+});
+
+// Locks a pseudo-random subset of a recipe's slots, chosen by `mask` bits.
+function lockSome(recipe, mask) {
+  return recipe.slots.filter((_, i) => mask & (1 << i));
+}
+
+test('locked slots are kept with the same values', () => {
+  for (const seed of SEEDS.slice(0, 300)) {
+    const first = generateRandom(effects, seed);
+    const locked = lockSome(first, seed);
+    const next = generateRandom(effects, seed + 1, { locked });
+    for (const lockedSlot of locked) {
+      const kept = next.slots.find((s) => s.effectId === lockedSlot.effectId);
+      assert.ok(kept, `seed ${seed}: ${lockedSlot.effectId} missing`);
+      assert.equal(kept.locked, true);
+      assert.deepEqual(kept.values, lockedSlot.values);
+    }
+    assert.equal(next.slots.filter((s) => s.locked).length, locked.length);
+  }
+});
+
+test('re-rolls with locks still follow the rules and never repeat an effect', () => {
+  for (const seed of SEEDS) {
+    const locked = lockSome(generateRandom(effects, seed), seed >> 3);
+    const { slots } = generateRandom(effects, seed + 99, { locked });
+    assert.deepEqual(validateChain(slots, byId), [], `seed ${seed}`);
+    assert.equal(new Set(slots.map((s) => s.effectId)).size, slots.length, `seed ${seed}`);
+    assert.ok(slots.length >= locked.length);
+  }
+});
+
+test('same seed and same locks give the same recipe', () => {
+  const locked = generateRandom(effects, 5).slots.slice(0, 2);
+  assert.deepEqual(generateRandom(effects, 77, { locked }), generateRandom(effects, 77, { locked }));
+});
+
+test('locked slots are not changed by the generator', () => {
+  const locked = generateRandom(effects, 5).slots.slice(0, 2);
+  const before = structuredClone(locked);
+  const result = generateRandom(effects, 77, { locked });
+  result.slots[0].values.VOL = -1;
+  assert.deepEqual(locked, before);
+});
+
+test('impossible locks are rejected', () => {
+  const amp = (id) => ({ effectId: id, name: id, category: 'BASS AMP', values: {} });
+  assert.throws(() => generateRandom(effects, 1, { locked: [amp('fliptop'), amp('ag-750')] }), RangeError);
+  const two = generateRandom(effects, 9, { size: 2 }).slots;
+  assert.throws(() => generateRandom(effects, 1, { locked: two, size: 1 }), RangeError);
+  assert.throws(() => generateRandom(effects, 1, { locked: [two[0], two[0]] }), RangeError);
+});
+
+test('recipeToText notes locked slots', () => {
+  const locked = generateRandom(effects, 5).slots.slice(0, 2);
+  const text = recipeToText(generateRandom(effects, 77, { locked }), byId);
+  assert.ok(text.startsWith('B2 Four -resepti (siemen 77, 2 lukittua)'));
+});

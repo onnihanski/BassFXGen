@@ -28,12 +28,19 @@ function el(tag, className, text) {
 }
 
 function renderSlot(slot, index) {
-  const li = el('li', 'slot');
+  const li = el('li', slot.locked ? 'slot locked' : 'slot');
   li.append(el('span', 'slot-no', String(index + 1)));
 
   const title = el('div', 'slot-title');
   title.append(el('span', 'slot-name', slot.name), el('span', 'slot-category', slot.category));
   li.append(title);
+
+  const lock = el('button', 'lock', slot.locked ? 'Lukittu' : 'Lukitse');
+  lock.type = 'button';
+  lock.setAttribute('aria-pressed', String(slot.locked));
+  lock.setAttribute('aria-label', `${slot.locked ? 'Vapauta' : 'Lukitse'} ${slot.name}`);
+  lock.addEventListener('click', () => toggleLock(index));
+  li.append(lock);
 
   const knobs = el('dl', 'knobs');
   for (const param of effectsById.get(slot.effectId).params) {
@@ -43,6 +50,18 @@ function renderSlot(slot, index) {
   }
   li.append(knobs);
   return li;
+}
+
+function lockedSlots() {
+  return currentRecipe ? currentRecipe.slots.filter((s) => s.locked) : [];
+}
+
+function toggleLock(index) {
+  const slot = currentRecipe.slots[index];
+  slot.locked = !slot.locked;
+  render(currentRecipe);
+  // Keep keyboard focus on the same lock button after re-rendering.
+  els.slots.children[index].querySelector('.lock').focus();
 }
 
 function renderEmptySlot(index) {
@@ -57,12 +76,18 @@ function render(recipe) {
     items.push(recipe.slots[i] ? renderSlot(recipe.slots[i], i) : renderEmptySlot(i));
   }
   els.slots.replaceChildren(...items);
-  els.recipeSeed.textContent = `siemen ${recipe.seed}`;
+
+  const lockedCount = recipe.slots.filter((s) => s.locked).length;
+  els.recipeSeed.textContent = lockedCount
+    ? `siemen ${recipe.seed}, ${lockedCount} lukittua`
+    : `siemen ${recipe.seed}`;
+  els.roll.textContent = lockedCount ? 'Arvo muut uudelleen' : 'Arvo uusi resepti';
   els.copy.disabled = false;
 }
 
+// Rolls a recipe; locked slots from the current recipe are kept.
 function show(seed) {
-  currentRecipe = generateRandom(effects, seed);
+  currentRecipe = generateRandom(effects, seed, { locked: lockedSlots() });
   render(currentRecipe);
   els.seedInput.value = String(seed);
   els.status.textContent = '';
