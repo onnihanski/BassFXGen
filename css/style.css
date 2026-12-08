@@ -1023,3 +1023,4 @@ body.app {
   border: 3px solid var(--accent); border-radius: 14px;
   box-shadow: 0 0 0 6px rgba(242, 180, 90, 0.18);
 }
+.addon-all { margin: 0 0 8px; font-weight: 600; }
