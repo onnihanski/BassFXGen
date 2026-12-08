@@ -21,6 +21,8 @@ Käyttäjä näppäilee reseptin pedaaliin käsin. Vaihe 1 ei kommunikoi pedaali
   (ES-moduulit eivät toimi file://-osoitteesta.)
 - Kehitysselain: Firefox (Windows).
 - Testit: Noden sisäänrakennettu testiajuri (`node --test`) generaattorin logiikalle.
+  Aja testit komennolla `npm test` (= `node --test`). `node --test tests/` ei toimi Node 22:ssa,
+  koska se lukee kansion tiedostona; yksittäinen tiedosto: `node --test tests/library.test.js`.
 
 ## Rakenne
 

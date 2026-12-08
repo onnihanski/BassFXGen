@@ -49,15 +49,18 @@ export function addBlocker(effect, slots, effectsById, pedal, options = {}) {
 
 // The library for the UI: [{ category, effects: [{ effect, blocker }] }] in the
 // pedal's chain order, filtered by category ('' = all) and a search text that
-// matches the name or category, case-insensitive.
-export function libraryGroups(effects, slots, effectsById, pedal, { category = '', search = '', ...options } = {}) {
+// matches the name or category, case-insensitive. hideBlocked leaves out the
+// effects that can't be added, except those already in the chain.
+export function libraryGroups(effects, slots, effectsById, pedal, { category = '', search = '', hideBlocked = false, ...options } = {}) {
   const query = search.trim().toLowerCase();
   const groups = new Map(pedal.categoryOrder.map((c) => [c, []]));
   for (const effect of effects) {
     if (!groups.has(effect.category)) continue;
     if (category && effect.category !== category) continue;
     if (query && !`${effect.name} ${effect.category}`.toLowerCase().includes(query)) continue;
-    groups.get(effect.category).push({ effect, blocker: addBlocker(effect, slots, effectsById, pedal, options) });
+    const blocker = addBlocker(effect, slots, effectsById, pedal, options);
+    if (hideBlocked && blocker && !slots.some((s) => s.effectId === effect.id)) continue;
+    groups.get(effect.category).push({ effect, blocker });
   }
   return [...groups].filter(([, list]) => list.length).map(([cat, list]) => ({ category: cat, effects: list }));
 }

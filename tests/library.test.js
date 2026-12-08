@@ -85,3 +85,19 @@ test('filter by category and search', () => {
   assert.ok(found.length > 0);
   assert.ok(found.every(({ effect }) => `${effect.name} ${effect.category}`.toLowerCase().includes('reverb')));
 });
+
+test('hide blocked: keeps effects that can be added and those in the chain', () => {
+  const ids = byId(b2);
+  const pedal = PEDALS.b2four;
+  const amps = b2.filter((e) => e.category === 'BASS AMP');
+  const slots = addEffect([], amps[0], startValues(amps[0]), pedal);
+  const all = libraryGroups(b2, slots, ids, pedal).flatMap((g) => g.effects);
+  const shown = libraryGroups(b2, slots, ids, pedal, { hideBlocked: true }).flatMap((g) => g.effects);
+  // The amp in the chain stays; the other amps and the PEDAL effects go.
+  assert.ok(shown.some(({ effect }) => effect.id === amps[0].id));
+  assert.ok(!shown.some(({ effect }) => effect.id === amps[1].id));
+  assert.ok(!shown.some(({ effect }) => effect.category === 'PEDAL'));
+  assert.equal(shown.length, all.filter(({ effect, blocker }) => !blocker || effect.id === amps[0].id).length);
+  // A category with nothing left disappears.
+  assert.ok(!libraryGroups(b2, slots, ids, pedal, { hideBlocked: true }).some((g) => g.category === 'PEDAL'));
+});

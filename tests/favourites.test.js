@@ -264,6 +264,14 @@ test('patch name and level are kept with a favourite (#38)', () => {
   assert.equal('level' in favourite.recipe, false);
 });
 
+test('a favourite keeps at most 14 characters of the patch name, like the name field', () => {
+  const recipe = { ...generateRandom(effects, 7), patchName: 'ABCDEFGHIJKLMNOP' };
+  const fav = makeFavourite(recipe, 'Long', { id: 'p2', now: NOW });
+  assert.equal(fav.recipe.patchName, 'ABCDEFGHIJKLMN');
+  const { favourite } = checkFavourite({ ...fav, recipe: { ...fav.recipe, patchName: 'ABCDEFGHIJKLMNOP' } }, byId, { now: NOW });
+  assert.equal(favourite.recipe.patchName, 'ABCDEFGHIJKLMN');
+});
+
 test('a chain reordered by hand loads (the pedal allows any order)', () => {
   const reordered = withRecipe((r) => { r.slots.reverse(); });
   const text = exportFavourites([reordered], NOW);

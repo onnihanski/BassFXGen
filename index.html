@@ -11,7 +11,8 @@
   <aside class="sidebar" aria-label="Create a recipe">
     <header class="site-header">
       <h1 id="app-title">B2 Four Tone Generator</h1>
-      <p class="lead">Patch recipes for the Zoom <span id="pedal-name">B2 Four</span>, to enter on the pedal by hand.</p>
+      <p class="lead">Patch recipes for the Zoom <span id="pedal-name">B2 Four</span>, to enter on the pedal by hand.
+        <a href="gallery.html">See every pedal in the gallery</a>.</p>
     </header>
 
     <label class="side-field pedal-select">Pedal
@@ -148,6 +149,7 @@
       <p class="hint">Drag pedals onto the chain above (or press Add to chain) to build your own tone.
         Each one goes to its place in the chain; then turn its knobs.</p>
       <div id="library-filters" class="chips" role="group" aria-label="Show category"></div>
+      <label class="option lib-hide"><input id="library-hide" type="checkbox"> Hide unavailable pedals</label>
       <div id="library-list" class="library-list"></div>
       <div id="drop-dock" class="drop-dock" hidden aria-hidden="true"></div>
       <p id="library-status" class="status" role="status" aria-live="polite"></p>
@@ -173,30 +175,26 @@
       </section>
       <section class="midi-section" aria-labelledby="pedal-title">
         <h2 id="pedal-title">Pedal (MIDI) <span class="badge">Experimental</span></h2>
-        <p class="hint">Connect the B2 Four to this computer with USB. The recipe goes into the patch
-          that is selected on the pedal. AUTO SAVE is on by default, so that patch is overwritten:
-          first select a patch you don't need, or turn AUTO SAVE off (manual p. 77).
-          "Read patch from pedal" copies the selected patch onto the recipe card, and "Back up all patches"
-          saves every patch to a file. Neither changes anything on the pedal. After a backup, the recipe can
-          be saved into an empty memory slot (named "Empty"); other slots are never written.</p>
+        <!-- The help text follows the selected pedal (js/pedal-ui.js). -->
+        <p id="midi-help" class="hint">Connect the B2 Four to this computer with USB.</p>
         <div class="pedal-actions">
           <button type="button" id="midi-connect">Connect to pedal</button>
           <span id="midi-device" class="midi-device"></span>
         </div>
-        <label class="option">
+        <label class="option" id="midi-confirm-row">
           <input id="midi-confirm" type="checkbox">
           The selected patch on the pedal may be overwritten
         </label>
-        <label class="option">
+        <label class="option" id="midi-live-row">
           <input id="midi-live" type="checkbox">
           Live: every roll and tweak plays on the pedal right away
         </label>
-          <div class="pedal-actions">
+        <div class="pedal-actions">
           <button type="button" id="midi-send" disabled>Send recipe to pedal</button>
           <button type="button" id="midi-read" disabled>Read patch from pedal</button>
           <button type="button" id="midi-backup" disabled>Back up all patches</button>
         </div>
-        <div class="pedal-actions">
+        <div class="pedal-actions" id="midi-slot-row">
           <label>Empty slot
             <select id="midi-slot" disabled><option value="">Back up first</option></select>
           </label>

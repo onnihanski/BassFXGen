@@ -12,6 +12,9 @@ export function storageKey(pedal = DEFAULT_PEDAL) {
   return `${pedal.id}.favourites`;
 }
 export const MAX_NAME_LENGTH = 60;
+// The patch name field on the recipe card takes 14 characters, the most the
+// B2 Four keeps (js/zoom-sysex.js), so a favourite keeps no more than that.
+export const PATCH_NAME_LENGTH = 14;
 export const FILE_FORMAT = 'b2four.favourites';
 export const FILE_VERSION = 1;
 export const MAX_SEED = 4294967295;
@@ -45,10 +48,10 @@ export function makeFavourite(recipe, name, { id = newId(), now = new Date() } =
 }
 
 // Patch name and level (issue #38), kept only when they are sensible:
-// a name of at most 16 characters, a whole-number level 0–100.
+// a name of at most PATCH_NAME_LENGTH characters, a whole-number level 0–100.
 export function patchExtras(recipe) {
   const extras = {};
-  if (typeof recipe.patchName === 'string' && recipe.patchName.trim()) extras.patchName = recipe.patchName.slice(0, 16);
+  if (typeof recipe.patchName === 'string' && recipe.patchName.trim()) extras.patchName = recipe.patchName.slice(0, PATCH_NAME_LENGTH);
   if (Number.isInteger(recipe.level) && recipe.level >= 0 && recipe.level <= 100) extras.level = recipe.level;
   return extras;
 }

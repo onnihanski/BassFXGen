@@ -619,6 +619,9 @@ button.small.danger { border-color: var(--danger); color: var(--danger); font-we
 .pedal[data-shape="big"] { border-radius: 10px; }
 .pedal[data-shape="big"] .face { min-height: 310px; }
 .pedal[data-shape="eq"] { border-radius: 8px; }
+/* Seven or eight frequency knobs in a row: smaller labels so "800Hz" and
+   "3.2kHz" don't run together. */
+.pedal[data-shape="eq"] .knob-name { font-size: 0.6rem; letter-spacing: -0.03em; }
 .pedal[data-shape="synth"] { border-radius: 6px; }
 .pedal[data-shape="tape"] { border-radius: 20px; }
 
@@ -1000,8 +1003,23 @@ body.app {
   font-size: 0.78rem; font-weight: 600; letter-spacing: 0.04em;
 }
 .chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-text); }
-.lib-group + .lib-group { margin-top: 22px; }
-.lib-group h3 { margin: 0 0 10px; }
+.lib-group + .lib-group { margin-top: 18px; }
+/* Each category folds; the summary is its heading, with a turning arrow. */
+.lib-group > summary {
+  display: flex; align-items: center; gap: 8px; width: max-content; max-width: 100%;
+  min-height: 32px; margin: 0; cursor: pointer; list-style: none;
+}
+.lib-group > summary::-webkit-details-marker { display: none; }
+.lib-group > summary::before {
+  content: ""; width: 0; height: 0; flex: none;
+  border-left: 6px solid currentColor; border-block: 5px solid transparent;
+  transition: transform 0.12s;
+}
+.lib-group[open] > summary::before { transform: rotate(90deg); }
+.lib-group > summary:hover { color: var(--ink); }
+.lib-group[open] > summary { margin-bottom: 10px; }
+.lib-hide { margin: -6px 0 16px; }
+.lib-name { display: none; }
 .lib-grid { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-end; }
 .lib-item { display: flex; flex-direction: column; align-items: center; gap: 8px; }
 .lib-pedal {
@@ -1021,6 +1039,22 @@ body.app {
 .lib-item.in-chain .lib-pedal { outline: 3px solid var(--accent); outline-offset: 8px; border-radius: 12px; }
 .lib-reason { min-height: 34px; display: flex; align-items: center; justify-content: center; max-width: 150px; font-size: 0.75rem; line-height: 1.3; color: var(--muted); text-align: center; }
 @media (max-width: 860px) { .library-head input { margin-left: 0; width: 100%; } }
+/* Phones (#58): small cards in a grid, the name in text under each pedal, and
+   a short Add button. Must match narrowScreen in main.js. */
+@media (max-width: 640px) {
+  .app .library { padding: 16px 12px; }
+  .lib-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 18px 8px; align-items: end; }
+  .lib-item { min-width: 0; gap: 6px; }
+  .lib-pedal { zoom: 0.36; }
+  /* Amp heads, racks and wide pedals are drawn smaller to fit one column. */
+  .lib-item.wide .lib-pedal { zoom: 0.26; }
+  .lib-item.in-chain .lib-pedal { outline-width: 8px; outline-offset: 16px; border-radius: 30px; margin-bottom: 18px; }
+  .lib-name { display: block; max-width: 100%; font-size: 0.72rem; font-weight: 600; line-height: 1.2; text-align: center; overflow-wrap: anywhere; }
+  .lib-add { min-height: 32px; padding: 4px 16px; font-size: 0.8rem; }
+  .lib-add-more { display: none; }
+  .lib-reason { max-width: 100%; min-height: 32px; font-size: 0.68rem; }
+  .lib-badge { font-size: 0.66rem; padding: 2px 8px; }
+}
 
 /* Dragging a library pedal onto the chain. */
 .lib-item[draggable="true"] { cursor: grab; }
@@ -1049,6 +1083,7 @@ body.app {
   box-shadow: 0 0 0 6px rgba(242, 180, 90, 0.18);
 }
 .addon-all { margin: 0 0 8px; font-weight: 600; }
+.midi-section [hidden] { display: none; }
 
 /* --- Describe mode: a short text description becomes a recipe (js/describe.js). --- */
 .describe-controls { display: flex; flex-direction: column; gap: 8px; }
