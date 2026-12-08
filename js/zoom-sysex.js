@@ -14,8 +14,8 @@ export const IDENTITY_REQUEST = [0xf0, 0x7e, 0x7f, 0x06, 0x01, 0xf7];
 // Pedals we know by their identity reply: family code and model number
 // (both 2 bytes, LSB first). Source: zoom-explorer src/miditools.ts.
 // The device ID is the byte used in Zoom's own messages (F0 52 00 <id> ...).
-// nameLength and maxLevel are GUESSES for the B2 FOUR: zoom-explorer knows a
-// 16-character name for the G2 FOUR, and the patch level range is not documented.
+// nameLength 16 was checked on a B2 FOUR (2026-12-08). maxLevel is a GUESS:
+// the patch level range is not documented.
 export const KNOWN_PEDALS = [
   { name: 'B2 FOUR', family: [0x6e, 0x00], model: [0x21, 0x00], deviceId: 0x6e, maxEffects: 5, nameLength: 16, maxLevel: 100 },
   { name: 'G2/G2X FOUR', family: [0x6e, 0x00], model: [0x1c, 0x00], deviceId: 0x6e, maxEffects: 6, nameLength: 16, maxLevel: 100 },
@@ -86,6 +86,45 @@ export function parseParamAck(data) {
   if (d.length !== 15 || d[0] !== 0xf0 || d[1] !== ZOOM_MANUFACTURER_ID) return null;
   if (d[4] !== 0x64 || d[5] !== 0x20 || d[6] !== 0x01) return null;
   return { slot: d[7], param: d[8], value: decode7(d.slice(9, 14)) };
+}
+
+// Zoom's short "OK" reply: F0 52 00 <id> 00 00 F7
+export function isZoomOk(data) {
+  const d = Array.from(data);
+  return d.length === 7 && d[1] === ZOOM_MANUFACTURER_ID && d[4] === 0x00 && d[5] === 0x00;
+}
+
+// The current patch as a full dump: F0 52 00 <id> 64 12 ... F7 (PTCF data, see #24).
+export function isCurrentPatchDump(data) {
+  return data.length > 10 && data[1] === ZOOM_MANUFACTURER_ID && data[4] === 0x64 && data[5] === 0x12;
+}
+
+// What answer to wait for after sending a message. Seen on a real B2 FOUR
+// (firmware 1.00, 2026-12-08):
+// - "Parameter edit enable" is answered with OK.
+// - Changing a slot's effect ID is answered with the whole current patch (64 12),
+//   not with an acknowledgement. The new effect starts with its default values.
+// - Other parameter edits are echoed (64 20 01) only when the value changes.
+//   If the pedal already has that value (e.g. the effect's default), nothing
+//   comes back, so no answer is not an error.
+// Returns { match(data) -> boolean, required }.
+export function expectedReply(bytes) {
+  const b = Array.from(bytes);
+  if (b[4] === 0x50) return { match: isZoomOk, required: true };
+  const isParamEdit = b[4] === 0x64 && b[5] === 0x20 && b[6] === 0x00;
+  if (isParamEdit && b[7] < NAME_SLOT && b[8] === PARAM_EFFECT_ID) {
+    return { match: isCurrentPatchDump, required: true };
+  }
+  if (isParamEdit) {
+    return {
+      match: (data) => {
+        const ack = parseParamAck(data);
+        return ack !== null && ack.slot === b[7] && ack.param === b[8];
+      },
+      required: false,
+    };
+  }
+  return { match: () => false, required: false };
 }
 
 // --- Patch name and level ---------------------------------------------------

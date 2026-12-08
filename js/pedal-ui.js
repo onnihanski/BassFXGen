@@ -111,10 +111,14 @@ async function onSend(getRecipe, effectsById) {
     const result = await sendMessages(connection, messages, (done, total) => {
       els.status.textContent = `Sending… ${done}/${total}`;
     });
+    const same = result.unchanged.length
+      ? ` ${result.unchanged.length === 1 ? '1 value was' : `${result.unchanged.length} values were`} already set on the pedal.`
+      : '';
     els.status.textContent = result.failed.length === 0
-      ? `Sent. The pedal accepted all ${result.sent} messages. Check the patch on the pedal.`
+      ? `Sent ${result.sent} messages.${same} Check the patch on the pedal.`
       : `Sent, but the pedal did not answer ${result.failed.length} of ${result.sent} messages ` +
         `(first: ${result.failed[0]}). Copy the MIDI log and share it.`;
+    if (result.unchanged.length) log('info', null, `No echo (value already set): ${result.unchanged.join('; ')}`);
   } catch (err) {
     els.status.textContent = `Sending failed: ${err.message}`;
     log('info', null, `Error: ${err.message}`);

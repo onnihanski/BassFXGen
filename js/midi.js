@@ -1,7 +1,7 @@
 // Web MIDI connection to a Zoom pedal. Browser only (uses navigator.requestMIDIAccess).
 // The message formats are in zoom-sysex.js; this file only sends, receives and logs.
 
-import { IDENTITY_REQUEST, parseIdentityReply, parseParamAck, toHex } from './zoom-sysex.js';
+import { IDENTITY_REQUEST, parseIdentityReply, expectedReply, toHex } from './zoom-sysex.js';
 
 const REPLY_TIMEOUT_MS = 1000;
 
@@ -104,39 +104,39 @@ export async function connectPedal(log) {
   throw new Error('No pedal answered the Identity Request. Check the USB cable and that the pedal is on.');
 }
 
-// Zoom's short "OK" reply: F0 52 00 <id> 00 00 F7
-function isZoomOk(data) {
-  return data.length === 7 && data[1] === 0x52 && data[4] === 0x00 && data[5] === 0x00;
-}
+const OPTIONAL_REPLY_TIMEOUT_MS = 300; // echoes came within ~70 ms on a real pedal
 
 // Send the messages from recipeToMessages() one at a time and wait for each
-// answer, so the pedal is not flooded. A parameter edit is answered with an
-// acknowledgement (64 20 01) when the pedal accepted the value.
-// Returns { sent, accepted, failed: [label] }.
+// answer (see expectedReply), so the pedal is not flooded.
+// Returns { sent, accepted, unchanged: [label], failed: [label] }:
+// unchanged = no echo, which the pedal does when it already had that value.
 export async function sendMessages(connection, messages, onProgress = () => {}) {
   const failed = [];
+  const unchanged = [];
   let accepted = 0;
   for (const [i, { bytes, label }] of messages.entries()) {
-    const isParamEdit = bytes[4] === 0x64 && bytes[5] === 0x20;
-    const match = isParamEdit
-      ? (data) => {
-        const ack = parseParamAck(data);
-        return ack !== null && ack.slot === bytes[7] && ack.param === bytes[8];
-      }
-      : isZoomOk;
-    const reply = await connection.request(bytes, match, label);
+    const { match, required } = expectedReply(bytes);
+    const reply = await connection.request(bytes, match, label,
+      required ? undefined : OPTIONAL_REPLY_TIMEOUT_MS);
     if (reply) accepted += 1;
-    else failed.push(label);
+    else if (required) failed.push(label);
+    else unchanged.push(label);
     onProgress(i + 1, messages.length);
   }
-  return { sent: messages.length, accepted, failed };
+  return { sent: messages.length, accepted, unchanged, failed };
 }
+
+const LOG_MAX_BYTES = 40; // patch dumps are ~1000 bytes; shorten them in the log
 
 export function formatLogLine(direction, bytes, note) {
   const time = new Date().toISOString().slice(11, 23);
   const arrow = direction === 'out' ? '→' : direction === 'in' ? '←' : '·';
   const parts = [time, arrow];
-  if (bytes) parts.push(toHex(bytes));
+  if (bytes && bytes.length > LOG_MAX_BYTES) {
+    parts.push(`${toHex(bytes.slice(0, 12))} … ${toHex(bytes.slice(-3))} [${bytes.length} bytes]`);
+  } else if (bytes) {
+    parts.push(toHex(bytes));
+  }
   if (note) parts.push(`(${note})`);
   return parts.join(' ');
 }

@@ -5,7 +5,7 @@ import { readFileSync } from 'node:fs';
 import {
   IDENTITY_REQUEST, parseIdentityReply, encode7, decode7, paramEdit, parseParamAck,
   editEnable, rawValue, recipeToMessages, pedalSlotFor, toHex,
-  checkPatchName, patchNameMessages, patchLevelMessage,
+  checkPatchName, patchNameMessages, patchLevelMessage, expectedReply,
 } from '../js/zoom-sysex.js';
 import { generateRandom } from '../js/generator.js';
 
@@ -167,4 +167,40 @@ test('name and level are sent only when given, right after edit enable', () => {
   assert.equal(full[1].bytes[7], 0x5f);
   assert.equal(full[17].bytes[7], 0x64);
   assert.equal(full[17].bytes[9], 90);
+});
+
+// Messages from a real B2 FOUR (firmware 1.00), MIDI log 2026-12-08.
+const fromHex = (text) => text.split(' ').map((h) => parseInt(h, 16));
+
+test('real pedal: firmware 1.00 identity reply', () => {
+  const id = parseIdentityReply(fromHex('F0 7E 00 06 02 52 6E 00 21 00 31 2E 30 30 F7'));
+  assert.equal(id.pedal.name, 'B2 FOUR');
+  assert.equal(id.version, '1.00');
+});
+
+test('real pedal: an effect change is answered with the patch dump, not an echo', () => {
+  const sent = fromHex('F0 52 00 6E 64 20 00 00 01 10 01 00 08 00 F7'); // ZNR into slot 0
+  const { match, required } = expectedReply(sent);
+  assert.equal(required, true);
+  const dumpStart = fromHex('F0 52 00 6E 64 12 00 40 06 00 50 54 43 46 24 01');
+  assert.ok(match([...dumpStart, 0x00, 0xf7]));
+  assert.ok(!match(fromHex('F0 52 00 6E 64 20 01 00 01 10 01 00 08 00 F7')));
+});
+
+test('real pedal: a knob edit is echoed, and no echo is allowed', () => {
+  const sent = fromHex('F0 52 00 6E 64 20 00 01 02 58 00 00 00 00 F7'); // GAIN = 88
+  const { match, required } = expectedReply(sent);
+  assert.equal(required, false); // e.g. ATTACK = BOOST (the default) got no echo
+  assert.ok(match(fromHex('F0 52 00 6E 64 20 01 01 02 58 00 00 00 00 F7')));
+  assert.ok(!match(fromHex('F0 52 00 6E 64 20 01 01 03 58 00 00 00 00 F7')));
+  // The pedal also sends edits made on the pedal itself; they are not echoes.
+  assert.ok(!match(fromHex('F0 52 00 6E 64 20 00 01 02 58 00 00 00 00 F7')));
+});
+
+test('real pedal: name characters and patch level are optional echoes, edit enable is required', () => {
+  assert.equal(expectedReply(patchNameMessages(B2, 'T', 1)[0]).required, false);
+  assert.equal(expectedReply(patchLevelMessage(B2, 100)).required, false);
+  const enable = expectedReply(editEnable(B2));
+  assert.equal(enable.required, true);
+  assert.ok(enable.match(fromHex('F0 52 00 6E 00 00 F7')));
 });
