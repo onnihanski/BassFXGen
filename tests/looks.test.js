@@ -4,7 +4,10 @@ import { readFileSync } from 'node:fs';
 import { lookFor, knobPosition, knobAngle, contrastRatio, FALLBACK_LOOK } from '../js/pedal.js';
 
 const read = (path) => JSON.parse(readFileSync(new URL(path, import.meta.url), 'utf8'));
-const { effects } = read('../data/effects.json');
+const b2 = read('../data/effects.json').effects;
+const g2 = read('../data/g2four-effects.json').effects;
+// Effects of every pedal. An effect both pedals have (same id) shares one look.
+const effects = [...new Map([...b2, ...g2].map((e) => [e.id, e])).values()];
 const lookData = read('../data/looks.json');
 const HEX = /^#[0-9a-f]{6}$/i;
 
@@ -39,10 +42,10 @@ test('every look uses a known shape, knob and font, and valid colours', () => {
   }
 });
 
-test('BASS AMP effects are drawn as amp heads, PEDAL effects as treadles', () => {
+test('amp effects are drawn as amp heads, PEDAL effects as treadles', () => {
   for (const e of effects) {
     const { shape } = lookData.looks[e.id];
-    if (e.category === 'BASS AMP') assert.equal(shape, 'head', e.id);
+    if (e.category === 'BASS AMP' || e.category === 'AMP') assert.equal(shape, 'head', e.id);
     if (e.category === 'PEDAL') assert.equal(shape, 'treadle', e.id);
   }
 });

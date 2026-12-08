@@ -844,6 +844,98 @@
       "font": "stencil",
       "plate": "#e63946",
       "frame": "#0e0e0e"
+    },
+    "compressor": {
+      "shape": "stomp",
+      "body": "#1f4e79",
+      "ink": "#ffffff",
+      "knob": "white",
+      "font": "condensed"
+    },
+    "noise-gate": {
+      "shape": "mini",
+      "body": "#2f3437",
+      "ink": "#b8f2e6",
+      "knob": "black",
+      "font": "mono",
+      "plate": "#b8f2e6"
+    },
+    "auto-wah": {
+      "shape": "stomp",
+      "body": "#ff9f1c",
+      "ink": "#1c1f1d",
+      "knob": "black",
+      "font": "script"
+    },
+    "zen-o-drive": {
+      "shape": "stomp",
+      "body": "#f4efe1",
+      "ink": "#1c3d5a",
+      "knob": "gold",
+      "font": "serif",
+      "plate": "#1c3d5a"
+    },
+    "distortion-one": {
+      "shape": "mini",
+      "body": "#f2d024",
+      "ink": "#111111",
+      "knob": "black",
+      "font": "block",
+      "plate": "#111111"
+    },
+    "ms-800": {
+      "shape": "head",
+      "body": "#141414",
+      "ink": "#d4af37",
+      "knob": "gold",
+      "font": "script",
+      "plate": "#2a2a2a",
+      "frame": "#4a3b22"
+    },
+    "fd-b-man": {
+      "shape": "head",
+      "body": "repeating-linear-gradient(90deg, #e2cfa5 0 3px, #d6c294 3px 6px)",
+      "ink": "#3b2a1e",
+      "knob": "cream",
+      "font": "serif",
+      "plate": "#5a1e1e",
+      "frame": "#6b4b2e"
+    },
+    "black-wah": {
+      "shape": "treadle",
+      "body": "#0f0f0f",
+      "ink": "#ffffff",
+      "knob": "black",
+      "font": "stencil"
+    },
+    "resonance-filter": {
+      "shape": "stomp",
+      "body": "radial-gradient(circle at 70% 30%, #ff477e, #7a0f3a 75%)",
+      "ink": "#ffffff",
+      "knob": "white",
+      "font": "rounded"
+    },
+    "bg-grid-drive": {
+      "shape": "stomp",
+      "body": "repeating-linear-gradient(0deg, #1b1b1b 0 10px, #262626 10px 11px), #1b1b1b",
+      "ink": "#9be564",
+      "knob": "black",
+      "font": "mono",
+      "plate": "#9be564"
+    },
+    "spot-booster": {
+      "shape": "mini",
+      "body": "#c8102e",
+      "ink": "#ffffff",
+      "knob": "chrome",
+      "font": "tall"
+    },
+    "chorus": {
+      "shape": "stomp",
+      "body": "#9ad1d4",
+      "ink": "#0b2e33",
+      "knob": "black",
+      "font": "rounded"
     }
   }
 }
