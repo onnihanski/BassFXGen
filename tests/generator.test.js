@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { generateRandom } from '../js/generator.js';
+import { generateRandom, formatValue, recipeToText } from '../js/generator.js';
 import { validateChain, MAX_EFFECTS } from '../js/rules.js';
 
 const { effects } = JSON.parse(
@@ -42,4 +42,21 @@ test('size option sets the number of effects', () => {
   }
   assert.throws(() => generateRandom(effects, 1, { size: 6 }), RangeError);
   assert.throws(() => generateRandom(effects, 1, { size: 0 }), RangeError);
+});
+
+test('formatValue keeps the PDF decimals', () => {
+  assert.equal(formatValue({ type: 'range', min: -20, max: 20, decimals: 1 }, -3), '-3.0');
+  assert.equal(formatValue({ type: 'range', min: 0, max: 100 }, 42), '42');
+  assert.equal(formatValue({ type: 'list', values: ['OFF', 'ON'] }, 'ON'), 'ON');
+});
+
+test('recipeToText lists every slot and knob', () => {
+  const recipe = generateRandom(effects, 7, { size: 3 });
+  const lines = recipeToText(recipe, byId).split('\n');
+  assert.equal(lines[0], 'B2 Four -resepti (siemen 7)');
+  assert.equal(lines.length, 1 + 3 * 2);
+  recipe.slots.forEach((slot, i) => {
+    assert.ok(lines[1 + i * 2].startsWith(`${i + 1}. ${slot.name}`));
+    for (const name of Object.keys(slot.values)) assert.ok(lines[2 + i * 2].includes(name));
+  });
 });

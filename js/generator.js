@@ -45,3 +45,22 @@ export function generateRandom(effects, seed, options = {}) {
   }));
   return { seed, slots };
 }
+
+// Value as shown on the recipe card, e.g. 12 -> "12", -3 with 1 decimal -> "-3.0".
+export function formatValue(param, value) {
+  if (param.type === 'list') return String(value);
+  return value.toFixed(param.decimals ?? 0);
+}
+
+// Plain-text recipe for the "Kopioi tekstinä" button.
+export function recipeToText(recipe, effectsById) {
+  const lines = [`B2 Four -resepti (siemen ${recipe.seed})`];
+  recipe.slots.forEach((slot, i) => {
+    const effect = effectsById.get(slot.effectId);
+    const knobs = effect.params
+      .map((p) => `${p.name} ${formatValue(p, slot.values[p.name])}`)
+      .join(' · ');
+    lines.push(`${i + 1}. ${slot.name} [${slot.category}]`, `   ${knobs}`);
+  });
+  return lines.join('\n');
+}

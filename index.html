@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>B2 Four -sävygeneraattori</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <h1>B2 Four -sävygeneraattori</h1>
+    <p class="lead">Arvo patch-resepti Zoom B2 Four -pedaaliin ja näppäile se pedaaliin käsin.</p>
+  </header>
+
+  <main>
+    <section class="controls" aria-label="Arvonta">
+      <button type="button" id="roll" class="primary">Arvo uusi resepti</button>
+
+      <form id="seed-form" class="seed-form">
+        <label for="seed-input">Siemen</label>
+        <input id="seed-input" type="number" min="0" max="4294967295" step="1" inputmode="numeric"
+               placeholder="esim. 42">
+        <button type="submit">Luo siemenestä</button>
+      </form>
+    </section>
+
+    <section class="recipe" aria-labelledby="recipe-title">
+      <div class="recipe-head">
+        <h2 id="recipe-title">Resepti</h2>
+        <span id="recipe-seed" class="seed-tag"></span>
+        <button type="button" id="copy" disabled>Kopioi tekstinä</button>
+      </div>
+      <ol id="slots" class="slots"></ol>
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+    </section>
+  </main>
+</body>
+</html>
