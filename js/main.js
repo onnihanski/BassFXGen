@@ -86,7 +86,32 @@ function renderSlot(slot, index) {
     number: index + 1,
     lockable: currentMode() === 'random',
     onLock: () => toggleLock(index),
+    onChange: (paramName, value) => editValue(index, paramName, value),
   });
+}
+
+// A knob turned on the recipe card (issue #38). An edited recipe has no seed
+// any more (the seed can't recreate it), so it shows as edited and can't be rated.
+function editValue(index, paramName, value) {
+  currentRecipe.slots[index].values[paramName] = value;
+  if (!currentRecipe.edited) {
+    currentRecipe.edited = true;
+    currentRecipe.seed = null;
+    renderRecipeMeta(currentRecipe);
+    renderRating();
+  }
+  pedalUi?.refresh();
+}
+
+function recipeOrigin(recipe) {
+  if (recipe.edited) return 'edited';
+  return recipe.seed === null ? 'read from the pedal' : `seed ${recipe.seed}`;
+}
+
+function renderRecipeMeta(recipe) {
+  const lockedCount = recipe.slots.filter((s) => s.locked).length;
+  const parts = [recipe.style?.label, recipeOrigin(recipe), lockedCount ? `${lockedCount} locked` : '', recipe.biased ? 'leaned to ratings' : ''];
+  els.recipeSeed.textContent = parts.filter(Boolean).join(', ');
 }
 
 function lockedSlots() {
@@ -118,10 +143,7 @@ function render(recipe) {
   els.slots.replaceChildren(...items);
   markRowEnds(els.slots);
 
-  const lockedCount = recipe.slots.filter((s) => s.locked).length;
-  const origin = recipe.seed === null ? 'read from the pedal' : `seed ${recipe.seed}`;
-  const parts = [recipe.style?.label, origin, lockedCount ? `${lockedCount} locked` : '', recipe.biased ? 'leaned to ratings' : ''];
-  els.recipeSeed.textContent = parts.filter(Boolean).join(', ');
+  renderRecipeMeta(recipe);
   updateRollLabel();
   renderRating();
   els.copy.disabled = false;
@@ -310,7 +332,7 @@ function renderRating() {
   const value = currentRecipe ? ratingOf(ratings, currentRecipe) : 0;
   els.like.setAttribute('aria-pressed', String(value === 1));
   els.dislike.setAttribute('aria-pressed', String(value === -1));
-  // Ratings are keyed by seed, so a patch read from the pedal can't be rated.
+  // Ratings are keyed by seed, so an edited recipe or a patch read from the pedal can't be rated.
   els.like.disabled = els.dislike.disabled = !currentRecipe || currentRecipe.seed === null;
 }
 
@@ -407,7 +429,7 @@ function formatDate(iso) {
 
 function favouriteMeta(fav) {
   const chain = fav.recipe.slots.map((s) => s.name).join(' → ');
-  const origin = fav.recipe.seed === null ? 'from the pedal' : `seed ${fav.recipe.seed}`;
+  const origin = fav.recipe.edited ? 'edited' : fav.recipe.seed === null ? 'from the pedal' : `seed ${fav.recipe.seed}`;
   return [origin, formatDate(fav.savedAt), chain].filter(Boolean).join(' · ');
 }
 

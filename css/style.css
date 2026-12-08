@@ -817,3 +817,10 @@ button.small.danger { border-color: var(--accent); color: var(--accent); font-we
 .pedal[data-illo] .knob-name, .pedal[data-illo] .knob-value {
   text-shadow: 0 0 3px var(--base), 0 0 6px var(--base), 0 0 10px var(--base);
 }
+
+/* Turnable controls (issue #38): drag up or down, or use the arrow keys. */
+.pedal .knob.live { cursor: ns-resize; touch-action: none; user-select: none; border-radius: 8px; }
+.pedal .knob.live.toggle, .pedal .knob.live.selector { cursor: pointer; }
+.pedal .knob.live:hover .knob-cap { filter: brightness(1.12); }
+.pedal .knob.live:focus-visible { outline: 2px solid var(--led-on, #ff5a4e); outline-offset: 2px; }
+.pedal .knob.live.turning .knob-value { text-decoration: underline; text-underline-offset: 3px; }
