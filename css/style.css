@@ -205,3 +205,18 @@ button.primary {
 .fav-rename input { flex: 1 1 12em; }
 
 .file-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+
+.pedal { margin-top: 40px; }
+.pedal h2 { display: flex; align-items: center; gap: 10px; }
+.badge {
+  font-size: 0.7rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase;
+  border: 1px solid currentColor; border-radius: 999px; padding: 2px 8px; color: var(--muted);
+}
+.hint { color: var(--muted); margin: 0 0 12px; max-width: 46em; }
+.pedal-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 8px 0; }
+.midi-device { color: var(--muted); }
+.midi-log { margin-top: 12px; }
+.midi-log pre {
+  max-height: 16em; overflow: auto; font-size: 0.8rem; line-height: 1.4;
+  padding: 8px; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; white-space: pre-wrap;
+}

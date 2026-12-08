@@ -8,6 +8,7 @@ import {
   favouriteToRecipe, loadFavourites, saveFavourites,
   exportFavourites, parseFavouritesFile, checkFavourites, mergeFavourites, MAX_SEED,
 } from './favourites.js';
+import { initPedal } from './pedal-ui.js';
 
 const PEDAL_KEY = 'b2four.includePedal';
 
@@ -43,6 +44,7 @@ let currentRecipe = null;
 let favourites = [];
 let renamingId = null;      // favourite whose name is being edited
 let confirmDeleteId = null; // favourite whose "Delete" was clicked once
+let pedalUi = null;         // "Pedal (MIDI)" section, see pedal-ui.js
 
 // 'style' = mode A (style template), 'random' = mode B (random).
 function currentMode() {
@@ -115,6 +117,7 @@ function render(recipe) {
   updateRollLabel();
   els.copy.disabled = false;
   els.saveFav.disabled = false;
+  pedalUi?.refresh();
 }
 
 // The expression pedal choice is remembered between visits. localStorage can
@@ -398,6 +401,7 @@ async function init() {
   }
   effectsById = new Map(effects.map((e) => [e.id, e]));
   initFavourites();
+  pedalUi = initPedal(() => currentRecipe, () => effectsById);
 
   els.includePedal.checked = loadIncludePedal();
   els.includePedal.addEventListener('change', () => saveIncludePedal(els.includePedal.checked));

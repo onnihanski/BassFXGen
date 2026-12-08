@@ -58,6 +58,30 @@
       <p id="status" class="status" role="status" aria-live="polite"></p>
     </section>
 
+    <section class="pedal" aria-labelledby="pedal-title">
+      <h2 id="pedal-title">Pedal (MIDI) <span class="badge">Experimental</span></h2>
+      <p class="hint">Connect the B2 Four to this computer with USB. The recipe goes into the patch
+        that is selected on the pedal. AUTO SAVE is on by default, so that patch is overwritten:
+        first select a patch you don't need, or turn AUTO SAVE off (manual p. 77).</p>
+      <div class="pedal-actions">
+        <button type="button" id="midi-connect">Connect to pedal</button>
+        <span id="midi-device" class="midi-device"></span>
+      </div>
+      <label class="option">
+        <input id="midi-confirm" type="checkbox">
+        The selected patch on the pedal may be overwritten
+      </label>
+      <div class="pedal-actions">
+        <button type="button" id="midi-send" disabled>Send recipe to pedal</button>
+      </div>
+      <p id="midi-status" class="status" role="status" aria-live="polite"></p>
+      <details class="midi-log">
+        <summary>MIDI log</summary>
+        <pre id="midi-log"></pre>
+        <button type="button" id="midi-copy-log">Copy log</button>
+      </details>
+    </section>
+
     <section class="favourites" aria-labelledby="fav-title">
       <h2 id="fav-title">Favourites</h2>
       <form id="save-form" class="save-form">
