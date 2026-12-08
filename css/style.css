@@ -836,59 +836,89 @@ button.small.danger { border-color: var(--danger); color: var(--danger); font-we
 .pedal .knob.live.turning .knob-value { text-decoration: underline; text-underline-offset: 3px; }
 
 
-/* --- Studio sidebar layout (issue #41): controls on the left, the
-   pedalboard, favourites and MIDI on the right. One column when narrow. --- */
+/* --- Page layout (#66): a top bar and three columns. js/look.js decides
+   which part goes in which column for each look; the looks are at the end
+   of this file. One column on narrow screens. --- */
+[hidden] { display: none !important; }
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap;
+}
 body.app {
   max-width: none;
   padding: 0;
   min-height: 100vh;
   display: grid;
-  grid-template-columns: 300px minmax(0, 1fr);
+  grid-template-columns: 280px minmax(0, 1fr) 320px;
+  grid-template-rows: auto 1fr;
+  grid-template-areas: "top top top" "left centre right";
 }
-.sidebar {
-  position: sticky; top: 0; align-self: start;
-  height: 100vh; overflow-y: auto;
-  display: flex; flex-direction: column; gap: 22px;
-  padding: 28px 24px 32px;
-  background: var(--surface);
-  border-right: 1px solid var(--edge);
+.topbar {
+  grid-area: top;
+  display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px;
+  padding: 10px 16px;
 }
-.app h1 { font-size: 1.25rem; margin: 0 0 4px; }
-.app .lead { margin: 0; font-size: 0.85rem; line-height: 1.45; }
-.side-heading, .app .mode-switch legend, .app .pedal-select {
+.col { min-width: 0; display: flex; flex-direction: column; }
+.col-left { grid-area: left; }
+.col-centre { grid-area: centre; }
+.col-right { grid-area: right; }
+
+.brand { display: flex; flex-direction: column; min-width: 0; margin-right: auto; }
+.app h1 { font-size: 1.05rem; margin: 0; letter-spacing: 0; }
+.app .lead { margin: 0; font-size: 0.78rem; line-height: 1.35; color: var(--muted); }
+.side-heading, .app .mode-switch legend, .app .pedal-select, .gen label, .describe-controls > label {
   font-size: 0.72rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted);
 }
-.app .pedal-select { display: flex; flex-direction: column; align-items: stretch; gap: 8px; margin: 0; }
+.app .pedal-select { display: flex; flex-direction: column; gap: 6px; margin: 0; }
+.topbar .pedal-select { flex-direction: row; align-items: center; gap: 8px; }
 .app .pedal-select select { text-transform: none; letter-spacing: normal; font-size: 0.95rem; font-weight: 400; }
-.app select, .app input[type="text"], .app input[type="number"] { border-color: var(--line); }
+.app select, .app input[type="text"], .app input[type="number"], .app input[type="search"] { border-color: var(--line); }
 
 .app .mode-switch { display: flex; flex-direction: column; gap: 8px; margin: 0; }
 .app .mode-switch legend { float: none; padding: 0 0 8px; margin: 0; }
 .segmented {
-  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
   padding: 3px; gap: 3px;
   background: var(--field); border: 1px solid var(--line); border-radius: 10px;
 }
 .app .segmented label {
-  position: relative; justify-content: center; min-height: 38px; padding: 0 10px;
+  position: relative; justify-content: center; min-height: 36px; padding: 0 10px;
   border: 0; border-radius: 8px; color: var(--muted);
 }
 .app .segmented label:has(input:checked) { background: #2b2d33; color: #fff; font-weight: 600; }
 .app .segmented label:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 1px; }
 .app .segmented input { position: absolute; opacity: 0; pointer-events: none; }
+.topbar .mode-switch legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
-.app .style-controls { flex-direction: column; flex-wrap: nowrap; gap: 14px; margin: 0; }
-.app .style-controls select { min-width: 0; width: 100%; }
+.gen { display: flex; flex-direction: column; gap: 14px; }
+.gen:not(:has(> :not([hidden]))) { display: none; }
+.app .style-controls { flex-direction: column; flex-wrap: nowrap; gap: 12px; margin: 0; }
+.app .style-controls select { min-width: 0; width: 100%; text-transform: none; letter-spacing: normal; font-weight: 400; }
 
-.app .controls { flex-direction: column; flex-wrap: nowrap; align-items: stretch; gap: 12px; margin: 0; padding: 0; background: none; border: 0; }
+.app .controls { flex-direction: column; flex-wrap: nowrap; align-items: stretch; gap: 10px; margin: 0; padding: 0; background: none; border: 0; }
+.topbar .controls { flex-direction: row; align-items: center; }
 .app .seed-form { gap: 8px; }
 .app .seed-form input { flex: 1; width: auto; min-width: 0; }
+.topbar .seed-form input { width: 9.5em; flex: none; }
 
-.settings { display: flex; flex-direction: column; gap: 14px; padding-top: 20px; border-top: 1px solid var(--edge); font-size: 0.9rem; }
+.settings { display: flex; flex-direction: column; gap: 12px; font-size: 0.9rem; }
 .settings .option { align-items: flex-start; }
 .settings .option input { margin-top: 0.25em; flex: none; }
 .settings .ratings-bar { gap: 6px 10px; }
 .settings .addon-list { flex-direction: column; }
+
+/* Live: a pill in the top bar. The checkbox is still the real control. */
+.live-toggle {
+  position: relative; gap: 8px; min-height: 38px; padding: 0 14px;
+  border: 1px solid var(--line); border-radius: 999px; font-weight: 600; font-size: 0.9rem;
+}
+.live-toggle input { position: absolute; opacity: 0; pointer-events: none; }
+.live-toggle:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+.live-dot { width: 10px; height: 10px; border-radius: 50%; background: #55585e; }
+
+.look-switch { display: flex; padding: 3px; gap: 3px; border-radius: 10px; background: var(--field); border: 1px solid var(--line); }
+.look-switch button { min-height: 32px; padding: 2px 12px; border: 0; border-radius: 7px; background: transparent; color: var(--muted); font-size: 0.85rem; }
+.look-switch button[aria-pressed="true"] { background: #2b2d33; color: #fff; font-weight: 600; }
 
 /* Match from audio (sidebar) */
 .match { display: flex; flex-direction: column; gap: 12px; padding-top: 20px; border-top: 1px solid var(--edge); font-size: 0.9rem; }
@@ -915,25 +945,30 @@ body.app {
 .match-findings .confidence.low { opacity: 0.75; }
 .match-findings li.warning { display: block; border-color: var(--accent); color: var(--text); }
 
-.workspace { min-width: 0; padding: 28px 32px 56px; display: flex; flex-direction: column; gap: 24px; }
-.app .recipe-head { margin-bottom: 16px; }
-.app .recipe-head h2 { font-size: 1.35rem; }
-.app .rate button, .app #copy { min-height: 40px; padding: 6px 14px; border-radius: 10px; background: transparent; }
+.app .recipe-head { margin-bottom: 14px; }
+.app .recipe-head h2 { font-size: 1.25rem; }
+.app .rate button, .app #copy, .app #copy-link { min-height: 40px; padding: 6px 14px; border-radius: 10px; background: transparent; }
 .app .rate button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
-
-.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: 20px; align-items: start; }
-.app .favourites, .app .midi-section {
-  margin: 0; padding: 20px;
-  background: var(--surface); border: 1px solid var(--edge); border-radius: var(--radius);
-}
-.app .midi-section .hint { font-size: 0.88rem; line-height: 1.5; }
+.app .favourites, .app .midi-section, .app .library { margin: 0; }
 .app .fav { background: var(--field); border-color: var(--edge); }
+.app .save-form input { max-width: none; min-width: 0; }
+.col .save-form input { flex-basis: 100%; }
 
-@media (max-width: 860px) {
-  body.app { grid-template-columns: minmax(0, 1fr); }
-  .sidebar { position: static; height: auto; border-right: 0; border-bottom: 1px solid var(--edge); }
-  .workspace { padding: 20px 16px 48px; }
-  .cards { grid-template-columns: minmax(0, 1fr); }
+@media (max-width: 1100px) {
+  body.app { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; grid-template-areas: none; }
+  .topbar { grid-area: auto; }
+  /* One column: the parts become the rows, in the same order in every look. */
+  .col { display: contents; }
+  .col > [data-piece] { min-width: 0; }
+  .col > [data-piece="modes"] { order: 1; }
+  .col > [data-piece="gen"] { order: 2; }
+  .col > [data-piece="create"] { order: 3; }
+  .col > [data-piece="settings"] { order: 4; }
+  .col > [data-piece="recipe"] { order: 5; }
+  .col > [data-piece="library"] { order: 6; }
+  .col > [data-piece="match"] { order: 7; }
+  .col > [data-piece="favourites"] { order: 8; }
+  .col > [data-piece="midi"] { order: 9; }
 }
 
 /* Like / dislike: a heart and a broken heart. A pressed one is filled. */
@@ -986,7 +1021,6 @@ body.app {
 
 /* --- Pedal library (Build mode): every pedal of the selected pedal, drawn
    smaller, to pick by hand. --- */
-.app .segmented { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .app .seed-form[hidden] { display: none; }
 .app .library {
   margin: 0; padding: 20px;
@@ -1110,3 +1144,237 @@ body.app {
 .understood .meaning { color: var(--muted); }
 .describe-result .unknown, .describe-result .describe-note { margin: 6px 0 0; color: var(--muted); }
 .describe-result .describe-note { color: var(--accent); }
+
+/* ======================================================================
+   Look 1 (#66): DAW arranger. A recording app: a transport bar on top,
+   panels that scroll on their own, one blue accent, a green seed display.
+   ====================================================================== */
+body.look-daw {
+  --bg: #17191d;
+  --surface: #1c1f24;
+  --field: #121418;
+  --text: #d7dbe2;
+  --muted: #959dab;
+  --line: #363b45;
+  --edge: #0b0c0f;
+  --accent: #5b9cff;
+  --accent-text: #08142a;
+  background: var(--bg);
+  font-size: 0.94rem;
+  grid-template-columns: 250px minmax(0, 1fr) 320px;
+  height: 100vh;
+  overflow: hidden;
+}
+.look-daw .topbar { background: #202329; border-bottom: 1px solid var(--edge); padding: 8px 14px; gap: 8px 14px; }
+.look-daw .col { min-height: 0; overflow-y: auto; scrollbar-width: thin; scrollbar-color: #3a3f49 transparent; }
+.look-daw .col-left { background: var(--surface); border-right: 1px solid var(--edge); }
+.look-daw .col-right { background: var(--surface); border-left: 1px solid var(--edge); }
+.look-daw .col-centre { background: linear-gradient(#1d2025, #15171a 420px); }
+.look-daw .col > [data-piece] {
+  margin: 0; padding: 14px 16px; background: none;
+  border: 0; border-bottom: 1px solid var(--edge); border-radius: 0;
+}
+.look-daw .col-centre > [data-piece] { padding: 16px 20px; }
+.look-daw .col > [data-piece] h2:not(#recipe-title),
+.look-daw .mode-switch legend, .look-daw .side-heading {
+  font-size: 0.7rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted);
+}
+.look-daw .col > [data-piece] > h2, .look-daw .library-head { margin-bottom: 10px; }
+.look-daw .library-head h2 { margin-bottom: 0; }
+/* Compact controls on desktop; the pedals keep their own sizes. */
+@media (pointer: fine) {
+  .look-daw :is(.topbar, .col-left, .col-right, .match, .patch-fields, .recipe-head) :is(button, select, input:not([type="checkbox"]):not([type="radio"]):not([type="file"])) {
+    min-height: 34px; padding: 4px 12px; border-radius: 6px;
+  }
+  .look-daw .rate .icon-button { width: 38px; padding: 0; }
+  .look-daw .segmented label { min-height: 30px; }
+}
+.look-daw button { background: #262a31; }
+.look-daw button:hover:not(:disabled) { background: #30353e; border-color: #4a505c; }
+.look-daw .segmented { background: #121418; border-radius: 7px; }
+.look-daw .segmented label { border-radius: 5px; font-size: 0.85rem; }
+.look-daw .segmented label:has(input:checked) { background: #3a3f49; }
+
+/* Transport: Create, the seed as a little display, Live as record-arm. */
+.look-daw .topbar .controls { padding: 3px; gap: 6px; border-radius: 8px; background: #121418; }
+.look-daw #roll { min-height: 34px; padding: 4px 18px; border-radius: 6px; background: #22c55e; color: #052111; font-size: 0.9rem; }
+.look-daw #roll:hover:not(:disabled) { background: #34d36d; filter: none; }
+.look-daw .topbar .seed-form label { color: #2f9e62; font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; }
+.look-daw .seed-form input, .look-daw #recipe-seed {
+  background: #0b1a12; color: #5df29a; border-color: #1d3a28;
+  font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-variant-numeric: tabular-nums;
+}
+.look-daw .topbar .seed-form button { background: #1a2b21; border-color: #1d3a28; color: #8ff0b6; }
+.look-daw #recipe-seed { padding: 3px 10px; border: 1px solid #1d3a28; border-radius: 6px; font-size: 0.85rem; }
+.look-daw #recipe-seed:empty { display: none; }
+.look-daw .live-toggle { min-height: 34px; border-radius: 6px; background: #262a31; }
+.look-daw .live-dot { background: #6b1d1d; }
+.look-daw .live-toggle:has(input:checked) { background: #4c1414; border-color: #ef4444; color: #fff; }
+.look-daw .live-toggle:has(input:checked) .live-dot { background: #ef4444; box-shadow: 0 0 8px #ef4444; animation: daw-blink 1s steps(1) infinite; }
+@keyframes daw-blink { 50% { opacity: 0.35; } }
+.look-daw .look-switch { border-radius: 7px; }
+.look-daw .look-switch button { min-height: 28px; border-radius: 5px; }
+.look-daw .look-switch button[aria-pressed="true"] { background: var(--accent); color: var(--accent-text); }
+
+/* The arranger: the board sits on a dark stage. */
+.look-daw .recipe-head { gap: 8px 10px; }
+.look-daw #recipe-title { font-size: 1.05rem; color: #fff; }
+.look-daw .slots { border-radius: 10px; box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.06), 0 14px 30px rgba(0, 0, 0, 0.55); }
+.look-daw .patch-fields { margin-bottom: 12px; }
+.look-daw .col-centre > .match { background: #141619; }
+.look-daw .match { gap: 10px; }
+.look-daw .match audio { max-width: 640px; }
+.look-daw .match-findings { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+.look-daw .match-range, .look-daw .match-actions { max-width: 640px; }
+.look-daw .fav { padding: 8px 10px; border-radius: 6px; background: #20242a; }
+.look-daw .fav:hover { background: #262a31; }
+.look-daw .fav-info { flex-basis: 100%; }
+.look-daw .fav-actions button { min-height: 28px; padding: 2px 8px; font-size: 0.78rem; }
+.look-daw .save-form, .look-daw .file-actions { gap: 6px; margin-bottom: 10px; }
+.look-daw .save-form label { flex-basis: 100%; font-size: 0.8rem; }
+.look-daw .file-actions button { flex: 1 1 auto; font-size: 0.8rem; }
+.look-daw .midi-section .hint { font-size: 0.82rem; }
+.look-daw .midi-log pre { background: #0f1113; }
+.look-daw .chip[aria-pressed="true"] { color: var(--accent-text); }
+
+@media (max-width: 1100px) {
+  body.look-daw { grid-template-columns: minmax(0, 1fr); height: auto; overflow: visible; }
+  .look-daw .col > [data-piece] { background: var(--surface); }
+  .look-daw .col > :is(.recipe, .library) { background: #17191d; }
+}
+
+/* ======================================================================
+   Look 2 (#66): Glass control room. Frosted panels over slowly moving
+   colour, and a board that floats tilted until you reach for it.
+   ====================================================================== */
+body.look-glass {
+  --bg: #0a1024;
+  --surface: rgba(255, 255, 255, 0.08);
+  --field: rgba(4, 8, 24, 0.42);
+  --text: #f4f7ff;
+  --muted: #c4cbe0;
+  --line: rgba(255, 255, 255, 0.2);
+  --edge: rgba(255, 255, 255, 0.12);
+  --accent: #f58ac4;
+  --accent-text: #2a0717;
+  --glass: rgba(255, 255, 255, 0.085);
+  --glass-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 18px 40px rgba(0, 0, 0, 0.28);
+  background: var(--bg);
+  grid-template-columns: 300px minmax(0, 1fr) 290px;
+  gap: 22px;
+  padding: 20px 28px 48px;
+  align-items: start;
+  isolation: isolate;
+}
+/* The moving colour behind everything. */
+body.look-glass::before, body.look-glass::after {
+  content: ""; position: fixed; z-index: -1; pointer-events: none; border-radius: 50%;
+}
+body.look-glass::before {
+  left: 4vw; top: 6vh; width: 46vw; height: 46vw;
+  background: radial-gradient(circle, rgba(99, 102, 241, 0.85), transparent 64%);
+  animation: glass-a 16s ease-in-out infinite;
+}
+body.look-glass::after {
+  right: 0; top: 24vh; width: 52vw; height: 52vw;
+  background: radial-gradient(circle, rgba(219, 39, 119, 0.55), transparent 62%), radial-gradient(circle at 20% 90%, rgba(14, 165, 233, 0.45), transparent 50%);
+  animation: glass-b 21s ease-in-out infinite;
+}
+@keyframes glass-a { 50% { transform: translate(10vw, 6vh) scale(1.12); } }
+@keyframes glass-b { 50% { transform: translate(-12vw, -5vh) scale(0.92); } }
+
+.look-glass .topbar,
+.look-glass .col > [data-piece]:not(.recipe):not(.library) {
+  margin: 0; padding: 20px;
+  background: var(--glass);
+  -webkit-backdrop-filter: blur(24px) saturate(160%); backdrop-filter: blur(24px) saturate(160%);
+  border: 0; border-radius: 22px;
+  box-shadow: var(--glass-shadow);
+}
+/* No backdrop filter on the library: its drag dock is position: fixed. */
+.look-glass .col > .library {
+  padding: 20px; border: 0; border-radius: 22px;
+  background: rgba(16, 22, 48, 0.72); box-shadow: var(--glass-shadow);
+}
+.look-glass .topbar { padding: 10px 14px; border-radius: 18px; position: sticky; top: 12px; z-index: 20; }
+.look-glass .col { gap: 18px; }
+.look-glass .col > [data-piece] h2:not(#recipe-title) { font-size: 0.95rem; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--text); }
+.look-glass .side-heading { font-size: 0.95rem; letter-spacing: 0; text-transform: none; color: var(--text); }
+.look-glass .gen label, .look-glass .describe-controls > label, .look-glass .mode-switch legend { letter-spacing: 0.02em; text-transform: none; font-weight: 500; font-size: 0.8rem; }
+
+.look-glass :is(button, select, input:not([type="checkbox"]):not([type="radio"]):not([type="file"]), textarea) { border-radius: 12px; }
+.look-glass :is(select, input:not([type="checkbox"]):not([type="radio"]):not([type="file"]), textarea) { background: var(--field); border-color: rgba(255, 255, 255, 0.14); }
+.look-glass select option { background: #18203d; color: var(--text); }
+.look-glass button { background: rgba(255, 255, 255, 0.12); border-color: transparent; transition: background 0.2s, transform 0.2s; }
+.look-glass button:hover:not(:disabled) { background: rgba(255, 255, 255, 0.22); border-color: transparent; }
+.look-glass .segmented { background: rgba(0, 0, 0, 0.28); border: 0; border-radius: 12px; padding: 4px; }
+.look-glass .segmented label { border-radius: 9px; }
+.look-glass .segmented label:has(input:checked) { background: rgba(255, 255, 255, 0.22); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3); }
+.look-glass .topbar .mode-switch { min-width: 340px; }
+.look-glass .look-switch { background: rgba(0, 0, 0, 0.28); border: 0; border-radius: 12px; padding: 4px; }
+.look-glass .look-switch button { border-radius: 9px; background: transparent; }
+.look-glass .look-switch button[aria-pressed="true"] { background: rgba(255, 255, 255, 0.22); }
+.look-glass .live-toggle { background: rgba(255, 255, 255, 0.1); border: 0; border-radius: 12px; }
+.look-glass .live-dot { background: #94a3b8; }
+.look-glass .live-toggle:has(input:checked) { background: rgba(34, 197, 94, 0.3); box-shadow: 0 0 20px rgba(34, 197, 94, 0.45); }
+.look-glass .live-toggle:has(input:checked) .live-dot { background: #4ade80; box-shadow: 0 0 8px #4ade80; }
+
+/* Create: a gradient button with a slow shine. */
+.look-glass #roll {
+  position: relative; overflow: hidden; min-height: 52px; border-radius: 14px;
+  background: linear-gradient(135deg, #818cf8, #ec4899); color: #fff;
+  box-shadow: 0 10px 30px rgba(236, 72, 153, 0.4);
+}
+.look-glass #roll::after {
+  content: ""; position: absolute; inset: 0 auto 0 0; width: 40%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+  transform: translateX(-120%) skewX(-20deg);
+  animation: glass-shine 5s ease-in-out infinite;
+}
+@keyframes glass-shine { 60%, 100% { transform: translateX(320%) skewX(-20deg); } }
+
+/* The recipe: big title, the board floating on frosted glass. */
+.look-glass .recipe { padding: 4px 4px 0; background: none; border: 0; }
+.look-glass #recipe-title { font-size: 2rem; font-weight: 600; letter-spacing: -0.01em; }
+.look-glass .recipe-head { margin-bottom: 12px; }
+.look-glass #recipe-seed { order: -1; flex-basis: 100%; margin-bottom: -10px; font-size: 0.85rem; color: var(--muted); }
+.look-glass .recipe-head :is(#edit-chain, #copy, #copy-link), .look-glass .rate button { background: rgba(255, 255, 255, 0.12); border-color: transparent; }
+.look-glass .recipe-head :is(#edit-chain, #copy, #copy-link):hover:not(:disabled) { background: rgba(255, 255, 255, 0.22); }
+.look-glass .rate .icon-button { border-radius: 50%; width: 46px; }
+.look-glass .rate #like[aria-pressed="true"] { background: rgba(236, 72, 153, 0.45); color: #fff; box-shadow: 0 0 22px rgba(236, 72, 153, 0.55); }
+.look-glass .patch-fields {
+  padding: 12px 16px; border-radius: 16px; background: var(--glass); box-shadow: var(--glass-shadow);
+  -webkit-backdrop-filter: blur(24px); backdrop-filter: blur(24px);
+}
+.look-glass .slots {
+  margin: 14px 0 22px;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.1);
+  -webkit-backdrop-filter: blur(18px) saturate(140%); backdrop-filter: blur(18px) saturate(140%);
+  border-bottom: 0; border-radius: 26px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 50px 70px rgba(0, 0, 0, 0.45);
+  transform: perspective(1600px) rotateX(9deg);
+  transform-origin: 50% 100%;
+  transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+/* Flat whenever you use it, so knobs turn and pedals drag where you see them. */
+.look-glass .slots:is(:hover, :focus-within, .editing, .drop-ready, .reordering) { transform: none; }
+.look-glass .fav { background: rgba(255, 255, 255, 0.07); border: 0; border-radius: 14px; }
+.look-glass .file-actions button, .look-glass .save-form button { flex: 1 1 auto; }
+.look-glass .midi-log pre { background: rgba(0, 0, 0, 0.3); border-color: var(--edge); }
+.look-glass .match-findings li { background: rgba(0, 0, 0, 0.25); border-color: var(--edge); border-radius: 12px; }
+.look-glass .chip { border-color: rgba(255, 255, 255, 0.2); }
+.look-glass a { color: #bfe6ff; }
+
+@media (max-width: 1100px) {
+  body.look-glass { grid-template-columns: minmax(0, 1fr); padding: 12px 12px 40px; gap: 16px; }
+  .look-glass .topbar { position: static; }
+  .look-glass .topbar .mode-switch { min-width: 0; flex: 1 1 100%; }
+}
+@media (hover: none), (max-width: 640px) {
+  .look-glass .slots { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body.look-glass::before, body.look-glass::after, .look-glass #roll::after, .look-daw .live-dot { animation: none !important; }
+  .look-glass .slots { transition: none; }
+}

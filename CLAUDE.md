@@ -30,6 +30,8 @@ Käyttäjä näppäilee reseptin pedaaliin käsin. Vaihe 1 ei kommunikoi pedaali
 index.html
 css/style.css
 js/main.js          käyttöliittymä
+js/look.js          ulkoasut (DAW, Glass): mikä sivun osa menee mihinkin sarakkeeseen (#66) (puhdas, testattava)
+js/look-ui.js       ulkoasun vaihto: siirtää osat sarakkeisiin ja muistaa valinnan (#66)
 js/generator.js     generointilogiikka (puhdas, ei DOM:ia → testattava)
 js/rules.js         ketjun järjestys- ja rajoitussäännöt
 js/random.js        siemennettävä satunnaislukugeneraattori (mulberry32)
