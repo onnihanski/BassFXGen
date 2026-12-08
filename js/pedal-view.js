@@ -3,6 +3,7 @@
 
 import { formatValue } from './generator.js';
 import { knobPosition, knobAngle, plateInk, baseColour } from './pedal.js';
+import { makeIllustration } from './pedal-art.js';
 
 function el(tag, className, text) {
   const node = document.createElement(tag);
@@ -92,6 +93,13 @@ export function renderPedal(slot, effect, look, options = {}) {
 
   const face = el('div', 'face');
   face.append(deco('art'));
+  // A signature drawing for some effects, behind the knobs and lettering.
+  const illo = look.illustration ? makeIllustration(look.illustration) : null;
+  if (illo) {
+    li.dataset.illo = look.illustration;
+    if (look.illustrationColour) li.style.setProperty('--illo', look.illustrationColour);
+    face.append(illo);
+  }
   const top = el('div', 'pedal-top');
   top.append(el('span', 'slot-no', options.number ? String(options.number) : ''), deco('led'));
   face.append(top, ...shapeExtras(look.shape));

@@ -4,7 +4,8 @@
     "shape: the enclosure (see shapes). body: CSS background. ink: text colour on the body.",
     "knob: knob cap style. font: lettering style. plate: name plate colour (optional). frame: tolex colour around an amp head (optional).",
     "finish: surface texture over the body. decal: how the name is printed (panel, stripe, outline, badge or script).",
-    "art: optional artwork printed on the body (see arts), in the accent colour."
+    "art: optional artwork printed on the body (see arts), in the accent colour.",
+    "illustration: optional signature drawing on the body (js/pedal-art.js), in illustrationColour, else the accent colour or ink."
   ],
   "shapes": {
     "mini": {
@@ -168,7 +169,8 @@
       "finish": "sparkle",
       "decal": "script",
       "art": "star",
-      "accent": "#ffffff"
+      "accent": "#ffffff",
+      "illustration": "diamond"
     },
     "160-compressor": {
       "shape": "rack",
@@ -206,7 +208,8 @@
       "knob": "white",
       "font": "script",
       "finish": "gloss",
-      "decal": "script"
+      "decal": "script",
+      "illustration": "snail"
     },
     "bass-auto-wah": {
       "shape": "stomp",
@@ -262,7 +265,8 @@
       "finish": "gloss",
       "decal": "script",
       "art": "flames",
-      "accent": "#ffd1dc"
+      "accent": "#ffd1dc",
+      "illustration": "tear"
     },
     "envelope-generator-filter": {
       "shape": "twin",
@@ -280,7 +284,8 @@
       "knob": "black",
       "font": "mono",
       "finish": "matte",
-      "decal": "panel"
+      "decal": "panel",
+      "illustration": "tower"
     },
     "bass-graphic-eq": {
       "shape": "eq",
@@ -347,7 +352,8 @@
       "finish": "sparkle",
       "decal": "stripe",
       "art": "sunburst",
-      "accent": "#ffffff"
+      "accent": "#ffffff",
+      "illustration": "atom"
     },
     "ep-drive": {
       "shape": "mini",
@@ -402,7 +408,9 @@
       "finish": "sparkle",
       "decal": "badge",
       "art": "halftone",
-      "accent": "#9fb3ff"
+      "accent": "#9fb3ff",
+      "illustration": "blueberry",
+      "illustrationColour": "#141e5c"
     },
     "dark-overdrive": {
       "shape": "stomp",
@@ -411,7 +419,8 @@
       "knob": "black",
       "font": "serif",
       "finish": "matte",
-      "decal": "script"
+      "decal": "script",
+      "illustration": "bat"
     },
     "squeak-distortion": {
       "shape": "mini",
@@ -422,7 +431,8 @@
       "finish": "gloss",
       "decal": "badge",
       "art": "checker",
-      "accent": "#ffffff"
+      "accent": "#ffffff",
+      "illustration": "mouse"
     },
     "voodoo-b-distortion": {
       "shape": "stomp",
@@ -433,7 +443,8 @@
       "finish": "sparkle",
       "decal": "script",
       "art": "rings",
-      "accent": "#f2c14e"
+      "accent": "#f2c14e",
+      "illustration": "tiki"
     },
     "bass-octave-fuzz": {
       "shape": "stomp",
@@ -454,7 +465,8 @@
       "decal": "stripe",
       "art": "rings",
       "accent": "#b0121b",
-      "plate": "#b0121b"
+      "plate": "#b0121b",
+      "illustration": "skyline"
     },
     "bass-fuzz-smile": {
       "shape": "round",
@@ -465,7 +477,9 @@
       "finish": "hammer",
       "decal": "badge",
       "art": "sunburst",
-      "accent": "#ffb3a6"
+      "accent": "#ffb3a6",
+      "illustration": "smiley",
+      "illustrationColour": "#ffd23f"
     },
     "bass-metal-drive": {
       "shape": "stomp",
@@ -477,7 +491,8 @@
       "decal": "stripe",
       "art": "flames",
       "accent": "#ff6a2a",
-      "plate": "#ff6a2a"
+      "plate": "#ff6a2a",
+      "illustration": "skull"
     },
     "ts-boost-drive": {
       "shape": "wide",
@@ -583,7 +598,8 @@
       "finish": "sparkle",
       "decal": "outline",
       "art": "synthwave",
-      "accent": "#c9b6ff"
+      "accent": "#c9b6ff",
+      "illustration": "planet"
     },
     "djent-preamp": {
       "shape": "wide",
@@ -617,7 +633,8 @@
       "finish": "gloss",
       "decal": "script",
       "art": "waves",
-      "accent": "#ffffff"
+      "accent": "#ffffff",
+      "illustration": "heart"
     },
     "tri-chorus": {
       "shape": "stomp",
@@ -626,7 +643,8 @@
       "knob": "white",
       "font": "rounded",
       "finish": "gloss",
-      "decal": "badge"
+      "decal": "badge",
+      "illustration": "palm"
     },
     "bass-stereo-chorus": {
       "shape": "twin",
@@ -659,7 +677,8 @@
       "finish": "gloss",
       "decal": "stripe",
       "art": "racing",
-      "accent": "#1c1f1d"
+      "accent": "#1c1f1d",
+      "illustration": "rocket"
     },
     "bass-detune": {
       "shape": "mini",
@@ -712,7 +731,8 @@
       "finish": "relic",
       "decal": "script",
       "art": "swirl",
-      "accent": "#f0d9a8"
+      "accent": "#f0d9a8",
+      "illustration": "eye"
     },
     "bass-octaver": {
       "shape": "stomp",
@@ -723,7 +743,8 @@
       "finish": "gloss",
       "decal": "stripe",
       "art": "racing",
-      "accent": "#ffffff"
+      "accent": "#ffffff",
+      "illustration": "octopus"
     },
     "bass-analog-octaver": {
       "shape": "stomp",
@@ -809,7 +830,9 @@
       "finish": "sparkle",
       "decal": "badge",
       "art": "halftone",
-      "accent": "#f3e8ff"
+      "accent": "#f3e8ff",
+      "illustration": "lips",
+      "illustrationColour": "#ff3d8b"
     },
     "delay": {
       "shape": "stomp",
@@ -862,7 +885,8 @@
       "finish": "sparkle",
       "decal": "script",
       "art": "diagonal",
-      "accent": "#264653"
+      "accent": "#264653",
+      "illustration": "reverse"
     },
     "modulation-delay": {
       "shape": "stomp",
@@ -883,7 +907,8 @@
       "font": "mono",
       "finish": "matte",
       "decal": "outline",
-      "plate": "#fca311"
+      "plate": "#fca311",
+      "illustration": "hourglass"
     },
     "room-reverb": {
       "shape": "stomp",
@@ -892,7 +917,8 @@
       "knob": "cream",
       "font": "tall",
       "finish": "gloss",
-      "decal": "panel"
+      "decal": "panel",
+      "illustration": "ghost"
     },
     "brght-room-reverb": {
       "shape": "stomp",
@@ -913,7 +939,8 @@
       "decal": "script",
       "art": "pinstripe",
       "accent": "#e7d7a7",
-      "plate": "#b08d3c"
+      "plate": "#b08d3c",
+      "illustration": "spring"
     },
     "plate-reverb": {
       "shape": "stomp",
@@ -933,7 +960,8 @@
       "finish": "sparkle",
       "decal": "script",
       "art": "star",
-      "accent": "#f0e6ff"
+      "accent": "#f0e6ff",
+      "illustration": "cathedral"
     },
     "brght-hall-reverb": {
       "shape": "stomp",
@@ -964,7 +992,8 @@
       "finish": "gloss",
       "decal": "badge",
       "art": "waves",
-      "accent": "#03045e"
+      "accent": "#03045e",
+      "illustration": "moon"
     },
     "loop-roll": {
       "shape": "stomp",
@@ -975,7 +1004,8 @@
       "finish": "gloss",
       "decal": "stripe",
       "art": "checker",
-      "accent": "#1c1f1d"
+      "accent": "#1c1f1d",
+      "illustration": "infinity"
     },
     "phaser-distortion": {
       "shape": "stomp",
@@ -995,7 +1025,8 @@
       "knob": "cream",
       "font": "script",
       "finish": "relic",
-      "decal": "script"
+      "decal": "script",
+      "illustration": "neck"
     },
     "bomber": {
       "shape": "stomp",
@@ -1007,7 +1038,8 @@
       "decal": "stripe",
       "art": "bolt",
       "accent": "#f0e68c",
-      "plate": "#f0e68c"
+      "plate": "#f0e68c",
+      "illustration": "plane"
     },
     "pedal-volume": {
       "shape": "treadle",
@@ -1164,7 +1196,9 @@
       "art": "sunburst",
       "accent": "#3d2b1f",
       "plate": "#3d2b1f",
-      "frame": "#2d2d2d"
+      "frame": "#2d2d2d",
+      "illustration": "sun",
+      "illustrationColour": "#6b3a10"
     },
     "monotone": {
       "shape": "head",
@@ -1209,7 +1243,8 @@
       "finish": "sparkle",
       "decal": "script",
       "art": "halftone",
-      "accent": "#1c1f1d"
+      "accent": "#1c1f1d",
+      "illustration": "tornado"
     },
     "zen-o-drive": {
       "shape": "stomp",
@@ -1219,7 +1254,8 @@
       "font": "serif",
       "finish": "gloss",
       "decal": "badge",
-      "plate": "#1c3d5a"
+      "plate": "#1c3d5a",
+      "illustration": "enso"
     },
     "distortion-one": {
       "shape": "mini",

@@ -762,3 +762,20 @@ button.small.danger { border-color: var(--accent); color: var(--accent); font-we
 .gallery-group { margin-bottom: 36px; }
 .gallery-group h2 { margin-bottom: 14px; }
 .lead a { color: var(--text); }
+
+/* Signature illustrations (js/pedal-art.js): a large drawing behind the
+   knobs, in the art accent colour or the ink colour. Labels get a halo in
+   the body colour so they stay readable over it. */
+.pedal .illo {
+  position: absolute; z-index: 0; left: 50%; top: 46%;
+  width: min(88%, 190px); height: auto; transform: translate(-50%, -50%);
+  color: var(--illo, var(--accent-art, var(--ink))); opacity: 0.58;
+  pointer-events: none; filter: drop-shadow(0 1px 0 rgba(0, 0, 0, 0.35));
+}
+.pedal[data-shape="mini"] .illo { width: 92%; }
+.pedal[data-shape="head"] .illo, .pedal[data-shape="rack"] .illo,
+.pedal[data-shape="wide"] .illo, .pedal[data-shape="synth"] .illo { width: 150px; }
+.pedal[data-illo] .art { opacity: 0.4; }
+.pedal[data-illo] .knob-name, .pedal[data-illo] .knob-value {
+  text-shadow: 0 0 3px var(--base), 0 0 6px var(--base), 0 0 10px var(--base);
+}

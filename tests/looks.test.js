@@ -98,3 +98,14 @@ test('plateInk picks a readable text colour for every name plate', async () => {
     if (l.plate) assert.ok(contrastRatio(plateInk(l.plate), l.plate) >= 4.5, id);
   }
 });
+
+test('every illustration is drawn in pedal-art.js, and no effect shares one', async () => {
+  const { ILLUSTRATIONS } = await import('../js/pedal-art.js');
+  const used = Object.values(lookData.looks).map((look) => look.illustration).filter(Boolean);
+  assert.ok(used.length >= 30, 'about 30 pedals have a signature drawing');
+  for (const name of used) assert.ok(ILLUSTRATIONS.includes(name), `unknown illustration ${name}`);
+  assert.equal(new Set(used).size, used.length);
+  for (const look of Object.values(lookData.looks)) {
+    if (look.illustrationColour) assert.match(look.illustrationColour, HEX);
+  }
+});
