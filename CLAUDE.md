@@ -35,6 +35,7 @@ js/zoom-sysex.js    Zoomin SysEx-viestit (puhdas, testattava), vaihe 2
 js/zoom-patch.js    pedaalin patch-datan (PTCF) purku reseptiksi (puhdas, testattava), vaihe 2
 js/midi.js          Web MIDI -yhteys pedaaliin, vaihe 2
 js/pedal-ui.js      "Pedal (MIDI)" -osio sivulla, vaihe 2
+js/live-sync.js     Live-tila: lähettää pedaaliin vain muuttuneet parametrit (puhdas, testattava)
 data/effects.json   pedaalin efektit ja parametrit
 data/styles.json    tyylipohjat (genre, soittotyyli, sointi)
 data/g2four-styles.json  G2 Fourin tyylipohjat (sama muoto)
@@ -113,3 +114,6 @@ tests/
   Arvaukset (esim. paikkojen järjestys) on merkitty koodiin sanalla GUESS ja issueen #23.
 - Lähetys asettaa myös patchin nimen ja tason, jos käyttäjä antaa ne (päätetty 2026-12-08, #32).
   Pedaalista luettu patch avautuu muokattavana reseptinä, mutta ei tallennu suosikiksi automaattisesti (#24).
+- Live-tila (korvaa Audition-valinnan): jokainen arvonta ja muokkaus lähtee pedaaliin heti, mutta vain muuttuneet
+  parametrit. Uusi efekti paikassa lähettää koko paikan. Pedaalin oma nupin käännös päivittää tiedon; patchin vaihto
+  pedaalissa (Program Change) tyhjentää sen, jolloin seuraava muutos lähettää koko reseptin.
