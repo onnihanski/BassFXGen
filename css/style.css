@@ -910,4 +910,3 @@ body.app {
 .rate #like[aria-pressed="true"] svg { fill: currentColor; }
 .rate #dislike[aria-pressed="true"] { color: #9aa4b5; border-color: #9aa4b5; }
 .rate #dislike[aria-pressed="true"] svg { fill: currentColor; }
-.rate #dislike .crack { stroke: var(--bg); }
