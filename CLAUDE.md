@@ -38,9 +38,11 @@ js/pedal-ui.js      "Pedal (MIDI)" -osio sivulla, vaihe 2
 js/live-sync.js     Live-tila: lähettää pedaaliin vain muuttuneet parametrit (puhdas, testattava)
 js/param-grid.js    nuppien todelliset askeleet (step/steps/stepsByMode, #27) (puhdas, testattava)
 js/share-link.js    jakolinkki: resepti sivun osoitteessa (#v1/...), purku tarkistaa datan ja säännöt (#56) (puhdas, testattava)
+js/describe.js      Describe-tila: vapaa tekstikuvaus → resepti sanaston ja tyylipohjien avulla (puhdas, testattava)
 data/effects.json   pedaalin efektit ja parametrit
 data/styles.json    tyylipohjat (genre, soittotyyli, sointi)
 data/g2four-styles.json  G2 Fourin tyylipohjat (sama muoto)
+data/tone-words.json  Describe-tilan sanasto (sanat → genre, soittotyyli, sointi, efektit, "no X"); molemmille pedaaleille
 data/zoom-b2four-midi.json  Zoomin efekti-ID:t ja nuppien raakaarvot (lähde: thammer/zoom-explorer, MIT; ei Zoomin)
 docs/               Zoomin viralliset PDF:t (Effects List, Operation Manual)
 tests/
@@ -106,7 +108,8 @@ tests/
 
 - Ei MIDI-yhteyttä pedaaliin, ei SysEx-viestejä.
 - Ei efektitiedostojen (ZD2) tai laiteohjelmiston käsittelyä.
-- Ei vapaan tekstin syötettä eikä tekoäly-API:a.
+- Ei tekoäly-API:a, API-avaimia eikä palvelinta. Vapaan tekstin kuvaus (Describe-tila) toimii pelkällä
+  käsin tehdyllä sanastolla selaimessa (käyttäjä päätti 2026-12-08).
 
 ## Muistiinpanot vaiheeseen 2 (myöhemmin)
 

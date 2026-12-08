@@ -11,6 +11,9 @@ see below).
 
 - **Style mode:** pick a genre, playing style and tone, and get a chain that fits, with a little
   random variation so each click gives a new version.
+- **Describe mode:** type a few words ("warm 80s chorus", "very fuzzy stoner, no reverb", "Flea slap")
+  and get a recipe. It runs fully in the browser on a hand-made vocabulary, with no AI service or API key,
+  and shows which words it understood.
 - **Random mode:** a fully random chain that still follows the pedal's rules. Lock the slots you
   like and roll the rest again.
 - **Build mode:** a pedal library to drag effects onto your own chain.
