@@ -39,13 +39,18 @@ tests/
   Älä keksi efektien nimiä, parametreja tai arvoalueita. Jos jokin on epäselvä, kysy käyttäjältä.
 - Jokaisella efektillä: `id`, `name` (kuten pedaalin näytöllä), `category`
   (esim. DYNAMICS, FILTER, DRIVE, AMP, PREAMP, MOD, SFX, DELAY, REVERB – käytä PDF:n luokkia),
-  `params`: lista `{ name, min, max, default }`.
+  `params`: lista, jossa joko `{ name, type: "range", min, max, decimals? }`
+  tai `{ name, type: "list", values: [...] }`.
+  PDF ei kerro oletusarvoja, joten `default`-kenttää ei ole (avoin kysymys).
 - Tee data ensin pienelle osajoukolle (~10 efektiä), testaa, ja laajenna sitten.
 
 ## Pedaalin rajoitukset (säännöt)
 
 - Patchissa enintään 5 efektiä.
-- Enintään yksi AMP-efekti (vahvistinmalli); preamp-mallien määrä tarkistetaan manuaalista.
+- Enintään yksi BASS AMP -efekti ja enintään yksi PEDAL-efekti (manuaali s. 35).
+  Manuaali ei rajoita PREAMP-efektien määrää.
+- Liian raskas yhdistelmä antaa pedaalissa "PROCESS OVERFLOW" -varoituksen (manuaali s. 36);
+  rajoja ei ole dokumentoitu, joten niistä tehdään sääntöjä käyttäjän ilmoitusten mukaan.
 - Järjestys oletuksena: dynamiikka/viritys → suodin → särö → preamp/amp → modulaatio → delay → reverb.
   Sääntö saa poiketa tästä vain, jos tyylipohja sanoo niin.
 - Jos käyttäjä ilmoittaa, ettei pedaali hyväksynyt yhdistelmää, lisää siitä sääntö `rules.js`:ään.

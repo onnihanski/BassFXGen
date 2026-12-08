@@ -1,0 +1,133 @@
+{
+  "source": "docs/E_B2FOUR_FX-list.pdf (ZOOM B2 FOUR Effect Types and Parameters, 2023)",
+  "notes": [
+    "The PDF lists no default values, so params have no 'default' yet.",
+    "Param type 'range': whole numbers from min to max; 'decimals' is set when the PDF writes the range with decimals (e.g. -20.0 - 20.0).",
+    "Param type 'list': one of the listed values, written as in the PDF.",
+    "Delay MODE also has tempo-synced note values, which the PDF shows only as icons; only SHORT and LONG are listed here."
+  ],
+  "effects": [
+    {
+      "id": "dynamic-compressor",
+      "name": "DYNAMIC COMPRESSOR",
+      "category": "DYNAMICS",
+      "params": [
+        { "name": "SENSE", "type": "range", "min": 0, "max": 10 },
+        { "name": "ATTACK", "type": "list", "values": ["SLOW", "FAST"] },
+        { "name": "TONE", "type": "range", "min": 0, "max": 100 },
+        { "name": "VOL", "type": "range", "min": 0, "max": 100 }
+      ]
+    },
+    {
+      "id": "envelope-filter",
+      "name": "ENVELOPE FILTER",
+      "category": "FILTER",
+      "params": [
+        { "name": "THRSHLD", "type": "range", "min": 0, "max": 100 },
+        { "name": "ATTACK", "type": "range", "min": 0, "max": 100 },
+        { "name": "MODE", "type": "list", "values": ["UP", "DOWN"] },
+        { "name": "VOL", "type": "range", "min": 0, "max": 100 }
+      ]
+    },
+    {
+      "id": "bass-over-drive",
+      "name": "BASS OVER DRIVE",
+      "category": "DRIVE",
+      "params": [
+        { "name": "GAIN", "type": "range", "min": 0, "max": 100 },
+        { "name": "TONE", "type": "range", "min": 0, "max": 100 },
+        { "name": "BALANCE", "type": "range", "min": 0, "max": 100 },
+        { "name": "VOL", "type": "range", "min": 0, "max": 100 }
+      ]
+    },
+    {
+      "id": "dark-overdrive",
+      "name": "DARK OVERDRIVE",
+      "category": "DRIVE",
+      "params": [
+        { "name": "GAIN", "type": "range", "min": 0, "max": 100 },
+        { "name": "ATTACK", "type": "list", "values": ["CUT", "FLAT", "BOOST"] },
+        { "name": "BLEND", "type": "range", "min": 0, "max": 100 },
+        { "name": "VOL", "type": "range", "min": 0, "max": 100 }
+      ]
+    },
+    {
+      "id": "bass-driver-preamp",
+      "name": "BASS DRIVER PREAMP",
+      "category": "PREAMP",
+      "params": [
+        { "name": "BASS", "type": "range", "min": 0, "max": 100 },
+        { "name": "TREBLE", "type": "range", "min": 0, "max": 100 },
+        { "name": "PRESENC", "type": "range", "min": 0, "max": 100 },
+        { "name": "BLEND", "type": "range", "min": 0, "max": 100 },
+        { "name": "GAIN", "type": "range", "min": 0, "max": 100 },
+        { "name": "VOL", "type": "range", "min": 0, "max": 100 },
+        { "name": "MID-FREQ", "type": "list", "values": ["500 Hz", "1.0 kHz"] },
+        { "name": "MID", "type": "range", "min": 0, "max": 100 }
+      ]
+    },
+    {
+      "id": "chorus-one",
+      "name": "CHORUS ONE",
+      "category": "MODULATION",
+      "params": [
+        { "name": "DEPTH", "type": "range", "min": 0, "max": 100 },
+        { "name": "RATE", "type": "range", "min": 0, "max": 100 },
+        { "name": "TONE", "type": "range", "min": 0, "max": 100 },
+        { "name": "MIX", "type": "range", "min": 0, "max": 100 }
+      ]
+    },
+    {
+      "id": "analog-delay",
+      "name": "ANALOG DELAY",
+      "category": "DELAY",
+      "params": [
+        { "name": "TIME", "type": "range", "min": 1, "max": 4000 },
+        { "name": "MODE", "type": "list", "values": ["SHORT", "LONG"] },
+        { "name": "REPEAT", "type": "range", "min": 0, "max": 100 },
+        { "name": "MIX", "type": "range", "min": 0, "max": 100 }
+      ]
+    },
+    {
+      "id": "room-reverb",
+      "name": "ROOM REVERB",
+      "category": "REVERB",
+      "params": [
+        { "name": "PRE DLY", "type": "range", "min": 1, "max": 100 },
+        { "name": "DECAY", "type": "range", "min": 1, "max": 30 },
+        { "name": "MIX", "type": "range", "min": 0, "max": 100 },
+        { "name": "TAIL", "type": "list", "values": ["OFF", "ON"] }
+      ]
+    },
+    {
+      "id": "fliptop",
+      "name": "FLIPTOP",
+      "category": "BASS AMP",
+      "params": [
+        { "name": "BRIGHT", "type": "list", "values": ["OFF", "ON"] },
+        { "name": "TREBLE", "type": "range", "min": -20, "max": 20, "decimals": 1 },
+        { "name": "MID", "type": "range", "min": -20, "max": 20, "decimals": 1 },
+        { "name": "BASS", "type": "range", "min": -20, "max": 20, "decimals": 1 },
+        { "name": "GAIN", "type": "range", "min": 0, "max": 100 },
+        { "name": "ULTRA", "type": "list", "values": ["OFF", "HI", "LOW", "BOTH"] },
+        { "name": "VOL", "type": "range", "min": 0, "max": 100 },
+        { "name": "BLEND", "type": "range", "min": 0, "max": 100 }
+      ]
+    },
+    {
+      "id": "ag-750",
+      "name": "AG 750",
+      "category": "BASS AMP",
+      "params": [
+        { "name": "BASS", "type": "range", "min": 0, "max": 100 },
+        { "name": "MID", "type": "range", "min": 0, "max": 100 },
+        { "name": "TREBLE", "type": "range", "min": 0, "max": 100 },
+        { "name": "GAIN", "type": "range", "min": 0, "max": 100 },
+        { "name": "BRIGHT", "type": "list", "values": ["OFF", "ON"] },
+        { "name": "DEEP", "type": "list", "values": ["OFF", "ON"] },
+        { "name": "VOL", "type": "range", "min": 0, "max": 100 },
+        { "name": "BLEND", "type": "range", "min": 0, "max": 100 }
+      ]
+    }
+  ]
+}
