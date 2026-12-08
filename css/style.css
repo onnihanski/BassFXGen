@@ -174,3 +174,34 @@ button.primary {
 .knob dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; }
 
 .status { min-height: 1.5em; color: var(--muted); margin: 12px 0 0; }
+
+.favourites { margin-top: 40px; }
+.favourites h2 { margin-bottom: 12px; }
+
+.save-form { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 16px; }
+.save-form label { color: var(--muted); }
+.save-form input { flex: 1 1 14em; max-width: 22em; }
+
+.fav-empty { color: var(--muted); margin: 0; }
+
+.fav-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.fav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 10px 14px;
+}
+.fav-info { flex: 1 1 18em; min-width: 0; }
+.fav-name { font-weight: 650; overflow-wrap: anywhere; }
+.fav-meta { font-size: 0.85rem; color: var(--muted); overflow-wrap: anywhere; }
+.fav-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.fav-actions button { font-size: 0.85rem; padding: 6px 12px; }
+.fav-actions button.danger { border-color: var(--accent); color: var(--accent); font-weight: 600; }
+.fav-rename { display: flex; flex-wrap: wrap; gap: 6px; flex: 1 1 18em; }
+.fav-rename input { flex: 1 1 12em; }
+
+.file-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
