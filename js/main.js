@@ -173,7 +173,7 @@ let pressedOn = null;        // where the last press on a board pedal started
 let writtenHash = '';        // the share link this page last put in the address
 let linkTimer = null;        // a pending address update (knob turns come in bursts)
 let openSetlist = null;      // a setlist opened from a link: { name, author, patches }
-let tabs = null;             // the side panel's tabs (js/tabs.js)
+let tabs = null;             // sections menu and Pedal side bar (js/tabs.js)
 let previewUi = null;        // "Listen" bar on the recipe card, see preview-ui.js
 let learnUi = null;          // '?' help for effects and knobs, see learn-ui.js
 let learnData = null;        // data/learn.json, also used by "Why this recipe works"
@@ -1004,13 +1004,15 @@ function renderNotes(recipe) {
   els.recipeNotes.hidden = !notes;
 }
 
-// --- Tabs (#89) and the phone layout ---
+// --- Sections menu and Pedal side bar (#89, #124) and the phone layout ---
 
-// After a recipe is opened from any tab: phones show it (Create tab, controls
-// folded) and scroll to it; wider screens always show the card.
+// After a recipe is opened from any section or the Pedal side bar: phones show
+// it (Create, controls folded, side bar closed, since it covers the screen) and
+// scroll to it; wider screens always show the card.
 function showRecipeView({ scroll = true } = {}) {
   if (narrowScreen.matches) {
     tabs?.show('create');
+    tabs?.closePedal();
     foldCreate(true);
   }
   if (scroll) els.slots.scrollIntoView({ behavior: 'smooth', block: 'start' });
