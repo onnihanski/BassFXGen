@@ -4,6 +4,7 @@ import { createRng } from './random.js';
 import { categoryFits, categoryRank, sortByOrder } from './rules.js';
 import { DEFAULT_PEDAL } from './pedals.js';
 import { gridOf, snapToGrid, linkValues } from './param-grid.js';
+import { knobWeight, likedCentre, STYLE_PULL } from './ratings.js';
 
 const DEFAULT_MIN_SIZE = 3;
 
@@ -30,17 +31,21 @@ export function cappedParam(param, cap = GAIN_CAP) {
 }
 
 // A random valid value for one parameter.
-// The rng is drawn the same number of times with or without the cap,
-// so a seed picks the same effects either way.
-export function randomValue(param, rng) {
-  if (param.type === 'list') return rng.pick(param.values);
+// The rng is drawn the same number of times with or without the cap, and with
+// or without a weight, so a seed picks the same effects either way.
+// weight: optional function value -> weight (> 0) from the ratings (knobWeight).
+export function randomValue(param, rng, weight = null) {
+  const values = param.type === 'list' ? param.values : gridOf(param);
   // One draw, like rng.int(0, steps): plain 1 or 0.1 steps give the same values as before.
-  return rng.pick(gridOf(param));
+  return weight ? weightedPick(values, weight, rng) : rng.pick(values);
 }
 
-export function randomValues(effect, rng, cap = GAIN_CAP) {
+// lean: optional knob leanings (knobLeanings in ratings.js).
+export function randomValues(effect, rng, cap = GAIN_CAP, lean = null) {
   const values = {};
-  for (const param of effect.params) values[param.name] = randomValue(cappedParam(param, cap), rng);
+  for (const param of effect.params) {
+    values[param.name] = randomValue(cappedParam(param, cap), rng, knobWeight(lean, effect.id, param.name));
+  }
   return linkValues(effect, values);
 }
 
@@ -57,6 +62,9 @@ export function randomValues(effect, rng, cap = GAIN_CAP) {
 // options.weights: optional Map effectId -> weight (> 0) from ratings (js/ratings.js).
 //   Effects with a bigger weight come up more often. Without it the result is
 //   exactly what it was before ratings existed, so old seeds still reproduce.
+// options.lean: optional knob leanings (knobLeanings in js/ratings.js). Knob values
+//   lean toward liked settings and away from disliked ones. It uses the same rng
+//   draws, so a seed picks the same effects with or without it.
 // options.gainCap: highest value for gain-type knobs (default GAIN_CAP, null = no cap).
 // Returns { seed, slots: [{ effectId, name, category, values, locked }] }.
 export function generateRandom(effects, seed, options = {}) {
@@ -102,7 +110,7 @@ export function generateRandom(effects, seed, options = {}) {
     effectId: c.effect.id,
     name: c.effect.name,
     category: c.effect.category,
-    values: randomValues(c.effect, rng, options.gainCap === undefined ? GAIN_CAP : options.gainCap),
+    values: randomValues(c.effect, rng, options.gainCap === undefined ? GAIN_CAP : options.gainCap, options.lean),
     locked: false,
   });
   return { pedal: pedal.id, seed, slots };
@@ -115,6 +123,8 @@ export function generateRandom(effects, seed, options = {}) {
 // options.weights: optional Map effectId -> weight from ratings; where a template
 //   slot has several choices, heavier ones are picked more often.
 // options.pedal: pedal profile (default B2 Four); styles must be that pedal's templates.
+// options.lean: optional knob leanings; range values move toward the liked centre
+//   before the variation, and list values picked from several lean too. No extra rng draws.
 // options.gainCap: as in generateRandom.
 // Returns { seed, style: { genre, playingStyle, tone, label }, slots }.
 export const DEFAULT_VARIATION = 0.05;
@@ -158,7 +168,7 @@ export function generateFromStyle(effects, styles, seed, choice, options = {}) {
     effectId: c.effect.id,
     name: c.effect.name,
     category: c.effect.category,
-    values: styleValues(c.effect, c.values, modifiers, variation, rng, cap),
+    values: styleValues(c.effect, c.values, modifiers, variation, rng, cap, options.lean),
     locked: false,
   }));
 
@@ -205,13 +215,16 @@ function findStyle(list, id, what) {
 
 // Values for one effect: template value, then modifiers, then a little variation,
 // then the gain cap. The cap uses no rng draws, so it doesn't change which effects a seed picks.
-function styleValues(effect, templateValues, modifiers, variation, rng, cap) {
+function styleValues(effect, templateValues, modifiers, variation, rng, cap, lean = null) {
   const values = {};
   for (const fullParam of effect.params) {
     const param = cappedParam(fullParam, cap);
     let value = templateValues[param.name];
     if (param.type === 'list') {
-      if (Array.isArray(value)) value = rng.pick(value);
+      if (Array.isArray(value)) {
+        const weight = knobWeight(lean, effect.id, param.name);
+        value = weight ? weightedPick(value, weight, rng) : rng.pick(value);
+      }
       for (const m of modifiers) {
         const set = m.set?.[param.name];
         if (set !== undefined && param.values.includes(set)) value = set;
@@ -224,6 +237,8 @@ function styleValues(effect, templateValues, modifiers, variation, rng, cap) {
       const span = param.max - param.min;
       let number = value ?? (param.min + param.max) / 2;
       for (const m of modifiers) number += (m.adjust?.[param.name] ?? 0) * span;
+      const liked = likedCentre(lean, effect.id, param.name);
+      if (liked) number += STYLE_PULL * liked.strength * (liked.value - number);
       number += (rng.next() * 2 - 1) * variation * span;
       values[param.name] = snapToGrid(param, Math.min(param.max, Math.max(param.min, number)));
     }

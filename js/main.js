@@ -11,7 +11,9 @@ import {
   favouriteToRecipe, loadFavourites, saveFavourites,
   exportFavourites, parseFavouritesFile, checkFavourites, mergeFavourites, MAX_SEED,
 } from './favourites.js';
-import { rateRecipe, ratingOf, effectWeights, loadRatings, saveRatings } from './ratings.js';
+import {
+  rateRecipe, ratingOf, effectWeights, loadRatings, saveRatings, knobLeanings, topLeanings, forgetKnob,
+} from './ratings.js';
 import { initPedal } from './pedal-ui.js';
 import { libraryGroups, categoryCounts, startValues } from './library.js';
 import { linkValues } from './param-grid.js';
@@ -819,9 +821,17 @@ function currentWeights() {
   return els.useRatings.checked && ratings.length ? effectWeights(ratings, effects) : undefined;
 }
 
+// Knob leanings from ratings (#120), or undefined like currentWeights.
+function currentLean() {
+  if (!els.useRatings.checked || !ratings.length) return undefined;
+  const lean = knobLeanings(ratings, effects);
+  return lean.size ? lean : undefined;
+}
+
 // Makes a recipe in the current mode. In mode B, locked slots are kept.
 function show(seed) {
   const weights = currentWeights();
+  const lean = currentLean();
   if (currentMode() === 'describe') {
     const text = els.describeText.value.trim();
     if (!text) {
@@ -830,16 +840,16 @@ function show(seed) {
       return;
     }
     const { recipe, description } = recipeFromDescription(effects, styles, describeVocab(), seed, text, {
-      pedal, weights, includePedal: els.includePedal.checked, installedAddons: installedAddons(),
+      pedal, weights, lean, includePedal: els.includePedal.checked, installedAddons: installedAddons(),
     });
     currentRecipe = recipe;
     renderDescription(description);
   } else {
     currentRecipe = currentMode() === 'style'
-      ? generateFromStyle(effects, styles, seed, styleChoice(), { pedal, weights })
+      ? generateFromStyle(effects, styles, seed, styleChoice(), { pedal, weights, lean })
       : generateRandom(effects, seed, {
         pedal, locked: lockedSlots(), includePedal: els.includePedal.checked,
-        installedAddons: installedAddons(), weights,
+        installedAddons: installedAddons(), weights, lean,
       });
   }
   if (weights) currentRecipe.biased = true;
@@ -1438,8 +1448,8 @@ function rate(value) {
   if (!currentRecipe) return;
   const next = ratingOf(ratings, currentRecipe) === value ? 0 : value;
   confirmReset = false;
-  const message = next === 1 ? 'Liked. Future rolls lean toward these effects.'
-    : next === -1 ? 'Disliked. Future rolls use these effects less.'
+  const message = next === 1 ? 'Liked. Future rolls lean toward these effects and knob settings.'
+    : next === -1 ? 'Disliked. Future rolls use these effects and knob settings less.'
     : 'Rating removed.';
   commitRatings(rateRecipe(ratings, currentRecipe, next), message);
 }
