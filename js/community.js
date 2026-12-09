@@ -259,9 +259,31 @@ export function submitUrl({ link = '', title = '' } = {}) {
   return `${REPO_URL}/issues/new?${params}`;
 }
 
-// Opens a gallery patch in the app (the page next to the gallery).
-export function appUrl(link) {
-  return `index.html#${String(link).replace(/^#/, '')}`;
+// Opens a gallery patch in the app (the page next to the gallery). The app reads
+// ?gallery=<id>&by=<login> once (readGalleryParams), so an edit there is credited
+// as "based on gallery patch <id>" (markRemix in js/share-link.js).
+export function appUrl(link, patch = null) {
+  const params = new URLSearchParams();
+  if (Number.isInteger(patch?.id)) params.set('gallery', String(patch.id));
+  if (patch?.author) params.set('by', patch.author);
+  const query = params.size ? `?${params}` : '';
+  return `index.html${query}#${String(link).replace(/^#/, '')}`;
+}
+
+// The gallery patch a page address came from: { galleryId, author } or null.
+export function readGalleryParams(search) {
+  const params = new URLSearchParams(search);
+  const id = params.get('gallery');
+  if (!id || !/^\d{1,9}$/.test(id)) return null;
+  return { galleryId: Number(id), author: params.get('by') ?? '' };
+}
+
+// The page address without the gallery parameters.
+export function withoutGalleryParams(search) {
+  const params = new URLSearchParams(search);
+  params.delete('gallery');
+  params.delete('by');
+  return params.size ? `?${params}` : '';
 }
 
 export const SITE_URL = 'https://onnihanski.github.io/BassFXGen/';

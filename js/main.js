@@ -1,6 +1,6 @@
 // UI: loads the effect data, rolls recipes and renders the recipe card.
 
-import { generateRandom, generateFromStyle, formatValue, recipeToText, randomValues } from './generator.js';
+import { generateRandom, generateFromStyle, formatValue, randomValues } from './generator.js';
 import { randomSeed, createRng } from './random.js';
 import { swapEffect, addEffect, removeSlot, moveSlot, canMove, swapSlots, effectChoices } from './chain-edit.js';
 import { PEDALS, DEFAULT_PEDAL } from './pedals.js';
@@ -15,8 +15,11 @@ import { rateRecipe, ratingOf, effectWeights, loadRatings, saveRatings } from '.
 import { initPedal } from './pedal-ui.js';
 import { libraryGroups, categoryCounts, startValues } from './library.js';
 import { linkValues } from './param-grid.js';
-import { encodeRecipe, decodeRecipe, linkPedalId } from './share-link.js';
-import { submitUrl } from './community.js';
+import {
+  encodeRecipe, decodeRecipe, linkPedalId, linkKind, encodeSetlist, decodeSetlist, MAX_SETLIST,
+  creditLine, markRemix, shareText, cleanNickname,
+} from './share-link.js';
+import { submitUrl, readGalleryParams, withoutGalleryParams } from './community.js';
 import { initDaily } from './daily-ui.js';
 import { describeTone, recipeFromDescription } from './describe.js';
 import { initMatch } from './match-ui.js';
@@ -25,6 +28,10 @@ const PEDAL_KEY = 'b2four.includePedal';
 const SELECTED_PEDAL_KEY = 'bassfxgen.pedal';
 const USE_RATINGS_KEY = 'b2four.useRatings';
 const HIDE_BLOCKED_KEY = 'bassfxgen.libraryHideBlocked';
+const NICKNAME_KEY = 'bassfxgen.nickname';
+// Phones get the system share sheet (WhatsApp, Messages); elsewhere links are
+// copied, also where the browser has a share dialog (desktop Firefox has none).
+const shareSheet = typeof navigator.share === 'function' && window.matchMedia('(pointer: coarse)').matches;
 // Phone-sized screens: smaller library cards and folded categories (#58).
 // Matches the narrow-screen rule in style.css.
 const narrowScreen = window.matchMedia('(max-width: 640px)');
@@ -75,6 +82,17 @@ const els = {
   editChain: document.getElementById('edit-chain'),
   patchName: document.getElementById('midi-name'),
   patchLevel: document.getElementById('midi-level'),
+  nickname: document.getElementById('nickname'),
+  patchNotes: document.getElementById('patch-notes'),
+  recipeCredit: document.getElementById('recipe-credit'),
+  setlistName: document.getElementById('setlist-name'),
+  shareSetlist: document.getElementById('share-setlist'),
+  setlist: document.getElementById('setlist'),
+  setlistTitle: document.getElementById('setlist-title'),
+  setlistMeta: document.getElementById('setlist-meta'),
+  setlistList: document.getElementById('setlist-list'),
+  setlistSave: document.getElementById('setlist-save'),
+  setlistClose: document.getElementById('setlist-close'),
   library: document.getElementById('library'),
   libraryCount: document.getElementById('library-count'),
   librarySearch: document.getElementById('library-search'),
@@ -111,6 +129,7 @@ let draggedSlot = null;      // index of a pedal on the board being dragged onto
 let pressedOn = null;        // where the last press on a board pedal started
 let writtenHash = '';        // the share link this page last put in the address
 let linkTimer = null;        // a pending address update (knob turns come in bursts)
+let openSetlist = null;      // a setlist opened from a link: { name, author, patches }
 
 // 'style' = mode A (style template), 'describe' = from a text description,
 // 'random' = mode B (random), 'build' = by hand from the pedal library.
@@ -322,6 +341,11 @@ function editValue(index, paramName, value) {
 }
 
 function markEdited() {
+  // Someone else's recipe, changed here: credit the original as "based on" (#73).
+  if (currentRecipe.author) {
+    markRemix(currentRecipe, nickname());
+    renderCredit(currentRecipe);
+  }
   if (!currentRecipe.edited) {
     currentRecipe.edited = true;
     currentRecipe.seed = null;
@@ -388,6 +412,8 @@ function render(recipe) {
   els.editChain.disabled = empty;
   els.patchName.value = recipe.patchName ?? '';
   els.patchLevel.value = recipe.level ?? '';
+  els.patchNotes.value = recipe.notes ?? '';
+  renderCredit(recipe);
   els.saveFav.disabled = empty;
   pedalUi?.refresh();
   if (currentMode() === 'build') renderLibrary();
@@ -644,6 +670,15 @@ function renderAddons() {
   updateAddonAll();
 }
 
+function saveText(key, value) {
+  try {
+    if (value) localStorage.setItem(key, value);
+    else localStorage.removeItem(key);
+  } catch {
+    // Not saved; the field still works for this visit.
+  }
+}
+
 function saveFlag(key, value) {
   try {
     localStorage.setItem(key, String(value));
@@ -763,26 +798,48 @@ function copyWithTextarea(text) {
   return ok;
 }
 
-async function copyText(text, done) {
-  let ok = false;
-  try {
-    await navigator.clipboard.writeText(text);
-    ok = true;
-  } catch {
-    ok = copyWithTextarea(text);
-  }
-  els.status.textContent = ok ? done : 'Copy failed. The browser did not allow clipboard access.';
+async function copyText(text, done, statusEl = els.status) {
+  const ok = await toClipboard(text);
+  statusEl.textContent = ok ? done : 'Copy failed. The browser did not allow clipboard access.';
 }
 
+// The recipe, its notes and credit, and the link that opens it (#74).
 async function copyRecipe() {
-  if (!currentRecipe) return;
-  await copyText(recipeToText(currentRecipe, effectsById, pedal), 'Recipe copied to the clipboard.');
+  if (!currentRecipe?.slots.length) return;
+  writeLink();
+  await copyText(shareText(sharedRecipe(), effectsById, pedal, shareUrl()),
+    'Recipe copied to the clipboard, with its share link.');
+}
+
+function nickname() {
+  return cleanNickname(els.nickname.value);
+}
+
+// "Shared by Mia · based on Funk by Leo" under the patch fields.
+function renderCredit(recipe) {
+  const text = creditLine(recipe);
+  els.recipeCredit.textContent = text;
+  els.recipeCredit.hidden = !text;
 }
 
 // --- Share links (#56): the recipe lives in the page address (js/share-link.js) ---
 
+// The recipe as it goes out: someone else's keeps their nickname, your own gets yours.
+function sharedRecipe() {
+  const author = currentRecipe.author || nickname();
+  return author ? { ...currentRecipe, author } : currentRecipe;
+}
+
 function shareHash() {
-  return currentRecipe?.slots.length ? `#${encodeRecipe(currentRecipe, effectsById, pedal)}` : '';
+  return currentRecipe?.slots.length ? `#${encodeRecipe(sharedRecipe(), effectsById, pedal)}` : '';
+}
+
+function pageUrl(hash) {
+  return `${location.origin}${location.pathname}${location.search}${hash}`;
+}
+
+function shareUrl() {
+  return pageUrl(shareHash());
 }
 
 // Puts the current recipe in the address without adding a history entry, so a
@@ -809,8 +866,27 @@ function writeLink() {
 async function copyShareLink() {
   if (!currentRecipe?.slots.length) return;
   writeLink();
-  await copyText(`${location.origin}${location.pathname}${location.search}${shareHash()}`,
-    'Share link copied. Anyone who opens it gets this recipe.');
+  const name = currentRecipe.patchName?.trim();
+  await shareOrCopy(shareUrl(), {
+    title: name ? `${name}: ${pedal.name} recipe` : `${pedal.name} recipe`,
+    text: currentRecipe.notes?.trim() || `A ${pedal.name} patch`,
+  }, 'Share link copied. Anyone who opens it gets this recipe.', els.status);
+}
+
+// The system share sheet on phones; elsewhere, or if sharing fails, the link
+// is copied. Closing the share sheet without sharing does nothing.
+async function shareOrCopy(url, { title, text }, copiedMessage, statusEl) {
+  if (shareSheet) {
+    try {
+      await navigator.share({ title, text, url });
+      statusEl.textContent = 'Shared.';
+      return;
+    } catch (err) {
+      if (err?.name === 'AbortError') return;
+      // e.g. NotAllowedError: copy instead
+    }
+  }
+  await copyText(url, copiedMessage, statusEl);
 }
 
 // Opens the community gallery's "Submit a patch" form on GitHub with this
@@ -827,6 +903,7 @@ function submitToGallery() {
 async function openLink(hash) {
   const id = linkPedalId(hash);
   if (id === null) return false;
+  const kind = linkKind(hash);
   const fail = (reason) => {
     els.status.textContent = `This share link can't be opened: ${reason}.`;
     return false;
@@ -837,14 +914,114 @@ async function openLink(hash) {
     if (!(await usePedal(linkPedal))) return false;
     onModeChange(); // the switch cleared the card; roll one in case the link is bad
   }
+  if (kind === 'setlist') return openSetlistLink(hash, fail);
   const { recipe, error } = decodeRecipe(hash, effectsById, pedal);
   if (error) return fail(error);
+  fromGallery(recipe);
   currentRecipe = recipe;
   render(currentRecipe);
   els.seedInput.value = recipe.seed === null ? '' : String(recipe.seed);
-  els.status.textContent = 'Recipe opened from a share link.';
+  const credit = creditLine(recipe);
+  els.status.textContent = `Recipe opened from a share link${credit ? ` (${credit.charAt(0).toLowerCase()}${credit.slice(1)})` : ''}.`;
   pedalUi?.recipeChanged();
   return true;
+}
+
+// A patch opened from the community gallery (?gallery=<id>&by=<login>, #70):
+// an edit here is then credited as based on that gallery patch. The parameters
+// are read once and taken out of the address, so later links don't carry them.
+function fromGallery(recipe) {
+  const gallery = readGalleryParams(location.search);
+  if (!gallery) return;
+  recipe.galleryId = gallery.galleryId;
+  const author = recipe.author || cleanNickname(gallery.author);
+  if (author) recipe.author = author;
+  try {
+    history.replaceState(history.state, '', `${location.pathname}${withoutGalleryParams(location.search)}${location.hash}`);
+  } catch {
+    // The address keeps them; the next link opened would be credited the same way.
+  }
+}
+
+// --- Setlists (#75): all favourites in one link ---
+
+async function openSetlistLink(hash, fail) {
+  let result;
+  try {
+    result = await decodeSetlist(hash, effectsById, pedal);
+  } catch {
+    result = { error: 'this browser cannot unpack it (it needs CompressionStream)' };
+  }
+  if (result.error) return fail(result.error);
+  openSetlist = result.setlist;
+  renderSetlist();
+  // Keep the setlist link in the address until a recipe from it is opened,
+  // so a reload shows the list again.
+  clearTimeout(linkTimer);
+  linkTimer = null;
+  writtenHash = location.hash;
+  const count = countPatches(openSetlist.patches.length);
+  els.favStatus.textContent = result.skipped
+    ? `Setlist opened: ${count}. ${result.skipped} could not be opened in this version of the app.`
+    : `Setlist opened: ${count}.`;
+  els.status.textContent = 'A setlist was opened: see Favourites.';
+  els.setlist.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  return true;
+}
+
+function countPatches(n) {
+  return `${n} ${n === 1 ? 'patch' : 'patches'}`;
+}
+
+function renderSetlist() {
+  els.setlist.hidden = !openSetlist;
+  if (!openSetlist) return;
+  els.setlistTitle.textContent = openSetlist.name ? `Setlist: ${openSetlist.name}` : 'Shared setlist';
+  els.setlistMeta.textContent = [countPatches(openSetlist.patches.length),
+    openSetlist.author ? `shared by ${openSetlist.author}` : ''].filter(Boolean).join(', ');
+  els.setlistList.replaceChildren(...openSetlist.patches.map((patch) => {
+    const li = el('li');
+    const button = el('button', '', patch.name);
+    button.type = 'button';
+    button.title = 'Open on the recipe card';
+    button.addEventListener('click', () => {
+      currentRecipe = structuredClone(patch.recipe);
+      render(currentRecipe);
+      els.seedInput.value = currentRecipe.seed === null ? '' : String(currentRecipe.seed);
+      els.status.textContent = `"${patch.name}" opened from the setlist.`;
+      pedalUi?.recipeChanged();
+      els.slots.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+    li.append(button);
+    if (patch.recipe.notes) li.append(el('span', 'setlist-notes', patch.recipe.notes));
+    return li;
+  }));
+}
+
+function saveSetlist() {
+  if (!openSetlist) return;
+  const imported = openSetlist.patches.map((patch) => makeFavourite(patch.recipe, patch.name));
+  const { list, added, duplicates } = mergeFavourites(favourites, imported);
+  const parts = [`Saved ${countFavourites(added)} from the setlist.`];
+  if (duplicates) parts.push(`${duplicates} already in the list.`);
+  commitFavourites(list, parts.join(' '));
+}
+
+async function shareFavourites() {
+  if (!favourites.length) return;
+  let hash;
+  try {
+    hash = `#${await encodeSetlist(favourites, effectsById, pedal, { name: els.setlistName.value, author: nickname() })}`;
+  } catch {
+    els.favStatus.textContent = 'This browser cannot pack a setlist (it needs CompressionStream).';
+    return;
+  }
+  const name = els.setlistName.value.trim();
+  const over = favourites.length > MAX_SETLIST ? ` It holds the first ${MAX_SETLIST} favourites.` : '';
+  await shareOrCopy(pageUrl(hash), {
+    title: name ? `${name}: ${pedal.name} setlist` : `${pedal.name} setlist`,
+    text: `${countPatches(Math.min(favourites.length, MAX_SETLIST))} for the ${pedal.name}`,
+  }, `Setlist link copied: ${countPatches(Math.min(favourites.length, MAX_SETLIST))}.${over}`, els.favStatus);
 }
 
 // --- Describe mode ---
@@ -1124,6 +1301,7 @@ function renderFavourites() {
   els.favList.replaceChildren(...favourites.map(renderFavourite));
   els.favEmpty.hidden = favourites.length > 0;
   els.exportFav.disabled = favourites.length === 0;
+  els.shareSetlist.disabled = favourites.length === 0;
 }
 
 // "1 favourite", "2 favourites".
@@ -1209,6 +1387,12 @@ function initFavourites() {
   els.exportFav.addEventListener('click', exportToFile);
   els.importFav.addEventListener('click', () => els.importFile.click());
   els.importFile.addEventListener('change', importFromFile);
+  els.shareSetlist.addEventListener('click', shareFavourites);
+  els.setlistSave.addEventListener('click', saveSetlist);
+  els.setlistClose.addEventListener('click', () => {
+    openSetlist = null;
+    renderSetlist();
+  });
 }
 
 // --- Pedal switch ---
@@ -1261,6 +1445,8 @@ async function usePedal(p) {
   currentRecipe = null; // a recipe for the other pedal doesn't carry over
   loadPedalFavourites();
   loadPedalRatings();
+  openSetlist = null; // a setlist belongs to its pedal
+  renderSetlist();
   return true;
 }
 
@@ -1345,6 +1531,22 @@ async function init() {
     else delete currentRecipe.level;
     updateLink();
   });
+  els.patchNotes.addEventListener('input', () => {
+    if (!currentRecipe) return;
+    if (els.patchNotes.value.trim()) currentRecipe.notes = els.patchNotes.value;
+    else delete currentRecipe.notes;
+    updateLink();
+  });
+  try {
+    els.nickname.value = localStorage.getItem(NICKNAME_KEY) ?? '';
+  } catch {
+    // not remembered; the field still works for this visit
+  }
+  els.nickname.addEventListener('input', () => {
+    saveText(NICKNAME_KEY, els.nickname.value.trim());
+    updateLink();
+  });
+  if (shareSheet) els.copyLink.textContent = 'Share';
   els.editChain.addEventListener('click', toggleEditChain);
 
   for (const select of [els.genre, els.playingStyle, els.tone]) {

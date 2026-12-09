@@ -6,7 +6,7 @@ import { encodeRecipe } from '../js/share-link.js';
 import {
   FORM_LABELS, LIMITS, parseIssueForm, extractLink, linkEffectIds, buildPatch, cleanText,
   buildGallery, applyLikes, likesFromReactions, filterPatches, effectsInGallery, submitUrl,
-  appUrl, styleLabels, decodeGalleryLink,
+  appUrl, styleLabels, decodeGalleryLink, readGalleryParams, withoutGalleryParams,
 } from '../js/community.js';
 import { loadAppData, readPatchFiles, readJson, GALLERY_FILE } from '../scripts/data.mjs';
 
@@ -154,6 +154,16 @@ test('submitUrl fills in the issue form; appUrl opens a patch in the app', () =>
   assert.equal(url.searchParams.get('name'), 'Thump');
   assert.equal(url.searchParams.get('title'), 'Patch: Thump');
   assert.equal(appUrl('#v1/b2four/a:1'), 'index.html#v1/b2four/a:1');
+  assert.equal(appUrl('v2/b2four/a:1', { id: 12, author: 'bass-er' }), 'index.html?gallery=12&by=bass-er#v2/b2four/a:1');
+});
+
+test('the app reads which gallery patch it was opened from, once', () => {
+  assert.deepEqual(readGalleryParams('?gallery=12&by=bass-er'), { galleryId: 12, author: 'bass-er' });
+  assert.deepEqual(readGalleryParams('?gallery=12'), { galleryId: 12, author: '' });
+  assert.equal(readGalleryParams('?gallery=12x'), null);
+  assert.equal(readGalleryParams(''), null);
+  assert.equal(withoutGalleryParams('?gallery=12&by=x'), '');
+  assert.equal(withoutGalleryParams('?debug=1&gallery=12&by=x'), '?debug=1');
 });
 
 test('the issue form matches the labels and style choices the scripts expect', () => {

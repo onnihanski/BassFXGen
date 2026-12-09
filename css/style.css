@@ -793,6 +793,28 @@ button.small.danger { border-color: var(--danger); color: var(--danger); font-we
 #midi-name { width: 14em; }
 #midi-level { width: 6em; }
 #submit-gallery { margin-left: auto; min-height: 38px; padding: 6px 14px; }
+#nickname { width: 12em; }
+/* Patch notes and credit travel with share links (#73). */
+.patch-fields .notes-field { flex: 1 1 100%; align-items: flex-start; line-height: 38px; }
+.patch-fields textarea {
+  font: inherit; flex: 1 1 auto; min-height: 2.6em; resize: vertical;
+  padding: 6px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--field); color: var(--text);
+}
+.patch-fields textarea { line-height: 1.4; }
+.credit { flex-basis: 100%; margin: 0; font-size: 0.9rem; color: var(--muted); font-style: italic; }
+.credit[hidden] { display: none; }
+
+/* Setlists: all favourites in one link (#75). */
+.setlist-share { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 16px; }
+.setlist-share label { color: var(--muted); }
+.setlist-share input { flex: 1 1 10em; min-width: 0; }
+.setlist { border: 1px solid var(--accent); border-radius: 10px; padding: 12px 14px; margin-bottom: 16px; }
+.setlist[hidden] { display: none; }
+.setlist h3 { margin: 0 0 4px; }
+.setlist-list { margin: 8px 0 12px; padding-left: 1.6em; display: grid; gap: 4px; }
+.setlist-list button { font-size: 0.9rem; padding: 4px 10px; text-align: left; }
+.setlist-list .setlist-notes { display: block; font-size: 0.8rem; color: var(--muted); white-space: pre-line; }
+.setlist-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 .midi-log { margin-top: 12px; }
 .midi-log pre {
   max-height: 16em; overflow: auto; font-size: 0.8rem; line-height: 1.4;
@@ -1271,7 +1293,7 @@ body.app::after {
 /* Flat whenever you use it, so knobs turn and pedals drag where you see them. */
 .app .slots:is(:hover, :focus-within, .editing, .drop-ready, .reordering) { transform: none; }
 .app .fav { background: rgba(255, 255, 255, 0.07); border: 0; border-radius: 14px; }
-.app .file-actions button, .app .save-form button { flex: 1 1 auto; }
+.app .file-actions button, .app .save-form button, .app .setlist-share button { flex: 1 1 auto; }
 .app .midi-log pre { background: rgba(0, 0, 0, 0.3); border-color: var(--edge); }
 .app .match-findings li { background: rgba(0, 0, 0, 0.25); border-color: var(--edge); border-radius: 12px; }
 .app .chip { border-color: rgba(255, 255, 255, 0.2); }

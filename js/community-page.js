@@ -149,7 +149,7 @@ function card(patch) {
   }
 
   const actions = el('div', 'patch-actions');
-  if (!decoded.error) actions.append(link(appUrl(patch.link), 'Open in app', 'button primary'));
+  if (!decoded.error) actions.append(link(appUrl(patch.link, patch), 'Open in app', 'button primary'));
   const like = link(issueUrl(patch.id), `♥ ${patch.likes ?? 0}`, 'button like');
   like.title = 'Like it with a 👍 or ❤️ on its GitHub issue (counted once a day)';
   like.setAttribute('aria-label', `${patch.likes ?? 0} likes. Like it on GitHub`);
