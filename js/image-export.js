@@ -4,6 +4,7 @@
 
 import { IMAGE_WIDTH, IMAGE_HEIGHT, layoutRecipeImage, drawRecipeImage, imageTitle, imageFileName, illustrationColour } from './recipe-image.js';
 import { illustrationSvg } from './pedal-art.js';
+import { layoutCueSheet, drawCueSheet, cueFileName } from './cue-sheet.js';
 
 // Twice the size Instagram shows, so text stays sharp on Reddit and when zoomed.
 const PIXEL_RATIO = 2;
@@ -53,11 +54,39 @@ export async function recipeImageBlob({ recipe, pedal, effectsById, lookFor, lin
 export async function saveRecipeImage(options) {
   const blob = await recipeImageBlob(options);
   const name = imageFileName(imageTitle(options.recipe, options.pedal, options.typedName), options.pedal);
+  const result = await savePng(blob, name, imageTitle(options.recipe, options.pedal, options.typedName));
+  return result ?? `Image saved as ${name}. It shows the pedals, every knob and the share link.`;
+}
+
+// A setlist's cue sheet (#127) as a PNG. Returns a status line.
+export async function saveCueSheetImage({ setlist, pedal }) {
+  const probe = document.createElement('canvas').getContext('2d');
+  const measure = (text, font) => {
+    probe.font = font;
+    return probe.measureText(text).width;
+  };
+  const layout = layoutCueSheet(setlist, pedal, measure);
+  // Browsers refuse very tall canvases (about 16,000 px), so a long set is drawn at 1x.
+  const ratio = layout.height * PIXEL_RATIO <= 16000 ? PIXEL_RATIO : Math.max(0.5, Math.min(1, 16000 / layout.height));
+  const canvas = document.createElement('canvas');
+  canvas.width = Math.round(layout.width * ratio);
+  canvas.height = Math.round(layout.height * ratio);
+  drawCueSheet(canvas.getContext('2d'), layout, ratio);
+  const blob = await new Promise((resolve, reject) => {
+    canvas.toBlob((b) => (b ? resolve(b) : reject(new Error('the browser could not make a PNG'))), 'image/png');
+  });
+  const name = cueFileName(setlist, pedal);
+  return (await savePng(blob, name, `${setlist.name}: cue sheet`)) ?? `Cue sheet saved as ${name}.`;
+}
+
+// Shares the PNG on a phone, else downloads it. Returns a status line when
+// it was shared or cancelled, null when it was downloaded.
+async function savePng(blob, name, title) {
   const file = typeof File === 'function' ? new File([blob], name, { type: 'image/png' }) : null;
   const phone = window.matchMedia('(pointer: coarse)').matches;
   if (phone && file && navigator.canShare?.({ files: [file] })) {
     try {
-      await navigator.share({ files: [file], title: imageTitle(options.recipe, options.pedal, options.typedName) });
+      await navigator.share({ files: [file], title });
       return 'Image shared.';
     } catch (error) {
       if (error?.name === 'AbortError') return 'Sharing cancelled.';
@@ -72,5 +101,5 @@ export async function saveRecipeImage(options) {
   a.click();
   a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 10000);
-  return `Image saved as ${name}. It shows the pedals, every knob and the share link.`;
+  return null;
 }
