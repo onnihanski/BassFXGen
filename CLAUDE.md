@@ -53,12 +53,14 @@ js/image-export.js  kuvan teko ja tallennus tai jakaminen puhelimessa (#68)
 js/sounds-like.js   "Sounds like": tunnettuja pedaaleja ja vahvistimia jäljittelevät valmisreseptit, tarkistus ja reseptiksi muunto (puhdas, testattava)
 js/sounds-like-ui.js "Sounds like" -osio sivulla
 js/preview-plan.js  "Listen" (#94): resepti → Web Audio -rakennuspalikoiden suunnitelma, kuuluu karkealta luonnokselta, ei Zoomin ääneltä; kaikki luvut arvauksia (puhdas, testattava)
-js/preview-loops.js "Listen": selaimessa tehdyt basso- ja kitaraluupit (Karplus-Strong, ei lisenssiä) (puhdas, testattava)
+js/preview-loops.js "Listen": selaimessa tehdyt basso- ja kitaraluupit (Karplus-Strong, ei lisenssiä), mihin tahansa tempoon (#105) (puhdas, testattava)
 js/preview-audio.js "Listen": Web Audio -solmut suunnitelmasta, luuppi/oma tiedosto/live-sisääntulo
 js/preview-dsp.js   "Listen": näytekohtaiset efektit (oktaavijakaja, noise gate, slow attack, sävelkorkeutta seuraava syntikka) (puhdas, testattava)
 js/preview-worklet.js "Listen": ajaa preview-dsp.js:n AudioWorkletissa; ilman workletia nämä efektit kuuluvat kuivina
 js/preview-tonestack.js "Listen": putkivahvistimien passiivinen sävypiiri (Yeh & Smith) IIR-suotimena; mikä Zoomin vahvistin saa minkä piirin on arvaus nimestä (puhdas, testattava)
 js/preview-cabinet.js "Listen": kaiutinkaapit laskettuina impulssivasteina (ei tallenteita eikä lisenssejä); käyrät ja vahvistin→kaappi arvauksia (puhdas, testattava)
+js/drum-synth.js    "Listen": selaimessa tehdyt rummut (oskillaattorit + kohina, ei näytteitä), groovet askelruudukkoina, pedaalin rytmikuvio → groove, count-in (#109) (puhdas, testattava)
+js/ab-compare.js    "Listen": A/B-vertailu, äänenvoimakkuuden tasaus (offline-renderöinti), sokkotila (#113) (puhdas, testattava)
 js/preview-ui.js    "Listen"-palkki reseptikortissa; nupit päivittävät äänen soiton aikana
 js/calibration.js   kalibrointi: mittaussuunnitelma (mikä testi millekin nupille), tulostiedosto (bassfxgen.calibration), lookupMeasurement (puhdas, testattava)
 js/calibration-dsp.js kalibroinnin testisignaalit ja mittaukset (sweep, taso, särö, kaiku/RT60, modulaatio, kompressio, pitch) (puhdas, testattava)
@@ -70,6 +72,9 @@ js/preview-calibrated.js "Listen": korvaa arvauksia kalibrointitiedoston mittauk
 js/learn.js         "?"-ohjeet: efektien ja nuppien selitykset data/learn.json:sta, arvon sijainti sanoin (puhdas, testattava) (#107)
 js/learn-ui.js      "?"-ikkuna reseptikortissa ja Build-kirjastossa (#107)
 js/explain.js       "Why this recipe works": syyt reseptille vain siitä, mitä sovellus tietää (tyylipohja, järjestyssäännöt, sointi, gain-raja); ei lupaa pedaalin ääntä (puhdas, testattava) (#108)
+js/librarian.js     kirjastonhoitaja (#98–#100): varmuuskopion kaikki paikat pankeittain, haku ja suodatus, paikka reseptiksi ja generaattorin linkiksi, kahden varmuuskopion vertailu (puhdas, testattava); vain luku
+js/librarian-ui.js  librarian.html-sivu (#98–#100): varmuuskopiotiedosto tai luku suoraan pedaalista, avaus generaattoriin, suosikiksi, vertailu
+js/practice-tempo.js harjoitusvihje: tyylin tempo ja pedaalin rytmikuvio (68 kuviota manuaalista) siemenestä (#102) (puhdas, testattava)
 js/tabs.js          sivupaneelin välilehdet Create, Discover, Saved, Pedal (#89); välilehti localStorageen, ei osoitteeseen (puhdas logiikka testattava)
 data/effects.json   pedaalin efektit ja parametrit
 data/styles.json    tyylipohjat (genre, soittotyyli, sointi)

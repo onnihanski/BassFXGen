@@ -30,6 +30,7 @@ import { initTabs } from './tabs.js';
 import { initPreview } from './preview-ui.js';
 import { initLearn } from './learn-ui.js';
 import { explainRecipe } from './explain.js';
+import { practiceHint, practiceLine } from './practice-tempo.js';
 
 const PEDAL_KEY = 'b2four.includePedal';
 const SELECTED_PEDAL_KEY = 'bassfxgen.pedal';
@@ -78,6 +79,7 @@ const els = {
   whyIntro: document.getElementById('why-intro'),
   whyList: document.getElementById('why-list'),
   whyCaveat: document.getElementById('why-caveat'),
+  practiceHint: document.getElementById('practice-hint'),
   copy: document.getElementById('copy'),
   copyLink: document.getElementById('copy-link'),
   submitGallery: document.getElementById('submit-gallery'),
@@ -406,6 +408,7 @@ function renderRecipeMeta(recipe) {
   const parts = [recipe.style?.label, recipeOrigin(recipe), lockedCount ? `${lockedCount} locked` : '', recipe.biased ? 'leaned to ratings' : ''];
   els.recipeSeed.textContent = parts.filter(Boolean).join(', ');
   renderWhy(recipe);
+  renderPractice(recipe);
 }
 
 // --- "Why this recipe works" (js/explain.js), folded under the pedals ---
@@ -437,6 +440,17 @@ function renderWhy(recipe) {
   els.whyList.replaceChildren(...why.reasons.map((r) => el('li', r.source === 'general' ? 'why-general' : '', r.text)));
   els.whyCaveat.textContent = why.caveat;
   els.why.hidden = false;
+}
+
+// "On the pedal: tempo 104 BPM · rhythm FUNK1" for style recipes (practice hint).
+function currentPracticeLine(recipe = currentRecipe) {
+  return recipe?.slots.length ? practiceLine(practiceHint(styles, recipe)) : '';
+}
+
+function renderPractice(recipe) {
+  const line = currentPracticeLine(recipe);
+  els.practiceHint.textContent = line ? `On the pedal: ${line}` : '';
+  els.practiceHint.hidden = !line;
 }
 
 function lockedSlots() {
@@ -875,6 +889,15 @@ function showDailyRecipe(recipe) {
   showRecipeView();
 }
 
+// Recipe A from the Listen A/B compare (preview-ui.js), back on the card.
+function showComparedRecipe(recipe) {
+  currentRecipe = recipe;
+  render(currentRecipe);
+  els.seedInput.value = Number.isInteger(recipe.seed) ? String(recipe.seed) : '';
+  els.status.textContent = 'Recipe A is back on the card.';
+  pedalUi?.recipeChanged();
+}
+
 // --- "Sounds like" presets ---
 
 function currentPresets() {
@@ -925,7 +948,7 @@ async function copyText(text, done, statusEl = els.status) {
 async function copyRecipe() {
   if (!currentRecipe?.slots.length) return;
   writeLink();
-  await copyText(shareText(sharedRecipe(), effectsById, pedal, shareUrl()),
+  await copyText(shareText(sharedRecipe(), effectsById, pedal, shareUrl(), currentPracticeLine()),
     'Recipe copied to the clipboard, with its share link.');
 }
 
@@ -1759,7 +1782,11 @@ async function init() {
   }
   els.pedalSelect.addEventListener('change', onPedalChange);
   pedalUi = initPedal(() => currentRecipe, () => effectsById, () => pedal, showPedalRecipe);
-  previewUi = initPreview({ getRecipe: () => currentRecipe, getEffectsById: () => effectsById, getPedal: () => pedal });
+  previewUi = initPreview({
+    getRecipe: () => currentRecipe, getEffectsById: () => effectsById, getPedal: () => pedal,
+    getPractice: () => (currentRecipe?.slots.length ? practiceHint(styles, currentRecipe) : null),
+    openRecipe: showComparedRecipe,
+  });
   matchUi = initMatch({
     getPedal: () => pedal, getEffects: () => effects, getInstalledAddons: installedAddons, showRecipe: showMatchedRecipe,
   });

@@ -218,8 +218,10 @@ export function cleanNickname(nickname) {
 }
 
 // "Copy as text": the recipe, its notes and credit, and the link to open it.
-export function shareText(recipe, effectsById, pedal, url) {
+// practice: optional practice-hint line (js/practice-tempo.js practiceLine).
+export function shareText(recipe, effectsById, pedal, url, practice = '') {
   const lines = [recipeToText(recipe, effectsById, pedal)];
+  if (practice) lines.push(`On the pedal: ${practice}`);
   const { notes } = patchExtras(recipe);
   if (notes) lines.push(`Notes: ${notes}`);
   const credit = creditLine(recipe);
