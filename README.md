@@ -22,6 +22,7 @@ see below).
 - **Favourites** saved in the browser, with JSON import and export.
 - **Ratings:** like or dislike recipes, and let later rolls lean toward what you like.
 - **Seeds:** the same seed always gives the same recipe.
+- **Patch of the day:** one recipe a day for each pedal, the same for everyone, with a share link.
 - **Match from audio, experimental:** load a song or an isolated track, pick a part, and the app
   guesses a recipe from what it hears (tone balance, drive, compression, modulation, delay,
   reverb, octave). The file is analysed in the browser and never uploaded. It's a rough starting
