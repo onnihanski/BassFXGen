@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Patch librarian · BassFXGen</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/librarian.css">
+  <script type="module" src="js/librarian-ui.js"></script>
+</head>
+<body class="librarian-page">
+  <header class="lib-header">
+    <div>
+      <h1>Patch librarian</h1>
+      <p class="lead">See every patch on your pedal at once: all 300 slots by bank, with their effects. Search for a
+        patch by name or effect. This page only reads: it never changes anything on the pedal.</p>
+    </div>
+    <nav aria-label="Page links">
+      <a class="button" href="index.html">Back to the generator</a>
+    </nav>
+  </header>
+
+  <section class="lib-card lib-open" aria-labelledby="open-title">
+    <h2 id="open-title">Open a backup</h2>
+    <p class="hint">Make one in the generator: Pedal tab → Connect → <strong>Back up all patches</strong>. The file
+      is saved as <code>b2-four-backup-&lt;date&gt;.json</code>. You can also drop the file on this page.</p>
+    <div class="lib-row">
+      <label class="button file-button">Choose backup file
+        <input type="file" id="lib-file" accept=".json,application/json">
+      </label>
+      <p id="lib-status" class="status" role="status" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <main id="lib-main" hidden>
+    <section class="lib-card lib-filters" aria-label="Search">
+      <label>Search
+        <input type="search" id="lib-search" placeholder="Name, effect or number" autocomplete="off">
+      </label>
+      <label>Category
+        <select id="lib-category"><option value="">Any</option></select>
+      </label>
+      <label>Show
+        <select id="lib-show">
+          <option value="all">All slots</option>
+          <option value="used">Used slots</option>
+          <option value="empty">Empty slots</option>
+        </select>
+      </label>
+      <p id="lib-count" class="lib-count" aria-live="polite"></p>
+    </section>
+
+    <div class="lib-layout">
+      <nav class="lib-card lib-banks" aria-label="Banks">
+        <h2>Banks</h2>
+        <ul id="lib-banks"></ul>
+      </nav>
+      <section class="lib-card lib-slots" aria-labelledby="slots-title">
+        <h2 id="slots-title">Slots</h2>
+        <ol id="lib-slots"></ol>
+      </section>
+      <section class="lib-card lib-detail" aria-labelledby="detail-title" aria-live="polite">
+        <h2 id="detail-title">Patch</h2>
+        <div id="lib-detail"><p class="hint">Pick a slot to see its effects and knobs.</p></div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

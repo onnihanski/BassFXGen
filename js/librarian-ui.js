@@ -1,0 +1,210 @@
+// Patch librarian page (librarian.html, #98): opens a backup file and shows
+// every slot by bank. Read-only: this page sends nothing to the pedal.
+
+import {
+  readBackup, effectLookup, nameEffect, groupByBank, filterSlots, backupStats, slotRecipe,
+} from './librarian.js';
+
+const $ = (id) => document.getElementById(id);
+const els = {
+  file: $('lib-file'), status: $('lib-status'), main: $('lib-main'),
+  search: $('lib-search'), category: $('lib-category'), show: $('lib-show'), count: $('lib-count'),
+  banks: $('lib-banks'), slots: $('lib-slots'), detail: $('lib-detail'),
+};
+
+const state = {
+  backup: null, effects: [], midiMap: null, lookup: new Map(),
+  bank: null, // null = all banks
+  selected: null, // slot number
+};
+
+const dataCache = new Map();
+async function loadJson(path) {
+  if (!dataCache.has(path)) {
+    dataCache.set(path, fetch(path).then((r) => {
+      if (!r.ok) throw new Error(`could not load ${path}`);
+      return r.json();
+    }));
+  }
+  return dataCache.get(path);
+}
+
+function el(tag, attrs = {}, ...children) {
+  const node = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (k === 'class') node.className = v;
+    else if (k === 'text') node.textContent = v;
+    else node.setAttribute(k, v);
+  }
+  node.append(...children.filter((c) => c !== null && c !== undefined));
+  return node;
+}
+
+function chip(effect) {
+  const classes = ['chip', effect.on ? '' : 'off', effect.known ? '' : 'unknown'].filter(Boolean).join(' ');
+  return el('span', { class: classes, title: effect.category ?? 'Effect not in this app’s data', text: effect.name });
+}
+
+const slotLabel = (slot) => (slot.error ? 'Unreadable' : slot.empty ? 'Empty' : slot.name || '(no name)');
+
+function slotButton(slot) {
+  const chain = el('span', { class: 'chain' }, ...slot.effects.map((e) => chip(nameEffect(e, state.lookup))));
+  const button = el('button', {
+    type: 'button', class: `lib-slot${slot.empty || slot.error ? ' empty' : ''}`,
+    'aria-pressed': String(slot.number === state.selected), 'data-number': slot.number,
+  }, el('span', { class: 'num', text: String(slot.number).padStart(3, '0') }), el('span', { class: 'name', text: slotLabel(slot) }), chain);
+  return el('li', {}, button);
+}
+
+function renderBanks() {
+  const { backup } = state;
+  const banks = groupByBank(backup.slots, backup.patchesPerBank);
+  const allButton = el('button', { type: 'button', 'data-bank': 'all', 'aria-current': String(state.bank === null) },
+    el('span', { text: 'All banks' }), el('span', { class: 'used', text: `${backupStats(backup.slots).used}` }));
+  els.banks.replaceChildren(el('li', {}, allButton), ...banks.map((b) => el('li', {}, el('button', {
+    type: 'button', 'data-bank': String(b.bank), 'aria-current': String(state.bank === b.bank),
+    title: `Slots ${b.first}–${b.last}: ${b.used} used`,
+  }, el('span', { text: `Bank ${b.bank + 1}` }), el('span', { class: 'used', text: `${b.used}/${b.slots.length}` })))));
+}
+
+function renderSlots() {
+  const { backup } = state;
+  const filter = { text: els.search.value, category: els.category.value, show: els.show.value };
+  const inBank = state.bank === null ? backup.slots
+    : backup.slots.filter((s) => Math.floor((s.number - 1) / backup.patchesPerBank) === state.bank);
+  const found = filterSlots(inBank, filter, state.lookup);
+  const items = [];
+  for (const group of groupByBank(found, backup.patchesPerBank)) {
+    if (state.bank === null) items.push(el('li', { class: 'lib-bank-head', text: `Bank ${group.bank + 1} · ${group.first}–${group.last}` }));
+    items.push(...group.slots.map(slotButton));
+  }
+  if (found.length === 0) items.push(el('li', { class: 'hint', text: 'No slots match.' }));
+  els.slots.replaceChildren(...items);
+  const where = state.bank === null ? '' : ` in bank ${state.bank + 1}`;
+  els.count.textContent = `${found.length} of ${inBank.length} slots${where}`;
+}
+
+function formatValue(value) {
+  return typeof value === 'number' ? String(value) : String(value ?? '');
+}
+
+function renderDetail() {
+  const { backup } = state;
+  const slot = backup.slots.find((s) => s.number === state.selected);
+  if (!slot) {
+    els.detail.replaceChildren(el('p', { class: 'hint', text: 'Pick a slot to see its effects and knobs.' }));
+    return;
+  }
+  const bank = Math.floor((slot.number - 1) / backup.patchesPerBank) + 1;
+  const parts = [
+    el('h3', { text: slotLabel(slot) }),
+    el('p', { class: 'meta', text: `Slot ${slot.number} · bank ${bank}, patch ${slot.program + 1}` }),
+  ];
+  if (slot.error) {
+    parts.push(el('p', { class: 'lib-notes', text: `This slot could not be read: ${slot.error}. Its data is still in the backup file.` }));
+  } else if (slot.empty) {
+    parts.push(el('p', { class: 'hint', text: 'An empty slot: no effects.' }));
+  } else {
+    const result = slotRecipe(slot, state.effects, state.midiMap, backup.profile?.id);
+    const byPosition = new Map();
+    if (result) {
+      // patchToRecipe keeps the pedal's order but drops unknown effects: match them up by name order.
+      const known = slot.effects.map((e) => nameEffect(e, state.lookup)).filter((e) => e.known);
+      known.forEach((e, i) => byPosition.set(e.position, result.recipe.slots[i]));
+    }
+    for (const raw of slot.effects) {
+      const effect = nameEffect(raw, state.lookup);
+      const recipeSlot = byPosition.get(raw.position);
+      const head = el('h4', {}, el('span', { text: effect.name }),
+        el('small', { text: [effect.category ?? 'Unknown effect', effect.on ? null : 'off'].filter(Boolean).join(' · ') }));
+      const body = recipeSlot
+        ? el('dl', { class: 'lib-knobs' }, ...Object.entries(recipeSlot.values)
+          .map(([name, value]) => el('div', {}, el('dt', { text: name }), el('dd', { text: formatValue(value) }))))
+        : el('p', { class: 'lib-notes', text: state.midiMap
+          ? 'This effect is not in the app’s data (maybe an add-on), so its knobs can’t be shown.'
+          : `Knob values can’t be shown for the ${backup.profile?.name ?? 'pedal'} yet: the app has no MIDI data for it.` });
+      parts.push(el('div', { class: 'lib-effect' }, head, body));
+    }
+    if (result?.notes.length) {
+      parts.push(el('p', { class: 'lib-notes', text: `Rounded or left out: ${result.notes.join('; ')}.` }));
+    }
+  }
+  els.detail.replaceChildren(...parts);
+}
+
+function renderCategories() {
+  const categories = [...new Set(state.effects.map((e) => e.category))];
+  els.category.replaceChildren(el('option', { value: '', text: 'Any' }), ...categories.map((c) => el('option', { value: c, text: c })));
+}
+
+async function openBackup(file) {
+  els.status.textContent = `Opening ${file.name}…`;
+  try {
+    const backup = readBackup(JSON.parse(await file.text()));
+    const profile = backup.profile;
+    state.effects = profile ? (await loadJson(profile.effectsPath)).effects : [];
+    state.midiMap = profile?.midiPath ? (await loadJson(profile.midiPath)).effects : null;
+    state.lookup = effectLookup(state.effects, state.midiMap);
+    state.backup = backup;
+    state.bank = null;
+    state.selected = null;
+    const stats = backupStats(backup.slots);
+    const day = backup.createdAt ? new Date(backup.createdAt).toLocaleString() : 'unknown date';
+    const pedal = profile?.name ?? (backup.pedalName || 'unknown pedal');
+    const extra = [
+      stats.unreadable ? `${stats.unreadable} unreadable` : null,
+      profile ? null : 'this pedal is not supported, so effects show as IDs',
+    ].filter(Boolean).join(', ');
+    els.status.textContent = `${pedal} backup from ${day}${backup.firmware ? ` (firmware ${backup.firmware})` : ''}: `
+      + `${stats.used} used, ${stats.empty} empty${extra ? `, ${extra}` : ''}.`;
+    renderCategories();
+    renderBanks();
+    renderSlots();
+    renderDetail();
+    els.main.hidden = false;
+  } catch (err) {
+    els.status.textContent = err instanceof SyntaxError ? `${file.name} is not a JSON file.` : err.message;
+  }
+}
+
+els.file.addEventListener('change', () => {
+  if (els.file.files[0]) openBackup(els.file.files[0]);
+});
+
+for (const input of [els.search, els.category, els.show]) {
+  input.addEventListener(input === els.search ? 'input' : 'change', () => state.backup && renderSlots());
+}
+
+els.banks.addEventListener('click', (event) => {
+  const button = event.target.closest('button[data-bank]');
+  if (!button) return;
+  state.bank = button.dataset.bank === 'all' ? null : Number(button.dataset.bank);
+  renderBanks();
+  renderSlots();
+});
+
+els.slots.addEventListener('click', (event) => {
+  const button = event.target.closest('button[data-number]');
+  if (!button) return;
+  state.selected = Number(button.dataset.number);
+  for (const b of els.slots.querySelectorAll('button[data-number]')) b.setAttribute('aria-pressed', String(b === button));
+  renderDetail();
+  if (matchMedia('(max-width: 900px)').matches) els.detail.scrollIntoView({ block: 'start' });
+});
+
+// Drop a backup file anywhere on the page.
+document.addEventListener('dragover', (event) => {
+  if (event.dataTransfer?.types.includes('Files')) {
+    event.preventDefault();
+    document.body.classList.add('dragging');
+  }
+});
+document.addEventListener('dragleave', (event) => {
+  if (!event.relatedTarget) document.body.classList.remove('dragging');
+});
+document.addEventListener('drop', (event) => {
+  event.preventDefault();
+  document.body.classList.remove('dragging');
+  const file = event.dataTransfer?.files[0];
+  if (file) openBackup(file);
+});
