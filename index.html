@@ -57,7 +57,8 @@
       <textarea id="describe-text" rows="3" maxlength="300" autocomplete="off" spellcheck="false"
                 placeholder="e.g. warm 80s chorus, fingers, a touch of grit"></textarea>
       <p class="note">Genres, playing styles, sound words (warm, growly, scooped), effects (fuzz, chorus,
-        slapback), "no reverb", "very" / "a little", and some well-known bassists. Press Enter to create.</p>
+        slapback), classic pedals and amps (big muff, sansamp, svt), "no reverb", "very" / "a little",
+        and some well-known bassists. Press Enter to create.</p>
       <div id="describe-examples" class="chips" role="group" aria-label="Examples"></div>
       <div id="describe-result" class="describe-result" aria-live="polite"></div>
     </section>
@@ -187,6 +188,26 @@
         <button type="button" id="daily-share">Copy share link</button>
       </div>
       <p id="daily-status" class="status" role="status" aria-live="polite"></p>
+    </section>
+
+    <section id="sounds-like" class="sounds-like" aria-labelledby="sl-title" data-piece="soundslike" hidden>
+      <h2 id="sl-title">Sounds like</h2>
+      <p class="note">Classic pedals and amps, rebuilt with this pedal's own effects and set by hand.</p>
+      <label class="sl-pick">Classic pedal or amp
+        <select id="sl-select"></select>
+      </label>
+      <div class="daily-card sl-card">
+        <p class="daily-meta"><span id="sl-inspired"></span> <span id="sl-match" class="sl-match"></span></p>
+        <ol id="sl-chain" class="daily-chain" aria-label="Effects"></ol>
+        <p id="sl-note" class="sl-note"></p>
+      </div>
+      <div class="daily-actions">
+        <button type="button" id="sl-open">Open</button>
+        <button type="button" id="sl-share">Copy share link</button>
+      </div>
+      <p id="sl-status" class="status" role="status" aria-live="polite"></p>
+      <p class="fine-print">Product names belong to their owners and only describe the sound.
+        This app is not affiliated with or endorsed by them.</p>
     </section>
 
     <section class="favourites" aria-labelledby="fav-title" data-piece="favourites">

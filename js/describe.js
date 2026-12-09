@@ -20,6 +20,23 @@ const STOP_WORDS = new Set(`a an the and or nor with of for to my i im me we our
   just really quite pretty bit lot lots also then than as if into over under up down out about around very
   much many any all both each one two ish y er er like-ish good nice great cool awesome sort-of type-of`.split(/\s+/));
 
+// The vocabulary plus the current pedal's "Sounds like" presets
+// (data/sounds-like.json, js/sounds-like.js): each preset's aliases become a word
+// that puts the preset's effects, with its settings, in the recipe. A preset
+// alias wins over the same phrase in the vocabulary ("big muff" is then that
+// preset, not any fuzz). Cached, so the lexicon is built once per pedal.
+const withPresetsCache = new WeakMap();
+export function withPresets(vocab, presets) {
+  if (!presets?.length) return vocab;
+  let byPresets = withPresetsCache.get(vocab);
+  if (!byPresets) withPresetsCache.set(vocab, byPresets = new WeakMap());
+  if (!byPresets.has(presets)) {
+    const words = presets.map((preset) => ({ phrases: preset.aliases, preset }));
+    byPresets.set(presets, { ...vocab, words: [...vocab.words, ...words] });
+  }
+  return byPresets.get(presets);
+}
+
 // After "no X", these keep the "no" going: "no reverb or delay".
 const NEGATION_CONTINUES = new Set(['or', 'nor']);
 
@@ -160,13 +177,14 @@ function eqWords(eq, sign = 1) {
 //   wants: [{ kind, factor }] (effect kinds from vocab.effects, in the order named),
 //   avoid: [categories], eq: { bass, mid, treble } (moves applied to knobs),
 //   adjust: { PARAM: fraction }, drive: 0-1 | null,
+//   presets: ["Sounds like" presets named, see withPresets],
 //   profile: the shared tone profile (see toProfile),
 //   understood: [{ phrase, meaning }], notes: [text], unknown: [words not understood]
 // }
 export function describeTone(text, vocab, styles) {
   const { terms, unknown } = scan(text, vocab);
   const out = {
-    genre: null, genreHints: {}, playingStyle: null, tones: [], wants: [],
+    genre: null, genreHints: {}, playingStyle: null, tones: [], wants: [], presets: [],
     avoid: new Set(), eq: { bass: 0, mid: 0, treble: 0 }, profileEq: { bass: 0, mid: 0, treble: 0 },
     adjust: {}, drive: null, understood: [], notes: [], unknown,
   };
@@ -221,6 +239,10 @@ export function describeTone(text, vocab, styles) {
       if (seen) seen.factor = Math.max(seen.factor, factor);
       else out.wants.push({ kind, factor });
       meaning.push(`add ${vocab.effects[kind].label}${strength(factor)}`);
+    }
+    if (entry.preset) {
+      if (!out.presets.includes(entry.preset)) out.presets.push(entry.preset);
+      meaning.push(`sounds like preset "${entry.preset.name}" (inspired by ${entry.preset.inspiredBy})`);
     }
     if (entry.drive !== undefined) out.drive = clamp(Math.max(out.drive ?? 0, entry.drive * factor), 0, 1);
     for (const [param, v] of Object.entries(entry.adjust ?? {})) out.adjust[param] = (out.adjust[param] ?? 0) + v;
@@ -364,7 +386,8 @@ const SHORT_TEXT = 40;
 const ABS_VARIATION = 0.05;
 
 // A recipe from a description.
-// effects/styles: the current pedal's data. vocab: data/tone-words.json.
+// effects/styles: the current pedal's data. vocab: data/tone-words.json, with the
+// pedal's "Sounds like" presets added by withPresets (optional).
 // options: { pedal, includePedal, installedAddons, weights, gainCap, variation } as in generator.js.
 // Returns { recipe, description }, where description is describeTone's result plus
 // genre (id used), genreHow ('named' | 'fits' | 'default') and the notes about effects
@@ -397,12 +420,38 @@ export function recipeFromDescription(effects, styles, vocab, seed, text, option
   // Effects the text asked for come first, so they always get a place. An
   // asked-for effect takes over a template slot of the same single category
   // ("fuzz" replaces the template's overdrive) instead of adding a second one.
+  // Named "Sounds like" presets go first of all, each of their effects with the
+  // preset's settings.
   const wanted = [];
+  const presetSlots = [];
+  const sameCategory = (category) => (s) => !s.kind && !s.preset &&
+    s.choices.every((c) => byId.get(c.effect).category === category);
+  for (const preset of parsed.presets) {
+    for (const { effect: id, values } of preset.slots) {
+      const effect = byId.get(id);
+      if (!effect || !usable(effect) || avoid.has(effect.category)) {
+        notes.push(`The ${effect?.name ?? id} of the "${preset.name}" preset was left out${effect && avoid.has(effect.category) ? ` (no ${effect.category.toLowerCase()})` : ''}.`);
+        continue;
+      }
+      const slot = { preset, choices: [{ effect: effect.id, values }] };
+      const at = genreSlots.findIndex(sameCategory(effect.category));
+      if (at >= 0) genreSlots[at] = slot;
+      else wanted.push(slot);
+      presetSlots.push(slot);
+    }
+  }
+  const presetCategories = new Set(presetSlots.map((s) => byId.get(s.choices[0].effect).category));
   for (const want of parsed.wants) {
     const spec = vocab.effects[want.kind];
     const candidates = effectsOfKind(effects, spec, usable);
     if (!candidates.length) {
       notes.push(`This pedal has no ${spec.label} effect${spec.category.includes('PEDAL') ? '' : ' that fits'}, so it was left out.`);
+      continue;
+    }
+    // "big muff fuzz": the preset already is the fuzz.
+    if (candidates.every((e) => presetCategories.has(e.category))) {
+      const preset = presetSlots.find((s) => candidates.some((e) => e.category === byId.get(s.choices[0].effect).category)).preset;
+      notes.push(`The ${spec.label} comes from the "${preset.name}" preset.`);
       continue;
     }
     const slot = {
@@ -411,7 +460,7 @@ export function recipeFromDescription(effects, styles, vocab, seed, text, option
     };
     const categories = new Set(candidates.map((e) => e.category));
     const at = categories.size === 1
-      ? genreSlots.findIndex((s) => !s.kind && s.choices.every((c) => categories.has(byId.get(c.effect).category)))
+      ? genreSlots.findIndex((s) => !s.kind && !s.preset && s.choices.every((c) => categories.has(byId.get(c.effect).category)))
       : -1;
     if (at >= 0) genreSlots[at] = slot;
     else wanted.push(slot);
@@ -444,7 +493,7 @@ export function recipeFromDescription(effects, styles, vocab, seed, text, option
     { genre: genre.id, playingStyle: parsed.playingStyle ?? '', tone: 'described' },
     { pedal, weights: options.weights, gainCap: cap, variation: options.variation });
 
-  const asked = [...wanted, ...genreSlots.filter((s) => s.kind)];
+  const asked = [...wanted, ...genreSlots].filter((s) => s.kind);
 
   // How hard the description says to drive ("a touch of grit", "very fuzzy")
   // also sets the drive effects the templates brought in. The gain cap still applies.
@@ -478,11 +527,32 @@ export function recipeFromDescription(effects, styles, vocab, seed, text, option
     slot.values = linkValues(effect, values);
   }
 
+  // A preset's effects keep the preset's settings: no template moves or
+  // variation. Gain-type knobs still stop at the cap, as in every generated recipe.
+  for (const slot of recipe.slots) {
+    const from = presetSlots.find((s) => s.choices[0].effect === slot.effectId);
+    if (!from) continue;
+    const effect = byId.get(slot.effectId);
+    const values = {};
+    for (const param of effect.params) {
+      const p = cappedParam(param, cap);
+      const v = from.choices[0].values[param.name];
+      if (param.type === 'range') values[param.name] = snapToGrid(param, clamp(v, p.min, p.max));
+      else values[param.name] = p.values.includes(v) ? v : (p.values.filter((x) => Number(x) <= cap).at(-1) ?? p.values[0]);
+    }
+    slot.values = linkValues(effect, values);
+  }
+
   // An asked-for effect can still miss out when the chain is full.
   const used = new Set(recipe.slots.map((s) => s.effectId));
   for (const slot of asked) {
     if (!slot.choices.some((c) => used.has(c.effect))) {
       notes.push(`No room left for the ${vocab.effects[slot.kind].label} (the pedal takes ${pedal.maxOtherEffects} effects).`);
+    }
+  }
+  for (const slot of presetSlots) {
+    if (!used.has(slot.choices[0].effect)) {
+      notes.push(`No room left for the ${byId.get(slot.choices[0].effect).name} of the "${slot.preset.name}" preset.`);
     }
   }
 

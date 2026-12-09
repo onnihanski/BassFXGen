@@ -21,7 +21,9 @@ import {
 } from './share-link.js';
 import { submitUrl, readGalleryParams, withoutGalleryParams } from './community.js';
 import { initDaily } from './daily-ui.js';
-import { describeTone, recipeFromDescription } from './describe.js';
+import { describeTone, recipeFromDescription, withPresets } from './describe.js';
+import { presetsFor } from './sounds-like.js';
+import { initSoundsLike } from './sounds-like-ui.js';
 import { initMatch } from './match-ui.js';
 import { saveRecipeImage } from './image-export.js';
 
@@ -110,6 +112,7 @@ let effects = [];
 let effectsById = new Map();
 let styles = null;      // style templates of the current pedal, null if it has none
 let toneWords = null;   // vocabulary for Describe mode (data/tone-words.json), null if it didn't load
+let soundsLike = null;  // "Sounds like" presets (data/sounds-like.json), null if they didn't load
 const dataCache = new Map(); // pedal id -> { effects, styles }
 let looks = { shapes: {}, looks: {} }; // how each effect is drawn (data/looks.json)
 let currentRecipe = null;
@@ -121,6 +124,7 @@ let confirmReset = false;    // "Reset ratings" was clicked once
 let pedalUi = null;          // "Pedal (MIDI)" section, see pedal-ui.js
 let matchUi = null;          // "Match from audio" section, see match-ui.js
 let dailyUi = null;          // "Patch of the day" section, see daily-ui.js
+let soundsLikeUi = null;     // "Sounds like" section, see sounds-like-ui.js
 let editingChain = false;    // "Edit chain" is on: swap, add, remove and move pedals
 let libraryCategory = '';    // category chip picked in the pedal library ('' = all)
 let draggedEffect = null;    // library pedal being dragged onto the chain
@@ -362,6 +366,7 @@ function recipeOrigin(recipe) {
   if (recipe.built) return recipe.slots.length ? 'built by hand' : 'empty: pick pedals from the library below';
   if (recipe.edited) return 'edited';
   if (recipe.matched) return `matched from ${recipe.matched}`;
+  if (recipe.preset) return 'sounds-like preset';
   if (recipe.daily) return `patch of the day ${recipe.daily}, seed ${recipe.seed}`;
   return recipe.seed === null ? 'read from the pedal' : `seed ${recipe.seed}`;
 }
@@ -720,7 +725,7 @@ function show(seed) {
       els.describeText.focus();
       return;
     }
-    const { recipe, description } = recipeFromDescription(effects, styles, toneWords, seed, text, {
+    const { recipe, description } = recipeFromDescription(effects, styles, describeVocab(), seed, text, {
       pedal, weights, includePedal: els.includePedal.checked, installedAddons: installedAddons(),
     });
     currentRecipe = recipe;
@@ -775,6 +780,23 @@ function showDailyRecipe(recipe) {
   els.favName.value = `Patch of the day ${recipe.daily}`;
   els.status.textContent = `Patch of the day for ${recipe.daily}: the same for everyone with the ${pedal.name} today.`;
   pedalUi?.recipeChanged();
+}
+
+// --- "Sounds like" presets ---
+
+function currentPresets() {
+  return presetsFor(soundsLike, pedal);
+}
+
+// A "Sounds like" preset (sounds-like-ui.js), opened like a favourite.
+function showPresetRecipe(recipe, preset) {
+  currentRecipe = recipe;
+  render(currentRecipe);
+  els.seedInput.value = '';
+  els.favName.value = preset.name;
+  els.status.textContent = `"${preset.name}" opened: inspired by ${preset.inspiredBy}. Turn the knobs to taste.`;
+  pedalUi?.recipeChanged();
+  els.slots.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
 // Copies text for the patch of the day section; true if it worked.
@@ -1053,6 +1075,12 @@ async function shareFavourites() {
 
 // --- Describe mode ---
 
+// The vocabulary plus this pedal's "Sounds like" presets, so "big muff" or
+// "sansamp" in a description brings in that preset's effects and settings.
+function describeVocab() {
+  return toneWords && withPresets(toneWords, currentPresets());
+}
+
 const DESCRIBE_EXAMPLES = [
   'warm 80s chorus', 'growly pick rock, a touch of grit', 'very fuzzy stoner, no reverb',
   'dub reggae with tape echo', 'Flea slap', 'clean jazz, a little more mids',
@@ -1092,7 +1120,7 @@ function previewDescription() {
     els.describeResult.replaceChildren();
     return;
   }
-  renderDescription(describeTone(text, toneWords, styles));
+  renderDescription(describeTone(text, describeVocab(), styles));
 }
 
 function initDescribe() {
@@ -1471,6 +1499,7 @@ async function usePedal(p) {
   renderAddons();
   matchUi?.pedalChanged();
   dailyUi?.pedalChanged();
+  soundsLikeUi?.pedalChanged();
   currentRecipe = null; // a recipe for the other pedal doesn't carry over
   loadPedalFavourites();
   loadPedalRatings();
@@ -1508,6 +1537,12 @@ async function init() {
     toneWords = null;
   }
   initDescribe();
+  // "Sounds like" presets are optional too.
+  try {
+    soundsLike = await loadJson('data/sounds-like.json');
+  } catch {
+    soundsLike = null;
+  }
   // A share link in the address picks the pedal; otherwise the remembered one.
   // Falls back to the B2 Four if that pedal's data can't be loaded.
   const first = PEDALS[linkPedalId(location.hash)] ?? loadSelectedPedal();
@@ -1525,6 +1560,11 @@ async function init() {
   dailyUi = initDaily({
     getPedal: () => pedal, getData: () => ({ effects, effectsById, styles }),
     openRecipe: showDailyRecipe, copy: toClipboard,
+  });
+
+  soundsLikeUi = initSoundsLike({
+    getPedal: () => pedal, getEffectsById: () => effectsById, getPresets: currentPresets,
+    groups: soundsLike?.groups ?? [], openRecipe: showPresetRecipe, copy: toClipboard,
   });
 
   initRatings();

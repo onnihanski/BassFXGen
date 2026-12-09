@@ -50,6 +50,8 @@ js/daily-ui.js      "Patch of the day" -osio (#76)
 js/describe.js      Describe-tila: vapaa tekstikuvaus → resepti sanaston ja tyylipohjien avulla (puhdas, testattava)
 js/recipe-image.js  "Save as image": resepti PNG-kuvana (Glass-ilme, pedaalit, nupit, jakolinkki), asettelu ja piirto canvasille (puhdas, testattava) (#68)
 js/image-export.js  kuvan teko ja tallennus tai jakaminen puhelimessa (#68)
+js/sounds-like.js   "Sounds like": tunnettuja pedaaleja ja vahvistimia jäljittelevät valmisreseptit, tarkistus ja reseptiksi muunto (puhdas, testattava)
+js/sounds-like-ui.js "Sounds like" -osio sivulla
 data/effects.json   pedaalin efektit ja parametrit
 data/styles.json    tyylipohjat (genre, soittotyyli, sointi)
 data/g2four-styles.json  G2 Fourin tyylipohjat (sama muoto)
@@ -57,6 +59,7 @@ data/community/     galleriapatchit, yksi tiedosto per patch (patch-<issue>.json
 data/community-patches.json  sivun lukema galleriadata (scripts/gallery-build.mjs tekee, ei käsin)
 scripts/            GitHub Actionsien Node-skriptit (gallery-submit.mjs, gallery-build.mjs)
 .github/            CI (test.yml), galleria-workflowt ja "Submit a patch" -issue-lomake
+data/sounds-like.json  "Sounds like" -valmisreseptit pedaaleittain; nimi on kuvaus, alkuperäinen tuote vain inspiredBy-kentässä; aliases tunnistetaan Describe-tilassa
 data/tone-words.json  Describe-tilan sanasto (sanat → genre, soittotyyli, sointi, efektit, "no X"); molemmille pedaaleille
 data/zoom-b2four-midi.json  Zoomin efekti-ID:t ja nuppien raakaarvot (lähde: thammer/zoom-explorer, MIT; ei Zoomin)
 docs/               Zoomin viralliset PDF:t (Effects List, Operation Manual)
