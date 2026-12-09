@@ -15,6 +15,10 @@ export const MAX_NAME_LENGTH = 60;
 // The patch name field on the recipe card takes 14 characters, the most the
 // B2 Four keeps (js/zoom-sysex.js), so a favourite keeps no more than that.
 export const PATCH_NAME_LENGTH = 14;
+// Patch notes, the maker's nickname and "based on" travel with share links (#73).
+export const NOTES_LENGTH = 200;
+export const AUTHOR_LENGTH = 24;
+export const BASED_ON_LENGTH = 80;
 export const FILE_FORMAT = 'b2four.favourites';
 export const FILE_VERSION = 1;
 export const MAX_SEED = 4294967295;
@@ -49,11 +53,25 @@ export function makeFavourite(recipe, name, { id = newId(), now = new Date() } =
 
 // Patch name and level (issue #38), kept only when they are sensible:
 // a name of at most PATCH_NAME_LENGTH characters, a whole-number level 0–100.
+// Notes, author (nickname) and basedOn (#73) are cleaned text cut to their limits.
 export function patchExtras(recipe) {
   const extras = {};
   if (typeof recipe.patchName === 'string' && recipe.patchName.trim()) extras.patchName = recipe.patchName.slice(0, PATCH_NAME_LENGTH);
   if (Number.isInteger(recipe.level) && recipe.level >= 0 && recipe.level <= 100) extras.level = recipe.level;
+  const notes = cleanNotes(recipe.notes);
+  if (notes) extras.notes = notes;
+  const author = cleanLine(recipe.author, AUTHOR_LENGTH);
+  if (author) extras.author = author;
+  const basedOn = cleanLine(recipe.basedOn, BASED_ON_LENGTH);
+  if (basedOn) extras.basedOn = basedOn;
   return extras;
+}
+
+// Notes may have line breaks; other control characters and extra blank lines go.
+export function cleanNotes(notes) {
+  if (typeof notes !== 'string') return '';
+  return notes.replace(/\r\n?/g, '\n').replace(/[\u0000-\u0009\u000b-\u001f\u007f]/g, ' ')
+    .replace(/[ \t]+\n/g, '\n').replace(/\n{3,}/g, '\n\n').trim().slice(0, NOTES_LENGTH).trim();
 }
 
 export function defaultName(recipe) {
@@ -64,7 +82,13 @@ export function defaultName(recipe) {
 }
 
 export function cleanName(name) {
-  return String(name ?? '').trim().replace(/\s+/g, ' ').slice(0, MAX_NAME_LENGTH);
+  return cleanLine(name, MAX_NAME_LENGTH);
+}
+
+// One line of text: spaces and line breaks collapsed, cut to max characters.
+export function cleanLine(text, max) {
+  if (typeof text !== 'string' && typeof text !== 'number') return '';
+  return String(text).trim().replace(/\s+/g, ' ').slice(0, max).trim();
 }
 
 // Newest first, so a new favourite goes to the top of the list.
