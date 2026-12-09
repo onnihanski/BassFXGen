@@ -18,6 +18,7 @@ import { linkValues } from './param-grid.js';
 import { encodeRecipe, decodeRecipe, linkPedalId } from './share-link.js';
 import { describeTone, recipeFromDescription } from './describe.js';
 import { initMatch } from './match-ui.js';
+import { saveRecipeImage } from './image-export.js';
 
 const PEDAL_KEY = 'b2four.includePedal';
 const SELECTED_PEDAL_KEY = 'bassfxgen.pedal';
@@ -48,6 +49,7 @@ const els = {
   recipeSeed: document.getElementById('recipe-seed'),
   copy: document.getElementById('copy'),
   copyLink: document.getElementById('copy-link'),
+  saveImage: document.getElementById('save-image'),
   slots: document.getElementById('slots'),
   status: document.getElementById('status'),
   modeInputs: document.querySelectorAll('input[name="mode"]'),
@@ -379,6 +381,7 @@ function render(recipe) {
   const empty = recipe.slots.length === 0;
   els.copy.disabled = empty;
   els.copyLink.disabled = empty;
+  els.saveImage.disabled = empty;
   els.editChain.disabled = empty;
   els.patchName.value = recipe.patchName ?? '';
   els.patchLevel.value = recipe.level ?? '';
@@ -781,6 +784,30 @@ async function copyShareLink() {
     'Share link copied. Anyone who opens it gets this recipe.');
 }
 
+// --- Save as image (#68): a PNG of the board to post (js/image-export.js) ---
+
+async function saveImage() {
+  if (!currentRecipe?.slots.length || els.saveImage.dataset.busy) return;
+  writeLink();
+  els.saveImage.dataset.busy = 'true';
+  els.status.textContent = 'Drawing the image…';
+  try {
+    els.status.textContent = await saveRecipeImage({
+      recipe: currentRecipe,
+      pedal,
+      effectsById,
+      lookFor: (id) => lookFor(id, looks),
+      link: `${location.origin}${location.pathname}${location.search}${shareHash()}`,
+      // A name typed for a favourite, or the favourite this recipe came from.
+      typedName: els.favName.value.trim() || currentRecipe.favouriteName || '',
+    });
+  } catch (error) {
+    els.status.textContent = `The image could not be made: ${error.message}`;
+  } finally {
+    delete els.saveImage.dataset.busy;
+  }
+}
+
 // Opens the recipe in a share link. Returns true if it was opened; false if the
 // address holds no link or a bad one (then the status line says why).
 async function openLink(hash) {
@@ -1129,6 +1156,7 @@ async function importFromFile() {
 
 function openFavourite(fav) {
   currentRecipe = favouriteToRecipe(fav);
+  currentRecipe.favouriteName = fav.name; // the title of a saved image (#68)
   render(currentRecipe);
   els.seedInput.value = currentRecipe.seed === null ? '' : String(currentRecipe.seed);
   els.status.textContent = `Favourite "${fav.name}" opened.`;
@@ -1139,6 +1167,7 @@ function saveCurrent(event) {
   event.preventDefault();
   if (!currentRecipe) return;
   const fav = makeFavourite(currentRecipe, els.favName.value);
+  currentRecipe.favouriteName = fav.name;
   els.favName.value = '';
   confirmDeleteId = null;
   commitFavourites(addFavourite(favourites, fav), `Saved as favourite: "${fav.name}".`);
@@ -1281,6 +1310,7 @@ async function init() {
   els.includePedal.addEventListener('change', () => currentRecipe && render(currentRecipe));
   els.copy.addEventListener('click', copyRecipe);
   els.copyLink.addEventListener('click', copyShareLink);
+  els.saveImage.addEventListener('click', saveImage);
   // Patch name and level belong to the recipe: copied, saved with favourites
   // and sent to the pedal (pedal-ui.js reads the same fields).
   els.patchName.addEventListener('input', () => {
