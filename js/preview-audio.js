@@ -3,7 +3,30 @@
 // js/preview-plan.js; this file only wires nodes. A rough sketch of the
 // sound, not Zoom's: see the GUESS notes in preview-plan.js.
 
-import { shaperCurve, reverbImpulse } from './preview-plan.js';
+import { shaperCurve, reverbImpulse, WORKLET_KINDS } from './preview-plan.js';
+
+// Load the sample-by-sample effects (octaver, gate, swell, synth) into the
+// audio context. Returns false if the browser can't; those effects then pass through.
+export async function loadWorklet(ctx) {
+  try {
+    await ctx.audioWorklet.addModule(new URL('./preview-worklet.js', import.meta.url));
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+// What each sample-by-sample effect gets from its plan (the block wrapper
+// does wet, dry and output level).
+function dspParams(p) {
+  switch (p.kind) {
+    case 'octave': return { sub1: p.sub1, sub2: p.sub2, toneHz: p.toneHz, dry: 0 };
+    case 'gate': return { thresholdDb: p.thresholdDb, releaseMs: p.releaseMs };
+    case 'swell': return { attackMs: p.attackMs, curve: p.curve };
+    case 'synth': return { wave: p.wave, octave: p.octave, baseHz: p.baseHz, rangeHz: p.rangeHz, reso: p.reso, wet: 1, dry: 0 };
+    default: return {};
+  }
+}
 
 const SMOOTH = 0.02; // seconds: knob turns glide instead of clicking
 const finite = (v, fallback) => (Number.isFinite(v) ? v : fallback);
@@ -15,7 +38,8 @@ const postGain = (preGain) => 0.5 / (1 + 0.3 * Math.log2(Math.max(1, preGain)));
 const curves = new Map();
 const curveOf = (type) => curves.get(type) ?? curves.set(type, shaperCurve(type)).get(type);
 
-export function createEngine(ctx) {
+// worklet: loadWorklet() succeeded for this context.
+export function createEngine(ctx, { worklet = false } = {}) {
   const now = () => ctx.currentTime;
   const set = (param, value) => {
     param.cancelScheduledValues(now());
@@ -365,6 +389,19 @@ export function createEngine(ctx) {
       return { input: pre, output: conv, update, stop: () => clearTimeout(timer) };
     },
   };
+
+  // Sample-by-sample effects run in the AudioWorklet (js/preview-worklet.js).
+  const dsp = (p) => {
+    if (!worklet) return builders.pass();
+    const node = new AudioWorkletNode(ctx, 'bfx-dsp', {
+      numberOfInputs: 1,
+      numberOfOutputs: 1,
+      outputChannelCount: [1],
+      processorOptions: { kind: p.kind, cutoffHz: p.trackHz, params: dspParams(p) },
+    });
+    return { input: node, output: node, update: (q) => node.port.postMessage(dspParams(q)), stop: () => node.port.close() };
+  };
+  for (const kind of WORKLET_KINDS) builders[kind] = dsp;
 
   // Every block gets the same wrapper: dry and wet levels, output level, and
   // the footswitch (off = the sound goes straight through).

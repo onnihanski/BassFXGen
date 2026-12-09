@@ -13,8 +13,8 @@ const read = (path) => JSON.parse(readFileSync(new URL(path, import.meta.url), '
 const b2 = read('../data/effects.json').effects;
 const g2 = read('../data/g2four-effects.json').effects;
 const find = (list, name) => list.find((e) => e.name === name);
-const KINDS = new Set(['pass', 'eq', 'comp', 'envfilter', 'lfofilter', 'drive', 'amp', 'chorus', 'phaser', 'tremolo', 'pan', 'ring', 'pitch', 'delay', 'reverb']);
-const FREQ_KEYS = ['freq', 'base', 'toneHz', 'dampHz', 'cabLowpass', 'cabHighpass', 'smoothHz'];
+const KINDS = new Set(['pass', 'eq', 'comp', 'envfilter', 'lfofilter', 'drive', 'amp', 'chorus', 'phaser', 'tremolo', 'pan', 'ring', 'pitch', 'delay', 'reverb', 'octave', 'gate', 'swell', 'synth']);
+const FREQ_KEYS = ['freq', 'base', 'toneHz', 'dampHz', 'cabLowpass', 'cabHighpass', 'smoothHz', 'trackHz', 'baseHz'];
 
 // Every number in a plan must be usable by Web Audio.
 function checkPlan(plan, where) {
@@ -104,16 +104,20 @@ test('knobs move the sound the right way', () => {
   assert.equal(bands.find((b) => b.freq === 4500).gain, -3);
 
   const octaver = find(b2, 'BASS OCTAVER');
-  const oct = planFor(octaver, { ...startValues(octaver), OCT: 100 });
-  assert.equal(oct.kind, 'pitch');
-  assert.deepEqual(oct.voices.map((v) => v.semitones), [-12]);
-  assert.equal(oct.voices[0].level, 1);
+  const oct = planFor(octaver, { ...startValues(octaver), OCT: 100, DRY: 0 });
+  assert.equal(oct.kind, 'octave');
+  assert.equal(oct.sub1, 1);
+  assert.equal(oct.dry, 0);
+  assert.equal(oct.trackHz, 100);
+
+  const swell = find(b2, 'SLOW ATTACK');
+  assert.ok(planFor(swell, { ...startValues(swell), TIME: 40 }).attackMs > planFor(swell, { ...startValues(swell), TIME: 5 }).attackMs);
 });
 
 test('chain plan: footswitch, shape and effects heard dry', () => {
   const byId = new Map(b2.map((e) => [e.id, e]));
   const comp = find(b2, 'DYNAMIC COMPRESSOR');
-  const synth = find(b2, 'BASS SYNTHESIZER');
+  const synth = find(b2, 'LOOP ROLL');
   const chorus = find(b2, 'CHORUS ONE');
   const slots = [
     { effectId: comp.id, name: comp.name, values: startValues(comp) },
@@ -123,7 +127,12 @@ test('chain plan: footswitch, shape and effects heard dry', () => {
   const planned = planChain(slots, byId);
   assert.deepEqual(planned.map((p) => p.plan.kind), ['comp', 'pass', 'chorus']);
   assert.equal(planned[2].off, true);
-  assert.deepEqual(notSimulated(planned), [{ name: 'BASS SYNTHESIZER', reason: 'not simulated' }]);
+  assert.deepEqual(notSimulated(planned), [{ name: 'LOOP ROLL', reason: 'not simulated' }]);
+  // Without AudioWorklet the synth is heard dry too.
+  const bassSynth = find(b2, 'BASS SYNTHESIZER');
+  const withSynth = planChain([{ effectId: bassSynth.id, name: bassSynth.name, values: startValues(bassSynth) }], byId);
+  assert.deepEqual(notSimulated(withSynth), []);
+  assert.deepEqual(notSimulated(withSynth, { noWorklet: true }).map((m) => m.name), ['BASS SYNTHESIZER']);
 
   // A knob turn keeps the shape (the sound updates in place); a new effect changes it.
   const turned = planChain([{ ...slots[0], values: { ...slots[0].values, VOL: 90 } }, slots[1], slots[2]], byId);

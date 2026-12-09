@@ -55,6 +55,8 @@ js/sounds-like-ui.js "Sounds like" -osio sivulla
 js/preview-plan.js  "Listen" (#94): resepti → Web Audio -rakennuspalikoiden suunnitelma, kuuluu karkealta luonnokselta, ei Zoomin ääneltä; kaikki luvut arvauksia (puhdas, testattava)
 js/preview-loops.js "Listen": selaimessa tehdyt basso- ja kitaraluupit (Karplus-Strong, ei lisenssiä) (puhdas, testattava)
 js/preview-audio.js "Listen": Web Audio -solmut suunnitelmasta, luuppi/oma tiedosto/live-sisääntulo
+js/preview-dsp.js   "Listen": näytekohtaiset efektit (oktaavijakaja, noise gate, slow attack, sävelkorkeutta seuraava syntikka) (puhdas, testattava)
+js/preview-worklet.js "Listen": ajaa preview-dsp.js:n AudioWorkletissa; ilman workletia nämä efektit kuuluvat kuivina
 js/preview-ui.js    "Listen"-palkki reseptikortissa; nupit päivittävät äänen soiton aikana
 js/tabs.js          sivupaneelin välilehdet Create, Discover, Saved, Pedal (#89); välilehti localStorageen, ei osoitteeseen (puhdas logiikka testattava)
 data/effects.json   pedaalin efektit ja parametrit

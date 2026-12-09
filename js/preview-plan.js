@@ -128,9 +128,39 @@ const NOT_SIMULATED = 'not simulated';
 
 const GAIN_NAMES = ['GAIN', 'DRIVE', 'DIST', 'FUZZ', 'SUSTAIN', 'SUSTN', 'GAIN1', 'INPUT1', 'INPUT', 'BOOST'];
 
+// Sample-by-sample blocks (js/preview-dsp.js in an AudioWorklet). If the
+// browser has no AudioWorklet they pass the sound through instead.
+export const WORKLET_KINDS = ['octave', 'gate', 'swell', 'synth'];
+// The pitch follower listens below this frequency: low enough that a bass
+// string's second harmonic doesn't fool it. A GUESS tuned on the built-in loops.
+const trackHz = (guitar) => (guitar ? 500 : 100);
+
 function dynamicsPlan(effect, k) {
   const n = effect.name;
-  if (/NOISE|GATE|MUTE|SLOW ATTACK/.test(n)) return PASS(NOT_SIMULATED);
+  if (/MUTE/.test(n)) return PASS(NOT_SIMULATED);
+  if (/NOISE|GATE/.test(n)) {
+    // Higher THRSHLD closes on louder sounds; DECAY is how slowly it closes. GUESSES.
+    return {
+      kind: 'gate',
+      thresholdDb: -80 + 50 * k.unit(['THRSHLD', 'THRSH'], 0.4),
+      releaseMs: logMap(k.unit('DECAY', 0.4), 10, 600),
+      // DEPTH: how far it turns quiet parts down.
+      wet: k.unit('DEPTH', 1),
+      dry: 1 - k.unit('DEPTH', 1),
+      out: 1,
+    };
+  }
+  if (/SLOW ATTACK/.test(n)) {
+    return {
+      kind: 'swell',
+      // TIME 1..50: about 10 ms per step (GUESS); CURVE bends the fade-in.
+      attackMs: 10 * k.value('TIME', 20),
+      curve: 1 + 0.3 * k.value('CURVE', 3),
+      wet: 1,
+      dry: 0,
+      out: k.level(),
+    };
+  }
   // How hard it squeezes: COMP, SENSE, DRIVE... or a threshold in dB.
   let threshold;
   const thr = k.raw(['THRSHLD', 'THRSH']);
@@ -363,15 +393,22 @@ const scaleSemis = (s) => Math.sign(s) * MAJOR[Math.min(7, Math.abs(s))];
 function pitchPlan(effect, k, { guitar }) {
   const n = effect.name;
   if (/PEDAL/.test(n)) return PASS('needs the expression pedal');
+  // Octavers follow the note, like an analog octave pedal (one note at a time).
+  if (k.has('OCT1') || k.has('OCT2') || k.has('OCT')) {
+    return {
+      kind: 'octave',
+      sub1: k.unit(['OCT1', 'OCT'], 0),
+      sub2: k.unit('OCT2', 0),
+      toneHz: k.has('TONE') ? logMap(k.unit('TONE'), 150, 1500) : 500,
+      trackHz: trackHz(guitar),
+      wet: 1,
+      dry: k.unit('DRY', 1),
+      out: k.level(),
+    };
+  }
   const voices = [];
   let mix;
-  if (k.has('OCT1') || k.has('OCT2')) {
-    voices.push({ semitones: -12, level: k.unit('OCT1', 0) }, { semitones: -24, level: k.unit('OCT2', 0) });
-    mix = { wet: 1, dry: k.unit('DRY', 1) };
-  } else if (k.has('OCT')) {
-    voices.push({ semitones: -12, level: k.unit('OCT') });
-    mix = { wet: 1, dry: k.unit('DRY', 1) };
-  } else if (k.has('SCALE')) {
+  if (k.has('SCALE')) {
     voices.push({ semitones: scaleSemis(k.value('SCALE', 3)), level: 1 });
     mix = mixOf(k, { defaultWet: 0.5, defaultDry: 1 });
   } else if (k.has('SHIFT', 'PITCH')) {
@@ -387,6 +424,22 @@ function pitchPlan(effect, k, { guitar }) {
     return PASS(NOT_SIMULATED);
   }
   return { kind: 'pitch', voices, preDelayMs: 0, ...mix, out: k.level() };
+}
+
+// Synths: a saw or square wave that follows the played note through a
+// filter that opens as you dig in.
+function synthPlan(effect, k, { guitar }) {
+  return {
+    kind: 'synth',
+    wave: String(k.raw(['WAVE'], '')).startsWith('SQ') || /TALK/.test(effect.name) ? 'square' : 'saw',
+    octave: 0,
+    baseHz: logMap(k.unit(['FREQ', 'TONE'], 0.3), 80, 1200),
+    rangeHz: 200 + 3000 * k.unit(['SENSE', 'RANGE'], 0.5),
+    reso: 0.2 + 0.75 * k.unit('RESO', 0.4),
+    trackHz: trackHz(guitar),
+    ...mixOf(k, { defaultWet: 1 }),
+    out: k.level(),
+  };
 }
 
 function delayPlan(effect, k) {
@@ -461,7 +514,8 @@ export function planFor(effect, values, opts = {}) {
     case 'REVERB': return reverbPlan(effect, k);
     case 'SFX': return sfxPlan(effect, k, opts);
     case 'PEDAL': return pedalPlan(effect, k);
-    default: return PASS(NOT_SIMULATED); // SYNTH and anything new
+    case 'SYNTH': return synthPlan(effect, k, opts);
+    default: return PASS(NOT_SIMULATED); // anything new
   }
 }
 
@@ -481,8 +535,11 @@ export function chainShape(planned) {
 }
 
 // Effects the preview only passes through, for the note under the Listen bar.
-export function notSimulated(planned) {
-  return planned.filter((p) => p.plan.kind === 'pass' && !p.off).map((p) => ({ name: p.name, reason: p.plan.reason }));
+// noWorklet: the browser can't run the sample-by-sample blocks, so those pass too.
+export function notSimulated(planned, { noWorklet = false } = {}) {
+  return planned
+    .filter((p) => !p.off && (p.plan.kind === 'pass' || (noWorklet && WORKLET_KINDS.includes(p.plan.kind))))
+    .map((p) => ({ name: p.name, reason: p.plan.reason ?? 'not simulated in this browser' }));
 }
 
 // --- Shapes and impulses (plain numbers, used by preview-audio.js) ---

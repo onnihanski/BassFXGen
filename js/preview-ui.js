@@ -5,7 +5,7 @@
 
 import { planChain, chainShape, notSimulated } from './preview-plan.js';
 import { loopsFor, renderLoop } from './preview-loops.js';
-import { createEngine } from './preview-audio.js';
+import { createEngine, loadWorklet } from './preview-audio.js';
 
 const SOURCE_KEY = 'bassfxgen.listenSource';
 const VOLUME_KEY = 'bassfxgen.listenVolume';
@@ -39,6 +39,7 @@ export function initPreview({ getRecipe, getEffectsById, getPedal }) {
 
   let ctx = null;
   let engine = null;
+  let worklet = false;      // the octaver, gate, swell and synth blocks loaded
   let playing = false;
   let instrument = null;
   let clip = null;          // { buffer, name } of the user's own file
@@ -74,7 +75,7 @@ export function initPreview({ getRecipe, getEffectsById, getPedal }) {
     const recipe = getRecipe();
     if (!recipe) return '';
     const planned = planChain(recipe.slots, getEffectsById(), { guitar: isGuitar() });
-    const missing = notSimulated(planned);
+    const missing = notSimulated(planned, { noWorklet: !worklet });
     const parts = ['A rough sketch made in your browser, not the pedal’s real sound.'];
     if (missing.length) {
       parts.push(`Heard dry: ${missing.map((m) => `${m.name} (${m.reason})`).join(', ')}.`);
@@ -115,17 +116,21 @@ export function initPreview({ getRecipe, getEffectsById, getPedal }) {
   }
 
   // The audio context starts on the first press (browsers want a click first).
+  let starting = null;
   function ensureEngine() {
-    if (ctx) return;
-    const Ctx = window.AudioContext || window.webkitAudioContext;
-    ctx = new Ctx({ latencyHint: 'interactive' });
-    engine = createEngine(ctx);
-    engine.setVolume(Number(els.volume.value) / 100);
-    engine.setDry(els.dry.checked);
+    starting ??= (async () => {
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      ctx = new Ctx({ latencyHint: 'interactive' });
+      worklet = await loadWorklet(ctx);
+      engine = createEngine(ctx, { worklet });
+      engine.setVolume(Number(els.volume.value) / 100);
+      engine.setDry(els.dry.checked);
+    })();
+    return starting;
   }
 
   async function start() {
-    ensureEngine();
+    await ensureEngine();
     await ctx.resume();
     const which = els.source.value;
     let input;
@@ -181,7 +186,7 @@ export function initPreview({ getRecipe, getEffectsById, getPedal }) {
     if (!file) return;
     say(`Opening ${file.name}…`);
     try {
-      ensureEngine();
+      await ensureEngine();
       const buffer = await ctx.decodeAudioData(await file.arrayBuffer());
       // Same loudness as the built-in loops (peaks at -6 dB), so drives react alike.
       let peak = 0;
