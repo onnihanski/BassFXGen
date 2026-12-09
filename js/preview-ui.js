@@ -61,6 +61,7 @@ export function initPreview({ getRecipe, getEffectsById, getPedal, getTempo = ()
   let ownIr = null;         // { buffer, name } of the user's own cabinet impulse response
   const loopCache = new Map(); // `${loop id}@${rate}@${bpm}` -> AudioBuffer
   let hintBpm = null;       // the practice tempo last put in the field
+  let startedBpm = null;    // the tempo the loop was started at
 
   const say = (text) => { els.status.textContent = text; };
   const isGuitar = () => getPedal().id === 'g2four';
@@ -157,7 +158,10 @@ export function initPreview({ getRecipe, getEffectsById, getPedal, getTempo = ()
     save(TEMPO_KEY, els.tempo.value);
     clearTimeout(retime);
     // Typing "120" passes 1 and 12 on the way, so wait a moment before re-rendering.
-    if (playingLoop()) retime = setTimeout(start, now ? 0 : 400);
+    // The field's change event also fires on blur (e.g. when Stop is pressed): only
+    // a new tempo restarts, and only if still playing by then.
+    const restart = () => { if (playingLoop() && bpm() !== startedBpm) start(); };
+    if (playingLoop()) retime = setTimeout(restart, now ? 0 : 400);
   }
   els.tempo.value = String(clampBpm(Number(load(TEMPO_KEY, DEFAULT_BPM)) || DEFAULT_BPM));
   els.tempo.addEventListener('input', () => {
@@ -188,6 +192,7 @@ export function initPreview({ getRecipe, getEffectsById, getPedal, getTempo = ()
 
   async function loopBuffer(id) {
     const tempo = bpm();
+    startedBpm = tempo;
     const key = `${id}@${ctx.sampleRate}@${tempo}`;
     if (!loopCache.has(key)) {
       // Keep a few tempos only: a slow loop is several MB.
