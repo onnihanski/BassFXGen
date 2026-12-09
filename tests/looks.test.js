@@ -6,8 +6,9 @@ import { lookFor, knobPosition, knobAngle, contrastRatio, FALLBACK_LOOK } from '
 const read = (path) => JSON.parse(readFileSync(new URL(path, import.meta.url), 'utf8'));
 const b2 = read('../data/effects.json').effects;
 const g2 = read('../data/g2four-effects.json').effects;
-// Effects of every pedal. An effect both pedals have (same id) shares one look.
-const effects = [...new Map([...b2, ...g2].map((e) => [e.id, e])).values()];
+const ms = read('../data/ms60bplus-effects.json').effects;
+// Effects of every pedal. An effect several pedals have (same id) shares one look.
+const effects = [...new Map([...b2, ...g2, ...ms].map((e) => [e.id, e])).values()];
 const lookData = read('../data/looks.json');
 const HEX = /^#[0-9a-f]{6}$/i;
 

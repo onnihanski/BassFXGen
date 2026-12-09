@@ -34,3 +34,16 @@ test('getPedal and pedalLabel', () => {
   assert.equal(pedalLabel(PEDALS.b2four), 'B2 Four (bass)');
   assert.equal(pedalLabel(PEDALS.g2four), 'G2 Four (guitar)');
 });
+
+test('every pedal menu on the pages lists every pedal', () => {
+  const menus = { 'index.html': 'pedal', 'community.html': 'filter-pedal', 'gallery.html': 'gallery-pedal' };
+  for (const [page, id] of Object.entries(menus)) {
+    const html = readFileSync(new URL(`../${page}`, import.meta.url), 'utf8');
+    const select = html.match(new RegExp(`<select id="${id}">([\\s\\S]*?)</select>`))?.[1];
+    assert.ok(select, `${page}: no #${id}`);
+    for (const pedal of Object.values(PEDALS)) {
+      assert.ok(select.includes(`<option value="${pedal.id}"`) && select.includes(`>${pedalLabel(pedal)}</option>`),
+        `${page} #${id} lacks ${pedalLabel(pedal)}`);
+    }
+  }
+});

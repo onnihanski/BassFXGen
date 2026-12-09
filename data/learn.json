@@ -435,6 +435,10 @@
       "source": "zoom",
       "text": "Switches between the effect's variations, such as the direction a filter moves or the delay's time range."
     },
+    "CABINET": {
+      "source": "zoom",
+      "text": "On MS-60B+ amps: the mix of the amp's sound before the speaker cabinet and after it. Zoom doesn't say which end is which, so try both."
+    },
     "BLEND": {
       "source": "zoom",
       "text": "The balance between your dry sound and the effect. Keeping some dry signal holds the clean low end under dirt or filters.",

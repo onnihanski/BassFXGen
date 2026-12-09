@@ -7,7 +7,9 @@ const load = (path) => JSON.parse(readFileSync(new URL(path, import.meta.url), '
 const learn = load('../data/learn.json');
 const b2 = load('../data/effects.json').effects;
 const g2 = load('../data/g2four-effects.json').effects;
-const all = [...b2, ...g2];
+const ms = load('../data/ms60bplus-effects.json').effects;
+// An id two pedals share is the same model; the first pedal's version is enough here.
+const all = [...new Map([...b2, ...g2, ...ms].reverse().map((e) => [e.id, e])).values()].reverse();
 const byId = new Map(all.map((e) => [e.id, e]));
 const param = (effectId, name) => byId.get(effectId).params.find((p) => p.name === name);
 
@@ -18,7 +20,7 @@ test('every category of both pedals has a text', () => {
 });
 
 test('every glossary knob exists on some effect', () => {
-  const names = new Set(all.flatMap((e) => e.params.map((p) => p.name)));
+  const names = new Set([...b2, ...g2, ...ms].flatMap((e) => e.params.map((p) => p.name)));
   for (const name of Object.keys(learn.knobs)) assert.ok(names.has(name), name);
 });
 
@@ -52,6 +54,11 @@ test('every text has a known source and is short', () => {
 
 test('B2 Four: nearly every knob has help', () => {
   const c = coverage(learn, b2);
+  assert.ok(c.covered / c.total >= 0.98, `${c.covered}/${c.total}, missing ${c.missing}`);
+});
+
+test('MS-60B+: nearly every knob has help', () => {
+  const c = coverage(learn, ms);
   assert.ok(c.covered / c.total >= 0.98, `${c.covered}/${c.total}, missing ${c.missing}`);
 });
 

@@ -83,6 +83,7 @@ const els = {
   seedForm: document.getElementById('seed-form'),
   seedInput: document.getElementById('seed-input'),
   includePedal: document.getElementById('include-pedal'),
+  includePedalOption: document.getElementById('include-pedal-option'),
   addons: document.getElementById('addons'),
   addonList: document.getElementById('addon-list'),
   addonAll: document.getElementById('addon-all'),
@@ -1911,6 +1912,8 @@ async function usePedal(p) {
   els.title.textContent = `${p.name} Tone Generator`;
   document.title = `${p.name} Tone Generator`;
   els.pedalName.textContent = p.name;
+  // A pedal without an expression pedal input (MS-60B+) has no PEDAL effects to offer.
+  els.includePedalOption.hidden = !p.pedalEffects;
 
   // Describe mode builds on the style templates too.
   els.styleModeInput.disabled = !styles;

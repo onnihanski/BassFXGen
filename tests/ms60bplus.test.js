@@ -148,3 +148,15 @@ test('patch of the day works on the MS-60B+', () => {
   assert.equal(recipe.pedal, 'ms60bplus');
   assert.deepEqual(validateChain(recipe.slots, MS.byId, MS.pedal), []);
 });
+
+test('share links carry MS-60B+ recipes, amps with CABINET included', async () => {
+  const { encodeRecipe, decodeRecipe } = await import('../js/share-link.js');
+  for (const seed of [3, 11, 29, 47]) {
+    const recipe = generateRandom(MS.effects, seed, { pedal: MS.pedal, size: 6 });
+    const hash = encodeRecipe(recipe, MS.byId, MS.pedal);
+    assert.match(hash, /^v2\/ms60bplus\//);
+    const { recipe: back, error } = decodeRecipe(hash, MS.byId, MS.pedal);
+    assert.equal(error, undefined);
+    assert.deepEqual(back.slots.map((s) => [s.effectId, s.values]), recipe.slots.map((s) => [s.effectId, s.values]));
+  }
+});
