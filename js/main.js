@@ -29,6 +29,7 @@ import { saveRecipeImage } from './image-export.js';
 import { initTabs } from './tabs.js';
 import { initPreview } from './preview-ui.js';
 import { initLearn } from './learn-ui.js';
+import { explainRecipe } from './explain.js';
 import { practiceHint, practiceLine } from './practice-tempo.js';
 
 const PEDAL_KEY = 'b2four.includePedal';
@@ -74,6 +75,10 @@ const els = {
   addonList: document.getElementById('addon-list'),
   addonAll: document.getElementById('addon-all'),
   recipeSeed: document.getElementById('recipe-seed'),
+  why: document.getElementById('why-recipe'),
+  whyIntro: document.getElementById('why-intro'),
+  whyList: document.getElementById('why-list'),
+  whyCaveat: document.getElementById('why-caveat'),
   practiceHint: document.getElementById('practice-hint'),
   copy: document.getElementById('copy'),
   copyLink: document.getElementById('copy-link'),
@@ -156,6 +161,7 @@ let openSetlist = null;      // a setlist opened from a link: { name, author, pa
 let tabs = null;             // the side panel's tabs (js/tabs.js)
 let previewUi = null;        // "Listen" bar on the recipe card, see preview-ui.js
 let learnUi = null;          // '?' help for effects and knobs, see learn-ui.js
+let learnData = null;        // data/learn.json, also used by "Why this recipe works"
 
 // 'style' = mode A (style template), 'describe' = from a text description,
 // 'random' = mode B (random), 'build' = by hand from the pedal library,
@@ -401,7 +407,39 @@ function renderRecipeMeta(recipe) {
   const lockedCount = recipe.slots.filter((s) => s.locked).length;
   const parts = [recipe.style?.label, recipeOrigin(recipe), lockedCount ? `${lockedCount} locked` : '', recipe.biased ? 'leaned to ratings' : ''];
   els.recipeSeed.textContent = parts.filter(Boolean).join(', ');
+  renderWhy(recipe);
   renderPractice(recipe);
+}
+
+// --- "Why this recipe works" (js/explain.js), folded under the pedals ---
+
+const WHY_OPEN_KEY = 'bassfxgen.whyOpen';
+
+function initWhy() {
+  try {
+    els.why.open = localStorage.getItem(WHY_OPEN_KEY) === '1';
+  } catch {
+    // closed by default
+  }
+  els.why.addEventListener('toggle', () => {
+    try {
+      localStorage.setItem(WHY_OPEN_KEY, els.why.open ? '1' : '0');
+    } catch {
+      // not remembered
+    }
+  });
+}
+
+function renderWhy(recipe) {
+  if (!recipe?.slots.length) {
+    els.why.hidden = true;
+    return;
+  }
+  const why = explainRecipe(recipe, { effectsById, pedal, styles, learn: learnData });
+  els.whyIntro.textContent = why.intro;
+  els.whyList.replaceChildren(...why.reasons.map((r) => el('li', r.source === 'general' ? 'why-general' : '', r.text)));
+  els.whyCaveat.textContent = why.caveat;
+  els.why.hidden = false;
 }
 
 // "On the pedal: tempo 104 BPM · rhythm FUNK1" for style recipes (practice hint).
@@ -1728,10 +1766,12 @@ async function init() {
   }
   // Help texts for effects and knobs ('?' buttons) are optional as well.
   try {
-    learnUi = initLearn(await loadJson('data/learn.json'));
+    learnData = await loadJson('data/learn.json');
+    learnUi = initLearn(learnData);
   } catch {
     learnUi = null;
   }
+  initWhy();
   // A share link in the address picks the pedal; otherwise the remembered one.
   // Falls back to the B2 Four if that pedal's data can't be loaded.
   const first = PEDALS[linkPedalId(location.hash)] ?? loadSelectedPedal();

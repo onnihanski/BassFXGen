@@ -71,6 +71,7 @@ js/calibration-ui.js calibrate.html-sivu
 js/preview-calibrated.js "Listen": korvaa arvauksia kalibrointitiedoston mittauksilla (puhdas, testattava)
 js/learn.js         "?"-ohjeet: efektien ja nuppien selitykset data/learn.json:sta, arvon sijainti sanoin (puhdas, testattava) (#107)
 js/learn-ui.js      "?"-ikkuna reseptikortissa ja Build-kirjastossa (#107)
+js/explain.js       "Why this recipe works": syyt reseptille vain siitä, mitä sovellus tietää (tyylipohja, järjestyssäännöt, sointi, gain-raja); ei lupaa pedaalin ääntä (puhdas, testattava) (#108)
 js/librarian.js     kirjastonhoitaja (#98–#100): varmuuskopion kaikki paikat pankeittain, haku ja suodatus, paikka reseptiksi ja generaattorin linkiksi, kahden varmuuskopion vertailu (puhdas, testattava); vain luku
 js/librarian-ui.js  librarian.html-sivu (#98–#100): varmuuskopiotiedosto tai luku suoraan pedaalista, avaus generaattoriin, suosikiksi, vertailu
 js/practice-tempo.js harjoitusvihje: tyylin tempo ja pedaalin rytmikuvio (68 kuviota manuaalista) siemenestä (#102) (puhdas, testattava)
