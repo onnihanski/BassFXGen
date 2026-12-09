@@ -76,6 +76,8 @@ js/explain.js       "Why this recipe works": syyt reseptille vain siitä, mitä 
 js/librarian.js     kirjastonhoitaja (#98–#100): varmuuskopion kaikki paikat pankeittain, haku ja suodatus, paikka reseptiksi ja generaattorin linkiksi, kahden varmuuskopion vertailu (puhdas, testattava); vain luku
 js/librarian-ui.js  librarian.html-sivu (#98–#100): varmuuskopiotiedosto tai luku suoraan pedaalista, avaus generaattoriin, suosikiksi, vertailu
 js/practice-tempo.js harjoitusvihje: tyylin tempo ja pedaalin rytmikuvio (68 kuviota manuaalista) siemenestä (#102) (puhdas, testattava)
+js/setlist.js       keikan setlistat (#126): kappaleet järjestyksessä, kappaleen nimi ja muistiinpano, oma resepti-kopio, localStorage <pedaali>.setlists (puhdas, testattava)
+js/setlist-ui.js    "Setlists"-osio Saved-välilehdellä (#126)
 js/tabs.js          sivupaneelin välilehdet Create, Discover, Saved, Pedal (#89); välilehti localStorageen, ei osoitteeseen (puhdas logiikka testattava)
 data/effects.json   pedaalin efektit ja parametrit
 data/styles.json    tyylipohjat (genre, soittotyyli, sointi)
