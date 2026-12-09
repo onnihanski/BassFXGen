@@ -105,7 +105,7 @@ function emptyState() {
   box.append(
     el('h2', '', 'No patches yet'),
     el('p', '', 'Make a patch in the app, press "Submit to gallery", and yours could be the first one here.'),
-    link(submitUrl(), 'Submit a patch', 'button primary'),
+    needsNetwork(link(submitUrl(), 'Submit a patch', 'button primary')),
   );
   return box;
 }
@@ -155,9 +155,11 @@ function card(patch) {
   like.setAttribute('aria-label', `${patch.likes ?? 0} likes. Like it on GitHub`);
   like.target = '_blank';
   like.rel = 'noopener';
+  needsNetwork(like);
   const talk = el('button', 'comments-toggle', 'Comments');
   talk.type = 'button';
   talk.setAttribute('aria-expanded', 'false');
+  needsNetwork(talk);
   talk.addEventListener('click', () => toggleComments(article, patch, talk));
   actions.append(like, talk);
   article.append(actions);
@@ -176,6 +178,12 @@ function chain(recipe, effectsById) {
     list.append(item);
   }
   return list;
+}
+
+// Pressed offline, these say "needs a connection" (js/offline.js, #136).
+function needsNetwork(element) {
+  element.dataset.needsNetwork = '';
+  return element;
 }
 
 // --- Comments (giscus, #72) ---

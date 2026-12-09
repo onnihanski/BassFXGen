@@ -7,6 +7,7 @@ import {
 } from './librarian.js';
 import { connectPedal, downloadAllPatches, midiSupported, formatLogLine } from './midi.js';
 import { makeBackup } from './zoom-patch.js';
+import { askPersistentStorage } from './offline.js';
 import { loadFavourites, saveFavourites, addFavourite, makeFavourite, defaultName } from './favourites.js';
 
 const $ = (id) => document.getElementById(id);
@@ -187,6 +188,7 @@ function slotActions(slot, recipe) {
       }
       note.textContent = `Added "${name}" to your ${pedal.name} favourites. Reload the generator to see it.`;
       favourite.disabled = true;
+      askPersistentStorage();
     } catch (err) {
       note.textContent = `Could not save the favourite: ${err.message}`;
     }
