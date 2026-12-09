@@ -963,6 +963,20 @@ body.app {
 .match-findings .confidence.low { opacity: 0.75; }
 .match-findings li.warning { display: block; border-color: var(--accent); color: var(--text); }
 
+/* Patch of the day (js/daily-ui.js) */
+.daily { display: flex; flex-direction: column; gap: 10px; margin: 0 0 20px; font-size: 0.9rem; }
+.daily h2 { margin: 0; }
+.daily .note { margin: 0; color: var(--muted); line-height: 1.45; }
+.daily-card { padding: 10px 12px; background: var(--field); border: 1px solid var(--line); border-radius: 10px; }
+.daily-meta { margin: 0 0 8px; color: var(--muted); font-size: 0.82rem; }
+#daily-style { color: var(--text); font-weight: 600; }
+.daily-chain { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 0; }
+.daily-chain li { white-space: nowrap; }
+.daily-chain li + li::before { content: '\2192'; margin: 0 6px; color: var(--muted); }
+.daily-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.daily-actions button { flex: 1 1 auto; }
+.daily .status { margin: 0; min-height: 0; }
+
 .app .recipe-head { margin-bottom: 14px; }
 .app .recipe-head h2 { font-size: 1.25rem; }
 .app .rate button, .app #copy, .app #copy-link { min-height: 40px; padding: 6px 14px; border-radius: 10px; background: transparent; }
@@ -984,6 +998,7 @@ body.app {
   .col > [data-piece="settings"] { order: 4; }
   .col > [data-piece="recipe"] { order: 5; }
   .col > [data-piece="library"] { order: 6; }
+  .col > [data-piece="daily"] { order: 6; }
   .col > [data-piece="match"] { order: 7; }
   .col > [data-piece="favourites"] { order: 8; }
   .col > [data-piece="midi"] { order: 9; }

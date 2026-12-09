@@ -19,6 +19,7 @@ import {
   encodeRecipe, decodeRecipe, linkPedalId, linkKind, encodeSetlist, decodeSetlist, MAX_SETLIST,
   creditLine, markRemix, shareText, cleanNickname,
 } from './share-link.js';
+import { initDaily } from './daily-ui.js';
 import { describeTone, recipeFromDescription } from './describe.js';
 import { initMatch } from './match-ui.js';
 
@@ -115,6 +116,7 @@ let ratings = [];
 let confirmReset = false;    // "Reset ratings" was clicked once
 let pedalUi = null;          // "Pedal (MIDI)" section, see pedal-ui.js
 let matchUi = null;          // "Match from audio" section, see match-ui.js
+let dailyUi = null;          // "Patch of the day" section, see daily-ui.js
 let editingChain = false;    // "Edit chain" is on: swap, add, remove and move pedals
 let libraryCategory = '';    // category chip picked in the pedal library ('' = all)
 let draggedEffect = null;    // library pedal being dragged onto the chain
@@ -356,6 +358,7 @@ function recipeOrigin(recipe) {
   if (recipe.built) return recipe.slots.length ? 'built by hand' : 'empty: pick pedals from the library below';
   if (recipe.edited) return 'edited';
   if (recipe.matched) return `matched from ${recipe.matched}`;
+  if (recipe.daily) return `patch of the day ${recipe.daily}, seed ${recipe.seed}`;
   return recipe.seed === null ? 'read from the pedal' : `seed ${recipe.seed}`;
 }
 
@@ -752,6 +755,32 @@ function showMatchedRecipe(recipe, message) {
   pedalUi?.recipeChanged();
 }
 
+// The patch of the day (daily-ui.js). Its style goes into the Style dropdowns,
+// so in Style mode its seed loads the same patch again.
+function showDailyRecipe(recipe) {
+  currentRecipe = recipe;
+  if (styles && recipe.style) {
+    els.genre.value = recipe.style.genre;
+    els.playingStyle.value = recipe.style.playingStyle;
+    els.tone.value = recipe.style.tone;
+  }
+  render(currentRecipe);
+  els.seedInput.value = String(recipe.seed);
+  els.favName.value = `Patch of the day ${recipe.daily}`;
+  els.status.textContent = `Patch of the day for ${recipe.daily}: the same for everyone with the ${pedal.name} today.`;
+  pedalUi?.recipeChanged();
+}
+
+// Copies text for the patch of the day section; true if it worked.
+async function toClipboard(text) {
+  try {
+    await navigator.clipboard.writeText(text);
+    return true;
+  } catch {
+    return copyWithTextarea(text);
+  }
+}
+
 // Older copy method for browsers that block navigator.clipboard.
 function copyWithTextarea(text) {
   const area = el('textarea');
@@ -767,13 +796,7 @@ function copyWithTextarea(text) {
 }
 
 async function copyText(text, done, statusEl = els.status) {
-  let ok = false;
-  try {
-    await navigator.clipboard.writeText(text);
-    ok = true;
-  } catch {
-    ok = copyWithTextarea(text);
-  }
+  const ok = await toClipboard(text);
   statusEl.textContent = ok ? done : 'Copy failed. The browser did not allow clipboard access.';
 }
 
@@ -1389,6 +1412,7 @@ async function usePedal(p) {
 
   renderAddons();
   matchUi?.pedalChanged();
+  dailyUi?.pedalChanged();
   currentRecipe = null; // a recipe for the other pedal doesn't carry over
   loadPedalFavourites();
   loadPedalRatings();
@@ -1438,6 +1462,11 @@ async function init() {
   pedalUi = initPedal(() => currentRecipe, () => effectsById, () => pedal, showPedalRecipe);
   matchUi = initMatch({
     getPedal: () => pedal, getEffects: () => effects, getInstalledAddons: installedAddons, showRecipe: showMatchedRecipe,
+  });
+
+  dailyUi = initDaily({
+    getPedal: () => pedal, getData: () => ({ effects, effectsById, styles }),
+    openRecipe: showDailyRecipe, copy: toClipboard,
   });
 
   initRatings();

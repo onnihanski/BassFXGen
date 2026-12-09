@@ -173,6 +173,20 @@
   </main>
 
   <aside class="col col-right" aria-label="Favourites and pedal">
+    <section class="daily" aria-labelledby="daily-title" data-piece="daily">
+      <h2 id="daily-title">Patch of the day</h2>
+      <p class="note">One recipe a day for each pedal, the same for everyone. Come back tomorrow for a new one.</p>
+      <div class="daily-card">
+        <p class="daily-meta"><span id="daily-date"></span> · <span id="daily-style"></span></p>
+        <ol id="daily-chain" class="daily-chain" aria-label="Effects"></ol>
+      </div>
+      <div class="daily-actions">
+        <button type="button" id="daily-open">Open</button>
+        <button type="button" id="daily-share">Copy share link</button>
+      </div>
+      <p id="daily-status" class="status" role="status" aria-live="polite"></p>
+    </section>
+
     <section class="favourites" aria-labelledby="fav-title" data-piece="favourites">
         <h2 id="fav-title">Favourites</h2>
         <form id="save-form" class="save-form">

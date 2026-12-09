@@ -43,6 +43,8 @@ js/tone-profile.js  sävyprofiili (basso/keski/diskantti, drive, kompressio, mod
 js/audio-analysis.js äänitiedoston mittaus → sävyprofiili, Web Audio vain sivulla (#61) (puhdas, testattava)
 js/match-ui.js      "Match from audio" -osio (#61)
 js/share-link.js    jakolinkki: resepti sivun osoitteessa (#v2/..., v1 aukeaa yhä), muistiinpanot, nimimerkki, "based on", setlist-linkit (#set1/...); formaatti issuessa #73, pidä vakaana (galleria käyttää) (puhdas, testattava)
+js/daily.js         päivän patch: päivämäärästä siemen ja tyyli, sama kaikille (#76) (puhdas, testattava)
+js/daily-ui.js      "Patch of the day" -osio (#76)
 js/describe.js      Describe-tila: vapaa tekstikuvaus → resepti sanaston ja tyylipohjien avulla (puhdas, testattava)
 data/effects.json   pedaalin efektit ja parametrit
 data/styles.json    tyylipohjat (genre, soittotyyli, sointi)
