@@ -36,7 +36,28 @@ export function partsOf(param, values = null) {
 }
 
 // Every allowed value, smallest first, within the parameter's min..max.
+// Built once per parameter (and mode) and kept: the library, the generator and
+// the rules ask for the same grids thousands of times. The returned list is
+// frozen, because every caller gets the same one.
+const gridCache = new WeakMap();
+
+function modeKey(param, values) {
+  if (!param.stepsByMode) return '';
+  const { param: modeParam, ...modes } = param.stepsByMode;
+  const mode = values?.[modeParam];
+  return mode !== undefined && modes[mode] ? String(mode) : '';
+}
+
 export function gridOf(param, values = null) {
+  let byMode = gridCache.get(param);
+  if (!byMode) gridCache.set(param, (byMode = new Map()));
+  const key = modeKey(param, values);
+  let grid = byMode.get(key);
+  if (!grid) byMode.set(key, (grid = Object.freeze(buildGrid(param, values))));
+  return grid;
+}
+
+function buildGrid(param, values) {
   const out = [];
   for (const { from, to = from, step } of partsOf(param, values)) {
     if (!step) {
@@ -58,9 +79,22 @@ export function snapToGrid(param, value, values = null) {
   return best;
 }
 
+// Same answer as looking value up in gridOf(), but works it out from the parts
+// with arithmetic instead of listing every value (a delay TIME has hundreds).
 export function isOnGrid(param, value, values = null) {
-  if (typeof value !== 'number') return false;
-  return gridOf(param, values).some((v) => Math.abs(v - value) < EPSILON);
+  if (typeof value !== 'number' || !Number.isFinite(value)) return false;
+  if (value < param.min - EPSILON || value > param.max + EPSILON) return false;
+  for (const { from, to = from, step } of partsOf(param, values)) {
+    if (!step) {
+      if (Math.abs(from - value) < EPSILON) return true;
+      continue;
+    }
+    const count = Math.round((to - from) / step);
+    const i = Math.round((value - from) / step);
+    if (i < 0 || i > count) continue;
+    if (Math.abs(round(from + i * step, param) - value) < EPSILON) return true;
+  }
+  return false;
 }
 
 // Keep settings that depend on each other consistent (delay TIME and MODE).

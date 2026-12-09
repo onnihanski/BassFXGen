@@ -85,3 +85,37 @@ test('library start values are on the grid', () => {
       { checkOrder: false }).filter((p) => !/PEDAL|category/i.test(p)), [], effect.id);
   }
 });
+
+// isOnGrid works the answer out with arithmetic (fast); it must agree with a
+// lookup in the full list for every knob of both pedals, on and off the grid.
+test('isOnGrid agrees with the full grid for every range knob', () => {
+  const g2 = JSON.parse(readFileSync(new URL('../data/g2four-effects.json', import.meta.url))).effects;
+  for (const effect of [...effects, ...g2]) {
+    for (const p of effect.params.filter((q) => q.type === 'range')) {
+      const modes = p.stepsByMode
+        ? [null, ...Object.keys(p.stepsByMode).filter((k) => k !== 'param').map((m) => ({ [p.stepsByMode.param]: m }))]
+        : [null];
+      for (const values of modes) {
+        const grid = gridOf(p, values);
+        const probes = new Set([p.min - 1, p.max + 1, NaN, Infinity]);
+        for (let i = 0; i < grid.length; i += Math.max(1, Math.floor(grid.length / 40))) {
+          probes.add(grid[i]);
+          probes.add(grid[i] + 0.05);
+          probes.add(grid[i] + 0.5);
+          probes.add(Number((grid[i] + 0.1).toFixed(1)));
+        }
+        for (const v of probes) {
+          const expected = grid.some((g) => Math.abs(g - v) < 1e-9);
+          assert.equal(isOnGrid(p, v, values), expected, `${effect.id} ${p.name} ${v} ${JSON.stringify(values)}`);
+        }
+      }
+    }
+  }
+});
+
+test('gridOf gives the same list again without rebuilding it', () => {
+  const time = effects.flatMap((e) => e.params).find((p) => p.stepsByMode);
+  assert.equal(gridOf(time), gridOf(time));
+  assert.notEqual(gridOf(time, { MODE: 'SHORT' }), gridOf(time, { MODE: 'LONG' }));
+  assert.ok(Object.isFrozen(gridOf(time)));
+});
