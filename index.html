@@ -309,6 +309,14 @@
             <input id="listen-volume" type="range" min="0" max="100" step="1" value="70" aria-label="Listening volume">
           </label>
           <input id="listen-file" type="file" accept="audio/*,.mp3,.wav,.ogg,.m4a,.flac" hidden>
+          <div class="listen-ab" role="group" aria-label="Compare two recipes">
+            <button type="button" id="listen-set-a" title="Keep this recipe as A, then roll or edit to get B" disabled>Set A</button>
+            <button type="button" id="listen-ab" aria-pressed="false" disabled>A/B</button>
+            <label class="option" title="Hide which is A and which is B until you pick one"><input id="listen-blind" type="checkbox" disabled> Blind</label>
+            <button type="button" id="listen-pick" hidden>Pick this one</button>
+            <button type="button" id="listen-open-a" title="Put A back on the card, to save, rate or edit it" hidden>Open A</button>
+            <span id="listen-ab-note" class="listen-ab-note"></span>
+          </div>
         </div>
         <p id="listen-status" class="listen-status" role="status" aria-live="polite"></p>
         <p id="recipe-credit" class="credit" hidden></p>

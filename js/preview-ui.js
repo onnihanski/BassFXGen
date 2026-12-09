@@ -7,6 +7,7 @@ import { planChain, chainShape, notSimulated } from './preview-plan.js';
 import { loopsFor, renderLoop, DEFAULT_BPM } from './preview-loops.js';
 import { clampBpm, tapTempo } from './practice-tempo.js';
 import { GROOVES, grooveForRhythm, renderDrums, renderCountIn } from './drum-synth.js';
+import { rms, matchGains, recipeLabel, soundKey, blindOrder } from './ab-compare.js';
 import { createEngine, loadWorklet } from './preview-audio.js';
 import { calibrateChain } from './preview-calibrated.js';
 import { parseResults } from './calibration.js';
@@ -33,7 +34,8 @@ function save(key, value) {
 
 // getRecipe() -> current recipe or null, getEffectsById() -> Map, getPedal() -> pedal,
 // getPractice() -> the recipe's practice hint { bpm, rhythm } (#105, #109), or null.
-export function initPreview({ getRecipe, getEffectsById, getPedal, getPractice = () => null }) {
+// openRecipe(recipe) puts a recipe back on the card (A/B compare, #113).
+export function initPreview({ getRecipe, getEffectsById, getPedal, getPractice = () => null, openRecipe = () => {} }) {
   const $ = (id) => document.getElementById(id);
   const els = {
     play: $('listen-play'),
@@ -48,6 +50,12 @@ export function initPreview({ getRecipe, getEffectsById, getPedal, getPractice =
     tap: $('listen-tap'),
     drums: $('listen-drums'),
     countIn: $('listen-count-in'),
+    setA: $('listen-set-a'),
+    ab: $('listen-ab'),
+    blind: $('listen-blind'),
+    pick: $('listen-pick'),
+    openA: $('listen-open-a'),
+    abNote: $('listen-ab-note'),
   };
   if (!els.play) return { refresh() {} };
   if (!(window.AudioContext || window.webkitAudioContext)) {
@@ -231,11 +239,13 @@ export function initPreview({ getRecipe, getEffectsById, getPedal, getPractice =
     const retimed = followRecipeTempo();
     const regrooved = followRecipeGroove();
     if (((switched || retimed) && playingLoop()) || (regrooved && playing)) start();
+    renderAb();
     if (!engine) return;
-    const recipe = getRecipe();
+    const recipe = heardRecipe();
     const chain = recipe ? planned(recipe) : [];
     engine.setChain(chain, chainShape(chain));
-    engine.setLevel(levelOf(recipe));
+    engine.setLevel(levelOf(recipe) * abGain());
+    measureLater();
     if (playing) say(describe());
   }
 
@@ -403,6 +413,144 @@ export function initPreview({ getRecipe, getEffectsById, getPedal, getPractice =
   });
 
   els.dry.addEventListener('change', () => engine?.setDry(els.dry.checked));
+
+  // --- A/B compare (#113): A is a kept copy, B is the recipe on the card ---
+  let recipeA = null;
+  let side = 'B';
+  let blindNames = null;    // { 1: 'A' | 'B', 2: ... } while blind
+  let picked = null;        // the side picked in blind mode, until A is set again
+  let loudness = { key: '', a: 1, b: 1 };
+  const heardRecipe = () => (side === 'A' && recipeA ? recipeA : getRecipe());
+  const abGain = () => (recipeA ? (side === 'A' ? loudness.a : loudness.b) : 1);
+  const nameOf = (s) => {
+    if (blindNames && !picked) return blindNames[1] === s ? '1' : '2';
+    return s;
+  };
+
+  function renderAb() {
+    const recipe = getRecipe();
+    // A recipe kept for the other pedal can't be heard on this one.
+    if (recipeA && recipeA.pedal !== getPedal().id) clearA();
+    els.setA.disabled = !recipe?.slots.length;
+    els.ab.disabled = !recipeA;
+    els.ab.setAttribute('aria-pressed', String(side === 'A'));
+    els.ab.textContent = recipeA ? `Hearing ${nameOf(side)}` : 'A/B';
+    els.ab.title = recipeA ? 'Switch between A and B' : 'Set A first, then roll or edit to get B';
+    els.blind.disabled = !recipeA;
+    els.pick.hidden = !(recipeA && blindNames && !picked);
+    els.openA.hidden = !recipeA || side !== 'A';
+    let note = '';
+    if (recipeA && picked) {
+      note = `You picked ${picked}: ${picked === 'A' ? recipeLabel(recipeA) : 'the recipe on the card'}.`;
+    } else if (recipeA && !blindNames) {
+      note = `A: ${recipeLabel(recipeA)}. B: the recipe on the card.`;
+    } else if (recipeA) {
+      note = 'Blind: listen to 1 and 2, then pick one.';
+    }
+    if (recipeA && loudness.key && Math.abs(loudness.a - loudness.b) > 0.01 && !(blindNames && !picked)) {
+      // A gets turned down when it was the louder one.
+      const diff = -20 * Math.log10(loudness.a / loudness.b);
+      note += ` Levels matched: A was ${Math.abs(diff).toFixed(1)} dB ${diff > 0 ? 'louder' : 'quieter'}.`;
+    }
+    els.abNote.textContent = note;
+  }
+
+  function clearA() {
+    recipeA = null;
+    side = 'B';
+    blindNames = null;
+    picked = null;
+    els.blind.checked = false;
+    loudness = { key: '', a: 1, b: 1 };
+  }
+
+  // Loudness of both sides, rendered offline on the same loop. Runs again
+  // (shortly after the last change) when either recipe's sound changes.
+  let measureTimer = null;
+  let measuring = null;
+  function measureLater() {
+    if (!recipeA || !ctx) return;
+    const key = soundKey(recipeA) + soundKey(getRecipe()) + els.cab.value;
+    if (key === loudness.key) return;
+    clearTimeout(measureTimer);
+    measureTimer = setTimeout(() => measure(key), 500);
+  }
+  async function loudnessOf(recipe) {
+    const OfflineCtx = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+    const sr = 24000;
+    const loopId = loopsFor(instrument).some((l) => l.id === els.source.value) ? els.source.value : loopsFor(instrument)[0].id;
+    const samples = renderLoop(loopId, sr, bpm());
+    const seconds = Math.min(samples.length / sr, 6);
+    const off = new OfflineCtx(2, Math.round(seconds * sr), sr);
+    const offEngine = createEngine(off, { worklet: await loadWorklet(off) });
+    const v = els.cab.value;
+    offEngine.setCabinet(v === 'none' ? 'none' : v === 'file' && ownIr ? ownIr.buffer : null);
+    await new Promise((r) => setTimeout(r, 0));
+    const chain = planned(recipe);
+    offEngine.setChain(chain, chainShape(chain));
+    await new Promise((r) => setTimeout(r, 10));
+    offEngine.setLevel(levelOf(recipe));
+    const buffer = off.createBuffer(1, samples.length, sr);
+    buffer.copyToChannel(samples, 0);
+    offEngine.play(buffer);
+    const out = await off.startRendering();
+    // Skip the first 0.3 s, while gains settle.
+    const skip = Math.round(0.3 * sr);
+    return rms([...Array(out.numberOfChannels)].map((_, c) => out.getChannelData(c).subarray(skip)));
+  }
+  async function measure(key) {
+    if (measuring) { await measuring; if (key === loudness.key) return; }
+    const a = recipeA;
+    const b = getRecipe();
+    if (!a || !b) return;
+    measuring = (async () => {
+      try {
+        const [ra, rb] = [await loudnessOf(a), await loudnessOf(b)];
+        if (a !== recipeA) return;
+        loudness = { key, ...matchGains(ra, rb) };
+      } catch {
+        loudness = { key, a: 1, b: 1 }; // no offline audio: play as is
+      }
+    })();
+    await measuring;
+    measuring = null;
+    refresh();
+  }
+
+  els.setA.addEventListener('click', async () => {
+    const recipe = getRecipe();
+    if (!recipe?.slots.length) return;
+    recipeA = structuredClone(recipe);
+    side = 'B';
+    picked = null;
+    loudness = { key: '', a: 1, b: 1 };
+    if (els.blind.checked) blindNames = blindOrder(Math.random());
+    await ensureEngine();
+    refresh();
+    say('A is kept. Now roll or edit a recipe (B), and press Hearing B / Hearing A to switch.');
+  });
+  // In blind mode the button flips 1 <-> 2, which are A and B in a hidden order.
+  els.ab.addEventListener('click', () => {
+    if (!recipeA) return;
+    side = side === 'A' ? 'B' : 'A';
+    refresh();
+    if (!playing) start();
+  });
+  els.blind.addEventListener('change', () => {
+    blindNames = els.blind.checked ? blindOrder(Math.random()) : null;
+    picked = null;
+    refresh();
+  });
+  els.pick.addEventListener('click', () => {
+    picked = side;
+    refresh();
+  });
+  els.openA.addEventListener('click', () => {
+    if (!recipeA) return;
+    const a = recipeA;
+    clearA();
+    openRecipe(structuredClone(a));
+  });
 
   els.volume.value = load(VOLUME_KEY, '70');
   els.volume.addEventListener('input', () => {

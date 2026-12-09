@@ -60,6 +60,7 @@ js/preview-worklet.js "Listen": ajaa preview-dsp.js:n AudioWorkletissa; ilman wo
 js/preview-tonestack.js "Listen": putkivahvistimien passiivinen sävypiiri (Yeh & Smith) IIR-suotimena; mikä Zoomin vahvistin saa minkä piirin on arvaus nimestä (puhdas, testattava)
 js/preview-cabinet.js "Listen": kaiutinkaapit laskettuina impulssivasteina (ei tallenteita eikä lisenssejä); käyrät ja vahvistin→kaappi arvauksia (puhdas, testattava)
 js/drum-synth.js    "Listen": selaimessa tehdyt rummut (oskillaattorit + kohina, ei näytteitä), groovet askelruudukkoina, pedaalin rytmikuvio → groove, count-in (#109) (puhdas, testattava)
+js/ab-compare.js    "Listen": A/B-vertailu, äänenvoimakkuuden tasaus (offline-renderöinti), sokkotila (#113) (puhdas, testattava)
 js/preview-ui.js    "Listen"-palkki reseptikortissa; nupit päivittävät äänen soiton aikana
 js/calibration.js   kalibrointi: mittaussuunnitelma (mikä testi millekin nupille), tulostiedosto (bassfxgen.calibration), lookupMeasurement (puhdas, testattava)
 js/calibration-dsp.js kalibroinnin testisignaalit ja mittaukset (sweep, taso, särö, kaiku/RT60, modulaatio, kompressio, pitch) (puhdas, testattava)
