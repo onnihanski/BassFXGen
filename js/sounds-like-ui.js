@@ -13,6 +13,7 @@ export function initSoundsLike({ getPedal, getEffectsById, getPresets, groups, o
   const els = {
     section: $('sounds-like'),
     select: $('sl-select'),
+    name: $('sl-name'),
     inspired: $('sl-inspired'),
     match: $('sl-match'),
     chain: $('sl-chain'),
@@ -44,6 +45,9 @@ export function initSoundsLike({ getPedal, getEffectsById, getPresets, groups, o
     const preset = current();
     if (!preset) return;
     const byId = getEffectsById();
+    // The menu cuts long names on phones, so the card names the preset in full.
+    els.name.textContent = preset.name;
+    els.select.title = els.select.selectedOptions[0]?.textContent ?? '';
     els.inspired.textContent = `Inspired by ${preset.inspiredBy}`;
     els.match.textContent = MATCH_LABELS[preset.match];
     els.match.dataset.match = preset.match;
