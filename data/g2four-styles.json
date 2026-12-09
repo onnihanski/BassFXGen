@@ -2,12 +2,15 @@
   "notes": [
     "Mode A templates for the G2 Four, same format as styles.json. Effect ids and param names come from g2four-effects.json.",
     "All values are musical guesses (starting points), not from Zoom's PDF. Templates use only built-in effects, never add-ons.",
-    "Gain-type knobs are capped at 25 when generating (js/generator.js GAIN_CAP)."
+    "Gain-type knobs are capped at 25 when generating (js/generator.js GAIN_CAP).",
+    "\"tempo\" [min, max] BPM and \"rhythm\" (pedal drum pattern names from the Operation Manual's Rhythm patterns list) are practice hints: musical guesses, picked per recipe by js/practice-tempo.js."
   ],
   "genres": [
     {
       "id": "clean",
       "label": "Clean",
+      "tempo": [80, 110],
+      "rhythm": ["8BEATS2", "POP"],
       "slots": [
         {
           "chance": 0.6,
@@ -38,6 +41,8 @@
     {
       "id": "blues",
       "label": "Blues",
+      "tempo": [70, 110],
+      "rhythm": ["SHUFFLE1", "BLUES1", "12/8 GRV"],
       "slots": [
         {
           "choices": [
@@ -60,6 +65,8 @@
     {
       "id": "rock",
       "label": "Rock",
+      "tempo": [110, 140],
+      "rhythm": ["ROCK1", "ROCK2", "ROCK3"],
       "slots": [
         {
           "chance": 0.3,
@@ -89,6 +96,8 @@
     {
       "id": "metal",
       "label": "Metal",
+      "tempo": [120, 180],
+      "rhythm": ["HEAVYMTL", "MTLCORE"],
       "slots": [
         {
           "choices": [
@@ -110,6 +119,8 @@
     {
       "id": "punk",
       "label": "Punk",
+      "tempo": [160, 200],
+      "rhythm": ["PUNK", "FASTPUNK"],
       "slots": [
         {
           "choices": [
@@ -127,6 +138,8 @@
     {
       "id": "funk",
       "label": "Funk",
+      "tempo": [96, 112],
+      "rhythm": ["FUNK1", "FUNK2", "FUNKROCK"],
       "slots": [
         {
           "choices": [
@@ -155,6 +168,8 @@
     {
       "id": "ambient",
       "label": "Ambient",
+      "tempo": [60, 80],
+      "rhythm": ["8BEATS1", "GUIDE"],
       "slots": [
         {
           "chance": 0.5,

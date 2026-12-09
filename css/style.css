@@ -815,6 +815,7 @@ button.small.danger { border-color: var(--danger); color: var(--danger); font-we
 .patch-fields textarea { line-height: 1.4; }
 .credit { flex-basis: 100%; margin: 0; font-size: 0.9rem; color: var(--muted); font-style: italic; }
 .credit[hidden] { display: none; }
+.practice-hint { font-style: normal; font-variant-numeric: tabular-nums; }
 
 /* Setlists: all favourites in one link (#75). */
 .setlist-share { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 16px; }

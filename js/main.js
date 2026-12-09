@@ -28,6 +28,7 @@ import { initMatch } from './match-ui.js';
 import { saveRecipeImage } from './image-export.js';
 import { initTabs } from './tabs.js';
 import { initPreview } from './preview-ui.js';
+import { practiceHint, practiceLine } from './practice-tempo.js';
 
 const PEDAL_KEY = 'b2four.includePedal';
 const SELECTED_PEDAL_KEY = 'bassfxgen.pedal';
@@ -72,6 +73,7 @@ const els = {
   addonList: document.getElementById('addon-list'),
   addonAll: document.getElementById('addon-all'),
   recipeSeed: document.getElementById('recipe-seed'),
+  practiceHint: document.getElementById('practice-hint'),
   copy: document.getElementById('copy'),
   copyLink: document.getElementById('copy-link'),
   submitGallery: document.getElementById('submit-gallery'),
@@ -393,6 +395,18 @@ function renderRecipeMeta(recipe) {
   const lockedCount = recipe.slots.filter((s) => s.locked).length;
   const parts = [recipe.style?.label, recipeOrigin(recipe), lockedCount ? `${lockedCount} locked` : '', recipe.biased ? 'leaned to ratings' : ''];
   els.recipeSeed.textContent = parts.filter(Boolean).join(', ');
+  renderPractice(recipe);
+}
+
+// "On the pedal: tempo 104 BPM · rhythm FUNK1" for style recipes (practice hint).
+function currentPracticeLine(recipe = currentRecipe) {
+  return recipe?.slots.length ? practiceLine(practiceHint(styles, recipe)) : '';
+}
+
+function renderPractice(recipe) {
+  const line = currentPracticeLine(recipe);
+  els.practiceHint.textContent = line ? `On the pedal: ${line}` : '';
+  els.practiceHint.hidden = !line;
 }
 
 function lockedSlots() {
@@ -868,7 +882,7 @@ async function copyText(text, done, statusEl = els.status) {
 async function copyRecipe() {
   if (!currentRecipe?.slots.length) return;
   writeLink();
-  await copyText(shareText(sharedRecipe(), effectsById, pedal, shareUrl()),
+  await copyText(shareText(sharedRecipe(), effectsById, pedal, shareUrl(), currentPracticeLine()),
     'Recipe copied to the clipboard, with its share link.');
 }
 
