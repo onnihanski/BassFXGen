@@ -263,6 +263,7 @@ export function recipeToText(recipe, effectsById, pedal = DEFAULT_PEDAL) {
   const biasNote = recipe.biased ? ', leaned to ratings' : '';
   const origin = recipe.edited ? 'edited'
     : recipe.matched ? `matched from ${recipe.matched}`
+    : recipe.preset ? 'sounds-like preset'
     : recipe.seed === null ? 'read from the pedal' : `seed ${recipe.seed}`;
   const lines = [`${pedal.name} recipe${styleNote} (${origin}${lockNote}${biasNote})`];
   const patch = [recipe.patchName ? `Patch name: ${recipe.patchName}` : '', recipe.level !== undefined ? `Level: ${recipe.level}` : ''];

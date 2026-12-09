@@ -978,6 +978,21 @@ body.app {
 .daily-actions button { flex: 1 1 auto; }
 .daily .status { margin: 0; min-height: 0; }
 
+/* "Sounds like" presets (js/sounds-like-ui.js); the card reuses the daily styles. */
+.sounds-like { display: flex; flex-direction: column; gap: 10px; margin: 0 0 20px; font-size: 0.9rem; }
+.sounds-like h2 { margin: 0; }
+.sounds-like .note { margin: 0; color: var(--muted); line-height: 1.45; }
+.sl-pick { display: flex; flex-direction: column; gap: 4px; color: var(--muted); font-size: 0.82rem; }
+.sl-pick select { width: 100%; }
+.sl-match {
+  display: inline-block; margin-left: 4px; padding: 0 7px; border: 1px solid currentColor; border-radius: 999px;
+  font-size: 0.74rem; line-height: 1.5; white-space: nowrap; color: var(--muted);
+}
+.sl-match[data-match="model"] { color: var(--accent); }
+.sl-note { margin: 8px 0 0; line-height: 1.45; }
+.sounds-like .status { margin: 0; min-height: 0; }
+.sounds-like .fine-print { margin: 0; color: var(--muted); font-size: 0.74rem; line-height: 1.4; }
+
 .app .recipe-head { margin-bottom: 14px; }
 .app .recipe-head h2 { font-size: 1.25rem; }
 .app .rate button, .app #copy, .app #copy-link, .app #save-image { min-height: 40px; padding: 6px 14px; border-radius: 10px; background: transparent; }
@@ -1000,6 +1015,7 @@ body.app {
   .col > [data-piece="recipe"] { order: 5; }
   .col > [data-piece="library"] { order: 6; }
   .col > [data-piece="daily"] { order: 6; }
+  .col > [data-piece="soundslike"] { order: 6; }
   .col > [data-piece="match"] { order: 7; }
   .col > [data-piece="favourites"] { order: 8; }
   .col > [data-piece="midi"] { order: 9; }

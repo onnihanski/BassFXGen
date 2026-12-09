@@ -1,0 +1,697 @@
+{
+  "notes": [
+    "'Sounds like' presets (js/sounds-like.js): recipes that get close to well-known pedals and amps with this pedal's own effects.",
+    "Hand-set, so they are not limited by the gain cap of generated recipes (GAIN_CAP). Describe mode still caps them.",
+    "Which pedal an effect models comes from Zoom's Effects List PDFs in docs/ ('This models...'). The settings are our musical guess.",
+    "match: 'model' = Zoom says the effect models that pedal or amp; 'close' = same kind of circuit or the same controls; 'rough' = a starting point.",
+    "name is a plain description, never the product's name. inspiredBy names the original, only to describe the sound (trademarks of their owners).",
+    "aliases: what Describe mode recognises (lowercase). A preset alias wins over the same phrase in tone-words.json on this pedal.",
+    "slots: in the default chain order, built-in effects only (no add-ons, no PEDAL effects), every knob set. note + inspiredBy fit the 200-character patch notes.",
+    "patchName: at most 14 characters, as on the pedal's display."
+  ],
+  "groups": ["Compressors", "Filters, synths and octaves", "Overdrive and boost", "Distortion and fuzz", "Preamps and DI", "Amps", "Modulation", "Delay and reverb"],
+  "pedals": {
+    "b2four": [
+      {
+        "id": "orange-squash", "name": "Orange squash compressor", "inspiredBy": "MXR Dyna Comp",
+        "group": "Compressors", "match": "model", "patchName": "Squash Comp",
+        "aliases": ["dyna comp", "dynacomp", "mxr dyna comp", "mxr comp"],
+        "note": "Zoom's own model. Fast attack for the even, squashed pluck; raise SENSE for more sustain.",
+        "slots": [{ "effect": "dynamic-compressor", "values": { "SENSE": 6, "ATTACK": "FAST", "TONE": 55, "VOL": 70 } }]
+      },
+      {
+        "id": "studio-optical", "name": "Studio optical compressor", "inspiredBy": "Demeter COMP-1 Compulator",
+        "group": "Compressors", "match": "model", "patchName": "Opto Comp",
+        "aliases": ["compulator", "demeter", "demeter comp", "comp 1"],
+        "note": "Zoom's own model. Smooth, transparent levelling; LO and HI are extra tone knobs the original doesn't have.",
+        "slots": [{ "effect": "black-optical-compressor", "values": { "COMP": 45, "LO": 50, "HI": 50, "VOL": 70 } }]
+      },
+      {
+        "id": "multiband-comp", "name": "Multiband bass compressor", "inspiredBy": "EBS MultiComp (multiband mode)",
+        "group": "Compressors", "match": "model", "patchName": "MultiBand",
+        "aliases": ["multicomp", "multi comp", "ebs multicomp"],
+        "note": "Zoom's own model of the MB mode. Lows and highs are squeezed separately, so the low end stays steady while slaps still pop.",
+        "slots": [{ "effect": "multiband-compressor", "values": { "COMP": 45, "LOTHR": 50, "HITHR": 45, "VOL": 70 } }]
+      },
+      {
+        "id": "fet-limiter", "name": "Fast FET studio limiter", "inspiredBy": "UREI 1176LN",
+        "group": "Compressors", "match": "model", "patchName": "FET Limit",
+        "aliases": ["1176", "urei", "fet compressor", "fet limiter"],
+        "note": "Zoom's own model. More INPUT = more compression; set OUTPUT so the level matches bypass. Try 20:1 for the all-buttons smash.",
+        "slots": [{ "effect": "1176-limiter", "values": { "INPUT": 32, "RATIO": "4:1", "RELEASE": 40, "OUTPUT": 42 } }]
+      },
+      {
+        "id": "mxr-envelope", "name": "Funky bass envelope filter", "inspiredBy": "MXR Bass Envelope Filter",
+        "group": "Filters, synths and octaves", "match": "model", "patchName": "Env Filter",
+        "aliases": ["mxr envelope", "mxr envelope filter", "m82"],
+        "note": "Zoom's own model. Dig in to open the filter; THRSHLD sets how hard you have to play.",
+        "slots": [{ "effect": "envelope-filter", "values": { "THRSHLD": 40, "ATTACK": 60, "MODE": "UP", "VOL": 70 } }]
+      },
+      {
+        "id": "lowpass-quack", "name": "Low-pass envelope quack", "inspiredBy": "Electro-Harmonix Q-Tron (LP mode)",
+        "group": "Filters, synths and octaves", "match": "model", "patchName": "LP Quack",
+        "aliases": ["q tron", "qtron", "q tron plus"],
+        "note": "Zoom says this is like a Q-Tron in LP mode. Some DRY keeps the low end under the quack.",
+        "slots": [{ "effect": "z-tron-filter", "values": { "SENSE": 6, "RESO": 6, "DRY": 20, "VOL": 70 } }]
+      },
+      {
+        "id": "seventies-envelope", "name": "70s funk envelope filter", "inspiredBy": "Musitronics Mu-Tron III",
+        "group": "Filters, synths and octaves", "match": "close", "patchName": "70s Envelope",
+        "aliases": ["mutron", "mu tron", "mutron iii", "mu tron iii", "mu tron 3"],
+        "note": "Close: the same low-pass up-sweep idea from the same designer's later pedal, set wetter and more resonant.",
+        "slots": [{ "effect": "z-tron-filter", "values": { "SENSE": 7, "RESO": 8, "DRY": 0, "VOL": 70 } }]
+      },
+      {
+        "id": "analog-sub-octave", "name": "Analog sub-octave", "inspiredBy": "BOSS OC-2 Octave",
+        "group": "Filters, synths and octaves", "match": "close", "patchName": "Sub Octave",
+        "aliases": ["oc2", "oc 2", "boss octave", "boss oc 2"],
+        "note": "Close: OCT1, OCT2 and DRY work like the OC-2's three level knobs. Add OCT2 for two octaves down. Play single notes.",
+        "slots": [{ "effect": "bass-analog-octaver", "values": { "OCT1": 70, "OCT2": 0, "MOD": 0, "DRY": 70 } }]
+      },
+      {
+        "id": "clean-octave", "name": "Clean octave down", "inspiredBy": "MXR Bass Octave Deluxe",
+        "group": "Filters, synths and octaves", "match": "rough", "patchName": "Octave Down",
+        "aliases": ["octave deluxe", "bass octave deluxe", "m288"],
+        "note": "Rough: a clean octave below with its own low and high knobs, standing in for the GROWL and GIRTH switches.",
+        "slots": [{ "effect": "bass-octaver", "values": { "OCT": 60, "LO": 6, "HI": 5, "DRY": 70 } }]
+      },
+      {
+        "id": "envelope-synth", "name": "Envelope bass synth", "inspiredBy": "Electro-Harmonix Bass Micro Synth",
+        "group": "Filters, synths and octaves", "match": "rough", "patchName": "Micro Synth",
+        "aliases": ["micro synth", "microsynth", "bass micro synth"],
+        "note": "Rough: Zoom's own synth with a sweeping filter and an octave below; set the start and stop of the sweep with RANGE.",
+        "slots": [{ "effect": "bass-synthesizer", "values": { "MODE": "UP", "SENSE": 60, "ATTACK": 20, "RANGE": 60, "RESO": 55, "OCT": 50, "BALANCE": 70, "VOL": 70 } }]
+      },
+      {
+        "id": "seven-band-eq", "name": "Seven-band bass EQ", "inspiredBy": "BOSS GEB-7 Bass Equalizer",
+        "group": "Filters, synths and octaves", "match": "close", "patchName": "7 Band EQ",
+        "aliases": ["geb 7", "geb7", "boss eq", "boss graphic eq"],
+        "note": "Close: the very same seven bands, 50 Hz to 10 kHz. Set as the classic slap smile: lows and highs up, low mids down.",
+        "slots": [{ "effect": "bass-graphic-eq", "values": { "50Hz": 4, "120Hz": 2, "400Hz": -3, "500Hz": -4, "800Hz": -2, "4.5kHz": 3, "10kHz": 2, "VOL": 70 } }]
+      },
+      {
+        "id": "green-mid-hump", "name": "Green mid-hump overdrive", "inspiredBy": "Ibanez TS808 Tube Screamer",
+        "group": "Overdrive and boost", "match": "model", "patchName": "Green OD",
+        "aliases": ["tube screamer", "tubescreamer", "ts808", "ts 808", "ts9", "screamer"],
+        "note": "Zoom's own model. BALANCE blends clean bass back in, which the guitar original lacks; keep it near half to hold the low end.",
+        "slots": [{ "effect": "bass-ts-drive", "values": { "GAIN": 30, "TONE": 50, "BALANCE": 55, "VOL": 65 } }]
+      },
+      {
+        "id": "yellow-bass-od", "name": "Yellow bass overdrive", "inspiredBy": "BOSS ODB-3 Bass OverDrive",
+        "group": "Overdrive and boost", "match": "model", "patchName": "Yellow OD",
+        "aliases": ["odb 3", "odb3", "boss bass overdrive"],
+        "note": "Zoom's own model. Bright, buzzy grind with the clean blend built in, as on the original.",
+        "slots": [{ "effect": "bass-over-drive", "values": { "GAIN": 45, "TONE": 55, "BALANCE": 60, "VOL": 65 } }]
+      },
+      {
+        "id": "blue-boutique-od", "name": "Blue boutique bass overdrive", "inspiredBy": "Mad Professor Blueberry Bass Overdrive",
+        "group": "Overdrive and boost", "match": "model", "patchName": "Blue OD",
+        "aliases": ["blueberry", "mad professor"],
+        "note": "Zoom's own model. Warm, amp-like breakup; BLEND keeps the fundamental.",
+        "slots": [{ "effect": "blueberry-drive", "values": { "GAIN": 35, "TONE": 55, "BLEND": 60, "VOL": 65 } }]
+      },
+      {
+        "id": "echo-preamp-boost", "name": "Always-on echo preamp boost", "inspiredBy": "the Maestro Echoplex preamp (as in EP-style boosters)",
+        "group": "Overdrive and boost", "match": "model", "patchName": "EP Boost",
+        "aliases": ["ep booster", "echoplex preamp", "ep boost"],
+        "note": "Zoom's own model of the preamp. Low gain fattens and adds a little sparkle without sounding driven.",
+        "slots": [{ "effect": "ep-drive", "values": { "GAIN": 20, "BASS": 1, "TREBLE": 2, "VOL": 75 } }]
+      },
+      {
+        "id": "modern-grind", "name": "Modern bass grind", "inspiredBy": "Darkglass Microtubes B3K",
+        "group": "Distortion and fuzz", "match": "model", "patchName": "Modern Grind",
+        "aliases": ["b3k", "microtubes b3k", "darkglass b3k"],
+        "note": "Zoom's own model. Gritty, compressed distortion blended with clean lows; ATTACK BOOST adds more click.",
+        "slots": [{ "effect": "dark-overdrive", "values": { "GAIN": 40, "ATTACK": "FLAT", "BLEND": 55, "VOL": 65 } }]
+      },
+      {
+        "id": "filter-knob-dist", "name": "Filter-knob distortion", "inspiredBy": "ProCo RAT",
+        "group": "Distortion and fuzz", "match": "model", "patchName": "Rodent Dist",
+        "aliases": ["rat", "pro co rat", "proco rat", "rat distortion"],
+        "note": "Zoom's own model. DRY puts back the low end a guitar RAT loses on bass; FILTER shapes the top.",
+        "slots": [{ "effect": "squeak-distortion", "values": { "GAIN": 45, "FILTER": 35, "VOL": 60, "DRY": 35 } }]
+      },
+      {
+        "id": "voodoo-bass-dist", "name": "Thick blended bass distortion", "inspiredBy": "Roger Mayer Voodoo-Bass",
+        "group": "Distortion and fuzz", "match": "model", "patchName": "Thick Dist",
+        "aliases": ["voodoo bass", "roger mayer"],
+        "note": "Zoom's own model. Dense, warm distortion; BLEND around half keeps it tight.",
+        "slots": [{ "effect": "voodoo-b-distortion", "values": { "GAIN": 40, "TONE": 55, "BLEND": 50, "VOL": 65 } }]
+      },
+      {
+        "id": "triangle-fuzz", "name": "Big triangle fuzz", "inspiredBy": "Electro-Harmonix Big Muff Pi",
+        "group": "Distortion and fuzz", "match": "model", "patchName": "Big Fuzz",
+        "aliases": ["big muff", "muff", "big muff pi", "bass big muff"],
+        "note": "Zoom's own model of the guitar Muff plus a balance knob. BALANCE near 70 acts like the bass version's dry blend.",
+        "slots": [{ "effect": "new-york-muff-fuzz", "values": { "SUSTAIN": 60, "TONE": 40, "BALANCE": 70, "VOL": 65 } }]
+      },
+      {
+        "id": "round-fuzz", "name": "Round vintage fuzz", "inspiredBy": "Dallas Arbiter Fuzz Face",
+        "group": "Distortion and fuzz", "match": "model", "patchName": "Round Fuzz",
+        "aliases": ["fuzz face", "fuzzface"],
+        "note": "Zoom's own model, with a balance knob added. Cleans up when you play softer.",
+        "slots": [{ "effect": "bass-fuzz-smile", "values": { "GAIN": 55, "TONE": 45, "BALANCE": 65, "VOL": 65 } }]
+      },
+      {
+        "id": "octave-up-fuzz", "name": "Octave-up fuzz", "inspiredBy": "Roger Mayer Octavia",
+        "group": "Distortion and fuzz", "match": "close", "patchName": "Oct Up Fuzz",
+        "aliases": ["octavia"],
+        "note": "Close: Zoom names no pedal, but a fuzz with an octave above is the Octavia idea. Play above the 12th fret.",
+        "slots": [{ "effect": "bass-octave-fuzz", "values": { "BOOST": 50, "TONE": 50, "FUZZ": 55, "DRY": 40 } }]
+      },
+      {
+        "id": "long-sustain-metal", "name": "Long-sustain metal distortion", "inspiredBy": "BOSS Metal Zone",
+        "group": "Distortion and fuzz", "match": "model", "patchName": "Metal Dist",
+        "aliases": ["metal zone", "mt 2", "mt2"],
+        "note": "Zoom's own model, with a balance knob for the low end. Scooped and saturated.",
+        "slots": [{ "effect": "bass-metal-drive", "values": { "GAIN": 45, "TONE": 50, "BALANCE": 50, "VOL": 60 } }]
+      },
+      {
+        "id": "tube-in-a-box", "name": "Tube-amp-in-a-box DI", "inspiredBy": "Tech 21 SansAmp Bass Driver DI",
+        "group": "Preamps and DI", "match": "model", "patchName": "Tube Box DI",
+        "aliases": ["sansamp", "sans amp", "bass driver", "bddi", "bass driver di"],
+        "note": "Zoom's own model. The studio DI sound: BLEND sets how much grit, PRESENC the top-end bark.",
+        "slots": [{ "effect": "bass-driver-preamp", "values": { "BASS": 55, "TREBLE": 55, "PRESENC": 50, "BLEND": 70, "GAIN": 35, "VOL": 65, "MID-FREQ": "500 Hz", "MID": 50 } }]
+      },
+      {
+        "id": "two-channel-di", "name": "Clean and dirty bass DI", "inspiredBy": "MXR M80 Bass D.I.+",
+        "group": "Preamps and DI", "match": "model", "patchName": "Dual DI",
+        "aliases": ["m80", "m 80", "mxr bass di", "bass di plus"],
+        "note": "Zoom's own model, set to its distortion channel with COLOR on (more lows and highs). Switch CHANNEL to CLEAN for the DI side.",
+        "slots": [{ "effect": "di-plus-preamp", "values": { "BASS": 55, "MID": 45, "TREBLE": 55, "COLOR": "ON", "CHANNEL": "DIST", "BLEND": 50, "GAIN": 40, "VOL": 65 } }]
+      },
+      {
+        "id": "modern-preamp", "name": "Modern bass preamp", "inspiredBy": "Darkglass Microtubes B7K",
+        "group": "Preamps and DI", "match": "model", "patchName": "Modern Pre",
+        "aliases": ["b7k", "microtubes", "darkglass", "darkglass b7k", "microtubes b7k"],
+        "note": "Zoom's own model. Four-band EQ with blended grit; HI-MID is the knob that makes it cut.",
+        "slots": [{ "effect": "dark-preamp", "values": { "BASS": 55, "LO-MID": 45, "HI-MID": 60, "TREBLE": 55, "BLEND": 60, "GAIN": 35, "VOL": 65, "BOOST": "OFF" } }]
+      },
+      {
+        "id": "alpha-grind", "name": "Heavy dual-boost grind", "inspiredBy": "Darkglass Alpha Omega",
+        "group": "Preamps and DI", "match": "rough", "patchName": "Heavy Grind",
+        "aliases": ["alpha omega", "darkglass alpha omega"],
+        "note": "Rough: Zoom doesn't model it. The B7K-style preamp pushed harder, with both boosts on, gets near its aggressive grind.",
+        "slots": [{ "effect": "dark-preamp", "values": { "BASS": 60, "LO-MID": 40, "HI-MID": 65, "TREBLE": 55, "BLEND": 55, "GAIN": 55, "VOL": 60, "BOOST": "LO+HI" } }]
+      },
+      {
+        "id": "console-preamp", "name": "British console mic preamp", "inspiredBy": "the Neve 1073 (Zoom: a vintage transformer mic preamp)",
+        "group": "Preamps and DI", "match": "model", "patchName": "Console Pre",
+        "aliases": ["neve", "1073", "neve 1073"],
+        "note": "Zoom's own model. Thick transformer warmth; a little 220 Hz and 700 Hz is the classic recorded-bass move.",
+        "slots": [{ "effect": "1073-preamp", "values": { "GAIN": 35, "BASS-F": "220 Hz", "BASS": 10, "MID-F": "700 Hz", "MID": 10, "TRBL-F": "10 kHz", "TREBLE": 5, "VOL": 70 } }]
+      },
+      {
+        "id": "class-a-di", "name": "Class-A studio DI", "inspiredBy": "Avalon U5",
+        "group": "Preamps and DI", "match": "model", "patchName": "Studio DI",
+        "aliases": ["avalon", "avalon u5", "u5"],
+        "note": "Zoom's own model. Clean, big and hi-fi; TONE picks one of the original's tone presets.",
+        "slots": [{ "effect": "di-5-preamp", "values": { "GAIN": 30, "TONE": 3, "HICUT": "OFF", "VOL": 70 } }]
+      },
+      {
+        "id": "boutique-boost-pre", "name": "Boutique boost preamp", "inspiredBy": "Xotic Bass BB Preamp",
+        "group": "Preamps and DI", "match": "model", "patchName": "Boost Pre",
+        "aliases": ["bass bb", "xotic", "bb preamp", "xotic bb"],
+        "note": "Zoom's own model. From fat clean boost to warm drive; the EQ is +/- around flat.",
+        "slots": [{ "effect": "bbb-preamp", "values": { "GAIN": 35, "BASS": 2, "TREBLE": 1, "VOL": 65 } }]
+      },
+      {
+        "id": "flip-top", "name": "60s flip-top studio amp", "inspiredBy": "Ampeg B-15N Portaflex",
+        "group": "Amps", "match": "model", "patchName": "Flip Top",
+        "aliases": ["b 15", "b15", "portaflex", "flip top", "fliptop", "b 15n"],
+        "note": "Zoom's own model. The round, woody Motown-era sound; best with fingers or flatwounds.",
+        "slots": [{ "effect": "fliptop", "values": { "BRIGHT": "OFF", "TREBLE": -2, "MID": 3, "BASS": 5, "GAIN": 25, "ULTRA": "OFF", "VOL": 70, "BLEND": 100 } }]
+      },
+      {
+        "id": "rock-stack", "name": "8x10 rock stack", "inspiredBy": "Ampeg SVT",
+        "group": "Amps", "match": "model", "patchName": "Rock Stack",
+        "aliases": ["svt", "ampeg", "ampeg svt"],
+        "note": "Zoom's own model. Mids at 500 Hz and a little GAIN for the classic rock growl.",
+        "slots": [{ "effect": "ampg-svt", "values": { "BASS": 4, "MID-FREQ": "500 Hz", "MID": 3, "TREBLE": 2, "GAIN": 35, "ULTRA": "OFF", "VOL": 70, "BLEND": 100 } }]
+      },
+      {
+        "id": "hybrid-tube-head", "name": "Hybrid tube head", "inspiredBy": "Aguilar DB 750",
+        "group": "Amps", "match": "model", "patchName": "Hybrid Head",
+        "aliases": ["aguilar", "db750", "db 750"],
+        "note": "Zoom's own model. Warm, deep and polished; DEEP adds low end.",
+        "slots": [{ "effect": "ag-750", "values": { "BASS": 55, "MID": 50, "TREBLE": 55, "GAIN": 20, "BRIGHT": "OFF", "DEEP": "ON", "VOL": 70, "BLEND": 100 } }]
+      },
+      {
+        "id": "hifi-rack", "name": "Hi-fi 90s rack amp", "inspiredBy": "SWR SM-400",
+        "group": "Amps", "match": "model", "patchName": "Hi-Fi Rack",
+        "aliases": ["swr", "sm400", "sm 400", "swr sm 400"],
+        "note": "Zoom's own model. Clear and scooped at 800 Hz; ENHANCE gives the airy slap sound.",
+        "slots": [{ "effect": "smr400", "values": { "BASS": 3, "MID-FREQ": "800 Hz", "MID": -3, "TREBLE": 4, "GAIN": 15, "ENHANCE": 50, "VOL": 70, "BLEND": 100 } }]
+      },
+      {
+        "id": "swedish-head", "name": "Swedish hi-fi head", "inspiredBy": "EBS HD360",
+        "group": "Amps", "match": "model", "patchName": "Swede Head",
+        "aliases": ["ebs", "hd360", "hd 360", "ebs hd360"],
+        "note": "Zoom's own model. Clean and punchy; CHARA (character) adds the low and high lift.",
+        "slots": [{ "effect": "ebh360", "values": { "BASS": 2, "MID": 0, "TREBLE": 2, "BRIGHT": 40, "DRIVE": 15, "VOL": 70, "CHARA": "ON", "BLEND": 100 } }]
+      },
+      {
+        "id": "italian-combo", "name": "Italian lightweight combo", "inspiredBy": "Markbass Minimark 802",
+        "group": "Amps", "match": "model", "patchName": "Light Combo",
+        "aliases": ["markbass", "minimark"],
+        "note": "Zoom's own model. Modern and even; VINTAGE rounds the top, SHAPE scoops the mids.",
+        "slots": [{ "effect": "mini-mark-b", "values": { "GAIN": 20, "VINTAGE": 40, "SHAPE": 50, "VOL": 70, "BLEND": 100 } }]
+      },
+      {
+        "id": "british-graphic-head", "name": "British graphic-EQ head", "inspiredBy": "Trace Elliot AH400SMX",
+        "group": "Amps", "match": "model", "patchName": "UK Head",
+        "aliases": ["trace elliot", "trace elliott", "ah400"],
+        "note": "Zoom's own model. Hi-fi 80s and 90s sound; set STYLE for fingers, pick or slap.",
+        "slots": [{ "effect": "te400smx", "values": { "STYLE": "FINGER", "BASS": 3, "MID": -2, "TREBLE": 3, "GAIN": 20, "SHAPE": 1, "VOL": 70, "BLEND": 100 } }]
+      },
+      {
+        "id": "silverface-bass-head", "name": "70s bass head", "inspiredBy": "Fender Bassman 100",
+        "group": "Amps", "match": "model", "patchName": "70s Head",
+        "aliases": ["bassman", "fender bassman", "bassman 100"],
+        "note": "Zoom's own model. Clean, open and a bit mid-forward.",
+        "slots": [{ "effect": "b-man100", "values": { "BASS": 60, "MID-FREQ": "500 Hz", "MID": 55, "TREBLE": 55, "GAIN": 30, "DEEP": "OFF", "VOL": 70, "BLEND": 100 } }]
+      },
+      {
+        "id": "seventies-solid-state", "name": "70s solid-state stack", "inspiredBy": "Acoustic 370",
+        "group": "Amps", "match": "model", "patchName": "SS Stack",
+        "aliases": ["acoustic 370", "acoustic 360"],
+        "note": "Zoom's own model. Big, clanky and bright: the 70s rock and funk sound.",
+        "slots": [{ "effect": "ac-370", "values": { "BASS": 60, "MID-FREQ": "800 Hz", "MID": 55, "TREBLE": 60, "GAIN": 30, "BRIGHT": "ON", "VOL": 70, "BLEND": 100 } }]
+      },
+      {
+        "id": "grungy-chorus", "name": "Grungy analog chorus", "inspiredBy": "Electro-Harmonix Small Clone",
+        "group": "Modulation", "match": "model", "patchName": "Grunge Chrs",
+        "aliases": ["small clone", "smallclone"],
+        "note": "Zoom's own model. DEPTH 2 is the switch up, the deep 90s wobble; MIX at half like the original.",
+        "slots": [{ "effect": "clone-chorus", "values": { "DEPTH": 2, "RATE": 35, "TONE": 50, "MIX": 50 } }]
+      },
+      {
+        "id": "bright-chorus", "name": "Bright 80s chorus", "inspiredBy": "BOSS CH-1 Super Chorus",
+        "group": "Modulation", "match": "model", "patchName": "Bright Chrs",
+        "aliases": ["ch 1", "ch1", "super chorus", "boss chorus"],
+        "note": "Zoom's own model. Clear, shimmering chorus.",
+        "slots": [{ "effect": "chorus-one", "values": { "DEPTH": 45, "RATE": 30, "TONE": 55, "MIX": 40 } }]
+      },
+      {
+        "id": "tri-chorus", "name": "Three-voice chorus", "inspiredBy": "TC Electronic Corona Tri-Chorus",
+        "group": "Modulation", "match": "model", "patchName": "Tri Chorus",
+        "aliases": ["corona", "tc corona"],
+        "note": "Zoom's own model. Wide and lush.",
+        "slots": [{ "effect": "tri-chorus", "values": { "DEPTH": 50, "SPEED": 30, "TONE": 55, "MIX": 40 } }]
+      },
+      {
+        "id": "low-cut-bass-chorus", "name": "Bass chorus with low cut", "inspiredBy": "BOSS CEB-3 Bass Chorus",
+        "group": "Modulation", "match": "close", "patchName": "Bass Chorus",
+        "aliases": ["ceb 3", "ceb3", "boss bass chorus"],
+        "note": "Close: LOCUT keeps the lowest notes dry, like the CEB-3's LOW FILTER knob.",
+        "slots": [{ "effect": "bass-stereo-chorus", "values": { "DEPTH": 45, "RATE": 12, "LOCUT": "200 Hz", "MIX": 40 } }]
+      },
+      {
+        "id": "script-phaser", "name": "One-knob orange phaser", "inspiredBy": "MXR Phase 90",
+        "group": "Modulation", "match": "close", "patchName": "Orange Phase",
+        "aliases": ["phase 90", "phase90", "mxr phaser"],
+        "note": "Close: the original is a 4-stage phaser with one SPEED knob, so COLOR is 4 STG and RATE is that knob.",
+        "slots": [{ "effect": "phaser", "values": { "COLOR": "4 STG", "DEPTH": 70, "RATE": 12, "RESO": 30 } }]
+      },
+      {
+        "id": "swirly-phaser", "name": "Swirly analog phaser", "inspiredBy": "Electro-Harmonix Small Stone",
+        "group": "Modulation", "match": "close", "patchName": "Swirl Phase",
+        "aliases": ["small stone", "smallstone"],
+        "note": "Close: a bass phaser with the same two-way COLOR switch. On the G2 Four Zoom models the Small Stone itself.",
+        "slots": [{ "effect": "bass-phaser", "values": { "COLOR": 2, "DEPTH": 70, "RATE": 30, "RESO": 50 } }]
+      },
+      {
+        "id": "sixties-vibe", "name": "Throbbing 60s vibe", "inspiredBy": "Shin-ei Uni-Vibe",
+        "group": "Modulation", "match": "close", "patchName": "60s Vibe",
+        "aliases": ["univibe", "uni vibe"],
+        "note": "Close: Zoom names no pedal, but this is a vibe, with the original's chorus and vibrato modes.",
+        "slots": [{ "effect": "the-vibe", "values": { "SPEED": 15, "DEPTH": 70, "MODE": "CHORS", "VOL": 70 } }]
+      },
+      {
+        "id": "jet-flanger", "name": "Analog jet flanger", "inspiredBy": "MXR M-117R Flanger",
+        "group": "Modulation", "match": "close", "patchName": "Jet Flanger",
+        "aliases": ["m117", "m 117", "mxr flanger"],
+        "note": "Close: Zoom says the G2's version of this flanger is similar to an M-117R. LOCUT keeps the lows solid.",
+        "slots": [{ "effect": "bass-vintage-flanger", "values": { "DEPTH": 60, "RATE": 10, "RESO": 5, "LOCUT": "120 Hz" } }]
+      },
+      {
+        "id": "tape-machine", "name": "Tape echo machine", "inspiredBy": "Maestro Echoplex EP-3",
+        "group": "Delay and reverb", "match": "close", "patchName": "Tape Machine",
+        "aliases": ["echoplex", "ep 3", "ep3", "maestro echoplex"],
+        "note": "Close: Zoom's model of the Echoplex preamp, then a tape echo, as in the real machine.",
+        "slots": [
+          { "effect": "ep-drive", "values": { "GAIN": 15, "BASS": 0, "TREBLE": 2, "VOL": 75 } },
+          { "effect": "tape-echo", "values": { "TIME": 350, "MODE": "SHORT", "REPEAT": 30, "MIX": 25 } }
+        ]
+      },
+      {
+        "id": "modulated-analog-echo", "name": "Modulated analog echo", "inspiredBy": "Electro-Harmonix Memory Man",
+        "group": "Delay and reverb", "match": "close", "patchName": "Mod Echo",
+        "aliases": ["memory man", "memoryman"],
+        "note": "Close: a delay with chorus-like movement on the repeats, the Memory Man's trademark.",
+        "slots": [{ "effect": "modulation-delay", "values": { "TIME": 400, "MODE": "SHORT", "REPEAT": 40, "MIX": 30 } }]
+      },
+      {
+        "id": "dark-analog-delay", "name": "Dark analog delay", "inspiredBy": "MXR Carbon Copy and BOSS DM-2",
+        "group": "Delay and reverb", "match": "rough", "patchName": "Dark Delay",
+        "aliases": ["carbon copy", "dm 2", "dm2", "boss dm 2"],
+        "note": "Rough: warm repeats that get darker as they fade, like bucket-brigade delays.",
+        "slots": [{ "effect": "analog-delay", "values": { "TIME": 300, "MODE": "SHORT", "REPEAT": 35, "MIX": 30 } }]
+      },
+      {
+        "id": "clean-digital-delay", "name": "Clean digital delay", "inspiredBy": "BOSS DD-3",
+        "group": "Delay and reverb", "match": "rough", "patchName": "Clean Delay",
+        "aliases": ["dd 3", "dd3", "boss dd 3", "boss delay"],
+        "note": "Rough: clear repeats that stay bright.",
+        "slots": [{ "effect": "delay", "values": { "TIME": 320, "MODE": "SHORT", "REPEAT": 30, "MIX": 30 } }]
+      },
+      {
+        "id": "spring-box", "name": "Spring reverb box", "inspiredBy": "Electro-Harmonix Holy Grail (spring)",
+        "group": "Delay and reverb", "match": "rough", "patchName": "Spring Box",
+        "aliases": ["holy grail"],
+        "note": "Rough: a short, drippy spring.",
+        "slots": [{ "effect": "spring-reverb", "values": { "PRE DLY": 5, "DECAY": 10, "MIX": 25, "TAIL": "OFF" } }]
+      }
+    ],
+    "g2four": [
+      {
+        "id": "orange-squash", "name": "Orange squash compressor", "inspiredBy": "MXR Dyna Comp",
+        "group": "Compressors", "match": "model", "patchName": "Squash Comp",
+        "aliases": ["dyna comp", "dynacomp", "mxr dyna comp", "mxr comp"],
+        "note": "Zoom: in the style of the Dyna Comp. Clucky country and funk picking; raise SENSE for more sustain.",
+        "slots": [{ "effect": "compressor", "values": { "SENSE": 6, "ATTCK": "FAST", "TONE": 6, "VOL": 70 } }]
+      },
+      {
+        "id": "grey-compressor", "name": "Grey vintage compressor", "inspiredBy": "Ross Compressor",
+        "group": "Compressors", "match": "model", "patchName": "Grey Comp",
+        "aliases": ["ross", "ross compressor", "ross comp"],
+        "note": "Zoom's own model. Softer and warmer than the orange one; LO and HI are added tone knobs.",
+        "slots": [{ "effect": "gray-compressor", "values": { "SUSTN": 50, "LO": 50, "HI": 55, "VOL": 70 } }]
+      },
+      {
+        "id": "studio-optical", "name": "Studio optical compressor", "inspiredBy": "Demeter COMP-1 Compulator",
+        "group": "Compressors", "match": "model", "patchName": "Opto Comp",
+        "aliases": ["compulator", "demeter", "demeter comp", "comp 1"],
+        "note": "Zoom's own model. Smooth, transparent levelling.",
+        "slots": [{ "effect": "black-optical-compressor", "values": { "COMP": 45, "LO": 50, "HI": 50, "VOL": 70 } }]
+      },
+      {
+        "id": "fet-limiter", "name": "Fast FET studio limiter", "inspiredBy": "UREI 1176LN",
+        "group": "Compressors", "match": "model", "patchName": "FET Limit",
+        "aliases": ["1176", "urei", "fet compressor", "fet limiter"],
+        "note": "Zoom's own model. More INPUT = more compression; set OUTPUT so the level matches bypass.",
+        "slots": [{ "effect": "1176-limiter", "values": { "INPUT": 32, "RATIO": "4:1", "REL": 40, "OUTPUT": 42 } }]
+      },
+      {
+        "id": "sub-octave", "name": "Sub-octave for guitar", "inspiredBy": "BOSS OC-2 Octave",
+        "group": "Filters, synths and octaves", "match": "close", "patchName": "Sub Octave",
+        "aliases": ["oc2", "oc 2", "boss octave", "boss oc 2"],
+        "note": "Close: one and two octaves below with a dry level, like the OC-2's knobs. Single notes only.",
+        "slots": [{ "effect": "octaver", "values": { "OCT1": 65, "OCT2": 0, "TONE": 5, "DRY": 70 } }]
+      },
+      {
+        "id": "parked-whammy", "name": "Octave-up pitch, parked", "inspiredBy": "DigiTech Whammy (toe down, +1 octave)",
+        "group": "Filters, synths and octaves", "match": "rough", "patchName": "Octave Up",
+        "aliases": ["whammy", "digitech whammy"],
+        "note": "Rough: a Whammy left at full sweep. With an expression pedal use PEDAL MONO PITCH to sweep it.",
+        "slots": [{ "effect": "mono-pitch-shifter", "values": { "SHIFT": 12, "FINE": 0, "TONE": 5, "BAL": 50 } }]
+      },
+      {
+        "id": "green-mid-hump", "name": "Green mid-hump overdrive", "inspiredBy": "Ibanez TS808 Tube Screamer",
+        "group": "Overdrive and boost", "match": "model", "patchName": "Green OD",
+        "aliases": ["tube screamer", "tubescreamer", "ts808", "ts 808", "ts9", "screamer"],
+        "note": "Zoom's own model. Mid-hump drive; with low GAIN and high VOL it tightens a driven amp.",
+        "slots": [{ "effect": "ts-drive", "values": { "GAIN": 35, "BOOST": "OFF", "TONE": 55, "VOL": 65 } }]
+      },
+      {
+        "id": "gold-boutique-od", "name": "Gold boutique overdrive", "inspiredBy": "Klon Centaur (Zoom: a famous gold boutique overdrive)",
+        "group": "Overdrive and boost", "match": "model", "patchName": "Gold OD",
+        "aliases": ["klon", "centaur", "klon centaur"],
+        "note": "Zoom's own model. Transparent drive that keeps your amp's character.",
+        "slots": [{ "effect": "gold-drive", "values": { "GAIN": 30, "BASS": 50, "TREBLE": 55, "VOL": 70 } }]
+      },
+      {
+        "id": "dumble-in-a-box", "name": "Smooth amp-like overdrive", "inspiredBy": "Hermida Audio Zendrive",
+        "group": "Overdrive and boost", "match": "model", "patchName": "Smooth OD",
+        "aliases": ["zendrive", "zen drive", "hermida"],
+        "note": "Zoom's own model. Vocal, singing lead drive; VOICE sets the mid character.",
+        "slots": [{ "effect": "zen-o-drive", "values": { "GAIN": 45, "TONE": 50, "VOICE": 50, "VOL": 65 } }]
+      },
+      {
+        "id": "echo-preamp-boost", "name": "Always-on echo preamp boost", "inspiredBy": "the Maestro Echoplex preamp (as in EP-style boosters)",
+        "group": "Overdrive and boost", "match": "model", "patchName": "EP Boost",
+        "aliases": ["ep booster", "echoplex preamp", "ep boost"],
+        "note": "Zoom's own model of the preamp. Adds sparkle and a little push without sounding driven.",
+        "slots": [{ "effect": "ep-drive", "values": { "GAIN": 20, "BASS": 1, "TREBLE": 2, "VOL": 75 } }]
+      },
+      {
+        "id": "brown-sound", "name": "Hot-rodded rock crunch", "inspiredBy": "the late-70s hot-rodded British stack sound",
+        "group": "Overdrive and boost", "match": "close", "patchName": "Brown Crunch",
+        "aliases": ["brown sound", "brown"],
+        "note": "Close: Zoom made this drive for the famous 'brown sound'. Into a clean amp.",
+        "slots": [{ "effect": "red-crunch-drive", "values": { "GAIN": 55, "TONE": 55, "PRESENC": 50, "VOL": 60 } }]
+      },
+      {
+        "id": "orange-dist", "name": "Orange two-knob distortion", "inspiredBy": "MXR Distortion+",
+        "group": "Distortion and fuzz", "match": "model", "patchName": "Orange Dist",
+        "aliases": ["distortion plus", "distortion+", "mxr distortion", "mxr distortion plus"],
+        "note": "Zoom's own model. Raspy, simple distortion; COMP ORIGINAL is the stock circuit.",
+        "slots": [{ "effect": "plus-distortion", "values": { "GAIN": 55, "VOL": 60, "DRYMX": 0, "COMP": "ORIGINAL" } }]
+      },
+      {
+        "id": "orange-box-dist", "name": "Classic orange-box distortion", "inspiredBy": "BOSS DS-1 Distortion",
+        "group": "Distortion and fuzz", "match": "model", "patchName": "DS Dist",
+        "aliases": ["ds 1", "ds1", "boss ds 1", "boss distortion"],
+        "note": "Zoom's own model. Bright, cutting distortion; COMP MODIFY is a modded version.",
+        "slots": [{ "effect": "distortion-one", "values": { "GAIN": 50, "TONE": 50, "VOL": 60, "COMP": "ORIGINAL" } }]
+      },
+      {
+        "id": "filter-knob-dist", "name": "Filter-knob distortion", "inspiredBy": "ProCo RAT",
+        "group": "Distortion and fuzz", "match": "model", "patchName": "Rodent Dist",
+        "aliases": ["rat", "pro co rat", "proco rat", "rat distortion"],
+        "note": "Zoom's own model. Gritty and thick; FLTR is the RAT's filter knob.",
+        "slots": [{ "effect": "squeak-distortion", "values": { "GAIN": 55, "FLTR": 40, "VOL": 60, "DRYMX": 0 } }]
+      },
+      {
+        "id": "violet-riot", "name": "Hot-rodded high-gain drive", "inspiredBy": "Suhr Riot Reloaded",
+        "group": "Distortion and fuzz", "match": "model", "patchName": "Riot Drive",
+        "aliases": ["riot", "suhr riot", "riot reloaded"],
+        "note": "Zoom's own model. Amp-in-a-box high gain; VOICE picks the clipping flavour.",
+        "slots": [{ "effect": "violet-distortion", "values": { "GAIN": 50, "TONE": 55, "VOICE": 1, "VOL": 60 } }]
+      },
+      {
+        "id": "throttle-box", "name": "Mid-cut high-gain box", "inspiredBy": "Mesa Boogie Throttle Box (gain HI, boost on)",
+        "group": "Distortion and fuzz", "match": "model", "patchName": "Throttle",
+        "aliases": ["throttle box", "mesa throttle box"],
+        "note": "Zoom's own model. Tight metal distortion; MDCUT scoops the mids.",
+        "slots": [{ "effect": "hg-throttle-drive", "values": { "GAIN": 60, "TONE": 50, "MDCUT": 40, "VOL": 60 } }]
+      },
+      {
+        "id": "triangle-fuzz", "name": "Big triangle fuzz", "inspiredBy": "Electro-Harmonix Big Muff Pi",
+        "group": "Distortion and fuzz", "match": "model", "patchName": "Big Fuzz",
+        "aliases": ["big muff", "muff", "big muff pi"],
+        "note": "Zoom's own model with a balance knob added. Turn BAL down to blend in the dry guitar.",
+        "slots": [{ "effect": "new-york-muff-fuzz", "values": { "SUSTN": 65, "TONE": 50, "BAL": 85, "VOL": 65 } }]
+      },
+      {
+        "id": "sixties-fuzz", "name": "Early British fuzz", "inspiredBy": "Sola Sound Tone Bender MK1.5",
+        "group": "Distortion and fuzz", "match": "close", "patchName": "60s Fuzz",
+        "aliases": ["tone bender", "tonebender"],
+        "note": "Close: Zoom calls it a classic fuzz; the name points to the MK1.5 Tone Bender.",
+        "slots": [{ "effect": "tb-mk1-5-fuzz", "values": { "ATTCK": 60, "TONE": 55, "COLOR": 1, "VOL": 65 } }]
+      },
+      {
+        "id": "octave-up-fuzz", "name": "Octave-up fuzz", "inspiredBy": "Roger Mayer Octavia",
+        "group": "Distortion and fuzz", "match": "close", "patchName": "Oct Up Fuzz",
+        "aliases": ["octavia"],
+        "note": "Close: Zoom names no pedal, but a fuzz with an octave above is the Octavia idea. Best on the neck pickup.",
+        "slots": [{ "effect": "octave-fuzz", "values": { "BOOST": 60, "COLOR": 1, "TONE": 55, "VOL": 65 } }]
+      },
+      {
+        "id": "jtm-amp", "name": "Early British tube head", "inspiredBy": "Marshall JTM45 Offset",
+        "group": "Amps", "match": "model", "patchName": "UK 45",
+        "aliases": ["jtm45", "jtm 45", "jtm"],
+        "note": "Zoom's own model. Warm, bluesy breakup from the first British stack.",
+        "slots": [{ "effect": "ms-45os", "values": { "BASS": 50, "MID": 60, "TREBLE": 60, "PRESENC": 50, "INPUT1": 50, "INPUT2": "OFF", "VOL": 60 } }]
+      },
+      {
+        "id": "plexi-amp", "name": "Jumpered 100-watt British head", "inspiredBy": "Marshall 1959 Super Lead 100",
+        "group": "Amps", "match": "model", "patchName": "Plexi 100",
+        "aliases": ["plexi", "1959", "super lead", "marshall plexi"],
+        "note": "Zoom's own model, both inputs up as if jumpered: the classic rock crunch.",
+        "slots": [{ "effect": "ms-1959", "values": { "BASS": 45, "MID": 65, "TREBLE": 65, "PRESENC": 55, "INPUT1": 70, "INPUT2": 40, "VOL": 60 } }]
+      },
+      {
+        "id": "eighties-master-volume", "name": "80s master-volume stack", "inspiredBy": "Marshall JCM800 2203",
+        "group": "Amps", "match": "model", "patchName": "UK 800",
+        "aliases": ["jcm800", "jcm 800", "marshall", "2203"],
+        "note": "Zoom's own model. Hard-rock crunch; put a green overdrive in front for metal.",
+        "slots": [{ "effect": "ms-800", "values": { "INPUT": "HI", "BASS": 50, "MID": 65, "TREBLE": 60, "PRESENC": 55, "GAIN": 60, "VOL": 60 } }]
+      },
+      {
+        "id": "tweed-bass-amp", "name": "50s tweed 4x10 combo", "inspiredBy": "Fender '59 Bassman",
+        "group": "Amps", "match": "model", "patchName": "Tweed 4x10",
+        "aliases": ["59 bassman", "tweed bassman", "bassman"],
+        "note": "Zoom's own model. Fat, raw tweed breakup; the amp the first British stacks copied.",
+        "slots": [{ "effect": "fd-b-man", "values": { "INPUT": "BRIGHT", "BASS": 50, "MID": 70, "TREBLE": 70, "PRESENC": 60, "GAIN": 60, "VOL": 60 } }]
+      },
+      {
+        "id": "blackface-twin", "name": "Blackface 2x12 with spring", "inspiredBy": "Fender '65 Twin Reverb",
+        "group": "Amps", "match": "model", "patchName": "Twin Spring",
+        "aliases": ["twin reverb", "fender twin", "twin", "65 twin"],
+        "note": "Zoom's models of both the amp and its spring tank: sparkly, loud clean.",
+        "slots": [
+          { "effect": "fd-twin-r", "values": { "BASS": 45, "MID": 50, "TREBLE": 60, "BRGHT": "ON", "GAIN": 35, "VOL": 60, "DEPTH": 10, "SPEED": 50 } },
+          { "effect": "fd-spring-reverb", "values": { "COLOR": 0, "LO": 50, "HI": 50, "MIX": 25 } }
+        ]
+      },
+      {
+        "id": "blackface-deluxe", "name": "Small blackface combo", "inspiredBy": "Fender '65 Deluxe Reverb",
+        "group": "Amps", "match": "model", "patchName": "Small Combo",
+        "aliases": ["deluxe reverb", "fender deluxe", "deluxe"],
+        "note": "Zoom's own model. Turned up just to the edge of breakup.",
+        "slots": [{ "effect": "fd-deluxe-r", "values": { "INPUT": "NORMAL", "BASS": 50, "TREBLE": 55, "GAIN": 55, "VOL": 60, "DEPTH": 10, "SPEED": 50 } }]
+      },
+      {
+        "id": "class-a-combo", "name": "Chimey class-A combo", "inspiredBy": "Vox AC30 (Zoom: an early class A British combo)",
+        "group": "Amps", "match": "model", "patchName": "Chime Combo",
+        "aliases": ["ac30", "ac 30", "vox", "vox ac30"],
+        "note": "Zoom's own model. Jangly chime that breaks up early; TONE CUT tames the top.",
+        "slots": [{ "effect": "uk-30a", "values": { "BASS": 45, "TREBLE": 60, "GAIN": 55, "VOL": 60, "TONE CUT": 30, "DEPTH": 0, "SPEED": 50 } }]
+      },
+      {
+        "id": "boogie-lead", "name": "Singing American lead amp", "inspiredBy": "Mesa Boogie Mark III",
+        "group": "Amps", "match": "model", "patchName": "Lead Combo",
+        "aliases": ["mark iii", "mark 3", "boogie", "mesa", "mesa boogie"],
+        "note": "Zoom's own model. Thick, compressed lead tone; a scooped EQ after it gets the 80s metal sound.",
+        "slots": [{ "effect": "bg-mark3", "values": { "BASS": 40, "MID": 60, "TREBLE": 60, "PRESENC": 50, "GAIN1": 60, "GAIN2": 50, "VOL": 60 } }]
+      },
+      {
+        "id": "modern-rectifier", "name": "Modern high-gain American head", "inspiredBy": "Mesa Boogie Dual Rectifier",
+        "group": "Amps", "match": "model", "patchName": "Modern HiGain",
+        "aliases": ["rectifier", "recto", "dual rectifier", "dual rec"],
+        "note": "Zoom's own model, MDRN mode. Huge, loose low end; a green overdrive in front tightens it.",
+        "slots": [{ "effect": "recti-dual", "values": { "MODE": "MDRN", "BASS": 60, "MID": 40, "TREBLE": 60, "PRESENC": 55, "GAIN": 60, "VOL": 55 } }]
+      },
+      {
+        "id": "british-loud-clean", "name": "Huge British clean head", "inspiredBy": "Hiwatt Custom 100",
+        "group": "Amps", "match": "model", "patchName": "Big UK Clean",
+        "aliases": ["hiwatt", "custom 100"],
+        "note": "Zoom's own model. Loud, firm and clear; pairs well with a fuzz in front.",
+        "slots": [{ "effect": "hw-100", "values": { "INPUT": "BRILL", "BASS": 50, "MID": 60, "TREBLE": 60, "PRESENC": 50, "GAIN": 40, "VOL": 60 } }]
+      },
+      {
+        "id": "orange-graphic", "name": "70s British graphic head", "inspiredBy": "Orange Graphic 120",
+        "group": "Amps", "match": "model", "patchName": "UK Graphic",
+        "aliases": ["orange", "orange amp", "graphic 120"],
+        "note": "Zoom's own model. Thick, woolly crunch for stoner and classic rock.",
+        "slots": [{ "effect": "org120", "values": { "INPUT": "HI", "COLOR": 4, "BASS": 60, "TREBLE": 55, "PRESENC": 50, "GAIN": 60, "VOL": 60 } }]
+      },
+      {
+        "id": "german-high-gain", "name": "German high-gain head", "inspiredBy": "Diezel Herbert (channel 2)",
+        "group": "Amps", "match": "model", "patchName": "German HiGain",
+        "aliases": ["diezel", "herbert"],
+        "note": "Zoom's own model. Tight, thick modern rock; DEEP adds low end.",
+        "slots": [{ "effect": "dz-herb", "values": { "BASS": 55, "MID": 50, "TREBLE": 55, "PRESENC": 50, "GAIN": 60, "VOL": 55, "DEEP": 50, "MID CUT": 30 } }]
+      },
+      {
+        "id": "boutique-class-a", "name": "Boutique class-A combo", "inspiredBy": "Matchless DC-30",
+        "group": "Amps", "match": "model", "patchName": "Boutique 30",
+        "aliases": ["matchless", "dc 30", "dc30"],
+        "note": "Zoom's own model, channel 1. Rich, touch-sensitive chime.",
+        "slots": [{ "effect": "match30", "values": { "GAIN1": 50, "BASS1": 50, "TRBL1": 60, "GAIN2": "OFF", "TONE2": 2, "CUT": 30, "VOL": 60 } }]
+      },
+      {
+        "id": "bogner-blue", "name": "Boutique blue-channel crunch", "inspiredBy": "Bogner Ecstasy (blue channel)",
+        "group": "Amps", "match": "model", "patchName": "Blue Crunch",
+        "aliases": ["bogner", "ecstasy"],
+        "note": "Zoom's own model. Plexi-like crunch with more gain on tap.",
+        "slots": [{ "effect": "xtacy-blue", "values": { "BASS": 50, "MID": 55, "TREBLE": 60, "PRESENC": 50, "STRUCT": "HI", "GAIN": 50, "VOL": 60 } }]
+      },
+      {
+        "id": "grungy-chorus", "name": "Grungy analog chorus", "inspiredBy": "Electro-Harmonix Small Clone",
+        "group": "Modulation", "match": "model", "patchName": "Grunge Chrs",
+        "aliases": ["small clone", "smallclone"],
+        "note": "Zoom's own model. DEPTH 2 is the switch up, the deep 90s wobble.",
+        "slots": [{ "effect": "clone-chorus", "values": { "DEPTH": 2, "RATE": 35, "TONE": 50, "MIX": 50 } }]
+      },
+      {
+        "id": "bright-chorus", "name": "Bright 80s chorus", "inspiredBy": "BOSS CH-1 Super Chorus",
+        "group": "Modulation", "match": "model", "patchName": "Bright Chrs",
+        "aliases": ["ch 1", "ch1", "super chorus", "boss chorus"],
+        "note": "Zoom's own model. Clear, shimmering chorus for clean parts.",
+        "slots": [{ "effect": "chorus-one", "values": { "DEPTH": 45, "RATE": 30, "TONE": 55, "MIX": 40 } }]
+      },
+      {
+        "id": "tri-chorus", "name": "Three-voice chorus", "inspiredBy": "TC Electronic Corona Tri-Chorus",
+        "group": "Modulation", "match": "model", "patchName": "Tri Chorus",
+        "aliases": ["corona", "tc corona"],
+        "note": "Zoom's own model. Wide and lush.",
+        "slots": [{ "effect": "tri-chorus", "values": { "DEPTH": 50, "SPEED": 30, "TONE": 55, "MIX": 40 } }]
+      },
+      {
+        "id": "swirly-phaser", "name": "Swirly analog phaser", "inspiredBy": "Electro-Harmonix Small Stone",
+        "group": "Modulation", "match": "model", "patchName": "Swirl Phase",
+        "aliases": ["small stone", "smallstone"],
+        "note": "Zoom's own model. COLOR 2 is the switch up, more resonant and vocal.",
+        "slots": [{ "effect": "stone-phaser", "values": { "COLOR": 2, "DEPTH": 70, "RATE": 30, "RESO": 50 } }]
+      },
+      {
+        "id": "script-phaser", "name": "One-knob orange phaser", "inspiredBy": "MXR Phase 90",
+        "group": "Modulation", "match": "close", "patchName": "Orange Phase",
+        "aliases": ["phase 90", "phase90", "mxr phaser"],
+        "note": "Close: the original is a 4-stage phaser with one SPEED knob, so COLOR is 4 STG and RATE is that knob.",
+        "slots": [{ "effect": "phaser", "values": { "COLOR": "4 STG", "DEPTH": 70, "RATE": 12, "RESO": 30 } }]
+      },
+      {
+        "id": "sixties-vibe", "name": "Throbbing 60s vibe", "inspiredBy": "Shin-ei Uni-Vibe",
+        "group": "Modulation", "match": "close", "patchName": "60s Vibe",
+        "aliases": ["univibe", "uni vibe"],
+        "note": "Close: Zoom names no pedal, but this is a vibe, with the original's chorus and vibrato modes.",
+        "slots": [{ "effect": "the-vibe", "values": { "SPEED": 15, "DEPTH": 70, "MODE": "CHORS", "VOL": 70 } }]
+      },
+      {
+        "id": "jet-flanger", "name": "Analog jet flanger", "inspiredBy": "MXR M-117R Flanger",
+        "group": "Modulation", "match": "model", "patchName": "Jet Flanger",
+        "aliases": ["m117", "m 117", "mxr flanger"],
+        "note": "Zoom says this analog flanger is similar to an M-117R. Slow RATE and some RESO for the jet sweep.",
+        "slots": [{ "effect": "vintage-flanger", "values": { "PRE DLY": 10, "DEPTH": 60, "RATE": 10, "RESO": 5 } }]
+      },
+      {
+        "id": "tape-machine", "name": "Tape echo machine", "inspiredBy": "Maestro Echoplex EP-3",
+        "group": "Delay and reverb", "match": "model", "patchName": "Tape Machine",
+        "aliases": ["echoplex", "ep 3", "ep3", "maestro echoplex"],
+        "note": "Zoom's own model of the whole machine, its preamp (GAIN, LO, HI) included.",
+        "slots": [{ "effect": "tape-echo-3", "values": { "TIME": 350, "MODE": "SHORT", "REPEAT": 35, "MIX": 30, "GAIN": 50, "HI": 50, "LO": 50, "VOL": 70 } }]
+      },
+      {
+        "id": "modulated-analog-echo", "name": "Modulated analog echo", "inspiredBy": "Electro-Harmonix Memory Man",
+        "group": "Delay and reverb", "match": "close", "patchName": "Mod Echo",
+        "aliases": ["memory man", "memoryman"],
+        "note": "Close: a delay with chorus-like movement on the repeats, the Memory Man's trademark.",
+        "slots": [{ "effect": "modulation-delay", "values": { "TIME": 400, "MODE": "SHORT", "REPEAT": 40, "MIX": 30 } }]
+      },
+      {
+        "id": "dark-analog-delay", "name": "Dark analog delay", "inspiredBy": "MXR Carbon Copy and BOSS DM-2",
+        "group": "Delay and reverb", "match": "rough", "patchName": "Dark Delay",
+        "aliases": ["carbon copy", "dm 2", "dm2", "boss dm 2"],
+        "note": "Rough: warm repeats that get darker as they fade, like bucket-brigade delays.",
+        "slots": [{ "effect": "analog-delay", "values": { "TIME": 300, "MODE": "SHORT", "REPEAT": 35, "MIX": 30 } }]
+      },
+      {
+        "id": "clean-digital-delay", "name": "Clean digital delay", "inspiredBy": "BOSS DD-3",
+        "group": "Delay and reverb", "match": "rough", "patchName": "Clean Delay",
+        "aliases": ["dd 3", "dd3", "boss dd 3", "boss delay"],
+        "note": "Rough: clear repeats that stay bright.",
+        "slots": [{ "effect": "delay", "values": { "TIME": 320, "MODE": "SHORT", "REPEAT": 30, "MIX": 30 } }]
+      },
+      {
+        "id": "amp-spring", "name": "60s amp spring reverb", "inspiredBy": "the spring reverb of the Fender '65 Twin Reverb",
+        "group": "Delay and reverb", "match": "model", "patchName": "Amp Spring",
+        "aliases": ["fender spring", "fender reverb", "twin spring"],
+        "note": "Zoom's own model of that tank. Surf players turn MIX right up.",
+        "slots": [{ "effect": "fd-spring-reverb", "values": { "COLOR": 0, "LO": 50, "HI": 50, "MIX": 30 } }]
+      }
+    ]
+  }
+}
