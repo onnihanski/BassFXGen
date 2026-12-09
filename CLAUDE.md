@@ -52,6 +52,7 @@ js/recipe-image.js  "Save as image": resepti PNG-kuvana (Glass-ilme, pedaalit, n
 js/image-export.js  kuvan teko ja tallennus tai jakaminen puhelimessa (#68)
 js/sounds-like.js   "Sounds like": tunnettuja pedaaleja ja vahvistimia jäljittelevät valmisreseptit, tarkistus ja reseptiksi muunto (puhdas, testattava)
 js/sounds-like-ui.js "Sounds like" -osio sivulla
+js/song-tones.js    "Tone of a song" (#122): kappaleet ja bändit Describe-sanastoksi (withSongs), ehdotukset kirjoittaessa (puhdas, testattava)
 js/preview-plan.js  "Listen" (#94): resepti → Web Audio -rakennuspalikoiden suunnitelma, kuuluu karkealta luonnokselta, ei Zoomin ääneltä; kaikki luvut arvauksia (puhdas, testattava)
 js/preview-loops.js "Listen": selaimessa tehdyt basso- ja kitaraluupit (Karplus-Strong, ei lisenssiä), mihin tahansa tempoon (#105) (puhdas, testattava)
 js/preview-audio.js "Listen": Web Audio -solmut suunnitelmasta, luuppi/oma tiedosto/live-sisääntulo
@@ -86,6 +87,7 @@ scripts/            GitHub Actionsien Node-skriptit (gallery-submit.mjs, gallery
 .github/            CI (test.yml), galleria-workflowt ja "Submit a patch" -issue-lomake
 data/sounds-like.json  "Sounds like" -valmisreseptit pedaaleittain; nimi on kuvaus, alkuperäinen tuote vain inspiredBy-kentässä; aliases tunnistetaan Describe-tilassa
 data/learn.json     "?"-ohjeiden tekstit: luokat, nuppisanasto (merkitys Zoomin PDF:stä omin sanoin, ei kopioitu), source zoom/general/guess (#107)
+data/song-tones.json  kappaleet ja bändit: Describe-sanat, match (documented/commonly-cited/rough), source pakollinen ellei rough; vain nimet ja sävysanat, ei sanoituksia
 data/tone-words.json  Describe-tilan sanasto (sanat → genre, soittotyyli, sointi, efektit, "no X"); molemmille pedaaleille
 data/zoom-b2four-midi.json  Zoomin efekti-ID:t ja nuppien raakaarvot (lähde: thammer/zoom-explorer, MIT; ei Zoomin)
 docs/               Zoomin viralliset PDF:t (Effects List, Operation Manual)

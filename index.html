@@ -65,12 +65,14 @@
       </section>
 
         <section id="describe-controls" class="describe-controls" aria-label="Describe your tone" hidden>
-        <label for="describe-text">Describe your tone</label>
+        <label for="describe-text">Describe your tone or name a song</label>
         <textarea id="describe-text" rows="3" maxlength="300" autocomplete="off" spellcheck="false"
-                  placeholder="e.g. warm 80s chorus, fingers, a touch of grit"></textarea>
+                  placeholder="e.g. warm 80s chorus, fingers, a touch of grit, or Blue Monday by New Order"></textarea>
+        <div id="describe-songs" class="song-suggestions" role="group" aria-label="Songs and bands" hidden></div>
         <p class="note">Genres, playing styles, sound words (warm, growly, scooped), effects (fuzz, chorus,
           slapback), classic pedals and amps (big muff, sansamp, svt), "no reverb", "very" / "a little",
-          and some well-known bassists. Press Enter to create.</p>
+          well-known bassists, and some songs and
+          bands. Press Enter to create. Song, band and player names only describe the sound; no affiliation.</p>
         <div id="describe-examples" class="chips" role="group" aria-label="Examples"></div>
         <div id="describe-result" class="describe-result" aria-live="polite"></div>
       </section>
