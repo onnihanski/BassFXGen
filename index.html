@@ -4,6 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>B2 Four Tone Generator</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#131417">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <script type="module" src="js/offline.js"></script>
   <link rel="stylesheet" href="css/style.css">
   <script type="module" src="js/main.js"></script>
 </head>
@@ -222,6 +227,7 @@
             <ol id="setlist-list" class="setlist-list"></ol>
             <div class="setlist-actions">
               <button type="button" id="setlist-save">Save all to favourites</button>
+              <button type="button" id="setlist-save-gig">Save as setlist</button>
               <button type="button" id="setlist-close">Close</button>
             </div>
           </section>
@@ -229,6 +235,19 @@
           <ul id="fav-list" class="fav-list"></ul>
           <p id="fav-status" class="status" role="status" aria-live="polite"></p>
         </section>
+
+      <section class="gig-setlists" aria-labelledby="gig-title" data-piece="setlists">
+        <h2 id="gig-title">Setlists</h2>
+        <p class="note">Put favourites in song order for a gig, with a song title and a note for each.</p>
+        <form id="gig-new" class="setlist-share">
+          <label for="gig-name">Name</label>
+          <input id="gig-name" type="text" maxlength="60" placeholder="e.g. Friday gig">
+          <button type="submit" id="gig-create">New setlist from favourites</button>
+        </form>
+        <p id="gig-empty" class="fav-empty">No setlists yet.</p>
+        <div id="gig-list" class="gig-list"></div>
+        <p id="gig-status" class="status" role="status" aria-live="polite"></p>
+      </section>
     </div>
 
   </aside>

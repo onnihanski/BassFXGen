@@ -80,7 +80,14 @@ js/explain.js       "Why this recipe works": syyt reseptille vain siitä, mitä 
 js/librarian.js     kirjastonhoitaja (#98–#100): varmuuskopion kaikki paikat pankeittain, haku ja suodatus, paikka reseptiksi ja generaattorin linkiksi, kahden varmuuskopion vertailu (puhdas, testattava); vain luku
 js/librarian-ui.js  librarian.html-sivu (#98–#100): varmuuskopiotiedosto tai luku suoraan pedaalista, avaus generaattoriin, suosikiksi, vertailu
 js/practice-tempo.js harjoitusvihje: tyylin tempo ja pedaalin rytmikuvio (68 kuviota manuaalista) siemenestä (#102) (puhdas, testattava)
+js/setlist.js       keikan setlistat (#126): kappaleet järjestyksessä, kappaleen nimi ja muistiinpano, oma resepti-kopio, localStorage <pedaali>.setlists (puhdas, testattava)
+js/setlist-ui.js    "Setlists"-osio Saved-välilehdellä (#126); "Load into pedal" (#128) kirjoittaa setlistan peräkkäisiin TYHJIIN patcheihin pedal-ui.js:n kautta
+js/cue-sheet.js     setlistan "cue sheet" (#127): teksti kaikkine nuppeineen ja tumma PNG lavalle (puhdas, testattava)
 js/tabs.js          osiovalikko (Create, Discover, Saved yhden napin takana) ja Pedal-sivupalkki (#89, #124); osio localStorageen, ei osoitteeseen (puhdas logiikka testattava)
+sw.js               service worker (#129): verkko ensin (aina no-cache, joten tavallinen uudelleenlataus näyttää uuden version), välimuisti vain ilman verkkoa
+precache.json       tiedostot, jotka sw.js tallentaa offline-käyttöön; tests/precache.test.js vaatii jokaisen js/, css/, data/, icons/ -tiedoston ja HTML-sivun listaan (lisää uusi tiedosto tänne)
+manifest.webmanifest, icons/  asennettava sovellus (#129); ikonit tehty kerran icons/icon.svg:stä
+js/offline.js       rekisteröi sw.js:n jokaisella sivulla (#129)
 data/effects.json   pedaalin efektit ja parametrit
 data/styles.json    tyylipohjat (genre, soittotyyli, sointi)
 data/g2four-styles.json  G2 Fourin tyylipohjat (sama muoto)
@@ -171,6 +178,8 @@ tests/              tests/fixtures/knob-order.json lukitsee nuppien järjestykse
   github.com/mungewell/zoom-zt2 (issue #64) ja github.com/thammer/zoom-explorer.
 - Tunnista laite ensin Identity Request -viestillä `F0 7E 7F 06 01 F7`.
 - Varmuuskopioi kaikki patchit ennen kirjoittamista ja kirjoita vain tyhjään paikkaan.
+  Sama koskee setlistan latausta (#128): vain saman istunnon varmuuskopion tyhjiksi löytämiin peräkkäisiin patcheihin,
+  jokainen luetaan ennen kirjoitusta (oltava yhä tyhjä) ja sen jälkeen (oltava sama). Ei testattu oikealla pedaalilla.
 - Ensimmäinen versio (2026-12-08) lähettää reseptin pedaalin valittuun patchiin parametriviesteillä
   (`64 20 00`). AUTO SAVE on oletuksena päällä, joten käyttäjä valitsee ensin patchin, jonka saa ylikirjoittaa.
   Arvaukset (esim. paikkojen järjestys) on merkitty koodiin sanalla GUESS ja issueen #23.
