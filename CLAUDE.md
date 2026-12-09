@@ -45,6 +45,8 @@ js/match-ui.js      "Match from audio" -osio (#61)
 js/share-link.js    jakolinkki: resepti sivun osoitteessa (#v1/...), purku tarkistaa datan ja säännöt (#56) (puhdas, testattava)
 js/community.js     yhteisögalleria: issue-lomakkeen luku, lähetyksen tarkistus, galleriadata, suodatus (#70–#72) (puhdas, testattava)
 js/community-page.js community.html-sivu (galleria, tykkäykset, giscus-kommentit)
+js/daily.js         päivän patch: päivämäärästä siemen ja tyyli, sama kaikille (#76) (puhdas, testattava)
+js/daily-ui.js      "Patch of the day" -osio (#76)
 js/describe.js      Describe-tila: vapaa tekstikuvaus → resepti sanaston ja tyylipohjien avulla (puhdas, testattava)
 data/effects.json   pedaalin efektit ja parametrit
 data/styles.json    tyylipohjat (genre, soittotyyli, sointi)
