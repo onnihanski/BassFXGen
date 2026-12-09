@@ -22,14 +22,23 @@
 
   <section class="lib-card lib-open" aria-labelledby="open-title">
     <h2 id="open-title">Open a backup</h2>
-    <p class="hint">Make one in the generator: Pedal tab → Connect → <strong>Back up all patches</strong>. The file
+    <p class="hint">Open a file made with <strong>Back up all patches</strong> (generator, Pedal tab), or read the pedal directly. The file
       is saved as <code>b2-four-backup-&lt;date&gt;.json</code>. You can also drop the file on this page.</p>
     <div class="lib-row">
       <label class="button file-button">Choose backup file
         <input type="file" id="lib-file" accept=".json,application/json">
       </label>
+      <button type="button" id="lib-read" disabled>Read from pedal</button>
+      <button type="button" id="lib-save" hidden>Save as backup file</button>
       <p id="lib-status" class="status" role="status" aria-live="polite"></p>
     </div>
+    <p class="hint" id="lib-midi-hint">"Read from pedal" reads all slots over USB MIDI (B2 Four or G2 Four, about a minute).
+      It only reads. Firefox asks for its MIDI site permission first.</p>
+    <details class="midi-log" id="lib-log-box" hidden>
+      <summary>MIDI log</summary>
+      <pre id="lib-log"></pre>
+      <button type="button" id="lib-copy-log">Copy log</button>
+    </details>
   </section>
 
   <main id="lib-main" hidden>

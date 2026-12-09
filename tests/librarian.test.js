@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { makeBackup, hexToBytes } from '../js/zoom-patch.js';
 import {
-  readBackup, profileForBackup, effectLookup, nameEffect, groupByBank, filterSlots, backupStats, slotRecipe,
+  readBackup, profileForBackup, effectLookup, nameEffect, groupByBank, filterSlots, backupStats, slotRecipe, slotLink, backupFileName,
 } from '../js/librarian.js';
 
 const load = (path) => JSON.parse(readFileSync(new URL(path, import.meta.url)));
@@ -102,4 +102,21 @@ test('slotRecipe opens a slot as a recipe with knob values', () => {
   assert.equal(result.recipe.patchName.trimEnd(), 'Tididi');
   assert.equal(result.recipe.slots.length, slots[2].effects.length);
   assert.equal(slotRecipe(slots[2], effects, null, 'g2four'), null);
+});
+
+test('slotLink opens the slot in the generator as a share link', async () => {
+  const { decodeRecipe } = await import('../js/share-link.js');
+  const { PEDALS } = await import('../js/pedals.js');
+  const { slots } = readBackup(sampleBackup());
+  const { recipe } = slotRecipe(slots[2], effects, midiMap, 'b2four');
+  const byId = new Map(effects.map((e) => [e.id, e]));
+  const link = slotLink(recipe, byId, PEDALS.b2four, 'https://onnihanski.github.io/BassFXGen/librarian.html');
+  assert.match(link, /^https:\/\/onnihanski\.github\.io\/BassFXGen\/index\.html#v2\/b2four\//);
+  const back = decodeRecipe(new URL(link).hash, byId, PEDALS.b2four);
+  assert.equal(back.recipe.slots.length, recipe.slots.length);
+  assert.deepEqual(back.recipe.slots.map((s) => s.values), recipe.slots.map((s) => s.values));
+});
+
+test('backupFileName matches the Pedal tab', () => {
+  assert.equal(backupFileName('B2 FOUR', '2026-12-09T18:00:00.000Z'), 'b2-four-backup-2026-12-09.json');
 });

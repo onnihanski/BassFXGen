@@ -97,3 +97,7 @@ body.librarian-page.dragging .lib-open { outline: 2px dashed var(--accent); outl
   .lib-banks li { flex: 1 0 96px; }
   .lib-detail:not(:has(.lib-effect, h3)) { display: none; }
 }
+.lib-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; }
+.lib-actions :is(a, button) { font-size: 0.9rem; }
+.librarian-page .midi-log pre { background: rgba(0, 0, 0, 0.3); max-height: 240px; overflow: auto; font-size: 0.8rem; }
+.librarian-page button:disabled { opacity: 0.5; cursor: default; }

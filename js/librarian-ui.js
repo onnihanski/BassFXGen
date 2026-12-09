@@ -2,21 +2,28 @@
 // every slot by bank. Read-only: this page sends nothing to the pedal.
 
 import {
-  readBackup, effectLookup, nameEffect, groupByBank, filterSlots, backupStats, slotRecipe,
+  readBackup, effectLookup, nameEffect, groupByBank, filterSlots, backupStats, slotRecipe, slotLink, backupFileName,
 } from './librarian.js';
+import { connectPedal, downloadAllPatches, midiSupported, formatLogLine } from './midi.js';
+import { makeBackup } from './zoom-patch.js';
+import { loadFavourites, saveFavourites, addFavourite, makeFavourite, defaultName } from './favourites.js';
 
 const $ = (id) => document.getElementById(id);
 const els = {
   file: $('lib-file'), status: $('lib-status'), main: $('lib-main'),
   search: $('lib-search'), category: $('lib-category'), show: $('lib-show'), count: $('lib-count'),
   banks: $('lib-banks'), slots: $('lib-slots'), detail: $('lib-detail'),
+  read: $('lib-read'), save: $('lib-save'), logBox: $('lib-log-box'), log: $('lib-log'), copyLog: $('lib-copy-log'),
 };
 
 const state = {
   backup: null, effects: [], midiMap: null, lookup: new Map(),
   bank: null, // null = all banks
   selected: null, // slot number
+  json: null, // the backup as read from the pedal, for "Save as backup file"
+  busy: false,
 };
+const logLines = [];
 
 const dataCache = new Map();
 async function loadJson(path) {
@@ -106,6 +113,7 @@ function renderDetail() {
     parts.push(el('p', { class: 'hint', text: 'An empty slot: no effects.' }));
   } else {
     const result = slotRecipe(slot, state.effects, state.midiMap, backup.profile?.id);
+    if (result?.recipe.slots.length) parts.push(slotActions(slot, result.recipe));
     const byPosition = new Map();
     if (result) {
       // patchToRecipe keeps the pedal's order but drops unknown effects: match them up by name order.
@@ -132,6 +140,40 @@ function renderDetail() {
   els.detail.replaceChildren(...parts);
 }
 
+// Open in the generator, copy its link, or keep it as a favourite (#99).
+function slotActions(slot, recipe) {
+  const pedal = state.backup.profile;
+  const effectsById = new Map(state.effects.map((e) => [e.id, e]));
+  const link = slotLink(recipe, effectsById, pedal, location.href);
+  const open = el('a', { class: 'button', href: link, text: 'Open in generator' });
+  const copy = el('button', { type: 'button', text: 'Copy link' });
+  const favourite = el('button', { type: 'button', text: 'Add to favourites' });
+  const note = el('p', { class: 'lib-notes', role: 'status' });
+  copy.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(link);
+      note.textContent = 'Link copied.';
+    } catch {
+      note.textContent = `Copy failed. The link: ${link}`;
+    }
+  });
+  favourite.addEventListener('click', () => {
+    try {
+      const { favourites, ok } = loadFavourites(localStorage, pedal);
+      if (!ok) throw new Error('the saved favourites could not be read, so they were left as they are');
+      const name = slot.name.trim() || defaultName(recipe);
+      if (!saveFavourites(localStorage, addFavourite(favourites, makeFavourite(recipe, name)), pedal)) {
+        throw new Error('this browser did not let the page save it');
+      }
+      note.textContent = `Added "${name}" to your ${pedal.name} favourites. Reload the generator to see it.`;
+      favourite.disabled = true;
+    } catch (err) {
+      note.textContent = `Could not save the favourite: ${err.message}`;
+    }
+  });
+  return el('div', {}, el('div', { class: 'lib-actions' }, open, copy, favourite), note);
+}
+
 function renderCategories() {
   const categories = [...new Set(state.effects.map((e) => e.category))];
   els.category.replaceChildren(el('option', { value: '', text: 'Any' }), ...categories.map((c) => el('option', { value: c, text: c })));
@@ -139,8 +181,21 @@ function renderCategories() {
 
 async function openBackup(file) {
   els.status.textContent = `Opening ${file.name}…`;
+  let json;
   try {
-    const backup = readBackup(JSON.parse(await file.text()));
+    json = JSON.parse(await file.text());
+  } catch {
+    els.status.textContent = `${file.name} is not a JSON file.`;
+    return;
+  }
+  state.json = null;
+  els.save.hidden = true;
+  await showBackup(json);
+}
+
+async function showBackup(json, source = 'backup') {
+  try {
+    const backup = readBackup(json);
     const profile = backup.profile;
     state.effects = profile ? (await loadJson(profile.effectsPath)).effects : [];
     state.midiMap = profile?.midiPath ? (await loadJson(profile.midiPath)).effects : null;
@@ -155,7 +210,7 @@ async function openBackup(file) {
       stats.unreadable ? `${stats.unreadable} unreadable` : null,
       profile ? null : 'this pedal is not supported, so effects show as IDs',
     ].filter(Boolean).join(', ');
-    els.status.textContent = `${pedal} backup from ${day}${backup.firmware ? ` (firmware ${backup.firmware})` : ''}: `
+    els.status.textContent = `${pedal} ${source} from ${day}${backup.firmware ? ` (firmware ${backup.firmware})` : ''}: `
       + `${stats.used} used, ${stats.empty} empty${extra ? `, ${extra}` : ''}.`;
     renderCategories();
     renderBanks();
@@ -163,9 +218,75 @@ async function openBackup(file) {
     renderDetail();
     els.main.hidden = false;
   } catch (err) {
-    els.status.textContent = err instanceof SyntaxError ? `${file.name} is not a JSON file.` : err.message;
+    els.status.textContent = err.message;
   }
 }
+
+// --- Read all slots from the pedal (#99): the same messages as "Back up all patches" ---
+
+function log(direction, bytes, note) {
+  logLines.push(formatLogLine(direction, bytes, note));
+  if (logLines.length > 2000) logLines.splice(0, logLines.length - 2000);
+  els.log.textContent = logLines.slice(-200).join('\n');
+  els.logBox.hidden = false;
+}
+
+async function readFromPedal() {
+  if (state.busy) return;
+  state.busy = true;
+  els.read.disabled = true;
+  els.status.textContent = 'Connecting…';
+  let connection = null;
+  try {
+    const result = await connectPedal(log);
+    connection = result.connection;
+    const { identity } = result;
+    if (!identity.pedal) throw new Error('A device answered, but it is not a pedal this page knows.');
+    const { info, patches, failed } = await downloadAllPatches(connection, (done, total) => {
+      els.status.textContent = `Reading… ${done}/${total}`;
+    });
+    const json = makeBackup({
+      pedalName: identity.pedal.name, firmware: identity.version, patchesPerBank: info.patchesPerBank, patches,
+    });
+    state.json = json;
+    els.save.hidden = false;
+    await showBackup(JSON.parse(JSON.stringify(json)), 'read just now');
+    if (failed.length) {
+      els.status.textContent += ` Not read: ${failed.slice(0, 10).join(', ')}${failed.length > 10 ? ' …' : ''}. Copy the MIDI log and share it.`;
+    }
+  } catch (err) {
+    els.status.textContent = `Reading failed: ${err.message}`;
+    log('info', null, `Error: ${err.message}`);
+  } finally {
+    connection?.close();
+    state.busy = false;
+    els.read.disabled = !midiSupported();
+  }
+}
+
+function saveBackupFile() {
+  if (!state.json) return;
+  const blob = new Blob([JSON.stringify(state.json, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const link = el('a', { href: url, download: backupFileName(state.json.pedal, state.json.createdAt) });
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+els.read.disabled = !midiSupported();
+if (!midiSupported()) $('lib-midi-hint').textContent = 'This browser has no Web MIDI, so the pedal can’t be read here. Open a backup file instead.';
+els.read.addEventListener('click', readFromPedal);
+els.save.addEventListener('click', saveBackupFile);
+els.copyLog.addEventListener('click', async () => {
+  try {
+    await navigator.clipboard.writeText(logLines.join('\n'));
+    els.status.textContent = 'MIDI log copied.';
+  } catch {
+    els.status.textContent = 'Copy failed. Select the log text and copy it by hand.';
+  }
+});
 
 els.file.addEventListener('change', () => {
   if (els.file.files[0]) openBackup(els.file.files[0]);

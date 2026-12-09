@@ -3,6 +3,7 @@
 
 import { BACKUP_FORMAT, BACKUP_VERSION, hexToBytes, parsePTCF, isEmptyPatch, isSkippedId, patchToRecipe } from './zoom-patch.js';
 import { PEDALS } from './pedals.js';
+import { encodeRecipe } from './share-link.js';
 
 const hexId = (zoomId) => `0x${zoomId.toString(16).toUpperCase().padStart(8, '0')}`;
 
@@ -131,4 +132,17 @@ export function backupStats(slots) {
 export function slotRecipe(slot, effects, midiMap, pedalId) {
   if (!slot.data || slot.error || !midiMap) return null;
   return patchToRecipe(parsePTCF(slot.data), effects, midiMap, pedalId);
+}
+
+// The generator's address for a slot's recipe (#99): a share link (share-link.js),
+// so the generator opens it as an editable recipe. base: the generator page's URL.
+export function slotLink(recipe, effectsById, pedal, base) {
+  const url = new URL('index.html', base);
+  url.hash = encodeRecipe(recipe, effectsById, pedal);
+  return url.href;
+}
+
+// The file name "Back up all patches" uses, e.g. b2-four-backup-2026-12-09.json.
+export function backupFileName(pedalName, createdAt) {
+  return `${String(pedalName).replace(/[^A-Za-z0-9]+/g, '-').toLowerCase()}-backup-${String(createdAt).slice(0, 10)}.json`;
 }
