@@ -44,6 +44,8 @@ js/audio-analysis.js äänitiedoston mittaus → sävyprofiili, Web Audio vain s
 js/match-ui.js      "Match from audio" -osio (#61)
 js/share-link.js    jakolinkki: resepti sivun osoitteessa (#v1/...), purku tarkistaa datan ja säännöt (#56) (puhdas, testattava)
 js/describe.js      Describe-tila: vapaa tekstikuvaus → resepti sanaston ja tyylipohjien avulla (puhdas, testattava)
+js/recipe-image.js  "Save as image": resepti PNG-kuvana (Glass-ilme, pedaalit, nupit, jakolinkki), asettelu ja piirto canvasille (puhdas, testattava) (#68)
+js/image-export.js  kuvan teko ja tallennus tai jakaminen puhelimessa (#68)
 data/effects.json   pedaalin efektit ja parametrit
 data/styles.json    tyylipohjat (genre, soittotyyli, sointi)
 data/g2four-styles.json  G2 Fourin tyylipohjat (sama muoto)
