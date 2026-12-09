@@ -6,12 +6,15 @@
     "Params a choice leaves out get the middle of the range (range) or the first value (list).",
     "playingStyles and tones are modifiers: 'adjust' moves every param with that name by a fraction of its range (0.1 = 10 %),",
     "'set' sets a list param where the effect has it, and 'add' adds slots if the chain has room and no effect of that category yet.",
-    "The generator caps gain-type knobs (GAIN, DRIVE, FUZZ, SUSTAIN, BOOST, DIST) at 25 (js/generator.js GAIN_CAP), so template gains stay at or below that."
+    "The generator caps gain-type knobs (GAIN, DRIVE, FUZZ, SUSTAIN, BOOST, DIST) at 25 (js/generator.js GAIN_CAP), so template gains stay at or below that.",
+    "\"tempo\" [min, max] BPM and \"rhythm\" (pedal drum pattern names from the Operation Manual's Rhythm patterns list) are practice hints: musical guesses, picked per recipe by js/practice-tempo.js."
   ],
   "genres": [
     {
       "id": "funk",
       "label": "Funk",
+      "tempo": [96, 112],
+      "rhythm": ["FUNK1", "FUNK2", "JAZZFUNK"],
       "slots": [
         {
           "choices": [
@@ -43,6 +46,8 @@
     {
       "id": "rock",
       "label": "Rock",
+      "tempo": [110, 140],
+      "rhythm": ["ROCK1", "ROCK2", "ROCK3"],
       "slots": [
         {
           "chance": 0.7,
@@ -73,6 +78,8 @@
     {
       "id": "metal",
       "label": "Metal",
+      "tempo": [120, 180],
+      "rhythm": ["HEAVYMTL", "MTLCORE"],
       "slots": [
         {
           "choices": [
@@ -108,6 +115,8 @@
     {
       "id": "punk",
       "label": "Punk",
+      "tempo": [160, 200],
+      "rhythm": ["PUNK", "FASTPUNK"],
       "slots": [
         {
           "chance": 0.5,
@@ -132,6 +141,8 @@
     {
       "id": "stoner",
       "label": "Stoner / Doom",
+      "tempo": [60, 90],
+      "rhythm": ["HARDROCK", "8BEATS1"],
       "slots": [
         {
           "chance": 0.4,
@@ -162,6 +173,8 @@
     {
       "id": "prog",
       "label": "Prog",
+      "tempo": [90, 140],
+      "rhythm": ["5/4 GRV", "ROCK3", "16BEATS2"],
       "slots": [
         {
           "choices": [
@@ -198,6 +211,8 @@
     {
       "id": "djent",
       "label": "Djent",
+      "tempo": [100, 140],
+      "rhythm": ["MTLCORE", "HEAVYMTL"],
       "slots": [
         {
           "choices": [
@@ -225,6 +240,8 @@
     {
       "id": "blues",
       "label": "Blues",
+      "tempo": [70, 110],
+      "rhythm": ["SHUFFLE1", "BLUES1", "12/8 GRV"],
       "slots": [
         {
           "chance": 0.6,
@@ -255,6 +272,8 @@
     {
       "id": "jazz",
       "label": "Jazz",
+      "tempo": [100, 180],
+      "rhythm": ["SWING1", "JAZZ2", "JZWALTZ1"],
       "slots": [
         {
           "chance": 0.5,
@@ -282,6 +301,8 @@
     {
       "id": "fusion",
       "label": "Fusion",
+      "tempo": [90, 130],
+      "rhythm": ["FUSION", "JAZZFUNK"],
       "slots": [
         {
           "choices": [
@@ -318,6 +339,8 @@
     {
       "id": "soul",
       "label": "Soul / Motown",
+      "tempo": [90, 120],
+      "rhythm": ["MOTOWN", "70S SOUL"],
       "slots": [
         {
           "chance": 0.5,
@@ -341,6 +364,8 @@
     {
       "id": "rnb",
       "label": "R&B / Neo-soul",
+      "tempo": [70, 100],
+      "rhythm": ["R&B1", "90S SOUL"],
       "slots": [
         {
           "choices": [
@@ -371,6 +396,8 @@
     {
       "id": "reggae",
       "label": "Reggae / Dub",
+      "tempo": [70, 90],
+      "rhythm": ["ONEDROP", "STEPPERS", "ROCKERS"],
       "slots": [
         {
           "chance": 0.6,
@@ -402,6 +429,8 @@
     {
       "id": "pop",
       "label": "Pop",
+      "tempo": [100, 128],
+      "rhythm": ["POP", "EUROPOP", "POPROCK"],
       "slots": [
         {
           "choices": [
@@ -432,6 +461,8 @@
     {
       "id": "country",
       "label": "Country",
+      "tempo": [100, 140],
+      "rhythm": ["COUNTRY", "SHUFFLE2"],
       "slots": [
         {
           "choices": [
@@ -455,6 +486,8 @@
     {
       "id": "synthwave",
       "label": "Synthwave",
+      "tempo": [90, 118],
+      "rhythm": ["NEWWAVE", "16BEATS1"],
       "slots": [
         {
           "chance": 0.5,
@@ -491,6 +524,8 @@
     {
       "id": "ambient",
       "label": "Ambient",
+      "tempo": [60, 80],
+      "rhythm": ["8BEATS1", "GUIDE"],
       "slots": [
         {
           "chance": 0.5,
