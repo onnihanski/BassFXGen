@@ -26,6 +26,7 @@ import { presetsFor } from './sounds-like.js';
 import { initSoundsLike } from './sounds-like-ui.js';
 import { initMatch } from './match-ui.js';
 import { saveRecipeImage } from './image-export.js';
+import { initTabs } from './tabs.js';
 
 const PEDAL_KEY = 'b2four.includePedal';
 const SELECTED_PEDAL_KEY = 'bassfxgen.pedal';
@@ -41,7 +42,8 @@ const LAST_LINK_KEY = 'bassfxgen.lastLink';
 // copied, also where the browser has a share dialog (desktop Firefox has none).
 const shareSheet = typeof navigator.share === 'function' && window.matchMedia('(pointer: coarse)').matches;
 // Phone-sized screens: smaller library cards and folded categories (#58).
-// Matches the narrow-screen rule in style.css.
+// Matches the narrow-screen rule in style.css (phones: small library cards,
+// tabs as a bottom bar, the Create controls fold up, the recipe hides on other tabs).
 const narrowScreen = window.matchMedia('(max-width: 640px)');
 
 const els = {
@@ -56,6 +58,12 @@ const els = {
   describeExamples: document.getElementById('describe-examples'),
   describeResult: document.getElementById('describe-result'),
   roll: document.getElementById('roll'),
+  createPanel: document.getElementById('panel-create'),
+  createSummary: document.getElementById('create-summary'),
+  createControls: document.querySelector('[data-piece="create"]'),
+  matchSection: document.querySelector('[data-piece="match"]'),
+  shareMenu: document.getElementById('share-menu'),
+  recipeNotes: document.getElementById('recipe-notes'),
   seedForm: document.getElementById('seed-form'),
   seedInput: document.getElementById('seed-input'),
   includePedal: document.getElementById('include-pedal'),
@@ -141,9 +149,11 @@ let pressedOn = null;        // where the last press on a board pedal started
 let writtenHash = '';        // the share link this page last put in the address
 let linkTimer = null;        // a pending address update (knob turns come in bursts)
 let openSetlist = null;      // a setlist opened from a link: { name, author, patches }
+let tabs = null;             // the side panel's tabs (js/tabs.js)
 
 // 'style' = mode A (style template), 'describe' = from a text description,
-// 'random' = mode B (random), 'build' = by hand from the pedal library.
+// 'random' = mode B (random), 'build' = by hand from the pedal library,
+// 'audio' = matched from an audio file (js/match-ui.js).
 function currentMode() {
   return document.querySelector('input[name="mode"]:checked').value;
 }
@@ -774,6 +784,7 @@ function showPedalRecipe(recipe, notes) {
   els.status.textContent = notes.length
     ? `Patch "${recipe.patchName}" read from the pedal. ${notes.join('. ')}.`
     : `Patch "${recipe.patchName}" read from the pedal.`;
+  showRecipeView();
 }
 
 // A recipe matched from an audio clip (match-ui.js). Like a pedal read, it has no seed.
@@ -783,6 +794,7 @@ function showMatchedRecipe(recipe, message) {
   els.seedInput.value = '';
   els.status.textContent = message;
   pedalUi?.recipeChanged();
+  showRecipeView({ scroll: narrowScreen.matches });
 }
 
 // The patch of the day (daily-ui.js). Its style goes into the Style dropdowns,
@@ -799,6 +811,7 @@ function showDailyRecipe(recipe) {
   els.favName.value = `Patch of the day ${recipe.daily}`;
   els.status.textContent = `Patch of the day for ${recipe.daily}: the same for everyone with the ${pedal.name} today.`;
   pedalUi?.recipeChanged();
+  showRecipeView();
 }
 
 // --- "Sounds like" presets ---
@@ -815,7 +828,7 @@ function showPresetRecipe(recipe, preset) {
   els.favName.value = preset.name;
   els.status.textContent = `"${preset.name}" opened: inspired by ${preset.inspiredBy}. Turn the knobs to taste.`;
   pedalUi?.recipeChanged();
-  els.slots.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  showRecipeView();
 }
 
 // Copies text for the patch of the day section; true if it worked.
@@ -864,6 +877,57 @@ function renderCredit(recipe) {
   const text = creditLine(recipe);
   els.recipeCredit.textContent = text;
   els.recipeCredit.hidden = !text;
+  renderNotes(recipe);
+}
+
+// The notes are edited in the Share menu; the card shows them so a link's notes are seen.
+function renderNotes(recipe) {
+  const notes = recipe?.notes?.trim() ?? '';
+  els.recipeNotes.textContent = notes;
+  els.recipeNotes.hidden = !notes;
+}
+
+// --- Tabs (#89) and the phone layout ---
+
+// After a recipe is opened from any tab: phones show it (Create tab, controls
+// folded) and scroll to it; wider screens always show the card.
+function showRecipeView({ scroll = true } = {}) {
+  if (narrowScreen.matches) {
+    tabs?.show('create');
+    foldCreate(true);
+  }
+  if (scroll) els.slots.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+// The one line the folded Create controls show on phones, e.g. "Funk · Fingers · Warm".
+function createSummaryText() {
+  const picked = (select) => (select.value ? select.selectedOptions[0]?.textContent : '');
+  switch (currentMode()) {
+    case 'style': return [picked(els.genre), picked(els.playingStyle), picked(els.tone)].filter(Boolean).join(' · ') || 'Style';
+    case 'describe': {
+      const text = els.describeText.value.trim();
+      return text ? `“${text.length > 36 ? `${text.slice(0, 35)}…` : text}”` : 'Describe';
+    }
+    case 'random': return 'Random';
+    case 'build': return 'Build by hand';
+    default: return 'Match from audio';
+  }
+}
+
+// Phones only: fold the Create controls into one line so the recipe is on the
+// first screen. Audio mode never folds: its file picker is the whole point.
+function foldCreate(fold) {
+  const folded = fold && narrowScreen.matches && currentMode() !== 'audio';
+  els.createPanel.classList.toggle('folded', folded);
+  els.createSummary.hidden = !folded;
+  els.createSummary.setAttribute('aria-expanded', String(!folded));
+  if (folded) {
+    els.createSummary.replaceChildren(el('span', 'summary-text', createSummaryText()), el('span', 'summary-change', 'Change'));
+  }
+}
+
+function closeShareMenu() {
+  els.shareMenu.open = false;
 }
 
 // --- Share links (#56): the recipe lives in the page address (js/share-link.js) ---
@@ -933,6 +997,7 @@ function restoreStyle(recipe, hash) {
 
 async function copyShareLink() {
   if (!currentRecipe?.slots.length) return;
+  closeShareMenu();
   writeLink();
   const name = currentRecipe.patchName?.trim();
   await shareOrCopy(shareUrl(), {
@@ -1006,7 +1071,10 @@ async function openLink(hash) {
     if (!(await usePedal(linkPedal))) return false;
     onModeChange(); // the switch cleared the card; roll one in case the link is bad
   }
-  if (kind === 'setlist') return openSetlistLink(hash, fail);
+  if (kind === 'setlist') {
+    tabs?.show('saved', { remember: false });
+    return openSetlistLink(hash, fail);
+  }
   const { recipe, error } = decodeRecipe(hash, effectsById, pedal);
   if (error) return fail(error);
   restoreStyle(recipe, hash);
@@ -1017,6 +1085,10 @@ async function openLink(hash) {
   const credit = creditLine(recipe);
   els.status.textContent = `Recipe opened from a share link${credit ? ` (${credit.charAt(0).toLowerCase()}${credit.slice(1)})` : ''}.`;
   pedalUi?.recipeChanged();
+  if (narrowScreen.matches) {
+    tabs?.show('create', { remember: false });
+    foldCreate(true);
+  }
   return true;
 }
 
@@ -1083,7 +1155,7 @@ function renderSetlist() {
       els.seedInput.value = currentRecipe.seed === null ? '' : String(currentRecipe.seed);
       els.status.textContent = `"${patch.name}" opened from the setlist.`;
       pedalUi?.recipeChanged();
-      els.slots.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      showRecipeView();
     });
     li.append(button);
     if (patch.recipe.notes) li.append(el('span', 'setlist-notes', patch.recipe.notes));
@@ -1200,6 +1272,8 @@ function onModeChange({ initial = false } = {}) {
   els.describeControls.hidden = mode !== 'describe';
   els.seedForm.hidden = mode === 'build';
   els.library.hidden = mode !== 'build';
+  els.matchSection.hidden = mode !== 'audio';
+  els.createControls.hidden = mode === 'audio';
   if (mode === 'build') {
     // Edit chain is on while building, for moving and removing pedals.
     if (!editingChain) toggleEditChain();
@@ -1209,6 +1283,12 @@ function onModeChange({ initial = false } = {}) {
   // Locks belong to mode B; drop them when switching so they don't come back unexpectedly.
   if (currentRecipe) {
     for (const slot of currentRecipe.slots) slot.locked = false;
+  }
+  if (mode === 'audio') {
+    // The card keeps what it has until a file is matched.
+    currentRecipe ??= { pedal: pedal.id, seed: null, edited: true, slots: [] };
+    render(currentRecipe);
+    return;
   }
   if (mode === 'describe' && !els.describeText.value.trim()) {
     // Nothing to describe yet: keep the card as it is (an empty one after a
@@ -1464,7 +1544,7 @@ function openFavourite(fav) {
   render(currentRecipe);
   els.seedInput.value = currentRecipe.seed === null ? '' : String(currentRecipe.seed);
   els.status.textContent = `Favourite "${fav.name}" opened.`;
-  els.slots.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  showRecipeView();
 }
 
 function saveCurrent(event) {
@@ -1629,7 +1709,25 @@ async function init() {
   els.includePedal.checked = loadFlag(PEDAL_KEY, false);
   els.includePedal.addEventListener('change', () => saveFlag(PEDAL_KEY, els.includePedal.checked));
 
-  els.roll.addEventListener('click', () => (currentMode() === 'build' ? startBuild(false) : show(randomSeed())));
+  els.roll.addEventListener('click', () => {
+    if (currentMode() === 'build') startBuild(false);
+    else show(randomSeed());
+    foldCreate(true);
+  });
+  els.createSummary.addEventListener('click', () => {
+    foldCreate(false);
+    els.createPanel.querySelector('.segmented input:checked')?.focus();
+  });
+  // The Share menu closes on Escape and on a click anywhere else.
+  els.shareMenu.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && els.shareMenu.open) {
+      closeShareMenu();
+      els.shareMenu.querySelector('summary').focus();
+    }
+  });
+  document.addEventListener('click', (event) => {
+    if (els.shareMenu.open && !els.shareMenu.contains(event.target)) closeShareMenu();
+  });
   els.librarySearch.addEventListener('input', renderLibrary);
   els.libraryHide.checked = loadFlag(HIDE_BLOCKED_KEY, false);
   els.libraryHide.addEventListener('change', () => {
@@ -1640,8 +1738,14 @@ async function init() {
   els.includePedal.addEventListener('change', () => currentRecipe && render(currentRecipe));
   els.copy.addEventListener('click', copyRecipe);
   els.copyLink.addEventListener('click', copyShareLink);
-  els.submitGallery.addEventListener('click', submitToGallery);
-  els.saveImage.addEventListener('click', saveImage);
+  els.submitGallery.addEventListener('click', () => {
+    closeShareMenu();
+    submitToGallery();
+  });
+  els.saveImage.addEventListener('click', () => {
+    closeShareMenu();
+    saveImage();
+  });
   // Patch name and level belong to the recipe: copied, saved with favourites
   // and sent to the pedal (pedal-ui.js reads the same fields).
   els.patchName.addEventListener('input', () => {
@@ -1662,6 +1766,7 @@ async function init() {
     if (!currentRecipe) return;
     if (els.patchNotes.value.trim()) currentRecipe.notes = els.patchNotes.value;
     else delete currentRecipe.notes;
+    renderNotes(currentRecipe);
     updateLink();
   });
   try {
@@ -1673,15 +1778,23 @@ async function init() {
     saveText(NICKNAME_KEY, els.nickname.value.trim());
     updateLink();
   });
-  if (shareSheet) els.copyLink.textContent = 'Share';
+  if (shareSheet) els.copyLink.textContent = 'Share link';
   els.editChain.addEventListener('click', toggleEditChain);
   // Free slots are drawn differently on phones (renderEmptySlot).
-  narrowScreen.addEventListener('change', () => currentRecipe && render(currentRecipe));
+  narrowScreen.addEventListener('change', () => {
+    if (currentRecipe) render(currentRecipe);
+    foldCreate(narrowScreen.matches);
+  });
 
   for (const select of [els.genre, els.playingStyle, els.tone]) {
     select.addEventListener('change', () => show(randomSeed()));
   }
-  for (const input of els.modeInputs) input.addEventListener('change', () => onModeChange());
+  for (const input of els.modeInputs) {
+    input.addEventListener('change', () => {
+      onModeChange();
+      foldCreate(false);
+    });
+  }
   els.seedForm.addEventListener('submit', (event) => {
     event.preventDefault();
     const seed = Number(els.seedInput.value);
@@ -1692,8 +1805,10 @@ async function init() {
     show(seed);
   });
 
+  tabs = initTabs();
   restoreMode();
   onModeChange({ initial: true });
+  foldCreate(true);
   // A link pasted into the address bar of an open page only changes the hash.
   window.addEventListener('hashchange', () => {
     if (location.hash !== writtenHash) openLink(location.hash);

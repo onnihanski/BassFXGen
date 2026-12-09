@@ -804,8 +804,8 @@ button.small.danger { border-color: var(--danger); color: var(--danger); font-we
 .patch-fields input { min-height: 38px; padding: 6px 10px; }
 #midi-name { width: 14em; }
 #midi-level { width: 6em; }
-#submit-gallery { margin-left: auto; min-height: 38px; padding: 6px 14px; }
-#nickname { width: 12em; }
+#submit-gallery { min-height: 38px; padding: 6px 14px; }
+.share-pop #nickname { width: 100%; }
 /* Patch notes and credit travel with share links (#73). */
 .patch-fields .notes-field { flex: 1 1 100%; align-items: flex-start; line-height: 38px; }
 .patch-fields textarea {
@@ -883,20 +883,62 @@ body.app {
   padding: 0;
   min-height: 100vh;
   display: grid;
-  grid-template-columns: 280px minmax(0, 1fr) 320px;
+  grid-template-columns: 340px minmax(0, 1fr);
   grid-template-rows: auto 1fr auto;
-  grid-template-areas: "top top top" "left centre right" "foot foot foot";
+  grid-template-areas: "top top" "side centre" "foot foot";
 }
-.site-foot { grid-area: foot; order: 99; padding: 16px 28px 28px; color: var(--muted); font-size: 0.8rem; }
+.site-foot { grid-area: foot; padding: 16px 28px 28px; color: var(--muted); font-size: 0.8rem; }
 .topbar {
   grid-area: top;
   display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px;
   padding: 10px 16px;
 }
 .col { min-width: 0; display: flex; flex-direction: column; }
-.col-left { grid-area: left; }
+.side { grid-area: side; }
 .col-centre { grid-area: centre; }
-.col-right { grid-area: right; }
+
+/* Tabs (#89, js/tabs.js): Create, Discover, Saved, Pedal. */
+.tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; }
+.app .tabs button[role="tab"] {
+  min-height: 40px; padding: 0 6px; border-radius: 10px;
+  background: transparent; color: var(--muted); font-weight: 600; font-size: 0.9rem;
+}
+.app .tabs button[role="tab"][aria-selected="true"] { background: rgba(255, 255, 255, 0.22); color: var(--text); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3); }
+.app .tabs button[role="tab"]:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.panel { gap: 18px; }
+.create-summary { display: none; }
+.community-card { display: flex; flex-direction: column; gap: 10px; font-size: 0.9rem; }
+.community-card h2, .community-card .note { margin: 0; }
+.community-card .note { color: var(--muted); line-height: 1.45; }
+.button-link {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 40px; padding: 6px 14px;
+  border-radius: 12px; background: rgba(255, 255, 255, 0.12); text-decoration: none; font-weight: 600;
+}
+.button-link:hover { background: rgba(255, 255, 255, 0.22); }
+
+/* Options: folded settings in the Create tab. */
+.settings > summary { cursor: pointer; list-style-position: inside; }
+.settings[open] > summary { margin-bottom: 12px; }
+
+/* Share menu on the recipe card. */
+.share-menu { position: relative; }
+.share-menu > summary {
+  display: flex; align-items: center; min-height: 40px; padding: 6px 14px; border-radius: 10px;
+  background: rgba(255, 255, 255, 0.12); cursor: pointer; list-style: none; font-weight: 600;
+}
+.share-menu > summary::-webkit-details-marker { display: none; }
+.share-menu > summary::after { content: "▾"; margin-left: 6px; font-size: 0.8em; }
+.share-menu[open] > summary { background: rgba(255, 255, 255, 0.22); }
+.share-pop {
+  position: absolute; z-index: 30; right: 0; top: calc(100% + 8px);
+  width: min(320px, calc(100vw - 32px)); padding: 14px;
+  display: flex; flex-direction: column; gap: 10px;
+  background: #1b2347; border-radius: 16px; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+}
+.share-pop label { display: flex; flex-direction: column; gap: 4px; font-size: 0.82rem; color: var(--muted); }
+.share-pop input, .share-pop textarea { width: 100%; max-width: none; font: inherit; }
+.app .share-pop button { width: 100%; }
+.recipe-notes { white-space: pre-wrap; }
 
 .brand { display: flex; flex-direction: column; min-width: 0; margin-right: auto; }
 .app h1 { font-size: 1.05rem; margin: 0; letter-spacing: 0; }
@@ -912,7 +954,7 @@ body.app {
 .app .mode-switch { display: flex; flex-direction: column; gap: 8px; margin: 0; }
 .app .mode-switch legend { float: none; padding: 0 0 8px; margin: 0; }
 .segmented {
-  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
   padding: 3px; gap: 3px;
   background: var(--field); border: 1px solid var(--line); border-radius: 10px;
 }
@@ -923,7 +965,7 @@ body.app {
 .app .segmented label:has(input:checked) { background: #2b2d33; color: #fff; font-weight: 600; }
 .app .segmented label:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 1px; }
 .app .segmented input { position: absolute; opacity: 0; pointer-events: none; }
-.topbar .mode-switch legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.mode-switch legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
 .gen { display: flex; flex-direction: column; gap: 14px; }
 .gen:not(:has(> :not([hidden]))) { display: none; }
@@ -1016,23 +1058,9 @@ body.app {
 .app .save-form input { max-width: none; min-width: 0; }
 .col .save-form input { flex-basis: 100%; }
 
-@media (max-width: 1100px) {
-  body.app { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; grid-template-areas: none; }
-  .topbar, .site-foot { grid-area: auto; }
-  /* One column: the parts become the rows, controls first. */
-  .col { display: contents; }
-  .col > [data-piece] { min-width: 0; }
-  .col > [data-piece="modes"] { order: 1; }
-  .col > [data-piece="gen"] { order: 2; }
-  .col > [data-piece="create"] { order: 3; }
-  .col > [data-piece="settings"] { order: 4; }
-  .col > [data-piece="recipe"] { order: 5; }
-  .col > [data-piece="library"] { order: 6; }
-  .col > [data-piece="daily"] { order: 6; }
-  .col > [data-piece="soundslike"] { order: 6; }
-  .col > [data-piece="match"] { order: 7; }
-  .col > [data-piece="favourites"] { order: 8; }
-  .col > [data-piece="midi"] { order: 9; }
+@media (max-width: 759px) {
+  body.app { grid-template-columns: minmax(0, 1fr); grid-template-areas: "top" "side" "centre" "foot"; }
+}
 }
 
 /* Like / dislike: a heart and a broken heart. A pressed one is filled. */
@@ -1226,7 +1254,7 @@ body.app {
   --glass: rgba(255, 255, 255, 0.085);
   --glass-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 18px 40px rgba(0, 0, 0, 0.28);
   background: var(--bg);
-  grid-template-columns: 300px minmax(0, 1fr) 290px;
+  grid-template-columns: 340px minmax(0, 1fr);
   gap: 22px;
   padding: 20px 28px 48px;
   align-items: start;
@@ -1276,7 +1304,6 @@ body.app::after {
 .app .segmented { background: rgba(0, 0, 0, 0.28); border: 0; border-radius: 12px; padding: 4px; }
 .app .segmented label { border-radius: 9px; }
 .app .segmented label:has(input:checked) { background: rgba(255, 255, 255, 0.22); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3); }
-.app .topbar .mode-switch { min-width: 340px; }
 .app .app .app .app .live-toggle { background: rgba(255, 255, 255, 0.1); border: 0; border-radius: 12px; }
 .app .live-dot { background: #94a3b8; }
 .app .live-toggle:has(input:checked) { background: rgba(34, 197, 94, 0.3); box-shadow: 0 0 20px rgba(34, 197, 94, 0.45); }
@@ -1329,10 +1356,46 @@ body.app::after {
 .app .chip { border-color: rgba(255, 255, 255, 0.2); }
 .app a { color: #bfe6ff; }
 
-@media (max-width: 1100px) {
+/* Tablets and small laptops: a narrower panel keeps two columns. */
+@media (max-width: 1099px) and (min-width: 760px) {
+  body.app { grid-template-columns: 300px minmax(0, 1fr); padding: 16px 16px 40px; gap: 16px; }
+  .app .tabs button[role="tab"] { padding: 0 2px; font-size: 0.84rem; }
+}
+@media (max-width: 759px) {
   body.app { grid-template-columns: minmax(0, 1fr); padding: 12px 12px 40px; gap: 16px; }
   .app .topbar { position: static; }
-  .app .topbar .mode-switch { min-width: 0; flex: 1 1 100%; }
+}
+/* Desktop: the side panel stays in view while the recipe scrolls. */
+@media (min-width: 760px) {
+  .app .side { position: sticky; top: 96px; max-height: calc(100vh - 110px); overflow-y: auto; padding: 2px; margin: -2px; scrollbar-width: thin; }
+}
+/* Phones (#89): tabs as a bottom bar, the recipe only on Create, the Create
+   controls fold into one line (js/main.js foldCreate) and Create recipe sticks
+   above the bar. Matches narrowScreen in js/main.js. */
+@media (max-width: 640px) {
+  body.app { padding-bottom: calc(150px + env(safe-area-inset-bottom)); }
+  body.app:not([data-tab="create"]) .col-centre { display: none; }
+  .app .side > .tabs {
+    position: fixed; z-index: 40; left: 8px; right: 8px; bottom: calc(8px + env(safe-area-inset-bottom));
+    padding: 6px; border-radius: 18px;
+    background: rgba(20, 26, 56, 0.92);
+  }
+  .app .tabs button[role="tab"] { min-height: 48px; }
+  .create-summary {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%;
+    min-height: 52px; padding: 10px 18px; border-radius: 18px; text-align: left;
+  }
+  .create-summary[hidden] { display: none; }
+  .create-summary .summary-text { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
+  .create-summary .summary-change { flex: none; color: var(--accent); font-weight: 600; }
+  .panel.folded .create-body > :not([data-piece="create"]),
+  .panel.folded .seed-form { display: none; }
+  /* No glass behind Create recipe: a backdrop filter would pin the fixed button to the card. */
+  .app .panel .col.create-body > [data-piece="create"]:not(.recipe) { padding: 0; background: none; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .app #panel-create #roll {
+    position: fixed; z-index: 39; left: 12px; right: 12px; bottom: calc(80px + env(safe-area-inset-bottom));
+  }
+  .share-pop { position: fixed; z-index: 45; left: 12px; right: 12px; top: auto; bottom: calc(144px + env(safe-area-inset-bottom)); width: auto; max-height: calc(100vh - 170px); overflow-y: auto; }
 }
 @media (hover: none), (max-width: 640px) {
   .app .slots { transform: none; }
