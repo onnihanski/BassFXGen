@@ -1,11 +1,12 @@
 // "Listen" (#94): short loops to play through a recipe, made in the browser
 // with a plucked-string model (Karplus-Strong), so no recording or licence is
 // needed. Pure: returns plain Float32Arrays; js/preview-audio.js plays them.
+// Any tempo (#105): notes are written in beats, so the loop is re-timed, not stretched.
 
-const BPM = 100;
+export const DEFAULT_BPM = 100;
 const BARS = 4;
-const BEAT = 60 / BPM;
-export const LOOP_SECONDS = BARS * 4 * BEAT;
+export const loopSeconds = (bpm = DEFAULT_BPM) => (BARS * 4 * 60) / bpm;
+export const LOOP_SECONDS = loopSeconds(DEFAULT_BPM);
 
 const midiHz = (n) => 440 * 2 ** ((n - 69) / 12);
 
@@ -102,10 +103,11 @@ function pluck(out, start, f0, seconds, sr, { pluckHz, fade, body, velocity, see
   }
 }
 
-// The loop as mono samples at sampleRate, peaks at about -6 dBFS.
-export function renderLoop(id, sampleRate) {
+// The loop as mono samples at sampleRate and bpm, peaks at about -6 dBFS.
+export function renderLoop(id, sampleRate, bpm = DEFAULT_BPM) {
   const loop = LOOPS.find((l) => l.id === id) ?? LOOPS[0];
-  const out = new Float32Array(Math.round(LOOP_SECONDS * sampleRate));
+  const BEAT = 60 / bpm;
+  const out = new Float32Array(Math.round(loopSeconds(bpm) * sampleRate));
   loop.notes.forEach(([note, beat, beats, velocity = 1], i) => {
     const start = Math.round(beat * BEAT * sampleRate);
     if (start >= out.length) return;

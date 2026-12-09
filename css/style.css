@@ -815,6 +815,7 @@ button.small.danger { border-color: var(--danger); color: var(--danger); font-we
 .patch-fields textarea { line-height: 1.4; }
 .credit { flex-basis: 100%; margin: 0; font-size: 0.9rem; color: var(--muted); font-style: italic; }
 .credit[hidden] { display: none; }
+.practice-hint { font-style: normal; font-variant-numeric: tabular-nums; }
 
 /* Setlists: all favourites in one link (#75). */
 .setlist-share { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 16px; }
@@ -1414,6 +1415,16 @@ body.app::after {
 .patch-fields .listen #listen-cab { max-width: 11em; }
 .patch-fields .listen-volume input { width: 6.5em; min-height: 0; padding: 0; accent-color: var(--accent); }
 .patch-fields .listen-dry { font-size: 0.9rem; color: var(--muted); }
+.patch-fields .listen-tempo { display: inline-flex; align-items: center; gap: 6px; font-size: 0.9rem; color: var(--muted); }
+.patch-fields .listen-tempo input { width: 4.6em; min-height: 38px; font-variant-numeric: tabular-nums; }
+.listen-tap { min-height: 38px; padding: 6px 12px; }
+.patch-fields .listen-count-in { font-size: 0.9rem; color: var(--muted); }
+.listen-ab { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; flex-basis: 100%; }
+.listen-ab button { min-height: 38px; padding: 6px 12px; }
+.listen-ab button[hidden] { display: none; }
+.listen-ab #listen-ab[aria-pressed="true"] { border-color: var(--accent); }
+.listen-ab .option { font-size: 0.9rem; color: var(--muted); }
+.listen-ab-note { font-size: 0.85rem; color: var(--muted); flex: 1 1 14em; }
 .listen-status { flex-basis: 100%; margin: 0; font-size: 0.82rem; color: var(--muted); line-height: 1.4; }
 .listen-status:empty { display: none; }
 @media (max-width: 640px) {
