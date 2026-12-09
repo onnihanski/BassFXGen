@@ -525,6 +525,10 @@ export function createEngine(ctx, { worklet = false } = {}) {
   chainOut.connect(level).connect(volume);
   inputBus.connect(dryPath).connect(volume);
   volume.connect(limiter).connect(ctx.destination);
+  // Drums (#109) skip the chain and the Level knob, and follow the listening volume.
+  const drumBus = gain(0.55);
+  drumBus.connect(volume);
+  let drumSources = [];
 
   let blocks = [];
   let shape = null;
@@ -588,20 +592,51 @@ export function createEngine(ctx, { worklet = false } = {}) {
     },
     setVolume(v) { set(volume.gain, v); },
     setLevel(v) { set(level.gain, v); },
-    // A looping AudioBuffer or a MediaStream (live input).
-    play(input) {
+    // A looping AudioBuffer or a MediaStream (live input). when: context time
+    // to start a buffer at (0 = now), so it can line up with the drums.
+    play(input, when = 0) {
       this.stopSource();
       if (input instanceof AudioBuffer) {
         const node = ctx.createBufferSource();
         node.buffer = input;
         node.loop = true;
         node.connect(inputBus);
-        node.start();
+        node.start(when);
         source = node;
       } else {
         source = ctx.createMediaStreamSource(input);
         source.connect(inputBus);
       }
+    },
+    // Drums: an optional one-shot count-in at `when`, then the looping groove
+    // right after it (or at `when` without a count-in).
+    playDrums(loop, { countIn = null, when = 0 } = {}) {
+      this.stopDrums();
+      let at = when || now();
+      if (countIn) {
+        const one = ctx.createBufferSource();
+        one.buffer = countIn;
+        one.connect(drumBus);
+        one.start(at);
+        drumSources.push(one);
+        at += countIn.duration;
+      }
+      if (loop) {
+        const node = ctx.createBufferSource();
+        node.buffer = loop;
+        node.loop = true;
+        node.connect(drumBus);
+        node.start(at);
+        drumSources.push(node);
+      }
+      return at;
+    },
+    stopDrums() {
+      for (const node of drumSources) {
+        try { node.stop(); } catch { /* already stopped */ }
+        node.disconnect();
+      }
+      drumSources = [];
     },
     stopSource() {
       if (!source) return;

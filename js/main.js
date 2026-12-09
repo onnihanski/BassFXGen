@@ -1710,7 +1710,7 @@ async function init() {
   pedalUi = initPedal(() => currentRecipe, () => effectsById, () => pedal, showPedalRecipe);
   previewUi = initPreview({
     getRecipe: () => currentRecipe, getEffectsById: () => effectsById, getPedal: () => pedal,
-    getTempo: () => (currentRecipe?.slots.length ? practiceHint(styles, currentRecipe)?.bpm ?? null : null),
+    getPractice: () => (currentRecipe?.slots.length ? practiceHint(styles, currentRecipe) : null),
   });
   matchUi = initMatch({
     getPedal: () => pedal, getEffects: () => effects, getInstalledAddons: installedAddons, showRecipe: showMatchedRecipe,

@@ -6,6 +6,7 @@
 import { planChain, chainShape, notSimulated } from './preview-plan.js';
 import { loopsFor, renderLoop, DEFAULT_BPM } from './preview-loops.js';
 import { clampBpm, tapTempo } from './practice-tempo.js';
+import { GROOVES, grooveForRhythm, renderDrums, renderCountIn } from './drum-synth.js';
 import { createEngine, loadWorklet } from './preview-audio.js';
 import { calibrateChain } from './preview-calibrated.js';
 import { parseResults } from './calibration.js';
@@ -13,6 +14,8 @@ import { parseResults } from './calibration.js';
 const SOURCE_KEY = 'bassfxgen.listenSource';
 const VOLUME_KEY = 'bassfxgen.listenVolume';
 const TEMPO_KEY = 'bassfxgen.listenTempo'; // last tempo, for recipes without a practice tempo
+const DRUMS_KEY = 'bassfxgen.listenDrums'; // 'off', 'auto' or a groove id (#109)
+const COUNT_IN_KEY = 'bassfxgen.listenCountIn';
 const CAB_KEY = 'bassfxgen.listenCab'; // 'auto' or 'none'; a loaded IR file is not kept
 // Measurements from calibrate.html (the page keeps its results under this key) and
 // whether Listen should use them (set on that page).
@@ -29,8 +32,8 @@ function save(key, value) {
 }
 
 // getRecipe() -> current recipe or null, getEffectsById() -> Map, getPedal() -> pedal,
-// getTempo() -> the recipe's practice tempo in BPM, or null (#105).
-export function initPreview({ getRecipe, getEffectsById, getPedal, getTempo = () => null }) {
+// getPractice() -> the recipe's practice hint { bpm, rhythm } (#105, #109), or null.
+export function initPreview({ getRecipe, getEffectsById, getPedal, getPractice = () => null }) {
   const $ = (id) => document.getElementById(id);
   const els = {
     play: $('listen-play'),
@@ -43,6 +46,8 @@ export function initPreview({ getRecipe, getEffectsById, getPedal, getTempo = ()
     status: $('listen-status'),
     tempo: $('listen-tempo'),
     tap: $('listen-tap'),
+    drums: $('listen-drums'),
+    countIn: $('listen-count-in'),
   };
   if (!els.play) return { refresh() {} };
   if (!(window.AudioContext || window.webkitAudioContext)) {
@@ -61,7 +66,7 @@ export function initPreview({ getRecipe, getEffectsById, getPedal, getTempo = ()
   let ownIr = null;         // { buffer, name } of the user's own cabinet impulse response
   const loopCache = new Map(); // `${loop id}@${rate}@${bpm}` -> AudioBuffer
   let hintBpm = null;       // the practice tempo last put in the field
-  let startedBpm = null;    // the tempo the loop was started at
+  let startedBpm = null;    // the tempo the loop and drums were started at
 
   const say = (text) => { els.status.textContent = text; };
   const isGuitar = () => getPedal().id === 'g2four';
@@ -145,7 +150,7 @@ export function initPreview({ getRecipe, getEffectsById, getPedal, getTempo = ()
   // A new recipe with a practice tempo moves the field to it; a hand-set
   // tempo stays until then.
   function followRecipeTempo() {
-    const hint = getTempo();
+    const hint = getPractice()?.bpm;
     if (!hint || hint === hintBpm) return false;
     hintBpm = hint;
     if (hint === bpm()) return false;
@@ -160,8 +165,8 @@ export function initPreview({ getRecipe, getEffectsById, getPedal, getTempo = ()
     // Typing "120" passes 1 and 12 on the way, so wait a moment before re-rendering.
     // The field's change event also fires on blur (e.g. when Stop is pressed): only
     // a new tempo restarts, and only if still playing by then.
-    const restart = () => { if (playingLoop() && bpm() !== startedBpm) start(); };
-    if (playingLoop()) retime = setTimeout(restart, now ? 0 : 400);
+    const restart = () => { if (playing && bpm() !== startedBpm) start(); };
+    if (playing) retime = setTimeout(restart, now ? 0 : 400);
   }
   els.tempo.value = String(clampBpm(Number(load(TEMPO_KEY, DEFAULT_BPM)) || DEFAULT_BPM));
   els.tempo.addEventListener('input', () => {
@@ -177,11 +182,55 @@ export function initPreview({ getRecipe, getEffectsById, getPedal, getTempo = ()
     if (tapped) setTempo(tapped);
   });
 
+  // --- Drums (#109) ---
+  const AUTO = 'auto';
+  els.drums.replaceChildren(
+    new Option('Drums: off', 'off'),
+    new Option('Drums: auto', AUTO),
+    ...GROOVES.map((g) => new Option(`Drums: ${g.label}`, g.id)),
+  );
+  const savedDrums = load(DRUMS_KEY, 'off');
+  els.drums.value = [...els.drums.options].some((o) => o.value === savedDrums) ? savedDrums : 'off';
+  els.countIn.checked = load(COUNT_IN_KEY, 'off') === 'on';
+  let autoGroove = 'eight';
+  // Auto follows the recipe's pedal rhythm; true when that changed the groove.
+  function followRecipeGroove() {
+    const rhythm = getPractice()?.rhythm;
+    const next = rhythm ? grooveForRhythm(rhythm) : 'eight';
+    const label = GROOVES.find((g) => g.id === next).label;
+    els.drums.options[1].textContent = `Drums: auto (${label})`;
+    const changed = next !== autoGroove;
+    autoGroove = next;
+    return changed && els.drums.value === AUTO;
+  }
+  const grooveId = () => (els.drums.value === AUTO ? autoGroove : els.drums.value);
+  const drumCache = new Map();
+  function cached(key, make) {
+    if (!drumCache.has(key)) {
+      if (drumCache.size >= 8) drumCache.delete(drumCache.keys().next().value);
+      const samples = make();
+      const buffer = ctx.createBuffer(1, samples.length, ctx.sampleRate);
+      buffer.copyToChannel(samples, 0);
+      drumCache.set(key, buffer);
+    }
+    return drumCache.get(key);
+  }
+  const drumLoop = () => (els.drums.value === 'off' ? null
+    : cached(`${grooveId()}@${ctx.sampleRate}@${bpm()}`, () => renderDrums(grooveId(), ctx.sampleRate, bpm())));
+  const countInBuffer = () => (els.countIn.checked
+    ? cached(`count@${ctx.sampleRate}@${bpm()}`, () => renderCountIn(ctx.sampleRate, bpm())) : null);
+  els.drums.addEventListener('change', () => {
+    save(DRUMS_KEY, els.drums.value);
+    if (playing) start();
+  });
+  els.countIn.addEventListener('change', () => save(COUNT_IN_KEY, els.countIn.checked ? 'on' : 'off'));
+
   function refresh() {
     // Another pedal: a bass loop on the guitar pedal (or back) changes to that pedal's loop.
     const switched = fillSources();
     const retimed = followRecipeTempo();
-    if ((switched || retimed) && playingLoop()) start();
+    const regrooved = followRecipeGroove();
+    if (((switched || retimed) && playingLoop()) || (regrooved && playing)) start();
     if (!engine) return;
     const recipe = getRecipe();
     const chain = recipe ? planned(recipe) : [];
@@ -192,7 +241,6 @@ export function initPreview({ getRecipe, getEffectsById, getPedal, getTempo = ()
 
   async function loopBuffer(id) {
     const tempo = bpm();
-    startedBpm = tempo;
     const key = `${id}@${ctx.sampleRate}@${tempo}`;
     if (!loopCache.has(key)) {
       // Keep a few tempos only: a slow loop is several MB.
@@ -235,6 +283,7 @@ export function initPreview({ getRecipe, getEffectsById, getPedal, getTempo = ()
       input = clip.buffer;
     } else if (which === LIVE) {
       if (!navigator.mediaDevices?.getUserMedia) { say('This browser can’t use live input.'); return; }
+      stopStream(); // a restart (new tempo or drums) asks for the input again
       try {
         // Raw sound: no echo cancelling or level riding, which would change the tone.
         stream = await navigator.mediaDevices.getUserMedia({
@@ -249,7 +298,13 @@ export function initPreview({ getRecipe, getEffectsById, getPedal, getTempo = ()
       input = await loopBuffer(which);
     }
     try {
-      engine.play(input);
+      // Loop and drums start together, after the count-in if there is one.
+      // Live input can't wait, so it starts now and the clicks only count you in.
+      startedBpm = bpm();
+      const drums = drumLoop();
+      const countIn = playing ? null : countInBuffer();
+      const at = drums || countIn ? engine.playDrums(drums, { countIn, when: ctx.currentTime + 0.05 }) : 0;
+      engine.play(input, input instanceof AudioBuffer ? at : 0);
     } catch (err) {
       stopStream();
       say(`Couldn't play: ${err?.message ?? err}`);
@@ -262,6 +317,7 @@ export function initPreview({ getRecipe, getEffectsById, getPedal, getTempo = ()
 
   function stop() {
     engine?.stopSource();
+    engine?.stopDrums();
     stopStream();
     setPlaying(false);
     say('');
