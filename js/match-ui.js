@@ -1,4 +1,4 @@
-// "Match from audio" section in the sidebar. The user picks an audio file and a
+// "Match from audio" section of the page. The user picks an audio file and a
 // part of it; the browser decodes it with Web Audio and js/audio-analysis.js
 // measures it. Nothing is uploaded: the file never leaves this computer.
 

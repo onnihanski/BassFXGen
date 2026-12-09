@@ -8,21 +8,13 @@
   <script type="module" src="js/main.js"></script>
 </head>
 <body class="app">
-  <aside class="sidebar" aria-label="Create a recipe">
-    <header class="site-header">
+  <header class="topbar">
+    <div class="brand" data-piece="brand">
       <h1 id="app-title">B2 Four Tone Generator</h1>
-      <p class="lead">Patch recipes for the Zoom <span id="pedal-name">B2 Four</span>, to enter on the pedal by hand.
-        <a href="gallery.html">See every pedal in the gallery</a>.</p>
-    </header>
+      <p class="lead">Recipes for the Zoom <span id="pedal-name">B2 Four</span> · <a href="gallery.html">Pedal gallery</a></p>
+    </div>
 
-    <label class="side-field pedal-select">Pedal
-      <select id="pedal">
-        <option value="b2four" selected>B2 Four (bass)</option>
-        <option value="g2four">G2 Four (guitar)</option>
-      </select>
-    </label>
-
-    <fieldset class="mode-switch">
+    <fieldset class="mode-switch" data-piece="modes">
       <legend>Mode</legend>
       <div class="segmented">
         <label><input type="radio" name="mode" value="style" checked> Style</label>
@@ -33,7 +25,22 @@
       <span id="style-mode-note" class="note" hidden>No style templates for this pedal yet.</span>
     </fieldset>
 
-    <section id="style-controls" class="style-controls" aria-label="Style template">
+    <label class="pedal-select" data-piece="pedal">Pedal
+      <select id="pedal">
+        <option value="b2four" selected>B2 Four (bass)</option>
+        <option value="g2four">G2 Four (guitar)</option>
+      </select>
+    </label>
+
+    <label class="option live-toggle" id="midi-live-row" data-piece="live" title="Live: every roll and tweak plays on the pedal right away" hidden>
+      <input id="midi-live" type="checkbox">
+      <span class="live-dot" aria-hidden="true"></span> Live<span class="visually-hidden">: every roll and tweak plays on the pedal right away</span>
+    </label>
+  </header>
+
+  <aside class="col col-left" aria-label="Create a recipe">
+    <div class="gen" data-piece="gen">
+      <section id="style-controls" class="style-controls" aria-label="Style template">
       <label>Genre
         <select id="genre"></select>
       </label>
@@ -45,7 +52,7 @@
       </label>
     </section>
 
-    <section id="describe-controls" class="describe-controls" aria-label="Describe your tone" hidden>
+      <section id="describe-controls" class="describe-controls" aria-label="Describe your tone" hidden>
       <label for="describe-text">Describe your tone</label>
       <textarea id="describe-text" rows="3" maxlength="300" autocomplete="off" spellcheck="false"
                 placeholder="e.g. warm 80s chorus, fingers, a touch of grit"></textarea>
@@ -54,8 +61,9 @@
       <div id="describe-examples" class="chips" role="group" aria-label="Examples"></div>
       <div id="describe-result" class="describe-result" aria-live="polite"></div>
     </section>
+    </div>
 
-    <section class="controls" aria-label="Create">
+    <section class="controls" aria-label="Create" data-piece="create">
       <button type="button" id="roll" class="primary">Create recipe</button>
 
       <form id="seed-form" class="seed-form">
@@ -66,30 +74,7 @@
       </form>
     </section>
 
-    <section class="match" aria-labelledby="match-title">
-      <h2 id="match-title" class="side-heading">Match from audio <span class="badge">Experimental</span></h2>
-      <p class="note">Load a song or, better, an isolated <span id="match-instrument">bass</span> track, and the
-        app guesses a recipe that sounds like it. The file stays on this computer; nothing is uploaded.
-        It's a rough starting point, not a copy.</p>
-      <label class="match-file">Audio file
-        <input id="match-file" type="file" accept="audio/*,.mp3,.wav,.ogg,.m4a,.flac">
-      </label>
-      <audio id="match-player" controls preload="metadata" hidden></audio>
-      <div id="match-range" class="match-range" hidden>
-        <label>Start (s) <input id="match-start" type="number" min="0" step="0.1" inputmode="decimal"></label>
-        <button type="button" id="match-start-here" class="small">Start here</button>
-        <label>End (s) <input id="match-end" type="number" min="0" step="0.1" inputmode="decimal"></label>
-        <button type="button" id="match-end-here" class="small">End here</button>
-      </div>
-      <div class="match-actions">
-        <button type="button" id="match-run" disabled>Match this part</button>
-        <button type="button" id="match-again" hidden>Another version</button>
-      </div>
-      <p id="match-status" class="status" role="status" aria-live="polite"></p>
-      <ul id="match-findings" class="match-findings" aria-label="What was heard"></ul>
-    </section>
-
-    <section class="settings" aria-labelledby="settings-title">
+    <section class="settings" aria-labelledby="settings-title" data-piece="settings">
       <h2 id="settings-title" class="side-heading">Settings</h2>
       <label class="option">
         <input id="include-pedal" type="checkbox">
@@ -113,10 +98,33 @@
         <div id="addon-list" class="addon-list"></div>
       </details>
     </section>
+
+    <section class="match" aria-labelledby="match-title" data-piece="match">
+      <h2 id="match-title" class="side-heading">Match from audio <span class="badge">Experimental</span></h2>
+      <p class="note">Load a song or, better, an isolated <span id="match-instrument">bass</span> track, and the
+        app guesses a recipe that sounds like it. The file stays on this computer; nothing is uploaded.
+        It's a rough starting point, not a copy.</p>
+      <label class="match-file">Audio file
+        <input id="match-file" type="file" accept="audio/*,.mp3,.wav,.ogg,.m4a,.flac">
+      </label>
+      <audio id="match-player" controls preload="metadata" hidden></audio>
+      <div id="match-range" class="match-range" hidden>
+        <label>Start (s) <input id="match-start" type="number" min="0" step="0.1" inputmode="decimal"></label>
+        <button type="button" id="match-start-here" class="small">Start here</button>
+        <label>End (s) <input id="match-end" type="number" min="0" step="0.1" inputmode="decimal"></label>
+        <button type="button" id="match-end-here" class="small">End here</button>
+      </div>
+      <div class="match-actions">
+        <button type="button" id="match-run" disabled>Match this part</button>
+        <button type="button" id="match-again" hidden>Another version</button>
+      </div>
+      <p id="match-status" class="status" role="status" aria-live="polite"></p>
+      <ul id="match-findings" class="match-findings" aria-label="What was heard"></ul>
+    </section>
   </aside>
 
-  <main class="workspace">
-    <section class="recipe" aria-labelledby="recipe-title">
+  <main class="col col-centre">
+    <section class="recipe" aria-labelledby="recipe-title" data-piece="recipe">
       <div class="recipe-head">
         <h2 id="recipe-title">Recipe</h2>
         <span id="recipe-seed" class="seed-tag"></span>
@@ -140,7 +148,7 @@
       <p id="status" class="status" role="status" aria-live="polite"></p>
     </section>
 
-    <section id="library" class="library" aria-labelledby="library-title" hidden>
+    <section id="library" class="library" aria-labelledby="library-title" hidden data-piece="library">
       <div class="library-head">
         <h2 id="library-title">Pedal library</h2>
         <span id="library-count" class="muted"></span>
@@ -154,10 +162,10 @@
       <div id="drop-dock" class="drop-dock" hidden aria-hidden="true"></div>
       <p id="library-status" class="status" role="status" aria-live="polite"></p>
     </section>
+  </main>
 
-
-    <div class="cards">
-      <section class="favourites" aria-labelledby="fav-title">
+  <aside class="col col-right" aria-label="Favourites and pedal">
+    <section class="favourites" aria-labelledby="fav-title" data-piece="favourites">
         <h2 id="fav-title">Favourites</h2>
         <form id="save-form" class="save-form">
           <label for="fav-name">Name</label>
@@ -173,7 +181,8 @@
         <ul id="fav-list" class="fav-list"></ul>
         <p id="fav-status" class="status" role="status" aria-live="polite"></p>
       </section>
-      <section class="midi-section" aria-labelledby="pedal-title">
+
+    <section class="midi-section" aria-labelledby="pedal-title" data-piece="midi">
         <h2 id="pedal-title">Pedal (MIDI) <span class="badge">Experimental</span></h2>
         <!-- The help text follows the selected pedal (js/pedal-ui.js). -->
         <p id="midi-help" class="hint">Connect the B2 Four to this computer with USB.</p>
@@ -184,10 +193,6 @@
         <label class="option" id="midi-confirm-row">
           <input id="midi-confirm" type="checkbox">
           The selected patch on the pedal may be overwritten
-        </label>
-        <label class="option" id="midi-live-row">
-          <input id="midi-live" type="checkbox">
-          Live: every roll and tweak plays on the pedal right away
         </label>
         <div class="pedal-actions">
           <button type="button" id="midi-send" disabled>Send recipe to pedal</button>
@@ -207,7 +212,6 @@
           <button type="button" id="midi-copy-log">Copy log</button>
         </details>
       </section>
-    </div>
-  </main>
+  </aside>
 </body>
 </html>

@@ -41,7 +41,7 @@ js/live-sync.js     Live-tila: lähettää pedaaliin vain muuttuneet parametrit 
 js/param-grid.js    nuppien todelliset askeleet (step/steps/stepsByMode, #27) (puhdas, testattava)
 js/tone-profile.js  sävyprofiili (basso/keski/diskantti, drive, kompressio, modulaatio, delay, reverb, oktaavi) → resepti; yhteinen "Match from audio"- ja "Describe your tone" -toiminnoille (#61) (puhdas, testattava)
 js/audio-analysis.js äänitiedoston mittaus → sävyprofiili, Web Audio vain sivulla (#61) (puhdas, testattava)
-js/match-ui.js      "Match from audio" -osio sivupalkissa (#61)
+js/match-ui.js      "Match from audio" -osio (#61)
 js/share-link.js    jakolinkki: resepti sivun osoitteessa (#v1/...), purku tarkistaa datan ja säännöt (#56) (puhdas, testattava)
 js/describe.js      Describe-tila: vapaa tekstikuvaus → resepti sanaston ja tyylipohjien avulla (puhdas, testattava)
 data/effects.json   pedaalin efektit ja parametrit
