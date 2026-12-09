@@ -28,6 +28,7 @@ import { initMatch } from './match-ui.js';
 import { saveRecipeImage } from './image-export.js';
 import { initTabs } from './tabs.js';
 import { initPreview } from './preview-ui.js';
+import { initLearn } from './learn-ui.js';
 
 const PEDAL_KEY = 'b2four.includePedal';
 const SELECTED_PEDAL_KEY = 'bassfxgen.pedal';
@@ -152,6 +153,7 @@ let linkTimer = null;        // a pending address update (knob turns come in bur
 let openSetlist = null;      // a setlist opened from a link: { name, author, patches }
 let tabs = null;             // the side panel's tabs (js/tabs.js)
 let previewUi = null;        // "Listen" bar on the recipe card, see preview-ui.js
+let learnUi = null;          // '?' help for effects and knobs, see learn-ui.js
 
 // 'style' = mode A (style template), 'describe' = from a text description,
 // 'random' = mode B (random), 'build' = by hand from the pedal library,
@@ -175,6 +177,10 @@ function renderSlot(slot, index) {
     onLock: () => toggleLock(index),
     onToggle: () => toggleOn(index),
     onChange: (paramName, value) => editValue(index, paramName, value),
+    onHelp: learnUi ? () => {
+      const current = currentRecipe.slots[index];
+      learnUi.open(effectsById.get(current.effectId), current.values);
+    } : null,
   });
   if (editingChain) li.append(renderEditBar(index));
   makeSlotDraggable(li, index);
@@ -542,6 +548,19 @@ function libraryItem({ effect, blocker }) {
       els.slots.classList.remove('drop-ready', 'drop-over');
       els.dropDock.hidden = true;
     });
+  }
+  // '?': what the pedal and its knobs do (js/learn-ui.js), next to Add or the reason.
+  if (learnUi) {
+    const about = el('button', 'lib-help', '?');
+    about.type = 'button';
+    about.setAttribute('aria-label', `What ${effect.name} and its knobs do`);
+    about.title = 'What this pedal and its knobs do';
+    about.addEventListener('click', () => learnUi.open(effect));
+    const last = item.lastElementChild;
+    const row = el('div', 'lib-actions');
+    if (last.matches('.lib-add, .lib-reason')) row.append(last);
+    row.append(about);
+    item.append(row);
   }
   return item;
 }
@@ -1683,6 +1702,12 @@ async function init() {
     soundsLike = await loadJson('data/sounds-like.json');
   } catch {
     soundsLike = null;
+  }
+  // Help texts for effects and knobs ('?' buttons) are optional as well.
+  try {
+    learnUi = initLearn(await loadJson('data/learn.json'));
+  } catch {
+    learnUi = null;
   }
   // A share link in the address picks the pedal; otherwise the remembered one.
   // Falls back to the B2 Four if that pedal's data can't be loaded.
