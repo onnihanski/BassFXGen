@@ -1415,6 +1415,9 @@ body.app::after {
 .patch-fields .listen #listen-cab { max-width: 11em; }
 .patch-fields .listen-volume input { width: 6.5em; min-height: 0; padding: 0; accent-color: var(--accent); }
 .patch-fields .listen-dry { font-size: 0.9rem; color: var(--muted); }
+.patch-fields .listen-tempo { display: inline-flex; align-items: center; gap: 6px; font-size: 0.9rem; color: var(--muted); }
+.patch-fields .listen-tempo input { width: 4.6em; min-height: 38px; font-variant-numeric: tabular-nums; }
+.listen-tap { min-height: 38px; padding: 6px 12px; }
 .listen-status { flex-basis: 100%; margin: 0; font-size: 0.82rem; color: var(--muted); line-height: 1.4; }
 .listen-status:empty { display: none; }
 @media (max-width: 640px) {

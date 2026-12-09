@@ -4,13 +4,15 @@
 // footswitches and chain edits change the sound while it plays.
 
 import { planChain, chainShape, notSimulated } from './preview-plan.js';
-import { loopsFor, renderLoop } from './preview-loops.js';
+import { loopsFor, renderLoop, DEFAULT_BPM } from './preview-loops.js';
+import { clampBpm, tapTempo } from './practice-tempo.js';
 import { createEngine, loadWorklet } from './preview-audio.js';
 import { calibrateChain } from './preview-calibrated.js';
 import { parseResults } from './calibration.js';
 
 const SOURCE_KEY = 'bassfxgen.listenSource';
 const VOLUME_KEY = 'bassfxgen.listenVolume';
+const TEMPO_KEY = 'bassfxgen.listenTempo'; // last tempo, for recipes without a practice tempo
 const CAB_KEY = 'bassfxgen.listenCab'; // 'auto' or 'none'; a loaded IR file is not kept
 // Measurements from calibrate.html (the page keeps its results under this key) and
 // whether Listen should use them (set on that page).
@@ -26,8 +28,9 @@ function save(key, value) {
   try { localStorage.setItem(key, value); } catch { /* private mode: fine */ }
 }
 
-// getRecipe() -> current recipe or null, getEffectsById() -> Map, getPedal() -> pedal.
-export function initPreview({ getRecipe, getEffectsById, getPedal }) {
+// getRecipe() -> current recipe or null, getEffectsById() -> Map, getPedal() -> pedal,
+// getTempo() -> the recipe's practice tempo in BPM, or null (#105).
+export function initPreview({ getRecipe, getEffectsById, getPedal, getTempo = () => null }) {
   const $ = (id) => document.getElementById(id);
   const els = {
     play: $('listen-play'),
@@ -38,6 +41,8 @@ export function initPreview({ getRecipe, getEffectsById, getPedal }) {
     cab: $('listen-cab'),
     ir: $('listen-ir'),
     status: $('listen-status'),
+    tempo: $('listen-tempo'),
+    tap: $('listen-tap'),
   };
   if (!els.play) return { refresh() {} };
   if (!(window.AudioContext || window.webkitAudioContext)) {
@@ -54,7 +59,8 @@ export function initPreview({ getRecipe, getEffectsById, getPedal }) {
   let clip = null;          // { buffer, name } of the user's own file
   let stream = null;        // live input
   let ownIr = null;         // { buffer, name } of the user's own cabinet impulse response
-  const loopCache = new Map(); // loop id -> AudioBuffer
+  const loopCache = new Map(); // `${loop id}@${rate}@${bpm}` -> AudioBuffer
+  let hintBpm = null;       // the practice tempo last put in the field
 
   const say = (text) => { els.status.textContent = text; };
   const isGuitar = () => getPedal().id === 'g2four';
@@ -132,9 +138,46 @@ export function initPreview({ getRecipe, getEffectsById, getPedal }) {
     return recipe?.level === null || recipe?.level === undefined || recipe?.level === '' || !Number.isFinite(l) ? 1 : Math.min(1.5, l / 80);
   }
 
+  // --- Tempo of the built-in loops (#105) ---
+  const bpm = () => clampBpm(Number(els.tempo.value) || DEFAULT_BPM);
+  const playingLoop = () => playing && ![CLIP, LIVE].includes(els.source.value);
+  // A new recipe with a practice tempo moves the field to it; a hand-set
+  // tempo stays until then.
+  function followRecipeTempo() {
+    const hint = getTempo();
+    if (!hint || hint === hintBpm) return false;
+    hintBpm = hint;
+    if (hint === bpm()) return false;
+    els.tempo.value = String(hint);
+    return true;
+  }
+  let retime = null;
+  function setTempo(value, { now = false } = {}) {
+    els.tempo.value = String(clampBpm(value));
+    save(TEMPO_KEY, els.tempo.value);
+    clearTimeout(retime);
+    // Typing "120" passes 1 and 12 on the way, so wait a moment before re-rendering.
+    if (playingLoop()) retime = setTimeout(start, now ? 0 : 400);
+  }
+  els.tempo.value = String(clampBpm(Number(load(TEMPO_KEY, DEFAULT_BPM)) || DEFAULT_BPM));
+  els.tempo.addEventListener('input', () => {
+    const v = Number(els.tempo.value);
+    if (Number.isFinite(v) && v >= 40 && v <= 250) setTempo(v);
+  });
+  els.tempo.addEventListener('change', () => setTempo(Number(els.tempo.value) || DEFAULT_BPM, { now: true }));
+  const taps = [];
+  els.tap.addEventListener('click', () => {
+    taps.push(performance.now());
+    if (taps.length > 8) taps.shift();
+    const tapped = tapTempo(taps);
+    if (tapped) setTempo(tapped);
+  });
+
   function refresh() {
     // Another pedal: a bass loop on the guitar pedal (or back) changes to that pedal's loop.
-    if (fillSources() && playing && ![CLIP, LIVE].includes(els.source.value)) start();
+    const switched = fillSources();
+    const retimed = followRecipeTempo();
+    if ((switched || retimed) && playingLoop()) start();
     if (!engine) return;
     const recipe = getRecipe();
     const chain = recipe ? planned(recipe) : [];
@@ -144,9 +187,12 @@ export function initPreview({ getRecipe, getEffectsById, getPedal }) {
   }
 
   async function loopBuffer(id) {
-    const key = `${id}@${ctx.sampleRate}`;
+    const tempo = bpm();
+    const key = `${id}@${ctx.sampleRate}@${tempo}`;
     if (!loopCache.has(key)) {
-      const samples = renderLoop(id, ctx.sampleRate);
+      // Keep a few tempos only: a slow loop is several MB.
+      if (loopCache.size >= 6) loopCache.delete(loopCache.keys().next().value);
+      const samples = renderLoop(id, ctx.sampleRate, tempo);
       const buffer = ctx.createBuffer(1, samples.length, ctx.sampleRate);
       buffer.copyToChannel(samples, 0);
       loopCache.set(key, buffer);
