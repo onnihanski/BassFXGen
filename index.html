@@ -7,23 +7,12 @@
   <link rel="stylesheet" href="css/style.css">
   <script type="module" src="js/main.js"></script>
 </head>
-<body class="app">
+<body class="app" data-tab="create">
   <header class="topbar">
     <div class="brand" data-piece="brand">
       <h1 id="app-title">B2 Four Tone Generator</h1>
       <p class="lead">Recipes for the Zoom <span id="pedal-name">B2 Four</span> · <a href="community.html">Community patches</a></p>
     </div>
-
-    <fieldset class="mode-switch" data-piece="modes">
-      <legend>Mode</legend>
-      <div class="segmented">
-        <label><input type="radio" name="mode" value="style" checked> Style</label>
-        <label><input type="radio" name="mode" value="describe"> Describe</label>
-        <label><input type="radio" name="mode" value="random"> Random</label>
-        <label><input type="radio" name="mode" value="build"> Build</label>
-      </div>
-      <span id="style-mode-note" class="note" hidden>No style templates for this pedal yet.</span>
-    </fieldset>
 
     <label class="pedal-select" data-piece="pedal">Pedal
       <select id="pedal">
@@ -38,90 +27,224 @@
     </label>
   </header>
 
-  <aside class="col col-left" aria-label="Create a recipe">
-    <div class="gen" data-piece="gen">
-      <section id="style-controls" class="style-controls" aria-label="Style template">
-      <label>Genre
-        <select id="genre"></select>
-      </label>
-      <label>Playing style
-        <select id="playing-style"></select>
-      </label>
-      <label>Tone
-        <select id="tone"></select>
-      </label>
-    </section>
-
-      <section id="describe-controls" class="describe-controls" aria-label="Describe your tone" hidden>
-      <label for="describe-text">Describe your tone</label>
-      <textarea id="describe-text" rows="3" maxlength="300" autocomplete="off" spellcheck="false"
-                placeholder="e.g. warm 80s chorus, fingers, a touch of grit"></textarea>
-      <p class="note">Genres, playing styles, sound words (warm, growly, scooped), effects (fuzz, chorus,
-        slapback), classic pedals and amps (big muff, sansamp, svt), "no reverb", "very" / "a little",
-        and some well-known bassists. Press Enter to create.</p>
-      <div id="describe-examples" class="chips" role="group" aria-label="Examples"></div>
-      <div id="describe-result" class="describe-result" aria-live="polite"></div>
-    </section>
+  <aside class="col side" aria-label="Make, find and keep recipes">
+    <div class="tabs" role="tablist" aria-label="Sections" data-piece="tabs">
+      <button type="button" role="tab" id="tab-create" aria-controls="panel-create" aria-selected="true">Create</button>
+      <button type="button" role="tab" id="tab-discover" aria-controls="panel-discover" aria-selected="false" tabindex="-1">Discover</button>
+      <button type="button" role="tab" id="tab-saved" aria-controls="panel-saved" aria-selected="false" tabindex="-1">Saved</button>
+      <button type="button" role="tab" id="tab-pedal" aria-controls="panel-pedal" aria-selected="false" tabindex="-1">Pedal</button>
     </div>
 
-    <section class="controls" aria-label="Create" data-piece="create">
-      <button type="button" id="roll" class="primary">Create recipe</button>
+    <div id="panel-create" class="col panel" role="tabpanel" aria-labelledby="tab-create">
+      <!-- Phones: once a recipe is on the card the controls fold into this line (js/main.js). -->
+      <button type="button" id="create-summary" class="create-summary" aria-expanded="true" aria-controls="create-body" hidden></button>
+      <div id="create-body" class="col create-body">
+      <fieldset class="mode-switch" data-piece="modes">
+        <legend>Mode</legend>
+        <div class="segmented">
+          <label><input type="radio" name="mode" value="style" checked> Style</label>
+          <label><input type="radio" name="mode" value="describe"> Describe</label>
+          <label><input type="radio" name="mode" value="random"> Random</label>
+          <label><input type="radio" name="mode" value="build"> Build</label>
+          <label><input type="radio" name="mode" value="audio"> Audio</label>
+        </div>
+        <span id="style-mode-note" class="note" hidden>No style templates for this pedal yet.</span>
+      </fieldset>
 
-      <form id="seed-form" class="seed-form">
-        <label for="seed-input">Seed</label>
-        <input id="seed-input" type="number" min="0" max="4294967295" step="1" inputmode="numeric"
-               placeholder="e.g. 42">
-        <button type="submit">Load</button>
-      </form>
-    </section>
-
-    <section class="settings" aria-labelledby="settings-title" data-piece="settings">
-      <h2 id="settings-title" class="side-heading">Settings</h2>
-      <label class="option">
-        <input id="include-pedal" type="checkbox">
-        I have an expression pedal (FP02M, or the G2X Four's built-in pedal)
-      </label>
-
-      <div class="ratings-bar">
-        <label class="option">
-          <input id="use-ratings" type="checkbox">
-          Lean rolls toward my ratings
+      <div class="gen" data-piece="gen">
+        <section id="style-controls" class="style-controls" aria-label="Style template">
+        <label>Genre
+          <select id="genre"></select>
         </label>
-        <span id="ratings-count" class="muted"></span>
-        <button type="button" id="reset-ratings" class="small">Reset ratings</button>
+        <label>Playing style
+          <select id="playing-style"></select>
+        </label>
+        <label>Tone
+          <select id="tone"></select>
+        </label>
+      </section>
+
+        <section id="describe-controls" class="describe-controls" aria-label="Describe your tone" hidden>
+        <label for="describe-text">Describe your tone</label>
+        <textarea id="describe-text" rows="3" maxlength="300" autocomplete="off" spellcheck="false"
+                  placeholder="e.g. warm 80s chorus, fingers, a touch of grit"></textarea>
+        <p class="note">Genres, playing styles, sound words (warm, growly, scooped), effects (fuzz, chorus,
+          slapback), classic pedals and amps (big muff, sansamp, svt), "no reverb", "very" / "a little",
+          and some well-known bassists. Press Enter to create.</p>
+        <div id="describe-examples" class="chips" role="group" aria-label="Examples"></div>
+        <div id="describe-result" class="describe-result" aria-live="polite"></div>
+      </section>
       </div>
 
-      <details id="addons" class="addons" hidden>
-        <summary>Handy Guitar Lab add-on effects</summary>
-        <p class="note">These effects are not on the pedal until you add them with Handy Guitar Lab.
-          Tick the ones you have installed; the others are left out of recipes.</p>
-        <label class="option addon-all"><input id="addon-all" type="checkbox"> Select all</label>
-        <div id="addon-list" class="addon-list"></div>
+      <section class="match" aria-labelledby="match-title" data-piece="match" hidden>
+        <h2 id="match-title" class="side-heading">Match from audio <span class="badge">Experimental</span></h2>
+        <p class="note">Load a song or, better, an isolated <span id="match-instrument">bass</span> track, and the
+          app guesses a recipe that sounds like it. The file stays on this computer; nothing is uploaded.
+          It's a rough starting point, not a copy.</p>
+        <label class="match-file">Audio file
+          <input id="match-file" type="file" accept="audio/*,.mp3,.wav,.ogg,.m4a,.flac">
+        </label>
+        <audio id="match-player" controls preload="metadata" hidden></audio>
+        <div id="match-range" class="match-range" hidden>
+          <label>Start (s) <input id="match-start" type="number" min="0" step="0.1" inputmode="decimal"></label>
+          <button type="button" id="match-start-here" class="small">Start here</button>
+          <label>End (s) <input id="match-end" type="number" min="0" step="0.1" inputmode="decimal"></label>
+          <button type="button" id="match-end-here" class="small">End here</button>
+        </div>
+        <div class="match-actions">
+          <button type="button" id="match-run" disabled>Match this part</button>
+          <button type="button" id="match-again" hidden>Another version</button>
+        </div>
+        <p id="match-status" class="status" role="status" aria-live="polite"></p>
+        <ul id="match-findings" class="match-findings" aria-label="What was heard"></ul>
+      </section>
+
+      <section class="controls" aria-label="Create" data-piece="create">
+        <button type="button" id="roll" class="primary">Create recipe</button>
+
+        <form id="seed-form" class="seed-form">
+          <label for="seed-input">Seed</label>
+          <input id="seed-input" type="number" min="0" max="4294967295" step="1" inputmode="numeric"
+                 placeholder="e.g. 42">
+          <button type="submit">Load</button>
+        </form>
+      </section>
+
+      <details class="settings" data-piece="settings">
+        <summary id="settings-title" class="side-heading">Options</summary>
+        <label class="option">
+          <input id="include-pedal" type="checkbox">
+          I have an expression pedal (FP02M, or the G2X Four's built-in pedal)
+        </label>
+
+        <div class="ratings-bar">
+          <label class="option">
+            <input id="use-ratings" type="checkbox">
+            Lean rolls toward my ratings
+          </label>
+          <span id="ratings-count" class="muted"></span>
+          <button type="button" id="reset-ratings" class="small">Reset ratings</button>
+        </div>
+
+        <details id="addons" class="addons" hidden>
+          <summary>Handy Guitar Lab add-on effects</summary>
+          <p class="note">These effects are not on the pedal until you add them with Handy Guitar Lab.
+            Tick the ones you have installed; the others are left out of recipes.</p>
+          <label class="option addon-all"><input id="addon-all" type="checkbox"> Select all</label>
+          <div id="addon-list" class="addon-list"></div>
+        </details>
       </details>
-    </section>
+      </div>
+    </div>
 
-    <section class="match" aria-labelledby="match-title" data-piece="match">
-      <h2 id="match-title" class="side-heading">Match from audio <span class="badge">Experimental</span></h2>
-      <p class="note">Load a song or, better, an isolated <span id="match-instrument">bass</span> track, and the
-        app guesses a recipe that sounds like it. The file stays on this computer; nothing is uploaded.
-        It's a rough starting point, not a copy.</p>
-      <label class="match-file">Audio file
-        <input id="match-file" type="file" accept="audio/*,.mp3,.wav,.ogg,.m4a,.flac">
-      </label>
-      <audio id="match-player" controls preload="metadata" hidden></audio>
-      <div id="match-range" class="match-range" hidden>
-        <label>Start (s) <input id="match-start" type="number" min="0" step="0.1" inputmode="decimal"></label>
-        <button type="button" id="match-start-here" class="small">Start here</button>
-        <label>End (s) <input id="match-end" type="number" min="0" step="0.1" inputmode="decimal"></label>
-        <button type="button" id="match-end-here" class="small">End here</button>
-      </div>
-      <div class="match-actions">
-        <button type="button" id="match-run" disabled>Match this part</button>
-        <button type="button" id="match-again" hidden>Another version</button>
-      </div>
-      <p id="match-status" class="status" role="status" aria-live="polite"></p>
-      <ul id="match-findings" class="match-findings" aria-label="What was heard"></ul>
-    </section>
+    <div id="panel-discover" class="col panel" role="tabpanel" aria-labelledby="tab-discover" hidden>
+      <section class="daily" aria-labelledby="daily-title" data-piece="daily">
+        <h2 id="daily-title">Patch of the day</h2>
+        <p class="note">One recipe a day for each pedal, the same for everyone. Come back tomorrow for a new one.</p>
+        <div class="daily-card">
+          <p class="daily-meta"><span id="daily-date"></span> · <span id="daily-style"></span></p>
+          <ol id="daily-chain" class="daily-chain" aria-label="Effects"></ol>
+        </div>
+        <div class="daily-actions">
+          <button type="button" id="daily-open">Open</button>
+          <button type="button" id="daily-share">Copy share link</button>
+        </div>
+        <p id="daily-status" class="status" role="status" aria-live="polite"></p>
+      </section>
+
+      <section id="sounds-like" class="sounds-like" aria-labelledby="sl-title" data-piece="soundslike" hidden>
+        <h2 id="sl-title">Sounds like</h2>
+        <p class="note">Classic pedals and amps, rebuilt with this pedal's own effects and set by hand.</p>
+        <label class="sl-pick">Classic pedal or amp
+          <select id="sl-select"></select>
+        </label>
+        <div class="daily-card sl-card">
+          <p id="sl-name" class="sl-name"></p>
+          <p class="daily-meta"><span id="sl-inspired"></span> <span id="sl-match" class="sl-match"></span></p>
+          <ol id="sl-chain" class="daily-chain" aria-label="Effects"></ol>
+          <p id="sl-note" class="sl-note"></p>
+        </div>
+        <div class="daily-actions">
+          <button type="button" id="sl-open">Open</button>
+          <button type="button" id="sl-share">Copy share link</button>
+        </div>
+        <p id="sl-status" class="status" role="status" aria-live="polite"></p>
+        <p class="fine-print">Product names belong to their owners and only describe the sound.
+          This app is not affiliated with or endorsed by them.</p>
+      </section>
+
+      <section class="community-card" aria-labelledby="community-title" data-piece="community">
+        <h2 id="community-title">Community patches</h2>
+        <p class="note">Patches other players shared, with likes and comments. Open one, change it and share your version.</p>
+        <a class="button-link" href="community.html">Browse community patches</a>
+      </section>
+    </div>
+
+    <div id="panel-saved" class="col panel" role="tabpanel" aria-labelledby="tab-saved" hidden>
+      <section class="favourites" aria-labelledby="fav-title" data-piece="favourites">
+          <h2 id="fav-title">Favourites</h2>
+          <form id="save-form" class="save-form">
+            <label for="fav-name">Name</label>
+            <input id="fav-name" type="text" maxlength="60" placeholder="e.g. Funk slap">
+            <button type="submit" id="save-fav" disabled>Save as favourite</button>
+          </form>
+          <div class="file-actions">
+            <button type="button" id="export-fav" disabled>Export to JSON file</button>
+            <button type="button" id="import-fav">Import from JSON file</button>
+            <input type="file" id="import-file" accept=".json,application/json" hidden>
+          </div>
+          <div class="setlist-share">
+            <label for="setlist-name">Setlist name</label>
+            <input id="setlist-name" type="text" maxlength="60" placeholder="Optional, e.g. Friday gig">
+            <button type="button" id="share-setlist" disabled>Share all as a setlist</button>
+          </div>
+          <section id="setlist" class="setlist" aria-labelledby="setlist-title" hidden>
+            <h3 id="setlist-title">Shared setlist</h3>
+            <p id="setlist-meta" class="muted"></p>
+            <ol id="setlist-list" class="setlist-list"></ol>
+            <div class="setlist-actions">
+              <button type="button" id="setlist-save">Save all to favourites</button>
+              <button type="button" id="setlist-close">Close</button>
+            </div>
+          </section>
+          <p id="fav-empty" class="fav-empty">No favourites yet.</p>
+          <ul id="fav-list" class="fav-list"></ul>
+          <p id="fav-status" class="status" role="status" aria-live="polite"></p>
+        </section>
+    </div>
+
+    <div id="panel-pedal" class="col panel" role="tabpanel" aria-labelledby="tab-pedal" hidden>
+      <section class="midi-section" aria-labelledby="pedal-title" data-piece="midi">
+          <h2 id="pedal-title">Pedal (MIDI) <span class="badge">Experimental</span></h2>
+          <!-- The help text follows the selected pedal (js/pedal-ui.js). -->
+          <p id="midi-help" class="hint">Connect the B2 Four to this computer with USB.</p>
+          <div class="pedal-actions">
+            <button type="button" id="midi-connect">Connect to pedal</button>
+            <span id="midi-device" class="midi-device"></span>
+          </div>
+          <label class="option" id="midi-confirm-row">
+            <input id="midi-confirm" type="checkbox">
+            The selected patch on the pedal may be overwritten
+          </label>
+          <div class="pedal-actions">
+            <button type="button" id="midi-send" disabled>Send recipe to pedal</button>
+            <button type="button" id="midi-read" disabled>Read patch from pedal</button>
+            <button type="button" id="midi-backup" disabled>Back up all patches</button>
+          </div>
+          <div class="pedal-actions" id="midi-slot-row">
+            <label>Empty slot
+              <select id="midi-slot" disabled><option value="">Back up first</option></select>
+            </label>
+            <button type="button" id="midi-write" disabled>Save recipe to this slot</button>
+          </div>
+          <p id="midi-status" class="status" role="status" aria-live="polite"></p>
+          <details class="midi-log">
+            <summary>MIDI log</summary>
+            <pre id="midi-log"></pre>
+            <button type="button" id="midi-copy-log">Copy log</button>
+          </details>
+        </section>
+    </div>
   </aside>
 
   <main class="col col-centre">
@@ -135,9 +258,21 @@
         </div>
         <button type="button" id="edit-chain" aria-pressed="false" disabled>Edit chain</button>
         <button type="button" id="copy" disabled>Copy as text</button>
-        <!-- "Share" on phones (system share sheet), "Copy share link" elsewhere (js/main.js). -->
-        <button type="button" id="copy-link" disabled>Copy share link</button>
-        <button type="button" id="save-image" disabled title="A picture of the pedals and knobs to post, with the share link">Save as image</button>
+        <details id="share-menu" class="share-menu">
+          <summary id="share-toggle">Share</summary>
+          <div class="share-pop">
+            <!-- "Share" on phones (system share sheet), "Copy share link" elsewhere (js/main.js). -->
+            <button type="button" id="copy-link" disabled>Copy share link</button>
+            <button type="button" id="save-image" disabled title="A picture of the pedals and knobs to post, with the share link">Save as image</button>
+            <button type="button" id="submit-gallery" title="Share this patch in the community gallery (opens a form on GitHub)" disabled>Submit to gallery</button>
+            <label>Your nickname
+              <input id="nickname" type="text" maxlength="24" autocomplete="nickname" placeholder="On links you share">
+            </label>
+            <label class="notes-field">Notes
+              <textarea id="patch-notes" rows="3" maxlength="200" placeholder="Optional: how to play it, what it's for. Travels with the share link."></textarea>
+            </label>
+          </div>
+        </details>
       </div>
       <div class="patch-fields">
         <label>Patch name
@@ -146,14 +281,8 @@
         <label>Level
           <input id="midi-level" type="number" min="0" max="100" step="1" inputmode="numeric" placeholder="Keep">
         </label>
-        <label>Your nickname
-          <input id="nickname" type="text" maxlength="24" autocomplete="nickname" placeholder="On links you share">
-        </label>
-        <button type="button" id="submit-gallery" title="Share this patch in the community gallery (opens a form on GitHub)" disabled>Submit to gallery</button>
-        <label class="notes-field">Notes
-          <textarea id="patch-notes" rows="2" maxlength="200" placeholder="Optional: how to play it, what it's for. Travels with the share link."></textarea>
-        </label>
         <p id="recipe-credit" class="credit" hidden></p>
+        <p id="recipe-notes" class="credit recipe-notes" hidden></p>
       </div>
       <ol id="slots" class="slots"></ol>
       <p id="status" class="status" role="status" aria-live="polite"></p>
@@ -174,105 +303,6 @@
       <p id="library-status" class="status" role="status" aria-live="polite"></p>
     </section>
   </main>
-
-  <aside class="col col-right" aria-label="Favourites and pedal">
-    <section class="daily" aria-labelledby="daily-title" data-piece="daily">
-      <h2 id="daily-title">Patch of the day</h2>
-      <p class="note">One recipe a day for each pedal, the same for everyone. Come back tomorrow for a new one.</p>
-      <div class="daily-card">
-        <p class="daily-meta"><span id="daily-date"></span> · <span id="daily-style"></span></p>
-        <ol id="daily-chain" class="daily-chain" aria-label="Effects"></ol>
-      </div>
-      <div class="daily-actions">
-        <button type="button" id="daily-open">Open</button>
-        <button type="button" id="daily-share">Copy share link</button>
-      </div>
-      <p id="daily-status" class="status" role="status" aria-live="polite"></p>
-    </section>
-
-    <section id="sounds-like" class="sounds-like" aria-labelledby="sl-title" data-piece="soundslike" hidden>
-      <h2 id="sl-title">Sounds like</h2>
-      <p class="note">Classic pedals and amps, rebuilt with this pedal's own effects and set by hand.</p>
-      <label class="sl-pick">Classic pedal or amp
-        <select id="sl-select"></select>
-      </label>
-      <div class="daily-card sl-card">
-        <p id="sl-name" class="sl-name"></p>
-        <p class="daily-meta"><span id="sl-inspired"></span> <span id="sl-match" class="sl-match"></span></p>
-        <ol id="sl-chain" class="daily-chain" aria-label="Effects"></ol>
-        <p id="sl-note" class="sl-note"></p>
-      </div>
-      <div class="daily-actions">
-        <button type="button" id="sl-open">Open</button>
-        <button type="button" id="sl-share">Copy share link</button>
-      </div>
-      <p id="sl-status" class="status" role="status" aria-live="polite"></p>
-      <p class="fine-print">Product names belong to their owners and only describe the sound.
-        This app is not affiliated with or endorsed by them.</p>
-    </section>
-
-    <section class="favourites" aria-labelledby="fav-title" data-piece="favourites">
-        <h2 id="fav-title">Favourites</h2>
-        <form id="save-form" class="save-form">
-          <label for="fav-name">Name</label>
-          <input id="fav-name" type="text" maxlength="60" placeholder="e.g. Funk slap">
-          <button type="submit" id="save-fav" disabled>Save as favourite</button>
-        </form>
-        <div class="file-actions">
-          <button type="button" id="export-fav" disabled>Export to JSON file</button>
-          <button type="button" id="import-fav">Import from JSON file</button>
-          <input type="file" id="import-file" accept=".json,application/json" hidden>
-        </div>
-        <div class="setlist-share">
-          <label for="setlist-name">Setlist name</label>
-          <input id="setlist-name" type="text" maxlength="60" placeholder="Optional, e.g. Friday gig">
-          <button type="button" id="share-setlist" disabled>Share all as a setlist</button>
-        </div>
-        <section id="setlist" class="setlist" aria-labelledby="setlist-title" hidden>
-          <h3 id="setlist-title">Shared setlist</h3>
-          <p id="setlist-meta" class="muted"></p>
-          <ol id="setlist-list" class="setlist-list"></ol>
-          <div class="setlist-actions">
-            <button type="button" id="setlist-save">Save all to favourites</button>
-            <button type="button" id="setlist-close">Close</button>
-          </div>
-        </section>
-        <p id="fav-empty" class="fav-empty">No favourites yet.</p>
-        <ul id="fav-list" class="fav-list"></ul>
-        <p id="fav-status" class="status" role="status" aria-live="polite"></p>
-      </section>
-
-    <section class="midi-section" aria-labelledby="pedal-title" data-piece="midi">
-        <h2 id="pedal-title">Pedal (MIDI) <span class="badge">Experimental</span></h2>
-        <!-- The help text follows the selected pedal (js/pedal-ui.js). -->
-        <p id="midi-help" class="hint">Connect the B2 Four to this computer with USB.</p>
-        <div class="pedal-actions">
-          <button type="button" id="midi-connect">Connect to pedal</button>
-          <span id="midi-device" class="midi-device"></span>
-        </div>
-        <label class="option" id="midi-confirm-row">
-          <input id="midi-confirm" type="checkbox">
-          The selected patch on the pedal may be overwritten
-        </label>
-        <div class="pedal-actions">
-          <button type="button" id="midi-send" disabled>Send recipe to pedal</button>
-          <button type="button" id="midi-read" disabled>Read patch from pedal</button>
-          <button type="button" id="midi-backup" disabled>Back up all patches</button>
-        </div>
-        <div class="pedal-actions" id="midi-slot-row">
-          <label>Empty slot
-            <select id="midi-slot" disabled><option value="">Back up first</option></select>
-          </label>
-          <button type="button" id="midi-write" disabled>Save recipe to this slot</button>
-        </div>
-        <p id="midi-status" class="status" role="status" aria-live="polite"></p>
-        <details class="midi-log">
-          <summary>MIDI log</summary>
-          <pre id="midi-log"></pre>
-          <button type="button" id="midi-copy-log">Copy log</button>
-        </details>
-      </section>
-  </aside>
 
   <footer class="site-foot">
     <a href="gallery.html">Pedal gallery</a>: every effect's artwork in one long page ·
