@@ -79,6 +79,16 @@ export function referenceProbes(plan) {
   return ['level', 'response', 'drive', 'decay', 'modulation', 'dynamics', 'pitch'].filter((p) => used.has(p));
 }
 
+// The full run (about 80 minutes at 3 values per knob) in four parts of about 20
+// minutes each, in signal-chain order. Each part adds to the same results file.
+// PEDAL effects are left out: they follow an expression pedal the run doesn't move.
+export const RUN_PARTS = [
+  { label: 'Part 1: dynamics, filters, pitch shifters', categories: ['DYNAMICS', 'FILTER', 'PITCH SHIFT'] },
+  { label: 'Part 2: drives, preamps, SFX', categories: ['DRIVE', 'PREAMP', 'SFX'] },
+  { label: 'Part 3: bass amps, synths, delays', categories: ['BASS AMP', 'SYNTH', 'DELAY'] },
+  { label: 'Part 4: modulation, reverbs', categories: ['MODULATION', 'REVERB'] },
+];
+
 // --- Knob values -------------------------------------------------------------------
 
 // count values spread over the knob's travel, on values the pedal really has

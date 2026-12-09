@@ -3,7 +3,7 @@
 // calibration-run.js, calibration.js and calibration-dsp.js.
 
 import {
-  buildPlan, estimateSeconds, emptyResults, parseResults, isEffectDone, headline,
+  buildPlan, estimateSeconds, emptyResults, parseResults, isEffectDone, headline, RUN_PARTS,
 } from './calibration.js';
 import { BANDS_HZ, PROBES, probeSeconds, rmsDb, peakOf } from './calibration-dsp.js';
 import { runCalibration, describeStep } from './calibration-run.js';
@@ -14,7 +14,9 @@ import { parseCurrentPatchDump, parsePTCF, patchToRecipe, makeBackup } from './z
 import { recipeToMessages, checkPatchName } from './zoom-sysex.js';
 import { DEFAULT_PEDAL } from './pedals.js';
 
+// The results of the latest run; Listen (js/preview-ui.js) reads them from here too.
 const AUTOSAVE_KEY = 'bassfxgen.calibration';
+const LISTEN_KEY = 'bassfxgen.listenCalibration'; // 'on' = Listen uses the results
 const $ = (id) => document.getElementById(id);
 const els = {
   modeHint: $('mode-hint'),
@@ -37,6 +39,7 @@ const els = {
   check: $('cal-check'),
   meter: $('cal-meter-bar'),
   audioStatus: $('cal-audio-status'),
+  part: $('cal-part'),
   categories: $('cal-categories'),
   points: $('cal-points'),
   load: $('cal-load'),
@@ -51,6 +54,7 @@ const els = {
   log: $('cal-log'),
   copyLog: $('cal-copy-log'),
   download: $('cal-download'),
+  listen: $('cal-listen'),
   table: $('cal-table').querySelector('tbody'),
 };
 
@@ -118,6 +122,7 @@ function updateButtons() {
   els.stop.disabled = !busy;
   els.download.disabled = busy || !state.results || Object.keys(state.results.effects).length === 0;
   els.points.disabled = busy;
+  els.part.disabled = busy;
   els.load.disabled = busy;
   els.level.disabled = busy;
   for (const box of els.categories.querySelectorAll('input')) box.disabled = busy;
@@ -141,10 +146,45 @@ function buildCategoryBoxes() {
     box.value = category;
     // PEDAL effects follow an expression pedal, which the run does not move.
     box.checked = category !== 'PEDAL';
-    box.addEventListener('change', updateEstimate);
+    box.addEventListener('change', () => { els.part.value = 'custom'; updateEstimate(); });
     label.append(box, ` ${category} (${counts.get(category)})`);
     els.categories.append(label);
   }
+}
+
+// The run choice: one of the four parts (it ticks that part's effect types) or custom.
+function fillParts() {
+  const effectsOf = (part) => state.effects.filter((e) => part.categories.includes(e.category));
+  const options = RUN_PARTS.map((part, i) => {
+    const plan = buildPlan(effectsOf(part), { points: Number(els.points.value) });
+    const todo = plan.filter((entry) => !state.results || !isEffectDone(state.results, entry));
+    const minutes = Math.round(estimateSeconds(plan, probeSeconds, state.effectsById) / 60);
+    const status = todo.length === 0 ? 'done' : todo.length < plan.length ? `${plan.length - todo.length} of ${plan.length} done` : `about ${minutes} min`;
+    return new Option(`${part.label} (${status})`, String(i));
+  });
+  const keep = els.part.value;
+  els.part.replaceChildren(...options, new Option('Custom: choose effect types below', 'custom'));
+  if (keep && [...els.part.options].some((o) => o.value === keep)) els.part.value = keep;
+  else {
+    // The first part that isn't finished.
+    const next = RUN_PARTS.findIndex((part) => buildPlan(effectsOf(part)).some((entry) => !state.results || !isEffectDone(state.results, entry)));
+    els.part.value = String(next === -1 ? 0 : next);
+  }
+}
+
+// After a part is finished or results are loaded: move to the next unfinished part
+// (unless effect types were chosen by hand).
+function pickNextPart() {
+  if (els.part.value === 'custom') return;
+  els.part.replaceChildren();
+  fillParts();
+  applyPart();
+}
+
+function applyPart() {
+  const part = RUN_PARTS[Number(els.part.value)];
+  if (!part) return;
+  for (const box of els.categories.querySelectorAll('input')) box.checked = part.categories.includes(box.value);
 }
 
 function selectedEffects() {
@@ -163,6 +203,11 @@ function formatMinutes(seconds) {
 }
 
 function updateEstimate() {
+  if (els.part.options.length) {
+    const before = els.part.value;
+    fillParts();
+    els.part.value = before;
+  }
   const plan = currentPlan();
   const todo = plan.filter((entry) => !state.results || !isEffectDone(state.results, entry));
   const steps = todo.reduce((n, e) => n + e.steps.length, 0);
@@ -465,7 +510,11 @@ async function onStart() {
   autosave();
   renderTable();
   if (outcome === 'done') {
-    els.runStatus.textContent = `Done: ${Object.keys(results.effects).length} effects measured. Download the results below.`;
+    const part = RUN_PARTS[Number(els.part.value)];
+    els.runStatus.textContent = `${part ? `${part.label.split(':')[0]} done` : 'Done'}: ` +
+      `${Object.keys(results.effects).length} effects measured so far. Download the results below` +
+      `${part && part !== RUN_PARTS.at(-1) ? ', or start the next part now or another day (the page remembers where you are).' : '.'}`;
+    pickNextPart();
   } else if (outcome === 'stopped') {
     els.runStatus.textContent = 'Stopped. Start again to continue where it stopped.';
   }
@@ -620,7 +669,9 @@ async function onLoad() {
     if (results.pedal !== 'b2four') throw new Error('The file is for another pedal.');
     state.results = results;
     setModeRadio(results.simulated ? 'sim' : 'real');
+    autosave();
     els.runStatus.textContent = `Loaded ${Object.keys(results.effects).length} measured effects. Start continues with the rest.`;
+    pickNextPart();
     renderTable();
     updateEstimate();
   } catch (err) {
@@ -652,6 +703,7 @@ function offerAutosave() {
     state.results = saved;
     setModeRadio(saved.simulated ? 'sim' : 'real');
     els.resumeRow.hidden = true;
+    pickNextPart();
     renderTable();
     updateEstimate();
   };
@@ -659,6 +711,15 @@ function offerAutosave() {
     try { localStorage.removeItem(AUTOSAVE_KEY); } catch { /* blocked */ }
     els.resumeRow.hidden = true;
   };
+}
+
+function onListenToggle() {
+  try {
+    localStorage.setItem(LISTEN_KEY, els.listen.checked ? 'on' : 'off');
+  } catch {
+    els.runStatus.textContent = 'This browser blocks storage, so Listen can\'t use the results.';
+  }
+  if (els.listen.checked) autosave();
 }
 
 async function copyLog() {
@@ -677,6 +738,9 @@ async function init() {
   state.effects = (await response.json()).effects;
   state.effectsById = new Map(state.effects.map((e) => [e.id, e]));
   buildCategoryBoxes();
+  fillParts();
+  applyPart();
+  els.part.addEventListener('change', () => { applyPart(); updateEstimate(); });
   for (const radio of document.querySelectorAll('input[name="cal-mode"]')) {
     radio.addEventListener('change', () => setMode(radio.value));
   }
@@ -695,6 +759,8 @@ async function init() {
   els.pause.addEventListener('click', onPause);
   els.stop.addEventListener('click', onStop);
   els.download.addEventListener('click', onDownload);
+  try { els.listen.checked = localStorage.getItem(LISTEN_KEY) === 'on'; } catch { els.listen.disabled = true; }
+  els.listen.addEventListener('change', onListenToggle);
   els.copyLog.addEventListener('click', copyLog);
   if (!midiSupported()) els.midiStatus.textContent = 'This browser has no Web MIDI, so only the simulation can run here.';
   setMode(document.querySelector('input[name="cal-mode"]:checked')?.value ?? 'sim');

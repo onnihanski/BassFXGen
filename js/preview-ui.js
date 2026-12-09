@@ -6,10 +6,16 @@
 import { planChain, chainShape, notSimulated } from './preview-plan.js';
 import { loopsFor, renderLoop } from './preview-loops.js';
 import { createEngine, loadWorklet } from './preview-audio.js';
+import { calibrateChain } from './preview-calibrated.js';
+import { parseResults } from './calibration.js';
 
 const SOURCE_KEY = 'bassfxgen.listenSource';
 const VOLUME_KEY = 'bassfxgen.listenVolume';
 const CAB_KEY = 'bassfxgen.listenCab'; // 'auto' or 'none'; a loaded IR file is not kept
+// Measurements from calibrate.html (the page keeps its results under this key) and
+// whether Listen should use them (set on that page).
+const CALIBRATION_KEY = 'bassfxgen.calibration';
+const CALIBRATION_ON_KEY = 'bassfxgen.listenCalibration';
 const CLIP = 'clip';
 const LIVE = 'live';
 
@@ -53,6 +59,35 @@ export function initPreview({ getRecipe, getEffectsById, getPedal }) {
   const say = (text) => { els.status.textContent = text; };
   const isGuitar = () => getPedal().id === 'g2four';
 
+  // The calibration results, read once and again when the calibration page
+  // (another tab) changes them. Only for the B2 Four, which they were measured on.
+  let calibration;
+  function calibrationResults() {
+    if (calibration === undefined) {
+      calibration = null;
+      if (load(CALIBRATION_ON_KEY, 'off') === 'on') {
+        try {
+          const results = parseResults(load(CALIBRATION_KEY, ''));
+          if (results.pedal === 'b2four') calibration = results;
+        } catch {
+          calibration = null;
+        }
+      }
+    }
+    return isGuitar() ? null : calibration;
+  }
+  window.addEventListener('storage', (event) => {
+    if (event.key !== CALIBRATION_KEY && event.key !== CALIBRATION_ON_KEY) return;
+    calibration = undefined;
+    refresh();
+  });
+  // The recipe's chain as audio blocks, with measured numbers where there are some.
+  function planned(recipe) {
+    const effectsById = getEffectsById();
+    const opts = { guitar: isGuitar() };
+    return calibrateChain(planChain(recipe.slots, effectsById, opts), recipe.slots, effectsById, calibrationResults(), opts);
+  }
+
   function fillSources() {
     const now = isGuitar() ? 'guitar' : 'bass';
     if (now === instrument) return false;
@@ -78,9 +113,14 @@ export function initPreview({ getRecipe, getEffectsById, getPedal }) {
   function describe() {
     const recipe = getRecipe();
     if (!recipe) return '';
-    const planned = planChain(recipe.slots, getEffectsById(), { guitar: isGuitar() });
-    const missing = notSimulated(planned, { noWorklet: !worklet });
-    const parts = ['A rough sketch made in your browser, not the pedal’s real sound.'];
+    const chain = planned(recipe);
+    const missing = notSimulated(chain, { noWorklet: !worklet });
+    const measured = chain.filter((p) => !p.off && p.calibrated?.length);
+    const results = calibrationResults();
+    const parts = [measured.length
+      ? `A sketch made in your browser, with numbers ${results.simulated ? 'from a SIMULATED calibration' : 'measured on your pedal'} for ` +
+        `${measured.map((p) => `${p.name} (${p.calibrated.join(', ')})`).join(', ')}.`
+      : 'A rough sketch made in your browser, not the pedal’s real sound.'];
     if (missing.length) {
       parts.push(`Heard dry: ${missing.map((m) => `${m.name} (${m.reason})`).join(', ')}.`);
     }
@@ -97,8 +137,8 @@ export function initPreview({ getRecipe, getEffectsById, getPedal }) {
     if (fillSources() && playing && ![CLIP, LIVE].includes(els.source.value)) start();
     if (!engine) return;
     const recipe = getRecipe();
-    const planned = recipe ? planChain(recipe.slots, getEffectsById(), { guitar: isGuitar() }) : [];
-    engine.setChain(planned, chainShape(planned));
+    const chain = recipe ? planned(recipe) : [];
+    engine.setChain(chain, chainShape(chain));
     engine.setLevel(levelOf(recipe));
     if (playing) say(describe());
   }

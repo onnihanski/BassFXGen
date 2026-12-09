@@ -6,7 +6,7 @@ import { readFileSync } from 'node:fs';
 
 import {
   probeFor, knobPoints, buildPlan, knobValues, estimateSeconds, emptyResults, recordStep, recordReference, isEffectDone,
-  parseResults, lookupMeasurement, relativeMetrics, CALIBRATION_FORMAT,
+  parseResults, lookupMeasurement, relativeMetrics, CALIBRATION_FORMAT, RUN_PARTS,
 } from '../js/calibration.js';
 import { BANDS_HZ, probeSeconds } from '../js/calibration-dsp.js';
 import { createSimulatedRig, SIM } from '../js/calibration-sim.js';
@@ -61,6 +61,17 @@ test('a full B2 run at 3 points is estimated at about an hour and a half or less
   const plan = buildPlan(effects.filter((e) => e.category !== 'PEDAL'), { points: 3 });
   const minutes = estimateSeconds(plan, probeSeconds, effectsById) / 60;
   assert.ok(minutes > 20 && minutes < 95, `${minutes} minutes`);
+});
+
+test('the four run parts cover every effect type but PEDAL once, about 20 minutes each', () => {
+  const covered = RUN_PARTS.flatMap((p) => p.categories);
+  const categories = [...new Set(effects.map((e) => e.category))].filter((c) => c !== 'PEDAL');
+  assert.deepEqual([...covered].sort(), categories.sort());
+  for (const part of RUN_PARTS) {
+    const plan = buildPlan(effects.filter((e) => part.categories.includes(e.category)), { points: 3 });
+    const minutes = estimateSeconds(plan, probeSeconds, effectsById) / 60;
+    assert.ok(minutes > 15 && minutes < 26, `${part.label}: ${minutes} minutes`);
+  }
 });
 
 test('recordStep stores gain relative to the reference', () => {
