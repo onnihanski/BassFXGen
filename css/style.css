@@ -1526,3 +1526,7 @@ body.app::after {
 .gig-add select { flex: 1 1 10em; min-width: 0; }
 .app .gig { background: rgba(255, 255, 255, 0.07); border: 0; border-radius: 14px; }
 .app .gig-item { border-top-color: rgba(255, 255, 255, 0.12); }
+.gig-load { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px; padding-top: 10px; border-top: 1px solid #3a3f3b; }
+.gig-load-ask { margin: 0; flex: 1 1 100%; }
+.gig-load button.danger { border-color: var(--danger); color: var(--danger); font-weight: 600; }
+.app .gig-load { border-top-color: rgba(255, 255, 255, 0.12); }

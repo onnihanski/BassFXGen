@@ -4,8 +4,9 @@
 import {
   makeSetlist, itemFromFavourite, itemFromRecipe, songTitle, renameSetlist, addItems, removeItem,
   moveItem, updateItem, addSetlist, replaceSetlist, removeSetlist, loadSetlists, saveSetlists,
-  itemsForLink, SONG_LENGTH, SETLIST_NOTE_LENGTH, MAX_ITEMS,
+  itemsForLink, setPatchNumbers, patchRange, SONG_LENGTH, SETLIST_NOTE_LENGTH, MAX_ITEMS,
 } from './setlist.js';
+import { patchLabel } from './cue-sheet.js';
 import { favouriteToRecipe } from './favourites.js';
 
 function el(tag, className, text) {
@@ -40,7 +41,8 @@ function countSongs(n) {
 
 // options: getPedal(), getEffectsById(), getFavourites(),
 // openRecipe(recipe, name, title), share(favourites, name, statusEl) -> Promise,
-// copyCueSheet(setlist, statusEl), saveCueImage(setlist) -> Promise<status line>
+// copyCueSheet(setlist, statusEl), saveCueImage(setlist) -> Promise<status line>,
+// getPedalUi() -> pedal-ui.js API (setlistPlan, loadSetlist) or null
 export function initSetlists(options) {
   const els = {
     form: document.getElementById('gig-new'),
@@ -52,6 +54,8 @@ export function initSetlists(options) {
   let setlists = [];
   let openId = null;         // the setlist whose editor is open
   let confirmDeleteId = null;
+  let confirmLoad = null;     // { id, numbers } while "Load into pedal" waits for a yes
+  let loading = false;
 
   function commit(list, message) {
     setlists = list;
@@ -92,7 +96,8 @@ export function initSetlists(options) {
     });
     head.append(number, song);
 
-    const meta = el('p', 'fav-meta', `Patch: ${it.name} · ${it.recipe.slots.map((s) => s.name).join(' → ')}`);
+    const where = patchLabel(it) ? `${patchLabel(it)} on the pedal · ` : '';
+    const meta = el('p', 'fav-meta', `${where}Patch: ${it.name} · ${it.recipe.slots.map((s) => s.name).join(' → ')}`);
 
     const note = el('textarea', 'gig-note');
     note.rows = 2;
@@ -210,7 +215,60 @@ export function initSetlists(options) {
     actions.append(copy, image, share, del);
 
     box.append(nameRow, items, renderAddRow(setlist), actions);
+    if (options.getPedal().midiPath) box.append(renderLoad(setlist));
     return box;
+  }
+
+  // "Load into pedal" (#128): asks once, showing the patches it will use.
+  function renderLoad(setlist) {
+    const row = el('div', 'gig-load');
+    const waiting = confirmLoad?.id === setlist.id;
+    if (waiting) {
+      row.append(el('p', 'gig-load-ask',
+        `Write ${countSongs(setlist.items.length)} to ${patchRange(confirmLoad.numbers)}, in song order? ` +
+        'They are empty now; nothing else on the pedal is changed.'));
+      const yes = button(`Write to ${patchRange(confirmLoad.numbers)}`, '', () => load(setlist), 'danger');
+      const no = button('Cancel', '', () => {
+        confirmLoad = null;
+        render();
+      });
+      yes.disabled = loading;
+      row.append(yes, no);
+      return row;
+    }
+    const start = button('Load into pedal', '', () => {
+      const pedalUi = options.getPedalUi();
+      const plan = pedalUi ? pedalUi.setlistPlan(setlist.items.length) : { error: 'The pedal section is not ready.' };
+      if (plan.error) {
+        els.status.textContent = plan.error;
+        return;
+      }
+      confirmLoad = { id: setlist.id, numbers: plan.numbers };
+      render();
+      els.list.querySelector('.gig-load .danger')?.focus();
+    });
+    start.disabled = loading || !setlist.items.length;
+    const loaded = setlist.items.filter((it) => patchLabel(it)).map((it) => it.patch);
+    row.append(start, el('span', 'fav-meta', loaded.length
+      ? ` Last loaded to ${patchRange(loaded)}. Loading again uses new empty patches.`
+      : ' Writes the songs into empty patches in a row, after a backup in the Pedal tab.'));
+    return row;
+  }
+
+  async function load(setlist) {
+    const pedalUi = options.getPedalUi();
+    if (!pedalUi || loading) return;
+    loading = true;
+    confirmLoad = null;
+    render();
+    const result = await pedalUi.loadSetlist(current(setlist.id), (text) => { els.status.textContent = text; });
+    loading = false;
+    const written = result.numbers.filter(Boolean);
+    if (written.length) change(setPatchNumbers(current(setlist.id), result.numbers), '');
+    else render();
+    els.status.textContent = result.error
+      ? `${written.length ? `Wrote ${countSongs(written.length)} to ${patchRange(written)}, then stopped: ` : 'Nothing was written: '}${result.error}. Copy the MIDI log in the Pedal tab and share it.`
+      : `Loaded ${countSongs(written.length)} into ${patchRange(written)}, and read each one back unchanged. Step through them with the pedal's footswitches.`;
   }
 
   function render() {

@@ -9,6 +9,7 @@ import {
 } from './zoom-patch.js';
 import { recipeToMessages, checkPatchName, rawValue, toHex } from './zoom-sysex.js';
 import { liveDiff, applySent, applyIncoming } from './live-sync.js';
+import { findEmptyRun, pedalNameFor } from './setlist.js';
 
 const MAX_LOG_LINES = 500;
 
@@ -63,7 +64,7 @@ function showProfile(profile) {
 
 let connection = null;
 let firmware = '';
-let backedUp = null; // { patchesPerBank } after a backup in this session
+let backedUp = null; // { patchesPerBank, empty: [patch numbers] } after a backup in this session
 const midiMaps = new Map(); // midiPath -> effects
 let busy = false;
 const logLines = [];
@@ -288,13 +289,14 @@ async function onRead(getRecipe, effects, profile, onRecipe) {
 
 // After a backup: offer the empty memory slots for "Save recipe to this slot".
 function fillEmptySlots(patches, patchesPerBank) {
-  backedUp = { patchesPerBank };
+  backedUp = { patchesPerBank, empty: [] };
   const options = [];
   for (const { bank, program, data } of patches) {
     let empty = false;
     try { empty = isEmptyPatch(parsePTCF(data)); } catch { empty = false; }
     if (empty) {
       const number = bank * patchesPerBank + program + 1;
+      backedUp.empty.push(number);
       options.push(new Option(`Patch ${number}`, `${bank}:${program}`));
     }
   }
@@ -339,13 +341,77 @@ async function onWrite(getRecipe, effectsById, profile) {
       ? `Saved "${name}" to patch ${number}, and read it back unchanged.`
       : `Saved "${name}" to patch ${number}, but reading it back gave different data. Copy the MIDI log and share it.`;
     // The slot is not empty any more.
-    [...els.slot.options].find((o) => o.value === `${bank}:${program}`)?.remove();
-    if (els.slot.options.length === 0) els.slot.append(new Option('No empty slots', ''));
+    markUsed(bank, program);
   } catch (err) {
     els.status.textContent = `Saving failed: ${err.message}.`;
     log('info', null, `Error: ${err.message}`);
   }
   endJob(getRecipe);
+}
+
+// A patch the app just wrote is no longer offered as empty.
+function markUsed(bank, program) {
+  [...els.slot.options].find((o) => o.value === `${bank}:${program}`)?.remove();
+  if (els.slot.options.length === 0) els.slot.append(new Option('No empty slots', ''));
+  if (backedUp) {
+    const number = bank * backedUp.patchesPerBank + program + 1;
+    backedUp.empty = backedUp.empty.filter((n) => n !== number);
+  }
+}
+
+// Why a setlist can't be loaded now, or null. songs: how many patches it needs.
+function setlistProblem(profile, songs) {
+  if (!profile.midiPath) return `Loading into the pedal works for the B2 Four only. The ${profile.name} has no MIDI data yet.`;
+  if (!connection?.pedal) return 'Connect the pedal in the Pedal tab first.';
+  const problem = profileProblem(profile);
+  if (problem) return problem;
+  if (!backedUp) return 'Back up all patches in the Pedal tab first. The setlist is only written to patches the backup found empty.';
+  if (!findEmptyRun(backedUp.empty, songs)) {
+    return `The pedal has no ${songs} empty patches in a row. Erase some patches on the pedal (manual p. 47), back up again and retry.`;
+  }
+  return null;
+}
+
+// Writes a setlist (#128) into consecutive EMPTY patches, in song order.
+// Same safety as onWrite: only after a backup in this session, only to
+// patches the backup found empty, each read again right before writing and
+// read back after. Stops at the first problem. Returns { numbers, error }:
+// numbers[i] is where song i went (null if not written).
+async function loadSetlist(getRecipe, effectsById, profile, setlist, onProgress) {
+  const items = setlist.items;
+  const problem = setlistProblem(profile, items.length);
+  if (problem) return { numbers: [], error: problem };
+  const run = findEmptyRun(backedUp.empty, items.length);
+  const numbers = items.map(() => null);
+  let error = null;
+  await startJob(getRecipe);
+  try {
+    const map = await loadMidiMap(profile.midiPath);
+    for (const [i, item] of items.entries()) {
+      const number = run[i];
+      const bank = Math.floor((number - 1) / backedUp.patchesPerBank);
+      const program = (number - 1) % backedUp.patchesPerBank;
+      const name = pedalNameFor(item, connection.pedal.nameLength);
+      onProgress(`Song ${i + 1} of ${items.length}: checking that patch ${number} is still empty…`);
+      const before = await readSlot(connection, bank, program);
+      if (!before || !before.checksumOk) throw new Error(`could not read patch ${number}`);
+      if (!isEmptyPatch(parsePTCF(before.data))) throw new Error(`patch ${number} is not empty any more`);
+      const data = buildPatch(before.data, item.recipe, effectsById, map, name, rawValue, connection.pedal.nameLength);
+      onProgress(`Song ${i + 1} of ${items.length}: writing "${name}" to patch ${number}…`);
+      log('info', null, `Setlist "${setlist.name}": writing song ${i + 1} "${name}" to patch ${number} (bank ${bank}, program ${program})`);
+      if (!(await writeSlot(connection, bank, program, data))) throw new Error(`the pedal did not confirm the write to patch ${number}`);
+      markUsed(bank, program);
+      const after = await readSlot(connection, bank, program);
+      const same = after && after.checksumOk && after.data.length === data.length && after.data.every((b, k) => b === data[k]);
+      if (!same) throw new Error(`patch ${number} read back different from what was written`);
+      numbers[i] = number;
+    }
+  } catch (err) {
+    error = err.message;
+    log('info', null, `Error: ${err.message}`);
+  }
+  endJob(getRecipe);
+  return { numbers, error };
 }
 
 function downloadJson(object, fileName) {
@@ -431,5 +497,11 @@ export function initPedal(getRecipe, effectsById, getProfile, onRecipe) {
       kickLive();
     },
     recipeChanged: () => kickLive(),
+    // Setlists (#128): the patches a load would use (or null with the reason), and the load.
+    setlistPlan: (songs) => {
+      const problem = setlistProblem(getProfile(), songs);
+      return problem ? { error: problem } : { numbers: findEmptyRun(backedUp.empty, songs) };
+    },
+    loadSetlist: (setlist, onProgress) => loadSetlist(getRecipe, effectsById(), getProfile(), setlist, onProgress),
   };
 }
