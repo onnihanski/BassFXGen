@@ -48,6 +48,8 @@ js/community-page.js community.html-sivu (galleria, tykkäykset, giscus-kommenti
 js/daily.js         päivän patch: päivämäärästä siemen ja tyyli, sama kaikille (#76) (puhdas, testattava)
 js/daily-ui.js      "Patch of the day" -osio (#76)
 js/describe.js      Describe-tila: vapaa tekstikuvaus → resepti sanaston ja tyylipohjien avulla (puhdas, testattava)
+js/recipe-image.js  "Save as image": resepti PNG-kuvana (Glass-ilme, pedaalit, nupit, jakolinkki), asettelu ja piirto canvasille (puhdas, testattava) (#68)
+js/image-export.js  kuvan teko ja tallennus tai jakaminen puhelimessa (#68)
 data/effects.json   pedaalin efektit ja parametrit
 data/styles.json    tyylipohjat (genre, soittotyyli, sointi)
 data/g2four-styles.json  G2 Fourin tyylipohjat (sama muoto)

@@ -980,7 +980,7 @@ body.app {
 
 .app .recipe-head { margin-bottom: 14px; }
 .app .recipe-head h2 { font-size: 1.25rem; }
-.app .rate button, .app #copy, .app #copy-link { min-height: 40px; padding: 6px 14px; border-radius: 10px; background: transparent; }
+.app .rate button, .app #copy, .app #copy-link, .app #save-image { min-height: 40px; padding: 6px 14px; border-radius: 10px; background: transparent; }
 .app .rate button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
 .app .favourites, .app .midi-section, .app .library { margin: 0; }
 .app .fav { background: var(--field); border-color: var(--edge); }
@@ -1271,8 +1271,8 @@ body.app::after {
 .app #recipe-title { font-size: 2rem; font-weight: 600; letter-spacing: -0.01em; }
 .app .recipe-head { margin-bottom: 12px; }
 .app #recipe-seed { order: -1; flex-basis: 100%; margin-bottom: -10px; font-size: 0.85rem; color: var(--muted); }
-.app .recipe-head :is(#edit-chain, #copy, #copy-link), .app #submit-gallery, .app .rate button { background: rgba(255, 255, 255, 0.12); border-color: transparent; }
-.app .recipe-head :is(#edit-chain, #copy, #copy-link):hover:not(:disabled), .app #submit-gallery:hover:not(:disabled) { background: rgba(255, 255, 255, 0.22); }
+.app .recipe-head :is(#edit-chain, #copy, #copy-link, #save-image), .app #submit-gallery, .app .rate button { background: rgba(255, 255, 255, 0.12); border-color: transparent; }
+.app .recipe-head :is(#edit-chain, #copy, #copy-link, #save-image):hover:not(:disabled), .app #submit-gallery:hover:not(:disabled) { background: rgba(255, 255, 255, 0.22); }
 .app .rate .icon-button { border-radius: 50%; width: 46px; }
 .app .rate #like[aria-pressed="true"] { background: rgba(236, 72, 153, 0.45); color: #fff; box-shadow: 0 0 22px rgba(236, 72, 153, 0.55); }
 .app .patch-fields {

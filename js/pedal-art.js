@@ -103,3 +103,11 @@ export function makeIllustration(name) {
   template.innerHTML = `<svg class="illo" viewBox="0 0 100 100" aria-hidden="true" focusable="false" fill="currentColor">${ART[name]}</svg>`;
   return template.content.firstElementChild;
 }
+
+// A whole SVG file for an illustration in one colour, for drawing it on a
+// canvas (the "Save as image" picture, #68). Only #rrggbb colours are used.
+export function illustrationSvg(name, colour) {
+  if (!Object.hasOwn(ART, name)) return null;
+  const c = /^#[0-9a-f]{6}$/i.test(colour ?? '') ? colour : '#ffffff';
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="200" height="200" color="${c}" fill="currentColor">${ART[name]}</svg>`;
+}
