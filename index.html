@@ -282,6 +282,27 @@
         <label>Level
           <input id="midi-level" type="number" min="0" max="100" step="1" inputmode="numeric" placeholder="Keep">
         </label>
+        <div class="listen" role="group" aria-label="Listen to this recipe" data-piece="listen">
+          <button type="button" id="listen-play" class="listen-play" aria-pressed="false"
+                  title="Hear a rough sketch of this recipe in the browser, without the pedal">▶ Listen</button>
+          <label class="listen-source"><span class="visually-hidden">Play through it</span>
+            <select id="listen-source" aria-label="What to play through the recipe"></select>
+          </label>
+          <label class="listen-cab"><span class="visually-hidden">Speaker cabinet</span>
+            <select id="listen-cab" aria-label="Speaker cabinet for the amps" title="Speaker cabinet for the amps in the recipe">
+              <option value="auto">Cab: built-in</option>
+              <option value="none">Cab: none (DI)</option>
+              <option value="file">Cab: your IR file…</option>
+            </select>
+          </label>
+          <input id="listen-ir" type="file" accept="audio/*,.wav" hidden>
+          <label class="option listen-dry" title="Hear the sound without the effects, to compare"><input id="listen-dry" type="checkbox"> Dry</label>
+          <label class="listen-volume">Vol
+            <input id="listen-volume" type="range" min="0" max="100" step="1" value="70" aria-label="Listening volume">
+          </label>
+          <input id="listen-file" type="file" accept="audio/*,.mp3,.wav,.ogg,.m4a,.flac" hidden>
+        </div>
+        <p id="listen-status" class="listen-status" role="status" aria-live="polite"></p>
         <p id="recipe-credit" class="credit" hidden></p>
         <p id="recipe-notes" class="credit recipe-notes" hidden></p>
       </div>
