@@ -43,6 +43,8 @@ js/param-grid.js    nuppien todelliset askeleet (step/steps/stepsByMode, #27) (p
 js/tone-profile.js  sävyprofiili (basso/keski/diskantti, drive, kompressio, modulaatio, delay, reverb, oktaavi) → resepti; yhteinen "Match from audio"- ja "Describe your tone" -toiminnoille (#61) (puhdas, testattava)
 js/audio-analysis.js äänitiedoston mittaus → sävyprofiili, Web Audio vain sivulla (#61) (puhdas, testattava)
 js/match-ui.js      "Match from audio" -osio (#61)
+js/match-refine.js  "Refine match" (#135): sovitetun reseptin korjaussilmukka (etäisyys, korjattu pyyntö, paras kierros, reagoimattomat kentät jäädytetään) (puhdas, testattava)
+js/match-render.js  "Refine match": resepti Listenin läpi offline-renderöintinä ja mittaus kuten klippi (vain sivulla)
 js/share-link.js    jakolinkki: resepti sivun osoitteessa (#v2/..., v1 aukeaa yhä), muistiinpanot, nimimerkki, "based on", setlist-linkit (#set1/...); formaatti issuessa #73, pidä vakaana (galleria käyttää) (puhdas, testattava)
 js/community.js     yhteisögalleria: issue-lomakkeen luku, lähetyksen tarkistus, galleriadata, suodatus (#70–#72) (puhdas, testattava)
 js/community-page.js community.html-sivu (galleria, tykkäykset, giscus-kommentit)

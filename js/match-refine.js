@@ -26,8 +26,19 @@ export const FIELDS = {
 };
 
 // Correction gain: how much of the miss is added to the next request.
-export const GAIN = 0.7;
-export const MAX_ROUNDS = 4;
+export const GAIN = 1;
+export const MAX_ROUNDS = 5;
+// A field whose measured value moved less than this share of how far its
+// request moved is one the preview can't change (e.g. a compressor the preview
+// barely models). It goes back to the clip's value and stays there, so the
+// recipe never gets an extreme knob just because the sketch can't hear it.
+export const MIN_RESPONSE = 0.15;
+// A request never goes further than this from the clip's value: the preview is
+// only a sketch, so a big correction for it could overshoot on the real pedal.
+export const MAX_SHIFT = 0.4;
+// Below these the recipe builder drops the effect (tone-profile.js), so a
+// correction never takes a requested drive or compressor away.
+const FLOORS = { drive: 0.2, compression: 0.3 };
 
 function get(profile, path) {
   const [a, b] = path.split('.');
@@ -79,16 +90,46 @@ export function profileDistance(target, achieved) {
 // The next profile to ask the recipe builder for: the last request plus GAIN x
 // the miss on each field, kept in range. Fields the target says nothing about
 // are not added. Other fields (types, delay time, octave...) stay as the target.
-export function correctedRequest(target, request, achieved, gain = GAIN) {
+// frozen: fields to keep at the clip's value (see MIN_RESPONSE).
+export function correctedRequest(target, request, achieved, gain = GAIN, frozen = new Set()) {
   const next = structuredClone(request);
   for (const [path, { min, max }] of Object.entries(FIELDS)) {
     const t = get(target, path);
     if (t === null) continue;
+    if (frozen.has(path)) {
+      set(next, path, t);
+      continue;
+    }
     const r = get(request, path) ?? t;
     const a = get(achieved, path) ?? neutral();
-    set(next, path, round2(Math.min(max, Math.max(min, r + gain * (t - a)))));
+    const floor = t >= (FLOORS[path] ?? Infinity) ? FLOORS[path] : min;
+    const wanted = Math.min(t + MAX_SHIFT, Math.max(t - MAX_SHIFT, r + gain * (t - a)));
+    set(next, path, round2(Math.min(max, Math.max(floor, wanted))));
   }
   return next;
+}
+
+// The clip's profile with the choices that pick pedals made explicit, so a
+// corrected drive amount can't switch an overdrive to a distortion between
+// rounds (tone-profile.js picks the drive type from the amount when none is given).
+export function pinChoices(target) {
+  const pinned = structuredClone(target);
+  if ((pinned.drive ?? 0) >= FLOORS.drive && !pinned.driveType) {
+    pinned.driveType = pinned.drive > 0.7 ? 'distortion' : 'overdrive';
+  }
+  return pinned;
+}
+
+// Fields whose measured value hardly followed the last change of request.
+function unresponsive(prev, cur) {
+  const out = [];
+  for (const path of Object.keys(FIELDS)) {
+    const dr = (get(cur.request, path) ?? 0) - (get(prev.request, path) ?? 0);
+    if (Math.abs(dr) < 0.05) continue;
+    const da = (get(cur.achieved, path) ?? 0) - (get(prev.achieved, path) ?? 0);
+    if (da / dr < MIN_RESPONSE) out.push(path);
+  }
+  return out;
 }
 
 // The loop. target: the clip's profile. build(request) -> recipe (the same
@@ -96,9 +137,11 @@ export function correctedRequest(target, request, achieved, gain = GAIN) {
 // promise of the achieved profile. onRound(round) is told about each round.
 // Returns { best, rounds }: best = the round closest to the target,
 // rounds = [{ request, recipe, achieved, distance }] in order.
+// Fields the preview doesn't follow are frozen at the clip's value (MIN_RESPONSE).
 export async function refineMatch(target, { build, measure, rounds = MAX_ROUNDS, gain = GAIN, onRound = () => {} }) {
   const done = [];
-  let request = structuredClone(target);
+  const frozen = new Set();
+  let request = pinChoices(target);
   for (let i = 0; i < rounds; i++) {
     const recipe = build(request);
     const achieved = await measure(recipe);
@@ -106,7 +149,8 @@ export async function refineMatch(target, { build, measure, rounds = MAX_ROUNDS,
     done.push(round);
     onRound(round, i);
     if (round.distance < 0.02) break;
-    const next = correctedRequest(target, request, achieved, gain);
+    if (i > 0) for (const path of unresponsive(done[i - 1], round)) frozen.add(path);
+    const next = correctedRequest(target, request, achieved, gain, frozen);
     // Nothing left to move (every field already at its limit): stop.
     if (JSON.stringify(next) === JSON.stringify(request)) break;
     request = next;

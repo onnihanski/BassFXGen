@@ -4,7 +4,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import {
-  achievedProfile, profileDistance, correctedRequest, refineMatch, closeness, GAIN,
+  achievedProfile, profileDistance, correctedRequest, refineMatch, closeness, pinChoices, GAIN, MAX_ROUNDS,
 } from '../js/match-refine.js';
 import { recipeFromProfile } from '../js/tone-profile.js';
 import { validateChain } from '../js/rules.js';
@@ -67,9 +67,9 @@ test('the loop gets closer than the first try and keeps the best round', async (
     measure: async (recipe) => shortfall(recipe),
     onRound: (r, i) => seen.push(i),
   });
-  assert.ok(rounds.length >= 2 && rounds.length <= 4);
+  assert.ok(rounds.length >= 2 && rounds.length <= MAX_ROUNDS);
   assert.deepEqual(seen, rounds.map((_, i) => i));
-  assert.ok(best.distance < rounds[0].distance / 2, `${rounds[0].distance} -> ${best.distance}`);
+  assert.ok(best.distance < rounds[0].distance * 0.7, `${rounds[0].distance} -> ${best.distance}`);
   assert.equal(best.distance, Math.min(...rounds.map((r) => r.distance)));
 });
 
@@ -92,4 +92,35 @@ test('with the real recipe builder, every round is a valid chain with the same p
   }
   // Asking for more bass and drive moves knobs.
   assert.notDeepEqual(rounds[1].recipe.slots, rounds[0].recipe.slots);
+});
+
+test('pinChoices fixes the drive type so a corrected amount keeps the same pedal', () => {
+  assert.equal(pinChoices({ drive: 0.5 }).driveType, 'overdrive');
+  assert.equal(pinChoices({ drive: 0.8 }).driveType, 'distortion');
+  assert.equal(pinChoices({ drive: 0.5, driveType: 'fuzz' }).driveType, 'fuzz');
+  assert.ok(!('driveType' in pinChoices({ drive: 0.1 })));
+});
+
+test('a correction never drops an asked-for drive or compressor below where it disappears', () => {
+  const next = correctedRequest({ drive: 0.3, compression: 0.4 }, { drive: 0.3, compression: 0.4 }, { drive: 0.9, compression: 1 });
+  assert.equal(next.drive, 0.2);
+  assert.equal(next.compression, 0.3);
+});
+
+test('a field the preview does not follow goes back to the clip value instead of running to the limit', async () => {
+  const target = { bass: 0.4, compression: 0.5 };
+  const { rounds } = await refineMatch(target, {
+    build: (request) => ({ asked: request }),
+    // Bass follows the request; compression always measures 0.
+    measure: async (recipe) => ({ bass: 0.5 * recipe.asked.bass, compression: 0 }),
+    rounds: 5,
+  });
+  const last = rounds.at(-1).request;
+  assert.equal(last.compression, 0.5);
+  assert.ok(last.bass > 0.6, `bass request ${last.bass}`);
+});
+
+test('a request stays within MAX_SHIFT of the clip value', () => {
+  const next = correctedRequest({ bass: -0.3 }, { bass: -0.6 }, { bass: 0.2 });
+  assert.equal(next.bass, -0.7);
 });

@@ -1023,6 +1023,8 @@ body.app {
 .match .status { margin: 0; min-height: 0; }
 .match-findings { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
 .match-findings:empty { display: none; }
+.match-refined { margin: 0; color: var(--muted); font-size: 0.88rem; line-height: 1.45; }
+.match-refined[hidden] { display: none; }
 .match-findings li { display: grid; grid-template-columns: 1fr auto; gap: 2px 8px; padding: 8px 10px; background: var(--field); border: 1px solid var(--line); border-radius: 8px; }
 .match-findings strong { font-weight: 600; }
 .match-findings li > span:not(.confidence) { grid-column: 1 / -1; color: var(--muted); }

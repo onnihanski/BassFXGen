@@ -5,6 +5,7 @@
 import { prepare, analyseAudio, profileFromFeatures, MAX_SECONDS } from './audio-analysis.js';
 import { recipeFromProfile } from './tone-profile.js';
 import { randomSeed } from './random.js';
+import { refineMatch, closeness, MAX_ROUNDS } from './match-refine.js';
 
 const DEFAULT_SECONDS = 30;
 
@@ -23,12 +24,15 @@ export function initMatch({ getPedal, getEffects, getInstalledAddons, showRecipe
     endHere: $('match-end-here'),
     run: $('match-run'),
     again: $('match-again'),
+    refine: $('match-refine'),
+    refined: $('match-refined'),
     status: $('match-status'),
     findings: $('match-findings'),
   };
   let audio = null;     // { channels, sampleRate, duration, name }
   let objectUrl = null;
-  let match = null;     // { profile, name } of the last measured part
+  let match = null;     // { profile, name, range, seed } of the last measured part
+  let measurer = null;  // { pedalId, measure } from js/match-render.js, made on first use
   let busy = false;
 
   const instrument = () => (getPedal().id === 'g2four' ? 'guitar' : 'bass');
@@ -38,11 +42,14 @@ export function initMatch({ getPedal, getEffects, getInstalledAddons, showRecipe
     els.run.disabled = !audio || busy;
     els.again.hidden = !match;
     els.again.disabled = busy;
+    els.refine.hidden = !match;
+    els.refine.disabled = busy;
   }
 
   function clearFindings() {
     match = null;
     els.findings.replaceChildren();
+    els.refined.hidden = true;
     updateButtons();
   }
 
@@ -126,15 +133,65 @@ export function initMatch({ getPedal, getEffects, getInstalledAddons, showRecipe
     }
   }
 
+  // The recipe for a profile with this match's seed (the seed picks the pedals).
+  function buildRecipe(profile) {
+    return recipeFromProfile(getEffects(), profile, match.seed, {
+      pedal: getPedal(), installedAddons: getInstalledAddons(),
+    });
+  }
+
   function makeRecipe() {
     if (!match) return;
     const pedal = getPedal();
-    const { slots } = recipeFromProfile(getEffects(), match.profile, randomSeed(), {
-      pedal, installedAddons: getInstalledAddons(),
-    });
+    match.seed = randomSeed();
+    els.refined.hidden = true;
+    const { slots } = buildRecipe(match.profile);
     const recipe = { pedal: pedal.id, seed: null, slots, matched: match.name };
-    say(`Matched ${formatTime(match.range.start)}–${formatTime(match.range.end)}. "Another version" picks other pedals for the same sound.`);
+    say(`Matched ${formatTime(match.range.start)}–${formatTime(match.range.end)}. "Another version" picks other pedals for the same sound; "Refine match" checks this one against the clip.`);
     showRecipe(recipe, `Recipe matched from "${match.name}". It's a rough starting point: adjust by ear.`);
+  }
+
+  // Plays the recipe through the Listen preview (offline), compares it with the
+  // clip, and moves the knobs closer: up to MAX_ROUNDS rounds, the closest wins.
+  async function refine() {
+    if (!match || busy) return;
+    busy = true;
+    updateButtons();
+    els.refined.hidden = true;
+    say('Refining: playing the recipe through the Listen preview…');
+    try {
+      const pedal = getPedal();
+      if (measurer?.pedalId !== pedal.id) {
+        const { createMeasurer } = await import('./match-render.js');
+        const effectsById = new Map(getEffects().map((e) => [e.id, e]));
+        measurer = { pedalId: pedal.id, measure: createMeasurer({ effectsById, guitar: pedal.id === 'g2four' }) };
+      }
+      const { best, rounds } = await refineMatch(match.profile, {
+        build: buildRecipe,
+        measure: measurer.measure,
+        onRound: (round, i) => say(`Refining: round ${i + 1} of ${MAX_ROUNDS}, ${closeness(round.distance)} % close…`),
+      });
+      const first = closeness(rounds[0].distance);
+      const last = closeness(best.distance);
+      // A gain under one percentage point isn't worth changing the recipe for.
+      const improved = best !== rounds[0] && last > first;
+      const chosen = improved ? best : rounds[0];
+      const recipe = { pedal: pedal.id, seed: null, slots: chosen.recipe.slots, matched: match.name };
+      const caveat = 'The preview is a rough sketch of the pedal, so trust your ears on the real thing.';
+      els.refined.textContent = improved
+        ? `In the Listen preview this recipe is ${last} % close to the clip, up from ${first} % (${rounds.length} rounds). ${caveat}`
+        : `In the Listen preview the first recipe was already about the closest (${first} % close to the clip). ${caveat}`;
+      els.refined.hidden = false;
+      say(improved ? 'Refined. The pedals are the same; knobs moved.' : 'No closer recipe found; the recipe is unchanged.');
+      showRecipe(recipe, improved
+        ? `Recipe matched from "${match.name}" and refined in the Listen preview (${last} % close).`
+        : `Recipe matched from "${match.name}".`);
+    } catch (error) {
+      say(`Refining didn't work in this browser: ${error.message}`);
+    } finally {
+      busy = false;
+      updateButtons();
+    }
   }
 
   function renderFindings(features, findings, warnings) {
@@ -162,6 +219,7 @@ export function initMatch({ getPedal, getEffects, getInstalledAddons, showRecipe
   els.file.addEventListener('change', loadFile);
   els.run.addEventListener('click', run);
   els.again.addEventListener('click', makeRecipe);
+  els.refine.addEventListener('click', refine);
   els.startHere.addEventListener('click', () => {
     els.start.value = String(Math.round(els.player.currentTime * 10) / 10);
     if (Number(els.end.value) <= Number(els.start.value)) {
