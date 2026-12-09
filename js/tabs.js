@@ -172,7 +172,7 @@ export function initTabs({ onChange = () => {} } = {}) {
   show(load(TAB_KEY), { remember: false });
   // Reopened on load only where it sits beside the recipe; on smaller screens
   // it would cover the page you came for.
-  const wide = window.matchMedia?.('(min-width: 1100px)').matches ?? false;
+  const wide = window.matchMedia?.('(min-width: 1280px)').matches ?? false;
   setPedal(wide && normalisePedalBar(load(PEDAL_BAR_KEY)), { remember: false });
   return { show, current: () => current, openPedal, closePedal, pedalOpen: () => !bar.hidden };
 }
