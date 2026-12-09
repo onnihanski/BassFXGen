@@ -30,7 +30,8 @@ Käyttäjä näppäilee reseptin pedaaliin käsin. Vaihe 1 ei kommunikoi pedaali
 index.html
 css/style.css
 js/main.js          käyttöliittymä
-js/generator.js     generointilogiikka (puhdas, ei DOM:ia → testattava)
+js/generator.js     generointilogiikka (puhdas, ei DOM:ia → testattava); generateNear = "More like this" (#121)
+js/ratings.js       tykkäykset: efektipainot ja nuppien kallistus (knobLeanings, #120) (puhdas, testattava)
 js/rules.js         ketjun järjestys- ja rajoitussäännöt
 js/random.js        siemennettävä satunnaislukugeneraattori (mulberry32)
 js/zoom-sysex.js    Zoomin SysEx-viestit (puhdas, testattava), vaihe 2
@@ -52,6 +53,7 @@ js/recipe-image.js  "Save as image": resepti PNG-kuvana (Glass-ilme, pedaalit, n
 js/image-export.js  kuvan teko ja tallennus tai jakaminen puhelimessa (#68)
 js/sounds-like.js   "Sounds like": tunnettuja pedaaleja ja vahvistimia jäljittelevät valmisreseptit, tarkistus ja reseptiksi muunto (puhdas, testattava)
 js/sounds-like-ui.js "Sounds like" -osio sivulla
+js/song-tones.js    "Tone of a song" (#122): kappaleet ja bändit Describe-sanastoksi (withSongs), ehdotukset kirjoittaessa (puhdas, testattava)
 js/preview-plan.js  "Listen" (#94): resepti → Web Audio -rakennuspalikoiden suunnitelma, kuuluu karkealta luonnokselta, ei Zoomin ääneltä; kaikki luvut arvauksia (puhdas, testattava)
 js/preview-loops.js "Listen": selaimessa tehdyt basso- ja kitaraluupit (Karplus-Strong, ei lisenssiä), mihin tahansa tempoon (#105) (puhdas, testattava)
 js/preview-audio.js "Listen": Web Audio -solmut suunnitelmasta, luuppi/oma tiedosto/live-sisääntulo
@@ -76,7 +78,7 @@ js/explain.js       "Why this recipe works": syyt reseptille vain siitä, mitä 
 js/librarian.js     kirjastonhoitaja (#98–#100): varmuuskopion kaikki paikat pankeittain, haku ja suodatus, paikka reseptiksi ja generaattorin linkiksi, kahden varmuuskopion vertailu (puhdas, testattava); vain luku
 js/librarian-ui.js  librarian.html-sivu (#98–#100): varmuuskopiotiedosto tai luku suoraan pedaalista, avaus generaattoriin, suosikiksi, vertailu
 js/practice-tempo.js harjoitusvihje: tyylin tempo ja pedaalin rytmikuvio (68 kuviota manuaalista) siemenestä (#102) (puhdas, testattava)
-js/tabs.js          sivupaneelin välilehdet Create, Discover, Saved, Pedal (#89); välilehti localStorageen, ei osoitteeseen (puhdas logiikka testattava)
+js/tabs.js          osiovalikko (Create, Discover, Saved yhden napin takana) ja Pedal-sivupalkki (#89, #124); osio localStorageen, ei osoitteeseen (puhdas logiikka testattava)
 sw.js               service worker (#129): verkko ensin (aina no-cache, joten tavallinen uudelleenlataus näyttää uuden version), välimuisti vain ilman verkkoa
 precache.json       tiedostot, jotka sw.js tallentaa offline-käyttöön; tests/precache.test.js vaatii jokaisen js/, css/, data/, icons/ -tiedoston ja HTML-sivun listaan (lisää uusi tiedosto tänne)
 manifest.webmanifest, icons/  asennettava sovellus (#129); ikonit tehty kerran icons/icon.svg:stä
@@ -90,10 +92,13 @@ scripts/            GitHub Actionsien Node-skriptit (gallery-submit.mjs, gallery
 .github/            CI (test.yml), galleria-workflowt ja "Submit a patch" -issue-lomake
 data/sounds-like.json  "Sounds like" -valmisreseptit pedaaleittain; nimi on kuvaus, alkuperäinen tuote vain inspiredBy-kentässä; aliases tunnistetaan Describe-tilassa
 data/learn.json     "?"-ohjeiden tekstit: luokat, nuppisanasto (merkitys Zoomin PDF:stä omin sanoin, ei kopioitu), source zoom/general/guess (#107)
+data/song-tones.json  kappaleet ja bändit: Describe-sanat, match (documented/commonly-cited/rough), source pakollinen ellei rough; vain nimet ja sävysanat, ei sanoituksia
 data/tone-words.json  Describe-tilan sanasto (sanat → genre, soittotyyli, sointi, efektit, "no X"); molemmille pedaaleille
 data/zoom-b2four-midi.json  Zoomin efekti-ID:t ja nuppien raakaarvot (lähde: thammer/zoom-explorer, MIT; ei Zoomin)
 docs/               Zoomin viralliset PDF:t (Effects List, Operation Manual)
 tests/              tests/fixtures/knob-order.json lukitsee nuppien järjestyksen jakolinkkejä varten (älä järjestä nuppeja uudelleen)
+                    tests/fixtures/golden-recipes.json lukitsee vanhojen siementen reseptit (uudet valinnat pois päältä = sama tulos);
+                    kirjoita uudelleen (node tests/helpers/write-golden.mjs) vain, kun tuloksen muutos on tarkoituksellinen
 ```
 
 ## Data: effects.json
