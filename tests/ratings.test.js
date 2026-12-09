@@ -34,7 +34,7 @@ test('makeRating keeps seed, effects, categories and value', () => {
   const r = makeRating(recipe(7, 'dynamic-compressor', 'ag-750'), 1, NOW);
   assert.deepEqual(r, {
     seed: 7, effects: ['dynamic-compressor', 'ag-750'], categories: ['DYNAMICS', 'BASS AMP'],
-    value: 1, at: NOW.toISOString(),
+    values: [{}, {}], value: 1, at: NOW.toISOString(),
   });
   assert.throws(() => makeRating(recipe(7, 'ag-750'), 2), RangeError);
 });
