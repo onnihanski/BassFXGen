@@ -1,0 +1,268 @@
+// "Listen" bar on the recipe card (#94): hear the recipe without the pedal.
+// Plays a built-in loop, the user's own audio file or live input (an audio
+// interface) through a rough Web Audio copy of the chain. Knob turns,
+// footswitches and chain edits change the sound while it plays.
+
+import { planChain, chainShape, notSimulated } from './preview-plan.js';
+import { loopsFor, renderLoop } from './preview-loops.js';
+import { createEngine, loadWorklet } from './preview-audio.js';
+
+const SOURCE_KEY = 'bassfxgen.listenSource';
+const VOLUME_KEY = 'bassfxgen.listenVolume';
+const CAB_KEY = 'bassfxgen.listenCab'; // 'auto' or 'none'; a loaded IR file is not kept
+const CLIP = 'clip';
+const LIVE = 'live';
+
+function load(key, fallback) {
+  try { return localStorage.getItem(key) ?? fallback; } catch { return fallback; }
+}
+function save(key, value) {
+  try { localStorage.setItem(key, value); } catch { /* private mode: fine */ }
+}
+
+// getRecipe() -> current recipe or null, getEffectsById() -> Map, getPedal() -> pedal.
+export function initPreview({ getRecipe, getEffectsById, getPedal }) {
+  const $ = (id) => document.getElementById(id);
+  const els = {
+    play: $('listen-play'),
+    source: $('listen-source'),
+    dry: $('listen-dry'),
+    volume: $('listen-volume'),
+    file: $('listen-file'),
+    cab: $('listen-cab'),
+    ir: $('listen-ir'),
+    status: $('listen-status'),
+  };
+  if (!els.play) return { refresh() {} };
+  if (!(window.AudioContext || window.webkitAudioContext)) {
+    els.play.disabled = true;
+    els.play.title = 'This browser has no Web Audio';
+    return { refresh() {} };
+  }
+
+  let ctx = null;
+  let engine = null;
+  let worklet = false;      // the octaver, gate, swell and synth blocks loaded
+  let playing = false;
+  let instrument = null;
+  let clip = null;          // { buffer, name } of the user's own file
+  let stream = null;        // live input
+  let ownIr = null;         // { buffer, name } of the user's own cabinet impulse response
+  const loopCache = new Map(); // loop id -> AudioBuffer
+
+  const say = (text) => { els.status.textContent = text; };
+  const isGuitar = () => getPedal().id === 'g2four';
+
+  function fillSources() {
+    const now = isGuitar() ? 'guitar' : 'bass';
+    if (now === instrument) return false;
+    const switched = instrument !== null;
+    instrument = now;
+    const loops = loopsFor(instrument);
+    const options = loops.map((l) => new Option(l.label, l.id));
+    options.push(new Option(clip ? `Your file: ${clip.name}` : 'Your own audio file…', CLIP));
+    options.push(new Option('Live input (audio interface)', LIVE));
+    els.source.replaceChildren(...options);
+    const saved = load(SOURCE_KEY, '');
+    els.source.value = [...els.source.options].some((o) => o.value === saved && saved !== CLIP) ? saved : loops[0].id;
+    return switched;
+  }
+
+  function setPlaying(on) {
+    playing = on;
+    els.play.setAttribute('aria-pressed', String(on));
+    els.play.textContent = on ? '■ Stop' : '▶ Listen';
+    els.play.classList.toggle('on', on);
+  }
+
+  function describe() {
+    const recipe = getRecipe();
+    if (!recipe) return '';
+    const planned = planChain(recipe.slots, getEffectsById(), { guitar: isGuitar() });
+    const missing = notSimulated(planned, { noWorklet: !worklet });
+    const parts = ['A rough sketch made in your browser, not the pedal’s real sound.'];
+    if (missing.length) {
+      parts.push(`Heard dry: ${missing.map((m) => `${m.name} (${m.reason})`).join(', ')}.`);
+    }
+    return parts.join(' ');
+  }
+
+  function levelOf(recipe) {
+    const l = Number(recipe?.level);
+    return recipe?.level === null || recipe?.level === undefined || recipe?.level === '' || !Number.isFinite(l) ? 1 : Math.min(1.5, l / 80);
+  }
+
+  function refresh() {
+    // Another pedal: a bass loop on the guitar pedal (or back) changes to that pedal's loop.
+    if (fillSources() && playing && ![CLIP, LIVE].includes(els.source.value)) start();
+    if (!engine) return;
+    const recipe = getRecipe();
+    const planned = recipe ? planChain(recipe.slots, getEffectsById(), { guitar: isGuitar() }) : [];
+    engine.setChain(planned, chainShape(planned));
+    engine.setLevel(levelOf(recipe));
+    if (playing) say(describe());
+  }
+
+  async function loopBuffer(id) {
+    const key = `${id}@${ctx.sampleRate}`;
+    if (!loopCache.has(key)) {
+      const samples = renderLoop(id, ctx.sampleRate);
+      const buffer = ctx.createBuffer(1, samples.length, ctx.sampleRate);
+      buffer.copyToChannel(samples, 0);
+      loopCache.set(key, buffer);
+    }
+    return loopCache.get(key);
+  }
+
+  function stopStream() {
+    stream?.getTracks().forEach((t) => t.stop());
+    stream = null;
+  }
+
+  // The audio context starts on the first press (browsers want a click first).
+  let starting = null;
+  function ensureEngine() {
+    starting ??= (async () => {
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      ctx = new Ctx({ latencyHint: 'interactive' });
+      worklet = await loadWorklet(ctx);
+      engine = createEngine(ctx, { worklet });
+      engine.setVolume(Number(els.volume.value) / 100);
+      engine.setDry(els.dry.checked);
+      applyCab();
+    })();
+    return starting;
+  }
+
+  async function start() {
+    await ensureEngine();
+    await ctx.resume();
+    const which = els.source.value;
+    let input;
+    if (which === CLIP) {
+      if (!clip) { els.file.click(); return; }
+      input = clip.buffer;
+    } else if (which === LIVE) {
+      if (!navigator.mediaDevices?.getUserMedia) { say('This browser can’t use live input.'); return; }
+      try {
+        // Raw sound: no echo cancelling or level riding, which would change the tone.
+        stream = await navigator.mediaDevices.getUserMedia({
+          audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false },
+        });
+      } catch (err) {
+        say(err?.name === 'NotAllowedError' ? 'Live input was not allowed. Allow the microphone or audio interface for this page and try again.' : `Live input didn't start: ${err?.message ?? err}`);
+        return;
+      }
+      input = stream;
+    } else {
+      input = await loopBuffer(which);
+    }
+    try {
+      engine.play(input);
+    } catch (err) {
+      stopStream();
+      say(`Couldn't play: ${err?.message ?? err}`);
+      return;
+    }
+    setPlaying(true);
+    refresh();
+    if (which === LIVE) say(`${describe()} Use headphones, or the speakers will feed back into the input.`);
+  }
+
+  function stop() {
+    engine?.stopSource();
+    stopStream();
+    setPlaying(false);
+    say('');
+  }
+
+  els.play.addEventListener('click', () => (playing ? stop() : start()));
+
+  els.source.addEventListener('change', () => {
+    const which = els.source.value;
+    if (which !== CLIP) save(SOURCE_KEY, which);
+    if (which === CLIP && !clip) { els.file.click(); return; }
+    if (playing) { engine.stopSource(); stopStream(); start(); }
+  });
+
+  els.file.addEventListener('change', async () => {
+    const file = els.file.files?.[0];
+    els.file.value = '';
+    if (!file) return;
+    say(`Opening ${file.name}…`);
+    try {
+      await ensureEngine();
+      const buffer = await ctx.decodeAudioData(await file.arrayBuffer());
+      // Same loudness as the built-in loops (peaks at -6 dB), so drives react alike.
+      let peak = 0;
+      for (let c = 0; c < buffer.numberOfChannels; c++) {
+        for (const v of buffer.getChannelData(c)) peak = Math.max(peak, Math.abs(v));
+      }
+      if (peak > 0) {
+        for (let c = 0; c < buffer.numberOfChannels; c++) {
+          const data = buffer.getChannelData(c);
+          for (let i = 0; i < data.length; i++) data[i] *= 0.5 / peak;
+        }
+      }
+      clip = { buffer, name: file.name };
+      const option = [...els.source.options].find((o) => o.value === CLIP);
+      if (option) option.textContent = `Your file: ${file.name}`;
+      els.source.value = CLIP;
+      say('');
+      if (playing) { engine.stopSource(); stopStream(); }
+      start();
+    } catch {
+      say(`Couldn't read ${file.name} as audio. Try an MP3, WAV or OGG file.`);
+    }
+  });
+
+  // --- Speaker cabinet: built-in, none, or the user's own IR file ---
+  function applyCab() {
+    if (!engine) return;
+    const v = els.cab.value;
+    engine.setCabinet(v === 'none' ? 'none' : v === 'file' && ownIr ? ownIr.buffer : null);
+  }
+  els.cab.value = load(CAB_KEY, 'auto') === 'none' ? 'none' : 'auto';
+  els.cab.addEventListener('change', () => {
+    if (els.cab.value === 'file' && !ownIr) { els.ir.click(); return; }
+    if (els.cab.value !== 'file') save(CAB_KEY, els.cab.value);
+    applyCab();
+  });
+  els.ir.addEventListener('change', async () => {
+    const file = els.ir.files?.[0];
+    els.ir.value = '';
+    if (!file) {
+      if (!ownIr) els.cab.value = load(CAB_KEY, 'auto') === 'none' ? 'none' : 'auto';
+      return;
+    }
+    try {
+      await ensureEngine();
+      const decoded = await ctx.decodeAudioData(await file.arrayBuffer());
+      // An impulse response is short; anything past a second is not a cabinet.
+      const length = Math.min(decoded.length, ctx.sampleRate);
+      const buffer = ctx.createBuffer(1, length, ctx.sampleRate);
+      buffer.copyToChannel(decoded.getChannelData(0).subarray(0, length), 0);
+      ownIr = { buffer, name: file.name };
+      const option = [...els.cab.options].find((o) => o.value === 'file');
+      if (option) option.textContent = `Cab: ${file.name}`;
+      els.cab.value = 'file';
+      applyCab();
+      say(`Amps now play through ${file.name}.`);
+    } catch {
+      els.cab.value = 'auto';
+      applyCab();
+      say(`Couldn't read ${file.name} as an impulse response. Try a WAV file.`);
+    }
+  });
+
+  els.dry.addEventListener('change', () => engine?.setDry(els.dry.checked));
+
+  els.volume.value = load(VOLUME_KEY, '70');
+  els.volume.addEventListener('input', () => {
+    engine?.setVolume(Number(els.volume.value) / 100);
+    save(VOLUME_KEY, els.volume.value);
+  });
+
+  fillSources();
+  return { refresh, stop };
+}

@@ -27,6 +27,7 @@ import { initSoundsLike } from './sounds-like-ui.js';
 import { initMatch } from './match-ui.js';
 import { saveRecipeImage } from './image-export.js';
 import { initTabs } from './tabs.js';
+import { initPreview } from './preview-ui.js';
 
 const PEDAL_KEY = 'b2four.includePedal';
 const SELECTED_PEDAL_KEY = 'bassfxgen.pedal';
@@ -150,6 +151,7 @@ let writtenHash = '';        // the share link this page last put in the address
 let linkTimer = null;        // a pending address update (knob turns come in bursts)
 let openSetlist = null;      // a setlist opened from a link: { name, author, patches }
 let tabs = null;             // the side panel's tabs (js/tabs.js)
+let previewUi = null;        // "Listen" bar on the recipe card, see preview-ui.js
 
 // 'style' = mode A (style template), 'describe' = from a text description,
 // 'random' = mode B (random), 'build' = by hand from the pedal library,
@@ -374,6 +376,7 @@ function markEdited() {
     renderRating();
   }
   pedalUi?.refresh();
+  previewUi?.refresh();
   updateLink();
 }
 
@@ -453,6 +456,7 @@ function render(recipe) {
   renderCredit(recipe);
   els.saveFav.disabled = empty;
   pedalUi?.refresh();
+  previewUi?.refresh();
   if (currentMode() === 'build') renderLibrary();
   updateLink();
 }
@@ -1690,6 +1694,7 @@ async function init() {
   }
   els.pedalSelect.addEventListener('change', onPedalChange);
   pedalUi = initPedal(() => currentRecipe, () => effectsById, () => pedal, showPedalRecipe);
+  previewUi = initPreview({ getRecipe: () => currentRecipe, getEffectsById: () => effectsById, getPedal: () => pedal });
   matchUi = initMatch({
     getPedal: () => pedal, getEffects: () => effects, getInstalledAddons: installedAddons, showRecipe: showMatchedRecipe,
   });
@@ -1760,6 +1765,7 @@ async function init() {
     const level = Number(els.patchLevel.value);
     if (els.patchLevel.value.trim() !== '' && Number.isInteger(level) && level >= 0 && level <= 100) currentRecipe.level = level;
     else delete currentRecipe.level;
+    previewUi?.refresh();
     updateLink();
   });
   els.patchNotes.addEventListener('input', () => {
