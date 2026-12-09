@@ -19,6 +19,7 @@ import {
   encodeRecipe, decodeRecipe, linkPedalId, linkKind, encodeSetlist, decodeSetlist, MAX_SETLIST,
   creditLine, markRemix, shareText, cleanNickname,
 } from './share-link.js';
+import { submitUrl, readGalleryParams, withoutGalleryParams } from './community.js';
 import { initDaily } from './daily-ui.js';
 import { describeTone, recipeFromDescription } from './describe.js';
 import { initMatch } from './match-ui.js';
@@ -57,6 +58,7 @@ const els = {
   recipeSeed: document.getElementById('recipe-seed'),
   copy: document.getElementById('copy'),
   copyLink: document.getElementById('copy-link'),
+  submitGallery: document.getElementById('submit-gallery'),
   saveImage: document.getElementById('save-image'),
   slots: document.getElementById('slots'),
   status: document.getElementById('status'),
@@ -408,6 +410,7 @@ function render(recipe) {
   const empty = recipe.slots.length === 0;
   els.copy.disabled = empty;
   els.copyLink.disabled = empty;
+  els.submitGallery.disabled = empty;
   els.saveImage.disabled = empty;
   els.editChain.disabled = empty;
   els.patchName.value = recipe.patchName ?? '';
@@ -889,6 +892,15 @@ async function shareOrCopy(url, { title, text }, copiedMessage, statusEl) {
   await copyText(url, copiedMessage, statusEl);
 }
 
+// Opens the community gallery's "Submit a patch" form on GitHub with this
+// recipe's share link and name filled in (#70).
+function submitToGallery() {
+  if (!currentRecipe?.slots.length) return;
+  writeLink();
+  const link = `${location.origin}${location.pathname}${location.search}${shareHash()}`;
+  window.open(submitUrl({ link, title: currentRecipe.patchName?.trim() ?? '' }), '_blank', 'noopener');
+}
+
 // --- Save as image (#68): a PNG of the board to post (js/image-export.js) ---
 
 async function saveImage() {
@@ -932,6 +944,7 @@ async function openLink(hash) {
   if (kind === 'setlist') return openSetlistLink(hash, fail);
   const { recipe, error } = decodeRecipe(hash, effectsById, pedal);
   if (error) return fail(error);
+  fromGallery(recipe);
   currentRecipe = recipe;
   render(currentRecipe);
   els.seedInput.value = recipe.seed === null ? '' : String(recipe.seed);
@@ -939,6 +952,22 @@ async function openLink(hash) {
   els.status.textContent = `Recipe opened from a share link${credit ? ` (${credit.charAt(0).toLowerCase()}${credit.slice(1)})` : ''}.`;
   pedalUi?.recipeChanged();
   return true;
+}
+
+// A patch opened from the community gallery (?gallery=<id>&by=<login>, #70):
+// an edit here is then credited as based on that gallery patch. The parameters
+// are read once and taken out of the address, so later links don't carry them.
+function fromGallery(recipe) {
+  const gallery = readGalleryParams(location.search);
+  if (!gallery) return;
+  recipe.galleryId = gallery.galleryId;
+  const author = recipe.author || cleanNickname(gallery.author);
+  if (author) recipe.author = author;
+  try {
+    history.replaceState(history.state, '', `${location.pathname}${withoutGalleryParams(location.search)}${location.hash}`);
+  } catch {
+    // The address keeps them; the next link opened would be credited the same way.
+  }
 }
 
 // --- Setlists (#75): all favourites in one link ---
@@ -1514,6 +1543,7 @@ async function init() {
   els.includePedal.addEventListener('change', () => currentRecipe && render(currentRecipe));
   els.copy.addEventListener('click', copyRecipe);
   els.copyLink.addEventListener('click', copyShareLink);
+  els.submitGallery.addEventListener('click', submitToGallery);
   els.saveImage.addEventListener('click', saveImage);
   // Patch name and level belong to the recipe: copied, saved with favourites
   // and sent to the pedal (pedal-ui.js reads the same fields).

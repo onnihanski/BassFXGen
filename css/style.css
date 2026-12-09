@@ -792,6 +792,7 @@ button.small.danger { border-color: var(--danger); color: var(--danger); font-we
 .patch-fields input { min-height: 38px; padding: 6px 10px; }
 #midi-name { width: 14em; }
 #midi-level { width: 6em; }
+#submit-gallery { margin-left: auto; min-height: 38px; padding: 6px 14px; }
 #nickname { width: 12em; }
 /* Patch notes and credit travel with share links (#73). */
 .patch-fields .notes-field { flex: 1 1 100%; align-items: flex-start; line-height: 38px; }
@@ -1270,8 +1271,8 @@ body.app::after {
 .app #recipe-title { font-size: 2rem; font-weight: 600; letter-spacing: -0.01em; }
 .app .recipe-head { margin-bottom: 12px; }
 .app #recipe-seed { order: -1; flex-basis: 100%; margin-bottom: -10px; font-size: 0.85rem; color: var(--muted); }
-.app .recipe-head :is(#edit-chain, #copy, #copy-link, #save-image), .app .rate button { background: rgba(255, 255, 255, 0.12); border-color: transparent; }
-.app .recipe-head :is(#edit-chain, #copy, #copy-link, #save-image):hover:not(:disabled) { background: rgba(255, 255, 255, 0.22); }
+.app .recipe-head :is(#edit-chain, #copy, #copy-link, #save-image), .app #submit-gallery, .app .rate button { background: rgba(255, 255, 255, 0.12); border-color: transparent; }
+.app .recipe-head :is(#edit-chain, #copy, #copy-link, #save-image):hover:not(:disabled), .app #submit-gallery:hover:not(:disabled) { background: rgba(255, 255, 255, 0.22); }
 .app .rate .icon-button { border-radius: 50%; width: 46px; }
 .app .rate #like[aria-pressed="true"] { background: rgba(236, 72, 153, 0.45); color: #fff; box-shadow: 0 0 22px rgba(236, 72, 153, 0.55); }
 .app .patch-fields {

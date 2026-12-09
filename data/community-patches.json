@@ -1,0 +1,7 @@
+{
+  "notes": [
+    "Made by scripts/gallery-build.mjs from data/community/*.json. Do not edit by hand.",
+    "likes = thumbs-up and heart reactions on the submission issue, copied nightly."
+  ],
+  "patches": []
+}
