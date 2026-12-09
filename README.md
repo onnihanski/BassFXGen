@@ -83,6 +83,8 @@ To remove a patch, delete its file in `data/community/`.
 - Chrome and Edge ask for MIDI permission when you press "Connect to pedal".
 - Firefox asks you to install a small site permission add-on the first time a site uses MIDI.
 - Safari has no Web MIDI.
+- Offline: open the app once with a connection, and after that it opens and works with no network (rehearsal rooms, gigs). The community gallery, likes and comments still need a connection. Chrome, Edge and Android can install it as an app; on iPhone use Share, Add to Home Screen. An installed iPhone app keeps its own favourites, separate from Safari's.
+- A normal reload always shows the newest version; a hard reload is no longer needed.
 
 ## License and credits
 
