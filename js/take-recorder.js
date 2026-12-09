@@ -68,3 +68,48 @@ export function formatDuration(seconds) {
   const s = Math.max(0, Math.round(seconds));
   return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
 }
+
+// --- Latency offset (#117) ---
+// In "input + drums" takes the input (ch 0) and the drums (ch 1) are recorded
+// side by side. You hear the drums late (output latency) and your playing
+// reaches the browser late (pedal + input latency), so the input is shifted
+// earlier by the round trip, then mixed with the drums. Dual mono out.
+export function alignAndMix(input, drums, lagSamples, { inputGain = 1, drumGain = 1 } = {}) {
+  const lag = Math.max(0, Math.round(lagSamples));
+  const length = Math.max(0, Math.min(input.length - lag, drums.length));
+  const out = new Float32Array(length);
+  for (let i = 0; i < length; i++) out[i] = input[i + lag] * inputGain + drums[i] * drumGain;
+  return [out, out.slice()];
+}
+
+// Loopback measurement: the played sync signal and the input recorded side
+// by side; the round trip is where the sync shows up in the input minus where
+// it shows up in the reference channel. findLag: calibration-dsp.js's.
+export function roundTrip(inputCh, referenceCh, sync, sampleRate, findLag) {
+  const maxLag = Math.min(inputCh.length - 1, Math.round(0.8 * sampleRate));
+  const ref = findLag(referenceCh, sync, maxLag);
+  const got = findLag(inputCh, sync, maxLag);
+  const samples = got.lag - ref.lag;
+  // How much the input at that point looks like the burst (1 = same shape):
+  // a loud unrelated sound can also give a clear correlation peak.
+  let xy = 0;
+  let xx = 0;
+  let yy = 0;
+  for (let i = 0; i < sync.length && got.lag + i < inputCh.length; i++) {
+    const x = inputCh[got.lag + i];
+    xy += x * sync[i];
+    xx += x * x;
+    yy += sync[i] * sync[i];
+  }
+  const match = xx > 0 && yy > 0 ? Math.abs(xy) / Math.sqrt(xx * yy) : 0;
+  return { samples, ms: (samples / sampleRate) * 1000, confidence: got.confidence, match };
+}
+
+// Which offset to use: one typed or measured here, else the calibration
+// page's latency, else the browser's own estimate. Returns { ms, from }.
+export function chooseOffset({ manualMs = null, calibrationMs = null, estimateMs = null } = {}) {
+  if (Number.isFinite(manualMs) && manualMs >= 0) return { ms: manualMs, from: 'set here' };
+  if (Number.isFinite(calibrationMs) && calibrationMs >= 0) return { ms: calibrationMs, from: 'calibration page' };
+  if (Number.isFinite(estimateMs) && estimateMs >= 0) return { ms: estimateMs, from: 'browser estimate' };
+  return { ms: 0, from: 'none' };
+}

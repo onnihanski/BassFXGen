@@ -330,6 +330,11 @@
                 <option value="">Default input</option>
               </select>
             </label>
+            <label class="listen-offset" title="How much later your playing reaches the browser than the drums you hear (round trip). Input takes are moved earlier by this much. Leave empty for auto." hidden>Offset
+              <input id="listen-offset" type="number" min="0" max="500" step="1" inputmode="numeric" placeholder="auto" aria-label="Latency offset in milliseconds"> ms
+            </label>
+            <button type="button" id="listen-measure" title="Connect the computer's output to the pedal's INPUT with a cable, then press to measure the round trip" hidden>Measure</button>
+            <span id="listen-offset-note" class="listen-ab-note" hidden></span>
             <ul id="listen-takes" class="listen-takes" aria-label="Takes" hidden></ul>
           </div>
         </div>

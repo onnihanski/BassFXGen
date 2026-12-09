@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { joinChunks, encodeWav, takeFileName, formatDuration } from '../js/take-recorder.js';
+import { joinChunks, encodeWav, takeFileName, formatDuration, alignAndMix, roundTrip, chooseOffset } from '../js/take-recorder.js';
+import { findLag, syncSignal } from '../js/calibration-dsp.js';
 
 const f = (...v) => new Float32Array(v);
 
@@ -46,4 +47,41 @@ test('durations', () => {
   assert.equal(formatDuration(65), '1:05');
   assert.equal(formatDuration(0.4), '0:00');
   assert.equal(formatDuration(300), '5:00');
+});
+
+
+test('input is moved earlier by the lag and mixed with the drums', () => {
+  const input = f(0, 0, 0, 1, 2, 3);
+  const drums = f(10, 20, 30, 40, 50, 60);
+  const [l, r] = alignAndMix(input, drums, 3);
+  assert.deepEqual([...l], [11, 22, 33]);
+  assert.deepEqual([...r], [...l]);
+  assert.deepEqual([...alignAndMix(input, drums, 0, { drumGain: 0 })[0]], [0, 0, 0, 1, 2, 3]);
+  assert.equal(alignAndMix(input, drums, 99)[0].length, 0);
+});
+
+test('round trip from a loopback recording', () => {
+  const sr = 8000;
+  const sync = syncSignal(sr, -12);
+  const pad = (x, lead, total) => { const o = new Float32Array(total); o.set(x, lead); return o; };
+  const total = sync.length + 2000;
+  // The reference shows up 37 samples in (the recorder started a little early),
+  // the input 37 + 180 samples in (22.5 ms round trip), a bit quieter.
+  const ref = pad(sync, 37, total);
+  const input = pad(sync.map((v) => v * 0.3), 217, total);
+  const rt = roundTrip(input, ref, sync, sr, findLag);
+  assert.equal(rt.samples, 180);
+  assert.equal(rt.ms, 22.5);
+  assert.ok(rt.confidence > 8);
+  assert.ok(rt.match > 0.99);
+  // A loud unrelated tone in the input is not taken for the burst.
+  const tone = new Float32Array(total).map((_, i) => 0.5 * Math.sin((2 * Math.PI * 440 * i) / sr));
+  assert.ok(roundTrip(tone, ref, sync, sr, findLag).match < 0.3);
+});
+
+test('offset: set here, then calibration, then browser estimate', () => {
+  assert.deepEqual(chooseOffset({ manualMs: 12, calibrationMs: 30, estimateMs: 50 }), { ms: 12, from: 'set here' });
+  assert.deepEqual(chooseOffset({ manualMs: null, calibrationMs: 30, estimateMs: 50 }), { ms: 30, from: 'calibration page' });
+  assert.deepEqual(chooseOffset({ manualMs: NaN, estimateMs: 50 }), { ms: 50, from: 'browser estimate' });
+  assert.deepEqual(chooseOffset(), { ms: 0, from: 'none' });
 });
