@@ -315,7 +315,7 @@ export function valueFromRaw(param, spec, raw) {
 }
 
 // Effect IDs that are not effects in a recipe: 0 = empty slot, 0x1C... = BPM.
-const isSkippedId = (zoomId) => zoomId === 0 || zoomId >>> 24 === 0x1c;
+export const isSkippedId = (zoomId) => zoomId === 0 || zoomId >>> 24 === 0x1c;
 
 // A parsed patch as a recipe. effects: effects.json list; midiMap: zoom-b2four-midi.json "effects".
 // Returns { recipe, notes }, where notes lists, in words, what could not be copied exactly.

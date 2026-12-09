@@ -69,6 +69,8 @@ js/calibration-sim.js simuloitu pedaali (lelumallit, EI B2:n ääni) kokeiluun j
 js/calibration-rig.js oikea rigi: Web Audio (getUserMedia + AudioWorklet) ja Web MIDI, ei testattu laitteella
 js/calibration-ui.js calibrate.html-sivu
 js/preview-calibrated.js "Listen": korvaa arvauksia kalibrointitiedoston mittauksilla (puhdas, testattava)
+js/librarian.js     kirjastonhoitaja (#98–#100): varmuuskopion kaikki paikat pankeittain, haku ja suodatus, paikka reseptiksi ja generaattorin linkiksi, kahden varmuuskopion vertailu (puhdas, testattava); vain luku
+js/librarian-ui.js  librarian.html-sivu (#98–#100): varmuuskopiotiedosto tai luku suoraan pedaalista, avaus generaattoriin, suosikiksi, vertailu
 js/practice-tempo.js harjoitusvihje: tyylin tempo ja pedaalin rytmikuvio (68 kuviota manuaalista) siemenestä (#102) (puhdas, testattava)
 js/tabs.js          sivupaneelin välilehdet Create, Discover, Saved, Pedal (#89); välilehti localStorageen, ei osoitteeseen (puhdas logiikka testattava)
 data/effects.json   pedaalin efektit ja parametrit
