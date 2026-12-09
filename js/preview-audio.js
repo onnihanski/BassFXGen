@@ -4,6 +4,7 @@
 // sound, not Zoom's: see the GUESS notes in preview-plan.js.
 
 import { shaperCurve, reverbImpulse, WORKLET_KINDS } from './preview-plan.js';
+import { toneStackFilter } from './preview-tonestack.js';
 
 // Load the sample-by-sample effects (octaver, gate, swell, synth) into the
 // audio context. Returns false if the browser can't; those effects then pass through.
@@ -73,6 +74,44 @@ export function createEngine(ctx, { worklet = false } = {}) {
     const d = ramp.getChannelData(0);
     for (let i = 0; i < d.length; i++) d[i] = -1 + (2 * i) / d.length;
     return ramp;
+  };
+  // The amp's tone circuit as an IIR filter. IIR filters can't change their
+  // coefficients, so a knob turn builds a new one and crossfades to it
+  // (at most every 40 ms while a knob is being turned).
+  const toneStackSlot = (settings) => {
+    const input = gain();
+    const output = gain();
+    let current = null;
+    let key = '';
+    let timer = null;
+    let pending = null;
+    const swap = (s) => {
+      const k = `${s.circuit}:${s.treble}:${s.middle}:${s.bass}`;
+      if (k === key) return;
+      key = k;
+      const { feedforward, feedback } = toneStackFilter(s.circuit, s, ctx.sampleRate);
+      const filter = ctx.createIIRFilter(feedforward, feedback);
+      const fade = gain(current ? 0 : 1);
+      input.connect(filter).connect(fade).connect(output);
+      if (current) {
+        const old = current;
+        set(old.fade.gain, 0);
+        set(fade.gain, 1);
+        setTimeout(() => { old.filter.disconnect(); old.fade.disconnect(); }, 200);
+      }
+      current = { filter, fade };
+    };
+    swap(settings);
+    return {
+      input,
+      output,
+      update(s) {
+        pending = s;
+        if (timer) return;
+        timer = setTimeout(() => { timer = null; swap(pending); }, 40);
+      },
+      stop: () => clearTimeout(timer),
+    };
   };
   // A list of nodes connected in a row; returns [first, last].
   const series = (nodes) => {
@@ -178,12 +217,17 @@ export function createEngine(ctx, { worklet = false } = {}) {
       shaper.curve = curveOf(p.curve);
       shaper.oversample = '4x';
       const post = gain(postGain(p.preGain));
+      // After the first valve stage, like on the amp: the passive tone circuit.
+      const stack = p.toneStack ? toneStackSlot(p.toneStack) : null;
       const hp = biquad('highpass', p.cabHighpass, 0.7);
       // Two low-passes in a row: a steeper roll-off, roughly like a speaker.
       const lp1 = biquad('lowpass', p.cabLowpass, 0.7);
       const lp2 = biquad('lowpass', p.cabLowpass * 1.4, 0.5);
-      const [input, output] = series([...bands, pre, shaper, post, hp, lp1, lp2]);
+      const [input] = series([...bands, pre, shaper, post, stack ? stack.input : hp]);
+      if (stack) stack.output.connect(hp);
+      series([hp, lp1, lp2]);
       const update = (q) => {
+        if (stack && q.toneStack) stack.update(q.toneStack);
         setBands(bands, q.bands);
         set(pre.gain, q.preGain);
         set(post.gain, postGain(q.preGain));
@@ -191,7 +235,7 @@ export function createEngine(ctx, { worklet = false } = {}) {
         set(lp1.frequency, q.cabLowpass);
         set(lp2.frequency, q.cabLowpass * 1.4);
       };
-      return { input, output, update };
+      return { input, output: lp2, update, stop: () => stack?.stop() };
     },
 
     // Chorus, flanger and vibrato: two delay lines swung by one LFO in opposite

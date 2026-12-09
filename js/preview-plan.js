@@ -6,6 +6,8 @@
 // document how its effects work, so every number below (frequencies, times,
 // how a knob maps to gain) is a GUESS chosen to sound about right.
 
+import { circuitFor } from './preview-tonestack.js';
+
 const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
 // u in 0..1 -> lo..hi on a log scale (for frequencies, times and rates).
 const logMap = (u, lo, hi) => lo * (hi / lo) ** clamp(u, 0, 1);
@@ -296,7 +298,16 @@ function drivePlan(effect, k) {
 
 function ampPlan(effect, k, { guitar }) {
   const midHz = k.value(['MID-FREQ', 'MID-F'], guitar ? 800 : 600);
-  const bands = [
+  // Valve amps with the classic passive tone circuit: their BASS, MIDDLE and TREBLE
+  // go through it (js/preview-tonestack.js); other amps get three EQ bands.
+  const circuit = /AMP/.test(effect.category) && k.has('BASS') && k.has('TREBLE') ? circuitFor(effect.name) : null;
+  const toneStack = circuit && {
+    circuit,
+    bass: k.unit('BASS'),
+    middle: k.unit(['MID', 'MIDDLE'], 0.5),
+    treble: k.unit('TREBLE'),
+  };
+  const bands = toneStack ? [] : [
     { type: 'lowshelf', freq: k.value(['BASS-F', 'LO-FREQ'], guitar ? 120 : 90), gain: 12 * k.tilt(['BASS', 'LO', 'BOTTOM'], 0), q: 0.7 },
     { type: 'peaking', freq: midHz, gain: 12 * k.tilt(['MID', 'MIDDLE', 'MID CUT'], 0), q: 0.8 },
     { type: 'highshelf', freq: k.value(['TRBL-F', 'HI-FREQ'], guitar ? 2500 : 2200), gain: 12 * k.tilt(['TREBLE', 'HI', 'TOP'], 0), q: 0.7 },
@@ -313,6 +324,7 @@ function ampPlan(effect, k, { guitar }) {
   return {
     kind: 'amp',
     bands,
+    toneStack,
     curve: 'soft',
     preGain: 1 + (guitar ? 50 : 14) * amount ** 1.5,
     // A speaker cabinet only rolls off the top and bottom here (no real cab IR).
@@ -531,7 +543,7 @@ export function planChain(slots, effectsById, opts = {}) {
 // Same blocks in the same order -> knob turns can update the sound in place
 // instead of rebuilding it (no gap, echoes keep ringing).
 export function chainShape(planned) {
-  return planned.map((p) => `${p.effectId}:${p.plan.kind}:${p.plan.curve ?? ''}:${p.plan.stages ?? ''}:${p.plan.bands?.map((b) => b.type).join(',') ?? ''}:${p.plan.voices?.length ?? ''}:${p.plan.type ?? ''}:${p.plan.wave ?? ''}`).join('|');
+  return planned.map((p) => `${p.effectId}:${p.plan.kind}:${p.plan.curve ?? ''}:${p.plan.stages ?? ''}:${p.plan.bands?.map((b) => b.type).join(',') ?? ''}:${p.plan.voices?.length ?? ''}:${p.plan.type ?? ''}:${p.plan.wave ?? ''}:${p.plan.toneStack?.circuit ?? ''}`).join('|');
 }
 
 // Effects the preview only passes through, for the note under the Listen bar.
