@@ -29,7 +29,8 @@ import { describeTone, recipeFromDescription, withPresets } from './describe.js'
 import { presetsFor } from './sounds-like.js';
 import { initSoundsLike } from './sounds-like-ui.js';
 import { initMatch } from './match-ui.js';
-import { saveRecipeImage } from './image-export.js';
+import { saveRecipeImage, saveCueSheetImage } from './image-export.js';
+import { cueSheetText } from './cue-sheet.js';
 import { initTabs } from './tabs.js';
 import { initSetlists } from './setlist-ui.js';
 import { songsFor, withSongs, suggestSongs, entryLabel, entryQuery, MATCH_LABELS, MATCH_HINTS } from './song-tones.js';
@@ -1988,6 +1989,8 @@ async function init() {
   setlistUi = initSetlists({
     getPedal: () => pedal, getEffectsById: () => effectsById, getFavourites: () => favourites,
     openRecipe: openSetlistSong, share: shareSetlistLink,
+    copyCueSheet: (setlist, statusEl) => copyText(cueSheetText(setlist, effectsById, pedal), 'Cue sheet copied, with every knob.', statusEl),
+    saveCueImage: (setlist) => saveCueSheetImage({ setlist, pedal }),
   });
   // Describe mode is optional: without its vocabulary the other modes still work.
   try {

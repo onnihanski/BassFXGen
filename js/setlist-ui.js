@@ -39,7 +39,8 @@ function countSongs(n) {
 }
 
 // options: getPedal(), getEffectsById(), getFavourites(),
-// openRecipe(recipe, name), share(favourites, name) -> Promise
+// openRecipe(recipe, name, title), share(favourites, name, statusEl) -> Promise,
+// copyCueSheet(setlist, statusEl), saveCueImage(setlist) -> Promise<status line>
 export function initSetlists(options) {
   const els = {
     form: document.getElementById('gig-new'),
@@ -196,7 +197,17 @@ export function initSetlists(options) {
         els.list.querySelector('.gig .danger')?.focus();
       }
     }, confirming ? 'danger' : '');
-    actions.append(share, del);
+    const copy = button('Copy cue sheet', '', () => options.copyCueSheet(current(setlist.id), els.status));
+    const image = button('Save cue sheet image', '', async () => {
+      els.status.textContent = 'Making the cue sheet image…';
+      try {
+        els.status.textContent = await options.saveCueImage(current(setlist.id));
+      } catch (error) {
+        els.status.textContent = `Could not make the image: ${error.message}.`;
+      }
+    });
+    copy.disabled = image.disabled = !setlist.items.length;
+    actions.append(copy, image, share, del);
 
     box.append(nameRow, items, renderAddRow(setlist), actions);
     return box;
