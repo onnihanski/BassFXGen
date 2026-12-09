@@ -69,6 +69,7 @@ js/calibration-ui.js calibrate.html-sivu
 js/preview-calibrated.js "Listen": korvaa arvauksia kalibrointitiedoston mittauksilla (puhdas, testattava)
 js/learn.js         "?"-ohjeet: efektien ja nuppien selitykset data/learn.json:sta, arvon sijainti sanoin (puhdas, testattava) (#107)
 js/learn-ui.js      "?"-ikkuna reseptikortissa ja Build-kirjastossa (#107)
+js/explain.js       "Why this recipe works": syyt reseptille vain siitä, mitä sovellus tietää (tyylipohja, järjestyssäännöt, sointi, gain-raja); ei lupaa pedaalin ääntä (puhdas, testattava) (#108)
 js/tabs.js          sivupaneelin välilehdet Create, Discover, Saved, Pedal (#89); välilehti localStorageen, ei osoitteeseen (puhdas logiikka testattava)
 data/effects.json   pedaalin efektit ja parametrit
 data/styles.json    tyylipohjat (genre, soittotyyli, sointi)

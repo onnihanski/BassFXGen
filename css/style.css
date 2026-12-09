@@ -1471,3 +1471,13 @@ body.app::after {
 .effect-help-src, .effect-help-foot { color: var(--muted); font-size: 0.8rem; }
 .effect-help-src.src-guess { color: var(--accent); }
 .effect-help-foot { margin: 16px 0 0; }
+
+/* "Why this recipe works" (js/explain.js) */
+.why-recipe {
+  margin: 14px 0 0; padding: 10px 16px;
+  border: 1px solid var(--line); border-radius: var(--radius);
+}
+.why-recipe summary { cursor: pointer; font-weight: 700; padding-block: 4px; }
+.why-intro { margin: 8px 0 6px; }
+.why-list { margin: 0; padding-left: 20px; display: grid; gap: 4px; max-width: 75ch; }
+.why-caveat { margin: 10px 0 2px; color: var(--muted); font-size: 0.85rem; }

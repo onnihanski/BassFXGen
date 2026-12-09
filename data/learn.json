@@ -6,7 +6,8 @@
     "knobs: keyed by the knob name as in effects.json. 'when' rules give another meaning for some categories ('category') or effects ('effects', by id) or knob types ('type': 'range' or 'list'); the first rule that matches wins and replaces text, low and high.",
     "'position': false = don't describe a value as low or high (times, semitones, ratios), the value itself says more.",
     "bands: knobs named after a frequency (400Hz, 3.2kHz) on graphic EQs.",
-    "categories: one text per effect category of both pedals. effects: per-effect notes, filled in later (phase 2)."
+    "categories: one text per effect category of both pedals. effects: per-effect notes, filled in later (phase 2).",
+    "order: reasons for the usual chain order, used by 'Why this recipe works' (js/explain.js). 'first': the chain starts with one of these categories; 'before'/'after': an effect of the first group comes before one of the second. {a} and {b} become the effect names. General knowledge, not measured."
   ],
   "categories": {
     "DYNAMICS": {
@@ -915,5 +916,79 @@
       "high": "More enhancement."
     }
   },
-  "effects": {}
+  "effects": {},
+  "order": [
+    {
+      "first": [
+        "DYNAMICS"
+      ],
+      "source": "general",
+      "text": "{a} is first, so it works on your plain signal: a compressor evens out your playing, noise reduction cuts hiss before later effects make it louder."
+    },
+    {
+      "before": [
+        "PITCH SHIFT",
+        "SYNTH"
+      ],
+      "after": [
+        "DRIVE",
+        "PREAMP",
+        "BASS AMP",
+        "AMP",
+        "FILTER"
+      ],
+      "source": "general",
+      "text": "{a} comes before {b}: octavers and synths track best on a clean signal."
+    },
+    {
+      "before": [
+        "FILTER"
+      ],
+      "after": [
+        "DRIVE",
+        "PREAMP",
+        "BASS AMP",
+        "AMP"
+      ],
+      "source": "general",
+      "text": "{a} comes before {b}, so the drive or amp colours the filter sweep."
+    },
+    {
+      "before": [
+        "DRIVE"
+      ],
+      "after": [
+        "PREAMP",
+        "BASS AMP",
+        "AMP"
+      ],
+      "source": "general",
+      "text": "{a} comes before {b}, like a pedal plugged into an amp."
+    },
+    {
+      "before": [
+        "PREAMP",
+        "BASS AMP",
+        "AMP",
+        "DRIVE"
+      ],
+      "after": [
+        "MODULATION",
+        "DELAY",
+        "REVERB"
+      ],
+      "source": "general",
+      "text": "{b} comes after {a}, so its movement and repeats stay clear instead of being distorted."
+    },
+    {
+      "before": [
+        "DELAY"
+      ],
+      "after": [
+        "REVERB"
+      ],
+      "source": "general",
+      "text": "{a} comes before {b}: the reverb softens the repeats, as in a real room."
+    }
+  ]
 }
