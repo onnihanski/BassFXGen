@@ -31,6 +31,7 @@ import { initSoundsLike } from './sounds-like-ui.js';
 import { initMatch } from './match-ui.js';
 import { saveRecipeImage } from './image-export.js';
 import { initTabs } from './tabs.js';
+import { songsFor, withSongs, suggestSongs, entryLabel, entryQuery, MATCH_LABELS, MATCH_HINTS } from './song-tones.js';
 import { initPreview } from './preview-ui.js';
 import { initLearn } from './learn-ui.js';
 import { explainRecipe } from './explain.js';
@@ -66,6 +67,7 @@ const els = {
   describeText: document.getElementById('describe-text'),
   describeExamples: document.getElementById('describe-examples'),
   describeResult: document.getElementById('describe-result'),
+  describeSongs: document.getElementById('describe-songs'),
   roll: document.getElementById('roll'),
   createPanel: document.getElementById('panel-create'),
   createSummary: document.getElementById('create-summary'),
@@ -146,6 +148,7 @@ let effectsById = new Map();
 let styles = null;      // style templates of the current pedal, null if it has none
 let toneWords = null;   // vocabulary for Describe mode (data/tone-words.json), null if it didn't load
 let soundsLike = null;  // "Sounds like" presets (data/sounds-like.json), null if they didn't load
+let songTones = null;   // songs and bands for Describe (data/song-tones.json, #122), null if they didn't load
 const dataCache = new Map(); // pedal id -> { effects, styles }
 let looks = { shapes: {}, looks: {} }; // how each effect is drawn (data/looks.json)
 let currentRecipe = null;
@@ -1307,13 +1310,65 @@ async function shareFavourites() {
 
 // The vocabulary plus this pedal's "Sounds like" presets, so "big muff" or
 // "sansamp" in a description brings in that preset's effects and settings.
+// Songs and bands (data/song-tones.json) come on top, so "Blue Monday by New
+// Order" brings in that song's words.
 function describeVocab() {
-  return toneWords && withPresets(toneWords, currentPresets());
+  return toneWords && withSongs(withPresets(toneWords, currentPresets()), currentSongs());
+}
+
+// This pedal's songs and bands, the same array each time (withSongs caches on it).
+let songsCache = { pedal: null, list: [] };
+function currentSongs() {
+  if (songsCache.pedal !== pedal || songsCache.data !== songTones) {
+    songsCache = { pedal, data: songTones, list: songsFor(songTones, pedal) };
+  }
+  return songsCache.list;
+}
+
+// While typing: songs and bands the words seem to be about. Picking one puts
+// its full name in the box and creates the recipe.
+function renderSongSuggestions() {
+  const found = toneWords ? suggestSongs(els.describeText.value, currentSongs()) : [];
+  els.describeSongs.hidden = !found.length;
+  if (!found.length) {
+    els.describeSongs.replaceChildren();
+    return;
+  }
+  const chips = found.map((entry) => {
+    const chip = el('button', 'chip song-chip');
+    chip.type = 'button';
+    chip.append(el('span', 'song-title', entryLabel(entry)), el('span', 'song-player', entry.player));
+    chip.addEventListener('click', () => {
+      els.describeText.value = entryQuery(entry);
+      renderSongSuggestions();
+      show(randomSeed());
+    });
+    return chip;
+  });
+  els.describeSongs.replaceChildren(el('span', 'song-lead', 'Songs:'), ...chips);
+}
+
+// Which song or band was recognised, how sure that is, and where it comes from.
+function songNotes(songs) {
+  return songs.map((entry) => {
+    const p = el('p', 'describe-song');
+    p.append(el('strong', '', entryLabel(entry)), ` (${entry.player}). `,
+      el('span', 'song-match', `${MATCH_LABELS[entry.match]}: `), MATCH_HINTS[entry.match]);
+    if (entry.note) p.append(` ${entry.note}`);
+    if (entry.source) {
+      const a = el('a', '', 'Source');
+      a.href = entry.source;
+      a.target = '_blank';
+      a.rel = 'noopener';
+      p.append(' ', a);
+    }
+    return p;
+  });
 }
 
 const DESCRIBE_EXAMPLES = [
   'warm 80s chorus', 'growly pick rock, a touch of grit', 'very fuzzy stoner, no reverb',
-  'dub reggae with tape echo', 'Flea slap', 'clean jazz, a little more mids',
+  'dub reggae with tape echo', 'Flea slap', 'clean jazz, a little more mids', 'Seven Nation Army',
 ];
 
 // What the description was understood as. description: describeTone's result,
@@ -1335,6 +1390,7 @@ function renderDescription(description) {
       ? `No genre named, so the recipe is built on ${genre.label}, which fits the words.`
       : `No genre named, so the recipe is built on ${genre.label}. Add one (e.g. "funk") to steer it.`));
   }
+  parts.push(...songNotes(description.songs ?? []));
   for (const note of description.notes ?? []) parts.push(el('p', 'describe-note', note));
   if (description.unknown.length) {
     parts.push(el('p', 'unknown', `Not understood: ${description.unknown.join(', ')}`));
@@ -1363,7 +1419,10 @@ function initDescribe() {
     });
     return chip;
   }));
-  els.describeText.addEventListener('input', previewDescription);
+  els.describeText.addEventListener('input', () => {
+    previewDescription();
+    renderSongSuggestions();
+  });
   els.describeText.addEventListener('keydown', (event) => {
     // Enter creates the recipe; Shift+Enter still makes a new line.
     if (event.key === 'Enter' && !event.shiftKey && !event.isComposing) {
@@ -1894,6 +1953,12 @@ async function init() {
     toneWords = await loadJson('data/tone-words.json');
   } catch {
     toneWords = null;
+  }
+  // Songs and bands for Describe are optional too.
+  try {
+    songTones = await loadJson('data/song-tones.json');
+  } catch {
+    songTones = null;
   }
   initDescribe();
   // "Sounds like" presets are optional too.

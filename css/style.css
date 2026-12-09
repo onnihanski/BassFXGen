@@ -1248,6 +1248,13 @@ body.app {
 .understood .meaning { color: var(--muted); }
 .describe-result .unknown, .describe-result .describe-note { margin: 6px 0 0; color: var(--muted); }
 .describe-result .describe-note { color: var(--accent); }
+.song-suggestions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.song-suggestions[hidden] { display: none; }
+.song-suggestions .song-lead { font-size: 0.8rem; color: var(--muted); }
+.song-suggestions .song-chip { display: inline-flex; flex-direction: column; align-items: flex-start; min-height: 36px; padding: 4px 10px; text-align: left; line-height: 1.2; }
+.song-suggestions .song-player { font-size: 0.72rem; font-weight: 400; color: var(--muted); }
+.describe-result .describe-song { margin: 6px 0 0; line-height: 1.45; }
+.describe-result .describe-song .song-match { font-weight: 600; }
 
 /* ======================================================================
    Glass control room (#66): frosted panels over slowly moving colour,
