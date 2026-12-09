@@ -27,6 +27,10 @@ see below).
   reverb, octave). The file is analysed in the browser and never uploaded. It's a rough starting
   point, and an isolated bass or guitar track works much better than a full mix.
 - **Pedal gallery** (`gallery.html`): every effect drawn the way the app shows it.
+- **Community patches** (`community.html`): patches shared by other players. Filter by pedal,
+  genre and effect, open one in the app, like it and comment on it. To share your own, press
+  **Submit to gallery** under the recipe (you need a free GitHub account). See
+  [Community gallery](#community-gallery) below for how it works.
 - **Pedal (MIDI), experimental, B2 Four only:** send a recipe to the pedal, read a patch back,
   back up all patches to a file, save into an empty slot, and Live mode, where every roll and
   tweak plays on the pedal right away. The pedal's MIDI protocol is not documented by Zoom, so
@@ -44,6 +48,24 @@ npm test                     # runs the tests with Node's built-in test runner
 ```
 
 ES modules don't load from a `file://` address, so use a local server.
+
+## Community gallery
+
+The gallery has no server or database: everything lives in this repository.
+
+1. **Submit:** "Submit to gallery" opens the [Submit a patch](../../issues/new?template=submit-patch.yml)
+   issue form with the share link filled in.
+2. **Check:** the *Gallery submission* workflow reads the issue, checks the link with
+   `js/share-link.js` and the chain rules, runs the tests, and opens a pull request that adds
+   `data/community/patch-<issue>.json`. If something is wrong it answers on the issue, and
+   editing the issue runs the check again.
+3. **Publish:** merging the pull request publishes the patch. The *Gallery data* workflow rebuilds
+   `data/community-patches.json` (the file the page reads) and closes the issue with a link.
+4. **Likes and comments:** a 👍 or ❤️ on the patch's issue is a like; the *Gallery data* workflow
+   counts them every night. Comments use [giscus](https://giscus.app) (GitHub Discussions) once it is
+   set up in `js/community.js` (`GISCUS.categoryId`); until then the page links to the issue.
+
+To remove a patch, delete its file in `data/community/`.
 
 ## Browser notes
 

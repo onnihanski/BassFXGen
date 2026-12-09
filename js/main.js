@@ -16,6 +16,7 @@ import { initPedal } from './pedal-ui.js';
 import { libraryGroups, categoryCounts, startValues } from './library.js';
 import { linkValues } from './param-grid.js';
 import { encodeRecipe, decodeRecipe, linkPedalId } from './share-link.js';
+import { submitUrl } from './community.js';
 import { describeTone, recipeFromDescription } from './describe.js';
 import { initMatch } from './match-ui.js';
 
@@ -48,6 +49,7 @@ const els = {
   recipeSeed: document.getElementById('recipe-seed'),
   copy: document.getElementById('copy'),
   copyLink: document.getElementById('copy-link'),
+  submitGallery: document.getElementById('submit-gallery'),
   slots: document.getElementById('slots'),
   status: document.getElementById('status'),
   modeInputs: document.querySelectorAll('input[name="mode"]'),
@@ -379,6 +381,7 @@ function render(recipe) {
   const empty = recipe.slots.length === 0;
   els.copy.disabled = empty;
   els.copyLink.disabled = empty;
+  els.submitGallery.disabled = empty;
   els.editChain.disabled = empty;
   els.patchName.value = recipe.patchName ?? '';
   els.patchLevel.value = recipe.level ?? '';
@@ -779,6 +782,15 @@ async function copyShareLink() {
   writeLink();
   await copyText(`${location.origin}${location.pathname}${location.search}${shareHash()}`,
     'Share link copied. Anyone who opens it gets this recipe.');
+}
+
+// Opens the community gallery's "Submit a patch" form on GitHub with this
+// recipe's share link and name filled in (#70).
+function submitToGallery() {
+  if (!currentRecipe?.slots.length) return;
+  writeLink();
+  const link = `${location.origin}${location.pathname}${location.search}${shareHash()}`;
+  window.open(submitUrl({ link, title: currentRecipe.patchName?.trim() ?? '' }), '_blank', 'noopener');
 }
 
 // Opens the recipe in a share link. Returns true if it was opened; false if the
@@ -1281,6 +1293,7 @@ async function init() {
   els.includePedal.addEventListener('change', () => currentRecipe && render(currentRecipe));
   els.copy.addEventListener('click', copyRecipe);
   els.copyLink.addEventListener('click', copyShareLink);
+  els.submitGallery.addEventListener('click', submitToGallery);
   // Patch name and level belong to the recipe: copied, saved with favourites
   // and sent to the pedal (pedal-ui.js reads the same fields).
   els.patchName.addEventListener('input', () => {

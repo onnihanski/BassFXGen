@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Community patches · BassFXGen</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/community.css">
+  <script type="module" src="js/community-page.js"></script>
+</head>
+<body class="community-page">
+  <header class="community-header">
+    <div>
+      <h1>Community patches</h1>
+      <p class="lead">Patches shared by players of the Zoom B2 Four and G2 Four. Open one in the app,
+        like it on GitHub, or share your own.</p>
+    </div>
+    <nav class="community-actions" aria-label="Gallery links">
+      <a id="submit-link" class="button primary" href="#">Submit a patch</a>
+      <a class="button" href="index.html">Back to the generator</a>
+    </nav>
+  </header>
+
+  <main>
+    <form class="community-filters" id="filters" role="search" aria-label="Filter patches">
+      <label>Pedal
+        <select id="filter-pedal">
+          <option value="">Both pedals</option>
+          <option value="b2four">B2 Four (bass)</option>
+          <option value="g2four">G2 Four (guitar)</option>
+        </select>
+      </label>
+      <label>Genre
+        <select id="filter-genre"><option value="">All genres</option></select>
+      </label>
+      <label>Effect
+        <select id="filter-effect"><option value="">All effects</option></select>
+      </label>
+      <label class="grow">Search
+        <input id="filter-text" type="search" placeholder="Name, description or player" autocomplete="off">
+      </label>
+      <label>Sort
+        <select id="sort">
+          <option value="newest">Newest</option>
+          <option value="liked">Most liked</option>
+          <option value="name">Name</option>
+        </select>
+      </label>
+    </form>
+    <p id="count" class="seed-tag" aria-live="polite"></p>
+    <div id="patches" class="patch-grid"></div>
+    <p id="status" class="status" role="status"></p>
+    <p class="note community-help">Patches come in through a GitHub issue, so you need a free GitHub account to submit, like or comment.
+      Likes are 👍 and ❤️ reactions on a patch's issue and are counted once a day.</p>
+  </main>
+</body>
+</html>

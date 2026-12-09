@@ -1,0 +1,96 @@
+name: Submit a patch
+description: Share a patch with everyone in the community gallery.
+title: "Patch: "
+labels: ["patch-submission"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for sharing! A robot checks the link in a minute or two and answers below.
+        If the link works, the patch goes to the gallery as soon as it is reviewed.
+        After that, a 👍 or ❤️ on this issue counts as a like in the gallery.
+  - type: input
+    id: link
+    attributes:
+      label: Share link
+      description: In the app, make the patch, press **Copy share link** and paste the whole address here.
+      placeholder: https://onnihanski.github.io/BassFXGen/#v1/b2four/...
+    validations:
+      required: true
+  - type: input
+    id: name
+    attributes:
+      label: Patch name
+      description: The name shown in the gallery (up to 40 characters).
+      placeholder: e.g. Motown thump
+    validations:
+      required: true
+  - type: dropdown
+    id: genre
+    attributes:
+      label: Genre
+      options:
+        - "Funk"
+        - "Rock"
+        - "Metal"
+        - "Punk"
+        - "Stoner / Doom"
+        - "Prog"
+        - "Djent"
+        - "Blues"
+        - "Jazz"
+        - "Fusion"
+        - "Soul / Motown"
+        - "R&B / Neo-soul"
+        - "Reggae / Dub"
+        - "Pop"
+        - "Country"
+        - "Synthwave"
+        - "Ambient"
+        - "Clean"
+        - "Other"
+    validations:
+      required: true
+  - type: dropdown
+    id: playing-style
+    attributes:
+      label: Playing style
+      options:
+        - "None"
+        - "Fingers"
+        - "Pick"
+        - "Slap"
+        - "Palm mute / thumb"
+        - "Tapping"
+        - "Fretless sim"
+        - "Strumming"
+  - type: dropdown
+    id: tone
+    attributes:
+      label: Tone
+      options:
+        - "None"
+        - "Warm"
+        - "Bright"
+        - "Dirty"
+        - "Soft"
+        - "Punchy"
+        - "Scooped"
+        - "Growly"
+        - "Fat"
+        - "Vintage"
+        - "Modern"
+        - "Spacey"
+        - "Synthy"
+  - type: textarea
+    id: about
+    attributes:
+      label: About this patch
+      description: How it sounds, what you play with it, your instrument. Optional, up to 600 characters.
+  - type: checkboxes
+    id: permission
+    attributes:
+      label: Permission
+      options:
+        - label: I made this patch (or may share it), and it may be published in the gallery under the project's MIT license.
+          required: true

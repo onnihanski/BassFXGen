@@ -1,0 +1,62 @@
+# Checks a "Submit a patch" issue and opens a pull request that adds the patch
+# to the community gallery (#70). The issue text is untrusted: it is read only by
+# scripts/gallery-submit.mjs as data, and never put into a shell command.
+name: Gallery submission
+
+on:
+  issues:
+    types: [opened, edited, reopened]
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+concurrency:
+  group: gallery-submit-${{ github.event.issue.number }}
+  cancel-in-progress: true
+
+jobs:
+  submit:
+    if: contains(github.event.issue.labels.*.name, 'patch-submission')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Check the submission
+        id: check
+        run: node scripts/gallery-submit.mjs check
+
+      - name: Run the tests with the new patch
+        id: tests
+        if: steps.check.outputs.result == 'ok'
+        run: npm test
+
+      - name: Push the patch branch
+        id: push
+        if: steps.check.outputs.result == 'ok' && steps.tests.outcome == 'success'
+        env:
+          BRANCH: ${{ steps.check.outputs.branch }}
+          FILE: ${{ steps.check.outputs.file }}
+          ISSUE: ${{ github.event.issue.number }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B "$BRANCH"
+          git add -- "$FILE"
+          git commit -m "Add gallery patch from #$ISSUE"
+          git push --force origin "$BRANCH"
+
+      - name: Open the pull request and answer on the issue
+        if: always() && steps.check.outcome == 'success'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TESTS: ${{ steps.tests.outcome }}
+          PUSH: ${{ steps.push.outcome }}
+        run: node scripts/gallery-submit.mjs report

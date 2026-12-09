@@ -43,10 +43,16 @@ js/tone-profile.js  sävyprofiili (basso/keski/diskantti, drive, kompressio, mod
 js/audio-analysis.js äänitiedoston mittaus → sävyprofiili, Web Audio vain sivulla (#61) (puhdas, testattava)
 js/match-ui.js      "Match from audio" -osio (#61)
 js/share-link.js    jakolinkki: resepti sivun osoitteessa (#v1/...), purku tarkistaa datan ja säännöt (#56) (puhdas, testattava)
+js/community.js     yhteisögalleria: issue-lomakkeen luku, lähetyksen tarkistus, galleriadata, suodatus (#70–#72) (puhdas, testattava)
+js/community-page.js community.html-sivu (galleria, tykkäykset, giscus-kommentit)
 js/describe.js      Describe-tila: vapaa tekstikuvaus → resepti sanaston ja tyylipohjien avulla (puhdas, testattava)
 data/effects.json   pedaalin efektit ja parametrit
 data/styles.json    tyylipohjat (genre, soittotyyli, sointi)
 data/g2four-styles.json  G2 Fourin tyylipohjat (sama muoto)
+data/community/     galleriapatchit, yksi tiedosto per patch (patch-<issue>.json); lähetys-Action tekee niistä PR:n
+data/community-patches.json  sivun lukema galleriadata (scripts/gallery-build.mjs tekee, ei käsin)
+scripts/            GitHub Actionsien Node-skriptit (gallery-submit.mjs, gallery-build.mjs)
+.github/            CI (test.yml), galleria-workflowt ja "Submit a patch" -issue-lomake
 data/tone-words.json  Describe-tilan sanasto (sanat → genre, soittotyyli, sointi, efektit, "no X"); molemmille pedaaleille
 data/zoom-b2four-midi.json  Zoomin efekti-ID:t ja nuppien raakaarvot (lähde: thammer/zoom-explorer, MIT; ei Zoomin)
 docs/               Zoomin viralliset PDF:t (Effects List, Operation Manual)
