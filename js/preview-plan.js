@@ -7,6 +7,7 @@
 // how a knob maps to gain) is a GUESS chosen to sound about right.
 
 import { circuitFor } from './preview-tonestack.js';
+import { cabinetFor } from './preview-cabinet.js';
 
 const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
 // u in 0..1 -> lo..hi on a log scale (for frequencies, times and rates).
@@ -327,7 +328,8 @@ function ampPlan(effect, k, { guitar }) {
     toneStack,
     curve: 'soft',
     preGain: 1 + (guitar ? 50 : 14) * amount ** 1.5,
-    // A speaker cabinet only rolls off the top and bottom here (no real cab IR).
+    // The speaker cabinet (js/preview-cabinet.js); preamps are heard without one.
+    cab: cabinetFor(effect, guitar),
     cabLowpass: amp ? (guitar ? 5000 : 4500) : 12000,
     cabHighpass: guitar ? 80 : 30,
     wet,
@@ -543,7 +545,7 @@ export function planChain(slots, effectsById, opts = {}) {
 // Same blocks in the same order -> knob turns can update the sound in place
 // instead of rebuilding it (no gap, echoes keep ringing).
 export function chainShape(planned) {
-  return planned.map((p) => `${p.effectId}:${p.plan.kind}:${p.plan.curve ?? ''}:${p.plan.stages ?? ''}:${p.plan.bands?.map((b) => b.type).join(',') ?? ''}:${p.plan.voices?.length ?? ''}:${p.plan.type ?? ''}:${p.plan.wave ?? ''}:${p.plan.toneStack?.circuit ?? ''}`).join('|');
+  return planned.map((p) => `${p.effectId}:${p.plan.kind}:${p.plan.curve ?? ''}:${p.plan.stages ?? ''}:${p.plan.bands?.map((b) => b.type).join(',') ?? ''}:${p.plan.voices?.length ?? ''}:${p.plan.type ?? ''}:${p.plan.wave ?? ''}:${p.plan.toneStack?.circuit ?? ''}:${p.plan.cab ?? ''}`).join('|');
 }
 
 // Effects the preview only passes through, for the note under the Listen bar.

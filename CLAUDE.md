@@ -58,6 +58,7 @@ js/preview-audio.js "Listen": Web Audio -solmut suunnitelmasta, luuppi/oma tiedo
 js/preview-dsp.js   "Listen": näytekohtaiset efektit (oktaavijakaja, noise gate, slow attack, sävelkorkeutta seuraava syntikka) (puhdas, testattava)
 js/preview-worklet.js "Listen": ajaa preview-dsp.js:n AudioWorkletissa; ilman workletia nämä efektit kuuluvat kuivina
 js/preview-tonestack.js "Listen": putkivahvistimien passiivinen sävypiiri (Yeh & Smith) IIR-suotimena; mikä Zoomin vahvistin saa minkä piirin on arvaus nimestä (puhdas, testattava)
+js/preview-cabinet.js "Listen": kaiutinkaapit laskettuina impulssivasteina (ei tallenteita eikä lisenssejä); käyrät ja vahvistin→kaappi arvauksia (puhdas, testattava)
 js/preview-ui.js    "Listen"-palkki reseptikortissa; nupit päivittävät äänen soiton aikana
 js/tabs.js          sivupaneelin välilehdet Create, Discover, Saved, Pedal (#89); välilehti localStorageen, ei osoitteeseen (puhdas logiikka testattava)
 data/effects.json   pedaalin efektit ja parametrit

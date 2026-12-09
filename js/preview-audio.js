@@ -5,6 +5,7 @@
 
 import { shaperCurve, reverbImpulse, WORKLET_KINDS } from './preview-plan.js';
 import { toneStackFilter } from './preview-tonestack.js';
+import { cabinetImpulse } from './preview-cabinet.js';
 
 // Load the sample-by-sample effects (octaver, gate, swell, synth) into the
 // audio context. Returns false if the browser can't; those effects then pass through.
@@ -113,6 +114,17 @@ export function createEngine(ctx, { worklet = false } = {}) {
       stop: () => clearTimeout(timer),
     };
   };
+  // Cabinet impulse responses, made once per cabinet.
+  const cabinets = new Map();
+  const cabinetBuffer = (id) => {
+    if (!cabinets.has(id)) {
+      const h = cabinetImpulse(id, ctx.sampleRate);
+      const buf = ctx.createBuffer(1, h.length, ctx.sampleRate);
+      buf.copyToChannel(h, 0);
+      cabinets.set(id, buf);
+    }
+    return cabinets.get(id);
+  };
   // A list of nodes connected in a row; returns [first, last].
   const series = (nodes) => {
     for (let i = 1; i < nodes.length; i++) nodes[i - 1].connect(nodes[i]);
@@ -220,22 +232,35 @@ export function createEngine(ctx, { worklet = false } = {}) {
       // After the first valve stage, like on the amp: the passive tone circuit.
       const stack = p.toneStack ? toneStackSlot(p.toneStack) : null;
       const hp = biquad('highpass', p.cabHighpass, 0.7);
-      // Two low-passes in a row: a steeper roll-off, roughly like a speaker.
-      const lp1 = biquad('lowpass', p.cabLowpass, 0.7);
-      const lp2 = biquad('lowpass', p.cabLowpass * 1.4, 0.5);
       const [input] = series([...bands, pre, shaper, post, stack ? stack.input : hp]);
       if (stack) stack.output.connect(hp);
-      series([hp, lp1, lp2]);
+      // The speaker cabinet: a computed impulse response (js/preview-cabinet.js).
+      // Preamps have none: two gentle low-passes just take the fizz off.
+      let lp1 = null;
+      let lp2 = null;
+      let output;
+      if (p.cab) {
+        const conv = ctx.createConvolver();
+        conv.normalize = false;
+        conv.buffer = cabinetBuffer(p.cab);
+        output = hp.connect(conv);
+      } else {
+        lp1 = biquad('lowpass', p.cabLowpass, 0.7);
+        lp2 = biquad('lowpass', p.cabLowpass * 1.4, 0.5);
+        output = series([hp, lp1, lp2])[1];
+      }
       const update = (q) => {
         if (stack && q.toneStack) stack.update(q.toneStack);
         setBands(bands, q.bands);
         set(pre.gain, q.preGain);
         set(post.gain, postGain(q.preGain));
         set(hp.frequency, q.cabHighpass);
-        set(lp1.frequency, q.cabLowpass);
-        set(lp2.frequency, q.cabLowpass * 1.4);
+        if (lp1) {
+          set(lp1.frequency, q.cabLowpass);
+          set(lp2.frequency, q.cabLowpass * 1.4);
+        }
       };
-      return { input, output: lp2, update, stop: () => stack?.stop() };
+      return { input, output, update, stop: () => stack?.stop() };
     },
 
     // Chorus, flanger and vibrato: two delay lines swung by one LFO in opposite
