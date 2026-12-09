@@ -5,6 +5,15 @@ export const PEDALS = {
   b2four: {
     id: 'b2four',
     name: 'B2 Four',
+    // What the pedal is for: Listen plays a bass or guitar loop, Match from audio
+    // measures for that instrument.
+    instrument: 'bass',
+    // Pedals of one family share effect models and MIDI protocol (MS Plus = B2/G2 Four too).
+    family: 'msplus',
+    // Has PEDAL-category effects (expression pedal), so the app offers the expression pedal option.
+    pedalEffects: true,
+    // calibrate.html measures this pedal (B2 Four only so far).
+    calibration: true,
     effectsPath: 'data/effects.json',
     stylesPath: 'data/styles.json',
     // Web MIDI: the name in the pedal's identity reply, and the effect IDs and raw values.
@@ -26,6 +35,10 @@ export const PEDALS = {
   g2four: {
     id: 'g2four',
     name: 'G2 Four',
+    instrument: 'guitar',
+    family: 'msplus',
+    pedalEffects: true,
+    calibration: false,
     effectsPath: 'data/g2four-effects.json',
     stylesPath: 'data/g2four-styles.json',
     midiName: 'G2/G2X FOUR',
@@ -45,6 +58,11 @@ export const PEDALS = {
 };
 
 export const DEFAULT_PEDAL = PEDALS.b2four;
+
+// The name in pedal menus, e.g. "B2 Four (bass)".
+export function pedalLabel(pedal) {
+  return `${pedal.name} (${pedal.instrument})`;
+}
 
 export function getPedal(id) {
   const pedal = PEDALS[id];

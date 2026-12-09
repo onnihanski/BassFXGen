@@ -74,7 +74,8 @@ function fillEffects() {
   const keep = els.effect.value;
   els.effect.replaceChildren(new Option('All effects', ''));
   for (const { id, count } of effectsInGallery(patches, els.pedal.value)) {
-    const effect = effectsByPedal.b2four.get(id) ?? effectsByPedal.g2four.get(id);
+    const shown = els.pedal.value ? [effectsByPedal[els.pedal.value]] : Object.values(effectsByPedal);
+    const effect = shown.map((byId) => byId?.get(id)).find(Boolean);
     if (!effect) continue;
     els.effect.append(new Option(`${effect.name} (${count})`, id));
   }

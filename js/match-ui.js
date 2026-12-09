@@ -31,7 +31,7 @@ export function initMatch({ getPedal, getEffects, getInstalledAddons, showRecipe
   let match = null;     // { profile, name } of the last measured part
   let busy = false;
 
-  const instrument = () => (getPedal().id === 'g2four' ? 'guitar' : 'bass');
+  const instrument = () => getPedal().instrument;
   const say = (text) => { els.status.textContent = text; };
 
   function updateButtons() {

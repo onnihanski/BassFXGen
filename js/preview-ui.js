@@ -88,7 +88,7 @@ export function initPreview({ getRecipe, getEffectsById, getPedal, getPractice =
   let startedBpm = null;    // the tempo the loop and drums were started at
 
   const say = (text) => { els.status.textContent = text; };
-  const isGuitar = () => getPedal().id === 'g2four';
+  const isGuitar = () => getPedal().instrument === 'guitar';
 
   // The calibration results, read once and again when the calibration page
   // (another tab) changes them. Only for the B2 Four, which they were measured on.
@@ -105,7 +105,8 @@ export function initPreview({ getRecipe, getEffectsById, getPedal, getPractice =
         }
       }
     }
-    return isGuitar() ? null : calibration;
+    // Measured on one pedal, so they only stand in for that pedal's guesses.
+    return getPedal().calibration && calibration?.pedal === getPedal().id ? calibration : null;
   }
   window.addEventListener('storage', (event) => {
     if (event.key !== CALIBRATION_KEY && event.key !== CALIBRATION_ON_KEY) return;
