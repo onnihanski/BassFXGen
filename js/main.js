@@ -832,6 +832,15 @@ function showDailyRecipe(recipe) {
   showRecipeView();
 }
 
+// Recipe A from the Listen A/B compare (preview-ui.js), back on the card.
+function showComparedRecipe(recipe) {
+  currentRecipe = recipe;
+  render(currentRecipe);
+  els.seedInput.value = Number.isInteger(recipe.seed) ? String(recipe.seed) : '';
+  els.status.textContent = 'Recipe A is back on the card.';
+  pedalUi?.recipeChanged();
+}
+
 // --- "Sounds like" presets ---
 
 function currentPresets() {
@@ -1711,6 +1720,7 @@ async function init() {
   previewUi = initPreview({
     getRecipe: () => currentRecipe, getEffectsById: () => effectsById, getPedal: () => pedal,
     getPractice: () => (currentRecipe?.slots.length ? practiceHint(styles, currentRecipe) : null),
+    openRecipe: showComparedRecipe,
   });
   matchUi = initMatch({
     getPedal: () => pedal, getEffects: () => effects, getInstalledAddons: installedAddons, showRecipe: showMatchedRecipe,
