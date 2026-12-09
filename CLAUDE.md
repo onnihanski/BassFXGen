@@ -76,7 +76,7 @@ js/explain.js       "Why this recipe works": syyt reseptille vain siitä, mitä 
 js/librarian.js     kirjastonhoitaja (#98–#100): varmuuskopion kaikki paikat pankeittain, haku ja suodatus, paikka reseptiksi ja generaattorin linkiksi, kahden varmuuskopion vertailu (puhdas, testattava); vain luku
 js/librarian-ui.js  librarian.html-sivu (#98–#100): varmuuskopiotiedosto tai luku suoraan pedaalista, avaus generaattoriin, suosikiksi, vertailu
 js/practice-tempo.js harjoitusvihje: tyylin tempo ja pedaalin rytmikuvio (68 kuviota manuaalista) siemenestä (#102) (puhdas, testattava)
-js/tabs.js          sivupaneelin välilehdet Create, Discover, Saved, Pedal (#89); välilehti localStorageen, ei osoitteeseen (puhdas logiikka testattava)
+js/tabs.js          osiovalikko (Create, Discover, Saved yhden napin takana) ja Pedal-sivupalkki (#89, #124); osio localStorageen, ei osoitteeseen (puhdas logiikka testattava)
 data/effects.json   pedaalin efektit ja parametrit
 data/styles.json    tyylipohjat (genre, soittotyyli, sointi)
 data/g2four-styles.json  G2 Fourin tyylipohjat (sama muoto)

@@ -9,6 +9,21 @@
 </head>
 <body class="app" data-tab="create">
   <header class="topbar">
+    <!-- One menu for the sections and the Pedal side bar (#124, js/tabs.js). -->
+    <div class="section-menu" data-piece="menu">
+      <button type="button" id="section-menu-button" class="section-menu-button" aria-haspopup="menu" aria-expanded="false" aria-controls="section-menu">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        <span class="visually-hidden">Menu: </span><span id="section-menu-label">Create</span>
+      </button>
+      <div id="section-menu" class="section-menu-pop" role="menu" aria-label="Sections" hidden>
+        <button type="button" role="menuitemradio" data-tab="create" aria-checked="true" tabindex="-1">Create<span class="menu-note">Style, Describe, Random, Build, Audio</span></button>
+        <button type="button" role="menuitemradio" data-tab="discover" aria-checked="false" tabindex="-1">Discover<span class="menu-note">Patch of the day, Sounds like, community</span></button>
+        <button type="button" role="menuitemradio" data-tab="saved" aria-checked="false" tabindex="-1">Saved<span class="menu-note">Favourites, import and export, setlists</span></button>
+        <div class="menu-sep" role="separator"></div>
+        <button type="button" role="menuitem" data-open="pedal" aria-controls="pedal-bar" tabindex="-1">Pedal (MIDI)<span class="menu-note">Opens a side bar: connect, send, read, back up</span></button>
+      </div>
+    </div>
+
     <div class="brand" data-piece="brand">
       <h1 id="app-title">B2 Four Tone Generator</h1>
       <p class="lead">Recipes for the Zoom <span id="pedal-name">B2 Four</span> · <a href="community.html">Community patches</a></p>
@@ -21,6 +36,8 @@
       </select>
     </label>
 
+    <button type="button" class="pedal-bar-button" data-open="pedal" aria-controls="pedal-bar" aria-expanded="false" title="Pedal (MIDI): connect, send, read, back up">Pedal</button>
+
     <label class="option live-toggle" id="midi-live-row" data-piece="live" title="Live: every roll and tweak plays on the pedal right away" hidden>
       <input id="midi-live" type="checkbox">
       <span class="live-dot" aria-hidden="true"></span> Live<span class="visually-hidden">: every roll and tweak plays on the pedal right away</span>
@@ -28,14 +45,7 @@
   </header>
 
   <aside class="col side" aria-label="Make, find and keep recipes">
-    <div class="tabs" role="tablist" aria-label="Sections" data-piece="tabs">
-      <button type="button" role="tab" id="tab-create" aria-controls="panel-create" aria-selected="true">Create</button>
-      <button type="button" role="tab" id="tab-discover" aria-controls="panel-discover" aria-selected="false" tabindex="-1">Discover</button>
-      <button type="button" role="tab" id="tab-saved" aria-controls="panel-saved" aria-selected="false" tabindex="-1">Saved</button>
-      <button type="button" role="tab" id="tab-pedal" aria-controls="panel-pedal" aria-selected="false" tabindex="-1">Pedal</button>
-    </div>
-
-    <div id="panel-create" class="col panel" role="tabpanel" aria-labelledby="tab-create">
+    <div id="panel-create" class="col panel" role="region" aria-label="Create">
       <!-- Phones: once a recipe is on the card the controls fold into this line (js/main.js). -->
       <button type="button" id="create-summary" class="create-summary" aria-expanded="true" aria-controls="create-body" hidden></button>
       <div id="create-body" class="col create-body">
@@ -137,7 +147,7 @@
       </div>
     </div>
 
-    <div id="panel-discover" class="col panel" role="tabpanel" aria-labelledby="tab-discover" hidden>
+    <div id="panel-discover" class="col panel" role="region" aria-label="Discover" hidden>
       <section class="daily" aria-labelledby="daily-title" data-piece="daily">
         <h2 id="daily-title">Patch of the day</h2>
         <p class="note">One recipe a day for each pedal, the same for everyone. Come back tomorrow for a new one.</p>
@@ -180,7 +190,7 @@
       </section>
     </div>
 
-    <div id="panel-saved" class="col panel" role="tabpanel" aria-labelledby="tab-saved" hidden>
+    <div id="panel-saved" class="col panel" role="region" aria-label="Saved" hidden>
       <section class="favourites" aria-labelledby="fav-title" data-piece="favourites">
           <h2 id="fav-title">Favourites</h2>
           <form id="save-form" class="save-form">
@@ -213,8 +223,13 @@
         </section>
     </div>
 
-    <div id="panel-pedal" class="col panel" role="tabpanel" aria-labelledby="tab-pedal" hidden>
-      <section class="midi-section" aria-labelledby="pedal-title" data-piece="midi">
+  </aside>
+
+  <!-- Pedal (MIDI) side bar (#124): opens from the menu or the Pedal button, the
+       recipe stays in view beside it. Kept out of glass parents: it is position: fixed. -->
+  <aside id="pedal-bar" class="pedal-bar col" aria-label="Pedal (MIDI)" hidden>
+    <button type="button" id="pedal-bar-close" class="pedal-bar-close" aria-label="Close the pedal side bar" title="Close">✕</button>
+    <section class="midi-section" aria-labelledby="pedal-title" data-piece="midi">
           <h2 id="pedal-title">Pedal (MIDI) <span class="badge">Experimental</span></h2>
           <!-- The help text follows the selected pedal (js/pedal-ui.js). -->
           <p id="midi-help" class="hint">Connect the B2 Four to this computer with USB.</p>
@@ -246,7 +261,6 @@
           <p class="hint"><a href="librarian.html">Patch librarian: see and search all 300 patches</a> (open a backup file).</p>
           <p class="hint"><a href="calibrate.html">Calibrate: measure what each knob really does</a> (B2 Four with USB audio, or a simulation).</p>
         </section>
-    </div>
   </aside>
 
   <main class="col col-centre">
