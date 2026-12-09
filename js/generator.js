@@ -181,6 +181,91 @@ export function generateFromStyle(effects, styles, seed, choice, options = {}) {
   };
 }
 
+// "More like this" (#121): a recipe near the parent one.
+// Each unlocked slot keeps its effect, except with chance `distance` it swaps to
+// another effect of the same category; every knob of a kept effect moves by up
+// to distance x its range (on its real steps), and a list knob moves to a
+// neighbouring value with chance `distance`. A swapped-in effect gets random
+// values (leaned, if options.lean is given). Locked slots and switched-off
+// slots stay as they are, and the slot order is the parent's (it may be hand-set).
+// A gain knob is kept at or under the cap unless the parent already had it
+// higher (a hand-set value), in which case it doesn't go above the parent's.
+// options: { distance (default NEAR_DISTANCES.vary), pedal, gainCap, lean, installedAddons }.
+// The seed alone doesn't recreate the result (the parent is an input), so it
+// carries near: { distance, of } for the card and the copied text.
+export const NEAR_DISTANCES = { nudge: 0.06, vary: 0.12, shake: 0.25 };
+
+export function generateNear(effects, parent, seed, options = {}) {
+  const distance = options.distance ?? NEAR_DISTANCES.vary;
+  if (!(distance >= 0 && distance <= 1)) throw new RangeError(`distance must be 0–1, got ${distance}`);
+  const pedal = options.pedal ?? DEFAULT_PEDAL;
+  const cap = options.gainCap === undefined ? GAIN_CAP : options.gainCap;
+  const installed = new Set(options.installedAddons ?? []);
+  const byId = new Map(effects.map((e) => [e.id, e]));
+  const rng = createRng(seed);
+  const used = new Set(parent.slots.map((s) => s.effectId));
+
+  const slots = parent.slots.map((slot) => {
+    const effect = byId.get(slot.effectId);
+    if (slot.locked || !effect) return { ...slot, values: { ...slot.values } };
+    // One draw per slot for the swap, even when no swap is possible, so the
+    // knob draws below stay in step.
+    const swap = rng.next() < distance;
+    const others = swap
+      ? effects.filter((e) => e.category === effect.category && !used.has(e.id) && (!e.addon || installed.has(e.id)))
+      : [];
+    if (others.length) {
+      const next = rng.pick(others);
+      used.add(next.id);
+      return {
+        ...slot,
+        effectId: next.id, name: next.name, category: next.category,
+        values: randomValues(next, rng, cap, options.lean),
+      };
+    }
+    return { ...slot, values: nearValues(effect, slot.values, distance, rng, cap) };
+  });
+
+  const of = parent.near ? 'a variation'
+    : !parent.edited && Number.isInteger(parent.seed) ? `seed ${parent.seed}`
+    : 'an edited recipe';
+  const recipe = { pedal: pedal.id, seed, slots, near: { distance, of } };
+  if (parent.style) recipe.style = { ...parent.style };
+  return recipe;
+}
+
+// Knob values moved a little from the parent's. Two draws per knob.
+function nearValues(effect, parentValues, distance, rng, cap) {
+  const values = {};
+  for (const param of effect.params) {
+    const old = parentValues[param.name];
+    const move = rng.next();
+    const amount = rng.next() * 2 - 1;
+    if (param.type === 'list') {
+      const i = param.values.indexOf(old);
+      if (i === -1) {
+        values[param.name] = param.values[0];
+        continue;
+      }
+      let j = i;
+      if (move < distance) j = Math.min(param.values.length - 1, Math.max(0, i + (amount < 0 ? -1 : 1)));
+      // A gain-type list value (Sun CB's DIST) doesn't climb past the cap or the parent's value.
+      const limit = Math.max(Number(old), cap ?? Infinity);
+      values[param.name] = GAIN_PARAMS.includes(param.name) && Number(param.values[j]) > limit ? old : param.values[j];
+      continue;
+    }
+    if (typeof old !== 'number' || !Number.isFinite(old)) {
+      values[param.name] = snapToGrid(param, (param.min + param.max) / 2);
+      continue;
+    }
+    let max = param.max;
+    if (cap !== null && cap !== undefined && GAIN_PARAMS.includes(param.name)) max = Math.min(param.max, Math.max(cap, old));
+    const number = old + amount * distance * (param.max - param.min);
+    values[param.name] = snapToGrid(param, Math.min(max, Math.max(param.min, number)));
+  }
+  return linkValues(effect, values);
+}
+
 // Weight of an effect; unknown or invalid weights count as 1.
 function weightOf(weights, id) {
   const w = weights.get(id);
@@ -277,6 +362,7 @@ export function recipeToText(recipe, effectsById, pedal = DEFAULT_PEDAL) {
   // With the ratings bias on, the seed alone doesn't recreate the recipe either.
   const biasNote = recipe.biased ? ', leaned to ratings' : '';
   const origin = recipe.edited ? 'edited'
+    : recipe.near ? `variation of ${recipe.near.of}, seed ${recipe.seed}`
     : recipe.matched ? `matched from ${recipe.matched}`
     : recipe.preset ? 'sounds-like preset'
     : recipe.seed === null ? 'read from the pedal' : `seed ${recipe.seed}`;
