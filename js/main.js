@@ -32,6 +32,11 @@ const SELECTED_PEDAL_KEY = 'bassfxgen.pedal';
 const USE_RATINGS_KEY = 'b2four.useRatings';
 const HIDE_BLOCKED_KEY = 'bassfxgen.libraryHideBlocked';
 const NICKNAME_KEY = 'bassfxgen.nickname';
+const MODE_KEY = 'bassfxgen.mode';
+// The link this tab last put in the address, with the style it was rolled from
+// (sessionStorage: kept over a reload, not shared between tabs). Share links
+// don't carry the style, so this is how a reload keeps "Funk, seed 42".
+const LAST_LINK_KEY = 'bassfxgen.lastLink';
 // Phones get the system share sheet (WhatsApp, Messages); elsewhere links are
 // copied, also where the browser has a share dialog (desktop Firefox has none).
 const shareSheet = typeof navigator.share === 'function' && window.matchMedia('(pointer: coarse)').matches;
@@ -389,9 +394,16 @@ function toggleLock(index) {
   els.slots.children[index].querySelector('.lock-toggle').focus();
 }
 
-function renderEmptySlot(index) {
-  const li = el('li', 'pedal empty');
-  li.append(el('span', 'slot-no', String(index + 1)), el('span', 'empty-text', 'Empty slot'));
+// lastFree: on phones the free slots are drawn as one short row ("Slots 4–5 free")
+// instead of a tall box each; null draws one box for this slot.
+function renderEmptySlot(index, lastFree = null) {
+  const li = el('li', lastFree === null ? 'pedal empty' : 'pedal empty compact');
+  if (lastFree === null) {
+    li.append(el('span', 'slot-no', String(index + 1)), el('span', 'empty-text', 'Empty slot'));
+  } else {
+    const which = lastFree > index ? `Slots ${index + 1}–${lastFree + 1}` : `Slot ${index + 1}`;
+    li.append(el('span', 'empty-text', `${which} free`));
+  }
   // While editing, the first empty slot offers new effects (they go to their place in the order).
   if (editingChain && index === currentRecipe.slots.length) li.append(effectSelect(null, 'Add an effect'));
   addSlotDropTarget(li, index);
@@ -404,7 +416,14 @@ function render(recipe) {
   const slotCount = Math.max(recipe.slots.length,
     els.includePedal.checked ? pedal.maxEffects : pedal.maxOtherEffects);
   for (let i = 0; i < slotCount; i++) {
-    items.push(recipe.slots[i] ? renderSlot(recipe.slots[i], i) : renderEmptySlot(i));
+    if (recipe.slots[i]) {
+      items.push(renderSlot(recipe.slots[i], i));
+    } else if (narrowScreen.matches) {
+      items.push(renderEmptySlot(i, slotCount - 1));
+      break;
+    } else {
+      items.push(renderEmptySlot(i));
+    }
   }
   els.slots.replaceChildren(...items);
   markRowEnds(els.slots);
@@ -886,6 +905,30 @@ function writeLink() {
   } catch {
     // The address stays as it was; the recipe card still works.
   }
+  try {
+    sessionStorage.setItem(LAST_LINK_KEY, JSON.stringify({ hash, style: currentRecipe?.style ?? null }));
+  } catch {
+    // Not remembered; a reload just shows the recipe without its style name.
+  }
+}
+
+// After a reload the address holds the link this tab wrote; put back the style
+// the recipe was rolled from (and pick it in the menus, so the next roll keeps it).
+function restoreStyle(recipe, hash) {
+  let last = null;
+  try {
+    last = JSON.parse(sessionStorage.getItem(LAST_LINK_KEY) ?? 'null');
+  } catch {
+    return;
+  }
+  if (!last?.style || last.hash !== hash) return;
+  recipe.style = last.style;
+  const pick = (select, value) => {
+    if ([...select.options].some((o) => o.value === value)) select.value = value;
+  };
+  pick(els.genre, last.style.genre);
+  pick(els.playingStyle, last.style.playingStyle);
+  pick(els.tone, last.style.tone);
 }
 
 async function copyShareLink() {
@@ -966,6 +1009,7 @@ async function openLink(hash) {
   if (kind === 'setlist') return openSetlistLink(hash, fail);
   const { recipe, error } = decodeRecipe(hash, effectsById, pedal);
   if (error) return fail(error);
+  restoreStyle(recipe, hash);
   fromGallery(recipe);
   currentRecipe = recipe;
   render(currentRecipe);
@@ -1149,8 +1193,9 @@ function fillSelect(select, items, emptyLabel) {
   select.replaceChildren(...options);
 }
 
-function onModeChange() {
+function onModeChange({ initial = false } = {}) {
   const mode = currentMode();
+  if (!initial) saveText(MODE_KEY, mode);
   els.styleControls.hidden = mode !== 'style';
   els.describeControls.hidden = mode !== 'describe';
   els.seedForm.hidden = mode === 'build';
@@ -1170,10 +1215,22 @@ function onModeChange() {
     // pedal switch) and wait for words.
     currentRecipe ??= { pedal: pedal.id, seed: null, edited: true, slots: [] };
     render(currentRecipe);
-    els.describeText.focus();
+    if (!initial) els.describeText.focus();
     return;
   }
   show(randomSeed());
+}
+
+// The mode picked last time, if it is still one of the choices.
+function restoreMode() {
+  let mode = null;
+  try {
+    mode = localStorage.getItem(MODE_KEY);
+  } catch {
+    return;
+  }
+  const input = [...els.modeInputs].find((i) => i.value === mode);
+  if (input && !input.disabled) input.checked = true;
 }
 
 async function loadJson(path) {
@@ -1618,11 +1675,13 @@ async function init() {
   });
   if (shareSheet) els.copyLink.textContent = 'Share';
   els.editChain.addEventListener('click', toggleEditChain);
+  // Free slots are drawn differently on phones (renderEmptySlot).
+  narrowScreen.addEventListener('change', () => currentRecipe && render(currentRecipe));
 
   for (const select of [els.genre, els.playingStyle, els.tone]) {
     select.addEventListener('change', () => show(randomSeed()));
   }
-  for (const input of els.modeInputs) input.addEventListener('change', onModeChange);
+  for (const input of els.modeInputs) input.addEventListener('change', () => onModeChange());
   els.seedForm.addEventListener('submit', (event) => {
     event.preventDefault();
     const seed = Number(els.seedInput.value);
@@ -1633,7 +1692,8 @@ async function init() {
     show(seed);
   });
 
-  onModeChange();
+  restoreMode();
+  onModeChange({ initial: true });
   // A link pasted into the address bar of an open page only changes the hash.
   window.addEventListener('hashchange', () => {
     if (location.hash !== writtenHash) openLink(location.hash);

@@ -738,6 +738,18 @@ button.small.danger { border-color: var(--danger); color: var(--danger); font-we
   color: var(--muted);
   box-shadow: none;
 }
+/* Phones: all free slots as one short row (js/main.js renderEmptySlot). */
+.pedal.empty.compact,
+.slots.editing .pedal.empty.compact {
+  flex: 0 0 100%;
+  width: 100%;
+  min-height: 56px;
+  padding: 10px 14px;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.pedal.empty.compact .edit-pick { width: 100%; margin-top: 0; }
 
 .status { min-height: 1.5em; color: var(--muted); margin: 12px 0 0; }
 
@@ -872,9 +884,10 @@ body.app {
   min-height: 100vh;
   display: grid;
   grid-template-columns: 280px minmax(0, 1fr) 320px;
-  grid-template-rows: auto 1fr;
-  grid-template-areas: "top top top" "left centre right";
+  grid-template-rows: auto 1fr auto;
+  grid-template-areas: "top top top" "left centre right" "foot foot foot";
 }
+.site-foot { grid-area: foot; order: 99; padding: 16px 28px 28px; color: var(--muted); font-size: 0.8rem; }
 .topbar {
   grid-area: top;
   display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px;
@@ -990,6 +1003,7 @@ body.app {
 }
 .sl-match[data-match="model"] { color: var(--accent); }
 .sl-note { margin: 8px 0 0; line-height: 1.45; }
+.sl-name { margin: 0 0 4px; font-weight: 600; color: var(--text); }
 .sounds-like .status { margin: 0; min-height: 0; }
 .sounds-like .fine-print { margin: 0; color: var(--muted); font-size: 0.74rem; line-height: 1.4; }
 
@@ -1004,7 +1018,7 @@ body.app {
 
 @media (max-width: 1100px) {
   body.app { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; grid-template-areas: none; }
-  .topbar { grid-area: auto; }
+  .topbar, .site-foot { grid-area: auto; }
   /* One column: the parts become the rows, controls first. */
   .col { display: contents; }
   .col > [data-piece] { min-width: 0; }
