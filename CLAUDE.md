@@ -60,6 +60,13 @@ js/preview-worklet.js "Listen": ajaa preview-dsp.js:n AudioWorkletissa; ilman wo
 js/preview-tonestack.js "Listen": putkivahvistimien passiivinen sävypiiri (Yeh & Smith) IIR-suotimena; mikä Zoomin vahvistin saa minkä piirin on arvaus nimestä (puhdas, testattava)
 js/preview-cabinet.js "Listen": kaiutinkaapit laskettuina impulssivasteina (ei tallenteita eikä lisenssejä); käyrät ja vahvistin→kaappi arvauksia (puhdas, testattava)
 js/preview-ui.js    "Listen"-palkki reseptikortissa; nupit päivittävät äänen soiton aikana
+js/calibration.js   kalibrointi: mittaussuunnitelma (mikä testi millekin nupille), tulostiedosto (bassfxgen.calibration), lookupMeasurement (puhdas, testattava)
+js/calibration-dsp.js kalibroinnin testisignaalit ja mittaukset (sweep, taso, särö, kaiku/RT60, modulaatio, kompressio, pitch) (puhdas, testattava)
+js/calibration-run.js kalibrointiajo rigillä (oikea tai simuloitu) (puhdas, testattava simuloidulla)
+js/calibration-sim.js simuloitu pedaali (lelumallit, EI B2:n ääni) kokeiluun ja testeihin
+js/calibration-rig.js oikea rigi: Web Audio (getUserMedia + AudioWorklet) ja Web MIDI, ei testattu laitteella
+js/calibration-ui.js calibrate.html-sivu
+js/preview-calibrated.js "Listen": korvaa arvauksia kalibrointitiedoston mittauksilla (puhdas, testattava)
 js/tabs.js          sivupaneelin välilehdet Create, Discover, Saved, Pedal (#89); välilehti localStorageen, ei osoitteeseen (puhdas logiikka testattava)
 data/effects.json   pedaalin efektit ja parametrit
 data/styles.json    tyylipohjat (genre, soittotyyli, sointi)
@@ -151,6 +158,10 @@ tests/              tests/fixtures/knob-order.json lukitsee nuppien järjestykse
   Arvaukset (esim. paikkojen järjestys) on merkitty koodiin sanalla GUESS ja issueen #23.
 - Lähetys asettaa myös patchin nimen ja tason, jos käyttäjä antaa ne (päätetty 2026-12-08, #32).
   Pedaalista luettu patch avautuu muokattavana reseptinä, mutta ei tallennu suosikiksi automaattisesti (#24).
+- Kalibrointisivu (calibrate.html): testiäänet tietokoneen ulostulosta pedaalin INPUT-jakkiin, takaisin B2:n USB-äänenä
+  (manuaali s. 6: USB-tallennus otetaan efektien ja DI MODELin jälkeen, ennen master EQ:ta ja -voimakkuutta;
+  USB:n kautta pedaaliin lähetetty ääni tulee efektien jälkeen, joten se ei kelpaa testiääneksi). DI MODEL OFF.
+  Tulokset ovat suhteessa efekti pois päältä -referenssiin. Ei vielä testattu oikealla pedaalilla.
 - Live-tila (korvaa Audition-valinnan): jokainen arvonta ja muokkaus lähtee pedaaliin heti, mutta vain muuttuneet
   parametrit. Uusi efekti paikassa lähettää koko paikan. Pedaalin oma nupin käännös päivittää tiedon; patchin vaihto
   pedaalissa (Program Change) tyhjentää sen, jolloin seuraava muutos lähettää koko reseptin.

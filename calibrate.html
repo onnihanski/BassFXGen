@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pedal calibration · BassFXGen</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/calibrate.css">
+  <script type="module" src="js/calibration-ui.js"></script>
+</head>
+<body class="calibrate-page">
+  <header class="cal-header">
+    <div>
+      <h1>Pedal calibration</h1>
+      <p class="lead">Play test sounds through the B2 Four and measure what each knob really does: how loud VOL 80 is,
+        how long DECAY 10 rings, how much drive GAIN 20 adds. The results file replaces guesses in the app's sound preview.</p>
+    </div>
+    <nav class="cal-actions" aria-label="Page links">
+      <a class="button" href="index.html">Back to the generator</a>
+    </nav>
+  </header>
+
+  <main class="cal-steps">
+    <section class="cal-card" aria-labelledby="mode-title">
+      <h2 id="mode-title"><span class="cal-num">1</span> Pedal or simulation</h2>
+      <div class="segmented" role="radiogroup" aria-label="What to measure">
+        <label><input type="radio" name="cal-mode" value="sim" checked> Simulated pedal</label>
+        <label><input type="radio" name="cal-mode" value="real"> Real B2 Four</label>
+      </div>
+      <p class="hint" id="mode-hint"></p>
+      <p class="cal-warning" id="resume-row" hidden>
+        <span id="resume-text"></span>
+        <button type="button" id="resume-saved">Continue it</button>
+        <button type="button" id="discard-saved">Discard</button>
+      </p>
+    </section>
+
+    <section class="cal-card real-only" aria-labelledby="connect-title">
+      <h2 id="connect-title"><span class="cal-num">2</span> Connections</h2>
+      <ol class="cal-list">
+        <li>Connect the B2 Four to this computer with a USB cable that carries data. On Windows, install the
+          <strong>B2 FOUR Driver</strong> from zoomcorp.com first (manual p. 74). The pedal then works as a sound card.</li>
+        <li>Run a cable from the computer's headphone or line output (or an audio interface's output) to the pedal's
+          <strong>INPUT</strong> jack. The test sounds must go in there: sound sent to the pedal over USB joins
+          <em>after</em> the effects (manual p. 6).</li>
+        <li>Set the pedal's <strong>DI MODEL</strong> to <strong>OFF</strong> (manual p. 21), so only the effects are measured.
+          The master EQ and master volume don't matter: the USB recording is taken before them.</li>
+        <li>Unplug the amp and speakers or turn them right down. Headphones on the pedal are fine at a low volume.</li>
+        <li>Turn the computer's output volume down to about a quarter before the first test sound.</li>
+      </ol>
+      <p class="hint">Chrome or Edge work best: they can send the sound to a chosen output and use MIDI. Firefox needs its
+        MIDI site permission and plays through the system's default output.</p>
+    </section>
+
+    <section class="cal-card real-only" aria-labelledby="midi-title">
+      <h2 id="midi-title"><span class="cal-num">3</span> Pedal (MIDI)</h2>
+      <p class="hint">The page puts each effect into slot 1 of the patch selected on the pedal and empties the other
+        slots. With AUTO SAVE on, that patch is overwritten: select a patch you don't need, or turn AUTO SAVE off
+        (manual p. 77). Back up first; at the end the page can put the original patch back.</p>
+      <div class="cal-row">
+        <button type="button" id="cal-connect">Connect to pedal</button>
+        <span id="cal-device" class="midi-device"></span>
+      </div>
+      <div class="cal-row">
+        <button type="button" id="cal-backup" disabled>Back up all patches</button>
+        <button type="button" id="cal-restore" disabled>Put the original patch back</button>
+      </div>
+      <label class="option">
+        <input id="cal-confirm" type="checkbox">
+        I have a backup, and the patch selected on the pedal may be overwritten.
+      </label>
+      <p id="cal-midi-status" class="status" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="cal-card" aria-labelledby="audio-title">
+      <h2 id="audio-title"><span class="cal-num" data-real="4" data-sim="2">4</span> Sound in and out</h2>
+      <div class="cal-row real-only">
+        <label>Recording from (the pedal)
+          <select id="cal-input"><option value="">Allow the microphone first</option></select>
+        </label>
+        <label id="cal-output-row">Playing to (into the pedal's INPUT)
+          <select id="cal-output"><option value="">System default</option></select>
+        </label>
+        <button type="button" id="cal-devices">Find sound devices</button>
+      </div>
+      <div class="cal-row">
+        <label>Test level
+          <input id="cal-level" type="range" min="-36" max="-12" step="1" value="-24">
+        </label>
+        <output id="cal-level-out" for="cal-level">−24 dBFS</output>
+        <button type="button" id="cal-check">Check level and latency</button>
+      </div>
+      <div class="cal-meter" aria-hidden="true"><div class="cal-meter-target"></div><div class="cal-meter-bar" id="cal-meter-bar"></div></div>
+      <p id="cal-audio-status" class="status" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="cal-card" aria-labelledby="what-title">
+      <h2 id="what-title"><span class="cal-num" data-real="5" data-sim="3">5</span> What to measure</h2>
+      <div class="cal-row">
+        <label>Run
+          <select id="cal-part"></select>
+        </label>
+      </div>
+      <fieldset class="cal-categories" id="cal-categories">
+        <legend>Effect types</legend>
+      </fieldset>
+      <div class="cal-row">
+        <label>Values per knob
+          <select id="cal-points">
+            <option value="2">2 (lowest and highest)</option>
+            <option value="3" selected>3 (lowest, middle, highest)</option>
+            <option value="5">5</option>
+          </select>
+        </label>
+        <label>Continue from a results file
+          <input id="cal-load" type="file" accept=".json,application/json">
+        </label>
+      </div>
+      <p id="cal-estimate" class="status"></p>
+    </section>
+
+    <section class="cal-card" aria-labelledby="run-title">
+      <h2 id="run-title"><span class="cal-num" data-real="6" data-sim="4">6</span> Measure</h2>
+      <div class="cal-row">
+        <button type="button" id="cal-start" class="primary">Start</button>
+        <button type="button" id="cal-pause" disabled>Pause</button>
+        <button type="button" id="cal-stop" disabled>Stop</button>
+      </div>
+      <progress id="cal-progress" max="1" value="0"></progress>
+      <p id="cal-run-status" class="status" role="status" aria-live="polite"></p>
+      <figure class="cal-chart">
+        <canvas id="cal-chart" width="720" height="240" aria-label="The latest measurements"></canvas>
+        <figcaption id="cal-chart-caption"></figcaption>
+      </figure>
+      <details class="midi-log">
+        <summary>Log</summary>
+        <pre id="cal-log"></pre>
+        <button type="button" id="cal-copy-log">Copy log</button>
+      </details>
+    </section>
+
+    <section class="cal-card" aria-labelledby="results-title">
+      <h2 id="results-title"><span class="cal-num" data-real="7" data-sim="5">7</span> Results</h2>
+      <p class="hint">Every effect is measured alone, against the pedal with the effect switched off.
+        The file holds the knob values, what was measured at each, and any warnings.</p>
+      <div class="cal-row">
+        <button type="button" id="cal-download" disabled>Download results (JSON)</button>
+        <label class="option cal-listen">
+          <input id="cal-listen" type="checkbox">
+          Use these results in Listen (this browser)
+        </label>
+      </div>
+      <div class="cal-table-wrap">
+        <table class="cal-table" id="cal-table">
+          <thead><tr><th scope="col">Effect</th><th scope="col">Type</th><th scope="col">Measurements</th><th scope="col">Warnings</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
