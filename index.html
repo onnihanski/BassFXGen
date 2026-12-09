@@ -318,6 +318,21 @@
             <button type="button" id="listen-open-a" title="Put A back on the card, to save, rate or edit it" hidden>Open A</button>
             <span id="listen-ab-note" class="listen-ab-note"></span>
           </div>
+          <div class="listen-rec" role="group" aria-label="Record a take">
+            <button type="button" id="listen-record" class="listen-record" aria-pressed="false">● Record</button>
+            <label><span class="visually-hidden">What to record</span>
+              <select id="listen-record-what" aria-label="What to record">
+                <option value="output" title="Record what Listen plays">Record: Listen</option>
+                <option value="input" title="Record your own input (for example the pedal's USB audio) with the drums">Record: input + drums</option>
+              </select>
+            </label>
+            <label><span class="visually-hidden">Input device</span>
+              <select id="listen-input-device" aria-label="Input to record, for example the pedal's USB audio" title="Input to record, for example the pedal's USB audio" hidden>
+                <option value="">Default input</option>
+              </select>
+            </label>
+            <ul id="listen-takes" class="listen-takes" aria-label="Takes" hidden></ul>
+          </div>
         </div>
         <p id="listen-status" class="listen-status" role="status" aria-live="polite"></p>
         <p id="recipe-credit" class="credit" hidden></p>

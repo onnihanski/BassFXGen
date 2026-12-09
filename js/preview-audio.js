@@ -631,6 +631,16 @@ export function createEngine(ctx, { worklet = false } = {}) {
       }
       return at;
     },
+    // Takes (#115): send the final mix ('output') or the drums alone ('drums')
+    // into a recorder node too.
+    tap(node, what = 'output') {
+      (what === 'drums' ? drumBus : limiter).connect(node);
+    },
+    untap(node) {
+      for (const from of [limiter, drumBus]) {
+        try { from.disconnect(node); } catch { /* wasn't connected */ }
+      }
+    },
     stopDrums() {
       for (const node of drumSources) {
         try { node.stop(); } catch { /* already stopped */ }

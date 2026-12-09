@@ -1425,6 +1425,16 @@ body.app::after {
 .listen-ab #listen-ab[aria-pressed="true"] { border-color: var(--accent); }
 .listen-ab .option { font-size: 0.9rem; color: var(--muted); }
 .listen-ab-note { font-size: 0.85rem; color: var(--muted); flex: 1 1 14em; }
+.listen-rec { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; flex-basis: 100%; }
+.listen-rec button { min-height: 38px; padding: 6px 12px; }
+.listen-rec select { min-height: 38px; padding: 6px 10px; max-width: 16em; }
+.listen-rec select[hidden] { display: none; }
+.listen-record[aria-pressed="true"] { border-color: #ef4444; color: #fecaca; }
+.listen-takes { flex-basis: 100%; list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.listen-takes[hidden] { display: none; }
+.listen-takes li { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; font-size: 0.9rem; }
+.listen-takes audio { height: 34px; max-width: 100%; }
+.listen-takes .take-name { color: var(--muted); font-variant-numeric: tabular-nums; min-width: 9em; }
 .listen-status { flex-basis: 100%; margin: 0; font-size: 0.82rem; color: var(--muted); line-height: 1.4; }
 .listen-status:empty { display: none; }
 @media (max-width: 640px) {

@@ -8,6 +8,7 @@ import { loopsFor, renderLoop, DEFAULT_BPM } from './preview-loops.js';
 import { clampBpm, tapTempo } from './practice-tempo.js';
 import { GROOVES, grooveForRhythm, renderDrums, renderCountIn } from './drum-synth.js';
 import { rms, matchGains, recipeLabel, soundKey, blindOrder } from './ab-compare.js';
+import { joinChunks, encodeWav, takeFileName, formatDuration, MAX_TAKE_SECONDS } from './take-recorder.js';
 import { createEngine, loadWorklet } from './preview-audio.js';
 import { calibrateChain } from './preview-calibrated.js';
 import { parseResults } from './calibration.js';
@@ -17,6 +18,7 @@ const VOLUME_KEY = 'bassfxgen.listenVolume';
 const TEMPO_KEY = 'bassfxgen.listenTempo'; // last tempo, for recipes without a practice tempo
 const DRUMS_KEY = 'bassfxgen.listenDrums'; // 'off', 'auto' or a groove id (#109)
 const COUNT_IN_KEY = 'bassfxgen.listenCountIn';
+const RECORD_KEY = 'bassfxgen.listenRecord'; // 'output' or 'input' (#115)
 const CAB_KEY = 'bassfxgen.listenCab'; // 'auto' or 'none'; a loaded IR file is not kept
 // Measurements from calibrate.html (the page keeps its results under this key) and
 // whether Listen should use them (set on that page).
@@ -56,6 +58,10 @@ export function initPreview({ getRecipe, getEffectsById, getPedal, getPractice =
     pick: $('listen-pick'),
     openA: $('listen-open-a'),
     abNote: $('listen-ab-note'),
+    record: $('listen-record'),
+    recordWhat: $('listen-record-what'),
+    inputDevice: $('listen-input-device'),
+    takes: $('listen-takes'),
   };
   if (!els.play) return { refresh() {} };
   if (!(window.AudioContext || window.webkitAudioContext)) {
@@ -326,6 +332,7 @@ export function initPreview({ getRecipe, getEffectsById, getPedal, getPractice =
   }
 
   function stop() {
+    if (recording) stopRecording();
     engine?.stopSource();
     engine?.stopDrums();
     stopStream();
@@ -557,6 +564,152 @@ export function initPreview({ getRecipe, getEffectsById, getPedal, getPractice =
     engine?.setVolume(Number(els.volume.value) / 100);
     save(VOLUME_KEY, els.volume.value);
   });
+
+  // --- Takes (#115) ---
+  // 'output': record what Listen plays. 'input': record your own input (for
+  // example the B2's USB audio) with the drums, hearing the pedal directly.
+  let recording = null;     // { node, chunks, what, started, stream, timer }
+  let recorderReady = null;
+  const takes = [];
+  els.recordWhat.value = load(RECORD_KEY, 'output') === 'input' ? 'input' : 'output';
+  const showDevices = () => { els.inputDevice.hidden = els.recordWhat.value !== 'input'; };
+  showDevices();
+  els.recordWhat.addEventListener('change', () => { save(RECORD_KEY, els.recordWhat.value); showDevices(); });
+
+  async function fillDevices() {
+    try {
+      const devices = (await navigator.mediaDevices.enumerateDevices()).filter((d) => d.kind === 'audioinput');
+      const keep = els.inputDevice.value;
+      els.inputDevice.replaceChildren(...devices.map((d, i) => new Option(d.label || `Input ${i + 1}`, d.deviceId)));
+      if ([...els.inputDevice.options].some((o) => o.value === keep)) els.inputDevice.value = keep;
+      else {
+        // The B2 shows up as an audio input when it's connected by USB.
+        const zoom = devices.find((d) => /zoom|b2 ?four|g2 ?four/i.test(d.label));
+        if (zoom) els.inputDevice.value = zoom.deviceId;
+      }
+    } catch { /* no device list: the default input is used */ }
+  }
+  els.inputDevice.addEventListener('focus', fillDevices);
+
+  function recorderNode() {
+    recorderReady ??= ctx.audioWorklet.addModule(new URL('./take-recorder-worklet.js', import.meta.url))
+      .then(() => true, () => false);
+    return recorderReady.then((ok) => (ok ? new AudioWorkletNode(ctx, 'take-recorder', {
+      numberOfInputs: 1, numberOfOutputs: 1, outputChannelCount: [2], channelCount: 2, channelCountMode: 'explicit',
+    }) : null));
+  }
+
+  async function startRecording() {
+    await ensureEngine();
+    await ctx.resume();
+    const node = await recorderNode();
+    if (!node) { say('This browser can’t record here (no AudioWorklet).'); return; }
+    // The recorder must run, but nothing should be heard from it.
+    const mute = ctx.createGain();
+    mute.gain.value = 0;
+    node.connect(mute).connect(ctx.destination);
+    const what = els.recordWhat.value;
+    const take = { node, mute, chunks: [], what, stream: null, source: null, label: recipeLabel(heardRecipe()), bpm: bpm() };
+    node.port.onmessage = (event) => {
+      if (event.data.chunk) take.chunks.push(event.data.chunk);
+      if (event.data.done) finishTake(take);
+    };
+    if (what === 'input') {
+      try {
+        take.stream = await navigator.mediaDevices.getUserMedia({ audio: {
+          deviceId: els.inputDevice.value ? { exact: els.inputDevice.value } : undefined,
+          echoCancellation: false, noiseSuppression: false, autoGainControl: false,
+        } });
+      } catch (err) {
+        say(err?.name === 'NotAllowedError' ? 'The input was not allowed. Allow the microphone or audio interface for this page and try again.' : `The input didn't start: ${err?.message ?? err}`);
+        node.disconnect();
+        return;
+      }
+      fillDevices();
+      if (playing) stop();
+      take.source = ctx.createMediaStreamSource(take.stream);
+      take.source.connect(node);
+      engine.tap(node, 'drums');
+      // Drums (auto if they're off) and the count-in, without the loop.
+      const drums = drumLoop() ?? cached(`${autoGroove}@${ctx.sampleRate}@${bpm()}`, () => renderDrums(autoGroove, ctx.sampleRate, bpm()));
+      engine.playDrums(drums, { countIn: countInBuffer(), when: ctx.currentTime + 0.05 });
+      say('Recording your input with the drums. Listen through the pedal’s headphones or amp; the browser only plays the drums.');
+    } else {
+      if (!playing) await start();
+      if (!playing) { node.disconnect(); return; }
+      engine.tap(node, 'output');
+      say('Recording what Listen plays.');
+    }
+    node.port.postMessage('start');
+    take.started = ctx.currentTime;
+    take.timer = setTimeout(() => { if (recording === take) stopRecording(); }, MAX_TAKE_SECONDS * 1000);
+    recording = take;
+    els.record.textContent = '■ Stop recording';
+    els.record.setAttribute('aria-pressed', 'true');
+  }
+
+  function stopRecording() {
+    const take = recording;
+    if (!take) return;
+    recording = null;
+    clearTimeout(take.timer);
+    take.node.port.postMessage('stop');
+    if (take.what === 'input') {
+      engine.stopDrums();
+      take.stream?.getTracks().forEach((t) => t.stop());
+      take.source?.disconnect();
+    }
+    els.record.textContent = '● Record';
+    els.record.setAttribute('aria-pressed', 'false');
+  }
+
+  function finishTake(take) {
+    engine.untap(take.node);
+    take.node.disconnect();
+    take.mute.disconnect();
+    const channels = joinChunks(take.chunks, 2);
+    if (!channels[0].length) { say('Nothing was recorded.'); return; }
+    const blob = new Blob([encodeWav(channels, ctx.sampleRate)], { type: 'audio/wav' });
+    takes.unshift({
+      url: URL.createObjectURL(blob),
+      name: takeFileName(new Date(), { label: take.label, bpm: take.bpm }),
+      seconds: channels[0].length / ctx.sampleRate,
+      what: take.what,
+    });
+    renderTakes();
+    say(`Take saved below (${formatDuration(channels[0].length / ctx.sampleRate)}). It's kept until you leave the page: download it to keep it.`);
+  }
+
+  function renderTakes() {
+    els.takes.replaceChildren(...takes.map((take, i) => {
+      const li = document.createElement('li');
+      const audio = document.createElement('audio');
+      audio.controls = true;
+      audio.preload = 'metadata';
+      audio.src = take.url;
+      const name = document.createElement('span');
+      name.className = 'take-name';
+      name.textContent = `${take.what === 'input' ? 'Input + drums' : 'Listen'} · ${formatDuration(take.seconds)}`;
+      name.title = take.name;
+      const link = document.createElement('a');
+      link.href = take.url;
+      link.download = take.name;
+      link.textContent = 'Download WAV';
+      const remove = document.createElement('button');
+      remove.type = 'button';
+      remove.textContent = 'Delete';
+      remove.addEventListener('click', () => {
+        URL.revokeObjectURL(take.url);
+        takes.splice(i, 1);
+        renderTakes();
+      });
+      li.append(name, audio, link, remove);
+      return li;
+    }));
+    els.takes.hidden = takes.length === 0;
+  }
+
+  els.record.addEventListener('click', () => (recording ? stopRecording() : startRecording()));
 
   fillSources();
   return { refresh, stop };
