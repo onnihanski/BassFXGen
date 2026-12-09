@@ -904,14 +904,46 @@ body.app {
 .side { grid-area: side; }
 .col-centre { grid-area: centre; }
 
-/* Tabs (#89, js/tabs.js): Create, Discover, Saved, Pedal. */
-.tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; }
-.app .tabs button[role="tab"] {
-  min-height: 40px; padding: 0 6px; border-radius: 10px;
-  background: transparent; color: var(--muted); font-weight: 600; font-size: 0.9rem;
+/* Sections menu (#89, #124, js/tabs.js): Create, Discover, Saved and the Pedal side bar. */
+.section-menu { position: relative; }
+.app .section-menu-button {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px 0 10px;
+  font-weight: 600;
 }
-.app .tabs button[role="tab"][aria-selected="true"] { background: rgba(255, 255, 255, 0.22); color: var(--text); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3); }
-.app .tabs button[role="tab"]:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.section-menu-pop {
+  position: absolute; z-index: 50; top: calc(100% + 8px); left: 0;
+  display: flex; flex-direction: column; gap: 2px; width: max-content; max-width: calc(100vw - 32px); min-width: 260px;
+  padding: 6px; border-radius: 16px;
+  background: #161c3c; box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+.section-menu-pop[hidden] { display: none; }
+.app .section-menu-pop button {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 2px; min-height: 48px; padding: 8px 12px 8px 32px;
+  position: relative; border-radius: 10px; background: transparent; text-align: left; font-weight: 600;
+}
+.app .section-menu-pop button:is(:hover, :focus-visible) { background: rgba(255, 255, 255, 0.14); }
+.app .section-menu-pop button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.section-menu-pop button[aria-checked="true"]::before { content: "✓"; position: absolute; left: 12px; top: 8px; color: var(--accent); }
+.menu-note { color: var(--muted); font-size: 0.78rem; font-weight: 400; }
+.menu-sep { height: 1px; margin: 4px 8px; background: var(--edge); }
+.app .pedal-bar-button { min-height: 38px; padding: 0 14px; border-radius: 999px; font-weight: 600; font-size: 0.9rem; }
+.app .pedal-bar-button[aria-expanded="true"] { background: rgba(255, 255, 255, 0.24); }
+
+/* Pedal (MIDI) side bar (#124). Fixed, so no glass (backdrop filter) on its parents. */
+.pedal-bar {
+  position: fixed; z-index: 60; top: 12px; right: 12px; bottom: 12px; width: min(400px, calc(100vw - 24px));
+  overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin;
+  padding: 18px; border-radius: 22px;
+  background: #10162f; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+.pedal-bar[hidden] { display: none; }
+.app .pedal-bar.col > [data-piece]:not(.recipe):not(.library) { padding: 0; background: none; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+.pedal-bar #pedal-title { display: flex; align-items: center; gap: 8px; min-height: 40px; margin: 0 0 6px; padding-right: 48px; }
+.app .pedal-bar-close { position: absolute; z-index: 1; top: 18px; right: 18px; width: 40px; min-height: 40px; padding: 0; border-radius: 50%; }
+/* Wide screens: the side bar sits beside the recipe instead of over it. */
+@media (min-width: 1100px) {
+  body.app.pedal-open { padding-right: 436px; }
+}
 .panel { gap: 18px; }
 .create-summary { display: none; }
 .community-card { display: flex; flex-direction: column; gap: 10px; font-size: 0.9rem; }
@@ -1380,28 +1412,30 @@ body.app::after {
 /* Tablets and small laptops: a narrower panel keeps two columns. */
 @media (max-width: 1099px) and (min-width: 760px) {
   body.app { grid-template-columns: 300px minmax(0, 1fr); padding: 16px 16px 40px; gap: 16px; }
-  .app .tabs button[role="tab"] { padding: 0 2px; font-size: 0.84rem; }
 }
 @media (max-width: 759px) {
   body.app { grid-template-columns: minmax(0, 1fr); padding: 12px 12px 40px; gap: 16px; }
-  .app .topbar { position: static; }
+  .app .topbar { top: 8px; }
 }
 /* Desktop: the side panel stays in view while the recipe scrolls. */
 @media (min-width: 760px) {
   .app .side { position: sticky; top: 96px; max-height: calc(100vh - 110px); overflow-y: auto; padding: 2px; margin: -2px; scrollbar-width: thin; }
 }
-/* Phones (#89): tabs as a bottom bar, the recipe only on Create, the Create
-   controls fold into one line (js/main.js foldCreate) and Create recipe sticks
-   above the bar. Matches narrowScreen in js/main.js. */
+/* Phones (#89, #124): the recipe only on Create, the Create controls fold
+   into one line (js/main.js foldCreate) and Create recipe sticks to the
+   bottom. The menu stays in reach in the sticky top bar. Matches narrowScreen
+   in js/main.js. */
 @media (max-width: 640px) {
-  body.app { padding-bottom: calc(150px + env(safe-area-inset-bottom)); }
+  body.app { padding-bottom: calc(90px + env(safe-area-inset-bottom)); }
   body.app:not([data-tab="create"]) .col-centre { display: none; }
-  .app .side > .tabs {
-    position: fixed; z-index: 40; left: 8px; right: 8px; bottom: calc(8px + env(safe-area-inset-bottom));
-    padding: 6px; border-radius: 18px;
-    background: rgba(20, 26, 56, 0.92);
-  }
-  .app .tabs button[role="tab"] { min-height: 48px; }
+  .app .topbar { position: sticky; top: 8px; gap: 8px 10px; }
+  /* One compact row: the app name is in the window title, the select names the pedal. */
+  .app .topbar { padding: 8px 10px; }
+  .app .topbar .brand { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .app .topbar .pedal-select { order: 1; font-size: 0; gap: 0; flex: 1 1 100%; min-width: 0; }
+  .app .topbar .section-menu { margin-right: auto; }
+  .app .topbar .pedal-select select { width: 100%; min-height: 40px; }
+  .pedal-bar { top: 8px; right: 8px; bottom: 8px; width: calc(100vw - 16px); }
   .create-summary {
     display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%;
     min-height: 52px; padding: 10px 18px; border-radius: 18px; text-align: left;
@@ -1414,9 +1448,9 @@ body.app::after {
   /* No glass behind Create recipe: a backdrop filter would pin the fixed button to the card. */
   .app .panel .col.create-body > [data-piece="create"]:not(.recipe) { padding: 0; background: none; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
   .app #panel-create #roll {
-    position: fixed; z-index: 39; left: 12px; right: 12px; bottom: calc(80px + env(safe-area-inset-bottom));
+    position: fixed; z-index: 39; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom));
   }
-  .share-pop { position: fixed; z-index: 45; left: 12px; right: 12px; top: auto; bottom: calc(144px + env(safe-area-inset-bottom)); width: auto; max-height: calc(100vh - 170px); overflow-y: auto; }
+  .share-pop { position: fixed; z-index: 45; left: 12px; right: 12px; top: auto; bottom: calc(76px + env(safe-area-inset-bottom)); width: auto; max-height: calc(100vh - 170px); overflow-y: auto; }
 }
 @media (hover: none), (max-width: 640px) {
   .app .slots { transform: none; }
@@ -1524,3 +1558,25 @@ body.app::after {
 .why-intro { margin: 8px 0 6px; }
 .why-list { margin: 0; padding-left: 20px; display: grid; gap: 4px; max-width: 75ch; }
 .why-caveat { margin: 10px 0 2px; color: var(--muted); font-size: 0.85rem; }
+
+/* Gig setlists in the Saved tab (#126) */
+.gig-setlists { margin-top: 24px; }
+.gig-setlists h2 { margin-bottom: 8px; }
+.gig-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+.gig { background: var(--field); border: 1px solid #3a3f3b; border-radius: 10px; padding: 10px 14px; }
+.gig summary { cursor: pointer; min-height: 32px; display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; }
+.gig[open] summary { margin-bottom: 10px; }
+.gig-rename { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; color: var(--muted); margin-bottom: 10px; }
+.gig-rename input { flex: 1 1 12em; min-width: 0; }
+.gig-items { list-style: none; margin: 0 0 10px; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+.gig-item { border-top: 1px solid #3a3f3b; padding-top: 8px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; }
+.gig-item-head { display: flex; align-items: center; gap: 8px; }
+.gig-num { font-weight: 700; min-width: 1.6em; text-align: right; font-variant-numeric: tabular-nums; }
+.gig-item-head input { flex: 1 1 auto; min-width: 0; font-weight: 600; }
+.gig-item .fav-meta { margin: 0; }
+.gig-note { width: 100%; resize: vertical; font: inherit; font-size: 0.9rem; }
+.gig-add { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 10px; }
+.gig-add label { color: var(--muted); display: flex; flex-wrap: wrap; align-items: center; gap: 6px; flex: 1 1 14em; min-width: 0; }
+.gig-add select { flex: 1 1 10em; min-width: 0; }
+.app .gig { background: rgba(255, 255, 255, 0.07); border: 0; border-radius: 14px; }
+.app .gig-item { border-top-color: rgba(255, 255, 255, 0.12); }

@@ -31,6 +31,7 @@ import { initSoundsLike } from './sounds-like-ui.js';
 import { initMatch } from './match-ui.js';
 import { saveRecipeImage } from './image-export.js';
 import { initTabs } from './tabs.js';
+import { initSetlists } from './setlist-ui.js';
 import { songsFor, withSongs, suggestSongs, entryLabel, entryQuery, MATCH_LABELS, MATCH_HINTS } from './song-tones.js';
 import { initPreview } from './preview-ui.js';
 import { initLearn } from './learn-ui.js';
@@ -131,6 +132,7 @@ const els = {
   setlistMeta: document.getElementById('setlist-meta'),
   setlistList: document.getElementById('setlist-list'),
   setlistSave: document.getElementById('setlist-save'),
+  setlistSaveGig: document.getElementById('setlist-save-gig'),
   setlistClose: document.getElementById('setlist-close'),
   library: document.getElementById('library'),
   libraryCount: document.getElementById('library-count'),
@@ -162,6 +164,7 @@ let pedalUi = null;          // "Pedal (MIDI)" section, see pedal-ui.js
 let matchUi = null;          // "Match from audio" section, see match-ui.js
 let dailyUi = null;          // "Patch of the day" section, see daily-ui.js
 let soundsLikeUi = null;     // "Sounds like" section, see sounds-like-ui.js
+let setlistUi = null;        // gig setlists in the Saved tab, see setlist-ui.js (#126)
 let editingChain = false;    // "Edit chain" is on: swap, add, remove and move pedals
 let libraryCategory = '';    // category chip picked in the pedal library ('' = all)
 let draggedEffect = null;    // library pedal being dragged onto the chain
@@ -173,7 +176,7 @@ let pressedOn = null;        // where the last press on a board pedal started
 let writtenHash = '';        // the share link this page last put in the address
 let linkTimer = null;        // a pending address update (knob turns come in bursts)
 let openSetlist = null;      // a setlist opened from a link: { name, author, patches }
-let tabs = null;             // the side panel's tabs (js/tabs.js)
+let tabs = null;             // sections menu and Pedal side bar (js/tabs.js)
 let previewUi = null;        // "Listen" bar on the recipe card, see preview-ui.js
 let learnUi = null;          // '?' help for effects and knobs, see learn-ui.js
 let learnData = null;        // data/learn.json, also used by "Why this recipe works"
@@ -1004,13 +1007,15 @@ function renderNotes(recipe) {
   els.recipeNotes.hidden = !notes;
 }
 
-// --- Tabs (#89) and the phone layout ---
+// --- Sections menu and Pedal side bar (#89, #124) and the phone layout ---
 
-// After a recipe is opened from any tab: phones show it (Create tab, controls
-// folded) and scroll to it; wider screens always show the card.
+// After a recipe is opened from any section or the Pedal side bar: phones show
+// it (Create, controls folded, side bar closed, since it covers the screen) and
+// scroll to it; wider screens always show the card.
 function showRecipeView({ scroll = true } = {}) {
   if (narrowScreen.matches) {
     tabs?.show('create');
+    tabs?.closePedal();
     foldCreate(true);
   }
   if (scroll) els.slots.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -1775,6 +1780,7 @@ function renderFavourites() {
   els.favEmpty.hidden = favourites.length > 0;
   els.exportFav.disabled = favourites.length === 0;
   els.shareSetlist.disabled = favourites.length === 0;
+  setlistUi?.favouritesChanged();
 }
 
 // "1 favourite", "2 favourites".
@@ -1817,6 +1823,33 @@ async function importFromFile() {
   if (duplicates) parts.push(`${duplicates} already in the list.`);
   if (result.skipped) parts.push(`${result.skipped} skipped as invalid or made for another pedal.`);
   commitFavourites(list, parts.join(' '));
+}
+
+// A song from a saved setlist (#126) on the recipe card.
+function openSetlistSong(recipe, name, title = name) {
+  currentRecipe = recipe;
+  currentRecipe.favouriteName = name;
+  render(currentRecipe);
+  els.seedInput.value = currentRecipe.seed === null ? '' : String(currentRecipe.seed);
+  els.status.textContent = `"${title}" opened from the setlist.`;
+  pedalUi?.recipeChanged();
+  showRecipeView();
+}
+
+// A saved setlist (#126) as a set1 link: list is favourite-shaped items.
+async function shareSetlistLink(list, name, statusEl) {
+  let hash;
+  try {
+    hash = `#${await encodeSetlist(list, effectsById, pedal, { name, author: nickname() })}`;
+  } catch {
+    statusEl.textContent = 'This browser cannot pack a setlist (it needs CompressionStream).';
+    return;
+  }
+  const count = countPatches(Math.min(list.length, MAX_SETLIST));
+  await shareOrCopy(pageUrl(hash), {
+    title: name ? `${name}: ${pedal.name} setlist` : `${pedal.name} setlist`,
+    text: `${count} for the ${pedal.name}`,
+  }, `Setlist link copied: ${count}.`, statusEl);
 }
 
 function openFavourite(fav) {
@@ -1864,6 +1897,9 @@ function initFavourites() {
   els.importFile.addEventListener('change', importFromFile);
   els.shareSetlist.addEventListener('click', shareFavourites);
   els.setlistSave.addEventListener('click', saveSetlist);
+  els.setlistSaveGig.addEventListener('click', () => {
+    if (openSetlist) setlistUi?.saveShared(openSetlist);
+  });
   els.setlistClose.addEventListener('click', () => {
     openSetlist = null;
     renderSetlist();
@@ -1920,6 +1956,7 @@ async function usePedal(p) {
   soundsLikeUi?.pedalChanged();
   currentRecipe = null; // a recipe for the other pedal doesn't carry over
   loadPedalFavourites();
+  setlistUi?.pedalChanged();
   loadPedalRatings();
   openSetlist = null; // a setlist belongs to its pedal
   renderSetlist();
@@ -1948,6 +1985,10 @@ async function init() {
     // keep the empty looks
   }
   initFavourites();
+  setlistUi = initSetlists({
+    getPedal: () => pedal, getEffectsById: () => effectsById, getFavourites: () => favourites,
+    openRecipe: openSetlistSong, share: shareSetlistLink,
+  });
   // Describe mode is optional: without its vocabulary the other modes still work.
   try {
     toneWords = await loadJson('data/tone-words.json');
