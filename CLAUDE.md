@@ -78,6 +78,7 @@ js/librarian-ui.js  librarian.html-sivu (#98–#100): varmuuskopiotiedosto tai l
 js/practice-tempo.js harjoitusvihje: tyylin tempo ja pedaalin rytmikuvio (68 kuviota manuaalista) siemenestä (#102) (puhdas, testattava)
 js/setlist.js       keikan setlistat (#126): kappaleet järjestyksessä, kappaleen nimi ja muistiinpano, oma resepti-kopio, localStorage <pedaali>.setlists (puhdas, testattava)
 js/setlist-ui.js    "Setlists"-osio Saved-välilehdellä (#126)
+js/cue-sheet.js     setlistan "cue sheet" (#127): teksti kaikkine nuppeineen ja tumma PNG lavalle (puhdas, testattava)
 js/tabs.js          sivupaneelin välilehdet Create, Discover, Saved, Pedal (#89); välilehti localStorageen, ei osoitteeseen (puhdas logiikka testattava)
 data/effects.json   pedaalin efektit ja parametrit
 data/styles.json    tyylipohjat (genre, soittotyyli, sointi)
