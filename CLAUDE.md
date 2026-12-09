@@ -61,7 +61,7 @@ js/preview-tonestack.js "Listen": putkivahvistimien passiivinen sävypiiri (Yeh 
 js/preview-cabinet.js "Listen": kaiutinkaapit laskettuina impulssivasteina (ei tallenteita eikä lisenssejä); käyrät ja vahvistin→kaappi arvauksia (puhdas, testattava)
 js/drum-synth.js    "Listen": selaimessa tehdyt rummut (oskillaattorit + kohina, ei näytteitä), groovet askelruudukkoina, pedaalin rytmikuvio → groove, count-in (#109) (puhdas, testattava)
 js/ab-compare.js    "Listen": A/B-vertailu, äänenvoimakkuuden tasaus (offline-renderöinti), sokkotila (#113) (puhdas, testattava)
-js/take-recorder.js "Listen": otot (Listenin ääni tai oma sisääntulo + rummut), WAV-koodaus sivulla, tiedostonimet (#115) (puhdas, testattava); js/take-recorder-worklet.js tallentaa
+js/take-recorder.js "Listen": otot (Listenin ääni tai oma sisääntulo + rummut), WAV-koodaus sivulla, tiedostonimet , viiveen korjaus (loopback-mittaus tai kalibrointisivun latenssi, #117) (#115) (puhdas, testattava); js/take-recorder-worklet.js tallentaa
 js/preview-ui.js    "Listen"-palkki reseptikortissa; nupit päivittävät äänen soiton aikana
 js/calibration.js   kalibrointi: mittaussuunnitelma (mikä testi millekin nupille), tulostiedosto (bassfxgen.calibration), lookupMeasurement (puhdas, testattava)
 js/calibration-dsp.js kalibroinnin testisignaalit ja mittaukset (sweep, taso, särö, kaiku/RT60, modulaatio, kompressio, pitch) (puhdas, testattava)

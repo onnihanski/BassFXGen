@@ -8,7 +8,8 @@ import { loopsFor, renderLoop, DEFAULT_BPM } from './preview-loops.js';
 import { clampBpm, tapTempo } from './practice-tempo.js';
 import { GROOVES, grooveForRhythm, renderDrums, renderCountIn } from './drum-synth.js';
 import { rms, matchGains, recipeLabel, soundKey, blindOrder } from './ab-compare.js';
-import { joinChunks, encodeWav, takeFileName, formatDuration, MAX_TAKE_SECONDS } from './take-recorder.js';
+import { joinChunks, encodeWav, takeFileName, formatDuration, MAX_TAKE_SECONDS, alignAndMix, roundTrip, chooseOffset } from './take-recorder.js';
+import { findLag, syncSignal } from './calibration-dsp.js';
 import { createEngine, loadWorklet } from './preview-audio.js';
 import { calibrateChain } from './preview-calibrated.js';
 import { parseResults } from './calibration.js';
@@ -19,6 +20,7 @@ const TEMPO_KEY = 'bassfxgen.listenTempo'; // last tempo, for recipes without a 
 const DRUMS_KEY = 'bassfxgen.listenDrums'; // 'off', 'auto' or a groove id (#109)
 const COUNT_IN_KEY = 'bassfxgen.listenCountIn';
 const RECORD_KEY = 'bassfxgen.listenRecord'; // 'output' or 'input' (#115)
+const OFFSET_KEY = 'bassfxgen.takeOffsetMs'; // latency offset typed or measured here (#117)
 const CAB_KEY = 'bassfxgen.listenCab'; // 'auto' or 'none'; a loaded IR file is not kept
 // Measurements from calibrate.html (the page keeps its results under this key) and
 // whether Listen should use them (set on that page).
@@ -62,6 +64,9 @@ export function initPreview({ getRecipe, getEffectsById, getPedal, getPractice =
     recordWhat: $('listen-record-what'),
     inputDevice: $('listen-input-device'),
     takes: $('listen-takes'),
+    offset: $('listen-offset'),
+    measure: $('listen-measure'),
+    offsetNote: $('listen-offset-note'),
   };
   if (!els.play) return { refresh() {} };
   if (!(window.AudioContext || window.webkitAudioContext)) {
@@ -572,7 +577,14 @@ export function initPreview({ getRecipe, getEffectsById, getPedal, getPractice =
   let recorderReady = null;
   const takes = [];
   els.recordWhat.value = load(RECORD_KEY, 'output') === 'input' ? 'input' : 'output';
-  const showDevices = () => { els.inputDevice.hidden = els.recordWhat.value !== 'input'; };
+  const showDevices = () => {
+    const input = els.recordWhat.value !== 'input';
+    els.inputDevice.hidden = input;
+    els.offset.closest('label').hidden = input;
+    els.measure.hidden = input;
+    els.offsetNote.hidden = input;
+    showOffset();
+  };
   showDevices();
   els.recordWhat.addEventListener('change', () => { save(RECORD_KEY, els.recordWhat.value); showDevices(); });
 
@@ -627,9 +639,17 @@ export function initPreview({ getRecipe, getEffectsById, getPedal, getPractice =
       }
       fillDevices();
       if (playing) stop();
+      // Input on channel 0 and drums on channel 1, side by side, so the input
+      // can be moved by the latency offset afterwards (#117).
       take.source = ctx.createMediaStreamSource(take.stream);
-      take.source.connect(node);
-      engine.tap(node, 'drums');
+      take.merger = ctx.createChannelMerger(2);
+      take.inputMono = monoGain();
+      take.drumsMono = monoGain();
+      take.source.connect(take.inputMono).connect(take.merger, 0, 0);
+      take.drumsMono.connect(take.merger, 0, 1);
+      take.merger.connect(node);
+      engine.tap(take.drumsMono, 'drums');
+      take.offset = currentOffset(take.stream);
       // Drums (auto if they're off) and the count-in, without the loop.
       const drums = drumLoop() ?? cached(`${autoGroove}@${ctx.sampleRate}@${bpm()}`, () => renderDrums(autoGroove, ctx.sampleRate, bpm()));
       engine.playDrums(drums, { countIn: countInBuffer(), when: ctx.currentTime + 0.05 });
@@ -663,11 +683,22 @@ export function initPreview({ getRecipe, getEffectsById, getPedal, getPractice =
     els.record.setAttribute('aria-pressed', 'false');
   }
 
+  function monoGain() {
+    const g = ctx.createGain();
+    g.channelCount = 1;
+    g.channelCountMode = 'explicit';
+    return g;
+  }
+
   function finishTake(take) {
     engine.untap(take.node);
-    take.node.disconnect();
-    take.mute.disconnect();
-    const channels = joinChunks(take.chunks, 2);
+    if (take.drumsMono) engine.untap(take.drumsMono);
+    for (const n of [take.node, take.mute, take.merger, take.inputMono, take.drumsMono]) n?.disconnect();
+    let channels = joinChunks(take.chunks, 2);
+    if (take.what === 'input') {
+      // drumBus runs at 0.55 into the mix; keep that balance in the take.
+      channels = alignAndMix(channels[0], channels[1], (take.offset.ms / 1000) * ctx.sampleRate, { drumGain: 0.55 });
+    }
     if (!channels[0].length) { say('Nothing was recorded.'); return; }
     const blob = new Blob([encodeWav(channels, ctx.sampleRate)], { type: 'audio/wav' });
     takes.unshift({
@@ -708,6 +739,102 @@ export function initPreview({ getRecipe, getEffectsById, getPedal, getPractice =
     }));
     els.takes.hidden = takes.length === 0;
   }
+
+  // --- Latency offset for input takes (#117) ---
+  function calibrationLatencyMs() {
+    try {
+      const ms = JSON.parse(load(CALIBRATION_KEY, 'null'))?.setup?.latencyMs;
+      return Number.isFinite(ms) ? ms : null;
+    } catch {
+      return null;
+    }
+  }
+  // The browser's own guess: output latency plus the input track's latency.
+  function estimateMs(stream) {
+    if (!ctx) return null;
+    const out = (ctx.outputLatency || 0) + (ctx.baseLatency || 0);
+    const inLatency = stream?.getAudioTracks()[0]?.getSettings?.().latency || 0;
+    const ms = (out + inLatency) * 1000;
+    return ms > 0 ? ms : null;
+  }
+  function currentOffset(stream = null) {
+    const typed = els.offset.value === '' ? null : Number(els.offset.value);
+    return chooseOffset({ manualMs: typed, calibrationMs: calibrationLatencyMs(), estimateMs: estimateMs(stream) });
+  }
+  function showOffset() {
+    const { ms, from } = currentOffset();
+    els.offset.placeholder = from === 'none' ? 'auto' : String(Math.round(ms));
+    els.offsetNote.textContent = from === 'set here' ? ''
+      : from === 'none' ? 'No offset yet: measure it, or type one in ms.'
+        : `Auto: ${ms.toFixed(1)} ms from the ${from}.`;
+  }
+  els.offset.value = load(OFFSET_KEY, '');
+  els.offset.addEventListener('input', () => { save(OFFSET_KEY, els.offset.value); showOffset(); });
+  showOffset();
+
+  // Loopback: a noise burst out of the computer, into the pedal's INPUT by a
+  // cable, back through the selected input. Same idea as the calibration page.
+  els.measure.addEventListener('click', async () => {
+    if (recording) return;
+    await ensureEngine();
+    await ctx.resume();
+    const node = await recorderNode();
+    if (!node) { say('This browser can’t measure here (no AudioWorklet).'); return; }
+    let stream;
+    try {
+      stream = await navigator.mediaDevices.getUserMedia({ audio: {
+        deviceId: els.inputDevice.value ? { exact: els.inputDevice.value } : undefined,
+        echoCancellation: false, noiseSuppression: false, autoGainControl: false,
+      } });
+    } catch (err) {
+      say(`The input didn't start: ${err?.message ?? err}`);
+      return;
+    }
+    fillDevices();
+    if (playing) stop();
+    els.measure.disabled = true;
+    say('Measuring: a short noise burst plays now…');
+    const sync = syncSignal(ctx.sampleRate, -12);
+    const buffer = ctx.createBuffer(1, sync.length, ctx.sampleRate);
+    buffer.copyToChannel(sync, 0);
+    const src = ctx.createBufferSource();
+    src.buffer = buffer;
+    const input = ctx.createMediaStreamSource(stream);
+    const merger = ctx.createChannelMerger(2);
+    const inMono = monoGain();
+    const refMono = monoGain();
+    const mute = ctx.createGain();
+    mute.gain.value = 0;
+    input.connect(inMono).connect(merger, 0, 0);
+    src.connect(refMono).connect(merger, 0, 1);
+    src.connect(ctx.destination);
+    merger.connect(node).connect(mute).connect(ctx.destination);
+    const chunks = [];
+    const done = new Promise((resolve) => {
+      node.port.onmessage = (event) => {
+        if (event.data.chunk) chunks.push(event.data.chunk);
+        if (event.data.done) resolve();
+      };
+    });
+    node.port.postMessage('start');
+    src.start(ctx.currentTime + 0.1);
+    await new Promise((r) => setTimeout(r, (sync.length / ctx.sampleRate + 0.9) * 1000));
+    node.port.postMessage('stop');
+    await done;
+    stream.getTracks().forEach((t) => t.stop());
+    for (const n of [src, input, merger, inMono, refMono, node, mute]) n.disconnect();
+    els.measure.disabled = false;
+    const [inCh, refCh] = joinChunks(chunks, 2);
+    const rt = roundTrip(inCh, refCh, sync, ctx.sampleRate, findLag);
+    if (rt.confidence < 6 || rt.match < 0.3 || rt.samples < 0) {
+      say('Couldn’t find the burst in the input. Connect the computer’s output to the pedal’s INPUT with a cable, turn the volume up a little and try again.');
+      return;
+    }
+    els.offset.value = String(Math.round(rt.ms));
+    save(OFFSET_KEY, els.offset.value);
+    showOffset();
+    say(`Round trip: ${rt.ms.toFixed(1)} ms. Input takes are moved earlier by that much.`);
+  });
 
   els.record.addEventListener('click', () => (recording ? stopRecording() : startRecording()));
 
