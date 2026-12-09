@@ -51,3 +51,19 @@ export function practiceLine(hint) {
   if (!hint) return '';
   return [`tempo ${hint.bpm} BPM`, hint.rhythm ? `rhythm ${hint.rhythm}` : ''].filter(Boolean).join(' · ');
 }
+
+export function clampBpm(bpm) {
+  return Math.min(MAX_BPM, Math.max(MIN_BPM, Math.round(bpm)));
+}
+
+// Tap tempo: BPM from tap times in ms (oldest first), or null before the second
+// tap. Uses the last few taps and forgets taps before a long pause, so a new
+// tempo can be tapped straight away.
+export function tapTempo(times, { keep = 4, pauseMs = 2000 } = {}) {
+  let first = times.length - 1;
+  while (first > 0 && times[first] - times[first - 1] <= pauseMs && times.length - first <= keep) first--;
+  const recent = times.slice(first);
+  if (recent.length < 2) return null;
+  const avg = (recent.at(-1) - recent[0]) / (recent.length - 1);
+  return avg > 0 ? clampBpm(60000 / avg) : null;
+}

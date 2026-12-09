@@ -288,6 +288,10 @@
           <label class="listen-source"><span class="visually-hidden">Play through it</span>
             <select id="listen-source" aria-label="What to play through the recipe"></select>
           </label>
+          <label class="listen-tempo" title="Tempo of the built-in loops. Style recipes start at their practice tempo.">BPM
+            <input id="listen-tempo" type="number" min="40" max="250" step="1" value="100" inputmode="numeric" aria-label="Loop tempo in beats per minute">
+          </label>
+          <button type="button" id="listen-tap" class="listen-tap" title="Tap four times at the tempo you want">Tap</button>
           <label class="listen-cab"><span class="visually-hidden">Speaker cabinet</span>
             <select id="listen-cab" aria-label="Speaker cabinet for the amps" title="Speaker cabinet for the amps in the recipe">
               <option value="auto">Cab: built-in</option>

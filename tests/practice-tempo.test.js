@@ -1,7 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { practiceHint, practiceLine, RHYTHM_PATTERNS, MIN_BPM, MAX_BPM } from '../js/practice-tempo.js';
+import { practiceHint, practiceLine, tapTempo, RHYTHM_PATTERNS, MIN_BPM, MAX_BPM } from '../js/practice-tempo.js';
+import { renderLoop, loopSeconds } from '../js/preview-loops.js';
 import { generateFromStyle } from '../js/generator.js';
 import { PEDALS } from '../js/pedals.js';
 
@@ -71,4 +72,39 @@ test('practiceLine', () => {
   assert.equal(practiceLine({ bpm: 104, rhythm: 'FUNK1' }), 'tempo 104 BPM · rhythm FUNK1');
   assert.equal(practiceLine({ bpm: 70, rhythm: null }), 'tempo 70 BPM');
   assert.equal(practiceLine(null), '');
+});
+
+test('tap tempo: steady taps give their tempo, a pause starts over', () => {
+  assert.equal(tapTempo([0]), null);
+  assert.equal(tapTempo([0, 500]), 120);
+  assert.equal(tapTempo([0, 600, 1200, 1800]), 100);
+  // Only the last 4 intervals count: an early slow tap is forgotten.
+  assert.equal(tapTempo([0, 1000, 1500, 2000, 2500, 3000]), 120);
+  // After a long pause the old taps don't count.
+  assert.equal(tapTempo([0, 500, 1000, 5000]), null);
+  assert.equal(tapTempo([0, 500, 1000, 5000, 5750]), 80);
+  // Clamped to the pedal's 40-250 BPM.
+  assert.equal(tapTempo([0, 100]), 250);
+  assert.equal(tapTempo([0, 1900]), 40);
+});
+
+test('loops at another tempo: length follows the tempo, notes start on the beat', () => {
+  const sr = 8000;
+  for (const bpm of [60, 100, 160]) {
+    const x = renderLoop('bass-pick', sr, bpm);
+    assert.equal(x.length, Math.round(loopSeconds(bpm) * sr));
+    let peak = 0;
+    for (const v of x) peak = Math.max(peak, Math.abs(v));
+    assert.ok(Math.abs(peak - 0.5) < 1e-6);
+  }
+  // The fingers loop rests from 3/4 of beat 1 and plays again on beat 2, at any tempo.
+  const rms = (x, from, n) => Math.sqrt(x.subarray(from, from + n).reduce((s, v) => s + v * v, 0) / n);
+  for (const bpm of [70, 100, 150]) {
+    const x = renderLoop('bass-fingers', sr, bpm);
+    const beat = (60 / bpm) * sr;
+    const n = Math.round(0.1 * beat);
+    assert.ok(rms(x, Math.round(0.85 * beat), n) < 0.001, `rest at ${bpm}`);
+    assert.ok(rms(x, Math.round(1.02 * beat), n) > 0.02, `note at ${bpm}`);
+  }
+  assert.deepEqual(renderLoop('bass-fingers', sr), renderLoop('bass-fingers', sr, 100));
 });

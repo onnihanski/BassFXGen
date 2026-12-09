@@ -1708,7 +1708,10 @@ async function init() {
   }
   els.pedalSelect.addEventListener('change', onPedalChange);
   pedalUi = initPedal(() => currentRecipe, () => effectsById, () => pedal, showPedalRecipe);
-  previewUi = initPreview({ getRecipe: () => currentRecipe, getEffectsById: () => effectsById, getPedal: () => pedal });
+  previewUi = initPreview({
+    getRecipe: () => currentRecipe, getEffectsById: () => effectsById, getPedal: () => pedal,
+    getTempo: () => (currentRecipe?.slots.length ? practiceHint(styles, currentRecipe)?.bpm ?? null : null),
+  });
   matchUi = initMatch({
     getPedal: () => pedal, getEffects: () => effects, getInstalledAddons: installedAddons, showRecipe: showMatchedRecipe,
   });
