@@ -362,10 +362,10 @@ function markUsed(bank, program) {
 // Why a setlist can't be loaded now, or null. songs: how many patches it needs.
 function setlistProblem(profile, songs) {
   if (!profile.midiPath) return `Loading into the pedal works for the B2 Four only. The ${profile.name} has no MIDI data yet.`;
-  if (!connection?.pedal) return 'Connect the pedal in the Pedal tab first.';
+  if (!connection?.pedal) return 'Open Pedal (MIDI) from the menu and connect the pedal first.';
   const problem = profileProblem(profile);
   if (problem) return problem;
-  if (!backedUp) return 'Back up all patches in the Pedal tab first. The setlist is only written to patches the backup found empty.';
+  if (!backedUp) return 'Open Pedal (MIDI) from the menu and back up all patches first. The setlist is only written to patches the backup found empty.';
   if (!findEmptyRun(backedUp.empty, songs)) {
     return `The pedal has no ${songs} empty patches in a row. Erase some patches on the pedal (manual p. 47), back up again and retry.`;
   }

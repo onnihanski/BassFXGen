@@ -251,7 +251,7 @@ export function initSetlists(options) {
     const loaded = setlist.items.filter((it) => patchLabel(it)).map((it) => it.patch);
     row.append(start, el('span', 'fav-meta', loaded.length
       ? ` Last loaded to ${patchRange(loaded)}. Loading again uses new empty patches.`
-      : ' Writes the songs into empty patches in a row, after a backup in the Pedal tab.'));
+      : ' Writes the songs into empty patches in a row, after a backup in Pedal (MIDI).'));
     return row;
   }
 
@@ -267,7 +267,7 @@ export function initSetlists(options) {
     if (written.length) change(setPatchNumbers(current(setlist.id), result.numbers), '');
     else render();
     els.status.textContent = result.error
-      ? `${written.length ? `Wrote ${countSongs(written.length)} to ${patchRange(written)}, then stopped: ` : 'Nothing was written: '}${result.error}. Copy the MIDI log in the Pedal tab and share it.`
+      ? `${written.length ? `Wrote ${countSongs(written.length)} to ${patchRange(written)}, then stopped: ` : 'Nothing was written: '}${result.error}. Copy the MIDI log in Pedal (MIDI) and share it.`
       : `Loaded ${countSongs(written.length)} into ${patchRange(written)}, and read each one back unchanged. Step through them with the pedal's footswitches.`;
   }
 
