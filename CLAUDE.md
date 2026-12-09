@@ -52,6 +52,12 @@ js/recipe-image.js  "Save as image": resepti PNG-kuvana (Glass-ilme, pedaalit, n
 js/image-export.js  kuvan teko ja tallennus tai jakaminen puhelimessa (#68)
 js/sounds-like.js   "Sounds like": tunnettuja pedaaleja ja vahvistimia jäljittelevät valmisreseptit, tarkistus ja reseptiksi muunto (puhdas, testattava)
 js/sounds-like-ui.js "Sounds like" -osio sivulla
+js/calibration.js   kalibrointi: mittaussuunnitelma (mikä testi millekin nupille), tulostiedosto (bassfxgen.calibration), lookupMeasurement (puhdas, testattava)
+js/calibration-dsp.js kalibroinnin testisignaalit ja mittaukset (sweep, taso, särö, kaiku/RT60, modulaatio, kompressio, pitch) (puhdas, testattava)
+js/calibration-run.js kalibrointiajo rigillä (oikea tai simuloitu) (puhdas, testattava simuloidulla)
+js/calibration-sim.js simuloitu pedaali (lelumallit, EI B2:n ääni) kokeiluun ja testeihin
+js/calibration-rig.js oikea rigi: Web Audio (getUserMedia + AudioWorklet) ja Web MIDI, ei testattu laitteella
+js/calibration-ui.js calibrate.html-sivu
 js/tabs.js          sivupaneelin välilehdet Create, Discover, Saved, Pedal (#89); välilehti localStorageen, ei osoitteeseen (puhdas logiikka testattava)
 data/effects.json   pedaalin efektit ja parametrit
 data/styles.json    tyylipohjat (genre, soittotyyli, sointi)
@@ -143,6 +149,10 @@ tests/              tests/fixtures/knob-order.json lukitsee nuppien järjestykse
   Arvaukset (esim. paikkojen järjestys) on merkitty koodiin sanalla GUESS ja issueen #23.
 - Lähetys asettaa myös patchin nimen ja tason, jos käyttäjä antaa ne (päätetty 2026-12-08, #32).
   Pedaalista luettu patch avautuu muokattavana reseptinä, mutta ei tallennu suosikiksi automaattisesti (#24).
+- Kalibrointisivu (calibrate.html): testiäänet tietokoneen ulostulosta pedaalin INPUT-jakkiin, takaisin B2:n USB-äänenä
+  (manuaali s. 6: USB-tallennus otetaan efektien ja DI MODELin jälkeen, ennen master EQ:ta ja -voimakkuutta;
+  USB:n kautta pedaaliin lähetetty ääni tulee efektien jälkeen, joten se ei kelpaa testiääneksi). DI MODEL OFF.
+  Tulokset ovat suhteessa efekti pois päältä -referenssiin. Ei vielä testattu oikealla pedaalilla.
 - Live-tila (korvaa Audition-valinnan): jokainen arvonta ja muokkaus lähtee pedaaliin heti, mutta vain muuttuneet
   parametrit. Uusi efekti paikassa lähettää koko paikan. Pedaalin oma nupin käännös päivittää tiedon; patchin vaihto
   pedaalissa (Program Change) tyhjentää sen, jolloin seuraava muutos lähettää koko reseptin.

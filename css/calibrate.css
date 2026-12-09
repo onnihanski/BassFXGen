@@ -1,0 +1,78 @@
+/* Calibration page (calibrate.html): the app's Glass look, like the community page. */
+:root:has(body.calibrate-page) { background: #0a1024; }
+body.calibrate-page {
+  --bg: #0a1024;
+  --surface: rgba(255, 255, 255, 0.08);
+  --field: rgba(4, 8, 24, 0.42);
+  --text: #f4f7ff;
+  --muted: #c4cbe0;
+  --line: rgba(255, 255, 255, 0.2);
+  --accent: #f58ac4;
+  --accent-text: #2a0717;
+  --glass: rgba(255, 255, 255, 0.085);
+  --glass-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 18px 40px rgba(0, 0, 0, 0.28);
+  background: var(--bg);
+  min-height: 100vh;
+  max-width: 980px;
+  isolation: isolate;
+}
+body.calibrate-page::before {
+  content: ""; position: fixed; z-index: -1; pointer-events: none; border-radius: 50%;
+  left: 4vw; top: 6vh; width: 46vw; height: 46vw;
+  background: radial-gradient(circle, rgba(99, 102, 241, 0.6), transparent 64%);
+}
+.calibrate-page a { color: var(--text); }
+.calibrate-page :is(button, select, input:not([type="checkbox"], [type="radio"], [type="range"])) {
+  border-radius: 12px; background: var(--field); border-color: rgba(255, 255, 255, 0.14); color: var(--text);
+}
+.calibrate-page button { padding: 8px 16px; cursor: pointer; }
+.calibrate-page button:disabled { opacity: 0.5; cursor: default; }
+.calibrate-page button.primary { background: linear-gradient(135deg, #818cf8, #ec4899); color: #fff; font-weight: 600; border: 0; }
+.calibrate-page select option { background: #18203d; color: var(--text); }
+.calibrate-page .button {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 8px 16px; border-radius: 12px;
+  background: rgba(255, 255, 255, 0.12); color: var(--text); text-decoration: none; font-weight: 600;
+}
+
+.cal-header { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 24px; margin-bottom: 22px; }
+.cal-header .lead { margin: 0; max-width: 62ch; }
+.cal-steps { display: flex; flex-direction: column; gap: 16px; }
+.cal-card {
+  padding: 18px 20px; border-radius: 22px; background: var(--glass); box-shadow: var(--glass-shadow);
+  -webkit-backdrop-filter: blur(24px) saturate(160%); backdrop-filter: blur(24px) saturate(160%);
+}
+.cal-card h2 { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+.cal-num {
+  display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%;
+  background: rgba(255, 255, 255, 0.16); font-size: 0.9rem;
+}
+body[data-mode="sim"] .real-only { display: none; }
+.cal-row { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px 16px; margin: 10px 0; }
+.cal-row label { display: flex; flex-direction: column; gap: 4px; color: var(--muted); font-size: 0.85rem; }
+.cal-row output { min-width: 6em; color: var(--muted); align-self: center; }
+.cal-list { margin: 0 0 12px; padding-left: 1.3em; max-width: 70ch; }
+.cal-list li { margin-bottom: 6px; }
+.cal-warning { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; color: var(--text); }
+.cal-categories { display: flex; flex-wrap: wrap; gap: 4px 18px; border: 0; padding: 0; margin: 0 0 6px; }
+.cal-categories legend { color: var(--muted); font-size: 0.85rem; margin-bottom: 4px; }
+.cal-meter { position: relative; height: 10px; border-radius: 5px; background: rgba(255, 255, 255, 0.1); overflow: hidden; max-width: 420px; }
+/* Target band: -30 to -12 dBFS on a -60..0 scale. */
+.cal-meter-target { position: absolute; left: 50%; width: 30%; top: 0; bottom: 0; background: rgba(120, 220, 160, 0.25); }
+.cal-meter-bar { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: #78dca0; }
+.cal-card progress { width: 100%; height: 10px; accent-color: var(--accent); }
+.cal-chart { margin: 12px 0 0; }
+.cal-chart canvas { width: 100%; max-width: 720px; height: auto; border-radius: 12px; background: rgba(4, 8, 24, 0.42); }
+.cal-chart figcaption { color: var(--muted); font-size: 0.85rem; margin-top: 4px; }
+.cal-table-wrap { overflow-x: auto; }
+.cal-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+.cal-table th, .cal-table td { text-align: left; padding: 6px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.cal-table td:last-child { color: var(--muted); }
+.calibrate-page .segmented label {
+  position: relative; display: inline-flex; align-items: center; min-height: 40px; padding: 6px 14px;
+  border-radius: 10px; cursor: pointer; color: var(--muted);
+}
+.calibrate-page .segmented label:has(input:checked) { background: rgba(255, 255, 255, 0.18); color: #fff; font-weight: 600; }
+.calibrate-page .segmented label:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 1px; }
+.calibrate-page .segmented input { position: absolute; opacity: 0; pointer-events: none; }
+.calibrate-page .midi-log pre { background: rgba(0, 0, 0, 0.3); max-height: 240px; overflow: auto; }
+.calibrate-page .segmented { display: inline-grid; grid-template-columns: repeat(2, auto); }
