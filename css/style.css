@@ -129,6 +129,12 @@ button.primary:active:not(:disabled) { transform: translateY(1px); }
 .rate { display: flex; gap: 6px; margin-left: auto; }
 .rate button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); font-weight: 600; }
 .ratings-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.ratings-learned { flex-basis: 100%; }
+.ratings-learned summary { cursor: pointer; color: var(--muted); }
+.ratings-learned .note { color: var(--muted); font-size: 0.9em; margin: 8px 0; }
+.ratings-learned ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.ratings-learned li { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.ratings-learned li span { min-width: 0; overflow-wrap: anywhere; }
 .muted { color: var(--muted); }
 button.small { font-size: 0.85rem; padding: 6px 12px; }
 button.small.danger { border-color: var(--danger); color: var(--danger); font-weight: 600; }

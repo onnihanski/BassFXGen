@@ -16,7 +16,7 @@ import {
 } from './ratings.js';
 import { initPedal } from './pedal-ui.js';
 import { libraryGroups, categoryCounts, startValues } from './library.js';
-import { linkValues } from './param-grid.js';
+import { linkValues, snapToGrid } from './param-grid.js';
 import {
   encodeRecipe, decodeRecipe, linkPedalId, linkKind, encodeSetlist, decodeSetlist, MAX_SETLIST,
   creditLine, markRemix, shareText, cleanNickname,
@@ -107,6 +107,8 @@ const els = {
   useRatings: document.getElementById('use-ratings'),
   ratingsCount: document.getElementById('ratings-count'),
   resetRatings: document.getElementById('reset-ratings'),
+  ratingsLearned: document.getElementById('ratings-learned'),
+  ratingsLearnedList: document.getElementById('ratings-learned-list'),
   editChain: document.getElementById('edit-chain'),
   patchName: document.getElementById('midi-name'),
   patchLevel: document.getElementById('midi-level'),
@@ -1431,6 +1433,36 @@ function renderRatingsBar() {
   els.resetRatings.disabled = ratings.length === 0;
   els.resetRatings.textContent = confirmReset ? 'Confirm reset' : 'Reset ratings';
   els.resetRatings.classList.toggle('danger', confirmReset);
+  renderLearned();
+}
+
+// "What your ratings changed" (#120): the strongest knob leanings, each with Forget.
+function renderLearned() {
+  const top = topLeanings(knobLeanings(ratings, effects));
+  els.ratingsLearned.hidden = top.length === 0;
+  els.ratingsLearnedList.replaceChildren(...top.map((row) => {
+    const effect = effectsById.get(row.effectId);
+    const param = effect?.params.find((p) => p.name === row.param);
+    const li = document.createElement('li');
+    const text = document.createElement('span');
+    let where = `avoids ${row.disliked} disliked setting${row.disliked === 1 ? '' : 's'}`;
+    if (row.centre !== null && param) {
+      const value = param.type === 'list' ? row.centre : snapToGrid(param, row.centre);
+      where = `${param.type === 'list' ? 'mostly' : 'around'} ${formatValue(param, value)}`;
+    }
+    const counts = [row.liked ? `${row.liked} liked` : '', row.disliked ? `${row.disliked} disliked` : ''].filter(Boolean).join(', ');
+    text.textContent = `${effect?.name ?? row.effectId} ${row.param}: ${where} (${counts})`;
+    const forget = document.createElement('button');
+    forget.type = 'button';
+    forget.className = 'small';
+    forget.textContent = 'Forget';
+    forget.setAttribute('aria-label', `Forget ${effect?.name ?? row.effectId} ${row.param}`);
+    forget.addEventListener('click', () => {
+      commitRatings(forgetKnob(ratings, row.effectId, row.param), `Rolls no longer lean ${effect?.name ?? row.effectId} ${row.param}.`);
+    });
+    li.append(text, forget);
+    return li;
+  }));
 }
 
 function commitRatings(list, message) {
