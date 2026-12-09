@@ -33,6 +33,8 @@ js/main.js          käyttöliittymä
 js/generator.js     generointilogiikka (puhdas, ei DOM:ia → testattava); generateNear = "More like this" (#121)
 js/ratings.js       tykkäykset: efektipainot ja nuppien kallistus (knobLeanings, #120) (puhdas, testattava)
 js/rules.js         ketjun järjestys- ja rajoitussäännöt
+js/pedals.js        pedaaliprofiilit: rajat, järjestys, soitin, ominaisuudet (pedalEffects, calibration), borrowsFrom
+js/pedal-data.js    toiselta pedaalilta lainattu data (MS-60B+ käyttää B2:n tyylipohjia ja Sounds like -reseptejä ilman puuttuvia efektejä) (puhdas, testattava)
 js/random.js        siemennettävä satunnaislukugeneraattori (mulberry32)
 js/zoom-sysex.js    Zoomin SysEx-viestit (puhdas, testattava), vaihe 2
 js/zoom-patch.js    pedaalin patch-datan (PTCF) purku reseptiksi (puhdas, testattava), vaihe 2

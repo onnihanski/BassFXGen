@@ -5,15 +5,12 @@ import { songsFor, phrasesFor, suggestSongs, withSongs, entryLabel, entryQuery, 
 import { describeTone, recipeFromDescription, tokenize } from '../js/describe.js';
 import { validateChain } from '../js/rules.js';
 import { PEDALS } from '../js/pedals.js';
+import { ALL_PEDAL_DATA } from './helpers/pedal-data.js';
 
 const read = (path) => JSON.parse(readFileSync(new URL(path, import.meta.url), 'utf8'));
 const data = read('../data/song-tones.json');
 const vocab = read('../data/tone-words.json');
-const PEDAL_DATA = Object.values(PEDALS).map((pedal) => ({
-  pedal,
-  effects: read(`../${pedal.effectsPath}`).effects,
-  styles: read(`../${pedal.stylesPath}`),
-}));
+const PEDAL_DATA = ALL_PEDAL_DATA;
 const ALL = [...data.songs, ...data.artists];
 const b2 = songsFor(data, 'b2four');
 

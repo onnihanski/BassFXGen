@@ -9,23 +9,15 @@ import { encodeRecipe, decodeRecipe } from '../js/share-link.js';
 import { recipeToText, GAIN_CAP, GAIN_PARAMS } from '../js/generator.js';
 import { validateChain } from '../js/rules.js';
 import { PEDALS } from '../js/pedals.js';
+import { ALL_PEDAL_DATA } from './helpers/pedal-data.js';
 
 const read = (path) => JSON.parse(readFileSync(new URL(path, import.meta.url), 'utf8'));
 const data = read('../data/sounds-like.json');
 const vocab = read('../data/tone-words.json');
-const PEDAL_DATA = Object.values(PEDALS).map((pedal) => {
-  const { effects } = read(`../${pedal.effectsPath}`);
-  return {
-    pedal,
-    effects,
-    byId: new Map(effects.map((e) => [e.id, e])),
-    styles: read(`../${pedal.stylesPath}`),
-    presets: presetsFor(data, pedal),
-  };
-});
+const PEDAL_DATA = ALL_PEDAL_DATA.map((d) => ({ ...d, presets: presetsFor(data, d.pedal, d.byId) }));
 const [B2, G2] = PEDAL_DATA;
 
-test('both pedals have presets', () => {
+test('every pedal has presets', () => {
   for (const { pedal, presets } of PEDAL_DATA) assert.ok(presets.length >= 20, pedal.id);
   assert.deepEqual(presetsFor(data, 'nope'), []);
   assert.deepEqual(presetsFor(null, PEDALS.b2four), []);

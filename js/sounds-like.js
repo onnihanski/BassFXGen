@@ -8,6 +8,8 @@
 import { validateChain } from './rules.js';
 import { linkValues } from './param-grid.js';
 import { PATCH_NAME_LENGTH, NOTES_LENGTH } from './favourites.js';
+import { PEDALS } from './pedals.js';
+import { borrowPresets } from './pedal-data.js';
 
 // How close a preset gets, as shown in the app.
 export const MATCH_LABELS = {
@@ -23,9 +25,16 @@ export const MATCH_HINTS = {
 };
 
 // The presets for a pedal (pedal profile or id). [] when there are none.
-export function presetsFor(data, pedal) {
+// A pedal without presets of its own that borrows from another pedal (profile
+// field borrowsFrom, e.g. the MS-60B+ from the B2 FOUR) gets that pedal's
+// presets that fit its effects; that needs effectsById, the pedal's effects.
+export function presetsFor(data, pedal, effectsById = null) {
   const id = typeof pedal === 'string' ? pedal : pedal?.id;
-  return data?.pedals?.[id] ?? [];
+  const own = data?.pedals?.[id];
+  if (own) return own;
+  const from = PEDALS[id]?.borrowsFrom;
+  if (!from || !effectsById || !data?.pedals?.[from]) return [];
+  return borrowPresets(data.pedals[from], effectsById);
 }
 
 // The presets in data.groups order: [{ group, presets }], empty groups left out.

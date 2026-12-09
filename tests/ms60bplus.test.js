@@ -92,3 +92,59 @@ for (const e of ms.filter((x) => x.category === 'BASS AMP')) {
     assert.deepEqual(got, expected, 'every B2 knob but BLEND is there');
   });
 }
+
+// --- The MS-60B+ profile in the generator (#141) ---
+
+import { PEDALS } from '../js/pedals.js';
+import { generateRandom, generateFromStyle } from '../js/generator.js';
+import { validateChain } from '../js/rules.js';
+import { patchOfTheDay } from '../js/daily.js';
+import { loadPedalData } from './helpers/pedal-data.js';
+
+const MS = loadPedalData(PEDALS.ms60bplus);
+
+test('random chains keep the MS-60B+ rules: up to 6 effects, one BASS AMP, in order, values in range', () => {
+  for (let seed = 1; seed <= 300; seed++) {
+    const recipe = generateRandom(MS.effects, seed, { pedal: MS.pedal });
+    assert.equal(recipe.pedal, 'ms60bplus');
+    assert.ok(recipe.slots.length >= 1 && recipe.slots.length <= 6);
+    assert.ok(recipe.slots.filter((s) => s.category === 'BASS AMP').length <= 1);
+    assert.deepEqual(validateChain(recipe.slots, MS.byId, MS.pedal), [], `seed ${seed}`);
+  }
+});
+
+test('some random chains use all 6 slots', () => {
+  const sizes = new Set();
+  for (let seed = 1; seed <= 200; seed++) sizes.add(generateRandom(MS.effects, seed, { pedal: MS.pedal }).slots.length);
+  assert.ok(sizes.has(6));
+});
+
+test('the same seed gives the same recipe', () => {
+  assert.deepEqual(generateRandom(MS.effects, 42, { pedal: MS.pedal }), generateRandom(MS.effects, 42, { pedal: MS.pedal }));
+});
+
+test('every B2 genre, playing style and tone makes a valid MS-60B+ recipe', () => {
+  for (const genre of MS.styles.genres) {
+    for (const playingStyle of ['', ...MS.styles.playingStyles.map((s) => s.id)]) {
+      for (const tone of ['', ...MS.styles.tones.map((t) => t.id)]) {
+        const recipe = generateFromStyle(MS.effects, MS.styles, 7, { genre: genre.id, playingStyle, tone }, { pedal: MS.pedal });
+        assert.ok(recipe.slots.length > 0, genre.id);
+        assert.deepEqual(validateChain(recipe.slots, MS.byId, MS.pedal), [], `${genre.id}/${playingStyle}/${tone}`);
+      }
+    }
+  }
+});
+
+test('the style templates only lose the B2 reverbs the MS-60B+ lacks', () => {
+  const b2 = loadPedalData(PEDALS.b2four).styles;
+  const choices = (styles) => styles.genres.flatMap((g) => g.slots.flatMap((s) => s.choices.map((c) => c.effect)));
+  const lost = new Set(choices(b2).filter((id) => !MS.byId.has(id)));
+  assert.deepEqual([...lost].sort(), ['hd-hall-reverb', 'plate-reverb']);
+  assert.equal(MS.styles.genres.length, b2.genres.length);
+});
+
+test('patch of the day works on the MS-60B+', () => {
+  const recipe = patchOfTheDay(MS.effects, MS.styles, MS.pedal, '2026-12-09');
+  assert.equal(recipe.pedal, 'ms60bplus');
+  assert.deepEqual(validateChain(recipe.slots, MS.byId, MS.pedal), []);
+});

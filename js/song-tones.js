@@ -7,6 +7,7 @@
 // suggestSongs offers matches while the player is still typing.
 
 import { tokenize } from './describe.js';
+import { PEDALS } from './pedals.js';
 
 // How sure an entry is, as shown in the app.
 export const MATCH_LABELS = {
@@ -63,7 +64,9 @@ export function phrasesFor(entry) {
 // The songs and bands for one pedal (profile or id): [{ ...entry, kind: 'song' | 'artist' }].
 export function songsFor(data, pedal) {
   const id = typeof pedal === 'string' ? pedal : pedal?.id;
-  const forPedal = (e) => !e.pedals || e.pedals.includes(id);
+  // A pedal that borrows another pedal's templates (MS-60B+ from the B2) gets its songs too.
+  const from = PEDALS[id]?.borrowsFrom;
+  const forPedal = (e) => !e.pedals || e.pedals.includes(id) || (from && e.pedals.includes(from));
   return [
     ...(data?.songs ?? []).filter(forPedal).map((e) => ({ ...e, kind: 'song' })),
     ...(data?.artists ?? []).filter(forPedal).map((e) => ({ ...e, kind: 'artist' })),
