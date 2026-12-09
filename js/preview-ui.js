@@ -9,6 +9,7 @@ import { createEngine, loadWorklet } from './preview-audio.js';
 
 const SOURCE_KEY = 'bassfxgen.listenSource';
 const VOLUME_KEY = 'bassfxgen.listenVolume';
+const CAB_KEY = 'bassfxgen.listenCab'; // 'auto' or 'none'; a loaded IR file is not kept
 const CLIP = 'clip';
 const LIVE = 'live';
 
@@ -28,6 +29,8 @@ export function initPreview({ getRecipe, getEffectsById, getPedal }) {
     dry: $('listen-dry'),
     volume: $('listen-volume'),
     file: $('listen-file'),
+    cab: $('listen-cab'),
+    ir: $('listen-ir'),
     status: $('listen-status'),
   };
   if (!els.play) return { refresh() {} };
@@ -44,6 +47,7 @@ export function initPreview({ getRecipe, getEffectsById, getPedal }) {
   let instrument = null;
   let clip = null;          // { buffer, name } of the user's own file
   let stream = null;        // live input
+  let ownIr = null;         // { buffer, name } of the user's own cabinet impulse response
   const loopCache = new Map(); // loop id -> AudioBuffer
 
   const say = (text) => { els.status.textContent = text; };
@@ -125,6 +129,7 @@ export function initPreview({ getRecipe, getEffectsById, getPedal }) {
       engine = createEngine(ctx, { worklet });
       engine.setVolume(Number(els.volume.value) / 100);
       engine.setDry(els.dry.checked);
+      applyCab();
     })();
     return starting;
   }
@@ -208,6 +213,45 @@ export function initPreview({ getRecipe, getEffectsById, getPedal }) {
       start();
     } catch {
       say(`Couldn't read ${file.name} as audio. Try an MP3, WAV or OGG file.`);
+    }
+  });
+
+  // --- Speaker cabinet: built-in, none, or the user's own IR file ---
+  function applyCab() {
+    if (!engine) return;
+    const v = els.cab.value;
+    engine.setCabinet(v === 'none' ? 'none' : v === 'file' && ownIr ? ownIr.buffer : null);
+  }
+  els.cab.value = load(CAB_KEY, 'auto') === 'none' ? 'none' : 'auto';
+  els.cab.addEventListener('change', () => {
+    if (els.cab.value === 'file' && !ownIr) { els.ir.click(); return; }
+    if (els.cab.value !== 'file') save(CAB_KEY, els.cab.value);
+    applyCab();
+  });
+  els.ir.addEventListener('change', async () => {
+    const file = els.ir.files?.[0];
+    els.ir.value = '';
+    if (!file) {
+      if (!ownIr) els.cab.value = load(CAB_KEY, 'auto') === 'none' ? 'none' : 'auto';
+      return;
+    }
+    try {
+      await ensureEngine();
+      const decoded = await ctx.decodeAudioData(await file.arrayBuffer());
+      // An impulse response is short; anything past a second is not a cabinet.
+      const length = Math.min(decoded.length, ctx.sampleRate);
+      const buffer = ctx.createBuffer(1, length, ctx.sampleRate);
+      buffer.copyToChannel(decoded.getChannelData(0).subarray(0, length), 0);
+      ownIr = { buffer, name: file.name };
+      const option = [...els.cab.options].find((o) => o.value === 'file');
+      if (option) option.textContent = `Cab: ${file.name}`;
+      els.cab.value = 'file';
+      applyCab();
+      say(`Amps now play through ${file.name}.`);
+    } catch {
+      els.cab.value = 'auto';
+      applyCab();
+      say(`Couldn't read ${file.name} as an impulse response. Try a WAV file.`);
     }
   });
 

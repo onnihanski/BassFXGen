@@ -239,10 +239,12 @@ export function createEngine(ctx, { worklet = false } = {}) {
       let lp1 = null;
       let lp2 = null;
       let output;
-      if (p.cab) {
+      const ownIr = cabOverride instanceof AudioBuffer ? cabOverride : null;
+      if (p.cab && cabOverride !== 'none') {
         const conv = ctx.createConvolver();
-        conv.normalize = false;
-        conv.buffer = cabinetBuffer(p.cab);
+        // A loaded IR can be at any level, so let the browser even it out.
+        conv.normalize = Boolean(ownIr);
+        conv.buffer = ownIr ?? cabinetBuffer(p.cab);
         output = hp.connect(conv);
       } else {
         lp1 = biquad('lowpass', p.cabLowpass, 0.7);
@@ -526,6 +528,11 @@ export function createEngine(ctx, { worklet = false } = {}) {
 
   let blocks = [];
   let shape = null;
+  let lastPlanned = [];
+  let lastShape = '';
+  // Cabinet for every amp: null = each amp's computed cabinet, 'none' = no
+  // cabinet (DI), or an AudioBuffer = the user's own impulse response file.
+  let cabOverride = null;
   let dryOnly = false;
   let pending = null;
   let source = null;
@@ -551,6 +558,8 @@ export function createEngine(ctx, { worklet = false } = {}) {
     // planned: from planChain(); newShape: from chainShape(). Same shape = turn
     // the knobs in place; a new shape is rebuilt behind a short fade.
     setChain(planned, newShape) {
+      lastPlanned = planned;
+      lastShape = newShape;
       if (newShape === shape && !pending) {
         planned.forEach((entry, i) => blocks[i].update(entry));
         return;
@@ -564,6 +573,12 @@ export function createEngine(ctx, { worklet = false } = {}) {
         pending = null;
         set(chainOut.gain, dryOnly ? 0 : 1);
       }, blocks.length ? 60 : 0);
+    },
+    // Swap the cabinet of every amp (see cabOverride) and rebuild the chain.
+    setCabinet(choice) {
+      cabOverride = choice;
+      shape = null; // forces a rebuild
+      this.setChain(lastPlanned, lastShape);
     },
     // Hear the source without any effects, to compare.
     setDry(on) {

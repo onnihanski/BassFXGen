@@ -287,6 +287,14 @@
           <label class="listen-source"><span class="visually-hidden">Play through it</span>
             <select id="listen-source" aria-label="What to play through the recipe"></select>
           </label>
+          <label class="listen-cab"><span class="visually-hidden">Speaker cabinet</span>
+            <select id="listen-cab" aria-label="Speaker cabinet for the amps" title="Speaker cabinet for the amps in the recipe">
+              <option value="auto">Cab: built-in</option>
+              <option value="none">Cab: none (DI)</option>
+              <option value="file">Cab: your IR file…</option>
+            </select>
+          </label>
+          <input id="listen-ir" type="file" accept="audio/*,.wav" hidden>
           <label class="option listen-dry" title="Hear the sound without the effects, to compare"><input id="listen-dry" type="checkbox"> Dry</label>
           <label class="listen-volume">Vol
             <input id="listen-volume" type="range" min="0" max="100" step="1" value="70" aria-label="Listening volume">
