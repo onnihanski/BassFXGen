@@ -79,6 +79,10 @@ js/librarian.js     kirjastonhoitaja (#98–#100): varmuuskopion kaikki paikat p
 js/librarian-ui.js  librarian.html-sivu (#98–#100): varmuuskopiotiedosto tai luku suoraan pedaalista, avaus generaattoriin, suosikiksi, vertailu
 js/practice-tempo.js harjoitusvihje: tyylin tempo ja pedaalin rytmikuvio (68 kuviota manuaalista) siemenestä (#102) (puhdas, testattava)
 js/tabs.js          osiovalikko (Create, Discover, Saved yhden napin takana) ja Pedal-sivupalkki (#89, #124); osio localStorageen, ei osoitteeseen (puhdas logiikka testattava)
+sw.js               service worker (#129): verkko ensin (aina no-cache, joten tavallinen uudelleenlataus näyttää uuden version), välimuisti vain ilman verkkoa
+precache.json       tiedostot, jotka sw.js tallentaa offline-käyttöön; tests/precache.test.js vaatii jokaisen js/, css/, data/, icons/ -tiedoston ja HTML-sivun listaan (lisää uusi tiedosto tänne)
+manifest.webmanifest, icons/  asennettava sovellus (#129); ikonit tehty kerran icons/icon.svg:stä
+js/offline.js       rekisteröi sw.js:n jokaisella sivulla (#129)
 data/effects.json   pedaalin efektit ja parametrit
 data/styles.json    tyylipohjat (genre, soittotyyli, sointi)
 data/g2four-styles.json  G2 Fourin tyylipohjat (sama muoto)
