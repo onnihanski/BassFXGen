@@ -1431,3 +1431,54 @@ body.app::after {
   .patch-fields .listen { margin-left: 0; flex-basis: 100%; }
   .patch-fields .listen select { flex: 1 1 8em; max-width: none; }
 }
+
+/* --- Learn: '?' help for an effect and its knobs (js/learn-ui.js) --- */
+
+.pedal-top .help-toggle {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 26px; height: 26px; min-height: 0; padding: 0; margin-inline: auto 8px;
+  border: 0; border-radius: 50%;
+  background: rgba(0, 0, 0, 0.55); color: #fff;
+  font-size: 0.85rem; font-weight: 800; line-height: 1;
+}
+.pedal-top .lock-toggle + .help-toggle { margin-inline-start: 0; }
+.pedal-top .help-toggle:hover { background: rgba(0, 0, 0, 0.78); }
+/* A bigger touch target than the visible circle. */
+.help-toggle { position: relative; }
+.help-toggle::after { content: ""; position: absolute; inset: -9px; }
+
+.lib-actions { display: flex; align-items: center; justify-content: center; gap: 6px; max-width: 100%; }
+.lib-item .lib-help {
+  flex: none; width: 34px; height: 34px; min-height: 0; padding: 0;
+  border-radius: 50%; font-weight: 800; line-height: 1;
+}
+@media (max-width: 640px) { .lib-item .lib-help { width: 30px; height: 30px; } }
+
+.effect-help {
+  width: min(560px, calc(100vw - 24px));
+  max-height: min(86vh, 900px);
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: #1b1c22;
+  color: var(--text);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+}
+.effect-help::backdrop { background: rgba(0, 0, 0, 0.6); }
+.effect-help-head {
+  position: sticky; top: 0;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 14px 18px; border-bottom: 1px solid var(--line); background: #1b1c22;
+}
+.effect-help-head h2 { margin: 0; font-size: 1.2rem; overflow-wrap: anywhere; }
+#effect-help-body { padding: 12px 18px 18px; }
+.effect-help-cat { margin: 0 0 6px; color: var(--muted); font-size: 0.85rem; }
+.effect-help-about { margin: 0 0 4px; }
+.effect-help-knobs { margin: 14px 0 0; display: grid; gap: 2px; }
+.effect-help-knobs dt { display: flex; align-items: baseline; gap: 10px; margin-top: 10px; font-weight: 700; }
+.effect-help-value { color: var(--accent); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.effect-help-knobs dd { margin: 0; display: grid; gap: 2px; }
+.effect-help-now { color: var(--text); opacity: 0.85; font-size: 0.92rem; }
+.effect-help-src, .effect-help-foot { color: var(--muted); font-size: 0.8rem; }
+.effect-help-src.src-guess { color: var(--accent); }
+.effect-help-foot { margin: 16px 0 0; }

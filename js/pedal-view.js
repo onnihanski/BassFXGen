@@ -139,7 +139,8 @@ function shapeExtras(shape) {
 
 // slot: { name, category, values, locked }. effect: its effects.json entry.
 // options: number (slot number shown, or none), lockable, onLock, onToggle
-// (footswitch: effect on/off),
+// (footswitch: effect on/off), onHelp (a '?' button: what the effect and its
+// knobs do, js/learn-ui.js),
 // onChange(paramName, value) to make the knobs turnable.
 export function renderPedal(slot, effect, look, options = {}) {
   const li = el('li', 'pedal');
@@ -191,6 +192,14 @@ export function renderPedal(slot, effect, look, options = {}) {
     lock.append(slot.locked ? 'Locked' : 'Lock');
     if (options.onLock) lock.addEventListener('click', options.onLock);
     top.append(lock);
+  }
+  if (options.onHelp) {
+    const help = el('button', 'help-toggle', '?');
+    help.type = 'button';
+    help.setAttribute('aria-label', `What ${slot.name} and its knobs do`);
+    help.title = 'What this pedal and its knobs do';
+    help.addEventListener('click', options.onHelp);
+    top.append(help);
   }
   top.append(deco('led'));
   face.append(top, ...shapeExtras(look.shape));

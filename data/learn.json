@@ -1,0 +1,919 @@
+{
+  "notes": [
+    "Plain-words help for effects and knobs (js/learn.js). Shown by the '?' buttons and used by 'Why this recipe works'.",
+    "Our own words. The meaning of a knob comes from Zoom's Effects List PDFs in docs/, paraphrased, never copied. The 'low' and 'high' hints are general playing advice, not measurements of the pedal.",
+    "source: 'zoom' = the meaning is what Zoom's Effects List says the knob does; 'general' = common effects knowledge that fits Zoom's description; 'guess' = our own guess, shown as a guess.",
+    "knobs: keyed by the knob name as in effects.json. 'when' rules give another meaning for some categories ('category') or effects ('effects', by id) or knob types ('type': 'range' or 'list'); the first rule that matches wins and replaces text, low and high.",
+    "'position': false = don't describe a value as low or high (times, semitones, ratios), the value itself says more.",
+    "bands: knobs named after a frequency (400Hz, 3.2kHz) on graphic EQs.",
+    "categories: one text per effect category of both pedals. effects: per-effect notes, filled in later (phase 2)."
+  ],
+  "categories": {
+    "DYNAMICS": {
+      "source": "general",
+      "text": "Compressors, limiters and noise reduction. They control how loud each note is: evening out soft and hard notes, adding sustain, or cutting hiss between notes. Usually first in the chain, so every later effect gets an even signal."
+    },
+    "FILTER": {
+      "source": "general",
+      "text": "EQs and filters shape which frequencies you hear. Auto-wahs and envelope filters move the filter as you play harder, for a vocal 'quack'. Static EQs fix or sculpt the tone."
+    },
+    "DRIVE": {
+      "source": "general",
+      "text": "Overdrive, distortion and fuzz pedals. They push the signal until it clips, adding grit, sustain and harmonics. On bass, a blend or dry knob keeps the low end clean under the dirt."
+    },
+    "PREAMP": {
+      "source": "general",
+      "text": "Models of bass preamps and DI boxes: a tone and gain stage you would put before the amp or straight into the desk. Good for shaping a clean tone or adding a little warmth."
+    },
+    "BASS AMP": {
+      "source": "general",
+      "text": "Models of bass amp heads with their cabinets. The amp's EQ and gain give the patch its basic character. A patch can hold only one amp effect."
+    },
+    "AMP": {
+      "source": "general",
+      "text": "Models of guitar amps with their cabinets. The amp's EQ and gain give the patch its basic character. A patch can hold only one amp effect."
+    },
+    "MODULATION": {
+      "source": "general",
+      "text": "Chorus, flanger, phaser, tremolo and similar. They move the sound over time with a slow wave, for width, swirl or pulse. Usually after the amp; on bass keep the depth or mix modest so the low end stays solid."
+    },
+    "PITCH SHIFT": {
+      "source": "general",
+      "text": "Octavers and pitch shifters add notes above or below what you play. An octave down makes a synth-like sub; they track best on clean single notes."
+    },
+    "SYNTH": {
+      "source": "general",
+      "text": "Bass synths follow your playing and turn it into synthesizer sounds. Play clean single notes for the best tracking."
+    },
+    "DELAY": {
+      "source": "general",
+      "text": "Delays repeat what you play after a set time. On bass, short times and low mix keep the groove tight; long, loud repeats are a special effect."
+    },
+    "REVERB": {
+      "source": "general",
+      "text": "Reverbs add the sound of a room, hall, plate or spring. Bass usually wants little reverb, or it gets muddy, so the mix is often kept low."
+    },
+    "SFX": {
+      "source": "general",
+      "text": "Special effects such as loopers, sound effects and simulators. Fun to play with, but rarely part of an everyday tone."
+    },
+    "PEDAL": {
+      "source": "general",
+      "text": "Effects played with an expression pedal (wah, pitch bend, volume). They need the ZOOM FP02M pedal plugged in, so generated recipes leave them out unless you ask."
+    }
+  },
+  "bands": {
+    "source": "general",
+    "text": "One slider of a graphic EQ: boosts or cuts the frequencies around this one. Lower bands are weight and boom, middle bands punch and growl, higher bands clank and air.",
+    "low": "Cut: less of this band.",
+    "high": "Boost: more of this band."
+  },
+  "knobs": {
+    "VOL": {
+      "source": "zoom",
+      "text": "The effect's output level. Use it to match the volume with the effect on and off.",
+      "low": "Quieter.",
+      "high": "Louder; a louder signal also pushes the next effect harder."
+    },
+    "GAIN": {
+      "source": "zoom",
+      "text": "How hard the signal is driven into the effect. More gain means more grit, sustain and noise.",
+      "low": "Clean or slightly warm.",
+      "high": "Heavily driven, more hiss."
+    },
+    "TONE": {
+      "source": "zoom",
+      "text": "The effect's tone control: usually how dark or bright it sounds.",
+      "low": "Darker, softer.",
+      "high": "Brighter, more bite."
+    },
+    "MIX": {
+      "source": "zoom",
+      "text": "How much of the effect is mixed with your dry sound.",
+      "low": "Mostly dry, a hint of effect.",
+      "high": "Mostly effect."
+    },
+    "BASS": {
+      "source": "zoom",
+      "text": "Volume of the low frequencies: weight and boom.",
+      "low": "Thinner, tighter.",
+      "high": "Fuller, can get boomy.",
+      "when": [
+        {
+          "category": [
+            "MODULATION"
+          ],
+          "source": "zoom",
+          "text": "How much the low frequencies are corrected for the effect's phase shift."
+        }
+      ]
+    },
+    "MID": {
+      "source": "zoom",
+      "text": "Volume of the middle frequencies: the part that cuts through a band mix.",
+      "low": "Scooped, hi-fi, can vanish in a mix.",
+      "high": "Punchy, growly, cuts through."
+    },
+    "TREBLE": {
+      "source": "zoom",
+      "text": "Volume of the high frequencies: string attack and clank.",
+      "low": "Warm, round, old-school.",
+      "high": "Bright, clanky, modern.",
+      "when": [
+        {
+          "category": [
+            "MODULATION"
+          ],
+          "source": "zoom",
+          "text": "How much the high frequencies are corrected for the effect's phase shift."
+        }
+      ]
+    },
+    "PRESENC": {
+      "source": "zoom",
+      "text": "Volume of the very high frequencies, above the treble control: air and edge.",
+      "low": "Smooth, softer edges.",
+      "high": "Airy, more edge and hiss."
+    },
+    "LO": {
+      "source": "zoom",
+      "text": "Volume of the low frequencies (on multiband effects: the mix of the low band).",
+      "low": "Less low end.",
+      "high": "More low end."
+    },
+    "HI": {
+      "source": "zoom",
+      "text": "Volume of the high frequencies (on multiband effects: the mix of the high band).",
+      "low": "Less top end.",
+      "high": "More top end."
+    },
+    "BRIGHT": {
+      "source": "zoom",
+      "text": "The amp's bright character: extra high frequencies.",
+      "low": "Less sparkle.",
+      "high": "More sparkle.",
+      "when": [
+        {
+          "type": "list",
+          "source": "general",
+          "text": "The amp's bright switch. ON adds sparkle and string attack."
+        }
+      ]
+    },
+    "DEEP": {
+      "source": "zoom",
+      "text": "The amp's low-frequency character: extra depth.",
+      "low": "Tighter.",
+      "high": "Deeper, fuller.",
+      "when": [
+        {
+          "type": "list",
+          "source": "general",
+          "text": "The amp's deep switch. ON adds low end; can get boomy in a loud room."
+        }
+      ]
+    },
+    "SHAPE": {
+      "source": "zoom",
+      "text": "Shapes the tone, on amps a preset curve that lifts lows and highs and dips the mids.",
+      "when": [
+        {
+          "category": [
+            "DYNAMICS",
+            "FILTER"
+          ],
+          "source": "zoom",
+          "text": "Shapes the effect's envelope: how it rises and falls with each note."
+        },
+        {
+          "category": [
+            "DRIVE"
+          ],
+          "source": "guess",
+          "text": "Shapes how the signal is bent into distortion."
+        }
+      ]
+    },
+    "MID-FREQ": {
+      "source": "zoom",
+      "text": "Which middle frequency the MID knob boosts or cuts. Lower settings change growl and body, higher ones change bite."
+    },
+    "FREQ": {
+      "source": "zoom",
+      "text": "The frequency the effect works on: the centre of a filter or EQ band.",
+      "low": "Lower, darker.",
+      "high": "Higher, brighter.",
+      "when": [
+        {
+          "type": "list",
+          "category": [
+            "FILTER"
+          ],
+          "source": "zoom",
+          "text": "The frequency this EQ band or split works on. Below about 100 Hz is boom, 100 to 500 Hz is body and warmth, 500 Hz to 2 kHz is growl and punch, above that is clank and air."
+        },
+        {
+          "effects": [
+            "dual-compressor"
+          ],
+          "source": "zoom",
+          "text": "The crossover point between the low and high bands that are compressed separately."
+        },
+        {
+          "category": [
+            "PEDAL"
+          ],
+          "source": "zoom",
+          "text": "The frequency the effect is set to; with the expression pedal it sweeps from here."
+        }
+      ]
+    },
+    "FREQ1": {
+      "source": "zoom",
+      "text": "The first filter frequency.",
+      "low": "Lower.",
+      "high": "Higher."
+    },
+    "FREQ2": {
+      "source": "zoom",
+      "text": "The second filter frequency.",
+      "low": "Lower.",
+      "high": "Higher."
+    },
+    "RESO": {
+      "source": "zoom",
+      "text": "Resonance: how sharp the filter's peak is.",
+      "low": "Soft, round sweep.",
+      "high": "Sharp, vocal, whistling peak that can thin out low notes."
+    },
+    "PEAK": {
+      "source": "zoom",
+      "text": "How narrow the filter's peak is (its Q).",
+      "low": "Wide and gentle.",
+      "high": "Narrow and sharp."
+    },
+    "RANGE": {
+      "source": "zoom",
+      "text": "The frequency range the effect works over.",
+      "low": "Narrow, subtle.",
+      "high": "Wide, dramatic.",
+      "when": [
+        {
+          "category": [
+            "SYNTH"
+          ],
+          "source": "zoom",
+          "text": "How far the synth's filter moves.",
+          "low": "Small sweep.",
+          "high": "Big sweep."
+        }
+      ]
+    },
+    "TYPE": {
+      "source": "zoom",
+      "text": "The filter type: low-pass keeps lows, high-pass keeps highs, band-pass keeps a band in the middle. On talk effects it picks the vowel."
+    },
+    "SENSE": {
+      "source": "zoom",
+      "text": "How strongly the effect reacts to how hard you play.",
+      "low": "Reacts only to hard notes.",
+      "high": "Reacts to every note.",
+      "when": [
+        {
+          "type": "list",
+          "source": "guess",
+          "text": "How strongly and in which direction the filter reacts to your playing. Plus values sweep up when you dig in, minus values sweep down."
+        },
+        {
+          "category": [
+            "DYNAMICS"
+          ],
+          "source": "zoom",
+          "text": "How much the compressor reacts: more means stronger squash and more sustain.",
+          "low": "Light, natural.",
+          "high": "Squashed, long sustain."
+        }
+      ]
+    },
+    "THRSH": {
+      "source": "zoom",
+      "text": "The level at which the effect starts to act.",
+      "low": "Acts only on loud notes, or for gates: lets more through.",
+      "high": "Acts on quieter notes, or for gates: cuts more.",
+      "when": [
+        {
+          "category": [
+            "DYNAMICS"
+          ],
+          "effects": [
+            "rack-compressor"
+          ],
+          "source": "zoom",
+          "text": "The level above which the compressor starts to turn notes down.",
+          "low": "More compression.",
+          "high": "Less compression."
+        }
+      ]
+    },
+    "THRSHLD": {
+      "source": "zoom",
+      "text": "The level at which the effect starts to act.",
+      "low": "Reacts to more notes.",
+      "high": "Reacts only to louder notes."
+    },
+    "ATTACK": {
+      "source": "zoom",
+      "text": "How fast the effect reacts at the start of each note.",
+      "low": "Slow, softer start.",
+      "high": "Fast, sharp start.",
+      "when": [
+        {
+          "category": [
+            "DYNAMICS"
+          ],
+          "source": "zoom",
+          "text": "How fast the compressor grabs each note. SLOW lets the pick or finger attack through, FAST evens it out."
+        },
+        {
+          "category": [
+            "DRIVE"
+          ],
+          "source": "zoom",
+          "text": "Cuts, keeps or boosts the attack of each note."
+        }
+      ]
+    },
+    "ATTCK": {
+      "source": "zoom",
+      "text": "How fast the compressor reacts at the start of each note.",
+      "low": "Slower, lets the attack through.",
+      "high": "Faster, smoother."
+    },
+    "RATIO": {
+      "source": "zoom",
+      "position": false,
+      "text": "How strongly notes above the threshold are turned down. 4:1 is firm compression, 20:1 is limiting."
+    },
+    "COMP": {
+      "source": "zoom",
+      "text": "How strongly the signal is compressed.",
+      "low": "Light, natural.",
+      "high": "Squashed, long sustain.",
+      "when": [
+        {
+          "category": [
+            "DRIVE"
+          ],
+          "source": "zoom",
+          "text": "Picks the clipping type of the drive: the original circuit or a modified one."
+        }
+      ]
+    },
+    "DRIVE": {
+      "source": "zoom",
+      "text": "How hard the signal is driven.",
+      "low": "Cleaner.",
+      "high": "More driven.",
+      "when": [
+        {
+          "category": [
+            "DYNAMICS"
+          ],
+          "source": "zoom",
+          "text": "How strongly the signal is compressed.",
+          "low": "Light.",
+          "high": "Strong, long sustain."
+        }
+      ]
+    },
+    "INPUT": {
+      "source": "zoom",
+      "text": "The amp's input channel: each one has its own tone.",
+      "when": [
+        {
+          "type": "range",
+          "source": "zoom",
+          "text": "The level going into the limiter: more input means more limiting.",
+          "low": "Light.",
+          "high": "Heavy limiting."
+        }
+      ]
+    },
+    "OUTPUT": {
+      "source": "zoom",
+      "text": "The output level after the effect.",
+      "low": "Quieter.",
+      "high": "Louder."
+    },
+    "BOOST": {
+      "source": "zoom",
+      "text": "How much the built-in booster lifts the level.",
+      "low": "Little boost.",
+      "high": "Strong boost, drives what follows harder.",
+      "when": [
+        {
+          "type": "list",
+          "source": "zoom",
+          "text": "Turns the built-in boost on or off, or picks which frequencies it boosts."
+        }
+      ]
+    },
+    "ORDER": {
+      "source": "zoom",
+      "text": "Which comes first inside the effect: the drive or the booster. A boost before the drive adds gain; after it, it adds volume."
+    },
+    "VOICE": {
+      "source": "zoom",
+      "text": "The voicing of the effect: its sound style, or on talk effects the vowel."
+    },
+    "COLOR": {
+      "source": "zoom",
+      "text": "Picks the effect's tone or variation. On pitch pedals it picks the interval the pedal bends to."
+    },
+    "MODE": {
+      "source": "zoom",
+      "text": "Switches between the effect's variations, such as the direction a filter moves or the delay's time range."
+    },
+    "BLEND": {
+      "source": "zoom",
+      "text": "The balance between your dry sound and the effect. Keeping some dry signal holds the clean low end under dirt or filters.",
+      "low": "Mostly dry.",
+      "high": "Mostly effect."
+    },
+    "BALANCE": {
+      "source": "zoom",
+      "text": "The balance between your dry sound and the effect.",
+      "low": "Mostly dry.",
+      "high": "Mostly effect."
+    },
+    "BAL": {
+      "source": "zoom",
+      "text": "The balance between your dry sound and the effect.",
+      "low": "Mostly dry.",
+      "high": "Mostly effect.",
+      "when": [
+        {
+          "effects": [
+            "pedal-rotary"
+          ],
+          "source": "zoom",
+          "text": "The balance between the rotary speaker's horn (highs) and drum (lows)."
+        }
+      ]
+    },
+    "DRY": {
+      "source": "zoom",
+      "text": "The level of your unaffected sound.",
+      "low": "Little dry sound, mostly effect.",
+      "high": "Strong dry sound under the effect."
+    },
+    "DRYMX": {
+      "source": "zoom",
+      "text": "The level of your unaffected sound mixed back in.",
+      "low": "Little dry sound.",
+      "high": "Strong clean low end under the dirt."
+    },
+    "WET": {
+      "source": "zoom",
+      "text": "The level of the effect sound.",
+      "low": "Subtle.",
+      "high": "Strong."
+    },
+    "DEPTH": {
+      "source": "zoom",
+      "text": "How deep the modulation is: how far the sound moves.",
+      "low": "Subtle movement.",
+      "high": "Strong, seasick movement.",
+      "when": [
+        {
+          "category": [
+            "DYNAMICS"
+          ],
+          "source": "zoom",
+          "text": "How strongly noise is reduced between notes.",
+          "low": "Gentle.",
+          "high": "Strong; can cut note tails."
+        },
+        {
+          "category": [
+            "PEDAL"
+          ],
+          "source": "zoom",
+          "text": "How deep the effect sweeps with the pedal."
+        }
+      ]
+    },
+    "RATE": {
+      "source": "zoom",
+      "text": "How fast the modulation moves.",
+      "low": "Slow sweep.",
+      "high": "Fast wobble."
+    },
+    "SPEED": {
+      "source": "zoom",
+      "text": "How fast the modulation moves.",
+      "low": "Slow.",
+      "high": "Fast.",
+      "when": [
+        {
+          "effects": [
+            "mute-switch"
+          ],
+          "source": "zoom",
+          "text": "How fast the sound comes back after muting."
+        }
+      ]
+    },
+    "WAVE": {
+      "source": "zoom",
+      "text": "The shape of the wave that moves the effect: sine is smooth, square jumps, saw ramps."
+    },
+    "PTTRN": {
+      "source": "zoom",
+      "text": "Picks a preset rhythm pattern for the effect."
+    },
+    "STEP": {
+      "source": "zoom",
+      "text": "How many steps the sequence has.",
+      "low": "Short pattern.",
+      "high": "Long pattern."
+    },
+    "SHIFT": {
+      "source": "zoom",
+      "position": false,
+      "text": "How far the pitch is shifted, in semitones. 12 is an octave, 7 a fifth."
+    },
+    "FINE": {
+      "source": "zoom",
+      "position": false,
+      "text": "Fine-tunes the pitch shift in cents (hundredths of a semitone). Small values thicken the sound like a chorus."
+    },
+    "OCT": {
+      "source": "zoom",
+      "text": "The level of the octave-down note.",
+      "low": "A hint of sub.",
+      "high": "A strong, synth-like sub."
+    },
+    "BEND": {
+      "source": "zoom",
+      "text": "How far the pitch bends.",
+      "low": "Small bend.",
+      "high": "Big bend."
+    },
+    "TIME": {
+      "source": "zoom",
+      "position": false,
+      "text": "The delay time: how long until the repeat. Short times thicken, longer times give distinct echoes.",
+      "when": [
+        {
+          "category": [
+            "DYNAMICS"
+          ],
+          "source": "zoom",
+          "text": "How long each note takes to swell in."
+        },
+        {
+          "category": [
+            "SFX"
+          ],
+          "source": "zoom",
+          "text": "The length of the loop."
+        }
+      ]
+    },
+    "REPEAT": {
+      "source": "zoom",
+      "text": "How many times the delay repeats (feedback).",
+      "low": "One or two repeats.",
+      "high": "Many repeats; can run away."
+    },
+    "HI-DMP": {
+      "source": "zoom",
+      "text": "How much the repeats or the reverb lose their highs.",
+      "low": "Bright tails.",
+      "high": "Dark tails that sit behind the dry sound."
+    },
+    "LOCUT": {
+      "source": "zoom",
+      "text": "Cuts the effect's lows below this frequency, so the effect doesn't muddy your low end."
+    },
+    "DECAY": {
+      "source": "zoom",
+      "text": "How long the reverb rings.",
+      "low": "Short room.",
+      "high": "Long tail; can get muddy on bass.",
+      "when": [
+        {
+          "category": [
+            "DYNAMICS",
+            "SYNTH"
+          ],
+          "source": "zoom",
+          "text": "How fast the effect lets go after a note (release).",
+          "low": "Quick.",
+          "high": "Slow."
+        },
+        {
+          "category": [
+            "SFX"
+          ],
+          "source": "zoom",
+          "text": "How long the effect's sound lasts."
+        }
+      ]
+    },
+    "PRE DLY": {
+      "source": "zoom",
+      "position": false,
+      "text": "The gap in milliseconds between your note and the start of the reverb. A little pre-delay keeps the attack clear."
+    },
+    "SIZE": {
+      "source": "zoom",
+      "text": "The size of the space.",
+      "low": "Small room.",
+      "high": "Large hall."
+    },
+    "TAIL": {
+      "source": "zoom",
+      "text": "ON lets the reverb or delay ring out after you switch the effect off."
+    },
+    "CURVE": {
+      "source": "zoom",
+      "text": "The curve of the volume change: how the level rises with the pedal or during the swell."
+    },
+    "ON/OFF": {
+      "source": "zoom",
+      "text": "How the effect's footswitch works: LATCH toggles on each press, the other settings work only while you hold it."
+    },
+    "GAIN1": {
+      "source": "zoom",
+      "text": "Gain of the first stage or channel.",
+      "low": "Cleaner.",
+      "high": "More driven."
+    },
+    "GAIN2": {
+      "source": "zoom",
+      "text": "Gain of the second stage or channel.",
+      "low": "Cleaner.",
+      "high": "More driven."
+    },
+    "SUSTAIN": {
+      "source": "zoom",
+      "text": "How hard the fuzz is driven: more sustain and grit.",
+      "low": "Milder.",
+      "high": "Long, fuzzy sustain."
+    },
+    "FUZZ": {
+      "source": "zoom",
+      "text": "How much fuzz is mixed in.",
+      "low": "A little fuzz.",
+      "high": "Mostly fuzz."
+    },
+    "DIST": {
+      "source": "zoom",
+      "text": "How hard the signal is distorted.",
+      "low": "Mild.",
+      "high": "Heavy."
+    },
+    "LO-FREQ": {
+      "source": "zoom",
+      "text": "The centre frequency of the low EQ band.",
+      "low": "Deeper, sub boom.",
+      "high": "Upper bass, body."
+    },
+    "HI-FREQ": {
+      "source": "zoom",
+      "text": "The centre frequency of the high EQ band.",
+      "low": "Upper mids, bite.",
+      "high": "Air and sizzle."
+    },
+    "MID-F": {
+      "source": "zoom",
+      "text": "The centre frequency of the middle EQ band.",
+      "low": "Low mids: growl and body.",
+      "high": "High mids: bite and clank."
+    },
+    "BASS-F": {
+      "source": "zoom",
+      "text": "The centre frequency of the bass control."
+    },
+    "TRBL-F": {
+      "source": "zoom",
+      "text": "The centre frequency of the treble control."
+    },
+    "LO-MID": {
+      "source": "zoom",
+      "text": "Volume of the lower middle frequencies: body and warmth.",
+      "low": "Cleaner, less muddy.",
+      "high": "Thicker, warmer."
+    },
+    "HI-MID": {
+      "source": "zoom",
+      "text": "Volume of the higher middle frequencies: growl and finger noise.",
+      "low": "Smoother.",
+      "high": "Growly, cuts through."
+    },
+    "Q": {
+      "source": "zoom",
+      "text": "How narrow the EQ band is.",
+      "low": "Wide, musical.",
+      "high": "Narrow, surgical."
+    },
+    "MIN": {
+      "source": "zoom",
+      "text": "The volume with the expression pedal all the way back.",
+      "low": "Silent at heel.",
+      "high": "Still loud at heel."
+    },
+    "MAX": {
+      "source": "zoom",
+      "text": "The volume with the expression pedal all the way down.",
+      "low": "Quiet at toe.",
+      "high": "Full volume at toe."
+    },
+    "KEY": {
+      "source": "zoom",
+      "text": "The key (root note) the harmony follows. Set it to the song's key."
+    },
+    "SCALE": {
+      "source": "zoom",
+      "text": "Which note of the scale the added harmony plays, and the scale type."
+    },
+    "SUB": {
+      "source": "zoom",
+      "text": "The level of the note one octave down.",
+      "low": "A hint of sub.",
+      "high": "A strong sub."
+    },
+    "OCT1": {
+      "source": "zoom",
+      "text": "The level of the note one octave down.",
+      "low": "A hint.",
+      "high": "Strong."
+    },
+    "OCT2": {
+      "source": "zoom",
+      "text": "The level of the note two octaves down.",
+      "low": "A hint.",
+      "high": "Strong, rumbling."
+    },
+    "RELEASE": {
+      "source": "zoom",
+      "text": "How fast the limiter lets go after a peak.",
+      "low": "Fast release.",
+      "high": "Slow release."
+    },
+    "KNEE": {
+      "source": "zoom",
+      "text": "How the compressor eases in: SOFT starts gently, HARD acts all at once at the threshold."
+    },
+    "HICUT": {
+      "source": "zoom",
+      "text": "ON cuts the high frequencies."
+    },
+    "HIBOOST": {
+      "source": "zoom",
+      "text": "ON boosts the high frequencies."
+    },
+    "DLYMX": {
+      "source": "zoom",
+      "text": "The balance between the two delays A and B.",
+      "low": "More of delay A.",
+      "high": "More of delay B."
+    },
+    "TIMEA": {
+      "source": "zoom",
+      "position": false,
+      "text": "The delay time of delay A, in milliseconds."
+    },
+    "TIMEB": {
+      "source": "zoom",
+      "position": false,
+      "text": "The delay time of delay B, in milliseconds."
+    },
+    "REP A": {
+      "source": "zoom",
+      "text": "How many times delay A repeats.",
+      "low": "Few repeats.",
+      "high": "Many repeats."
+    },
+    "REP B": {
+      "source": "zoom",
+      "text": "How many times delay B repeats.",
+      "low": "Few repeats.",
+      "high": "Many repeats."
+    },
+    "CHANNEL": {
+      "source": "zoom",
+      "text": "Switches between the clean and the distortion channel."
+    },
+    "STYLE": {
+      "source": "zoom",
+      "text": "A preset tone matched to how you play: fingers, pick or slap."
+    },
+    "CENT": {
+      "source": "zoom",
+      "position": false,
+      "text": "Detuning in cents (hundredths of a semitone). Small values thicken the sound."
+    },
+    "P-P": {
+      "source": "zoom",
+      "text": "Mono repeats, or ping-pong repeats that bounce between left and right."
+    },
+    "LOTYPE": {
+      "source": "zoom",
+      "text": "The filter type of the low band: SHELF lifts or cuts everything below, PEQ a band around the frequency."
+    },
+    "HARMNIC": {
+      "source": "zoom",
+      "text": "How many harmonics are added.",
+      "low": "Pure, smooth.",
+      "high": "Rich, buzzy."
+    },
+    "ULTRA": {
+      "source": "zoom",
+      "text": "Lifts the lows and highs."
+    },
+    "CHARA": {
+      "source": "zoom",
+      "text": "ON lifts the lows and highs."
+    },
+    "DUTY": {
+      "source": "zoom",
+      "text": "How long each step of the sample-and-hold sound lasts.",
+      "low": "Short, choppy.",
+      "high": "Long, smooth."
+    },
+    "PATTERN": {
+      "source": "zoom",
+      "text": "Picks a preset rhythm pattern for the effect."
+    },
+    "VINTAGE": {
+      "source": "zoom",
+      "text": "The effect's tone control.",
+      "low": "Darker.",
+      "high": "Brighter."
+    },
+    "FILTER": {
+      "source": "zoom",
+      "text": "The effect's tone control.",
+      "low": "Darker.",
+      "high": "Brighter."
+    },
+    "DETECT": {
+      "source": "zoom",
+      "text": "The level at which the effect's control signal is detected: how hard you must play to trigger it.",
+      "low": "Triggers on soft notes.",
+      "high": "Only hard notes trigger it."
+    },
+    "HICOMP": {
+      "source": "zoom",
+      "text": "How strongly the high band is compressed.",
+      "low": "Light.",
+      "high": "Strong."
+    },
+    "LOCOMP": {
+      "source": "zoom",
+      "text": "How strongly the low band is compressed.",
+      "low": "Light.",
+      "high": "Strong."
+    },
+    "HITHR": {
+      "source": "zoom",
+      "text": "The level that triggers the effect on the high frequencies.",
+      "low": "Triggers easily.",
+      "high": "Needs louder notes."
+    },
+    "LOTHR": {
+      "source": "zoom",
+      "text": "The level that triggers the effect on the low frequencies.",
+      "low": "Triggers easily.",
+      "high": "Needs louder notes."
+    },
+    "MOD": {
+      "source": "zoom",
+      "text": "How much the octave-down sound is modulated.",
+      "low": "Steady.",
+      "high": "Wobbly."
+    },
+    "REFLECT": {
+      "source": "zoom",
+      "text": "How much sound reflects from the walls of the space.",
+      "low": "Dry, open space.",
+      "high": "Lively, reflective room."
+    },
+    "RESET-F": {
+      "source": "zoom",
+      "text": "How often the modulation restarts.",
+      "low": "Rarely.",
+      "high": "Often."
+    },
+    "ENHANCE": {
+      "source": "zoom",
+      "text": "An enhancer tone control: turning it up lifts certain frequencies, often the lows.",
+      "low": "Less enhancement.",
+      "high": "More enhancement."
+    }
+  },
+  "effects": {}
+}
