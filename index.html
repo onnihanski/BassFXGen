@@ -75,12 +75,14 @@
       </section>
 
         <section id="describe-controls" class="describe-controls" aria-label="Describe your tone" hidden>
-        <label for="describe-text">Describe your tone</label>
+        <label for="describe-text">Describe your tone or name a song</label>
         <textarea id="describe-text" rows="3" maxlength="300" autocomplete="off" spellcheck="false"
-                  placeholder="e.g. warm 80s chorus, fingers, a touch of grit"></textarea>
+                  placeholder="e.g. warm 80s chorus, fingers, a touch of grit, or Blue Monday by New Order"></textarea>
+        <div id="describe-songs" class="song-suggestions" role="group" aria-label="Songs and bands" hidden></div>
         <p class="note">Genres, playing styles, sound words (warm, growly, scooped), effects (fuzz, chorus,
           slapback), classic pedals and amps (big muff, sansamp, svt), "no reverb", "very" / "a little",
-          and some well-known bassists. Press Enter to create.</p>
+          well-known bassists, and some songs and
+          bands. Press Enter to create. Song, band and player names only describe the sound; no affiliation.</p>
         <div id="describe-examples" class="chips" role="group" aria-label="Examples"></div>
         <div id="describe-result" class="describe-result" aria-live="polite"></div>
       </section>
@@ -134,6 +136,11 @@
           </label>
           <span id="ratings-count" class="muted"></span>
           <button type="button" id="reset-ratings" class="small">Reset ratings</button>
+          <details id="ratings-learned" class="ratings-learned" hidden>
+            <summary>What your ratings changed</summary>
+            <p class="note">The knob settings your Likes and Dislikes lean toward most. Forget one to stop it leaning; the ratings themselves stay.</p>
+            <ul id="ratings-learned-list"></ul>
+          </details>
         </div>
 
         <details id="addons" class="addons" hidden>
@@ -272,6 +279,20 @@
           <button type="button" id="like" class="icon-button" aria-pressed="false" aria-label="Like" title="Like" disabled><svg viewBox="0 0 24 24" width="20" height="20" overflow="visible" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.2-9.4C1.6 7.7 3.9 4.5 7.2 4.5c2 0 3.6 1.1 4.8 2.8 1.2-1.7 2.8-2.8 4.8-2.8 3.3 0 5.6 3.2 4.4 6.6-1.7 4.8-9.2 9.4-9.2 9.4z"/></svg></button>
           <button type="button" id="dislike" class="icon-button" aria-pressed="false" aria-label="Dislike" title="Dislike" disabled><svg viewBox="-2.5 1.4 29 24" width="24" height="20" overflow="visible" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 7.3 C10.8 5.6 9.2 4.5 7.2 4.5 C3.9 4.5 1.6 7.7 2.8 11.1 C4.5 15.9 12 20.5 12 20.5 L11.4 17 L13.2 13.6 L10.4 11 Z" transform="translate(-1.4 0.4) rotate(-10 12 20.5)"/><path d="M12 7.3 C13.2 5.6 14.8 4.5 16.8 4.5 C20.1 4.5 22.4 7.7 21.2 11.1 C19.5 15.9 12 20.5 12 20.5 L11.4 17 L13.2 13.6 L10.4 11 Z" transform="translate(1.4 0.4) rotate(10 12 20.5)"/></svg></button>
         </div>
+        <details id="near-menu" class="share-menu near-menu">
+          <summary id="near-toggle" title="More like this, or less like this">Vary</summary>
+          <div class="share-pop">
+            <button type="button" id="more-like" disabled>More like this</button>
+            <div class="near-distance" role="radiogroup" aria-label="How far from this recipe">
+              <label><input type="radio" name="near-distance" value="nudge"> Nudge</label>
+              <label><input type="radio" name="near-distance" value="vary" checked> Vary</label>
+              <label><input type="radio" name="near-distance" value="shake"> Shake</label>
+            </div>
+            <button type="button" id="less-like" disabled>Less like this</button>
+            <button type="button" id="near-back" disabled>Back to the one before</button>
+            <p class="note">More like this keeps the effects (now and then swapping one for another of the same kind) and moves the knobs a little. Less like this dislikes the recipe and makes a new one that leans away from it.</p>
+          </div>
+        </details>
         <button type="button" id="edit-chain" aria-pressed="false" disabled>Edit chain</button>
         <button type="button" id="copy" disabled>Copy as text</button>
         <details id="share-menu" class="share-menu">

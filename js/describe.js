@@ -178,13 +178,14 @@ function eqWords(eq, sign = 1) {
 //   avoid: [categories], eq: { bass, mid, treble } (moves applied to knobs),
 //   adjust: { PARAM: fraction }, drive: 0-1 | null,
 //   presets: ["Sounds like" presets named, see withPresets],
+//   songs: [songs and bands named, see withSongs in js/song-tones.js],
 //   profile: the shared tone profile (see toProfile),
 //   understood: [{ phrase, meaning }], notes: [text], unknown: [words not understood]
 // }
 export function describeTone(text, vocab, styles) {
   const { terms, unknown } = scan(text, vocab);
   const out = {
-    genre: null, genreHints: {}, playingStyle: null, tones: [], wants: [], presets: [],
+    genre: null, genreHints: {}, playingStyle: null, tones: [], wants: [], presets: [], songs: [],
     avoid: new Set(), eq: { bass: 0, mid: 0, treble: 0 }, profileEq: { bass: 0, mid: 0, treble: 0 },
     adjust: {}, drive: null, understood: [], notes: [], unknown,
   };
@@ -239,6 +240,15 @@ export function describeTone(text, vocab, styles) {
       if (seen) seen.factor = Math.max(seen.factor, factor);
       else out.wants.push({ kind, factor });
       meaning.push(`add ${vocab.effects[kind].label}${strength(factor)}`);
+    }
+    // A song or band (js/song-tones.js): its own Describe words, applied in turn.
+    if (entry.song) {
+      if (!out.songs.includes(entry.song)) out.songs.push(entry.song);
+      for (const sub of scan(entry.song.words, vocab).terms) {
+        const subMeaning = [];
+        apply(sub.entry, sub.factor, 1, subMeaning);
+        meaning.push(sub.entry.label ? `${sub.entry.label} (${subMeaning.join(', ')})` : subMeaning.join(', '));
+      }
     }
     if (entry.preset) {
       if (!out.presets.includes(entry.preset)) out.presets.push(entry.preset);
@@ -491,7 +501,7 @@ export function recipeFromDescription(effects, styles, vocab, seed, text, option
   };
   const recipe = generateFromStyle(effects, customStyles, seed,
     { genre: genre.id, playingStyle: parsed.playingStyle ?? '', tone: 'described' },
-    { pedal, weights: options.weights, gainCap: cap, variation: options.variation });
+    { pedal, weights: options.weights, lean: options.lean, gainCap: cap, variation: options.variation });
 
   const asked = [...wanted, ...genreSlots].filter((s) => s.kind);
 
