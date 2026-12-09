@@ -1404,3 +1404,18 @@ body.app::after {
   body.app::before, body.app::after, .app #roll::after { animation: none !important; }
   .app .slots { transition: none; }
 }
+
+/* "Listen" (#94): hear the recipe in the browser, on the right of the patch fields. */
+.patch-fields .listen { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-left: auto; }
+.listen-play { min-height: 38px; padding: 6px 16px; font-weight: 600; white-space: nowrap; }
+.listen-play.on { background: var(--accent); color: var(--accent-text); border-color: var(--accent); }
+.app .listen-play.on, .app .listen-play.on:hover:not(:disabled) { background: linear-gradient(90deg, #818cf8, #ec4899); color: #fff; box-shadow: 0 0 18px rgba(236, 72, 153, 0.45); }
+.patch-fields .listen select { min-height: 38px; padding: 6px 10px; max-width: 15em; }
+.patch-fields .listen-volume input { width: 6.5em; min-height: 0; padding: 0; accent-color: var(--accent); }
+.patch-fields .listen-dry { font-size: 0.9rem; color: var(--muted); }
+.listen-status { flex-basis: 100%; margin: 0; font-size: 0.82rem; color: var(--muted); line-height: 1.4; }
+.listen-status:empty { display: none; }
+@media (max-width: 640px) {
+  .patch-fields .listen { margin-left: 0; flex-basis: 100%; }
+  .patch-fields .listen select { flex: 1 1 8em; max-width: none; }
+}

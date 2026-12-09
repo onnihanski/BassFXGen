@@ -1,0 +1,196 @@
+// "Listen" (#94): js/preview-plan.js and js/preview-loops.js. The Web Audio
+// part (js/preview-audio.js) needs a browser and is not tested here.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { planFor, planChain, chainShape, notSimulated, knobs, hzOf, shaperCurve, reverbImpulse } from '../js/preview-plan.js';
+import { LOOPS, loopsFor, renderLoop, LOOP_SECONDS } from '../js/preview-loops.js';
+import { startValues } from '../js/library.js';
+import { createRng } from '../js/random.js';
+import { randomValues } from '../js/generator.js';
+
+const read = (path) => JSON.parse(readFileSync(new URL(path, import.meta.url), 'utf8'));
+const b2 = read('../data/effects.json').effects;
+const g2 = read('../data/g2four-effects.json').effects;
+const find = (list, name) => list.find((e) => e.name === name);
+const KINDS = new Set(['pass', 'eq', 'comp', 'envfilter', 'lfofilter', 'drive', 'amp', 'chorus', 'phaser', 'tremolo', 'pan', 'ring', 'pitch', 'delay', 'reverb']);
+const FREQ_KEYS = ['freq', 'base', 'toneHz', 'dampHz', 'cabLowpass', 'cabHighpass', 'smoothHz'];
+
+// Every number in a plan must be usable by Web Audio.
+function checkPlan(plan, where) {
+  assert.ok(KINDS.has(plan.kind), `${where}: kind ${plan.kind}`);
+  const walk = (v, path) => {
+    if (typeof v === 'number') assert.ok(Number.isFinite(v), `${where} ${path} = ${v}`);
+    else if (Array.isArray(v)) v.forEach((x, i) => walk(x, `${path}[${i}]`));
+    else if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) walk(x, `${path}.${k}`);
+  };
+  walk(plan, '');
+  for (const key of FREQ_KEYS) if (key in plan) assert.ok(plan[key] >= 1 && plan[key] <= 24000, `${where} ${key} = ${plan[key]}`);
+  for (const b of plan.bands ?? []) {
+    assert.ok(b.freq >= 10 && b.freq <= 24000, `${where} band ${b.freq}`);
+    assert.ok(Math.abs(b.gain) <= 15, `${where} band gain ${b.gain}`);
+  }
+  if ('feedback' in plan) assert.ok(Math.abs(plan.feedback) < 1, `${where} feedback ${plan.feedback}`);
+  if ('wet' in plan) assert.ok(plan.wet >= 0 && plan.wet <= 1, `${where} wet ${plan.wet}`);
+  if ('dry' in plan) assert.ok(Math.abs(plan.dry) <= 1, `${where} dry ${plan.dry}`);
+  if ('out' in plan) assert.ok(plan.out >= 0 && plan.out <= 8, `${where} out ${plan.out}`);
+  if ('timeMs' in plan) assert.ok(plan.timeMs >= 1 && plan.timeMs <= 4000, `${where} timeMs ${plan.timeMs}`);
+  if ('decay' in plan) assert.ok(plan.decay > 0 && plan.decay <= 12, `${where} decay ${plan.decay}`);
+  if ('preGain' in plan) assert.ok(plan.preGain >= 1 && plan.preGain <= 100, `${where} preGain ${plan.preGain}`);
+}
+
+for (const [pedal, effects, guitar] of [['B2 Four', b2, false], ['G2 Four', g2, true]]) {
+  test(`${pedal}: every effect gets a usable plan, at start values and at random values`, () => {
+    const rng = createRng(11);
+    for (const effect of effects) {
+      checkPlan(planFor(effect, startValues(effect), { guitar }), effect.id);
+      for (let i = 0; i < 5; i++) checkPlan(planFor(effect, randomValues(effect, rng), { guitar }), `${effect.id} random`);
+    }
+  });
+
+  test(`${pedal}: most effects are simulated; the rest are named as heard dry`, () => {
+    const plans = effects.map((e) => planFor(e, startValues(e), { guitar }));
+    const passed = plans.filter((p) => p.kind === 'pass').length;
+    assert.ok(passed / effects.length < 0.2, `${passed} of ${effects.length} pass through`);
+    for (const category of ['DRIVE', 'DELAY', 'REVERB', 'MODULATION']) {
+      for (const e of effects.filter((x) => x.category === category && !/ACOUSTIC/.test(x.name))) {
+        assert.notEqual(planFor(e, startValues(e), { guitar }).kind, 'pass', e.name);
+      }
+    }
+  });
+}
+
+test('knob reader: ranges, signed knobs, lists and frequency lists', () => {
+  assert.equal(hzOf('1.5 kHz'), 1500);
+  assert.equal(hzOf('800 Hz'), 800);
+  assert.equal(hzOf('OFF'), null);
+  const effect = {
+    params: [
+      { name: 'GAIN', type: 'range', min: 0, max: 100 },
+      { name: 'BASS', type: 'range', min: -10, max: 10 },
+      { name: 'MID-FREQ', type: 'list', values: ['500 Hz', '1.0 kHz'] },
+      { name: 'DIST', type: 'list', values: ['OFF', '0', '50', '100'] },
+      { name: 'VOL', type: 'range', min: 0, max: 100 },
+    ],
+  };
+  const k = knobs(effect, { GAIN: 25, BASS: -5, 'MID-FREQ': '1.0 kHz', DIST: 'OFF', VOL: 80 });
+  assert.equal(k.unit('GAIN'), 0.25);
+  assert.equal(k.tilt('GAIN'), -0.5);
+  assert.equal(k.tilt('BASS'), -0.5);
+  assert.equal(k.value('MID-FREQ'), 1000);
+  assert.equal(k.unit('DIST'), 0);
+  assert.equal(k.level(), 1);
+  assert.equal(k.unit('MISSING', 0.3), 0.3);
+});
+
+test('knobs move the sound the right way', () => {
+  const drive = find(b2, 'BASS OVER DRIVE');
+  const low = planFor(drive, { ...startValues(drive), GAIN: 5 });
+  const high = planFor(drive, { ...startValues(drive), GAIN: 25 });
+  assert.ok(high.preGain > low.preGain);
+
+  const hall = find(b2, 'HALL REVERB');
+  const decayParam = hall.params.find((p) => p.name === 'DECAY');
+  const short = planFor(hall, { ...startValues(hall), DECAY: decayParam.min });
+  const long = planFor(hall, { ...startValues(hall), DECAY: decayParam.max });
+  assert.ok(long.decay > short.decay * 3);
+
+  const delay = find(b2, 'DELAY');
+  assert.equal(planFor(delay, { ...startValues(delay), TIME: 320, MODE: 'SHORT' }).timeMs, 320);
+
+  const eq = find(b2, 'BASS GRAPHIC EQ');
+  const bands = planFor(eq, { ...startValues(eq), '120Hz': 6, '4.5kHz': -3 }).bands;
+  assert.deepEqual(bands.map((b) => [b.freq, b.gain]).slice(1, 2), [[120, 6]]);
+  assert.equal(bands.find((b) => b.freq === 4500).gain, -3);
+
+  const octaver = find(b2, 'BASS OCTAVER');
+  const oct = planFor(octaver, { ...startValues(octaver), OCT: 100 });
+  assert.equal(oct.kind, 'pitch');
+  assert.deepEqual(oct.voices.map((v) => v.semitones), [-12]);
+  assert.equal(oct.voices[0].level, 1);
+});
+
+test('chain plan: footswitch, shape and effects heard dry', () => {
+  const byId = new Map(b2.map((e) => [e.id, e]));
+  const comp = find(b2, 'DYNAMIC COMPRESSOR');
+  const synth = find(b2, 'BASS SYNTHESIZER');
+  const chorus = find(b2, 'CHORUS ONE');
+  const slots = [
+    { effectId: comp.id, name: comp.name, values: startValues(comp) },
+    { effectId: synth.id, name: synth.name, values: startValues(synth) },
+    { effectId: chorus.id, name: chorus.name, values: startValues(chorus), off: true },
+  ];
+  const planned = planChain(slots, byId);
+  assert.deepEqual(planned.map((p) => p.plan.kind), ['comp', 'pass', 'chorus']);
+  assert.equal(planned[2].off, true);
+  assert.deepEqual(notSimulated(planned), [{ name: 'BASS SYNTHESIZER', reason: 'not simulated' }]);
+
+  // A knob turn keeps the shape (the sound updates in place); a new effect changes it.
+  const turned = planChain([{ ...slots[0], values: { ...slots[0].values, VOL: 90 } }, slots[1], slots[2]], byId);
+  assert.equal(chainShape(turned), chainShape(planned));
+  assert.notEqual(chainShape(planChain(slots.slice(0, 2), byId)), chainShape(planned));
+  assert.equal(chainShape([]), '');
+});
+
+test('clipper curves stay within -1..1 and the window fades to 0 at its ends', () => {
+  for (const type of ['soft', 'hard', 'fuzz', 'octave', 'abs', 'window']) {
+    const c = shaperCurve(type, 513);
+    assert.equal(c.length, 513);
+    for (const v of c) assert.ok(Math.abs(v) <= 1.0001, `${type} ${v}`);
+  }
+  const soft = shaperCurve('soft', 101);
+  for (let i = 1; i < soft.length; i++) assert.ok(soft[i] >= soft[i - 1]);
+  const w = shaperCurve('window', 101);
+  assert.ok(w[0] < 1e-9 && w[100] < 1e-9 && Math.abs(w[50] - 1) < 1e-9);
+  // Two taps half a cycle apart add up to 1.
+  assert.ok(Math.abs(w[25] + w[75] - 1) < 1e-9);
+});
+
+test('reverb impulse: same settings give the same impulse, and it dies away', () => {
+  const a = reverbImpulse(8000, { decay: 1, toneHz: 4000 });
+  const b = reverbImpulse(8000, { decay: 1, toneHz: 4000 });
+  assert.equal(a.length, 2);
+  assert.equal(a[0].length, 9600);
+  assert.deepEqual(a[0], b[0]);
+  const energy = (x, from, to) => x.slice(from, to).reduce((s, v) => s + v * v, 0);
+  assert.ok(energy(a[0], 0, 800) > 1000 * energy(a[0], 8800, 9600));
+  assert.ok(reverbImpulse(8000, { decay: 2, gated: true })[0].length <= 0.35 * 8000);
+});
+
+test('loops: bass loops for the B2, guitar loops for the G2', () => {
+  assert.ok(loopsFor('bass').length >= 2);
+  assert.ok(loopsFor('guitar').length >= 2);
+  assert.equal(new Set(LOOPS.map((l) => l.id)).size, LOOPS.length);
+});
+
+test('loops render the same every time, peak at -6 dB and loop cleanly', () => {
+  const sr = 16000;
+  for (const loop of LOOPS) {
+    const a = renderLoop(loop.id, sr);
+    assert.equal(a.length, Math.round(LOOP_SECONDS * sr));
+    let peak = 0;
+    for (const v of a) {
+      assert.ok(Number.isFinite(v));
+      peak = Math.max(peak, Math.abs(v));
+    }
+    assert.ok(Math.abs(peak - 0.5) < 1e-6, `${loop.id} peak ${peak}`);
+    assert.deepEqual(renderLoop(loop.id, sr).subarray(0, 2000), a.subarray(0, 2000));
+    // Quiet at the very end, so the loop point doesn't click.
+    const tail = a.subarray(a.length - 50).reduce((m, v) => Math.max(m, Math.abs(v)), 0);
+    assert.ok(tail < 0.05, `${loop.id} tail ${tail}`);
+  }
+});
+
+test('the fingers groove starts on a low E (41.2 Hz)', () => {
+  const sr = 16000;
+  const x = renderLoop('bass-fingers', sr).subarray(800, 800 + 4000);
+  let best = 0;
+  let bestLag = 0;
+  for (let lag = 250; lag <= 600; lag++) {
+    let s = 0;
+    for (let i = 0; i + lag < x.length; i++) s += x[i] * x[i + lag];
+    if (s > best) { best = s; bestLag = lag; }
+  }
+  const hz = sr / bestLag;
+  assert.ok(Math.abs(hz - 41.2) < 1.5, `${hz} Hz`);
+});

@@ -1,0 +1,492 @@
+// "Listen" (#94): builds the recipe's chain out of Web Audio nodes and plays
+// a loop, an audio file or live input through it. The plans come from
+// js/preview-plan.js; this file only wires nodes. A rough sketch of the
+// sound, not Zoom's: see the GUESS notes in preview-plan.js.
+
+import { shaperCurve, reverbImpulse } from './preview-plan.js';
+
+const SMOOTH = 0.02; // seconds: knob turns glide instead of clicking
+const finite = (v, fallback) => (Number.isFinite(v) ? v : fallback);
+// After the clipper: unity for a clean signal (the soft curve doubles small
+// signals), turned down as the gain goes up so a drive is not much louder than clean.
+const postGain = (preGain) => 0.5 / (1 + 0.3 * Math.log2(Math.max(1, preGain)));
+
+// Curves are the same for every effect of a kind, so make each once.
+const curves = new Map();
+const curveOf = (type) => curves.get(type) ?? curves.set(type, shaperCurve(type)).get(type);
+
+export function createEngine(ctx) {
+  const now = () => ctx.currentTime;
+  const set = (param, value) => {
+    param.cancelScheduledValues(now());
+    param.setTargetAtTime(value, now(), SMOOTH);
+  };
+  const gain = (value = 1) => {
+    const g = ctx.createGain();
+    g.gain.value = value;
+    return g;
+  };
+  const biquad = (type, freq, q = 0.7, dB = 0) => {
+    const f = ctx.createBiquadFilter();
+    f.type = type;
+    f.frequency.value = freq;
+    f.Q.value = q;
+    f.gain.value = dB;
+    return f;
+  };
+  const lfo = (type, rate) => {
+    const o = ctx.createOscillator();
+    o.type = type;
+    o.frequency.value = rate;
+    o.start();
+    return o;
+  };
+  // One second of a rising ramp, -1 to 1: played at playbackRate r it repeats r times a second.
+  let ramp = null;
+  const rampBuffer = () => {
+    if (ramp) return ramp;
+    ramp = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate);
+    const d = ramp.getChannelData(0);
+    for (let i = 0; i < d.length; i++) d[i] = -1 + (2 * i) / d.length;
+    return ramp;
+  };
+  // A list of nodes connected in a row; returns [first, last].
+  const series = (nodes) => {
+    for (let i = 1; i < nodes.length; i++) nodes[i - 1].connect(nodes[i]);
+    return [nodes[0], nodes[nodes.length - 1]];
+  };
+  const setBands = (filters, bands) => bands.forEach((b, i) => {
+    set(filters[i].frequency, Math.min(finite(b.freq, 1000), ctx.sampleRate / 2 - 100));
+    set(filters[i].gain, finite(b.gain, 0));
+    set(filters[i].Q, finite(b.q, 0.7));
+  });
+
+  // --- One builder per plan kind: returns { input, output, update(plan), stop() } ---
+  const builders = {
+    pass() {
+      const g = gain();
+      return { input: g, output: g, update() {} };
+    },
+
+    eq(p) {
+      const filters = p.bands.map((b) => biquad(b.type, b.freq, b.q, b.gain));
+      if (!filters.length) return builders.pass();
+      const [input, output] = series(filters);
+      return { input, output, update: (q) => setBands(filters, q.bands) };
+    },
+
+    comp(p) {
+      const comp = ctx.createDynamicsCompressor();
+      const filters = p.bands.map((b) => biquad(b.type, b.freq, b.q, b.gain));
+      const [, output] = series([comp, ...filters]);
+      const update = (q) => {
+        set(comp.threshold, q.threshold);
+        set(comp.ratio, q.ratio);
+        set(comp.knee, q.knee);
+        set(comp.attack, q.attack);
+        set(comp.release, q.release);
+        setBands(filters, q.bands);
+      };
+      update(p);
+      return { input: comp, output, update };
+    },
+
+    envfilter(p) {
+      const input = gain();
+      const filter = biquad(p.type, p.base, p.q);
+      input.connect(filter);
+      // Envelope follower: rectify, smooth, scale, and push the filter's frequency.
+      const rect = ctx.createWaveShaper();
+      rect.curve = curveOf('abs');
+      const smooth = biquad('lowpass', p.smoothHz, 0.5);
+      const amount = gain(0);
+      series([input, rect, smooth, amount]);
+      amount.connect(filter.frequency);
+      // Played notes average about 0.2 after rectifying (loops peak at 0.5): a GUESS.
+      const update = (q) => {
+        set(filter.frequency, Math.max(20, q.base));
+        set(filter.Q, q.q);
+        set(smooth.frequency, q.smoothHz);
+        set(amount.gain, q.range * 5);
+      };
+      update(p);
+      return { input, output: filter, update };
+    },
+
+    lfofilter(p) {
+      const filter = biquad(p.type, p.base, p.q);
+      const osc = lfo(p.wave, p.rate);
+      const depth = gain(0);
+      osc.connect(depth).connect(filter.frequency);
+      const update = (q) => {
+        set(filter.frequency, q.base + q.range / 2);
+        set(depth.gain, q.range / 2);
+        set(filter.Q, q.q);
+        set(osc.frequency, q.rate);
+      };
+      update(p);
+      return { input: filter, output: filter, update, stop: () => osc.stop() };
+    },
+
+    drive(p) {
+      const pre = gain(p.preGain);
+      const shaper = ctx.createWaveShaper();
+      shaper.curve = curveOf(p.curve);
+      shaper.oversample = '4x';
+      const dc = biquad('highpass', 25, 0.7);
+      const tone = biquad('lowpass', p.toneHz, 0.7);
+      const bands = p.bands.map((b) => biquad(b.type, b.freq, b.q, b.gain));
+      const post = gain(postGain(p.preGain));
+      const [input, output] = series([pre, shaper, dc, tone, ...bands, post]);
+      const update = (q) => {
+        set(pre.gain, q.preGain);
+        set(post.gain, postGain(q.preGain));
+        set(tone.frequency, q.toneHz);
+        setBands(bands, q.bands);
+      };
+      return { input, output, update };
+    },
+
+    amp(p) {
+      const bands = p.bands.map((b) => biquad(b.type, b.freq, b.q, b.gain));
+      const pre = gain(p.preGain);
+      const shaper = ctx.createWaveShaper();
+      shaper.curve = curveOf(p.curve);
+      shaper.oversample = '4x';
+      const post = gain(postGain(p.preGain));
+      const hp = biquad('highpass', p.cabHighpass, 0.7);
+      // Two low-passes in a row: a steeper roll-off, roughly like a speaker.
+      const lp1 = biquad('lowpass', p.cabLowpass, 0.7);
+      const lp2 = biquad('lowpass', p.cabLowpass * 1.4, 0.5);
+      const [input, output] = series([...bands, pre, shaper, post, hp, lp1, lp2]);
+      const update = (q) => {
+        setBands(bands, q.bands);
+        set(pre.gain, q.preGain);
+        set(post.gain, postGain(q.preGain));
+        set(hp.frequency, q.cabHighpass);
+        set(lp1.frequency, q.cabLowpass);
+        set(lp2.frequency, q.cabLowpass * 1.4);
+      };
+      return { input, output, update };
+    },
+
+    // Chorus, flanger and vibrato: two delay lines swung by one LFO in opposite
+    // directions, one per side, for some stereo width.
+    chorus(p) {
+      const input = gain();
+      const hp = biquad('highpass', Math.max(10, p.lowCut), 0.7);
+      const tone = biquad('lowpass', p.toneHz, 0.7);
+      const merger = ctx.createChannelMerger(2);
+      const osc = lfo('sine', p.rate);
+      const sides = [1, -1].map((sign, ch) => {
+        const delay = ctx.createDelay(0.1);
+        delay.delayTime.value = p.delayMs / 1000;
+        const depth = gain(0);
+        osc.connect(depth).connect(delay.delayTime);
+        const fb = gain(0);
+        hp.connect(delay);
+        delay.connect(fb).connect(delay);
+        delay.connect(merger, 0, ch);
+        return { delay, depth, fb, sign };
+      });
+      input.connect(hp);
+      merger.connect(tone);
+      const update = (q) => {
+        set(hp.frequency, Math.max(10, q.lowCut));
+        set(tone.frequency, q.toneHz);
+        set(osc.frequency, q.rate);
+        for (const s of sides) {
+          set(s.delay.delayTime, q.delayMs / 1000);
+          set(s.depth.gain, (s.sign * q.depthMs) / 2000);
+          set(s.fb.gain, q.feedback);
+        }
+      };
+      update(p);
+      return { input, output: tone, update, stop: () => osc.stop() };
+    },
+
+    phaser(p) {
+      const stages = Array.from({ length: p.stages }, () => biquad('allpass', p.base, p.q));
+      const osc = lfo('sine', p.rate);
+      const depth = gain(0);
+      osc.connect(depth);
+      for (const s of stages) depth.connect(s.frequency);
+      const [input, output] = series(stages);
+      const update = (q) => {
+        const top = q.base * 2 ** q.octaves;
+        for (const s of stages) {
+          set(s.frequency, (q.base + top) / 2);
+          set(s.Q, q.q);
+        }
+        set(depth.gain, (top - q.base) / 2);
+        set(osc.frequency, q.rate);
+      };
+      update(p);
+      return { input, output, update, stop: () => osc.stop() };
+    },
+
+    tremolo(p) {
+      const amp = gain(1);
+      const osc = lfo(p.wave, p.rate);
+      const depth = gain(0);
+      osc.connect(depth).connect(amp.gain);
+      const update = (q) => {
+        set(amp.gain, 1 - q.depth / 2);
+        set(depth.gain, q.depth / 2);
+        set(osc.frequency, q.rate);
+      };
+      update(p);
+      return { input: amp, output: amp, update, stop: () => osc.stop() };
+    },
+
+    pan(p) {
+      const panner = ctx.createStereoPanner();
+      const osc = lfo(p.wave, p.rate);
+      const depth = gain(0);
+      osc.connect(depth).connect(panner.pan);
+      const update = (q) => {
+        set(depth.gain, q.depth);
+        set(osc.frequency, q.rate);
+      };
+      update(p);
+      return { input: panner, output: panner, update, stop: () => osc.stop() };
+    },
+
+    ring(p) {
+      const amp = gain(0);
+      const osc = lfo('sine', p.freq);
+      osc.connect(amp.gain);
+      return { input: amp, output: amp, update: (q) => set(osc.frequency, q.freq), stop: () => osc.stop() };
+    },
+
+    // Pitch shifter: each voice reads the signal through two delay taps whose
+    // delay slides along a ramp and crossfades between them, the classic
+    // delay-line pitch shifter. Grainy, but octaves and harmonies come through.
+    // The ramp is a looped buffer, not an oscillator: built-in sawtooth waves
+    // are scaled down to make room for their ripple, which would detune the shift.
+    pitch(p) {
+      const input = gain();
+      const pre = ctx.createDelay(1);
+      pre.delayTime.value = p.preDelayMs / 1000;
+      const output = gain();
+      input.connect(pre);
+      const WINDOW = 0.07; // seconds of delay each tap sweeps over
+      const voices = p.voices.map(() => {
+        const level = gain(0);
+        // Two taps half a cycle apart (the second ramp starts halfway): they take turns.
+        const taps = [0, 0.5].map((offset) => {
+          const delay = ctx.createDelay(1);
+          delay.delayTime.value = WINDOW / 2;
+          const ramp = ctx.createBufferSource();
+          ramp.buffer = rampBuffer();
+          ramp.loop = true;
+          ramp.playbackRate.value = 0.01;
+          const sweep = gain(0);
+          ramp.connect(sweep).connect(delay.delayTime);
+          const shaper = ctx.createWaveShaper();
+          shaper.curve = curveOf('window');
+          const fade = gain(0);
+          ramp.connect(shaper).connect(fade.gain);
+          pre.connect(delay).connect(fade).connect(level);
+          ramp.start(0, offset);
+          return { ramp, sweep };
+        });
+        level.connect(output);
+        return { level, taps };
+      });
+      const update = (q) => {
+        q.voices.forEach((v, i) => {
+          const voice = voices[i];
+          const ratio = 2 ** (v.semitones / 12);
+          // The ramp slides the delay by WINDOW per cycle: pitch ratio = 1 -/+ WINDOW * rate.
+          const rate = Math.max(0.01, Math.abs(1 - ratio) / WINDOW);
+          const dir = ratio < 1 ? 1 : -1;
+          voice.taps.forEach((t) => {
+            set(t.ramp.playbackRate, rate);
+            set(t.sweep.gain, (dir * WINDOW) / 2);
+          });
+          set(voice.level.gain, v.level);
+        });
+        set(pre.delayTime, q.preDelayMs / 1000);
+      };
+      update(p);
+      return {
+        input,
+        output,
+        update,
+        stop: () => voices.forEach((v) => v.taps.forEach((t) => t.ramp.stop())),
+      };
+    },
+
+    delay(p) {
+      const delay = ctx.createDelay(5);
+      delay.delayTime.value = p.timeMs / 1000;
+      const damp = biquad('lowpass', p.dampHz, 0.5);
+      const fb = gain(p.feedback);
+      delay.connect(damp).connect(fb).connect(delay);
+      const osc = lfo('sine', Math.max(0.01, p.modRate));
+      const wow = gain(0);
+      osc.connect(wow).connect(delay.delayTime);
+      const update = (q) => {
+        set(delay.delayTime, q.timeMs / 1000);
+        set(damp.frequency, q.dampHz);
+        set(fb.gain, q.feedback);
+        set(osc.frequency, Math.max(0.01, q.modRate));
+        set(wow.gain, q.modMs / 1000);
+      };
+      update(p);
+      return { input: delay, output: damp, update, stop: () => osc.stop() };
+    },
+
+    reverb(p) {
+      const pre = ctx.createDelay(1.1);
+      pre.delayTime.value = p.preDelayMs / 1000;
+      const conv = ctx.createConvolver();
+      pre.connect(conv);
+      let made = '';
+      let timer = null;
+      const make = (q) => {
+        // Re-make the impulse only when its sound changes (it takes a moment).
+        const key = `${q.decay.toFixed(2)}:${Math.round(q.toneHz)}:${q.gated}`;
+        if (key === made) return;
+        made = key;
+        const [l, r] = reverbImpulse(ctx.sampleRate, q);
+        const buf = ctx.createBuffer(2, l.length, ctx.sampleRate);
+        buf.copyToChannel(l, 0);
+        buf.copyToChannel(r, 1);
+        conv.buffer = buf;
+      };
+      make(p);
+      const update = (q) => {
+        set(pre.delayTime, q.preDelayMs / 1000);
+        clearTimeout(timer);
+        timer = setTimeout(() => make(q), 150);
+      };
+      return { input: pre, output: conv, update, stop: () => clearTimeout(timer) };
+    },
+  };
+
+  // Every block gets the same wrapper: dry and wet levels, output level, and
+  // the footswitch (off = the sound goes straight through).
+  function block(entry) {
+    const fx = (builders[entry.plan.kind] ?? builders.pass)(entry.plan);
+    const input = gain();
+    const dry = gain(0);
+    const wet = gain(0);
+    const out = gain(1);
+    input.connect(dry).connect(out);
+    input.connect(fx.input);
+    fx.output.connect(wet).connect(out);
+    const update = (e) => {
+      const p = e.plan;
+      const on = !e.off;
+      set(wet.gain, on ? finite(p.wet, 1) : 0);
+      set(dry.gain, on ? finite(p.dry, 0) : 1);
+      set(out.gain, on ? finite(p.out, 1) : 1);
+      fx.update(p);
+    };
+    update(entry);
+    return {
+      input,
+      output: out,
+      update,
+      stop() {
+        fx.stop?.();
+        input.disconnect();
+        out.disconnect();
+      },
+    };
+  }
+
+  // --- The fixed part: source -> mono input -> chain -> level -> volume -> limiter -> speakers ---
+  const inputBus = ctx.createGain();
+  // Mono in, like a bass or guitar cable (a stereo file or interface is mixed down).
+  inputBus.channelCount = 1;
+  inputBus.channelCountMode = 'explicit';
+  inputBus.channelInterpretation = 'speakers';
+  const chainOut = gain(1);
+  const level = gain(1);
+  const dryPath = gain(0);
+  const volume = gain(0.7);
+  const limiter = ctx.createDynamicsCompressor();
+  limiter.threshold.value = -6;
+  limiter.knee.value = 0;
+  limiter.ratio.value = 20;
+  limiter.attack.value = 0.003;
+  limiter.release.value = 0.15;
+  chainOut.connect(level).connect(volume);
+  inputBus.connect(dryPath).connect(volume);
+  volume.connect(limiter).connect(ctx.destination);
+
+  let blocks = [];
+  let shape = null;
+  let dryOnly = false;
+  let pending = null;
+  let source = null;
+
+  function wire() {
+    let from = inputBus;
+    for (const b of blocks) {
+      from.connect(b.input);
+      from = b.output;
+    }
+    from.connect(chainOut);
+  }
+
+  function rebuild(planned) {
+    inputBus.disconnect();
+    inputBus.connect(dryPath);
+    for (const b of blocks) b.stop();
+    blocks = planned.map(block);
+    wire();
+  }
+
+  return {
+    // planned: from planChain(); newShape: from chainShape(). Same shape = turn
+    // the knobs in place; a new shape is rebuilt behind a short fade.
+    setChain(planned, newShape) {
+      if (newShape === shape && !pending) {
+        planned.forEach((entry, i) => blocks[i].update(entry));
+        return;
+      }
+      shape = newShape;
+      if (pending) { pending.planned = planned; return; }
+      pending = { planned };
+      set(chainOut.gain, 0);
+      setTimeout(() => {
+        rebuild(pending.planned);
+        pending = null;
+        set(chainOut.gain, dryOnly ? 0 : 1);
+      }, blocks.length ? 60 : 0);
+    },
+    // Hear the source without any effects, to compare.
+    setDry(on) {
+      dryOnly = on;
+      set(chainOut.gain, on ? 0 : 1);
+      set(dryPath.gain, on ? 1 : 0);
+    },
+    setVolume(v) { set(volume.gain, v); },
+    setLevel(v) { set(level.gain, v); },
+    // A looping AudioBuffer or a MediaStream (live input).
+    play(input) {
+      this.stopSource();
+      if (input instanceof AudioBuffer) {
+        const node = ctx.createBufferSource();
+        node.buffer = input;
+        node.loop = true;
+        node.connect(inputBus);
+        node.start();
+        source = node;
+      } else {
+        source = ctx.createMediaStreamSource(input);
+        source.connect(inputBus);
+      }
+    },
+    stopSource() {
+      if (!source) return;
+      try { source.stop?.(); } catch { /* already stopped */ }
+      source.disconnect();
+      source = null;
+    },
+  };
+}

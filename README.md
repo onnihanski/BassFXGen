@@ -13,6 +13,10 @@ The page has four tabs next to the recipe card: **Create** (the modes below), **
 (patch of the day, Sounds like presets, community patches), **Saved** (favourites and setlists)
 and **Pedal** (MIDI). On phones the tabs sit at the bottom of the screen.
 
+- **Listen:** hear a recipe without the pedal. The recipe card plays a built-in bass loop (guitar loops on
+  the G2 Four), your own audio file or live input from an audio interface through a Web Audio copy of the chain,
+  and changes as you turn knobs. It's a rough sketch made in the browser, not Zoom's real sound; synths and some
+  special effects are heard dry.
 - **Style mode:** pick a genre, playing style and tone, and get a chain that fits, with a little
   random variation so each click gives a new version.
 - **Describe mode:** type a few words ("warm 80s chorus", "very fuzzy stoner, no reverb", "Flea slap")
