@@ -76,6 +76,8 @@
     "js/ratings.js",
     "js/recipe-image.js",
     "js/rules.js",
+    "js/setlist-ui.js",
+    "js/setlist.js",
     "js/share-link.js",
     "js/song-tones.js",
     "js/sounds-like-ui.js",
