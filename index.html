@@ -292,6 +292,10 @@
             <input id="listen-tempo" type="number" min="40" max="250" step="1" value="100" inputmode="numeric" aria-label="Loop tempo in beats per minute">
           </label>
           <button type="button" id="listen-tap" class="listen-tap" title="Tap four times at the tempo you want">Tap</button>
+          <label class="listen-drums"><span class="visually-hidden">Drums</span>
+            <select id="listen-drums" aria-label="Drums to play along" title="Drums made in your browser to play along with. Auto follows the recipe's rhythm."></select>
+          </label>
+          <label class="option listen-count-in" title="One bar of clicks before the loop starts"><input id="listen-count-in" type="checkbox"> Count-in</label>
           <label class="listen-cab"><span class="visually-hidden">Speaker cabinet</span>
             <select id="listen-cab" aria-label="Speaker cabinet for the amps" title="Speaker cabinet for the amps in the recipe">
               <option value="auto">Cab: built-in</option>
