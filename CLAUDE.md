@@ -42,7 +42,7 @@ js/param-grid.js    nuppien todelliset askeleet (step/steps/stepsByMode, #27) (p
 js/tone-profile.js  sävyprofiili (basso/keski/diskantti, drive, kompressio, modulaatio, delay, reverb, oktaavi) → resepti; yhteinen "Match from audio"- ja "Describe your tone" -toiminnoille (#61) (puhdas, testattava)
 js/audio-analysis.js äänitiedoston mittaus → sävyprofiili, Web Audio vain sivulla (#61) (puhdas, testattava)
 js/match-ui.js      "Match from audio" -osio (#61)
-js/share-link.js    jakolinkki: resepti sivun osoitteessa (#v1/...), purku tarkistaa datan ja säännöt (#56) (puhdas, testattava)
+js/share-link.js    jakolinkki: resepti sivun osoitteessa (#v2/..., v1 aukeaa yhä), muistiinpanot, nimimerkki, "based on", setlist-linkit (#set1/...); formaatti issuessa #73, pidä vakaana (galleria käyttää) (puhdas, testattava)
 js/daily.js         päivän patch: päivämäärästä siemen ja tyyli, sama kaikille (#76) (puhdas, testattava)
 js/daily-ui.js      "Patch of the day" -osio (#76)
 js/describe.js      Describe-tila: vapaa tekstikuvaus → resepti sanaston ja tyylipohjien avulla (puhdas, testattava)
@@ -52,7 +52,7 @@ data/g2four-styles.json  G2 Fourin tyylipohjat (sama muoto)
 data/tone-words.json  Describe-tilan sanasto (sanat → genre, soittotyyli, sointi, efektit, "no X"); molemmille pedaaleille
 data/zoom-b2four-midi.json  Zoomin efekti-ID:t ja nuppien raakaarvot (lähde: thammer/zoom-explorer, MIT; ei Zoomin)
 docs/               Zoomin viralliset PDF:t (Effects List, Operation Manual)
-tests/
+tests/              tests/fixtures/knob-order.json lukitsee nuppien järjestyksen jakolinkkejä varten (älä järjestä nuppeja uudelleen)
 ```
 
 ## Data: effects.json

@@ -134,6 +134,7 @@
         </div>
         <button type="button" id="edit-chain" aria-pressed="false" disabled>Edit chain</button>
         <button type="button" id="copy" disabled>Copy as text</button>
+        <!-- "Share" on phones (system share sheet), "Copy share link" elsewhere (js/main.js). -->
         <button type="button" id="copy-link" disabled>Copy share link</button>
       </div>
       <div class="patch-fields">
@@ -143,6 +144,13 @@
         <label>Level
           <input id="midi-level" type="number" min="0" max="100" step="1" inputmode="numeric" placeholder="Keep">
         </label>
+        <label>Your nickname
+          <input id="nickname" type="text" maxlength="24" autocomplete="nickname" placeholder="On links you share">
+        </label>
+        <label class="notes-field">Notes
+          <textarea id="patch-notes" rows="2" maxlength="200" placeholder="Optional: how to play it, what it's for. Travels with the share link."></textarea>
+        </label>
+        <p id="recipe-credit" class="credit" hidden></p>
       </div>
       <ol id="slots" class="slots"></ol>
       <p id="status" class="status" role="status" aria-live="polite"></p>
@@ -191,6 +199,20 @@
           <button type="button" id="import-fav">Import from JSON file</button>
           <input type="file" id="import-file" accept=".json,application/json" hidden>
         </div>
+        <div class="setlist-share">
+          <label for="setlist-name">Setlist name</label>
+          <input id="setlist-name" type="text" maxlength="60" placeholder="Optional, e.g. Friday gig">
+          <button type="button" id="share-setlist" disabled>Share all as a setlist</button>
+        </div>
+        <section id="setlist" class="setlist" aria-labelledby="setlist-title" hidden>
+          <h3 id="setlist-title">Shared setlist</h3>
+          <p id="setlist-meta" class="muted"></p>
+          <ol id="setlist-list" class="setlist-list"></ol>
+          <div class="setlist-actions">
+            <button type="button" id="setlist-save">Save all to favourites</button>
+            <button type="button" id="setlist-close">Close</button>
+          </div>
+        </section>
         <p id="fav-empty" class="fav-empty">No favourites yet.</p>
         <ul id="fav-list" class="fav-list"></ul>
         <p id="fav-status" class="status" role="status" aria-live="polite"></p>
