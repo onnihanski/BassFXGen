@@ -1991,6 +1991,7 @@ async function init() {
     openRecipe: openSetlistSong, share: shareSetlistLink,
     copyCueSheet: (setlist, statusEl) => copyText(cueSheetText(setlist, effectsById, pedal), 'Cue sheet copied, with every knob.', statusEl),
     saveCueImage: (setlist) => saveCueSheetImage({ setlist, pedal }),
+    getPedalUi: () => pedalUi,
   });
   // Describe mode is optional: without its vocabulary the other modes still work.
   try {

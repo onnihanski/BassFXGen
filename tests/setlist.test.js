@@ -142,3 +142,44 @@ test('itemsForLink sends the song as the name and the note as recipe notes', () 
   assert.equal(favs[1].name, 'Patch 2');
   assert.equal(s.items[0].recipe.notes, undefined);
 });
+
+// --- Loading into the pedal (#128) ---
+import { findEmptyRun, pedalNameFor, setPatchNumbers, patchRange } from '../js/setlist.js';
+
+test('findEmptyRun finds the first long enough run of empty patches', () => {
+  const empty = [3, 5, 6, 7, 10, 11, 12, 13];
+  assert.deepEqual(findEmptyRun(empty, 1), [3]);
+  assert.deepEqual(findEmptyRun(empty, 3), [5, 6, 7]);
+  assert.deepEqual(findEmptyRun(empty, 4), [10, 11, 12, 13]);
+  assert.deepEqual(findEmptyRun(empty, 2, 8), [10, 11]);
+  assert.equal(findEmptyRun(empty, 5), null);
+  assert.equal(findEmptyRun(empty, 0), null);
+  assert.equal(findEmptyRun([], 1), null);
+});
+
+test('pedalNameFor uses only characters the pedal allows, cut to its length', () => {
+  const it = item(1, 'Funk');
+  assert.equal(pedalNameFor(it), 'Funk');
+  assert.equal(pedalNameFor({ ...it, song: 'Night Bus' }), 'Night Bus');
+  assert.equal(pedalNameFor({ ...it, recipe: { ...it.recipe, patchName: 'SLAP' }, song: 'x' }), 'SLAP');
+  assert.equal(pedalNameFor({ ...it, song: 'Hääyö — a very long title' }), 'Hy a very long');
+  assert.equal(pedalNameFor({ ...it, name: 'ÄÖ', song: '' }), 'BassFXGen');
+});
+
+test('setPatchNumbers stores where each song went and survives a reload', () => {
+  const s = setPatchNumbers(setOf(1, 2, 3), [21, 22, null], NOW);
+  assert.deepEqual(s.items.map((i) => i.patch), [21, 22, undefined]);
+  assert.equal(s.loadedAt, NOW.toISOString());
+  const store = memoryStorage();
+  saveSetlists(store, [s], B2);
+  const loaded = loadSetlists(store, byId, B2).setlists[0];
+  assert.deepEqual(loaded.items.map((i) => i.patch), [21, 22, undefined]);
+  assert.equal(loaded.loadedAt, NOW.toISOString());
+  assert.equal(setPatchNumbers(s, []).items[0].patch, undefined);
+});
+
+test('patchRange words', () => {
+  assert.equal(patchRange([21, 22, 23]), 'patches 21–23');
+  assert.equal(patchRange([7]), 'patch 7');
+  assert.equal(patchRange([]), '');
+});
