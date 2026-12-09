@@ -30,7 +30,8 @@ Käyttäjä näppäilee reseptin pedaaliin käsin. Vaihe 1 ei kommunikoi pedaali
 index.html
 css/style.css
 js/main.js          käyttöliittymä
-js/generator.js     generointilogiikka (puhdas, ei DOM:ia → testattava)
+js/generator.js     generointilogiikka (puhdas, ei DOM:ia → testattava); generateNear = "More like this" (#121)
+js/ratings.js       tykkäykset: efektipainot ja nuppien kallistus (knobLeanings, #120) (puhdas, testattava)
 js/rules.js         ketjun järjestys- ja rajoitussäännöt
 js/random.js        siemennettävä satunnaislukugeneraattori (mulberry32)
 js/zoom-sysex.js    Zoomin SysEx-viestit (puhdas, testattava), vaihe 2
@@ -92,6 +93,8 @@ data/tone-words.json  Describe-tilan sanasto (sanat → genre, soittotyyli, soin
 data/zoom-b2four-midi.json  Zoomin efekti-ID:t ja nuppien raakaarvot (lähde: thammer/zoom-explorer, MIT; ei Zoomin)
 docs/               Zoomin viralliset PDF:t (Effects List, Operation Manual)
 tests/              tests/fixtures/knob-order.json lukitsee nuppien järjestyksen jakolinkkejä varten (älä järjestä nuppeja uudelleen)
+                    tests/fixtures/golden-recipes.json lukitsee vanhojen siementen reseptit (uudet valinnat pois päältä = sama tulos);
+                    kirjoita uudelleen (node tests/helpers/write-golden.mjs) vain, kun tuloksen muutos on tarkoituksellinen
 ```
 
 ## Data: effects.json

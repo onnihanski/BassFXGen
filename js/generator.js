@@ -4,6 +4,7 @@ import { createRng } from './random.js';
 import { categoryFits, categoryRank, sortByOrder } from './rules.js';
 import { DEFAULT_PEDAL } from './pedals.js';
 import { gridOf, snapToGrid, linkValues } from './param-grid.js';
+import { knobWeight, likedCentre, STYLE_PULL } from './ratings.js';
 
 const DEFAULT_MIN_SIZE = 3;
 
@@ -30,17 +31,21 @@ export function cappedParam(param, cap = GAIN_CAP) {
 }
 
 // A random valid value for one parameter.
-// The rng is drawn the same number of times with or without the cap,
-// so a seed picks the same effects either way.
-export function randomValue(param, rng) {
-  if (param.type === 'list') return rng.pick(param.values);
+// The rng is drawn the same number of times with or without the cap, and with
+// or without a weight, so a seed picks the same effects either way.
+// weight: optional function value -> weight (> 0) from the ratings (knobWeight).
+export function randomValue(param, rng, weight = null) {
+  const values = param.type === 'list' ? param.values : gridOf(param);
   // One draw, like rng.int(0, steps): plain 1 or 0.1 steps give the same values as before.
-  return rng.pick(gridOf(param));
+  return weight ? weightedPick(values, weight, rng) : rng.pick(values);
 }
 
-export function randomValues(effect, rng, cap = GAIN_CAP) {
+// lean: optional knob leanings (knobLeanings in ratings.js).
+export function randomValues(effect, rng, cap = GAIN_CAP, lean = null) {
   const values = {};
-  for (const param of effect.params) values[param.name] = randomValue(cappedParam(param, cap), rng);
+  for (const param of effect.params) {
+    values[param.name] = randomValue(cappedParam(param, cap), rng, knobWeight(lean, effect.id, param.name));
+  }
   return linkValues(effect, values);
 }
 
@@ -57,6 +62,9 @@ export function randomValues(effect, rng, cap = GAIN_CAP) {
 // options.weights: optional Map effectId -> weight (> 0) from ratings (js/ratings.js).
 //   Effects with a bigger weight come up more often. Without it the result is
 //   exactly what it was before ratings existed, so old seeds still reproduce.
+// options.lean: optional knob leanings (knobLeanings in js/ratings.js). Knob values
+//   lean toward liked settings and away from disliked ones. It uses the same rng
+//   draws, so a seed picks the same effects with or without it.
 // options.gainCap: highest value for gain-type knobs (default GAIN_CAP, null = no cap).
 // Returns { seed, slots: [{ effectId, name, category, values, locked }] }.
 export function generateRandom(effects, seed, options = {}) {
@@ -102,7 +110,7 @@ export function generateRandom(effects, seed, options = {}) {
     effectId: c.effect.id,
     name: c.effect.name,
     category: c.effect.category,
-    values: randomValues(c.effect, rng, options.gainCap === undefined ? GAIN_CAP : options.gainCap),
+    values: randomValues(c.effect, rng, options.gainCap === undefined ? GAIN_CAP : options.gainCap, options.lean),
     locked: false,
   });
   return { pedal: pedal.id, seed, slots };
@@ -115,6 +123,8 @@ export function generateRandom(effects, seed, options = {}) {
 // options.weights: optional Map effectId -> weight from ratings; where a template
 //   slot has several choices, heavier ones are picked more often.
 // options.pedal: pedal profile (default B2 Four); styles must be that pedal's templates.
+// options.lean: optional knob leanings; range values move toward the liked centre
+//   before the variation, and list values picked from several lean too. No extra rng draws.
 // options.gainCap: as in generateRandom.
 // Returns { seed, style: { genre, playingStyle, tone, label }, slots }.
 export const DEFAULT_VARIATION = 0.05;
@@ -158,7 +168,7 @@ export function generateFromStyle(effects, styles, seed, choice, options = {}) {
     effectId: c.effect.id,
     name: c.effect.name,
     category: c.effect.category,
-    values: styleValues(c.effect, c.values, modifiers, variation, rng, cap),
+    values: styleValues(c.effect, c.values, modifiers, variation, rng, cap, options.lean),
     locked: false,
   }));
 
@@ -169,6 +179,91 @@ export function generateFromStyle(effects, styles, seed, choice, options = {}) {
     style: { genre: genre.id, playingStyle: playingStyle?.id ?? '', tone: tone?.id ?? '', label },
     slots,
   };
+}
+
+// "More like this" (#121): a recipe near the parent one.
+// Each unlocked slot keeps its effect, except with chance `distance` it swaps to
+// another effect of the same category; every knob of a kept effect moves by up
+// to distance x its range (on its real steps), and a list knob moves to a
+// neighbouring value with chance `distance`. A swapped-in effect gets random
+// values (leaned, if options.lean is given). Locked slots and switched-off
+// slots stay as they are, and the slot order is the parent's (it may be hand-set).
+// A gain knob is kept at or under the cap unless the parent already had it
+// higher (a hand-set value), in which case it doesn't go above the parent's.
+// options: { distance (default NEAR_DISTANCES.vary), pedal, gainCap, lean, installedAddons }.
+// The seed alone doesn't recreate the result (the parent is an input), so it
+// carries near: { distance, of } for the card and the copied text.
+export const NEAR_DISTANCES = { nudge: 0.06, vary: 0.12, shake: 0.25 };
+
+export function generateNear(effects, parent, seed, options = {}) {
+  const distance = options.distance ?? NEAR_DISTANCES.vary;
+  if (!(distance >= 0 && distance <= 1)) throw new RangeError(`distance must be 0–1, got ${distance}`);
+  const pedal = options.pedal ?? DEFAULT_PEDAL;
+  const cap = options.gainCap === undefined ? GAIN_CAP : options.gainCap;
+  const installed = new Set(options.installedAddons ?? []);
+  const byId = new Map(effects.map((e) => [e.id, e]));
+  const rng = createRng(seed);
+  const used = new Set(parent.slots.map((s) => s.effectId));
+
+  const slots = parent.slots.map((slot) => {
+    const effect = byId.get(slot.effectId);
+    if (slot.locked || !effect) return { ...slot, values: { ...slot.values } };
+    // One draw per slot for the swap, even when no swap is possible, so the
+    // knob draws below stay in step.
+    const swap = rng.next() < distance;
+    const others = swap
+      ? effects.filter((e) => e.category === effect.category && !used.has(e.id) && (!e.addon || installed.has(e.id)))
+      : [];
+    if (others.length) {
+      const next = rng.pick(others);
+      used.add(next.id);
+      return {
+        ...slot,
+        effectId: next.id, name: next.name, category: next.category,
+        values: randomValues(next, rng, cap, options.lean),
+      };
+    }
+    return { ...slot, values: nearValues(effect, slot.values, distance, rng, cap) };
+  });
+
+  const of = parent.near ? 'a variation'
+    : !parent.edited && Number.isInteger(parent.seed) ? `seed ${parent.seed}`
+    : 'an edited recipe';
+  const recipe = { pedal: pedal.id, seed, slots, near: { distance, of } };
+  if (parent.style) recipe.style = { ...parent.style };
+  return recipe;
+}
+
+// Knob values moved a little from the parent's. Two draws per knob.
+function nearValues(effect, parentValues, distance, rng, cap) {
+  const values = {};
+  for (const param of effect.params) {
+    const old = parentValues[param.name];
+    const move = rng.next();
+    const amount = rng.next() * 2 - 1;
+    if (param.type === 'list') {
+      const i = param.values.indexOf(old);
+      if (i === -1) {
+        values[param.name] = param.values[0];
+        continue;
+      }
+      let j = i;
+      if (move < distance) j = Math.min(param.values.length - 1, Math.max(0, i + (amount < 0 ? -1 : 1)));
+      // A gain-type list value (Sun CB's DIST) doesn't climb past the cap or the parent's value.
+      const limit = Math.max(Number(old), cap ?? Infinity);
+      values[param.name] = GAIN_PARAMS.includes(param.name) && Number(param.values[j]) > limit ? old : param.values[j];
+      continue;
+    }
+    if (typeof old !== 'number' || !Number.isFinite(old)) {
+      values[param.name] = snapToGrid(param, (param.min + param.max) / 2);
+      continue;
+    }
+    let max = param.max;
+    if (cap !== null && cap !== undefined && GAIN_PARAMS.includes(param.name)) max = Math.min(param.max, Math.max(cap, old));
+    const number = old + amount * distance * (param.max - param.min);
+    values[param.name] = snapToGrid(param, Math.min(max, Math.max(param.min, number)));
+  }
+  return linkValues(effect, values);
 }
 
 // Weight of an effect; unknown or invalid weights count as 1.
@@ -205,13 +300,16 @@ function findStyle(list, id, what) {
 
 // Values for one effect: template value, then modifiers, then a little variation,
 // then the gain cap. The cap uses no rng draws, so it doesn't change which effects a seed picks.
-function styleValues(effect, templateValues, modifiers, variation, rng, cap) {
+function styleValues(effect, templateValues, modifiers, variation, rng, cap, lean = null) {
   const values = {};
   for (const fullParam of effect.params) {
     const param = cappedParam(fullParam, cap);
     let value = templateValues[param.name];
     if (param.type === 'list') {
-      if (Array.isArray(value)) value = rng.pick(value);
+      if (Array.isArray(value)) {
+        const weight = knobWeight(lean, effect.id, param.name);
+        value = weight ? weightedPick(value, weight, rng) : rng.pick(value);
+      }
       for (const m of modifiers) {
         const set = m.set?.[param.name];
         if (set !== undefined && param.values.includes(set)) value = set;
@@ -224,6 +322,8 @@ function styleValues(effect, templateValues, modifiers, variation, rng, cap) {
       const span = param.max - param.min;
       let number = value ?? (param.min + param.max) / 2;
       for (const m of modifiers) number += (m.adjust?.[param.name] ?? 0) * span;
+      const liked = likedCentre(lean, effect.id, param.name);
+      if (liked) number += STYLE_PULL * liked.strength * (liked.value - number);
       number += (rng.next() * 2 - 1) * variation * span;
       values[param.name] = snapToGrid(param, Math.min(param.max, Math.max(param.min, number)));
     }
@@ -262,6 +362,7 @@ export function recipeToText(recipe, effectsById, pedal = DEFAULT_PEDAL) {
   // With the ratings bias on, the seed alone doesn't recreate the recipe either.
   const biasNote = recipe.biased ? ', leaned to ratings' : '';
   const origin = recipe.edited ? 'edited'
+    : recipe.near ? `variation of ${recipe.near.of}, seed ${recipe.seed}`
     : recipe.matched ? `matched from ${recipe.matched}`
     : recipe.preset ? 'sounds-like preset'
     : recipe.seed === null ? 'read from the pedal' : `seed ${recipe.seed}`;

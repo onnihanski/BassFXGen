@@ -1,6 +1,8 @@
 // UI: loads the effect data, rolls recipes and renders the recipe card.
 
-import { generateRandom, generateFromStyle, formatValue, randomValues } from './generator.js';
+import {
+  generateRandom, generateFromStyle, generateNear, NEAR_DISTANCES, formatValue, randomValues,
+} from './generator.js';
 import { randomSeed, createRng } from './random.js';
 import { swapEffect, addEffect, removeSlot, moveSlot, canMove, swapSlots, effectChoices } from './chain-edit.js';
 import { PEDALS, DEFAULT_PEDAL } from './pedals.js';
@@ -11,10 +13,12 @@ import {
   favouriteToRecipe, loadFavourites, saveFavourites,
   exportFavourites, parseFavouritesFile, checkFavourites, mergeFavourites, MAX_SEED,
 } from './favourites.js';
-import { rateRecipe, ratingOf, effectWeights, loadRatings, saveRatings } from './ratings.js';
+import {
+  rateRecipe, ratingOf, effectWeights, loadRatings, saveRatings, knobLeanings, topLeanings, forgetKnob,
+} from './ratings.js';
 import { initPedal } from './pedal-ui.js';
 import { libraryGroups, categoryCounts, startValues } from './library.js';
-import { linkValues } from './param-grid.js';
+import { linkValues, snapToGrid } from './param-grid.js';
 import {
   encodeRecipe, decodeRecipe, linkPedalId, linkKind, encodeSetlist, decodeSetlist, MAX_SETLIST,
   creditLine, markRemix, shareText, cleanNickname,
@@ -36,6 +40,7 @@ import { practiceHint, practiceLine } from './practice-tempo.js';
 const PEDAL_KEY = 'b2four.includePedal';
 const SELECTED_PEDAL_KEY = 'bassfxgen.pedal';
 const USE_RATINGS_KEY = 'b2four.useRatings';
+const NEAR_DISTANCE_KEY = 'bassfxgen.nearDistance';
 const HIDE_BLOCKED_KEY = 'bassfxgen.libraryHideBlocked';
 const NICKNAME_KEY = 'bassfxgen.nickname';
 const MODE_KEY = 'bassfxgen.mode';
@@ -69,6 +74,10 @@ const els = {
   createControls: document.querySelector('[data-piece="create"]'),
   matchSection: document.querySelector('[data-piece="match"]'),
   shareMenu: document.getElementById('share-menu'),
+  nearMenu: document.getElementById('near-menu'),
+  moreLike: document.getElementById('more-like'),
+  lessLike: document.getElementById('less-like'),
+  nearBack: document.getElementById('near-back'),
   recipeNotes: document.getElementById('recipe-notes'),
   seedForm: document.getElementById('seed-form'),
   seedInput: document.getElementById('seed-input'),
@@ -107,6 +116,8 @@ const els = {
   useRatings: document.getElementById('use-ratings'),
   ratingsCount: document.getElementById('ratings-count'),
   resetRatings: document.getElementById('reset-ratings'),
+  ratingsLearned: document.getElementById('ratings-learned'),
+  ratingsLearnedList: document.getElementById('ratings-learned-list'),
   editChain: document.getElementById('edit-chain'),
   patchName: document.getElementById('midi-name'),
   patchLevel: document.getElementById('midi-level'),
@@ -141,6 +152,7 @@ let songTones = null;   // songs and bands for Describe (data/song-tones.json, #
 const dataCache = new Map(); // pedal id -> { effects, styles }
 let looks = { shapes: {}, looks: {} }; // how each effect is drawn (data/looks.json)
 let currentRecipe = null;
+let nearBack = null;   // the recipe before the last "More like this" (#121)
 let favourites = [];
 let renamingId = null;      // favourite whose name is being edited
 let confirmDeleteId = null; // favourite whose "Delete" was clicked once
@@ -400,6 +412,7 @@ function markEdited() {
 function recipeOrigin(recipe) {
   if (recipe.built) return recipe.slots.length ? 'built by hand' : 'empty: pick pedals from the library below';
   if (recipe.edited) return 'edited';
+  if (recipe.near) return `variation of ${recipe.near.of}, seed ${recipe.seed}`;
   if (recipe.matched) return `matched from ${recipe.matched}`;
   if (recipe.preset) return 'sounds-like preset';
   if (recipe.daily) return `patch of the day ${recipe.daily}, seed ${recipe.seed}`;
@@ -485,6 +498,11 @@ function renderEmptySlot(index, lastFree = null) {
 }
 
 function render(recipe) {
+  // "Back to the one before" only goes back from a variation.
+  if (!recipe.near && nearBack) {
+    nearBack = null;
+    els.nearBack.disabled = true;
+  }
   const items = [];
   // The G2 Four's 7th slot is only for a pedal effect, so it shows when the expression pedal is on.
   const slotCount = Math.max(recipe.slots.length,
@@ -511,6 +529,8 @@ function render(recipe) {
   els.submitGallery.disabled = empty;
   els.saveImage.disabled = empty;
   els.editChain.disabled = empty;
+  els.moreLike.disabled = empty;
+  els.lessLike.disabled = empty;
   els.patchName.value = recipe.patchName ?? '';
   els.patchLevel.value = recipe.level ?? '';
   els.patchNotes.value = recipe.notes ?? '';
@@ -818,13 +838,23 @@ function styleChoice() {
 
 // Weights from ratings, or undefined when the bias is off or nothing is rated
 // (then the generator works exactly as without ratings).
-function currentWeights() {
-  return els.useRatings.checked && ratings.length ? effectWeights(ratings, effects) : undefined;
+// force: lean even when the switch is off ("Less like this").
+function currentWeights(force = false) {
+  return (force || els.useRatings.checked) && ratings.length ? effectWeights(ratings, effects) : undefined;
+}
+
+// Knob leanings from ratings (#120), or undefined like currentWeights.
+function currentLean(force = false) {
+  if (!(force || els.useRatings.checked) || !ratings.length) return undefined;
+  const lean = knobLeanings(ratings, effects);
+  return lean.size ? lean : undefined;
 }
 
 // Makes a recipe in the current mode. In mode B, locked slots are kept.
-function show(seed) {
-  const weights = currentWeights();
+// forceLean: lean to the ratings for this roll even if the switch is off.
+function show(seed, { forceLean = false } = {}) {
+  const weights = currentWeights(forceLean);
+  const lean = currentLean(forceLean);
   if (currentMode() === 'describe') {
     const text = els.describeText.value.trim();
     if (!text) {
@@ -833,16 +863,16 @@ function show(seed) {
       return;
     }
     const { recipe, description } = recipeFromDescription(effects, styles, describeVocab(), seed, text, {
-      pedal, weights, includePedal: els.includePedal.checked, installedAddons: installedAddons(),
+      pedal, weights, lean, includePedal: els.includePedal.checked, installedAddons: installedAddons(),
     });
     currentRecipe = recipe;
     renderDescription(description);
   } else {
     currentRecipe = currentMode() === 'style'
-      ? generateFromStyle(effects, styles, seed, styleChoice(), { pedal, weights })
+      ? generateFromStyle(effects, styles, seed, styleChoice(), { pedal, weights, lean })
       : generateRandom(effects, seed, {
         pedal, locked: lockedSlots(), includePedal: els.includePedal.checked,
-        installedAddons: installedAddons(), weights,
+        installedAddons: installedAddons(), weights, lean,
       });
   }
   if (weights) currentRecipe.biased = true;
@@ -1462,6 +1492,84 @@ async function loadJson(path) {
   return response.json();
 }
 
+// --- More like this / Less like this (#121) ---
+
+function nearDistanceName() {
+  return els.nearMenu.querySelector('input[name="near-distance"]:checked')?.value ?? 'vary';
+}
+
+function initNearDistance() {
+  let saved = null;
+  try {
+    saved = localStorage.getItem(NEAR_DISTANCE_KEY);
+  } catch {
+    // Not remembered; Vary is the default.
+  }
+  const input = els.nearMenu.querySelector(`input[name="near-distance"][value="${saved in NEAR_DISTANCES ? saved : 'vary'}"]`);
+  if (input) input.checked = true;
+  els.nearMenu.addEventListener('change', () => {
+    try {
+      localStorage.setItem(NEAR_DISTANCE_KEY, nearDistanceName());
+    } catch {
+      // Not remembered between visits.
+    }
+  });
+}
+
+// A new recipe close to the one on the card. The patch name, level and notes
+// stay; someone else's recipe gets credited as "based on", as when edited.
+function moreLikeThis() {
+  if (!currentRecipe || currentRecipe.slots.length === 0) return;
+  const parent = currentRecipe;
+  const name = nearDistanceName();
+  const lean = currentLean();
+  const child = generateNear(effects, parent, randomSeed(), {
+    distance: NEAR_DISTANCES[name], pedal, lean, installedAddons: installedAddons(),
+  });
+  for (const key of ['patchName', 'level', 'notes', 'author', 'galleryId', 'basedOn']) {
+    if (parent[key] !== undefined) child[key] = parent[key];
+  }
+  markRemix(child, nickname());
+  if (lean) child.biased = true;
+  currentRecipe = child;
+  render(currentRecipe);
+  els.seedInput.value = '';
+  nearBack = parent;
+  els.nearBack.disabled = false;
+  els.status.textContent = `A variation (${name}) of ${child.near.of}. Try again for another, or Vary > Back to the one before.`;
+  els.nearMenu.open = false;
+  pedalUi?.recipeChanged();
+}
+
+// Back to the recipe before the last "More like this".
+function nearGoBack() {
+  if (!nearBack) return;
+  currentRecipe = nearBack;
+  nearBack = null;
+  els.nearBack.disabled = true;
+  render(currentRecipe);
+  els.seedInput.value = currentRecipe.seed !== null && !currentRecipe.near ? String(currentRecipe.seed) : '';
+  els.status.textContent = 'Back to the recipe before the variation.';
+  els.nearMenu.open = false;
+  pedalUi?.recipeChanged();
+}
+
+// Dislikes the recipe (when it can be rated) and makes a new one leaning away from it.
+function lessLikeThis() {
+  if (!currentRecipe) return;
+  const rateable = currentRecipe.seed !== null;
+  if (rateable && ratingOf(ratings, currentRecipe) !== -1) {
+    commitRatings(rateRecipe(ratings, currentRecipe, -1), '');
+  }
+  els.nearMenu.open = false;
+  show(randomSeed(), { forceLean: true });
+  if (!els.status.textContent) {
+    els.status.textContent = rateable
+      ? 'Disliked the last recipe; this one leans away from it.'
+      : 'A new recipe leaning to your ratings. (An edited recipe can\'t be rated, so it wasn\'t disliked.)';
+  }
+}
+
 // --- Ratings ---
 
 function renderRating() {
@@ -1480,6 +1588,36 @@ function renderRatingsBar() {
   els.resetRatings.disabled = ratings.length === 0;
   els.resetRatings.textContent = confirmReset ? 'Confirm reset' : 'Reset ratings';
   els.resetRatings.classList.toggle('danger', confirmReset);
+  renderLearned();
+}
+
+// "What your ratings changed" (#120): the strongest knob leanings, each with Forget.
+function renderLearned() {
+  const top = topLeanings(knobLeanings(ratings, effects));
+  els.ratingsLearned.hidden = top.length === 0;
+  els.ratingsLearnedList.replaceChildren(...top.map((row) => {
+    const effect = effectsById.get(row.effectId);
+    const param = effect?.params.find((p) => p.name === row.param);
+    const li = document.createElement('li');
+    const text = document.createElement('span');
+    let where = `avoids ${row.disliked} disliked setting${row.disliked === 1 ? '' : 's'}`;
+    if (row.centre !== null && param) {
+      const value = param.type === 'list' ? row.centre : snapToGrid(param, row.centre);
+      where = `${param.type === 'list' ? 'mostly' : 'around'} ${formatValue(param, value)}`;
+    }
+    const counts = [row.liked ? `${row.liked} liked` : '', row.disliked ? `${row.disliked} disliked` : ''].filter(Boolean).join(', ');
+    text.textContent = `${effect?.name ?? row.effectId} ${row.param}: ${where} (${counts})`;
+    const forget = document.createElement('button');
+    forget.type = 'button';
+    forget.className = 'small';
+    forget.textContent = 'Forget';
+    forget.setAttribute('aria-label', `Forget ${effect?.name ?? row.effectId} ${row.param}`);
+    forget.addEventListener('click', () => {
+      commitRatings(forgetKnob(ratings, row.effectId, row.param), `Rolls no longer lean ${effect?.name ?? row.effectId} ${row.param}.`);
+    });
+    li.append(text, forget);
+    return li;
+  }));
 }
 
 function commitRatings(list, message) {
@@ -1497,8 +1635,8 @@ function rate(value) {
   if (!currentRecipe) return;
   const next = ratingOf(ratings, currentRecipe) === value ? 0 : value;
   confirmReset = false;
-  const message = next === 1 ? 'Liked. Future rolls lean toward these effects.'
-    : next === -1 ? 'Disliked. Future rolls use these effects less.'
+  const message = next === 1 ? 'Liked. Future rolls lean toward these effects and knob settings.'
+    : next === -1 ? 'Disliked. Future rolls use these effects and knob settings less.'
     : 'Rating removed.';
   commitRatings(rateRecipe(ratings, currentRecipe, next), message);
 }
@@ -1889,7 +2027,18 @@ async function init() {
   });
   document.addEventListener('click', (event) => {
     if (els.shareMenu.open && !els.shareMenu.contains(event.target)) closeShareMenu();
+    if (els.nearMenu.open && !els.nearMenu.contains(event.target)) els.nearMenu.open = false;
   });
+  els.nearMenu.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && els.nearMenu.open) {
+      els.nearMenu.open = false;
+      els.nearMenu.querySelector('summary').focus();
+    }
+  });
+  els.moreLike.addEventListener('click', moreLikeThis);
+  els.lessLike.addEventListener('click', lessLikeThis);
+  els.nearBack.addEventListener('click', nearGoBack);
+  initNearDistance();
   els.librarySearch.addEventListener('input', renderLibrary);
   els.libraryHide.checked = loadFlag(HIDE_BLOCKED_KEY, false);
   els.libraryHide.addEventListener('change', () => {

@@ -501,7 +501,7 @@ export function recipeFromDescription(effects, styles, vocab, seed, text, option
   };
   const recipe = generateFromStyle(effects, customStyles, seed,
     { genre: genre.id, playingStyle: parsed.playingStyle ?? '', tone: 'described' },
-    { pedal, weights: options.weights, gainCap: cap, variation: options.variation });
+    { pedal, weights: options.weights, lean: options.lean, gainCap: cap, variation: options.variation });
 
   const asked = [...wanted, ...genreSlots].filter((s) => s.kind);
 
