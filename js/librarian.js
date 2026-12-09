@@ -146,3 +146,92 @@ export function slotLink(recipe, effectsById, pedal, base) {
 export function backupFileName(pedalName, createdAt) {
   return `${String(pedalName).replace(/[^A-Za-z0-9]+/g, '-').toLowerCase()}-backup-${String(createdAt).slice(0, 10)}.json`;
 }
+
+// --- Compare two backups (#100) ----------------------------------------------
+
+const sameBytes = (a, b) => a && b && a.length === b.length && a.every((v, i) => v === b[i]);
+const bytesKey = (data) => (data ? Array.from(data, (b) => b.toString(16).padStart(2, '0')).join('') : '');
+
+function effectWords(slot, lookup) {
+  return slot.effects.map((e) => nameEffect(e, lookup).name).join(', ') || 'no effects';
+}
+
+// The first knob that differs between two slots with the same effects, in words,
+// e.g. "CHORUS RATE 12 → 20", or null when it can't be said (no MIDI data).
+function firstKnobChange(before, after, context) {
+  const { effects, midiMap, pedalId } = context;
+  const a = slotRecipe(before, effects, midiMap, pedalId);
+  const b = slotRecipe(after, effects, midiMap, pedalId);
+  if (!a || !b || a.recipe.slots.length !== b.recipe.slots.length) return null;
+  const changes = [];
+  a.recipe.slots.forEach((slotA, i) => {
+    const slotB = b.recipe.slots[i];
+    if (Boolean(slotA.off) !== Boolean(slotB.off)) changes.push(`${slotA.name} turned ${slotB.off ? 'off' : 'on'}`);
+    for (const [name, value] of Object.entries(slotA.values)) {
+      if (slotB.values[name] !== value) changes.push(`${slotA.name} ${name} ${value} → ${slotB.values[name]}`);
+    }
+  });
+  return changes;
+}
+
+// Per slot number, what changed from `before` to `after` (both from readBackup).
+// kinds: same, new, emptied, moved, copied, renamed, effects, knobs, other, unreadable.
+// Returns [{ number, kind, text, from? }] in slot order. context: { lookup, effects,
+// midiMap, pedalId } as for the page (midiMap null = no knob details).
+export function diffBackups(before, after, context) {
+  const { lookup } = context;
+  const beforeByNumber = new Map(before.slots.map((s) => [s.number, s]));
+  const beforeByBytes = new Map();
+  for (const s of before.slots) {
+    if (s.data && !s.empty && !beforeByBytes.has(bytesKey(s.data))) beforeByBytes.set(bytesKey(s.data), s);
+  }
+  const numbers = [...new Set([...before.slots, ...after.slots].map((s) => s.number))].sort((x, y) => x - y);
+  return numbers.map((number) => {
+    const a = beforeByNumber.get(number);
+    const b = after.slots.find((s) => s.number === number);
+    if (!a) return { number, kind: 'new', text: 'Not in the older backup' };
+    if (!b) return { number, kind: 'emptied', text: 'Not in the newer backup' };
+    if (a.error || b.error) return { number, kind: 'unreadable', text: 'Can’t compare: a patch could not be read' };
+    if (sameBytes(a.data, b.data)) return { number, kind: 'same', text: 'No change' };
+    if (!b.empty) {
+      const source = beforeByBytes.get(bytesKey(b.data));
+      if (source && source.number !== number) {
+        const stayed = sameBytes(after.slots.find((s) => s.number === source.number)?.data, source.data);
+        return stayed
+          ? { number, kind: 'copied', from: source.number, text: `Copied here from slot ${source.number}` }
+          : { number, kind: 'moved', from: source.number, text: `Moved here from slot ${source.number}` };
+      }
+    }
+    if (a.empty && !b.empty) return { number, kind: 'new', text: `New: ${b.name} (${effectWords(b, lookup)})` };
+    if (!a.empty && b.empty) return { number, kind: 'emptied', text: `Emptied (was ${a.name})` };
+    const renamed = a.name !== b.name ? `renamed from “${a.name}”` : null;
+    const sameChain = a.effects.length === b.effects.length
+      && a.effects.every((e, i) => e.zoomId === b.effects[i].zoomId && e.position === b.effects[i].position);
+    if (!sameChain) {
+      const text = `Effects were ${effectWords(a, lookup)}. Now ${effectWords(b, lookup)}`;
+      return { number, kind: 'effects', text: renamed ? `${text}; ${renamed}` : text };
+    }
+    const knobs = firstKnobChange(a, b, context);
+    if (knobs === null || knobs.length) {
+      const text = knobs === null ? 'Knob settings changed'
+        : `${knobs.slice(0, 3).join('; ')}${knobs.length > 3 ? `; and ${knobs.length - 3} more` : ''}`;
+      return { number, kind: 'knobs', text: renamed ? `${text}; ${renamed}` : text };
+    }
+    if (renamed) return { number, kind: 'renamed', text: `Renamed from “${a.name}”` };
+    return { number, kind: 'other', text: 'Other settings changed (for example the patch level)' };
+  });
+}
+
+// How many slots of each kind: { same: 280, knobs: 12, ... }.
+export function diffCounts(diff) {
+  const counts = {};
+  for (const { kind } of diff) counts[kind] = (counts[kind] ?? 0) + 1;
+  return counts;
+}
+
+// Which backup is older, by createdAt (the first one if a date is missing).
+export function orderByDate(a, b) {
+  const ta = Date.parse(a.createdAt ?? '');
+  const tb = Date.parse(b.createdAt ?? '');
+  return Number.isFinite(ta) && Number.isFinite(tb) && tb < ta ? [b, a] : [a, b];
+}

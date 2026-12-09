@@ -3,6 +3,7 @@
 
 import {
   readBackup, effectLookup, nameEffect, groupByBank, filterSlots, backupStats, slotRecipe, slotLink, backupFileName,
+  diffBackups, diffCounts, orderByDate,
 } from './librarian.js';
 import { connectPedal, downloadAllPatches, midiSupported, formatLogLine } from './midi.js';
 import { makeBackup } from './zoom-patch.js';
@@ -13,6 +14,8 @@ const els = {
   file: $('lib-file'), status: $('lib-status'), main: $('lib-main'),
   search: $('lib-search'), category: $('lib-category'), show: $('lib-show'), count: $('lib-count'),
   banks: $('lib-banks'), slots: $('lib-slots'), detail: $('lib-detail'),
+  compareFile: $('lib-compare-file'), comparePedal: $('lib-compare-pedal'), compareStop: $('lib-compare-stop'),
+  compareStatus: $('lib-compare-status'), changedOption: document.querySelector('#lib-show option[value="changed"]'),
   read: $('lib-read'), save: $('lib-save'), logBox: $('lib-log-box'), log: $('lib-log'), copyLog: $('lib-copy-log'),
 };
 
@@ -22,6 +25,12 @@ const state = {
   selected: null, // slot number
   json: null, // the backup as read from the pedal, for "Save as backup file"
   busy: false,
+  changes: null, // Map slot number -> { kind, text } while comparing (#100)
+};
+
+const KIND_LABELS = {
+  new: 'New', emptied: 'Emptied', moved: 'Moved', copied: 'Copied', renamed: 'Renamed', effects: 'Effects changed',
+  knobs: 'Knobs changed', other: 'Changed', unreadable: 'Can’t compare',
 };
 const logLines = [];
 
@@ -54,12 +63,19 @@ function chip(effect) {
 
 const slotLabel = (slot) => (slot.error ? 'Unreadable' : slot.empty ? 'Empty' : slot.name || '(no name)');
 
+function changeBadge(number) {
+  const change = state.changes?.get(number);
+  if (!change || change.kind === 'same') return null;
+  return el('span', { class: `badge k-${change.kind}`, text: KIND_LABELS[change.kind] ?? 'Changed' });
+}
+
 function slotButton(slot) {
   const chain = el('span', { class: 'chain' }, ...slot.effects.map((e) => chip(nameEffect(e, state.lookup))));
   const button = el('button', {
     type: 'button', class: `lib-slot${slot.empty || slot.error ? ' empty' : ''}`,
     'aria-pressed': String(slot.number === state.selected), 'data-number': slot.number,
-  }, el('span', { class: 'num', text: String(slot.number).padStart(3, '0') }), el('span', { class: 'name', text: slotLabel(slot) }), chain);
+  }, el('span', { class: 'num', text: String(slot.number).padStart(3, '0') }),
+  el('span', { class: 'name-line' }, el('span', { class: 'name', text: slotLabel(slot) }), changeBadge(slot.number)), chain);
   return el('li', {}, button);
 }
 
@@ -79,7 +95,9 @@ function renderSlots() {
   const filter = { text: els.search.value, category: els.category.value, show: els.show.value };
   const inBank = state.bank === null ? backup.slots
     : backup.slots.filter((s) => Math.floor((s.number - 1) / backup.patchesPerBank) === state.bank);
-  const found = filterSlots(inBank, filter, state.lookup);
+  const changedOnly = filter.show === 'changed';
+  const pool = changedOnly ? inBank.filter((s) => (state.changes?.get(s.number)?.kind ?? 'same') !== 'same') : inBank;
+  const found = filterSlots(pool, changedOnly ? { ...filter, show: 'all' } : filter, state.lookup);
   const items = [];
   for (const group of groupByBank(found, backup.patchesPerBank)) {
     if (state.bank === null) items.push(el('li', { class: 'lib-bank-head', text: `Bank ${group.bank + 1} · ${group.first}–${group.last}` }));
@@ -107,6 +125,8 @@ function renderDetail() {
     el('h3', { text: slotLabel(slot) }),
     el('p', { class: 'meta', text: `Slot ${slot.number} · bank ${bank}, patch ${slot.program + 1}` }),
   ];
+  const change = state.changes?.get(slot.number);
+  if (change) parts.push(el('p', { class: 'lib-change', text: change.kind === 'same' ? 'No change since the older backup.' : change.text }));
   if (slot.error) {
     parts.push(el('p', { class: 'lib-notes', text: `This slot could not be read: ${slot.error}. Its data is still in the backup file.` }));
   } else if (slot.empty) {
@@ -201,6 +221,7 @@ async function showBackup(json, source = 'backup') {
     state.midiMap = profile?.midiPath ? (await loadJson(profile.midiPath)).effects : null;
     state.lookup = effectLookup(state.effects, state.midiMap);
     state.backup = backup;
+    stopComparing(false);
     state.bank = null;
     state.selected = null;
     const stats = backupStats(backup.slots);
@@ -217,6 +238,7 @@ async function showBackup(json, source = 'backup') {
     renderSlots();
     renderDetail();
     els.main.hidden = false;
+    updateButtons();
   } catch (err) {
     els.status.textContent = err.message;
   }
@@ -231,11 +253,12 @@ function log(direction, bytes, note) {
   els.logBox.hidden = false;
 }
 
-async function readFromPedal() {
-  if (state.busy) return;
+// Reads every slot; returns the backup JSON (as from "Back up all patches") or null.
+async function readPedalBackup(statusEl) {
+  if (state.busy) return null;
   state.busy = true;
-  els.read.disabled = true;
-  els.status.textContent = 'Connecting…';
+  updateButtons();
+  statusEl.textContent = 'Connecting…';
   let connection = null;
   try {
     const result = await connectPedal(log);
@@ -243,26 +266,111 @@ async function readFromPedal() {
     const { identity } = result;
     if (!identity.pedal) throw new Error('A device answered, but it is not a pedal this page knows.');
     const { info, patches, failed } = await downloadAllPatches(connection, (done, total) => {
-      els.status.textContent = `Reading… ${done}/${total}`;
+      statusEl.textContent = `Reading… ${done}/${total}`;
     });
+    if (failed.length) {
+      log('info', null, `Not read: ${failed.join(', ')}`);
+    }
     const json = makeBackup({
       pedalName: identity.pedal.name, firmware: identity.version, patchesPerBank: info.patchesPerBank, patches,
     });
-    state.json = json;
-    els.save.hidden = false;
-    await showBackup(JSON.parse(JSON.stringify(json)), 'read just now');
-    if (failed.length) {
-      els.status.textContent += ` Not read: ${failed.slice(0, 10).join(', ')}${failed.length > 10 ? ' …' : ''}. Copy the MIDI log and share it.`;
-    }
+    return { json, failed };
   } catch (err) {
-    els.status.textContent = `Reading failed: ${err.message}`;
+    statusEl.textContent = `Reading failed: ${err.message}`;
     log('info', null, `Error: ${err.message}`);
+    return null;
   } finally {
     connection?.close();
     state.busy = false;
-    els.read.disabled = !midiSupported();
+    updateButtons();
   }
 }
+
+const failedText = (failed) => (failed.length
+  ? ` Not read: ${failed.slice(0, 10).join(', ')}${failed.length > 10 ? ' …' : ''}. Copy the MIDI log and share it.` : '');
+
+async function readFromPedal() {
+  const result = await readPedalBackup(els.status);
+  if (!result) return;
+  state.json = result.json;
+  els.save.hidden = false;
+  await showBackup(JSON.parse(JSON.stringify(result.json)), 'read just now');
+  els.status.textContent += failedText(result.failed);
+}
+
+function updateButtons() {
+  els.read.disabled = state.busy || !midiSupported();
+  els.comparePedal.disabled = state.busy || !midiSupported() || !state.backup;
+}
+
+// --- Compare (#100) ---
+
+function stopComparing(render = true) {
+  state.changes = null;
+  els.compareStop.hidden = true;
+  els.compareStatus.textContent = '';
+  els.changedOption.hidden = true;
+  if (els.show.value === 'changed') els.show.value = 'all';
+  if (render && state.backup) {
+    renderSlots();
+    renderDetail();
+  }
+}
+
+function compareWith(json, label) {
+  let other;
+  try {
+    other = readBackup(json);
+  } catch (err) {
+    els.compareStatus.textContent = err.message;
+    return;
+  }
+  if (other.pedalName !== state.backup.pedalName) {
+    els.compareStatus.textContent = `That backup is from another pedal (${other.pedalName || 'unknown'}).`;
+    return;
+  }
+  const [before, after] = orderByDate(other, state.backup);
+  const diff = diffBackups(before, after, {
+    lookup: state.lookup, effects: state.effects, midiMap: state.midiMap, pedalId: state.backup.profile?.id,
+  });
+  state.changes = new Map(diff.map((d) => [d.number, d]));
+  const counts = diffCounts(diff);
+  const changed = diff.length - (counts.same ?? 0);
+  const parts = Object.entries(counts).filter(([k]) => k !== 'same')
+    .map(([k, n]) => `${KIND_LABELS[k] ?? k} ${n}`);
+  const direction = before === other ? `since ${label}` : `in ${label}, which is newer than the open backup`;
+  els.compareStatus.textContent = changed === 0
+    ? `No changes ${direction}.`
+    : `${changed} slot${changed === 1 ? '' : 's'} changed ${direction}: ${parts.join(', ')}.`;
+  els.compareStop.hidden = false;
+  els.changedOption.hidden = false;
+  if (changed > 0) els.show.value = 'changed';
+  renderSlots();
+  renderDetail();
+}
+
+const dateLabel = (json) => (json.createdAt ? new Date(json.createdAt).toLocaleString() : 'an unknown date');
+
+els.compareFile.addEventListener('change', async () => {
+  const file = els.compareFile.files[0];
+  if (!file || !state.backup) return;
+  els.compareFile.value = '';
+  try {
+    const json = JSON.parse(await file.text());
+    compareWith(json, `the backup from ${dateLabel(json)}`);
+  } catch {
+    els.compareStatus.textContent = `${file.name} is not a JSON file.`;
+  }
+});
+
+els.comparePedal.addEventListener('click', async () => {
+  const result = await readPedalBackup(els.compareStatus);
+  if (!result) return;
+  compareWith(JSON.parse(JSON.stringify(result.json)), 'the pedal now');
+  els.compareStatus.textContent += failedText(result.failed);
+});
+
+els.compareStop.addEventListener('click', () => stopComparing());
 
 function saveBackupFile() {
   if (!state.json) return;
@@ -275,7 +383,7 @@ function saveBackupFile() {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
-els.read.disabled = !midiSupported();
+updateButtons();
 if (!midiSupported()) $('lib-midi-hint').textContent = 'This browser has no Web MIDI, so the pedal can’t be read here. Open a backup file instead.';
 els.read.addEventListener('click', readFromPedal);
 els.save.addEventListener('click', saveBackupFile);

@@ -54,9 +54,23 @@
           <option value="all">All slots</option>
           <option value="used">Used slots</option>
           <option value="empty">Empty slots</option>
+          <option value="changed" hidden>Changed slots</option>
         </select>
       </label>
       <p id="lib-count" class="lib-count" aria-live="polite"></p>
+    </section>
+
+    <section class="lib-card lib-compare" aria-labelledby="compare-title">
+      <h2 id="compare-title">Compare</h2>
+      <p class="hint">See what changed since an older backup: new, emptied, moved, renamed or edited patches.</p>
+      <div class="lib-row">
+        <label class="button">Compare with a backup file
+          <input type="file" id="lib-compare-file" accept=".json,application/json" class="visually-hidden">
+        </label>
+        <button type="button" id="lib-compare-pedal" disabled>Compare with the pedal now</button>
+        <button type="button" id="lib-compare-stop" hidden>Stop comparing</button>
+      </div>
+      <p id="lib-compare-status" class="status" role="status" aria-live="polite"></p>
     </section>
 
     <div class="lib-layout">

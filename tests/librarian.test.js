@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs';
 import { makeBackup, hexToBytes } from '../js/zoom-patch.js';
 import {
   readBackup, profileForBackup, effectLookup, nameEffect, groupByBank, filterSlots, backupStats, slotRecipe, slotLink, backupFileName,
+  diffBackups, diffCounts, orderByDate,
 } from '../js/librarian.js';
 
 const load = (path) => JSON.parse(readFileSync(new URL(path, import.meta.url)));
@@ -119,4 +120,71 @@ test('slotLink opens the slot in the generator as a share link', async () => {
 
 test('backupFileName matches the Pedal tab', () => {
   assert.equal(backupFileName('B2 FOUR', '2026-12-09T18:00:00.000Z'), 'b2-four-backup-2026-12-09.json');
+});
+
+test('diffBackups names what changed in each slot', async () => {
+  const { buildPatch } = await import('../js/zoom-patch.js');
+  const { rawValue } = await import('../js/zoom-sysex.js');
+  const byId = new Map(effects.map((e) => [e.id, e]));
+  const beforeJson = sampleBackup();
+  const afterJson = sampleBackup();
+  const tididi = readBackup(beforeJson).slots[2];
+  const { recipe } = slotRecipe(tididi, effects, midiMap, 'b2four');
+  const hex = (bytes) => Array.from(bytes, (b) => b.toString(16).padStart(2, '0')).join('');
+  const build = (r, name) => hex(buildPatch(hexToBytes(saved.empty.data), r, byId, midiMap, name, rawValue));
+  // slot 1: new patch; slot 3: emptied; slot 5: Tididi moved from 3 (3 emptied); slot 12: knob changed + renamed;
+  // slot 13: renamed only; slot 14: different effects.
+  const knobbed = structuredClone(recipe);
+  const firstKnob = Object.keys(knobbed.slots[0].values).find((k) => typeof knobbed.slots[0].values[k] === 'number');
+  const oldValue = knobbed.slots[0].values[firstKnob];
+  knobbed.slots[0].values[firstKnob] = oldValue === 0 ? 1 : oldValue - 1;
+  beforeJson.patches[12].data = build(recipe, 'Same Chain');
+  beforeJson.patches[13].data = build(recipe, 'Chain A');
+  afterJson.patches[0].data = build(recipe, 'Brand New');
+  afterJson.patches[2].data = saved.empty.data;
+  afterJson.patches[4].data = saved.tididi.data;
+  afterJson.patches[11].data = build(knobbed, 'Tididi 2');
+  afterJson.patches[12].data = build(recipe, 'Other Name');
+  afterJson.patches[13].data = build({ ...recipe, slots: recipe.slots.slice(1) }, 'Chain A');
+  const diff = diffBackups(readBackup(beforeJson), readBackup(afterJson), { lookup, effects, midiMap, pedalId: 'b2four' });
+  const at = (n) => diff.find((d) => d.number === n);
+  assert.equal(at(1).kind, 'new');
+  assert.match(at(1).text, /Brand New/);
+  assert.equal(at(2).kind, 'same');
+  assert.equal(at(3).kind, 'emptied');
+  assert.match(at(3).text, /Tididi/);
+  assert.deepEqual([at(5).kind, at(5).from], ['moved', 3]);
+  assert.equal(at(12).kind, 'knobs');
+  assert.ok(at(12).text.includes(`${firstKnob} ${oldValue} →`), at(12).text);
+  assert.match(at(12).text, /renamed from “Tididi”/);
+  assert.equal(at(13).kind, 'renamed');
+  assert.equal(at(14).kind, 'effects');
+  assert.match(at(14).text, /^Effects were .+\. Now .+/);
+  const counts = diffCounts(diff);
+  assert.equal(counts.same, 14);
+  // a copy: the source slot still has the patch
+  const copyJson = sampleBackup();
+  copyJson.patches[6].data = saved.tididi.data;
+  const copied = diffBackups(readBackup(sampleBackup()), readBackup(copyJson), { lookup, effects, midiMap, pedalId: 'b2four' });
+  assert.deepEqual([copied[6].kind, copied[6].from, copied[6].text], ['copied', 3, 'Copied here from slot 3']);
+  assert.equal(Object.values(counts).reduce((s, n) => s + n, 0), 20);
+});
+
+test('diffBackups without MIDI data still sees knob changes', () => {
+  const before = readBackup(sampleBackup());
+  const afterJson = sampleBackup();
+  const bytes = hexToBytes(afterJson.patches[2].data);
+  const edtb = Array.from(bytes).findIndex((_, i) => String.fromCharCode(...bytes.slice(i, i + 4)) === 'EDTB');
+  bytes[edtb + 8 + 5] ^= 0x10; // a knob bit in the first effect entry
+  afterJson.patches[2].data = Array.from(bytes, (b) => b.toString(16).padStart(2, '0')).join('');
+  const diff = diffBackups(before, readBackup(afterJson), { lookup: new Map(), effects: [], midiMap: null, pedalId: 'g2four' });
+  assert.deepEqual([diff[2].kind, diff[2].text], ['knobs', 'Knob settings changed']);
+});
+
+test('orderByDate puts the older backup first', () => {
+  const a = { createdAt: '2026-12-09T10:00:00Z' };
+  const b = { createdAt: '2026-11-01T10:00:00Z' };
+  assert.deepEqual(orderByDate(a, b), [b, a]);
+  assert.deepEqual(orderByDate(b, a), [b, a]);
+  assert.deepEqual(orderByDate({}, a), [{}, a]);
 });

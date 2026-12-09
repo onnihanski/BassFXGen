@@ -101,3 +101,17 @@ body.librarian-page.dragging .lib-open { outline: 2px dashed var(--accent); outl
 .lib-actions :is(a, button) { font-size: 0.9rem; }
 .librarian-page .midi-log pre { background: rgba(0, 0, 0, 0.3); max-height: 240px; overflow: auto; font-size: 0.8rem; }
 .librarian-page button:disabled { opacity: 0.5; cursor: default; }
+.lib-compare { margin-bottom: 16px; }
+.lib-compare .status { margin: 8px 0 0; }
+.lib-compare label.button:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.lib-slot .badge {
+  justify-self: start; font-size: 0.72rem; font-weight: 700; padding: 1px 8px; border-radius: 999px;
+  background: #fde68a; color: #3a2a00;
+}
+.lib-slot .name-line { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; min-width: 0; }
+.badge.k-new { background: #86efac; color: #052e16; }
+.badge.k-emptied { background: #fca5a5; color: #450a0a; }
+.badge.k-moved, .badge.k-copied { background: #93c5fd; color: #0b1f44; }
+.badge.k-renamed, .badge.k-other { background: #e9d5ff; color: #2e1065; }
+.lib-change { margin: 0 0 12px; padding: 8px 12px; border-radius: 12px; background: rgba(253, 230, 138, 0.14); }
