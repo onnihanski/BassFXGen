@@ -19,14 +19,12 @@ export const SUBMIT_TEMPLATE = 'submit-patch.yml';
 export const SUBMISSION_LABEL = 'patch-submission';
 export const IN_GALLERY_LABEL = 'in-gallery';
 
-// Comments under each patch (giscus, GitHub Discussions). categoryId stays null
-// until Discussions are on and the giscus app is installed; until then the
-// page links to the submission issue for comments.
+// Comments under each patch (giscus, GitHub Discussions, category "Patch comments").
 export const GISCUS = {
   repo: REPO,
   repoId: 'R_kgDOWLdkWA',
   category: 'Patch comments',
-  categoryId: null,
+  categoryId: 'DIC_kwDOWLdkWM4DNCkr',
 };
 
 // The headings of the issue form, as GitHub writes them into the issue body.

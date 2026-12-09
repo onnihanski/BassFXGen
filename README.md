@@ -63,8 +63,8 @@ The gallery has no server or database: everything lives in this repository.
 3. **Publish:** merging the pull request publishes the patch. The *Gallery data* workflow rebuilds
    `data/community-patches.json` (the file the page reads) and closes the issue with a link.
 4. **Likes and comments:** a 👍 or ❤️ on the patch's issue is a like; the *Gallery data* workflow
-   counts them every night. Comments use [giscus](https://giscus.app) (GitHub Discussions) once it is
-   set up in `js/community.js` (`GISCUS.categoryId`); until then the page links to the issue.
+   counts them every night. Comments use [giscus](https://giscus.app): each patch gets a thread in the
+   "Patch comments" discussion category (`GISCUS` in `js/community.js`).
 
 To remove a patch, delete its file in `data/community/`.
 
