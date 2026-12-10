@@ -4,7 +4,7 @@
 
 import { PEDALS } from './pedals.js';
 import {
-  GISCUS, filterPatches, effectsInGallery, decodeGalleryLink, issueUrl, submitUrl, appUrl,
+  GISCUS, filterPatches, effectsInGallery, effectMenuName, decodeGalleryLink, issueUrl, submitUrl, appUrl,
 } from './community.js';
 
 const els = {
@@ -75,9 +75,9 @@ function fillEffects() {
   els.effect.replaceChildren(new Option('All effects', ''));
   for (const { id, count } of effectsInGallery(patches, els.pedal.value)) {
     const shown = els.pedal.value ? [effectsByPedal[els.pedal.value]] : Object.values(effectsByPedal);
-    const effect = shown.map((byId) => byId?.get(id)).find(Boolean);
-    if (!effect) continue;
-    els.effect.append(new Option(`${effect.name} (${count})`, id));
+    const name = effectMenuName(id, shown);
+    if (!name) continue;
+    els.effect.append(new Option(`${name} (${count})`, id));
   }
   els.effect.value = [...els.effect.options].some((o) => o.value === keep) ? keep : '';
 }
