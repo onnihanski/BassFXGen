@@ -39,6 +39,7 @@ import { initLearn } from './learn-ui.js';
 import { explainRecipe } from './explain.js';
 import { practiceHint, practiceLine } from './practice-tempo.js';
 import { askPersistentStorage } from './offline.js';
+import { makeBackup, backupCounts, parseBackup, planRestore, applyRestore, describeRestore } from './backup.js';
 
 const PEDAL_KEY = 'b2four.includePedal';
 const SELECTED_PEDAL_KEY = 'bassfxgen.pedal';
@@ -113,6 +114,11 @@ const els = {
   favStatus: document.getElementById('fav-status'),
   exportFav: document.getElementById('export-fav'),
   importFav: document.getElementById('import-fav'),
+  backupSave: document.getElementById('backup-save'),
+  backupRestore: document.getElementById('backup-restore'),
+  backupFile: document.getElementById('backup-file'),
+  backupSettings: document.getElementById('backup-settings'),
+  backupStatus: document.getElementById('backup-status'),
   importFile: document.getElementById('import-file'),
   like: document.getElementById('like'),
   dislike: document.getElementById('dislike'),
@@ -1909,6 +1915,81 @@ function initFavourites() {
   });
 }
 
+// --- Back up everything (#146) ---
+
+const BACKUP_NOTE_KEY = 'bassfxgen.backupNote'; // the restore result, shown after the reload
+
+function backupToFile() {
+  const store = storage();
+  if (!store) {
+    els.backupStatus.textContent = 'This browser does not let the page read its saved data.';
+    return;
+  }
+  const backup = makeBackup(store, Object.values(PEDALS));
+  const blob = new Blob([JSON.stringify(backup, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = el('a');
+  a.href = url;
+  a.download = `bassfxgen-backup-${backup.exportedAt.slice(0, 10)}.json`;
+  document.body.append(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  const n = backupCounts(backup);
+  els.backupStatus.textContent = `Backed up ${countFavourites(n.favourites)}, ${n.ratings} ratings and ${n.setlists} setlists.`;
+}
+
+async function restoreFromFile() {
+  const file = els.backupFile.files[0];
+  els.backupFile.value = '';
+  const store = storage();
+  if (!file || !store) return;
+  let text;
+  try {
+    text = await file.text();
+  } catch {
+    els.backupStatus.textContent = 'Could not read the file.';
+    return;
+  }
+  const { backup, error } = parseBackup(text);
+  if (error) {
+    els.backupStatus.textContent = `"${file.name}" is not a BassFXGen backup (${error}), so nothing was restored. A favourites file goes in "Import from JSON file" above.`;
+    return;
+  }
+  const pedals = Object.values(PEDALS);
+  const effectsByPedal = new Map();
+  for (const p of pedals) {
+    const { effects: list } = await loadPedalData(p);
+    effectsByPedal.set(p.id, new Map(list.map((e) => [e.id, e])));
+  }
+  const both = els.backupSettings.checked;
+  const { writes, summary } = planRestore(store, backup, pedals, effectsByPedal, { settings: both, calibration: both });
+  if (!writes.length) {
+    els.backupStatus.textContent = describeRestore(summary);
+    return;
+  }
+  if (!applyRestore(store, writes)) {
+    els.backupStatus.textContent = 'The browser did not let the page save everything (storage full or blocked). Some items may be restored.';
+    return;
+  }
+  // Reload, so every part of the page (favourites, setlists, settings) shows what was restored.
+  try { sessionStorage.setItem(BACKUP_NOTE_KEY, describeRestore(summary)); } catch { /* shown nowhere */ }
+  location.reload();
+}
+
+function initBackup() {
+  els.backupSave.addEventListener('click', backupToFile);
+  els.backupRestore.addEventListener('click', () => els.backupFile.click());
+  els.backupFile.addEventListener('change', restoreFromFile);
+  try {
+    const note = sessionStorage.getItem(BACKUP_NOTE_KEY);
+    if (note) {
+      sessionStorage.removeItem(BACKUP_NOTE_KEY);
+      els.backupStatus.textContent = note;
+    }
+  } catch { /* storage blocked */ }
+}
+
 // --- Pedal switch ---
 
 async function loadPedalData(p) {
@@ -1988,6 +2069,7 @@ async function init() {
     // keep the empty looks
   }
   initFavourites();
+  initBackup();
   setlistUi = initSetlists({
     getPedal: () => pedal, getEffectsById: () => effectsById, getFavourites: () => favourites,
     openRecipe: openSetlistSong, share: shareSetlistLink,

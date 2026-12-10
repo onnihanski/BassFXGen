@@ -247,6 +247,18 @@
         <div id="gig-list" class="gig-list"></div>
         <p id="gig-status" class="status" role="status" aria-live="polite"></p>
       </section>
+
+      <section class="backup" aria-labelledby="backup-title" data-piece="backup">
+        <h2 id="backup-title">Backup</h2>
+        <p class="note">One file with everything saved in this browser: favourites, ratings and setlists for both pedals, your settings and the calibration. Open it on another device to move your saves there. Restoring adds to what is already saved and never deletes anything.</p>
+        <div class="file-actions">
+          <button type="button" id="backup-save">Back up everything</button>
+          <button type="button" id="backup-restore">Restore from backup</button>
+          <input type="file" id="backup-file" accept=".json,application/json" hidden>
+        </div>
+        <label class="option"><input type="checkbox" id="backup-settings"> Also restore settings and calibration (replaces the ones here)</label>
+        <p id="backup-status" class="status" role="status" aria-live="polite"></p>
+      </section>
     </div>
 
   </aside>
