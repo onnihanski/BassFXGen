@@ -1,0 +1,139 @@
+// "Back up everything" (#146): make a backup in one browser, restore it in another.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { generateRandom } from '../js/generator.js';
+import { makeFavourite } from '../js/favourites.js';
+import { makeRating } from '../js/ratings.js';
+import { makeSetlist, itemFromFavourite } from '../js/setlist.js';
+import { PEDALS } from '../js/pedals.js';
+import {
+  makeBackup, parseBackup, planRestore, applyRestore, describeRestore, backupCounts,
+  mergeRatings, isSettingKey, BACKUP_FORMAT, CALIBRATION_KEY,
+} from '../js/backup.js';
+
+const load = (path) => JSON.parse(readFileSync(new URL(`../${path}`, import.meta.url), 'utf8')).effects;
+const b2Effects = load('data/effects.json');
+const g2Effects = load('data/g2four-effects.json');
+const effectsByPedal = new Map([
+  ['b2four', new Map(b2Effects.map((e) => [e.id, e]))],
+  ['g2four', new Map(g2Effects.map((e) => [e.id, e]))],
+]);
+const pedals = [PEDALS.b2four, PEDALS.g2four];
+const NOW = new Date('2026-12-10T08:00:00Z');
+
+// A Storage-like object with key()/length, like localStorage.
+function memoryStorage(initial = {}) {
+  const data = { ...initial };
+  return {
+    data,
+    get length() { return Object.keys(data).length; },
+    key: (i) => Object.keys(data)[i] ?? null,
+    getItem: (k) => (k in data ? data[k] : null),
+    setItem: (k, v) => { data[k] = String(v); },
+  };
+}
+
+function fav(seed, name = `Patch ${seed}`) {
+  return makeFavourite(generateRandom(b2Effects, seed), name, { id: `f${seed}`, now: NOW });
+}
+
+function laptop() {
+  const s = memoryStorage({
+    'bassfxgen.mode': 'style',
+    'bassfxgen.nickname': 'onni',
+    'bassfxgen.lastLink': 'session only',
+    'b2four.useRatings': 'false',
+    'unrelated.key': 'x',
+  });
+  s.setItem('b2four.favourites', JSON.stringify([fav(1), fav(2)]));
+  s.setItem('b2four.ratings', JSON.stringify([makeRating(generateRandom(b2Effects, 5), 1, NOW)]));
+  s.setItem('b2four.setlists', JSON.stringify([makeSetlist('Friday gig', [itemFromFavourite(fav(1), { id: 'i1' })], { id: 's1', now: NOW })]));
+  s.setItem(CALIBRATION_KEY, JSON.stringify({ format: 'bassfxgen.calibration', results: [] }));
+  return s;
+}
+
+test('a backup holds every pedal, the settings and the calibration, not session state', () => {
+  const backup = makeBackup(laptop(), pedals, { now: NOW });
+  assert.equal(backup.format, BACKUP_FORMAT);
+  assert.equal(backup.exportedAt, NOW.toISOString());
+  assert.equal(backup.pedals.b2four.favourites.length, 2);
+  assert.deepEqual(backup.pedals.g2four.favourites, []);
+  assert.deepEqual(Object.keys(backup.settings), ['b2four.useRatings', 'bassfxgen.mode', 'bassfxgen.nickname']);
+  assert.ok(backup.calibration);
+  assert.deepEqual(backupCounts(backup), { favourites: 2, ratings: 1, setlists: 1 });
+});
+
+test('setting keys: bassfxgen.* and two old b2four ones, not data or session state', () => {
+  assert.ok(isSettingKey('bassfxgen.listenTempo'));
+  assert.ok(isSettingKey('b2four.includePedal'));
+  assert.ok(!isSettingKey('b2four.favourites'));
+  assert.ok(!isSettingKey(CALIBRATION_KEY));
+  assert.ok(!isSettingKey('bassfxgen.persistAsked'));
+});
+
+test('parseBackup accepts its own file and refuses others', () => {
+  const text = JSON.stringify(makeBackup(laptop(), pedals, { now: NOW }));
+  assert.ok(parseBackup(text).backup);
+  assert.equal(parseBackup('nope').error, 'not JSON');
+  assert.equal(parseBackup('{"format":"b2four.favourites","version":1,"favourites":[]}').error, 'not a BassFXGen backup');
+  assert.match(parseBackup(JSON.stringify({ format: BACKUP_FORMAT, version: 9, pedals: {} })).error, /version 9/);
+});
+
+test('restoring into an empty browser brings everything over', () => {
+  const backup = makeBackup(laptop(), pedals, { now: NOW });
+  const phone = memoryStorage();
+  const { writes, summary } = planRestore(phone, backup, pedals, effectsByPedal, { settings: true, calibration: true });
+  assert.ok(applyRestore(phone, writes));
+  assert.equal(JSON.parse(phone.getItem('b2four.favourites')).length, 2);
+  assert.equal(JSON.parse(phone.getItem('b2four.ratings')).length, 1);
+  assert.equal(JSON.parse(phone.getItem('b2four.setlists'))[0].name, 'Friday gig');
+  assert.equal(phone.getItem('bassfxgen.nickname'), 'onni');
+  assert.ok(phone.getItem(CALIBRATION_KEY));
+  assert.equal(summary.favourites, 2);
+  assert.equal(describeRestore(summary), 'Restored 2 favourites, 1 rating, 1 setlist, 3 settings and the calibration.');
+});
+
+test('restore merges: keeps what is here, skips copies, adds the new ones', () => {
+  const backup = makeBackup(laptop(), pedals, { now: NOW });
+  const phone = memoryStorage({ 'bassfxgen.nickname': 'phone name' });
+  phone.setItem('b2four.favourites', JSON.stringify([fav(2), fav(3)]));
+  const { writes, summary } = planRestore(phone, backup, pedals, effectsByPedal);
+  applyRestore(phone, writes);
+  const names = JSON.parse(phone.getItem('b2four.favourites')).map((f) => f.name);
+  assert.deepEqual(names, ['Patch 2', 'Patch 3', 'Patch 1']);
+  assert.equal(summary.duplicates, 1);
+  assert.equal(phone.getItem('bassfxgen.nickname'), 'phone name', 'settings are left alone unless asked');
+  assert.equal(phone.getItem(CALIBRATION_KEY), null);
+});
+
+test('restoring the same backup twice changes nothing the second time', () => {
+  const backup = makeBackup(laptop(), pedals, { now: NOW });
+  const phone = memoryStorage();
+  applyRestore(phone, planRestore(phone, backup, pedals, effectsByPedal).writes);
+  const again = planRestore(phone, backup, pedals, effectsByPedal);
+  assert.deepEqual(again.writes, []);
+  assert.match(describeRestore(again.summary), /Nothing new/);
+});
+
+test('broken favourites in a backup are skipped and counted', () => {
+  const backup = makeBackup(laptop(), pedals, { now: NOW });
+  backup.pedals.b2four.favourites.push({ id: 'bad', recipe: { pedal: 'b2four', seed: 1, slots: [{ effectId: 'NOPE', values: {} }] } });
+  const { summary } = planRestore(memoryStorage(), backup, pedals, effectsByPedal);
+  assert.equal(summary.favourites, 2);
+  assert.equal(summary.skipped, 1);
+});
+
+test('ratings: the newer rating of the same recipe wins', () => {
+  const recipe = generateRandom(b2Effects, 7);
+  const old = makeRating(recipe, 1, new Date('2026-12-01T00:00:00Z'));
+  const newer = makeRating(recipe, -1, new Date('2026-12-05T00:00:00Z'));
+  assert.equal(mergeRatings([old], [newer]).list[0].value, -1);
+  assert.equal(mergeRatings([newer], [old]).list[0].value, -1);
+  assert.equal(mergeRatings([newer], [old]).updated, 0);
+});
+
+test('a storage that refuses writes reports failure', () => {
+  const full = { getItem: () => null, setItem() { throw new Error('full'); } };
+  assert.equal(applyRestore(full, [['a', 'b']]), false);
+});

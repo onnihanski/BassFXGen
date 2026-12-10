@@ -1601,3 +1601,8 @@ body.app::after {
 .gig-load-ask { margin: 0; flex: 1 1 100%; }
 .gig-load button.danger { border-color: var(--danger); color: var(--danger); font-weight: 600; }
 .app .gig-load { border-top-color: rgba(255, 255, 255, 0.12); }
+
+/* Back up everything (#146) */
+.backup { margin-top: 24px; }
+.backup h2 { margin-bottom: 8px; }
+.backup .file-actions { margin: 12px 0 8px; }

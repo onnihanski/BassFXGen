@@ -28,6 +28,7 @@
     "index.html",
     "js/ab-compare.js",
     "js/audio-analysis.js",
+    "js/backup.js",
     "js/calibration-dsp.js",
     "js/calibration-recorder-worklet.js",
     "js/calibration-rig.js",
