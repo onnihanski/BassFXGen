@@ -38,6 +38,7 @@ import { initPreview } from './preview-ui.js';
 import { initLearn } from './learn-ui.js';
 import { explainRecipe } from './explain.js';
 import { practiceHint, practiceLine } from './practice-tempo.js';
+import { askPersistentStorage } from './offline.js';
 
 const PEDAL_KEY = 'b2four.includePedal';
 const SELECTED_PEDAL_KEY = 'bassfxgen.pedal';
@@ -1870,6 +1871,7 @@ function saveCurrent(event) {
   els.favName.value = '';
   confirmDeleteId = null;
   commitFavourites(addFavourite(favourites, fav), `Saved as favourite: "${fav.name}".`);
+  askPersistentStorage();
 }
 
 // Loads the current pedal's favourites. Each pedal has its own list in localStorage.
