@@ -186,6 +186,7 @@ let dailyUi = null;          // "Patch of the day" section, see daily-ui.js
 let soundsLikeUi = null;     // "Sounds like" section, see sounds-like-ui.js
 let setlistUi = null;        // gig setlists in the Saved tab, see setlist-ui.js (#126)
 let editingChain = false;    // "Edit chain" is on: swap, add, remove and move pedals
+let buildOpenedEditing = false; // Build mode turned Edit chain on, so leaving Build turns it off again
 let libraryCategory = '';    // category chip picked in the pedal library ('' = all)
 let draggedEffect = null;    // library pedal being dragged onto the chain
 // Library categories the user opened or closed by hand: category -> open.
@@ -1595,10 +1596,14 @@ function onModeChange({ initial = false } = {}) {
   updateRollLabel();
   if (mode === 'build') {
     // Edit chain is on while building, for moving and removing pedals.
-    if (!editingChain) toggleEditChain();
+    if (!editingChain) { toggleEditChain(); buildOpenedEditing = true; }
     startBuild(true);
     return;
   }
+  // Leaving Build: put the chain back to normal (help buttons, locks) unless
+  // Edit chain was already on before Build.
+  if (buildOpenedEditing && editingChain) toggleEditChain();
+  buildOpenedEditing = false;
   // Locks belong to mode B; drop them when switching so they don't come back unexpectedly.
   if (currentRecipe) {
     for (const slot of currentRecipe.slots) slot.locked = false;
