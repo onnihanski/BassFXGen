@@ -27,6 +27,7 @@ import { submitUrl, readGalleryParams, withoutGalleryParams } from './community.
 import { initDaily } from './daily-ui.js';
 import { describeTone, recipeFromDescription, withPresets } from './describe.js';
 import { presetsFor } from './sounds-like.js';
+import { stylesForEffects } from './pedal-data.js';
 import { initSoundsLike } from './sounds-like-ui.js';
 import { initMatch } from './match-ui.js';
 import { saveRecipeImage, saveCueSheetImage } from './image-export.js';
@@ -85,6 +86,7 @@ const els = {
   seedForm: document.getElementById('seed-form'),
   seedInput: document.getElementById('seed-input'),
   includePedal: document.getElementById('include-pedal'),
+  includePedalOption: document.getElementById('include-pedal-option'),
   addons: document.getElementById('addons'),
   addonList: document.getElementById('addon-list'),
   addonAll: document.getElementById('addon-all'),
@@ -938,8 +940,12 @@ function showComparedRecipe(recipe) {
 
 // --- "Sounds like" presets ---
 
+// The same array while the pedal stays (Describe caches on it); borrowed presets
+// (MS-60B+ from the B2 FOUR) are built once per pedal.
+const presetCache = new Map(); // pedal id -> presets
 function currentPresets() {
-  return presetsFor(soundsLike, pedal);
+  if (!presetCache.has(pedal.id)) presetCache.set(pedal.id, presetsFor(soundsLike, pedal, effectsById));
+  return presetCache.get(pedal.id);
 }
 
 // A "Sounds like" preset (sounds-like-ui.js), opened like a favourite.
@@ -1917,7 +1923,10 @@ async function loadPedalData(p) {
       loadJson(p.effectsPath).then((d) => d.effects),
       p.stylesPath ? loadJson(p.stylesPath) : null,
     ]);
-    dataCache.set(p.id, { effects: pedalEffects, styles: pedalStyles });
+    // A pedal that shares another pedal's templates (MS-60B+ uses the B2's) only
+    // gets the choices whose effects it has.
+    const byId = new Map(pedalEffects.map((e) => [e.id, e]));
+    dataCache.set(p.id, { effects: pedalEffects, styles: stylesForEffects(pedalStyles, byId) });
   }
   return dataCache.get(p.id);
 }
@@ -1940,6 +1949,8 @@ async function usePedal(p) {
   els.title.textContent = `${p.name} Tone Generator`;
   document.title = `${p.name} Tone Generator`;
   els.pedalName.textContent = p.name;
+  // A pedal without an expression pedal input (MS-60B+) has no PEDAL effects to offer.
+  els.includePedalOption.hidden = !p.pedalEffects;
 
   // Describe mode builds on the style templates too.
   els.styleModeInput.disabled = !styles;

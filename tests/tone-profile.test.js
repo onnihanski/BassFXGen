@@ -7,7 +7,7 @@ import { GAIN_CAP } from '../js/generator.js';
 import { PEDALS } from '../js/pedals.js';
 
 const load = (pedal) => JSON.parse(readFileSync(new URL(`../${pedal.effectsPath}`, import.meta.url), 'utf8')).effects;
-const PEDAL_DATA = [PEDALS.b2four, PEDALS.g2four].map((pedal) => {
+const PEDAL_DATA = Object.values(PEDALS).map((pedal) => {
   const effects = load(pedal);
   return { pedal, effects, byId: new Map(effects.map((e) => [e.id, e])) };
 });
@@ -47,7 +47,7 @@ test('recipes from profiles follow the pedal rules and value grids', () => {
 
 test('every recipe has an amp, and an empty profile gives just the amp', () => {
   for (const { pedal, effects } of PEDAL_DATA) {
-    const amp = pedal.id === 'b2four' ? 'BASS AMP' : 'AMP';
+    const amp = pedal.instrument === 'bass' ? 'BASS AMP' : 'AMP';
     const recipe = recipeFromProfile(effects, {}, 1, { pedal });
     assert.deepEqual(recipe.slots.map((s) => s.category), [amp]);
     assert.ok(recipeFromProfile(effects, EVERYTHING, 1, { pedal }).slots.some((s) => s.category === amp));

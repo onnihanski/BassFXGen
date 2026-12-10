@@ -33,6 +33,8 @@ js/main.js          käyttöliittymä
 js/generator.js     generointilogiikka (puhdas, ei DOM:ia → testattava); generateNear = "More like this" (#121)
 js/ratings.js       tykkäykset: efektipainot ja nuppien kallistus (knobLeanings, #120) (puhdas, testattava)
 js/rules.js         ketjun järjestys- ja rajoitussäännöt
+js/pedals.js        pedaaliprofiilit: rajat, järjestys, soitin, ominaisuudet (pedalEffects, calibration), borrowsFrom
+js/pedal-data.js    toiselta pedaalilta lainattu data (MS-60B+ käyttää B2:n tyylipohjia ja Sounds like -reseptejä ilman puuttuvia efektejä) (puhdas, testattava)
 js/random.js        siemennettävä satunnaislukugeneraattori (mulberry32)
 js/zoom-sysex.js    Zoomin SysEx-viestit (puhdas, testattava), vaihe 2
 js/zoom-patch.js    pedaalin patch-datan (PTCF) purku reseptiksi (puhdas, testattava), vaihe 2
@@ -91,6 +93,7 @@ js/offline.js       rekisteröi sw.js:n jokaisella sivulla (#129); Offline-merkk
 data/effects.json   pedaalin efektit ja parametrit
 data/styles.json    tyylipohjat (genre, soittotyyli, sointi)
 data/g2four-styles.json  G2 Fourin tyylipohjat (sama muoto)
+data/ms60bplus-effects.json  MS-60B+:n efektit Zoomin MS-60B+ Effects List -PDF:stä (PDF ei ole docs/:ssa, linkki tiedostossa); sama malli kuin B2:ssa = sama id (tests/ms60bplus.test.js lukitsee erot)
 data/community/     galleriapatchit, yksi tiedosto per patch (patch-<issue>.json); lähetys-Action tekee niistä PR:n
 data/community-patches.json  sivun lukema galleriadata (scripts/gallery-build.mjs tekee, ei käsin)
 scripts/            GitHub Actionsien Node-skriptit (gallery-submit.mjs, gallery-build.mjs)

@@ -5,6 +5,15 @@ export const PEDALS = {
   b2four: {
     id: 'b2four',
     name: 'B2 Four',
+    // What the pedal is for: Listen plays a bass or guitar loop, Match from audio
+    // measures for that instrument.
+    instrument: 'bass',
+    // Pedals of one family share effect models and MIDI protocol (MS Plus = B2/G2 Four too).
+    family: 'msplus',
+    // Has PEDAL-category effects (expression pedal), so the app offers the expression pedal option.
+    pedalEffects: true,
+    // calibrate.html measures this pedal (B2 Four only so far).
+    calibration: true,
     effectsPath: 'data/effects.json',
     stylesPath: 'data/styles.json',
     // Web MIDI: the name in the pedal's identity reply, and the effect IDs and raw values.
@@ -26,6 +35,10 @@ export const PEDALS = {
   g2four: {
     id: 'g2four',
     name: 'G2 Four',
+    instrument: 'guitar',
+    family: 'msplus',
+    pedalEffects: true,
+    calibration: false,
     effectsPath: 'data/g2four-effects.json',
     stylesPath: 'data/g2four-styles.json',
     midiName: 'G2/G2X FOUR',
@@ -42,9 +55,44 @@ export const PEDALS = {
       'DYNAMICS', 'FILTER', 'PEDAL', 'SFX', 'DRIVE', 'AMP', 'MODULATION', 'DELAY', 'REVERB',
     ],
   },
+  ms60bplus: {
+    id: 'ms60bplus',
+    name: 'MS-60B+',
+    instrument: 'bass',
+    family: 'msplus',
+    // No expression pedal input, so no PEDAL effects.
+    pedalEffects: false,
+    calibration: false,
+    effectsPath: 'data/ms60bplus-effects.json',
+    // Same effect models and ids as the B2 FOUR (data/ms60bplus-effects.json), so it uses
+    // the B2's style templates and "Sounds like" presets, minus effects it doesn't have
+    // (js/pedal-data.js).
+    stylesPath: 'data/styles.json',
+    borrowsFrom: 'b2four',
+    // Not known yet: the identity reply and effect IDs. Sending over MIDI is B2-only.
+    midiName: null,
+    midiPath: null,
+    // Operation Manual (2024): "Up to 6 effects can be combined freely"; only one effect
+    // from the BASS AMP category (and one LINE SELECTOR and BPM module, which are not
+    // effects here).
+    maxEffects: 6,
+    maxOtherEffects: 6,
+    maxPerCategory: { 'BASS AMP': 1 },
+    // GUESS: the manual sets no order (MOVE EFFECT moves effects freely); the B2 order
+    // without PEDAL, as the effects are the same.
+    categoryOrder: [
+      'DYNAMICS', 'PITCH SHIFT', 'SYNTH', 'FILTER', 'SFX',
+      'DRIVE', 'PREAMP', 'BASS AMP', 'MODULATION', 'DELAY', 'REVERB',
+    ],
+  },
 };
 
 export const DEFAULT_PEDAL = PEDALS.b2four;
+
+// The name in pedal menus, e.g. "B2 Four (bass)".
+export function pedalLabel(pedal) {
+  return `${pedal.name} (${pedal.instrument})`;
+}
 
 export function getPedal(id) {
   const pedal = PEDALS[id];

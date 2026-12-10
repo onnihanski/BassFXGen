@@ -5,14 +5,11 @@ import { tokenize, describeTone, recipeFromDescription } from '../js/describe.js
 import { validateChain } from '../js/rules.js';
 import { GAIN_CAP, GAIN_PARAMS } from '../js/generator.js';
 import { PEDALS } from '../js/pedals.js';
+import { ALL_PEDAL_DATA } from './helpers/pedal-data.js';
 
 const read = (path) => JSON.parse(readFileSync(new URL(path, import.meta.url), 'utf8'));
 const vocab = read('../data/tone-words.json');
-const PEDAL_DATA = Object.values(PEDALS).map((pedal) => ({
-  pedal,
-  effects: read(`../${pedal.effectsPath}`).effects,
-  styles: read(`../${pedal.stylesPath}`),
-}));
+const PEDAL_DATA = ALL_PEDAL_DATA;
 const [B2, G2] = PEDAL_DATA;
 const byIdOf = (data) => new Map(data.effects.map((e) => [e.id, e]));
 

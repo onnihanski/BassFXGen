@@ -72,13 +72,16 @@ function render() {
 async function init() {
   try {
     looks = await loadJson('data/looks.json');
-    const byId = new Map();
+    const byId = new Map(); // id + version -> entry
     for (const pedal of Object.values(PEDALS)) {
       const { effects } = await loadJson(pedal.effectsPath);
       for (const effect of effects) {
-        if (!byId.has(effect.id)) byId.set(effect.id, { effect, pedals: [], pedalIds: [] });
-        byId.get(effect.id).pedals.push(pedal.name);
-        byId.get(effect.id).pedalIds.push(pedal.id);
+        // A shared id is the same model, but a pedal may name it or set its knobs
+        // differently (MS-60B+ amps have CABINET for the B2's BLEND): one card per version.
+        const key = `${effect.id}|${effect.name}|${JSON.stringify(effect.params)}`;
+        if (!byId.has(key)) byId.set(key, { effect, pedals: [], pedalIds: [] });
+        byId.get(key).pedals.push(pedal.name);
+        byId.get(key).pedalIds.push(pedal.id);
       }
     }
     entries = [...byId.values()];

@@ -35,7 +35,7 @@ export function initMatch({ getPedal, getEffects, getInstalledAddons, showRecipe
   let measurer = null;  // { pedalId, measure } from js/match-render.js, made on first use
   let busy = false;
 
-  const instrument = () => (getPedal().id === 'g2four' ? 'guitar' : 'bass');
+  const instrument = () => getPedal().instrument;
   const say = (text) => { els.status.textContent = text; };
 
   function updateButtons() {

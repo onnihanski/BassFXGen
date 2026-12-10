@@ -72,6 +72,7 @@ body.community-page::after {
   background: rgba(129, 140, 248, 0.3); color: #e0e7ff;
 }
 .pedal-badge.g2four { background: rgba(236, 72, 153, 0.3); color: #fce7f3; }
+.pedal-badge.ms60bplus { background: rgba(45, 212, 191, 0.28); color: #ccfbf1; }
 .patch-meta, .patch-tags, .patch-description, .patch-broken { margin: 0; }
 .patch-meta { color: var(--muted); font-size: 0.85rem; }
 .patch-tags { display: flex; flex-wrap: wrap; gap: 6px; }

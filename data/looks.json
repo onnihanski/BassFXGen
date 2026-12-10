@@ -797,6 +797,25 @@
       "decal": "panel",
       "plate": "#d90429"
     },
+    "polyphonic-octaver": {
+      "shape": "big",
+      "body": "#0b6e4f",
+      "ink": "#ffffff",
+      "knob": "chrome",
+      "font": "rounded",
+      "finish": "brushed",
+      "decal": "stripe"
+    },
+    "polyphonic-pitch-shifter": {
+      "shape": "twin",
+      "body": "#3a0ca3",
+      "ink": "#ffffff",
+      "knob": "white",
+      "font": "condensed",
+      "finish": "gloss",
+      "decal": "panel",
+      "plate": "#f72585"
+    },
     "bass-synthesizer": {
       "shape": "synth",
       "body": "linear-gradient(#e9e4d6, #cfc8b4)",
