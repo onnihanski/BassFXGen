@@ -290,3 +290,12 @@ export const SITE_URL = 'https://onnihanski.github.io/BassFXGen/';
 export function galleryUrl(id) {
   return `${SITE_URL}community.html#patch-${id}`;
 }
+
+// The name of an effect in the effect menu. byIdMaps: Map(effect id -> effect) of each
+// pedal shown. A shared id can carry a different name on another pedal (the MS-60B+
+// says BASS OVERDRIVE where the B2 says BASS OVER DRIVE), so every name is given,
+// e.g. "BASS OVER DRIVE / BASS OVERDRIVE". null if no shown pedal has the effect.
+export function effectMenuName(id, byIdMaps) {
+  const names = [...new Set(byIdMaps.map((byId) => byId?.get(id)?.name).filter(Boolean))];
+  return names.length ? names.join(' / ') : null;
+}

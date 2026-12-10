@@ -6,7 +6,7 @@ import { encodeRecipe } from '../js/share-link.js';
 import {
   FORM_LABELS, LIMITS, parseIssueForm, extractLink, linkEffectIds, buildPatch, cleanText,
   buildGallery, applyLikes, likesFromReactions, filterPatches, effectsInGallery, submitUrl,
-  appUrl, styleLabels, decodeGalleryLink, readGalleryParams, withoutGalleryParams,
+  appUrl, styleLabels, decodeGalleryLink, readGalleryParams, withoutGalleryParams, effectMenuName,
 } from '../js/community.js';
 import { loadAppData, readPatchFiles, readJson, GALLERY_FILE } from '../scripts/data.mjs';
 
@@ -196,4 +196,14 @@ test('every gallery patch file is valid and opens in the app', () => {
   for (const patch of readJson(GALLERY_FILE).patches) {
     assert.equal(decodeGalleryLink(patch.link, pedals, effectsByPedal).error, undefined, `gallery #${patch.id}`);
   }
+});
+
+test('effect menu names: every pedal\'s name for a shared id, once', () => {
+  const map = (name) => new Map([['bass-over-drive', { id: 'bass-over-drive', name }]]);
+  const b2 = map('BASS OVER DRIVE');
+  const ms = map('BASS OVERDRIVE');
+  assert.equal(effectMenuName('bass-over-drive', [b2, new Map(), ms]), 'BASS OVER DRIVE / BASS OVERDRIVE');
+  assert.equal(effectMenuName('bass-over-drive', [b2, map('BASS OVER DRIVE')]), 'BASS OVER DRIVE');
+  assert.equal(effectMenuName('bass-over-drive', [ms]), 'BASS OVERDRIVE');
+  assert.equal(effectMenuName('nope', [b2, undefined]), null);
 });
