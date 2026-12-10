@@ -48,6 +48,8 @@ js/match-ui.js      "Match from audio" -osio (#61)
 js/match-refine.js  "Refine match" (#135): sovitetun reseptin korjaussilmukka (etäisyys, korjattu pyyntö, paras kierros, reagoimattomat kentät jäädytetään) (puhdas, testattava)
 js/match-render.js  "Refine match": resepti Listenin läpi offline-renderöintinä ja mittaus kuten klippi (vain sivulla)
 js/share-link.js    jakolinkki: resepti sivun osoitteessa (#v2/..., v1 aukeaa yhä), muistiinpanot, nimimerkki, "based on", setlist-linkit (#set1/...); formaatti issuessa #73, pidä vakaana (galleria käyttää) (puhdas, testattava)
+js/link-codec.js    jakolinkkien koodaus ja purku (v1, v2, set1); share-link.js vie sen uudelleen; siirtyy msplus-kit-kirjastoon (puhdas, testattava)
+js/recipe.js        reseptin tekstirajat, siivous ja tarkistus (checkRecipe), yhteinen suosikeille ja jakolinkeille (puhdas, testattava)
 js/community.js     yhteisögalleria: issue-lomakkeen luku, lähetyksen tarkistus, galleriadata, suodatus (#70–#72) (puhdas, testattava)
 js/community-page.js community.html-sivu (galleria, tykkäykset, giscus-kommentit)
 js/daily.js         päivän patch: päivämäärästä siemen ja tyyli, sama kaikille (#76) (puhdas, testattava)
@@ -110,7 +112,8 @@ data/zoom-b2four-midi.json  Zoomin efekti-ID:t ja nuppien raakaarvot (lähde: th
 docs/               Zoomin viralliset PDF:t (Effects List, Operation Manual)
 tests/              tests/fixtures/knob-order.json lukitsee nuppien järjestyksen jakolinkkejä varten (älä järjestä nuppeja uudelleen)
                     tests/fixtures/golden-recipes.json lukitsee vanhojen siementen reseptit (uudet valinnat pois päältä = sama tulos);
-                    kirjoita uudelleen (node tests/helpers/write-golden.mjs) vain, kun tuloksen muutos on tarkoituksellinen
+                    kirjoita uudelleen (node tests/helpers/write-golden.mjs) vain, kun tuloksen muutos on tarkoituksellinen;
+                    tests/fixtures/link-corpus.json lukitsee jaettujen linkkien avautumisen (vain lisäyksiä, ei muutoksia)
 ```
 
 ## Data: effects.json
