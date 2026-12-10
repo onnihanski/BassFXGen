@@ -940,8 +940,9 @@ body.app {
 .app .pedal-bar.col > [data-piece]:not(.recipe):not(.library) { padding: 0; background: none; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
 .pedal-bar #pedal-title { display: flex; align-items: center; gap: 8px; min-height: 40px; margin: 0 0 6px; padding-right: 48px; }
 .app .pedal-bar-close { position: absolute; z-index: 1; top: 18px; right: 18px; width: 40px; min-height: 40px; padding: 0; border-radius: 50%; }
-/* Wide screens: the side bar sits beside the recipe instead of over it. */
-@media (min-width: 1100px) {
+/* Wide screens: the side bar sits beside the recipe instead of over it. Below
+   1280 px the recipe column would shrink to under 300 px, so it covers instead. */
+@media (min-width: 1280px) {
   body.app.pedal-open { padding-right: 436px; }
 }
 .panel { gap: 18px; }
@@ -1427,6 +1428,8 @@ body.app::after {
    in js/main.js. */
 @media (max-width: 640px) {
   body.app { padding-bottom: calc(90px + env(safe-area-inset-bottom)); }
+  /* Keyboard focus and scrollIntoView stop above the fixed Create recipe button. */
+  html:has(body.app) { scroll-padding-bottom: calc(90px + env(safe-area-inset-bottom)); }
   body.app:not([data-tab="create"]) .col-centre { display: none; }
   .app .topbar { position: sticky; top: 8px; gap: 8px 10px; }
   /* One compact row: the app name is in the window title, the select names the pedal. */

@@ -76,3 +76,7 @@ body[data-mode="sim"] .real-only { display: none; }
 .calibrate-page .segmented input { position: absolute; opacity: 0; pointer-events: none; }
 .calibrate-page .midi-log pre { background: rgba(0, 0, 0, 0.3); max-height: 240px; overflow: auto; }
 .calibrate-page .segmented { display: inline-grid; grid-template-columns: repeat(2, auto); }
+
+/* Long option texts ("Part 1: dynamics, filters, ...") must not widen the page on phones. */
+.cal-row label { min-width: 0; max-width: 100%; }
+.calibrate-page select { max-width: 100%; }
