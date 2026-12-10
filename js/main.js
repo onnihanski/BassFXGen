@@ -29,7 +29,8 @@ import { describeTone, recipeFromDescription, withPresets } from './describe.js'
 import { presetsFor } from './sounds-like.js';
 import { initSoundsLike } from './sounds-like-ui.js';
 import { initMatch } from './match-ui.js';
-import { saveRecipeImage } from './image-export.js';
+import { saveRecipeImage, saveCueSheetImage } from './image-export.js';
+import { cueSheetText } from './cue-sheet.js';
 import { initTabs } from './tabs.js';
 import { initSetlists } from './setlist-ui.js';
 import { songsFor, withSongs, suggestSongs, entryLabel, entryQuery, MATCH_LABELS, MATCH_HINTS } from './song-tones.js';
@@ -37,6 +38,7 @@ import { initPreview } from './preview-ui.js';
 import { initLearn } from './learn-ui.js';
 import { explainRecipe } from './explain.js';
 import { practiceHint, practiceLine } from './practice-tempo.js';
+import { askPersistentStorage } from './offline.js';
 
 const PEDAL_KEY = 'b2four.includePedal';
 const SELECTED_PEDAL_KEY = 'bassfxgen.pedal';
@@ -1869,6 +1871,7 @@ function saveCurrent(event) {
   els.favName.value = '';
   confirmDeleteId = null;
   commitFavourites(addFavourite(favourites, fav), `Saved as favourite: "${fav.name}".`);
+  askPersistentStorage();
 }
 
 // Loads the current pedal's favourites. Each pedal has its own list in localStorage.
@@ -1988,6 +1991,9 @@ async function init() {
   setlistUi = initSetlists({
     getPedal: () => pedal, getEffectsById: () => effectsById, getFavourites: () => favourites,
     openRecipe: openSetlistSong, share: shareSetlistLink,
+    copyCueSheet: (setlist, statusEl) => copyText(cueSheetText(setlist, effectsById, pedal), 'Cue sheet copied, with every knob.', statusEl),
+    saveCueImage: (setlist) => saveCueSheetImage({ setlist, pedal }),
+    getPedalUi: () => pedalUi,
   });
   // Describe mode is optional: without its vocabulary the other modes still work.
   try {

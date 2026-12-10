@@ -137,7 +137,10 @@ export function checkSetlist(raw, effectsById, { pedal = DEFAULT_PEDAL, now = ne
       skipped++;
       continue;
     }
-    items.push({ ...favourite, song: cleanSong(rawItem.song), note: cleanSetlistNote(rawItem.note) });
+    items.push({
+      ...favourite, song: cleanSong(rawItem.song), note: cleanSetlistNote(rawItem.note),
+      ...(isPatchNumber(rawItem.patch) ? { patch: rawItem.patch } : {}),
+    });
   }
   skipped += Math.max(0, raw.items.length - MAX_ITEMS);
   const savedAt = new Date(typeof raw.savedAt === 'string' ? raw.savedAt : NaN);
@@ -147,6 +150,7 @@ export function checkSetlist(raw, effectsById, { pedal = DEFAULT_PEDAL, now = ne
       name: cleanName(raw.name) || 'Setlist',
       savedAt: Number.isNaN(savedAt.getTime()) ? now.toISOString() : savedAt.toISOString(),
       items,
+      ...(typeof raw.loadedAt === 'string' && !Number.isNaN(new Date(raw.loadedAt).getTime()) ? { loadedAt: raw.loadedAt } : {}),
     },
     skipped,
   };
@@ -194,4 +198,55 @@ export function itemsForLink(setlist) {
     savedAt: it.savedAt,
     recipe: { ...it.recipe, ...(it.note ? { notes: it.note } : {}) },
   }));
+}
+
+// --- Loading a setlist into the pedal (#128) ---
+
+const MAX_PATCH_NUMBER = 999;
+
+function isPatchNumber(n) {
+  return Number.isInteger(n) && n >= 1 && n <= MAX_PATCH_NUMBER;
+}
+
+// The first run of count consecutive empty patches (1-based numbers), at or
+// after from. emptyNumbers: the patches a backup found empty. Returns the
+// numbers, or null when no run is long enough.
+export function findEmptyRun(emptyNumbers, count, from = 1) {
+  if (count < 1) return null;
+  const empty = new Set(emptyNumbers);
+  const sorted = [...empty].filter((n) => n >= from).sort((a, b) => a - b);
+  for (const start of sorted) {
+    let ok = true;
+    for (let k = 1; k < count && ok; k++) ok = empty.has(start + k);
+    if (ok) return Array.from({ length: count }, (_, k) => start + k);
+  }
+  return null;
+}
+
+// The name a song gets on the pedal: the recipe's patch name, else the song
+// title, else the patch name in the app, with only the characters the pedal
+// allows (manual p. 44) and at most nameLength of them.
+export function pedalNameFor(item, nameLength = 14) {
+  const pick = [item.recipe.patchName, item.song, item.name].find((t) => typeof t === 'string' && t.trim());
+  const clean = (pick ?? '').replace(/[^!%&'+,\-.=_ A-Za-z0-9]/g, '').replace(/\s+/g, ' ').trim().slice(0, nameLength).trim();
+  return clean || 'BassFXGen';
+}
+
+// Notes where each song went: numbers[i] for items[i], null for a song that
+// was not written. Old numbers are cleared, since the set is now elsewhere.
+export function setPatchNumbers(setlist, numbers, now = new Date()) {
+  return {
+    ...setlist,
+    loadedAt: now.toISOString(),
+    items: setlist.items.map((it, i) => {
+      const { patch, ...rest } = it;
+      return isPatchNumber(numbers[i]) ? { ...rest, patch: numbers[i] } : rest;
+    }),
+  };
+}
+
+// "Patches 21–28" for a status line.
+export function patchRange(numbers) {
+  if (!numbers.length) return '';
+  return numbers.length === 1 ? `patch ${numbers[0]}` : `patches ${numbers[0]}–${numbers[numbers.length - 1]}`;
 }

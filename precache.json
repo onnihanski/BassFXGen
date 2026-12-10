@@ -37,6 +37,7 @@
     "js/chain-edit.js",
     "js/community-page.js",
     "js/community.js",
+    "js/cue-sheet.js",
     "js/daily-ui.js",
     "js/daily.js",
     "js/describe.js",
