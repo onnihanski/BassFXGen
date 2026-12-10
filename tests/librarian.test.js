@@ -9,7 +9,7 @@ import {
 
 const load = (path) => JSON.parse(readFileSync(new URL(path, import.meta.url)));
 const saved = load('./fixtures/b2four-backup-patches.json');
-const effects = load('../data/effects.json').effects;
+const effects = load('../vendor/msplus-kit/data/b2four/effects.json').effects;
 const midiMap = load('../data/zoom-b2four-midi.json').effects;
 const lookup = effectLookup(effects, midiMap);
 

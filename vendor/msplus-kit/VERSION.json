@@ -1,0 +1,25 @@
+{
+  "library": "msplus-kit",
+  "tag": "v0.2.0",
+  "commit": "b68968b5d42a812ae25c2f86dc75dda807780ee0",
+  "files": {
+    "LICENSE": "155ced3bdbc49c2e",
+    "NOTICE.md": "20f3e8ed45d30b07",
+    "data/b2four/effects.json": "e199f49d7c478d19",
+    "data/b2four/rhythms.json": "5bcc8a852c4079a3",
+    "data/g2four/effects.json": "2ac0bca3bd9a258c",
+    "data/g2four/rhythms.json": "ba8eb2b43ebba6c9",
+    "data/index.json": "55e6dfbdf716f722",
+    "data/ms60bplus/effects.json": "cda9b00586ade5f3",
+    "data/schema/effects.schema.json": "f5b5f4f9b65bdfa4",
+    "src/borrow.js": "f7dc75a6a25f9628",
+    "src/data.js": "3759eaf6855e6e54",
+    "src/grid.js": "3585d101b7326a62",
+    "src/index.js": "72c7638f91439e59",
+    "src/links.js": "61cdca310309b366",
+    "src/pedals.js": "2f2972a4a82e12ca",
+    "src/random.js": "8f914dbb30705a4a",
+    "src/recipe.js": "d0756934d5ff66b5",
+    "src/rules.js": "cda64023b7beb9a3"
+  }
+}

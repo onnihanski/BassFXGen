@@ -6,7 +6,7 @@ import { stepValue, valueAtPosition, pageSteps, stepSize, knobPosition } from '.
 import { isValidValue } from '../js/rules.js';
 
 const read = (path) => JSON.parse(readFileSync(new URL(path, import.meta.url), 'utf8'));
-const params = [...read('../data/effects.json').effects, ...read('../data/g2four-effects.json').effects]
+const params = [...read('../vendor/msplus-kit/data/b2four/effects.json').effects, ...read('../vendor/msplus-kit/data/g2four/effects.json').effects]
   .flatMap((e) => e.params);
 
 const whole = { name: 'GAIN', type: 'range', min: 0, max: 100 };

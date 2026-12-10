@@ -7,7 +7,7 @@ import { PEDALS } from '../js/pedals.js';
 
 const read = (path) => JSON.parse(readFileSync(new URL(path, import.meta.url), 'utf8'));
 const G2 = PEDALS.g2four;
-const { effects } = read('../data/g2four-effects.json');
+const { effects } = read('../vendor/msplus-kit/data/g2four/effects.json');
 const styles = read('../data/g2four-styles.json');
 const byId = new Map(effects.map((e) => [e.id, e]));
 const SEEDS = Array.from({ length: 40 }, (_, i) => i * 7919 + 5);

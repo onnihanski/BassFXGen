@@ -9,7 +9,7 @@ import { rawValue, toHex } from '../js/zoom-sysex.js';
 import { generateRandom } from '../js/generator.js';
 
 const load = (path) => JSON.parse(readFileSync(new URL(path, import.meta.url)));
-const effects = load('../data/effects.json').effects;
+const effects = load('../vendor/msplus-kit/data/b2four/effects.json').effects;
 const midi = load('../data/zoom-b2four-midi.json').effects;
 const fixtures = load('./fixtures/b2four-patch-dumps.json');
 

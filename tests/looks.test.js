@@ -4,9 +4,9 @@ import { readFileSync } from 'node:fs';
 import { lookFor, knobPosition, knobAngle, contrastRatio, FALLBACK_LOOK } from '../js/pedal.js';
 
 const read = (path) => JSON.parse(readFileSync(new URL(path, import.meta.url), 'utf8'));
-const b2 = read('../data/effects.json').effects;
-const g2 = read('../data/g2four-effects.json').effects;
-const ms = read('../data/ms60bplus-effects.json').effects;
+const b2 = read('../vendor/msplus-kit/data/b2four/effects.json').effects;
+const g2 = read('../vendor/msplus-kit/data/g2four/effects.json').effects;
+const ms = read('../vendor/msplus-kit/data/ms60bplus/effects.json').effects;
 // Effects of every pedal. An effect several pedals have (same id) shares one look.
 const effects = [...new Map([...b2, ...g2, ...ms].map((e) => [e.id, e])).values()];
 const lookData = read('../data/looks.json');

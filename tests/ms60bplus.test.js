@@ -1,4 +1,4 @@
-// MS-60B+ effects data (data/ms60bplus-effects.json), from Zoom's MS-60B+ Effects List.
+// MS-60B+ effects data (vendor/msplus-kit/data/ms60bplus/effects.json), from Zoom's MS-60B+ Effects List.
 // Effects that are the same model as on the B2 FOUR keep the B2 id, so style
 // templates, looks and presets carry over. This file pins what differs.
 import { test } from 'node:test';
@@ -6,8 +6,8 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
 const read = (path) => JSON.parse(readFileSync(new URL(`../${path}`, import.meta.url), 'utf8'));
-const ms = read('data/ms60bplus-effects.json').effects;
-const b2 = new Map(read('data/effects.json').effects.map((e) => [e.id, e]));
+const ms = read('vendor/msplus-kit/data/ms60bplus/effects.json').effects;
+const b2 = new Map(read('vendor/msplus-kit/data/b2four/effects.json').effects.map((e) => [e.id, e]));
 
 const PDF_CATEGORIES = [
   'DYNAMICS', 'FILTER', 'DRIVE', 'PREAMP', 'MODULATION', 'PITCH SHIFT',

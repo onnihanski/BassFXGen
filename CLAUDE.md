@@ -32,24 +32,24 @@ css/style.css
 js/main.js          käyttöliittymä
 js/generator.js     generointilogiikka (puhdas, ei DOM:ia → testattava); generateNear = "More like this" (#121)
 js/ratings.js       tykkäykset: efektipainot ja nuppien kallistus (knobLeanings, #120) (puhdas, testattava)
-js/rules.js         ketjun järjestys- ja rajoitussäännöt
-js/pedals.js        pedaaliprofiilit: rajat, järjestys, soitin, ominaisuudet (pedalEffects, calibration), borrowsFrom
+js/rules.js         ketjun järjestys- ja rajoitussäännöt (msplus-kit:stä, ks. alla)
+js/pedals.js        pedaaliprofiilit: kirjaston faktat (rajat, järjestys, soitin, pedalEffects, borrowsFrom) + sovelluksen kentät (effectsPath, stylesPath, calibration, midiPath)
 js/pedal-data.js    toiselta pedaalilta lainattu data (MS-60B+ käyttää B2:n tyylipohjia ja Sounds like -reseptejä ilman puuttuvia efektejä) (puhdas, testattava)
-js/random.js        siemennettävä satunnaislukugeneraattori (mulberry32)
+js/random.js        siemennettävä satunnaislukugeneraattori (mulberry32) (msplus-kit:stä)
 js/zoom-sysex.js    Zoomin SysEx-viestit (puhdas, testattava), vaihe 2
 js/zoom-patch.js    pedaalin patch-datan (PTCF) purku reseptiksi (puhdas, testattava), vaihe 2
 js/midi.js          Web MIDI -yhteys pedaaliin, vaihe 2
 js/pedal-ui.js      "Pedal (MIDI)" -osio sivulla, vaihe 2
 js/live-sync.js     Live-tila: lähettää pedaaliin vain muuttuneet parametrit (puhdas, testattava)
-js/param-grid.js    nuppien todelliset askeleet (step/steps/stepsByMode, #27) (puhdas, testattava)
+js/param-grid.js    nuppien todelliset askeleet (step/steps/stepsByMode, #27) (msplus-kit:stä)
 js/tone-profile.js  sävyprofiili (basso/keski/diskantti, drive, kompressio, modulaatio, delay, reverb, oktaavi) → resepti; yhteinen "Match from audio"- ja "Describe your tone" -toiminnoille (#61) (puhdas, testattava)
 js/audio-analysis.js äänitiedoston mittaus → sävyprofiili, Web Audio vain sivulla (#61) (puhdas, testattava)
 js/match-ui.js      "Match from audio" -osio (#61)
 js/match-refine.js  "Refine match" (#135): sovitetun reseptin korjaussilmukka (etäisyys, korjattu pyyntö, paras kierros, reagoimattomat kentät jäädytetään) (puhdas, testattava)
 js/match-render.js  "Refine match": resepti Listenin läpi offline-renderöintinä ja mittaus kuten klippi (vain sivulla)
 js/share-link.js    jakolinkki: resepti sivun osoitteessa (#v2/..., v1 aukeaa yhä), muistiinpanot, nimimerkki, "based on", setlist-linkit (#set1/...); formaatti issuessa #73, pidä vakaana (galleria käyttää) (puhdas, testattava)
-js/link-codec.js    jakolinkkien koodaus ja purku (v1, v2, set1); share-link.js vie sen uudelleen; siirtyy msplus-kit-kirjastoon (puhdas, testattava)
-js/recipe.js        reseptin tekstirajat, siivous ja tarkistus (checkRecipe), yhteinen suosikeille ja jakolinkeille (puhdas, testattava)
+js/link-codec.js    jakolinkkien koodaus ja purku (v1, v2, set1) (msplus-kit:stä); share-link.js vie sen uudelleen
+js/recipe.js        reseptin tekstirajat, siivous ja tarkistus (checkRecipe), yhteinen suosikeille ja jakolinkeille (msplus-kit:stä)
 js/community.js     yhteisögalleria: issue-lomakkeen luku, lähetyksen tarkistus, galleriadata, suodatus (#70–#72) (puhdas, testattava)
 js/community-page.js community.html-sivu (galleria, tykkäykset, giscus-kommentit)
 js/daily.js         päivän patch: päivämäärästä siemen ja tyyli, sama kaikille (#76) (puhdas, testattava)
@@ -96,20 +96,21 @@ manifest.webmanifest, icons/  asennettava sovellus (#129); ikonit tehty kerran i
 js/backup.js        "Back up everything" (#146): yksi tiedosto (bassfxgen.backup v1) kaikesta selaimeen tallennetusta (suosikit, tykkäykset, setlistat, lisäosat molemmille pedaaleille, asetukset, kalibrointi); palautus yhdistää ja noudattaa kummankin laitteen poistoja, asetukset ja kalibrointi vain valittaessa (puhdas, testattava)
 js/deletions.js     poistettujen suosikkien ja setlistojen muisti (<pedaali>.deleted), jotta varmuuskopion palautus ei tuo niitä takaisin ja poisto siirtyy laitteelta toiselle (#150) (puhdas, testattava)
 js/offline.js       rekisteröi sw.js:n jokaisella sivulla (#129); Offline-merkki, data-needs-network-elementit sanovat "needs a connection", askPersistentStorage() ensimmäisen suosikin jälkeen (#136)
-data/effects.json   pedaalin efektit ja parametrit
+vendor/msplus-kit/  msplus-kit-kirjasto (github.com/onnihanski/msplus-kit, MIT): efektidata (data/<pedaali>/effects.json, rhythms.json),
+                    pedaaliprofiilit, säännöt, nuppien askeleet, RNG, jakolinkit. ÄLÄ muokkaa täällä: muutos kirjastoon, tagi,
+                    sitten `node scripts/vendor-kit.mjs <tagi>` (tests/vendor.test.js tarkistaa). js/:n tiedostot yllä vievät sen uudelleen.
 data/styles.json    tyylipohjat (genre, soittotyyli, sointi)
 data/g2four-styles.json  G2 Fourin tyylipohjat (sama muoto)
-data/ms60bplus-effects.json  MS-60B+:n efektit Zoomin MS-60B+ Effects List -PDF:stä (PDF ei ole docs/:ssa, linkki tiedostossa); sama malli kuin B2:ssa = sama id (tests/ms60bplus.test.js lukitsee erot)
 data/community/     galleriapatchit, yksi tiedosto per patch (patch-<issue>.json); lähetys-Action tekee niistä PR:n
 data/community-patches.json  sivun lukema galleriadata (scripts/gallery-build.mjs tekee, ei käsin)
-scripts/            GitHub Actionsien Node-skriptit (gallery-submit.mjs, gallery-build.mjs)
+scripts/            GitHub Actionsien Node-skriptit (gallery-submit.mjs, gallery-build.mjs) ja vendor-kit.mjs (kirjaston kopiointi)
 .github/            CI (test.yml), galleria-workflowt ja "Submit a patch" -issue-lomake
 data/sounds-like.json  "Sounds like" -valmisreseptit pedaaleittain; nimi on kuvaus, alkuperäinen tuote vain inspiredBy-kentässä; aliases tunnistetaan Describe-tilassa
 data/learn.json     "?"-ohjeiden tekstit: luokat, nuppisanasto (merkitys Zoomin PDF:stä omin sanoin, ei kopioitu), source zoom/general/guess (#107)
 data/song-tones.json  kappaleet ja bändit: Describe-sanat, match (documented/commonly-cited/rough), source pakollinen ellei rough; vain nimet ja sävysanat, ei sanoituksia
 data/tone-words.json  Describe-tilan sanasto (sanat → genre, soittotyyli, sointi, efektit, "no X"); molemmille pedaaleille
 data/zoom-b2four-midi.json  Zoomin efekti-ID:t ja nuppien raakaarvot (lähde: thammer/zoom-explorer, MIT; ei Zoomin)
-docs/               Zoomin viralliset PDF:t (Effects List, Operation Manual)
+docs/README.md      linkit Zoomin PDF:iin (Effects List, Operation Manual); PDF:iä ei pidetä repossa (päätetty 2026-12-10)
 tests/              tests/fixtures/knob-order.json lukitsee nuppien järjestyksen jakolinkkejä varten (älä järjestä nuppeja uudelleen)
                     tests/fixtures/golden-recipes.json lukitsee vanhojen siementen reseptit (uudet valinnat pois päältä = sama tulos);
                     kirjoita uudelleen (node tests/helpers/write-golden.mjs) vain, kun tuloksen muutos on tarkoituksellinen;
@@ -118,7 +119,9 @@ tests/              tests/fixtures/knob-order.json lukitsee nuppien järjestykse
 
 ## Data: effects.json
 
-- Lähde on AINOA: Zoomin "B2 FOUR Effects List" -PDF kansiossa `docs/`.
+- Efektidata on msplus-kit-kirjastossa (`vendor/msplus-kit/data/<pedaali>/effects.json`). Datan korjaus tehdään
+  kirjaston repoon (PR, tagi), sitten tänne `node scripts/vendor-kit.mjs <tagi>`.
+- Lähde on AINOA: Zoomin "B2 FOUR Effects List" -PDF (linkki docs/README.md:ssä).
   Älä keksi efektien nimiä, parametreja tai arvoalueita. Jos jokin on epäselvä, kysy käyttäjältä.
 - Jokaisella efektillä: `id`, `name` (kuten pedaalin näytöllä), `category`
   (esim. DYNAMICS, FILTER, DRIVE, AMP, PREAMP, MOD, SFX, DELAY, REVERB – käytä PDF:n luokkia),

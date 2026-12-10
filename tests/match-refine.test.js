@@ -9,7 +9,7 @@ import {
 import { recipeFromProfile } from '../js/tone-profile.js';
 import { validateChain } from '../js/rules.js';
 
-const { effects } = JSON.parse(readFileSync(new URL('../data/effects.json', import.meta.url), 'utf8'));
+const { effects } = JSON.parse(readFileSync(new URL('../vendor/msplus-kit/data/b2four/effects.json', import.meta.url), 'utf8'));
 const byId = new Map(effects.map((e) => [e.id, e]));
 
 test('achievedProfile takes away the dry loop and keeps effects the dry loop lacks', () => {

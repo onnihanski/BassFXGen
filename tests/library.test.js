@@ -9,8 +9,8 @@ import { createRng } from '../js/random.js';
 import { PEDALS } from '../js/pedals.js';
 
 const read = (path) => JSON.parse(readFileSync(new URL(path, import.meta.url), 'utf8'));
-const b2 = read('../data/effects.json').effects;
-const g2 = read('../data/g2four-effects.json').effects;
+const b2 = read('../vendor/msplus-kit/data/b2four/effects.json').effects;
+const g2 = read('../vendor/msplus-kit/data/g2four/effects.json').effects;
 const byId = (list) => new Map(list.map((e) => [e.id, e]));
 
 for (const [pedal, effects] of [[PEDALS.b2four, b2], [PEDALS.g2four, g2]]) {

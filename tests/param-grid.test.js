@@ -8,7 +8,7 @@ import { validateChain } from '../js/rules.js';
 import { stepValue, valueAtPosition } from '../js/pedal.js';
 import { startValues } from '../js/library.js';
 
-const effects = JSON.parse(readFileSync(new URL('../data/effects.json', import.meta.url))).effects;
+const effects = JSON.parse(readFileSync(new URL('../vendor/msplus-kit/data/b2four/effects.json', import.meta.url))).effects;
 const byId = new Map(effects.map((e) => [e.id, e]));
 const param = (id, name) => byId.get(id).params.find((p) => p.name === name);
 
@@ -89,7 +89,7 @@ test('library start values are on the grid', () => {
 // isOnGrid works the answer out with arithmetic (fast); it must agree with a
 // lookup in the full list for every knob of both pedals, on and off the grid.
 test('isOnGrid agrees with the full grid for every range knob', () => {
-  const g2 = JSON.parse(readFileSync(new URL('../data/g2four-effects.json', import.meta.url))).effects;
+  const g2 = JSON.parse(readFileSync(new URL('../vendor/msplus-kit/data/g2four/effects.json', import.meta.url))).effects;
   for (const effect of [...effects, ...g2]) {
     for (const p of effect.params.filter((q) => q.type === 'range')) {
       const modes = p.stepsByMode

@@ -10,8 +10,8 @@ import { createRng } from '../js/random.js';
 import { randomValues } from '../js/generator.js';
 
 const read = (path) => JSON.parse(readFileSync(new URL(path, import.meta.url), 'utf8'));
-const b2 = read('../data/effects.json').effects;
-const g2 = read('../data/g2four-effects.json').effects;
+const b2 = read('../vendor/msplus-kit/data/b2four/effects.json').effects;
+const g2 = read('../vendor/msplus-kit/data/g2four/effects.json').effects;
 const find = (list, name) => list.find((e) => e.name === name);
 const KINDS = new Set(['pass', 'eq', 'comp', 'envfilter', 'lfofilter', 'drive', 'amp', 'chorus', 'phaser', 'tremolo', 'pan', 'ring', 'pitch', 'delay', 'reverb', 'octave', 'gate', 'swell', 'synth']);
 const FREQ_KEYS = ['freq', 'base', 'toneHz', 'dampHz', 'cabLowpass', 'cabHighpass', 'smoothHz', 'trackHz', 'baseHz'];

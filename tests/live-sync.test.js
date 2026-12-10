@@ -7,7 +7,7 @@ import { liveDiff, applySent, applyIncoming, paramKey } from '../js/live-sync.js
 import { generateRandom } from '../js/generator.js';
 import { removeSlot } from '../js/chain-edit.js';
 
-const effects = JSON.parse(readFileSync(new URL('../data/effects.json', import.meta.url))).effects;
+const effects = JSON.parse(readFileSync(new URL('../vendor/msplus-kit/data/b2four/effects.json', import.meta.url))).effects;
 const midi = JSON.parse(readFileSync(new URL('../data/zoom-b2four-midi.json', import.meta.url))).effects;
 const effectsById = new Map(effects.map((e) => [e.id, e]));
 const B2 = 0x6e;

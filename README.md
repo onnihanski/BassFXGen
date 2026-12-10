@@ -45,7 +45,9 @@ and **Pedal** (MIDI). On phones the tabs sit at the bottom of the screen.
   tweak plays on the pedal right away. The pedal's MIDI protocol is not documented by Zoom, so
   back up your patches first.
 
-Effect names, parameters and ranges come from Zoom's Effects List PDFs in [`docs/`](docs/).
+Effect names, parameters and ranges come from Zoom's Effects List PDFs (links in [`docs/README.md`](docs/README.md)).
+The effect data, chain rules, knob steps and share-link format live in the
+[msplus-kit](https://github.com/onnihanski/msplus-kit) library, copied into `vendor/msplus-kit/`.
 
 ## Run it locally
 
@@ -94,8 +96,8 @@ The code is released under the [MIT License](LICENSE).
   [thammer/zoom-explorer](https://github.com/thammer/zoom-explorer),
   Copyright (c) 2024-2025 Thomas Hammer, MIT License.
 - Protocol notes also from [mungewell/zoom-zt2](https://github.com/mungewell/zoom-zt2) (MIT).
-- The PDFs in `docs/` are Zoom's own manuals and effect lists. They are not covered by this
-  project's license.
+- Zoom's manuals and effect lists are not part of this repository and not covered by its
+  license; [`docs/README.md`](docs/README.md) links them.
 
 ## Disclaimer
 

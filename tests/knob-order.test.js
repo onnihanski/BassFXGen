@@ -13,7 +13,7 @@ import { readFileSync } from 'node:fs';
 
 const read = (path) => JSON.parse(readFileSync(new URL(`../${path}`, import.meta.url), 'utf8'));
 const pinned = read('tests/fixtures/knob-order.json');
-const files = { b2four: 'data/effects.json', g2four: 'data/g2four-effects.json', ms60bplus: 'data/ms60bplus-effects.json' };
+const files = { b2four: 'vendor/msplus-kit/data/b2four/effects.json', g2four: 'vendor/msplus-kit/data/g2four/effects.json', ms60bplus: 'vendor/msplus-kit/data/ms60bplus/effects.json' };
 
 for (const [pedal, file] of Object.entries(files)) {
   test(`${pedal}: every effect keeps the knob order shared links use`, () => {

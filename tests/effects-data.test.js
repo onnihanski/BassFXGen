@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
 const data = JSON.parse(
-  readFileSync(new URL('../data/effects.json', import.meta.url), 'utf8')
+  readFileSync(new URL('../vendor/msplus-kit/data/b2four/effects.json', import.meta.url), 'utf8')
 );
 
 // Categories as named in the Effects List PDF.

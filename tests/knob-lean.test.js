@@ -11,7 +11,7 @@ import { generateRandom, generateFromStyle, GAIN_CAP } from '../js/generator.js'
 import { validateChain } from '../js/rules.js';
 import { isOnGrid } from '../js/param-grid.js';
 
-const { effects } = JSON.parse(readFileSync(new URL('../data/effects.json', import.meta.url), 'utf8'));
+const { effects } = JSON.parse(readFileSync(new URL('../vendor/msplus-kit/data/b2four/effects.json', import.meta.url), 'utf8'));
 const styles = JSON.parse(readFileSync(new URL('../data/styles.json', import.meta.url), 'utf8'));
 const byId = new Map(effects.map((e) => [e.id, e]));
 const NOW = new Date('2026-12-09T12:00:00Z');

@@ -13,8 +13,8 @@ import {
 } from '../js/backup.js';
 
 const load = (path) => JSON.parse(readFileSync(new URL(`../${path}`, import.meta.url), 'utf8')).effects;
-const b2Effects = load('data/effects.json');
-const g2Effects = load('data/g2four-effects.json');
+const b2Effects = load('vendor/msplus-kit/data/b2four/effects.json');
+const g2Effects = load('vendor/msplus-kit/data/g2four/effects.json');
 const effectsByPedal = new Map([
   ['b2four', new Map(b2Effects.map((e) => [e.id, e]))],
   ['g2four', new Map(g2Effects.map((e) => [e.id, e]))],

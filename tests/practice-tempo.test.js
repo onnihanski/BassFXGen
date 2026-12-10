@@ -8,8 +8,8 @@ import { PEDALS } from '../js/pedals.js';
 
 const read = (path) => JSON.parse(readFileSync(new URL(path, import.meta.url), 'utf8'));
 const FILES = [
-  ['B2', read('../data/styles.json'), read('../data/effects.json').effects, PEDALS.b2four],
-  ['G2', read('../data/g2four-styles.json'), read('../data/g2four-effects.json').effects, PEDALS.g2four],
+  ['B2', read('../data/styles.json'), read('../vendor/msplus-kit/data/b2four/effects.json').effects, PEDALS.b2four],
+  ['G2', read('../data/g2four-styles.json'), read('../vendor/msplus-kit/data/g2four/effects.json').effects, PEDALS.g2four],
 ];
 const SEEDS = Array.from({ length: 30 }, (_, i) => i * 104729 + 3);
 

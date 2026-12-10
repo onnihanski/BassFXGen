@@ -8,7 +8,7 @@ import {
 } from '../js/editor-layout.js';
 import { gridOf } from '../js/param-grid.js';
 
-const effects = JSON.parse(readFileSync(new URL('../data/effects.json', import.meta.url))).effects;
+const effects = JSON.parse(readFileSync(new URL('../vendor/msplus-kit/data/b2four/effects.json', import.meta.url))).effects;
 
 const fits = (sizes, zooms, width, height) => {
   const w = sizes.reduce((a, s, i) => a + s.w * zooms[i], 0);

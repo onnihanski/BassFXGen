@@ -12,7 +12,7 @@ import { BANDS_HZ } from '../js/calibration-dsp.js';
 import { createSimulatedRig, simulatedDefaults } from '../js/calibration-sim.js';
 import { runCalibration } from '../js/calibration-run.js';
 
-const effects = JSON.parse(readFileSync(new URL('../data/effects.json', import.meta.url))).effects;
+const effects = JSON.parse(readFileSync(new URL('../vendor/msplus-kit/data/b2four/effects.json', import.meta.url))).effects;
 const effectsById = new Map(effects.map((e) => [e.id, e]));
 const byId = (id) => effectsById.get(id);
 

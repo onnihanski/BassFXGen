@@ -39,13 +39,13 @@ test('speakers roll off the top: guitar cabs above 5 kHz, a 15" lower still', ()
 });
 
 test('amps get a cabinet, preamps and other effects do not', () => {
-  const read = (f) => JSON.parse(readFileSync(new URL(`../data/${f}.json`, import.meta.url))).effects;
-  for (const e of read('effects')) {
+  const read = (f) => JSON.parse(readFileSync(new URL(`../vendor/msplus-kit/data/${f}/effects.json`, import.meta.url))).effects;
+  for (const e of read('b2four')) {
     const cab = cabinetFor(e, false);
     if (e.category === 'BASS AMP') assert.ok(CABINETS[cab], e.name);
     else assert.equal(cab, null, e.name);
   }
-  for (const e of read('g2four-effects')) {
+  for (const e of read('g2four')) {
     const cab = cabinetFor(e, true);
     if (e.category === 'AMP') assert.ok(['4x12', '2x12', '1x12'].includes(cab), e.name);
     else assert.equal(cab, null, e.name);

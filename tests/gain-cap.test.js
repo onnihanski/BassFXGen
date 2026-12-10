@@ -7,8 +7,8 @@ import { PEDALS } from '../js/pedals.js';
 
 const read = (path) => JSON.parse(readFileSync(new URL(path, import.meta.url), 'utf8'));
 const SETUPS = [
-  { pedal: PEDALS.b2four, effects: read('../data/effects.json').effects, styles: read('../data/styles.json') },
-  { pedal: PEDALS.g2four, effects: read('../data/g2four-effects.json').effects, styles: read('../data/g2four-styles.json') },
+  { pedal: PEDALS.b2four, effects: read('../vendor/msplus-kit/data/b2four/effects.json').effects, styles: read('../data/styles.json') },
+  { pedal: PEDALS.g2four, effects: read('../vendor/msplus-kit/data/g2four/effects.json').effects, styles: read('../data/g2four-styles.json') },
 ];
 const SEEDS = Array.from({ length: 300 }, (_, i) => i * 104729 + 11);
 

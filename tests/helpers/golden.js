@@ -15,8 +15,8 @@ import { PEDALS } from '../../js/pedals.js';
 
 const read = (path) => JSON.parse(readFileSync(new URL(path, import.meta.url), 'utf8'));
 
-const b2Effects = read('../../data/effects.json').effects;
-const g2Effects = read('../../data/g2four-effects.json').effects;
+const b2Effects = read('../../vendor/msplus-kit/data/b2four/effects.json').effects;
+const g2Effects = read('../../vendor/msplus-kit/data/g2four/effects.json').effects;
 const b2Styles = read('../../data/styles.json');
 const g2Styles = read('../../data/g2four-styles.json');
 const vocab = read('../../data/tone-words.json');

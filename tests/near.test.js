@@ -11,9 +11,9 @@ import { isOnGrid } from '../js/param-grid.js';
 import { PEDALS } from '../js/pedals.js';
 
 const read = (path) => JSON.parse(readFileSync(new URL(path, import.meta.url), 'utf8'));
-const { effects } = read('../data/effects.json');
+const { effects } = read('../vendor/msplus-kit/data/b2four/effects.json');
 const styles = read('../data/styles.json');
-const g2 = read('../data/g2four-effects.json').effects;
+const g2 = read('../vendor/msplus-kit/data/g2four/effects.json').effects;
 const byId = new Map(effects.map((e) => [e.id, e]));
 
 // Mean knob move as a fraction of each range, over all kept range knobs.

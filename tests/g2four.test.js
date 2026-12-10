@@ -8,11 +8,11 @@ import { makeFavourite, checkFavourite, storageKey, STORAGE_KEY } from '../js/fa
 
 const G2 = PEDALS.g2four;
 const B2 = PEDALS.b2four;
-const data = JSON.parse(readFileSync(new URL('../data/g2four-effects.json', import.meta.url), 'utf8'));
+const data = JSON.parse(readFileSync(new URL('../vendor/msplus-kit/data/g2four/effects.json', import.meta.url), 'utf8'));
 const effects = data.effects;
 const byId = new Map(effects.map((e) => [e.id, e]));
 const b2ById = new Map(
-  JSON.parse(readFileSync(new URL('../data/effects.json', import.meta.url), 'utf8')).effects.map((e) => [e.id, e])
+  JSON.parse(readFileSync(new URL('../vendor/msplus-kit/data/b2four/effects.json', import.meta.url), 'utf8')).effects.map((e) => [e.id, e])
 );
 
 // Categories as named in the G2 FOUR Effects List PDF.
