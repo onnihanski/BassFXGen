@@ -208,20 +208,8 @@ function isPatchNumber(n) {
   return Number.isInteger(n) && n >= 1 && n <= MAX_PATCH_NUMBER;
 }
 
-// The first run of count consecutive empty patches (1-based numbers), at or
-// after from. emptyNumbers: the patches a backup found empty. Returns the
-// numbers, or null when no run is long enough.
-export function findEmptyRun(emptyNumbers, count, from = 1) {
-  if (count < 1) return null;
-  const empty = new Set(emptyNumbers);
-  const sorted = [...empty].filter((n) => n >= from).sort((a, b) => a - b);
-  for (const start of sorted) {
-    let ok = true;
-    for (let k = 1; k < count && ok; k++) ok = empty.has(start + k);
-    if (ok) return Array.from({ length: count }, (_, k) => start + k);
-  }
-  return null;
-}
+// The first `count` consecutive patch numbers that are all empty (msplus-kit).
+export { findEmptyRun } from '../vendor/msplus-kit/src/connection.js';
 
 // The name a song gets on the pedal: the recipe's patch name, else the song
 // title, else the patch name in the app, with only the characters the pedal

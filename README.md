@@ -92,7 +92,7 @@ To remove a patch, delete its file in `data/community/`.
 
 The code is released under the [MIT License](LICENSE).
 
-- The B2 Four MIDI effect IDs and knob values in `data/zoom-b2four-midi.json` come from
+- The B2 Four MIDI effect IDs and knob values in `vendor/msplus-kit/data/b2four/midi.json` come from
   [thammer/zoom-explorer](https://github.com/thammer/zoom-explorer),
   Copyright (c) 2024-2025 Thomas Hammer, MIT License.
 - Protocol notes also from [mungewell/zoom-zt2](https://github.com/mungewell/zoom-zt2) (MIT).

@@ -10,7 +10,7 @@ import { generateRandom } from '../js/generator.js';
 
 const load = (path) => JSON.parse(readFileSync(new URL(path, import.meta.url)));
 const effects = load('../vendor/msplus-kit/data/b2four/effects.json').effects;
-const midi = load('../data/zoom-b2four-midi.json').effects;
+const midi = load('../vendor/msplus-kit/data/b2four/midi.json').effects;
 const fixtures = load('./fixtures/b2four-patch-dumps.json');
 
 // Expand the "..." run of zeros in a fixture to the full message length.
@@ -143,7 +143,7 @@ test('backup keeps every patch byte for byte, with name and number', () => {
   });
   const text = JSON.stringify(backup);
   const back = JSON.parse(text);
-  assert.equal(back.format, 'bassfxgen.zoom-backup');
+  assert.equal(back.format, 'msplus.patch-backup');
   assert.equal(back.patches[0].number, 257);
   assert.equal(back.patches[0].name, 'Tididi');
   assert.deepEqual(back.patches[0].effectIds, ['0x01000090', '0x03000060', '0x04000030']);

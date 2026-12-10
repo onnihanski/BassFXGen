@@ -16,7 +16,6 @@
     "data/sounds-like.json",
     "data/styles.json",
     "data/tone-words.json",
-    "data/zoom-b2four-midi.json",
     "gallery.html",
     "icons/apple-touch-icon.png",
     "icons/icon-192.png",
@@ -117,6 +116,15 @@
     "vendor/msplus-kit/src/pedals.js",
     "vendor/msplus-kit/src/random.js",
     "vendor/msplus-kit/src/recipe.js",
-    "vendor/msplus-kit/src/rules.js"
+    "vendor/msplus-kit/src/rules.js",
+    "vendor/msplus-kit/data/b2four/midi.json",
+    "vendor/msplus-kit/src/backup.js",
+    "vendor/msplus-kit/src/connection.js",
+    "vendor/msplus-kit/src/live-sync.js",
+    "vendor/msplus-kit/src/patch.js",
+    "vendor/msplus-kit/src/sysex.js",
+    "vendor/msplus-kit/src/transports/memory.js",
+    "vendor/msplus-kit/src/transports/node-midi.js",
+    "vendor/msplus-kit/src/transports/webmidi.js"
   ]
 }

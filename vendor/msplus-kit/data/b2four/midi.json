@@ -1,5 +1,17 @@
 {
+ "format": "msplus-kit.midi",
+ "pedal": "b2four",
+ "dataVersion": "b2four-2026.12.1",
  "source": "Effect IDs and raw parameter values from thammer/zoom-explorer (MIT), public/zoom-effect-mappings-b2four.json, commit 2026-11-01. Not from Zoom; unverified on a real pedal.",
+ "verified": [
+  "Effect ID changes answer with a 64 12 patch dump (B2 FOUR fw 1.00, 2026-12-08).",
+  "Knob steps match the pedal (BassFXGen issue #27, 2026-12-08).",
+  "Slot 0 is the input side; patch names hold 14 characters."
+ ],
+ "unverified": [
+  "Raw values of every knob were not each checked on hardware.",
+  "Writing a patch to a memory slot (45 00) has not been tested on a real pedal."
+ ],
  "notes": [
   "raw: index = position in effects.json values list (or value - min for ranges)",
   "raw: linear = round((value - start) / step)",
