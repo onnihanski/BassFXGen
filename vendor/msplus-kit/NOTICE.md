@@ -21,8 +21,8 @@ pedals the data describes.
 ### thammer/zoom-explorer
 
 https://github.com/thammer/zoom-explorer — used as the source of the B2 FOUR
-knob step data, and (from v0.3) the effect IDs, raw parameter values and SysEx
-message formats.
+knob step data, the effect IDs and raw parameter values (`data/b2four/midi.json`),
+and the SysEx message and patch formats (`src/sysex.js`, `src/patch.js`).
 
 ```
 MIT License

@@ -12,8 +12,8 @@ const APP = {
     stylesPath: 'data/styles.json',
     // calibrate.html measures this pedal (B2 Four only so far).
     calibration: true,
-    // Web MIDI: the effect IDs and raw values (data/zoom-b2four-midi.json).
-    midiPath: 'data/zoom-b2four-midi.json',
+    // Web MIDI: the effect IDs and raw values (msplus-kit data/b2four/midi.json).
+    midiPath: 'vendor/msplus-kit/data/b2four/midi.json',
   },
   g2four: {
     stylesPath: 'data/g2four-styles.json',

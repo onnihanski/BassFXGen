@@ -2,11 +2,10 @@
 // Experimental: the Zoom protocol is reverse engineered (see zoom-sysex.js).
 
 import {
-  connectPedal, sendMessages, readCurrentPatch, downloadAllPatches, readSlot, writeSlot, formatLogLine, midiSupported,
+  connectPedal, sendMessages, readCurrentPatch, downloadAll, writeSlotIfEmpty, loadSetlist as writeSetlist,
+  slotNumber, slotPosition, sessionEmpty, formatLogLine, midiSupported,
 } from './midi.js';
-import {
-  parseCurrentPatchDump, parsePTCF, patchToRecipe, makeBackup, isEmptyPatch, buildPatch,
-} from './zoom-patch.js';
+import { parseCurrentPatchDump, parsePTCF, patchToRecipe, makeBackup, buildPatch } from './zoom-patch.js';
 import { recipeToMessages, checkPatchName, rawValue, toHex } from './zoom-sysex.js';
 import { liveDiff, applySent, applyIncoming } from './live-sync.js';
 import { findEmptyRun, pedalNameFor } from './setlist.js';
@@ -78,7 +77,9 @@ function showProfile(profile) {
 
 let connection = null;
 let firmware = '';
-let backedUp = null; // { patchesPerBank, empty: [patch numbers] } after a backup in this session
+// msplus-kit's write session after a backup on this connection: { patchesPerBank, empty: Set of patch numbers }.
+// Writes go only to patches it lists (writeSlotIfEmpty); a new connection needs a new backup.
+let backedUp = null;
 const midiMaps = new Map(); // midiPath -> effects
 let busy = false;
 const logLines = [];
@@ -126,6 +127,8 @@ async function onConnect(getRecipe) {
   els.status.textContent = 'Connecting…';
   if (connection) connection.close();
   connection = null;
+  backedUp = null;
+  els.slot.replaceChildren(new Option('Back up first', ''));
   try {
     const result = await connectPedal(log);
     connection = result.connection;
@@ -302,18 +305,12 @@ async function onRead(getRecipe, effects, profile, onRecipe) {
 }
 
 // After a backup: offer the empty memory slots for "Save recipe to this slot".
-function fillEmptySlots(patches, patchesPerBank) {
-  backedUp = { patchesPerBank, empty: [] };
-  const options = [];
-  for (const { bank, program, data } of patches) {
-    let empty = false;
-    try { empty = isEmptyPatch(parsePTCF(data)); } catch { empty = false; }
-    if (empty) {
-      const number = bank * patchesPerBank + program + 1;
-      backedUp.empty.push(number);
-      options.push(new Option(`Patch ${number}`, `${bank}:${program}`));
-    }
-  }
+function fillEmptySlots(session) {
+  backedUp = session;
+  const options = sessionEmpty(session).map((number) => {
+    const { bank, program } = slotPosition(number, session.patchesPerBank);
+    return new Option(`Patch ${number}`, `${bank}:${program}`);
+  });
   if (options.length === 0) options.push(new Option('No empty slots', ''));
   els.slot.replaceChildren(...options);
 }
@@ -336,41 +333,32 @@ async function onWrite(getRecipe, effectsById, profile) {
     return;
   }
   const [bank, program] = els.slot.value.split(':').map(Number);
-  const number = bank * backedUp.patchesPerBank + program + 1;
+  const number = slotNumber(bank, program, backedUp.patchesPerBank);
   await startJob(getRecipe);
   try {
     const map = await loadMidiMap(profile.midiPath);
-    els.status.textContent = `Checking that patch ${number} is still empty…`;
-    const before = await readSlot(connection, bank, program);
-    if (!before || !before.checksumOk) throw new Error(`could not read patch ${number}`);
-    if (!isEmptyPatch(parsePTCF(before.data))) throw new Error(`patch ${number} is not empty any more, nothing was written`);
-    const data = buildPatch(before.data, recipe, effectsById, map, name, rawValue, connection.pedal.nameLength);
-    els.status.textContent = `Saving to patch ${number}…`;
-    log('info', null, `Writing "${name}" to patch ${number} (bank ${bank}, program ${program})`);
-    if (!(await writeSlot(connection, bank, program, data))) throw new Error('the pedal did not confirm the write');
-    // Read it back and compare byte for byte.
-    const after = await readSlot(connection, bank, program);
-    const same = after && after.checksumOk && after.data.length === data.length && after.data.every((b, i) => b === data[i]);
-    els.status.textContent = same
-      ? `Saved "${name}" to patch ${number}, and read it back unchanged.`
-      : `Saved "${name}" to patch ${number}, but reading it back gave different data. Copy the MIDI log and share it.`;
-    // The slot is not empty any more.
-    markUsed(bank, program);
+    els.status.textContent = `Checking that patch ${number} is still empty, then saving…`;
+    log('info', null, `Saving "${name}" to patch ${number} (bank ${bank}, program ${program})`);
+    // msplus-kit reads the slot again (must still be empty), writes, and reads it back.
+    await writeSlotIfEmpty(connection, backedUp, number, (template) =>
+      buildPatch(template, recipe, effectsById, map, name, rawValue, connection.pedal.nameLength));
+    els.status.textContent = `Saved "${name}" to patch ${number}, and read it back unchanged.`;
   } catch (err) {
-    els.status.textContent = `Saving failed: ${err.message}.`;
+    els.status.textContent = err.code === 'readback-mismatch'
+      ? `Saved "${name}" to patch ${number}, but reading it back gave different data. Copy the MIDI log and share it.`
+      : `Saving failed: ${err.message}.`;
     log('info', null, `Error: ${err.message}`);
   }
+  // A slot that was written, or found in use, is no longer offered.
+  markUsed(bank, program);
   endJob(getRecipe);
 }
 
 // A patch the app just wrote is no longer offered as empty.
 function markUsed(bank, program) {
+  if (backedUp?.empty.has(slotNumber(bank, program, backedUp.patchesPerBank))) return;
   [...els.slot.options].find((o) => o.value === `${bank}:${program}`)?.remove();
   if (els.slot.options.length === 0) els.slot.append(new Option('No empty slots', ''));
-  if (backedUp) {
-    const number = bank * backedUp.patchesPerBank + program + 1;
-    backedUp.empty = backedUp.empty.filter((n) => n !== number);
-  }
 }
 
 // Why a setlist can't be loaded now, or null. songs: how many patches it needs.
@@ -395,34 +383,32 @@ async function loadSetlist(getRecipe, effectsById, profile, setlist, onProgress)
   const items = setlist.items;
   const problem = setlistProblem(profile, items.length);
   if (problem) return { numbers: [], error: problem };
-  const run = findEmptyRun(backedUp.empty, items.length);
-  const numbers = items.map(() => null);
-  let error = null;
+  let result = { numbers: items.map(() => null), error: null };
   await startJob(getRecipe);
   try {
     const map = await loadMidiMap(profile.midiPath);
-    for (const [i, item] of items.entries()) {
-      const number = run[i];
-      const bank = Math.floor((number - 1) / backedUp.patchesPerBank);
-      const program = (number - 1) % backedUp.patchesPerBank;
-      const name = pedalNameFor(item, connection.pedal.nameLength);
-      onProgress(`Song ${i + 1} of ${items.length}: checking that patch ${number} is still empty…`);
-      const before = await readSlot(connection, bank, program);
-      if (!before || !before.checksumOk) throw new Error(`could not read patch ${number}`);
-      if (!isEmptyPatch(parsePTCF(before.data))) throw new Error(`patch ${number} is not empty any more`);
-      const data = buildPatch(before.data, item.recipe, effectsById, map, name, rawValue, connection.pedal.nameLength);
-      onProgress(`Song ${i + 1} of ${items.length}: writing "${name}" to patch ${number}…`);
-      log('info', null, `Setlist "${setlist.name}": writing song ${i + 1} "${name}" to patch ${number} (bank ${bank}, program ${program})`);
-      if (!(await writeSlot(connection, bank, program, data))) throw new Error(`the pedal did not confirm the write to patch ${number}`);
-      markUsed(bank, program);
-      const after = await readSlot(connection, bank, program);
-      const same = after && after.checksumOk && after.data.length === data.length && after.data.every((b, k) => b === data[k]);
-      if (!same) throw new Error(`patch ${number} read back different from what was written`);
-      numbers[i] = number;
-    }
+    const names = items.map((item) => pedalNameFor(item, connection.pedal.nameLength));
+    log('info', null, `Setlist "${setlist.name}": ${items.length} songs into empty patches`);
+    onProgress(`Song 1 of ${items.length}: checking and writing…`);
+    // msplus-kit: consecutive empty patches from the backup, each read before and after writing.
+    result = await writeSetlist(connection, backedUp, items, (item, template, i) =>
+      buildPatch(template, item.recipe, effectsById, map, names[i], rawValue, connection.pedal.nameLength), {
+      onProgress: (done, total, number) => {
+        const { bank, program } = slotPosition(number, backedUp.patchesPerBank);
+        markUsed(bank, program);
+        if (done < total) onProgress(`Song ${done + 1} of ${total}: checking and writing…`);
+      },
+    });
   } catch (err) {
-    error = err.message;
-    log('info', null, `Error: ${err.message}`);
+    result.error = err;
+  }
+  const { numbers } = result;
+  const error = result.error ? result.error.message : null;
+  if (error) log('info', null, `Error: ${error}`);
+  // Slots found in use, or written but read back different, are no longer offered.
+  for (const number of [result.error?.number].filter(Boolean)) {
+    const { bank, program } = slotPosition(number, backedUp.patchesPerBank);
+    markUsed(bank, program);
   }
   endJob(getRecipe);
   return { numbers, error };
@@ -445,13 +431,13 @@ async function onBackup(getRecipe) {
   await startJob(getRecipe);
   els.status.textContent = 'Backing up…';
   try {
-    const { info, patches, failed } = await downloadAllPatches(connection, (done, total) => {
+    const { info, patches, failed, session } = await downloadAll(connection, (done, total) => {
       els.status.textContent = `Backing up… ${done}/${total}`;
     });
     const backup = makeBackup({
       pedalName: connection.pedal.name, firmware, patchesPerBank: info.patchesPerBank, patches,
     });
-    fillEmptySlots(patches, info.patchesPerBank);
+    fillEmptySlots(session);
     const day = backup.createdAt.slice(0, 10);
     downloadJson(backup, `${connection.pedal.name.replace(/[^A-Za-z0-9]+/g, '-').toLowerCase()}-backup-${day}.json`);
     els.status.textContent = failed.length === 0

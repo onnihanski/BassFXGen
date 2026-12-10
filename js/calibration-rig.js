@@ -120,7 +120,7 @@ function defaultsFromDump(dump, effect, spec) {
 }
 
 // connection: a PedalConnection (midi.js); audio: openAudio(); midiMap: the
-// "effects" of data/zoom-b2four-midi.json. Everything goes to pedal slot 0
+// "effects" of vendor/msplus-kit/data/b2four/midi.json. Everything goes to pedal slot 0
 // (the input end); the other slots are emptied once at the start.
 export function createPedalRig({ connection, audio, midiMap, maxEffects = 5, settleMs = 250 }) {
   const device = connection.pedal.deviceId;

@@ -15,6 +15,12 @@ export const PEDALS = {
     pedalEffects: true,
     // The name in the pedal's MIDI identity reply; null when not known.
     midiName: 'B2 FOUR',
+    // MIDI identity and patch facts (src/sysex.js). Identity bytes from
+    // thammer/zoom-explorer (src/miditools.ts); family and model are 2 bytes, LSB first.
+    // nameLength: patches saved by a B2 FOUR hold 14 characters (all 300 slots of a
+    // backup, fw 1.00). slots: effect positions in the patch data. maxLevel: GUESS,
+    // the patch level range is not documented.
+    midi: { family: [0x6e, 0x00], model: [0x21, 0x00], deviceId: 0x6e, slots: 5, nameLength: 14, maxLevel: 100 },
     // Operation Manual: up to 5 effects per patch.
     maxEffects: 5,
     // Effects outside the PEDAL category. On the B2 the pedal effect is one of the 5.
@@ -29,7 +35,7 @@ export const PEDALS = {
       'DRIVE', 'PREAMP', 'BASS AMP', 'MODULATION', 'DELAY', 'REVERB',
     ],
     // Data files, relative to the package's data/ folder.
-    data: { effects: 'b2four/effects.json', rhythms: 'b2four/rhythms.json' },
+    data: { effects: 'b2four/effects.json', rhythms: 'b2four/rhythms.json', midi: 'b2four/midi.json' },
   },
   g2four: {
     id: 'g2four',
@@ -38,6 +44,8 @@ export const PEDALS = {
     family: 'msplus',
     pedalEffects: true,
     midiName: 'G2/G2X FOUR',
+    // GUESS: nameLength 16 and 6 slots are not checked on a G2; no effect IDs yet.
+    midi: { family: [0x6e, 0x00], model: [0x1c, 0x00], deviceId: 0x6e, slots: 6, nameLength: 16, maxLevel: 100 },
     // G2 FOUR Operation Manual p. 22 and 35: 6 effects plus 1 pedal effect.
     maxEffects: 7,
     maxOtherEffects: 6,
@@ -61,6 +69,7 @@ export const PEDALS = {
     // (presets, templates) minus the effects it lacks (borrow.js fitValues).
     borrowsFrom: 'b2four',
     midiName: null,
+    midi: null,
     // Operation Manual (2024): "Up to 6 effects can be combined freely"; only one
     // effect from the BASS AMP category.
     maxEffects: 6,
@@ -80,6 +89,12 @@ export const DEFAULT_PEDAL = PEDALS.b2four;
 // The name in pedal menus, e.g. "B2 Four (bass)".
 export function pedalLabel(pedal) {
   return `${pedal.name} (${pedal.instrument})`;
+}
+
+// The profile of a pedal by the name in its MIDI identity reply or backup file
+// ("B2 FOUR"), or null.
+export function pedalForMidiName(midiName) {
+  return Object.values(PEDALS).find((p) => p.midiName && p.midiName === midiName) ?? null;
 }
 
 export function getPedal(id) {

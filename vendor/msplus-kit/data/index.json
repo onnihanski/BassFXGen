@@ -4,7 +4,8 @@
     "b2four": {
       "dataVersion": "b2four-2026.12.1",
       "effects": "b2four/effects.json",
-      "rhythms": "b2four/rhythms.json"
+      "rhythms": "b2four/rhythms.json",
+      "midi": "b2four/midi.json"
     },
     "g2four": {
       "dataVersion": "g2four-2026.12.1",

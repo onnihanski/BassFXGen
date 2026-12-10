@@ -10,7 +10,7 @@ import {
 const load = (path) => JSON.parse(readFileSync(new URL(path, import.meta.url)));
 const saved = load('./fixtures/b2four-backup-patches.json');
 const effects = load('../vendor/msplus-kit/data/b2four/effects.json').effects;
-const midiMap = load('../data/zoom-b2four-midi.json').effects;
+const midiMap = load('../vendor/msplus-kit/data/b2four/midi.json').effects;
 const lookup = effectLookup(effects, midiMap);
 
 // A 20-slot backup (2 banks) made the way the Pedal tab makes one: slot 3 is
@@ -41,8 +41,8 @@ test('readBackup lists every slot with name, empty flag and effects', () => {
 });
 
 test('readBackup refuses files that are not backups', () => {
-  assert.throws(() => readBackup({ format: 'something' }), /not a BassFXGen pedal backup/);
-  assert.throws(() => readBackup(null), /not a BassFXGen pedal backup/);
+  assert.throws(() => readBackup({ format: 'something' }), /not a pedal backup file/);
+  assert.throws(() => readBackup(null), /not a pedal backup file/);
   assert.throws(() => readBackup({ format: 'bassfxgen.zoom-backup', version: 1, patches: [] }), /no patches/);
   assert.throws(() => readBackup({ format: 'bassfxgen.zoom-backup', version: 99, patches: [{}] }), /version 99/);
 });

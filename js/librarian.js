@@ -1,7 +1,7 @@
 // Pedal librarian (#98): the memory slots of a backup file as a list you can
 // browse and search. Pure, no DOM, no MIDI: nothing here talks to the pedal.
 
-import { BACKUP_FORMAT, BACKUP_VERSION, hexToBytes, parsePTCF, isEmptyPatch, isSkippedId, patchToRecipe } from './zoom-patch.js';
+import { readBackup as readPatchBackup, parsePTCF, patchToRecipe } from './zoom-patch.js';
 import { PEDALS } from './pedals.js';
 import { encodeRecipe } from './share-link.js';
 
@@ -12,56 +12,14 @@ export function profileForBackup(pedalName) {
   return Object.values(PEDALS).find((p) => p.midiName === pedalName) ?? null;
 }
 
-// One slot of a backup: { number, bank, program, name, empty, effects, data, error }.
-// effects: [{ position (0 = input side), on, zoomId }] without empty positions and BPM.
-// error: why the patch could not be read (the slot is still listed).
-function readSlot(entry) {
-  const slot = {
-    number: entry.number, bank: entry.bank, program: entry.program,
-    name: typeof entry.name === 'string' ? entry.name.trimEnd() : '', empty: false, effects: [], data: null, error: null,
-  };
-  const data = hexToBytes(entry.data);
-  if (!data) {
-    slot.error = 'No patch data';
-    return slot;
-  }
-  slot.data = data;
-  try {
-    const patch = parsePTCF(data);
-    slot.name = patch.name.trimEnd();
-    slot.empty = isEmptyPatch(patch);
-    slot.effects = patch.effects.filter((e) => !isSkippedId(e.zoomId))
-      .map(({ slot: position, on, zoomId }) => ({ position, on, zoomId }));
-  } catch (err) {
-    slot.error = err.message;
-  }
-  return slot;
-}
-
-// A backup file's JSON (already parsed) as { pedalName, profile, firmware, createdAt,
-// patchesPerBank, slots } sorted by slot number. Throws an Error with a readable
-// message if the file is not a BassFXGen backup.
+// A backup file's JSON (already parsed) as { format, pedalName, profile, firmware,
+// createdAt, patchesPerBank, slots } sorted by slot number (msplus-kit's
+// readBackup; reads "msplus.patch-backup" and the older "bassfxgen.zoom-backup").
+// profile is this app's pedal profile (with effectsPath etc.), or null.
+// Throws an Error with a readable message if the file is not a pedal backup.
 export function readBackup(json) {
-  if (!json || typeof json !== 'object' || json.format !== BACKUP_FORMAT) {
-    throw new Error('This is not a BassFXGen pedal backup (made with "Back up all patches").');
-  }
-  if (json.version > BACKUP_VERSION) {
-    throw new Error(`This backup is version ${json.version}; this page reads version ${BACKUP_VERSION}. Reload the page to update it.`);
-  }
-  if (!Array.isArray(json.patches) || json.patches.length === 0) throw new Error('The backup has no patches.');
-  const patchesPerBank = Number.isInteger(json.patchesPerBank) && json.patchesPerBank > 0 ? json.patchesPerBank : 10;
-  const slots = json.patches
-    .filter((p) => p && Number.isInteger(p.number))
-    .map(readSlot)
-    .sort((a, b) => a.number - b.number);
-  return {
-    pedalName: String(json.pedal ?? ''),
-    profile: profileForBackup(json.pedal),
-    firmware: json.firmware ?? null,
-    createdAt: json.createdAt ?? null,
-    patchesPerBank,
-    slots,
-  };
+  const backup = readPatchBackup(json);
+  return { ...backup, profile: profileForBackup(backup.pedalName) };
 }
 
 // Zoom effect ID -> { id, name, category } for one pedal. effects: effects.json

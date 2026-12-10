@@ -3,7 +3,7 @@
 // no Node built-ins, so it runs in browsers, Node, workers and apps alike.
 // Unofficial; not affiliated with or endorsed by Zoom Corporation.
 
-export { PEDALS, DEFAULT_PEDAL, getPedal, pedalLabel } from './pedals.js';
+export { PEDALS, DEFAULT_PEDAL, getPedal, pedalLabel, pedalForMidiName } from './pedals.js';
 export { loadPedalData, fetchJson, DATA_URL } from './data.js';
 export { partsOf, gridOf, snapToGrid, isOnGrid, linkValues } from './grid.js';
 export {
@@ -19,3 +19,14 @@ export {
   encodeRecipe, decodeRecipe, linkKind, linkPedalId, encodeSetlist, decodeSetlist,
 } from './links.js';
 export { fitValues } from './borrow.js';
+export * from './sysex.js';
+export * from './patch.js';
+export {
+  BACKUP_FORMAT, BACKUP_VERSION, LEGACY_BACKUP_FORMATS, hexToBytes, makeBackup, isPatchBackup, readBackup,
+} from './backup.js';
+export { paramKey, liveDiff, applySent, applyIncoming } from './live-sync.js';
+export {
+  PedalConnection, connectPedal, sendMessages, readCurrentPatch, readSlot, downloadAll, writeSlotIfEmpty, loadSetlist,
+  PedalWriteError, slotNumber, slotPosition, isEmptyData, emptySlotNumbers, findEmptyRun, sessionEmpty, formatLogLine,
+  REPLY_TIMEOUT_MS, SLOW_REPLY_TIMEOUT_MS,
+} from './connection.js';
