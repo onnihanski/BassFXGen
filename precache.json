@@ -54,6 +54,8 @@
     "js/library.js",
     "js/live-sync.js",
     "js/main.js",
+    "js/match-refine.js",
+    "js/match-render.js",
     "js/match-ui.js",
     "js/midi.js",
     "js/offline.js",
