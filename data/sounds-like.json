@@ -2,7 +2,7 @@
   "notes": [
     "'Sounds like' presets (js/sounds-like.js): recipes that get close to well-known pedals and amps with this pedal's own effects.",
     "Hand-set, so they are not limited by the gain cap of generated recipes (GAIN_CAP). Describe mode still caps them.",
-    "Which pedal an effect models comes from Zoom's Effects List PDFs in docs/ ('This models...'). The settings are our musical guess.",
+    "Which pedal an effect models comes from Zoom's Effects List PDFs (docs/README.md) ('This models...'). The settings are our musical guess.",
     "match: 'model' = Zoom says the effect models that pedal or amp; 'close' = same kind of circuit or the same controls; 'rough' = a starting point.",
     "name is a plain description, never the product's name. inspiredBy names the original, only to describe the sound (trademarks of their owners).",
     "aliases: what Describe mode recognises (lowercase). A preset alias wins over the same phrase in tone-words.json on this pedal.",

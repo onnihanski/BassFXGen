@@ -16,11 +16,12 @@ function walk(dir) {
   });
 }
 
-// What the app needs offline: every page, its scripts, styles, data and icons.
-// Not docs/ (15 MB of Zoom PDFs) or data/community/ (read only by the gallery Action).
+// What the app needs offline: every page, its scripts, styles, data, icons and
+// the vendored msplus-kit library.
+// Not docs/ or data/community/ (read only by the gallery Action).
 function appFiles() {
   const pages = readdirSync(root).filter((name) => name.endsWith('.html'));
-  const folders = ['js', 'css', 'data', 'icons'].flatMap(walk)
+  const folders = ['js', 'css', 'data', 'icons', 'vendor'].flatMap(walk)
     .filter((path) => !path.startsWith('data/community/'));
   return [...pages, ...folders, 'manifest.webmanifest'];
 }

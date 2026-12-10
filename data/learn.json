@@ -1,7 +1,7 @@
 {
   "notes": [
     "Plain-words help for effects and knobs (js/learn.js). Shown by the '?' buttons and used by 'Why this recipe works'.",
-    "Our own words. The meaning of a knob comes from Zoom's Effects List PDFs in docs/, paraphrased, never copied. The 'low' and 'high' hints are general playing advice, not measurements of the pedal.",
+    "Our own words. The meaning of a knob comes from Zoom's Effects List PDFs (docs/README.md), paraphrased, never copied. The 'low' and 'high' hints are general playing advice, not measurements of the pedal.",
     "source: 'zoom' = the meaning is what Zoom's Effects List says the knob does; 'general' = common effects knowledge that fits Zoom's description; 'guess' = our own guess, shown as a guess.",
     "knobs: keyed by the knob name as in effects.json. 'when' rules give another meaning for some categories ('category') or effects ('effects', by id) or knob types ('type': 'range' or 'list'); the first rule that matches wins and replaces text, low and high.",
     "'position': false = don't describe a value as low or high (times, semitones, ratios), the value itself says more.",
