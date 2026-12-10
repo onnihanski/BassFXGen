@@ -109,6 +109,7 @@ const els = {
   practiceHint: document.getElementById('practice-hint'),
   copy: document.getElementById('copy'),
   copyLink: document.getElementById('copy-link'),
+  practiseTone: document.getElementById('practise-tone'),
   submitGallery: document.getElementById('submit-gallery'),
   saveImage: document.getElementById('save-image'),
   slots: document.getElementById('slots'),
@@ -659,6 +660,8 @@ function render(recipe) {
   const empty = recipe.slots.length === 0;
   els.copy.disabled = empty;
   els.copyLink.disabled = empty;
+  els.practiseTone.disabled = empty;
+  els.practiseTone.hidden = pedal.instrument !== 'bass';
   els.submitGallery.disabled = empty;
   els.saveImage.disabled = empty;
   els.editChain.disabled = empty;
@@ -1204,6 +1207,10 @@ function sharedRecipe() {
 function shareHash() {
   return currentRecipe?.slots.length ? `#${encodeRecipe(sharedRecipe(), effectsById, pedal)}` : '';
 }
+
+// BassPractice (a separate app, same origin) shows exercises that suit a recipe
+// link: https://onnihanski.github.io/BassPractice/#tone/v2/<pedal>/...
+const BASSPRACTICE_URL = 'https://onnihanski.github.io/BassPractice/';
 
 function pageUrl(hash) {
   return `${location.origin}${location.pathname}${location.search}${hash}`;
@@ -2377,6 +2384,11 @@ async function init() {
   els.includePedal.addEventListener('change', () => currentRecipe && render(currentRecipe));
   els.copy.addEventListener('click', copyRecipe);
   els.copyLink.addEventListener('click', copyShareLink);
+  els.practiseTone.addEventListener('click', () => {
+    const hash = shareHash();
+    if (hash) window.open(`${BASSPRACTICE_URL}#tone/${hash.slice(1)}`, '_blank', 'noopener');
+    closeShareMenu();
+  });
   els.submitGallery.addEventListener('click', () => {
     closeShareMenu();
     submitToGallery();
