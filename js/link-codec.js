@@ -14,7 +14,7 @@
 // order of effects.json. A range knob is its number, a list knob the position
 // of its value in the list (0 = first). A '~' before the effect id means the
 // effect is off. tests/knob-order.test.js pins that order, so old links keep working.
-// Example: #v2/b2four/n=Funk/l=80/t=Thumb%20only/a=Onni/dynamic-compressor:6,40,1/~bass-auto-wah:3,2,10
+// Example: #v2/b2four/n=Funk/l=80/t=Thumb%20only/a=Onni/dynamic-compressor:6,1,40,80/~bass-auto-wah:13,5,20,80
 //
 // Version 1 is the same without t, a and b; unknown fields make a v1 link garbled.
 //
