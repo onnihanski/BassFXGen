@@ -10,10 +10,21 @@
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
   <script type="module" src="js/offline.js"></script>
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/subpage.css">
   <link rel="stylesheet" href="css/community.css">
   <script type="module" src="js/community-page.js"></script>
 </head>
-<body class="community-page">
+<body class="community-page subpage">
+  <header class="topbar sub-top">
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span><span class="brand-name">BassFXGen</span></a>
+    <nav class="sections" aria-label="Pages">
+      <a href="index.html">Generator</a>
+      <a href="community.html" aria-current="page">Community</a>
+      <a href="librarian.html">Librarian</a>
+      <a href="calibrate.html">Calibrate</a>
+    </nav>
+  </header>
+  <div class="sub-page">
   <header class="community-header">
     <div>
       <h1>Community patches</h1>
@@ -22,7 +33,6 @@
     </div>
     <nav class="community-actions" aria-label="Gallery links">
       <a id="submit-link" class="button primary" data-needs-network href="#">Submit a patch</a>
-      <a class="button" href="index.html">Back to the generator</a>
     </nav>
   </header>
 
@@ -59,5 +69,6 @@
     <p class="note community-help">Patches come in through a GitHub issue, so you need a free GitHub account to submit, like or comment.
       Likes are 👍 and ❤️ reactions on a patch's issue and are counted once a day.</p>
   </main>
+  </div>
 </body>
 </html>

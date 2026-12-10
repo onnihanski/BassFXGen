@@ -1,37 +1,13 @@
-/* Patch librarian page (librarian.html): the app's Glass look, like the calibration page. */
-:root:has(body.librarian-page) { background: #0a1024; }
-body.librarian-page {
-  --bg: #0a1024;
-  --surface: rgba(255, 255, 255, 0.08);
-  --field: rgba(4, 8, 24, 0.42);
-  --text: #f4f7ff;
-  --muted: #c4cbe0;
-  --line: rgba(255, 255, 255, 0.2);
-  --accent: #f58ac4;
-  --accent-text: #2a0717;
-  --glass: rgba(255, 255, 255, 0.085);
-  --glass-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 18px 40px rgba(0, 0, 0, 0.28);
-  background: var(--bg);
-  min-height: 100vh;
-  max-width: 1240px;
-  isolation: isolate;
-}
-body.librarian-page::before {
-  content: ""; position: fixed; z-index: -1; pointer-events: none; border-radius: 50%;
-  right: 4vw; top: 6vh; width: 46vw; height: 46vw;
-  background: radial-gradient(circle, rgba(99, 102, 241, 0.55), transparent 64%);
-}
-.librarian-page a { color: var(--text); }
+/* Patch librarian page (librarian.html): the app's Editor look: flat panels, the app's palette and top bar (css/subpage.css). */
 .librarian-page :is(button, select, input:not([type="checkbox"], [type="radio"], [type="file"])) {
-  border-radius: 12px; background: var(--field); border: 1px solid rgba(255, 255, 255, 0.14); color: var(--text);
+  border-radius: 8px; background: var(--field); border: 1px solid var(--line); color: var(--text);
   min-height: 44px; padding: 8px 12px; font: inherit;
 }
-.librarian-page select option { background: #18203d; color: var(--text); }
 .librarian-page .button {
-  display: inline-flex; align-items: center; min-height: 44px; padding: 8px 16px; border-radius: 12px;
-  background: rgba(255, 255, 255, 0.12); color: var(--text); text-decoration: none; font-weight: 600; cursor: pointer;
+  display: inline-flex; align-items: center; min-height: 44px; padding: 8px 16px; border-radius: 8px; border: 1px solid var(--line);
+  background: var(--field); color: var(--text); text-decoration: none; font-weight: 600; cursor: pointer;
 }
-.librarian-page .file-button { background: linear-gradient(135deg, #818cf8, #ec4899); color: #fff; }
+.librarian-page .file-button { background: var(--accent); color: var(--accent-text); border: 0; }
 .librarian-page .file-button:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
 .file-button input { position: absolute; width: 1px; height: 1px; opacity: 0; }
 body.librarian-page.dragging .lib-open { outline: 2px dashed var(--accent); outline-offset: 4px; }
@@ -39,8 +15,7 @@ body.librarian-page.dragging .lib-open { outline: 2px dashed var(--accent); outl
 .lib-header { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 24px; margin-bottom: 22px; }
 .lib-header .lead { margin: 0; max-width: 62ch; }
 .lib-card {
-  padding: 16px 18px; border-radius: 22px; background: var(--glass); box-shadow: var(--glass-shadow);
-  -webkit-backdrop-filter: blur(24px) saturate(160%); backdrop-filter: blur(24px) saturate(160%);
+  padding: 16px 18px; border: 1px solid var(--line); border-radius: var(--panel-radius); background: var(--surface);
 }
 .lib-card h2 { margin: 0 0 10px; font-size: 1.05rem; }
 .lib-open { margin-bottom: 16px; }
@@ -64,7 +39,7 @@ body.librarian-page.dragging .lib-open { outline: 2px dashed var(--accent); outl
   width: 100%; display: grid; grid-template-columns: 3.2em minmax(0, 1fr); gap: 2px 10px; text-align: left; cursor: pointer;
   padding: 8px 12px;
 }
-.lib-slot[aria-pressed="true"] { background: rgba(245, 138, 196, 0.22); border-color: var(--accent); }
+.lib-slot[aria-pressed="true"] { background: rgba(242, 180, 90, 0.12); border-color: var(--accent); }
 .lib-slot .num { grid-row: span 2; font-variant-numeric: tabular-nums; color: var(--muted); align-self: center; }
 .lib-slot .name { font-weight: 600; white-space: pre; overflow: hidden; text-overflow: ellipsis; }
 .lib-slot.empty .name { color: var(--muted); font-weight: 400; }
@@ -114,4 +89,4 @@ body.librarian-page.dragging .lib-open { outline: 2px dashed var(--accent); outl
 .badge.k-emptied { background: #fca5a5; color: #450a0a; }
 .badge.k-moved, .badge.k-copied { background: #93c5fd; color: #0b1f44; }
 .badge.k-renamed, .badge.k-other { background: #e9d5ff; color: #2e1065; }
-.lib-change { margin: 0 0 12px; padding: 8px 12px; border-radius: 12px; background: rgba(253, 230, 138, 0.14); }
+.lib-change { margin: 0 0 12px; padding: 8px 12px; border-radius: 8px; background: rgba(253, 230, 138, 0.1); }
