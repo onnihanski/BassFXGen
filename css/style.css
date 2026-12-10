@@ -1266,7 +1266,9 @@ body.app {
 
 /* --- Top bar --- */
 .topbar { display: flex; align-items: center; gap: 28px; min-width: 0; padding: 0 20px; border-bottom: 1px solid var(--line); }
-.brand { align-self: stretch; display: flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none; font-weight: 700; font-size: 16px; white-space: nowrap; }
+.brand { align-self: stretch; display: flex; align-items: center; gap: 10px; min-width: 0; color: var(--text); text-decoration: none; font-weight: 700; font-size: 16px; white-space: nowrap; }
+/* A long pedal name (MS-60B+) with Live showing: the title gives way instead of pushing the page sideways. */
+.brand #app-title { overflow: hidden; text-overflow: ellipsis; }
 .app .brand { color: var(--text); text-decoration: none; }
 .brand-mark { flex: none; width: 22px; height: 22px; border-radius: 6px; background: var(--accent); position: relative; }
 .brand-mark::before, .brand-mark::after { content: ""; position: absolute; top: 6px; width: 3px; height: 10px; background: var(--accent-text); border-radius: 1px; }
@@ -1566,6 +1568,7 @@ body.app {
   .t-mix { display: none; }
   .now { display: none; }
   .topbar { gap: 16px; }
+  .wide-only { display: none; } /* "Pedal (MIDI)" pushed the page sideways at 960-1000 px */
 }
 /* Short screens: slimmer bars, more room for the pedals. */
 @media (max-height: 820px) and (min-width: 960px) {
