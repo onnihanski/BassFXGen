@@ -40,6 +40,7 @@ import { initLearn } from './learn-ui.js';
 import { explainRecipe } from './explain.js';
 import { practiceHint, practiceLine } from './practice-tempo.js';
 import { askPersistentStorage } from './offline.js';
+import { recordDeletion } from './deletions.js';
 import { makeBackup, backupCounts, parseBackup, planRestore, applyRestore, describeRestore } from './backup.js';
 
 const PEDAL_KEY = 'b2four.includePedal';
@@ -1773,6 +1774,7 @@ function renderFavourite(fav) {
     if (confirming) {
       confirmDeleteId = null;
       commitFavourites(removeFavourite(favourites, fav.id), `Favourite "${fav.name}" deleted.`);
+      if (storage()) recordDeletion(storage(), pedal.id, 'favourite', fav.id);
     } else {
       confirmDeleteId = fav.id;
       renderFavourites();

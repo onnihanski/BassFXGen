@@ -89,7 +89,8 @@ js/tabs.js          osiovalikko (Create, Discover, Saved yhden napin takana) ja 
 sw.js               service worker (#129): verkko ensin (aina no-cache, joten tavallinen uudelleenlataus näyttää uuden version), välimuisti vain ilman verkkoa
 precache.json       tiedostot, jotka sw.js tallentaa offline-käyttöön; tests/precache.test.js vaatii jokaisen js/, css/, data/, icons/ -tiedoston ja HTML-sivun listaan (lisää uusi tiedosto tänne)
 manifest.webmanifest, icons/  asennettava sovellus (#129); ikonit tehty kerran icons/icon.svg:stä
-js/backup.js        "Back up everything" (#146): yksi tiedosto (bassfxgen.backup v1) kaikesta selaimeen tallennetusta (suosikit, tykkäykset, setlistat, lisäosat molemmille pedaaleille, asetukset, kalibrointi); palautus yhdistää eikä poista mitään, asetukset ja kalibrointi vain valittaessa (puhdas, testattava)
+js/backup.js        "Back up everything" (#146): yksi tiedosto (bassfxgen.backup v1) kaikesta selaimeen tallennetusta (suosikit, tykkäykset, setlistat, lisäosat molemmille pedaaleille, asetukset, kalibrointi); palautus yhdistää ja noudattaa kummankin laitteen poistoja, asetukset ja kalibrointi vain valittaessa (puhdas, testattava)
+js/deletions.js     poistettujen suosikkien ja setlistojen muisti (<pedaali>.deleted), jotta varmuuskopion palautus ei tuo niitä takaisin ja poisto siirtyy laitteelta toiselle (#150) (puhdas, testattava)
 js/offline.js       rekisteröi sw.js:n jokaisella sivulla (#129); Offline-merkki, data-needs-network-elementit sanovat "needs a connection", askPersistentStorage() ensimmäisen suosikin jälkeen (#136)
 data/effects.json   pedaalin efektit ja parametrit
 data/styles.json    tyylipohjat (genre, soittotyyli, sointi)

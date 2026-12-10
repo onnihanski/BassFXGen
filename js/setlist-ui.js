@@ -8,6 +8,7 @@ import {
 } from './setlist.js';
 import { patchLabel } from './cue-sheet.js';
 import { favouriteToRecipe } from './favourites.js';
+import { recordDeletion } from './deletions.js';
 
 function el(tag, className, text) {
   const node = document.createElement(tag);
@@ -195,6 +196,7 @@ export function initSetlists(options) {
         confirmDeleteId = null;
         if (openId === setlist.id) openId = null;
         commit(removeSetlist(setlists, setlist.id), `Setlist "${setlist.name}" deleted.`);
+        if (storage()) recordDeletion(storage(), options.getPedal().id, 'setlist', setlist.id);
         render();
       } else {
         confirmDeleteId = setlist.id;

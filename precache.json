@@ -42,6 +42,7 @@
     "js/cue-sheet.js",
     "js/daily-ui.js",
     "js/daily.js",
+    "js/deletions.js",
     "js/describe.js",
     "js/drum-synth.js",
     "js/explain.js",
