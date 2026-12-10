@@ -4,12 +4,13 @@
 // Moves saves between devices with no server. Pure (no DOM): functions take a
 // Storage-like object (localStorage in the browser) so they can be tested.
 //
-// Restoring only adds and updates. It never deletes anything here, so a
-// favourite deleted on the other device comes back if it is still in this one.
+// Restoring adds and updates, and applies deletions (deletions.js, #150): a
+// favourite or setlist deleted on either device stays deleted on both.
 
 import { storageKey, checkFavourites, mergeFavourites } from './favourites.js';
 import { ratingsKey, loadRatings, MAX_RATINGS } from './ratings.js';
 import { setlistsKey, checkSetlist, MAX_SETLISTS } from './setlist.js';
+import { deletionsKey, loadDeletions, cleanDeletions, mergeDeletions, isDeleted } from './deletions.js';
 
 export const BACKUP_FORMAT = 'bassfxgen.backup';
 export const BACKUP_VERSION = 1;
@@ -60,6 +61,7 @@ export function makeBackup(storage, pedals, { now = new Date() } = {}) {
       ratings: readJson(storage, ratingsKey(pedal.id)) ?? [],
       setlists: readJson(storage, setlistsKey(pedal)) ?? [],
       installedAddons: readJson(storage, addonsKey(pedal.id)) ?? [],
+      deleted: loadDeletions(storage, pedal.id),
     };
   }
   const settings = {};
@@ -149,7 +151,7 @@ function strings(x) {
 // Returns { writes: [[key, text]], summary }.
 export function planRestore(storage, backup, pedals, effectsByPedal, { settings = false, calibration = false } = {}) {
   const writes = [];
-  const summary = { favourites: 0, duplicates: 0, ratings: 0, setlists: 0, skipped: 0, settings: 0, calibration: false };
+  const summary = { favourites: 0, duplicates: 0, ratings: 0, setlists: 0, removed: 0, skipped: 0, settings: 0, calibration: false };
 
   for (const pedal of pedals) {
     const part = backup.pedals[pedal.id];
@@ -157,13 +159,22 @@ export function planRestore(storage, backup, pedals, effectsByPedal, { settings 
     if (!isPlainObject(part) || !effectsById) continue;
     const options = { pedal };
 
-    const localFavs = checkFavourites(readJson(storage, storageKey(pedal)) ?? [], effectsById, options).favourites;
+    // Deletions from both devices: whatever either side deleted stays deleted.
+    const localDeleted = loadDeletions(storage, pedal.id);
+    const deleted = mergeDeletions(localDeleted, cleanDeletions(part.deleted));
+    if (JSON.stringify(deleted) !== JSON.stringify(localDeleted)) writes.push([deletionsKey(pedal.id), JSON.stringify(deleted)]);
+    const kept = (kind) => (item) => !isDeleted(deleted, kind, item.id);
+
+    const allLocalFavs = checkFavourites(readJson(storage, storageKey(pedal)) ?? [], effectsById, options).favourites;
+    const localFavs = allLocalFavs.filter(kept('favourite'));
     const incomingFavs = checkFavourites(Array.isArray(part.favourites) ? part.favourites : [], effectsById, options);
-    const favs = mergeFavourites(localFavs, incomingFavs.favourites);
+    const favs = mergeFavourites(localFavs, incomingFavs.favourites.filter(kept('favourite')));
+    const removedFavs = allLocalFavs.length - localFavs.length;
     summary.favourites += favs.added;
     summary.duplicates += favs.duplicates;
+    summary.removed += removedFavs;
     summary.skipped += incomingFavs.skipped;
-    if (favs.added) writes.push([storageKey(pedal), JSON.stringify(favs.list)]);
+    if (favs.added || removedFavs) writes.push([storageKey(pedal), JSON.stringify(favs.list)]);
 
     const asStorage = (list) => ({ getItem: () => JSON.stringify(Array.isArray(list) ? list : []) });
     const localRatings = loadRatings(storage, pedal.id).ratings;
@@ -173,12 +184,15 @@ export function planRestore(storage, backup, pedals, effectsByPedal, { settings 
     if (ratings.added || ratings.updated) writes.push([ratingsKey(pedal.id), JSON.stringify(ratings.list)]);
 
     const checked = (list) => (Array.isArray(list) ? list : []).map((raw) => checkSetlist(raw, effectsById, options));
-    const localSetlists = checked(readJson(storage, setlistsKey(pedal))).map((r) => r.setlist).filter(Boolean);
+    const allLocalSetlists = checked(readJson(storage, setlistsKey(pedal))).map((r) => r.setlist).filter(Boolean);
+    const localSetlists = allLocalSetlists.filter(kept('setlist'));
     const incomingSetlists = checked(part.setlists);
     summary.skipped += incomingSetlists.reduce((n, r) => n + r.skipped + (r.setlist ? 0 : 1), 0);
-    const setlists = mergeSetlists(localSetlists, incomingSetlists.map((r) => r.setlist).filter(Boolean));
+    const setlists = mergeSetlists(localSetlists, incomingSetlists.map((r) => r.setlist).filter(Boolean).filter(kept('setlist')));
+    const removedSetlists = allLocalSetlists.length - localSetlists.length;
     summary.setlists += setlists.added + setlists.updated;
-    if (setlists.added || setlists.updated) writes.push([setlistsKey(pedal), JSON.stringify(setlists.list)]);
+    summary.removed += removedSetlists;
+    if (setlists.added || setlists.updated || removedSetlists) writes.push([setlistsKey(pedal), JSON.stringify(setlists.list)]);
 
     const addons = strings(readJson(storage, addonsKey(pedal.id)));
     const newAddons = strings(part.installedAddons).filter((id) => effectsById.has(id) && !addons.includes(id));
@@ -224,7 +238,9 @@ export function describeRestore(summary) {
   if (summary.calibration) parts.push('the calibration');
   let text = parts.length
     ? `Restored ${parts.length > 1 ? `${parts.slice(0, -1).join(', ')} and ${parts.at(-1)}` : parts[0]}.`
-    : 'Nothing new to restore: everything in the backup is already here.';
+    : '';
+  if (summary.removed) text += `${text ? ' ' : ''}Removed ${summary.removed} deleted on the other device.`;
+  if (!text) text = 'Nothing new to restore: everything in the backup is already here.';
   if (summary.duplicates && parts.length) text += ` ${plural(summary.duplicates, 'favourite')} already here.`;
   if (summary.skipped) text += ` ${summary.skipped} skipped as invalid.`;
   return text;

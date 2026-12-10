@@ -137,3 +137,65 @@ test('a storage that refuses writes reports failure', () => {
   const full = { getItem: () => null, setItem() { throw new Error('full'); } };
   assert.equal(applyRestore(full, [['a', 'b']]), false);
 });
+
+// --- Deletions (#150) ---
+import { recordDeletion, loadDeletions, mergeDeletions, deletionsKey, MAX_DELETIONS } from '../js/deletions.js';
+
+const favNames = (s) => JSON.parse(s.getItem('b2four.favourites') ?? '[]').map((f) => f.name);
+
+test('a favourite deleted here is not brought back by an older backup', () => {
+  const backup = makeBackup(laptop(), pedals, { now: NOW });  // has Patch 1 and Patch 2
+  const phone = memoryStorage();
+  applyRestore(phone, planRestore(phone, backup, pedals, effectsByPedal).writes);
+  // Delete Patch 1 on the phone, then restore the same laptop backup again.
+  phone.setItem('b2four.favourites', JSON.stringify(JSON.parse(phone.getItem('b2four.favourites')).filter((f) => f.id !== 'f1')));
+  recordDeletion(phone, 'b2four', 'favourite', 'f1', NOW);
+  const { writes, summary } = planRestore(phone, backup, pedals, effectsByPedal);
+  applyRestore(phone, writes);
+  assert.deepEqual(favNames(phone), ['Patch 2']);
+  assert.equal(summary.favourites, 0);
+});
+
+test('a deletion made on the other device removes the favourite here', () => {
+  const lap = laptop();
+  const phone = memoryStorage();
+  applyRestore(phone, planRestore(phone, makeBackup(lap, pedals, { now: NOW }), pedals, effectsByPedal).writes);
+  // Laptop deletes Patch 2 and backs up again.
+  lap.setItem('b2four.favourites', JSON.stringify(JSON.parse(lap.getItem('b2four.favourites')).filter((f) => f.id !== 'f2')));
+  recordDeletion(lap, 'b2four', 'favourite', 'f2', NOW);
+  const { writes, summary } = planRestore(phone, makeBackup(lap, pedals, { now: NOW }), pedals, effectsByPedal);
+  applyRestore(phone, writes);
+  assert.deepEqual(favNames(phone), ['Patch 1']);
+  assert.equal(summary.removed, 1);
+  assert.equal(describeRestore(summary), 'Removed 1 deleted on the other device.');
+  assert.equal(loadDeletions(phone, 'b2four').length, 1, 'the phone now remembers the deletion too');
+});
+
+test('a setlist deleted on the other device is removed here', () => {
+  const lap = laptop();
+  const phone = memoryStorage();
+  applyRestore(phone, planRestore(phone, makeBackup(lap, pedals, { now: NOW }), pedals, effectsByPedal).writes);
+  lap.setItem('b2four.setlists', '[]');
+  recordDeletion(lap, 'b2four', 'setlist', 's1', NOW);
+  applyRestore(phone, planRestore(phone, makeBackup(lap, pedals, { now: NOW }), pedals, effectsByPedal).writes);
+  assert.deepEqual(JSON.parse(phone.getItem('b2four.setlists')), []);
+});
+
+test('restoring a backup with deletions twice changes nothing the second time', () => {
+  const lap = laptop();
+  recordDeletion(lap, 'b2four', 'favourite', 'gone', NOW);
+  const backup = makeBackup(lap, pedals, { now: NOW });
+  const phone = memoryStorage();
+  applyRestore(phone, planRestore(phone, backup, pedals, effectsByPedal).writes);
+  assert.deepEqual(planRestore(phone, backup, pedals, effectsByPedal).writes, []);
+});
+
+test('deletion records: one per item, broken ones dropped, capped', () => {
+  const s = memoryStorage({ [deletionsKey('b2four')]: '[{"kind":"favourite","id":"a","at":"2026-12-01T00:00:00Z"},{"kind":"x"},null]' });
+  assert.equal(loadDeletions(s, 'b2four').length, 1);
+  recordDeletion(s, 'b2four', 'favourite', 'a', NOW);
+  assert.deepEqual(loadDeletions(s, 'b2four'), [{ kind: 'favourite', id: 'a', at: NOW.toISOString() }]);
+  const many = Array.from({ length: MAX_DELETIONS + 5 }, (_, i) => ({ kind: 'favourite', id: `x${i}`, at: new Date(i * 1000).toISOString() }));
+  assert.equal(mergeDeletions(many, []).length, MAX_DELETIONS);
+  assert.equal(recordDeletion({ getItem: () => null, setItem() { throw new Error('full'); } }, 'b2four', 'favourite', 'a'), false);
+});
