@@ -85,7 +85,9 @@ js/practice-tempo.js harjoitusvihje: tyylin tempo ja pedaalin rytmikuvio (68 kuv
 js/setlist.js       keikan setlistat (#126): kappaleet järjestyksessä, kappaleen nimi ja muistiinpano, oma resepti-kopio, localStorage <pedaali>.setlists (puhdas, testattava)
 js/setlist-ui.js    "Setlists"-osio Saved-välilehdellä (#126); "Load into pedal" (#128) kirjoittaa setlistan peräkkäisiin TYHJIIN patcheihin pedal-ui.js:n kautta
 js/cue-sheet.js     setlistan "cue sheet" (#127): teksti kaikkine nuppeineen ja tumma PNG lavalle (puhdas, testattava)
-js/tabs.js          osiovalikko (Create, Discover, Saved yhden napin takana) ja Pedal-sivupalkki (#89, #124); osio localStorageen, ei osoitteeseen (puhdas logiikka testattava)
+js/tabs.js          osiopainikkeet yläpalkissa (Create, Discover, Saved) ja Pedal-sivupalkki (#89, #124, #152); osio localStorageen, ei osoitteeseen (puhdas logiikka testattava)
+js/editor-layout.js Editor-asettelu A (#152): ketjun sovitus tilaan (valittu pedaali vähintään 0.8), inspectorin sarakkeet ja säätimen tyyppi, valinnan siirto (puhdas, testattava)
+js/inspector.js     inspector ketjun alla (#152): valitun pedaalin asetukset liukusäätiminä/valintoina nupin oikeilla askelilla, About- ja "Why it works" -välilehdet, nupin selitys
 sw.js               service worker (#129): verkko ensin (aina no-cache, joten tavallinen uudelleenlataus näyttää uuden version), välimuisti vain ilman verkkoa
 precache.json       tiedostot, jotka sw.js tallentaa offline-käyttöön; tests/precache.test.js vaatii jokaisen js/, css/, data/, icons/ -tiedoston ja HTML-sivun listaan (lisää uusi tiedosto tänne)
 manifest.webmanifest, icons/  asennettava sovellus (#129); ikonit tehty kerran icons/icon.svg:stä
