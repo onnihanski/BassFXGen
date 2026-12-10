@@ -260,7 +260,7 @@
           <h2 id="pedal-title">Pedal (MIDI) <span class="badge">Experimental</span></h2>
           <!-- The help text follows the selected pedal (js/pedal-ui.js). -->
           <p id="midi-help" class="hint">Connect the B2 Four to this computer with USB.</p>
-          <div class="pedal-actions">
+          <div class="pedal-actions" id="midi-connect-row">
             <button type="button" id="midi-connect">Connect to pedal</button>
             <span id="midi-device" class="midi-device"></span>
           </div>
@@ -268,7 +268,7 @@
             <input id="midi-confirm" type="checkbox">
             The selected patch on the pedal may be overwritten
           </label>
-          <div class="pedal-actions">
+          <div class="pedal-actions" id="midi-actions-row">
             <button type="button" id="midi-send" disabled>Send recipe to pedal</button>
             <button type="button" id="midi-read" disabled>Read patch from pedal</button>
             <button type="button" id="midi-backup" disabled>Back up all patches</button>
@@ -280,13 +280,13 @@
             <button type="button" id="midi-write" disabled>Save recipe to this slot</button>
           </div>
           <p id="midi-status" class="status" role="status" aria-live="polite"></p>
-          <details class="midi-log">
+          <details class="midi-log" id="midi-log-box">
             <summary>MIDI log</summary>
             <pre id="midi-log"></pre>
             <button type="button" id="midi-copy-log">Copy log</button>
           </details>
-          <p class="hint"><a href="librarian.html">Patch librarian: see and search all 300 patches</a> (open a backup file).</p>
-          <p class="hint"><a href="calibrate.html">Calibrate: measure what each knob really does</a> (B2 Four with USB audio, or a simulation).</p>
+          <p class="hint" id="midi-librarian-link"><a href="librarian.html">Patch librarian: see and search all patches</a> (open a backup file).</p>
+          <p class="hint" id="midi-calibrate-link"><a href="calibrate.html">Calibrate: measure what each knob really does</a> (B2 Four with USB audio, or a simulation).</p>
         </section>
   </aside>
 

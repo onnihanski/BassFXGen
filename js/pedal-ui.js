@@ -32,11 +32,20 @@ const els = {
   confirmRow: document.getElementById('midi-confirm-row'),
   liveRow: document.getElementById('midi-live-row'),
   slotRow: document.getElementById('midi-slot-row'),
+  connectRow: document.getElementById('midi-connect-row'),
+  actionsRow: document.getElementById('midi-actions-row'),
+  logBox: document.getElementById('midi-log-box'),
+  librarianLink: document.getElementById('midi-librarian-link'),
+  calibrateLink: document.getElementById('midi-calibrate-link'),
 };
 
 // The help text for a pedal that can take recipes over MIDI (now the B2 Four),
 // and for one that can't yet (the G2 Four: its effect IDs are not known).
 function helpText(profile) {
+  if (!profile.midiName) {
+    return `The ${profile.name} can't be reached over MIDI yet: how it talks over USB hasn't been checked. ` +
+      'Type the recipe into the pedal by hand.';
+  }
   if (!profile.midiPath) {
     return `Sending recipes to the ${profile.name} is not possible yet, because its effect numbers ` +
       `are not known. You can connect the ${profile.name} with USB and back up all its patches to a file; ` +
@@ -56,6 +65,11 @@ function showProfile(profile) {
   if (els.help.textContent !== text) els.help.textContent = text;
   const canSend = Boolean(profile.midiPath);
   for (const node of [els.confirmRow, els.liveRow, els.send, els.read, els.slotRow]) node.hidden = !canSend;
+  // A pedal the app has no MIDI support for (no known identity, e.g. the MS-60B+) gets
+  // no connect, backup or librarian tools; only the B2 Four can be calibrated.
+  const hasMidi = Boolean(profile.midiName);
+  for (const node of [els.connectRow, els.actionsRow, els.status, els.logBox, els.librarianLink]) node.hidden = !hasMidi;
+  els.calibrateLink.hidden = !profile.calibration;
   if (!canSend) {
     els.confirm.checked = false;
     els.live.checked = false;
