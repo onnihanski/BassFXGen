@@ -14,46 +14,96 @@
 </head>
 <body class="app" data-tab="create">
   <header class="topbar">
-    <!-- One menu for the sections and the Pedal side bar (#124, js/tabs.js). -->
-    <div class="section-menu" data-piece="menu">
-      <button type="button" id="section-menu-button" class="section-menu-button" aria-haspopup="menu" aria-expanded="false" aria-controls="section-menu">
-        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-        <span class="visually-hidden">Menu: </span><span id="section-menu-label">Create</span>
-      </button>
-      <div id="section-menu" class="section-menu-pop" role="menu" aria-label="Sections" hidden>
-        <button type="button" role="menuitemradio" data-tab="create" aria-checked="true" tabindex="-1">Create<span class="menu-note">Style, Describe, Random, Build, Audio</span></button>
-        <button type="button" role="menuitemradio" data-tab="discover" aria-checked="false" tabindex="-1">Discover<span class="menu-note">Patch of the day, Sounds like, community</span></button>
-        <button type="button" role="menuitemradio" data-tab="saved" aria-checked="false" tabindex="-1">Saved<span class="menu-note">Favourites, import and export, setlists</span></button>
-        <div class="menu-sep" role="separator"></div>
-        <button type="button" role="menuitem" data-open="pedal" aria-controls="pedal-bar" tabindex="-1">Pedal (MIDI)<span class="menu-note">Opens a side bar: connect, send, read, back up</span></button>
-      </div>
+    <a class="brand" href="index.html" data-piece="brand"><span class="brand-mark" aria-hidden="true"></span><span id="app-title">B2 Four Tone Generator</span></a>
+    <span class="visually-hidden">Recipes for the Zoom <span id="pedal-name">B2 Four</span></span>
+    <!-- Sections (#89, #124, js/tabs.js): Create, Discover, Saved; Community is its own page. -->
+    <nav class="sections" aria-label="Sections" data-piece="menu">
+      <button type="button" data-tab="create" aria-current="page">Create</button>
+      <button type="button" data-tab="discover">Discover</button>
+      <button type="button" data-tab="saved">Saved</button>
+      <a href="community.html">Community</a>
+    </nav>
+    <div class="top-right">
+      <label class="pedal-select" data-piece="pedal"><span class="visually-hidden">Pedal</span>
+        <select id="pedal">
+          <option value="b2four" selected>B2 Four (bass)</option>
+          <option value="g2four">G2 Four (guitar)</option>
+          <option value="ms60bplus">MS-60B+ (bass)</option>
+        </select>
+      </label>
+      <label class="option live-toggle" id="midi-live-row" data-piece="live" title="Live: every roll and tweak plays on the pedal right away" hidden>
+        <input id="midi-live" type="checkbox">
+        <span class="live-dot" aria-hidden="true"></span> Live<span class="visually-hidden">: every roll and tweak plays on the pedal right away</span>
+      </label>
+      <button type="button" class="pedal-bar-button" data-open="pedal" aria-controls="pedal-bar" aria-expanded="false" title="Pedal (MIDI): connect, send, read, back up"><span class="conn-dot" aria-hidden="true"></span><span id="pedal-bar-label">Pedal<span class="wide-only"> (MIDI)</span></span></button>
     </div>
-
-    <div class="brand" data-piece="brand">
-      <h1 id="app-title">B2 Four Tone Generator</h1>
-      <p class="lead">Recipes for the Zoom <span id="pedal-name">B2 Four</span> · <a href="community.html">Community patches</a></p>
-    </div>
-
-    <label class="pedal-select" data-piece="pedal">Pedal
-      <select id="pedal">
-        <option value="b2four" selected>B2 Four (bass)</option>
-        <option value="g2four">G2 Four (guitar)</option>
-        <option value="ms60bplus">MS-60B+ (bass)</option>
-      </select>
-    </label>
-
-    <button type="button" class="pedal-bar-button" data-open="pedal" aria-controls="pedal-bar" aria-expanded="false" title="Pedal (MIDI): connect, send, read, back up">Pedal</button>
-
-    <label class="option live-toggle" id="midi-live-row" data-piece="live" title="Live: every roll and tweak plays on the pedal right away" hidden>
-      <input id="midi-live" type="checkbox">
-      <span class="live-dot" aria-hidden="true"></span> Live<span class="visually-hidden">: every roll and tweak plays on the pedal right away</span>
-    </label>
   </header>
 
+  <!-- The recipe's name and what to do with it (A layout, #152). -->
+  <div class="patch" data-piece="patch">
+    <div class="patch-name">
+      <h2 id="recipe-title">Recipe</h2>
+      <span id="recipe-seed" class="seed-tag"></span>
+      <!-- Phones: the Create controls fold away once a recipe is showing; this opens them (js/main.js foldCreate). -->
+      <button type="button" id="create-summary" class="create-summary" aria-expanded="true" aria-controls="create-body" hidden>Change</button>
+    </div>
+    <div class="patch-actions" role="group" aria-label="Recipe actions">
+      <div class="rate" role="group" aria-label="Rate this recipe">
+          <button type="button" id="like" class="icon-button" aria-pressed="false" aria-label="Like" title="Like" disabled><svg viewBox="0 0 24 24" width="20" height="20" overflow="visible" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.2-9.4C1.6 7.7 3.9 4.5 7.2 4.5c2 0 3.6 1.1 4.8 2.8 1.2-1.7 2.8-2.8 4.8-2.8 3.3 0 5.6 3.2 4.4 6.6-1.7 4.8-9.2 9.4-9.2 9.4z"/></svg></button>
+          <button type="button" id="dislike" class="icon-button" aria-pressed="false" aria-label="Dislike" title="Dislike" disabled><svg viewBox="-2.5 1.4 29 24" width="24" height="20" overflow="visible" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 7.3 C10.8 5.6 9.2 4.5 7.2 4.5 C3.9 4.5 1.6 7.7 2.8 11.1 C4.5 15.9 12 20.5 12 20.5 L11.4 17 L13.2 13.6 L10.4 11 Z" transform="translate(-1.4 0.4) rotate(-10 12 20.5)"/><path d="M12 7.3 C13.2 5.6 14.8 4.5 16.8 4.5 C20.1 4.5 22.4 7.7 21.2 11.1 C19.5 15.9 12 20.5 12 20.5 L11.4 17 L13.2 13.6 L10.4 11 Z" transform="translate(1.4 0.4) rotate(10 12 20.5)"/></svg></button>
+        </div>
+      <details id="near-menu" class="share-menu near-menu">
+          <summary id="near-toggle" title="More like this, or less like this">Vary</summary>
+          <div class="share-pop">
+            <button type="button" id="more-like" disabled>More like this</button>
+            <div class="near-distance" role="radiogroup" aria-label="How far from this recipe">
+              <label><input type="radio" name="near-distance" value="nudge"> Nudge</label>
+              <label><input type="radio" name="near-distance" value="vary" checked> Vary</label>
+              <label><input type="radio" name="near-distance" value="shake"> Shake</label>
+            </div>
+            <button type="button" id="less-like" disabled>Less like this</button>
+            <button type="button" id="near-back" disabled>Back to the one before</button>
+            <p class="note">More like this keeps the effects (now and then swapping one for another of the same kind) and moves the knobs a little. Less like this dislikes the recipe and makes a new one that leans away from it.</p>
+          </div>
+        </details>
+      <details id="share-menu" class="share-menu">
+          <summary id="share-toggle">Share</summary>
+          <div class="share-pop">
+            <!-- "Share" on phones (system share sheet), "Copy share link" elsewhere (js/main.js). -->
+            <button type="button" id="copy-link" disabled>Copy share link</button>
+            <button type="button" id="copy" disabled>Copy as text</button>
+            <button type="button" id="save-image" disabled title="A picture of the pedals and knobs to post, with the share link">Save as image</button>
+            <button type="button" id="submit-gallery" data-needs-network title="Share this patch in the community gallery (opens a form on GitHub)" disabled>Submit to gallery</button>
+            <label>Your nickname
+              <input id="nickname" type="text" maxlength="24" autocomplete="nickname" placeholder="On links you share">
+            </label>
+            <label class="notes-field">Notes
+              <textarea id="patch-notes" rows="3" maxlength="200" placeholder="Optional: how to play it, what it's for. Travels with the share link."></textarea>
+            </label>
+          </div>
+        </details>
+      <details id="more-menu" class="share-menu more-menu">
+        <summary id="more-toggle" aria-label="More recipe actions" title="Edit chain, patch name and level"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="5" cy="12" r="1.8" fill="currentColor"/><circle cx="12" cy="12" r="1.8" fill="currentColor"/><circle cx="19" cy="12" r="1.8" fill="currentColor"/></svg></summary>
+        <div class="share-pop">
+          <button type="button" id="edit-chain" aria-pressed="false" disabled>Edit chain</button>
+          <div class="patch-fields">
+            <label>Patch name
+          <input id="midi-name" type="text" maxlength="14" autocomplete="off" placeholder="Optional">
+        </label>
+        <label>Level
+          <input id="midi-level" type="number" min="0" max="100" step="1" inputmode="numeric" placeholder="Keep">
+        </label>
+          </div>
+          <p class="note">Patch name and level go to the pedal with the recipe and travel with share links.</p>
+        </div>
+      </details>
+      <button type="button" class="send-button" data-open="pedal" aria-controls="pedal-bar" aria-expanded="false">Send to pedal</button>
+    </div>
+  </div>
+
+  <div class="work">
   <aside class="col side" aria-label="Make, find and keep recipes">
     <div id="panel-create" class="col panel" role="region" aria-label="Create">
-      <!-- Phones: once a recipe is on the card the controls fold into this line (js/main.js). -->
-      <button type="button" id="create-summary" class="create-summary" aria-expanded="true" aria-controls="create-body" hidden></button>
       <div id="create-body" class="col create-body">
       <fieldset class="mode-switch" data-piece="modes">
         <legend>Mode</legend>
@@ -216,7 +266,7 @@
           <div class="file-actions">
             <button type="button" id="export-fav" disabled>Export to JSON file</button>
             <button type="button" id="import-fav">Import from JSON file</button>
-            <input type="file" id="import-file" accept=".json,application/json" hidden>
+            <input type="file" id="import-file" aria-label="Favourites file to import" accept=".json,application/json" hidden>
           </div>
           <div class="setlist-share">
             <label for="setlist-name">Setlist name</label>
@@ -257,7 +307,7 @@
         <div class="file-actions">
           <button type="button" id="backup-save">Back up everything</button>
           <button type="button" id="backup-restore">Restore from backup</button>
-          <input type="file" id="backup-file" accept=".json,application/json" hidden>
+          <input type="file" id="backup-file" aria-label="Backup file to restore" accept=".json,application/json" hidden>
         </div>
         <label class="option"><input type="checkbox" id="backup-settings"> Also restore settings and calibration (replaces the ones here)</label>
         <p id="backup-status" class="status" role="status" aria-live="polite"></p>
@@ -265,6 +315,148 @@
     </div>
 
   </aside>
+
+  <main class="col col-centre stage">
+    <section class="recipe" aria-labelledby="recipe-title" data-piece="recipe">
+      <div class="chain" id="chain">
+        <span class="io io-in" aria-hidden="true">IN</span>
+        <ol id="slots" class="slots" aria-label="Effect chain"></ol>
+        <span class="io io-out" aria-hidden="true">OUT</span>
+        <button type="button" id="edit-done" class="edit-done" hidden>Done editing</button>
+      </div>
+      <!-- Inspector (#152, js/inspector.js): the selected pedal's settings. -->
+      <section id="inspector" class="inspector" aria-labelledby="insp-title" hidden>
+        <div class="insp-main">
+          <div class="insp-head">
+            <h3 id="insp-title"></h3>
+            <div class="insp-tabs" role="tablist" aria-label="Pedal details">
+              <button type="button" role="tab" id="insp-tab-settings" aria-selected="true" aria-controls="insp-settings">Settings</button>
+              <button type="button" role="tab" id="insp-tab-about" aria-selected="false" aria-controls="insp-about" tabindex="-1">About</button>
+              <button type="button" role="tab" id="insp-tab-why" aria-selected="false" aria-controls="why-recipe" tabindex="-1">Why it works</button>
+            </div>
+            <div class="insp-tools">
+              <button type="button" id="insp-prev" aria-label="Previous pedal" title="Previous pedal">‹</button>
+              <button type="button" id="insp-next" aria-label="Next pedal" title="Next pedal">›</button>
+              <button type="button" id="insp-onoff" aria-pressed="true">On</button>
+              <button type="button" id="insp-lock" aria-pressed="false" hidden>Lock</button>
+            </div>
+          </div>
+          <div id="insp-settings" class="insp-panel" role="tabpanel" aria-labelledby="insp-tab-settings"></div>
+          <div id="insp-about" class="insp-panel" role="tabpanel" aria-labelledby="insp-tab-about" hidden></div>
+          <div id="why-recipe" class="insp-panel why-recipe" role="tabpanel" aria-labelledby="insp-tab-why" hidden>
+            <p id="why-intro" class="why-intro"></p>
+            <ul id="why-list" class="why-list"></ul>
+            <p id="why-caveat" class="why-caveat"></p>
+          </div>
+          <p id="insp-line" class="insp-line" aria-live="polite"></p>
+        </div>
+        <aside id="knob-help" class="knob-help" aria-label="About this knob" aria-live="polite"></aside>
+      </section>
+      <p id="recipe-credit" class="credit" hidden></p>
+      <p id="recipe-notes" class="credit recipe-notes" hidden></p>
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+    </section>
+
+    <section id="library" class="library" aria-labelledby="library-title" hidden data-piece="library">
+      <div class="library-head">
+        <h2 id="library-title">Pedal library</h2>
+        <span id="library-count" class="muted"></span>
+        <input id="library-search" type="search" placeholder="Search pedals" aria-label="Search pedals" autocomplete="off">
+      </div>
+      <p class="hint">Drag pedals onto the chain above (or press Add to chain) to build your own tone.
+        Each one goes to its place in the chain; then turn its knobs.</p>
+      <div id="library-filters" class="chips" role="group" aria-label="Show category"></div>
+      <label class="option lib-hide"><input id="library-hide" type="checkbox"> Hide unavailable pedals</label>
+      <div id="library-list" class="library-list"></div>
+      <div id="drop-dock" class="drop-dock" hidden aria-hidden="true"></div>
+      <p id="library-status" class="status" role="status" aria-live="polite"></p>
+    </section>
+    <footer class="site-foot">
+      <a href="gallery.html">Pedal gallery</a>: every effect's artwork in one long page ·
+      <a href="https://github.com/onnihanski/BassFXGen">Source on GitHub</a>
+    </footer>
+  </main>
+  </div>
+
+  <!-- Listen as a transport bar (#152). The controls are js/preview-ui.js's; the rarely used ones fold into More. -->
+  <footer class="transport" aria-label="Listen" data-piece="listen">
+    <div class="listen" role="group" aria-label="Listen to this recipe">
+      <button type="button" id="listen-play" class="listen-play" aria-pressed="false"
+                  title="Hear a rough sketch of this recipe in the browser, without the pedal">▶ Listen</button>
+      <div class="now"><span id="listen-now">Rough sketch, no pedal needed</span></div>
+      <div class="t-group t-source">
+        <label class="listen-source"><span class="visually-hidden">Play through it</span>
+            <select id="listen-source" aria-label="What to play through the recipe"></select>
+          </label>
+      </div>
+      <div class="t-group t-tempo">
+        <label class="listen-tempo" title="Tempo of the built-in loops. Style recipes start at their practice tempo.">BPM
+            <input id="listen-tempo" type="number" min="40" max="250" step="1" value="100" inputmode="numeric" aria-label="Loop tempo in beats per minute">
+          </label>
+        <button type="button" id="listen-tap" class="listen-tap" title="Tap four times at the tempo you want">Tap</button>
+      </div>
+      <div class="t-group t-mix">
+        <label class="listen-drums"><span class="visually-hidden">Drums</span>
+            <select id="listen-drums" aria-label="Drums to play along" title="Drums made in your browser to play along with. Auto follows the recipe's rhythm."></select>
+          </label>
+        <label class="listen-cab"><span class="visually-hidden">Speaker cabinet</span>
+            <select id="listen-cab" aria-label="Speaker cabinet for the amps" title="Speaker cabinet for the amps in the recipe">
+              <option value="auto">Cab: built-in</option>
+              <option value="none">Cab: none (DI)</option>
+              <option value="file">Cab: your IR file…</option>
+            </select>
+          </label>
+      </div>
+      <details id="listen-more" class="share-menu listen-more">
+        <summary id="listen-more-toggle" title="Count-in, dry, volume, A/B and recording">More</summary>
+        <div class="share-pop listen-pop">
+          <div class="t-row">
+            <label class="option listen-count-in" title="One bar of clicks before the loop starts"><input id="listen-count-in" type="checkbox"> Count-in</label>
+            <label class="option listen-dry" title="Hear the sound without the effects, to compare"><input id="listen-dry" type="checkbox"> Dry</label>
+            <label class="listen-volume">Vol
+            <input id="listen-volume" type="range" min="0" max="100" step="1" value="70" aria-label="Listening volume">
+          </label>
+          </div>
+          <div class="listen-ab" role="group" aria-label="Compare two recipes">
+            <button type="button" id="listen-set-a" title="Keep this recipe as A, then roll or edit to get B" disabled>Set A</button>
+            <button type="button" id="listen-ab" aria-pressed="false" disabled>A/B</button>
+            <label class="option" title="Hide which is A and which is B until you pick one"><input id="listen-blind" type="checkbox" disabled> Blind</label>
+            <button type="button" id="listen-pick" hidden>Pick this one</button>
+            <button type="button" id="listen-open-a" title="Put A back on the card, to save, rate or edit it" hidden>Open A</button>
+            <span id="listen-ab-note" class="listen-ab-note"></span>
+          </div>
+          <div class="listen-rec" role="group" aria-label="Record a take">
+            <button type="button" id="listen-record" class="listen-record" aria-pressed="false">● Record</button>
+            <label><span class="visually-hidden">What to record</span>
+              <select id="listen-record-what" aria-label="What to record">
+                <option value="output" title="Record what Listen plays">Record: Listen</option>
+                <option value="input" title="Record your own input (for example the pedal's USB audio) with the drums">Record: input + drums</option>
+              </select>
+            </label>
+            <label><span class="visually-hidden">Input device</span>
+              <select id="listen-input-device" aria-label="Input to record, for example the pedal's USB audio" title="Input to record, for example the pedal's USB audio" hidden>
+                <option value="">Default input</option>
+              </select>
+            </label>
+            <label class="listen-offset" title="How much later your playing reaches the browser than the drums you hear (round trip). Input takes are moved earlier by this much. Leave empty for auto." hidden>Offset
+              <input id="listen-offset" type="number" min="0" max="500" step="1" inputmode="numeric" placeholder="auto" aria-label="Latency offset in milliseconds"> ms
+            </label>
+            <button type="button" id="listen-measure" title="Connect the computer's output to the pedal's INPUT with a cable, then press to measure the round trip" hidden>Measure</button>
+            <span id="listen-offset-note" class="listen-ab-note" hidden></span>
+            <ul id="listen-takes" class="listen-takes" aria-label="Takes" hidden></ul>
+          </div>
+        </div>
+      </details>
+      <!-- Phones: Create sits in the bottom bar, in thumb reach (js/main.js mirrors #roll). -->
+      <button type="button" id="roll-phone" class="primary roll-phone">Create</button>
+      <input id="listen-ir" type="file" aria-label="Speaker cabinet impulse response file" accept="audio/*,.wav" hidden>
+      <input id="listen-file" type="file" aria-label="Your own audio file to play through the recipe" accept="audio/*,.mp3,.wav,.ogg,.m4a,.flac" hidden>
+      <p id="practice-hint" class="credit practice-hint" hidden
+           title="Practice hint for this style: set this tempo and rhythm pattern on the pedal. Both are guesses."></p>
+    </div>
+    <p id="listen-status" class="listen-status" role="status" aria-live="polite"></p>
+  </footer>
+
 
   <!-- Pedal (MIDI) side bar (#124): opens from the menu or the Pedal button, the
        recipe stays in view beside it. Kept out of glass parents: it is position: fixed. -->
@@ -304,142 +496,6 @@
         </section>
   </aside>
 
-  <main class="col col-centre">
-    <section class="recipe" aria-labelledby="recipe-title" data-piece="recipe">
-      <div class="recipe-head">
-        <h2 id="recipe-title">Recipe</h2>
-        <span id="recipe-seed" class="seed-tag"></span>
-        <div class="rate" role="group" aria-label="Rate this recipe">
-          <button type="button" id="like" class="icon-button" aria-pressed="false" aria-label="Like" title="Like" disabled><svg viewBox="0 0 24 24" width="20" height="20" overflow="visible" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.2-9.4C1.6 7.7 3.9 4.5 7.2 4.5c2 0 3.6 1.1 4.8 2.8 1.2-1.7 2.8-2.8 4.8-2.8 3.3 0 5.6 3.2 4.4 6.6-1.7 4.8-9.2 9.4-9.2 9.4z"/></svg></button>
-          <button type="button" id="dislike" class="icon-button" aria-pressed="false" aria-label="Dislike" title="Dislike" disabled><svg viewBox="-2.5 1.4 29 24" width="24" height="20" overflow="visible" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 7.3 C10.8 5.6 9.2 4.5 7.2 4.5 C3.9 4.5 1.6 7.7 2.8 11.1 C4.5 15.9 12 20.5 12 20.5 L11.4 17 L13.2 13.6 L10.4 11 Z" transform="translate(-1.4 0.4) rotate(-10 12 20.5)"/><path d="M12 7.3 C13.2 5.6 14.8 4.5 16.8 4.5 C20.1 4.5 22.4 7.7 21.2 11.1 C19.5 15.9 12 20.5 12 20.5 L11.4 17 L13.2 13.6 L10.4 11 Z" transform="translate(1.4 0.4) rotate(10 12 20.5)"/></svg></button>
-        </div>
-        <details id="near-menu" class="share-menu near-menu">
-          <summary id="near-toggle" title="More like this, or less like this">Vary</summary>
-          <div class="share-pop">
-            <button type="button" id="more-like" disabled>More like this</button>
-            <div class="near-distance" role="radiogroup" aria-label="How far from this recipe">
-              <label><input type="radio" name="near-distance" value="nudge"> Nudge</label>
-              <label><input type="radio" name="near-distance" value="vary" checked> Vary</label>
-              <label><input type="radio" name="near-distance" value="shake"> Shake</label>
-            </div>
-            <button type="button" id="less-like" disabled>Less like this</button>
-            <button type="button" id="near-back" disabled>Back to the one before</button>
-            <p class="note">More like this keeps the effects (now and then swapping one for another of the same kind) and moves the knobs a little. Less like this dislikes the recipe and makes a new one that leans away from it.</p>
-          </div>
-        </details>
-        <button type="button" id="edit-chain" aria-pressed="false" disabled>Edit chain</button>
-        <button type="button" id="copy" disabled>Copy as text</button>
-        <details id="share-menu" class="share-menu">
-          <summary id="share-toggle">Share</summary>
-          <div class="share-pop">
-            <!-- "Share" on phones (system share sheet), "Copy share link" elsewhere (js/main.js). -->
-            <button type="button" id="copy-link" disabled>Copy share link</button>
-            <button type="button" id="save-image" disabled title="A picture of the pedals and knobs to post, with the share link">Save as image</button>
-            <button type="button" id="submit-gallery" data-needs-network title="Share this patch in the community gallery (opens a form on GitHub)" disabled>Submit to gallery</button>
-            <label>Your nickname
-              <input id="nickname" type="text" maxlength="24" autocomplete="nickname" placeholder="On links you share">
-            </label>
-            <label class="notes-field">Notes
-              <textarea id="patch-notes" rows="3" maxlength="200" placeholder="Optional: how to play it, what it's for. Travels with the share link."></textarea>
-            </label>
-          </div>
-        </details>
-      </div>
-      <div class="patch-fields">
-        <label>Patch name
-          <input id="midi-name" type="text" maxlength="14" autocomplete="off" placeholder="Optional">
-        </label>
-        <label>Level
-          <input id="midi-level" type="number" min="0" max="100" step="1" inputmode="numeric" placeholder="Keep">
-        </label>
-        <div class="listen" role="group" aria-label="Listen to this recipe" data-piece="listen">
-          <button type="button" id="listen-play" class="listen-play" aria-pressed="false"
-                  title="Hear a rough sketch of this recipe in the browser, without the pedal">▶ Listen</button>
-          <label class="listen-source"><span class="visually-hidden">Play through it</span>
-            <select id="listen-source" aria-label="What to play through the recipe"></select>
-          </label>
-          <label class="listen-tempo" title="Tempo of the built-in loops. Style recipes start at their practice tempo.">BPM
-            <input id="listen-tempo" type="number" min="40" max="250" step="1" value="100" inputmode="numeric" aria-label="Loop tempo in beats per minute">
-          </label>
-          <button type="button" id="listen-tap" class="listen-tap" title="Tap four times at the tempo you want">Tap</button>
-          <label class="listen-drums"><span class="visually-hidden">Drums</span>
-            <select id="listen-drums" aria-label="Drums to play along" title="Drums made in your browser to play along with. Auto follows the recipe's rhythm."></select>
-          </label>
-          <label class="option listen-count-in" title="One bar of clicks before the loop starts"><input id="listen-count-in" type="checkbox"> Count-in</label>
-          <label class="listen-cab"><span class="visually-hidden">Speaker cabinet</span>
-            <select id="listen-cab" aria-label="Speaker cabinet for the amps" title="Speaker cabinet for the amps in the recipe">
-              <option value="auto">Cab: built-in</option>
-              <option value="none">Cab: none (DI)</option>
-              <option value="file">Cab: your IR file…</option>
-            </select>
-          </label>
-          <input id="listen-ir" type="file" accept="audio/*,.wav" hidden>
-          <label class="option listen-dry" title="Hear the sound without the effects, to compare"><input id="listen-dry" type="checkbox"> Dry</label>
-          <label class="listen-volume">Vol
-            <input id="listen-volume" type="range" min="0" max="100" step="1" value="70" aria-label="Listening volume">
-          </label>
-          <input id="listen-file" type="file" accept="audio/*,.mp3,.wav,.ogg,.m4a,.flac" hidden>
-          <div class="listen-ab" role="group" aria-label="Compare two recipes">
-            <button type="button" id="listen-set-a" title="Keep this recipe as A, then roll or edit to get B" disabled>Set A</button>
-            <button type="button" id="listen-ab" aria-pressed="false" disabled>A/B</button>
-            <label class="option" title="Hide which is A and which is B until you pick one"><input id="listen-blind" type="checkbox" disabled> Blind</label>
-            <button type="button" id="listen-pick" hidden>Pick this one</button>
-            <button type="button" id="listen-open-a" title="Put A back on the card, to save, rate or edit it" hidden>Open A</button>
-            <span id="listen-ab-note" class="listen-ab-note"></span>
-          </div>
-          <div class="listen-rec" role="group" aria-label="Record a take">
-            <button type="button" id="listen-record" class="listen-record" aria-pressed="false">● Record</button>
-            <label><span class="visually-hidden">What to record</span>
-              <select id="listen-record-what" aria-label="What to record">
-                <option value="output" title="Record what Listen plays">Record: Listen</option>
-                <option value="input" title="Record your own input (for example the pedal's USB audio) with the drums">Record: input + drums</option>
-              </select>
-            </label>
-            <label><span class="visually-hidden">Input device</span>
-              <select id="listen-input-device" aria-label="Input to record, for example the pedal's USB audio" title="Input to record, for example the pedal's USB audio" hidden>
-                <option value="">Default input</option>
-              </select>
-            </label>
-            <label class="listen-offset" title="How much later your playing reaches the browser than the drums you hear (round trip). Input takes are moved earlier by this much. Leave empty for auto." hidden>Offset
-              <input id="listen-offset" type="number" min="0" max="500" step="1" inputmode="numeric" placeholder="auto" aria-label="Latency offset in milliseconds"> ms
-            </label>
-            <button type="button" id="listen-measure" title="Connect the computer's output to the pedal's INPUT with a cable, then press to measure the round trip" hidden>Measure</button>
-            <span id="listen-offset-note" class="listen-ab-note" hidden></span>
-            <ul id="listen-takes" class="listen-takes" aria-label="Takes" hidden></ul>
-          </div>
-        </div>
-        <p id="listen-status" class="listen-status" role="status" aria-live="polite"></p>
-        <p id="recipe-credit" class="credit" hidden></p>
-        <p id="recipe-notes" class="credit recipe-notes" hidden></p>
-        <p id="practice-hint" class="credit practice-hint" hidden
-           title="Practice hint for this style: set this tempo and rhythm pattern on the pedal. Both are guesses."></p>
-      </div>
-      <ol id="slots" class="slots"></ol>
-      <details id="why-recipe" class="why-recipe" hidden>
-        <summary>Why this recipe works</summary>
-        <p id="why-intro" class="why-intro"></p>
-        <ul id="why-list" class="why-list"></ul>
-        <p id="why-caveat" class="why-caveat"></p>
-      </details>
-      <p id="status" class="status" role="status" aria-live="polite"></p>
-    </section>
-
-    <section id="library" class="library" aria-labelledby="library-title" hidden data-piece="library">
-      <div class="library-head">
-        <h2 id="library-title">Pedal library</h2>
-        <span id="library-count" class="muted"></span>
-        <input id="library-search" type="search" placeholder="Search pedals" aria-label="Search pedals" autocomplete="off">
-      </div>
-      <p class="hint">Drag pedals onto the chain above (or press Add to chain) to build your own tone.
-        Each one goes to its place in the chain; then turn its knobs.</p>
-      <div id="library-filters" class="chips" role="group" aria-label="Show category"></div>
-      <label class="option lib-hide"><input id="library-hide" type="checkbox"> Hide unavailable pedals</label>
-      <div id="library-list" class="library-list"></div>
-      <div id="drop-dock" class="drop-dock" hidden aria-hidden="true"></div>
-      <p id="library-status" class="status" role="status" aria-live="polite"></p>
-    </section>
-  </main>
-
   <dialog id="effect-help" class="effect-help" aria-labelledby="effect-help-title">
     <div class="effect-help-head">
       <h2 id="effect-help-title">Effect</h2>
@@ -447,10 +503,5 @@
     </div>
     <div id="effect-help-body"></div>
   </dialog>
-
-  <footer class="site-foot">
-    <a href="gallery.html">Pedal gallery</a>: every effect's artwork in one long page ·
-    <a href="https://github.com/onnihanski/BassFXGen">Source on GitHub</a>
-  </footer>
 </body>
 </html>

@@ -1,7 +1,7 @@
-// The sections menu and the Pedal side bar (#89, #124).
-// Create, Discover and Saved are sections of the side panel, picked from one
-// menu button in the top bar. The Pedal (MIDI) tools live in a side bar that
-// opens from the same menu (or the Pedal button) and leaves the recipe in view.
+// The section buttons and the Pedal side bar (#89, #124, editor layout #152).
+// Create, Discover and Saved are sections of the side panel, picked from the
+// buttons in the top bar. The Pedal (MIDI) tools live in a side bar that opens
+// from the Pedal button (or Send to pedal) and leaves the recipe in view.
 // The state logic is pure (tested in tests/tabs.test.js); initTabs wires it to
 // the page. The section is remembered in localStorage, never in the address:
 // the hash belongs to share links (#73), whose format must stay stable.
@@ -52,17 +52,14 @@ function save(key, value) {
   }
 }
 
-// Wires the menu (#section-menu-button, #section-menu with
-// [data-tab] items and a [data-open="pedal"] item), the section panels
+// Wires the section buttons (nav.sections [data-tab]), the section panels
 // (#panel-<name>) and the side bar (#pedal-bar, its close button
 // #pedal-bar-close and any [data-open="pedal"] button on the page).
-// onChange(tab) runs after every section switch.
+// Left and Right arrows move between the section buttons (same wrap-round
+// rules as menuIndexForKey). onChange(tab) runs after every section switch.
 // Returns { show(tab, { remember }), current(), openPedal(), closePedal(), pedalOpen() }.
 export function initTabs({ onChange = () => {} } = {}) {
-  const menuButton = document.getElementById('section-menu-button');
-  const menuLabel = document.getElementById('section-menu-label');
-  const menu = document.getElementById('section-menu');
-  const items = [...menu.querySelectorAll('[role^="menuitem"]')];
+  const items = [...document.querySelectorAll('nav.sections [data-tab]')];
   const panels = new Map(TABS.map((t) => [t, document.getElementById(`panel-${t}`)]));
   const bar = document.getElementById('pedal-bar');
   const barClose = document.getElementById('pedal-bar-close');
@@ -70,64 +67,26 @@ export function initTabs({ onChange = () => {} } = {}) {
   let current = null;
   let returnFocus = null;
 
-  // --- The menu ---
+  // --- Sections ---
 
-  function openMenu({ focusIndex = null } = {}) {
-    menu.hidden = false;
-    menuButton.setAttribute('aria-expanded', 'true');
-    const index = focusIndex ?? Math.max(0, items.findIndex((item) => item.dataset.tab === current));
-    items[index]?.focus();
-  }
-
-  function closeMenu({ focusButton = false } = {}) {
-    if (menu.hidden) return;
-    menu.hidden = true;
-    menuButton.setAttribute('aria-expanded', 'false');
-    if (focusButton) menuButton.focus();
-  }
-
-  menuButton.addEventListener('click', () => (menu.hidden ? openMenu() : closeMenu()));
-  menuButton.addEventListener('keydown', (event) => {
-    if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return;
-    event.preventDefault();
-    openMenu({ focusIndex: event.key === 'ArrowUp' ? items.length - 1 : null });
-  });
-  menu.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape') {
-      event.preventDefault();
-      closeMenu({ focusButton: true });
-      return;
-    }
-    if (event.key === 'Tab') {
-      closeMenu();
-      return;
-    }
-    const next = menuIndexForKey(items.indexOf(document.activeElement), items.length, event.key);
-    if (next === null) return;
-    event.preventDefault();
-    items[next].focus();
-  });
   for (const item of items) {
-    item.addEventListener('click', () => {
-      closeMenu({ focusButton: !item.dataset.open });
-      if (item.dataset.tab) show(item.dataset.tab);
-      else if (item.dataset.open === 'pedal') openPedal();
+    item.addEventListener('click', () => show(item.dataset.tab));
+    item.addEventListener('keydown', (event) => {
+      const key = { ArrowRight: 'ArrowDown', ArrowLeft: 'ArrowUp' }[event.key] ?? event.key;
+      const next = menuIndexForKey(items.indexOf(item), items.length, key);
+      if (next === null) return;
+      event.preventDefault();
+      items[next].focus();
     });
   }
-  // A click anywhere else closes the menu.
-  document.addEventListener('click', (event) => {
-    if (!menu.hidden && !menu.contains(event.target) && !menuButton.contains(event.target)) closeMenu();
-  });
-
-  // --- Sections ---
 
   function show(tab, { remember = true } = {}) {
     tab = normaliseTab(tab);
     for (const t of TABS) panels.get(t).hidden = t !== tab;
     for (const item of items) {
-      if (item.dataset.tab) item.setAttribute('aria-checked', String(item.dataset.tab === tab));
+      if (item.dataset.tab === tab) item.setAttribute('aria-current', 'page');
+      else item.removeAttribute('aria-current');
     }
-    menuLabel.textContent = TAB_LABELS[tab];
     document.body.dataset.tab = tab;
     if (remember) save(TAB_KEY, tab);
     const changed = tab !== current;
@@ -154,11 +113,10 @@ export function initTabs({ onChange = () => {} } = {}) {
     if (bar.hidden) return;
     const focusWasInside = bar.contains(document.activeElement);
     setPedal(false);
-    if (focusWasInside) (returnFocus?.isConnected && !menu.contains(returnFocus) ? returnFocus : menuButton).focus();
+    if (focusWasInside) (returnFocus?.isConnected ? returnFocus : pedalButtons[0])?.focus();
   }
 
   for (const button of pedalButtons) {
-    if (menu.contains(button)) continue; // the menu item is wired above
     button.addEventListener('click', () => (bar.hidden ? openPedal() : closePedal()));
   }
   barClose.addEventListener('click', closePedal);

@@ -33,6 +33,8 @@ import { initMatch } from './match-ui.js';
 import { saveRecipeImage, saveCueSheetImage } from './image-export.js';
 import { cueSheetText } from './cue-sheet.js';
 import { initTabs } from './tabs.js';
+import { initInspector } from './inspector.js';
+import { fitChain, nextSelection, clampSelection } from './editor-layout.js';
 import { initSetlists } from './setlist-ui.js';
 import { songsFor, withSongs, suggestSongs, entryLabel, entryQuery, MATCH_LABELS, MATCH_HINTS } from './song-tones.js';
 import { initPreview } from './preview-ui.js';
@@ -58,12 +60,19 @@ const LAST_LINK_KEY = 'bassfxgen.lastLink';
 // copied, also where the browser has a share dialog (desktop Firefox has none).
 const shareSheet = typeof navigator.share === 'function' && window.matchMedia('(pointer: coarse)').matches;
 // Phone-sized screens: smaller library cards and folded categories (#58).
-// Matches the narrow-screen rule in style.css (phones: small library cards,
-// tabs as a bottom bar, the Create controls fold up, the recipe hides on other tabs).
-const narrowScreen = window.matchMedia('(max-width: 640px)');
+// Matches the phone rule in style.css (editor layout #152: the pedals scroll
+// sideways, the Create controls fold up, a bottom bar holds Listen and Create).
+const narrowScreen = window.matchMedia('(max-width: 959px)');
 
 const els = {
   title: document.getElementById('app-title'),
+  recipeTitle: document.getElementById('recipe-title'),
+  chain: document.getElementById('chain'),
+  editDone: document.getElementById('edit-done'),
+  rollPhone: document.getElementById('roll-phone'),
+  moreMenu: document.getElementById('more-menu'),
+  listenMore: document.getElementById('listen-more'),
+  listenNow: document.getElementById('listen-now'),
   pedalName: document.getElementById('pedal-name'),
   pedalSelect: document.getElementById('pedal'),
   styleModeInput: document.querySelector('input[name="mode"][value="style"]'),
@@ -191,6 +200,8 @@ let tabs = null;             // sections menu and Pedal side bar (js/tabs.js)
 let previewUi = null;        // "Listen" bar on the recipe card, see preview-ui.js
 let learnUi = null;          // '?' help for effects and knobs, see learn-ui.js
 let learnData = null;        // data/learn.json, also used by "Why this recipe works"
+let selectedSlot = 0;        // the pedal the inspector shows (editor layout, #152)
+let inspector = null;        // the inspector under the chain, see inspector.js
 
 // 'style' = mode A (style template), 'describe' = from a text description,
 // 'random' = mode B (random), 'build' = by hand from the pedal library,
@@ -213,15 +224,103 @@ function renderSlot(slot, index) {
     lockable: currentMode() === 'random',
     onLock: () => toggleLock(index),
     onToggle: () => toggleOn(index),
-    onChange: (paramName, value) => editValue(index, paramName, value),
-    onHelp: learnUi ? () => {
-      const current = currentRecipe.slots[index];
-      learnUi.open(effectsById.get(current.effectId), current.values);
-    } : null,
+    onChange: (paramName, value) => {
+      editValue(index, paramName, value);
+      if (index !== selectedSlot) select(index);
+      inspector?.focusKnob(paramName);
+    },
+    onHelp: learnUi ? () => openHelp(index) : null,
   });
   if (editingChain) li.append(renderEditBar(index));
+  // "Edit" under each pedal picks the one the inspector shows; arrows move along the chain.
+  const pick = el('button', 'pick');
+  pick.type = 'button';
+  pick.setAttribute('aria-label', `Edit ${slot.name}, slot ${index + 1}`);
+  pick.addEventListener('click', () => select(index));
+  pick.addEventListener('keydown', (event) => {
+    const next = nextSelection(index, currentRecipe.slots.length, event.key);
+    if (next === null) return;
+    event.preventDefault();
+    select(next);
+    els.slots.children[next]?.querySelector('.pick')?.focus();
+  });
+  li.append(pick);
+  li.addEventListener('pointerdown', (event) => {
+    if (index !== selectedSlot && !event.target.closest('.edit-bar')) select(index);
+  });
   makeSlotDraggable(li, index);
   return li;
+}
+
+function openHelp(index) {
+  const current = currentRecipe.slots[index];
+  learnUi?.open(effectsById.get(current.effectId), current.values);
+}
+
+// --- Selection and the inspector (editor layout, #152) ---
+
+// Show pedal `index` in the inspector and mark it on the board.
+function select(index) {
+  if (!currentRecipe?.slots.length) return;
+  selectedSlot = clampSelection(index, currentRecipe.slots.length);
+  markSelected();
+  inspector?.render(currentRecipe, selectedSlot);
+  layoutChain();
+}
+
+function markSelected() {
+  [...els.slots.children].forEach((li, i) => {
+    const pick = li.querySelector(':scope > .pick');
+    if (!pick) return;
+    const on = i === selectedSlot;
+    li.classList.toggle('selected', on);
+    pick.setAttribute('aria-pressed', String(on));
+    pick.textContent = on ? 'Editing' : 'Edit';
+  });
+}
+
+// A setting changed in the inspector: turn the pedal's own knob to match.
+function inspectorChange(index, paramName, value) {
+  els.slots.children[index]?.querySelector(`[data-param="${CSS.escape(paramName)}"]`)?.setValue?.(value);
+  editValue(index, paramName, value);
+}
+
+// Fit the chain to the room it has: every pedal on screen, and when that makes
+// them small the selected one stays readable (editor-layout.js fitChain).
+// Phones scroll the pedals sideways instead, at one fixed size.
+const PHONE_ZOOM = 0.74;
+function layoutChain() {
+  const row = els.slots;
+  const items = [...row.children];
+  if (!items.length) return;
+  for (const li of items) li.style.zoom = '1';
+  let zooms;
+  if (narrowScreen.matches) {
+    zooms = items.map(() => PHONE_ZOOM);
+  } else {
+    const box = getComputedStyle(els.chain);
+    const style = getComputedStyle(row);
+    const gap = parseFloat(style.columnGap) || 0;
+    const width = els.chain.clientWidth - parseFloat(box.paddingLeft) - parseFloat(box.paddingRight)
+      - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+    const height = els.chain.clientHeight - parseFloat(style.paddingTop) - parseFloat(style.paddingBottom) - 4;
+    const sizes = items.map((li) => ({ w: li.offsetWidth + gap, h: li.offsetHeight }));
+    zooms = fitChain(sizes, width, height, items[selectedSlot]?.classList.contains('empty') ? -1 : selectedSlot);
+  }
+  items.forEach((li, i) => {
+    li.style.zoom = String(zooms[i]);
+    // The Edit button keeps its own size whatever the pedal's.
+    const pick = li.querySelector(':scope > .pick');
+    if (pick) pick.style.zoom = String(1 / zooms[i]);
+  });
+  if (!narrowScreen.matches) {
+    const free = els.chain.clientHeight - row.offsetHeight - 40;
+    row.style.marginTop = `${Math.max(0, Math.min(free / 2, 56))}px`;
+  } else {
+    row.style.marginTop = '';
+  }
+  const padBottom = parseFloat(getComputedStyle(row).paddingBottom) || 0;
+  els.chain.style.setProperty('--mid', `${row.offsetTop + (row.offsetHeight - padBottom) / 2}px`);
 }
 
 // --- Dragging pedals between slots on the board ---
@@ -377,18 +476,23 @@ function toggleEditChain() {
   editingChain = !editingChain;
   els.editChain.setAttribute('aria-pressed', String(editingChain));
   els.editChain.textContent = editingChain ? 'Done' : 'Edit chain';
+  els.editDone.hidden = !editingChain;
+  els.moreMenu.open = false;
   els.slots.classList.toggle('editing', editingChain);
   if (currentRecipe) render(currentRecipe);
 }
 
 // The footswitch: turn the effect on or off.
-function toggleOn(index) {
+// focus: where keyboard focus goes after re-rendering (the pedal's footswitch,
+// or the inspector's On button when it was pressed there).
+function toggleOn(index, focus = () => els.slots.children[index].querySelector('.footswitch')) {
   const slot = currentRecipe.slots[index];
   slot.off = !slot.off;
   if (!slot.off) delete slot.off;
+  selectedSlot = index;
   markEdited();
   render(currentRecipe);
-  els.slots.children[index].querySelector('.footswitch').focus();
+  focus()?.focus();
 }
 
 // A knob turned on the recipe card (issue #38). An edited recipe has no seed
@@ -403,6 +507,7 @@ function editValue(index, paramName, value) {
       els.slots.children[index]?.querySelector(`[data-param="${CSS.escape(name)}"]`)?.setValue?.(v);
     }
   }
+  inspector?.update(index, slot.values);
   markEdited();
 }
 
@@ -433,43 +538,37 @@ function recipeOrigin(recipe) {
   return recipe.seed === null ? 'read from the pedal' : `seed ${recipe.seed}`;
 }
 
+// The name over the chain: the patch name if it has one, else where it came from.
+function recipeTitle(recipe) {
+  if (recipe.patchName?.trim()) return recipe.patchName.trim();
+  if (recipe.style?.label) return recipe.style.label;
+  if (recipe.preset) return 'Sounds like preset';
+  if (recipe.daily) return 'Patch of the day';
+  if (recipe.matched) return 'Matched from audio';
+  if (recipe.built) return 'Built by hand';
+  if (recipe.seed === null && !recipe.edited) return 'From the pedal';
+  return currentMode() === 'random' ? 'Random recipe' : 'Recipe';
+}
+
 function renderRecipeMeta(recipe) {
   const lockedCount = recipe.slots.filter((s) => s.locked).length;
-  const parts = [recipe.style?.label, recipeOrigin(recipe), lockedCount ? `${lockedCount} locked` : '', recipe.biased ? 'leaned to ratings' : ''];
+  const title = recipeTitle(recipe);
+  els.recipeTitle.textContent = title;
+  const parts = [recipe.style?.label === title ? '' : recipe.style?.label, recipeOrigin(recipe),
+    lockedCount ? `${lockedCount} locked` : '', recipe.biased ? 'leaned to ratings' : ''];
   els.recipeSeed.textContent = parts.filter(Boolean).join(', ');
   renderWhy(recipe);
   renderPractice(recipe);
 }
 
-// --- "Why this recipe works" (js/explain.js), folded under the pedals ---
-
-const WHY_OPEN_KEY = 'bassfxgen.whyOpen';
-
-function initWhy() {
-  try {
-    els.why.open = localStorage.getItem(WHY_OPEN_KEY) === '1';
-  } catch {
-    // closed by default
-  }
-  els.why.addEventListener('toggle', () => {
-    try {
-      localStorage.setItem(WHY_OPEN_KEY, els.why.open ? '1' : '0');
-    } catch {
-      // not remembered
-    }
-  });
-}
+// --- "Why this recipe works" (js/explain.js), a tab of the inspector ---
 
 function renderWhy(recipe) {
-  if (!recipe?.slots.length) {
-    els.why.hidden = true;
-    return;
-  }
+  if (!recipe?.slots.length) return;
   const why = explainRecipe(recipe, { effectsById, pedal, styles, learn: learnData });
   els.whyIntro.textContent = why.intro;
   els.whyList.replaceChildren(...why.reasons.map((r) => el('li', r.source === 'general' ? 'why-general' : '', r.text)));
   els.whyCaveat.textContent = why.caveat;
-  els.why.hidden = false;
 }
 
 // "On the pedal: tempo 104 BPM · rhythm FUNK1" for style recipes (practice hint).
@@ -487,12 +586,13 @@ function lockedSlots() {
   return currentRecipe ? currentRecipe.slots.filter((s) => s.locked) : [];
 }
 
-function toggleLock(index) {
+function toggleLock(index, focus = () => els.slots.children[index].querySelector('.lock-toggle')) {
   const slot = currentRecipe.slots[index];
   slot.locked = !slot.locked;
+  selectedSlot = index;
   render(currentRecipe);
   // Keep keyboard focus on the same lock button after re-rendering.
-  els.slots.children[index].querySelector('.lock-toggle').focus();
+  focus()?.focus();
 }
 
 // lastFree: on phones the free slots are drawn as one short row ("Slots 4–5 free")
@@ -506,7 +606,22 @@ function renderEmptySlot(index, lastFree = null) {
     li.append(el('span', 'empty-text', `${which} free`));
   }
   // While editing, the first empty slot offers new effects (they go to their place in the order).
-  if (editingChain && index === currentRecipe.slots.length) li.append(effectSelect(null, 'Add an effect'));
+  // Otherwise an Add button turns editing on (in Build mode the library below adds them).
+  if (editingChain && index === currentRecipe.slots.length) {
+    li.append(effectSelect(null, 'Add an effect'));
+  } else if (index === currentRecipe.slots.length && currentRecipe.slots.length) {
+    const add = el('button', 'add-effect', 'Add effect');
+    add.type = 'button';
+    add.addEventListener('click', () => {
+      if (currentMode() === 'build') {
+        els.librarySearch.focus();
+        return;
+      }
+      toggleEditChain();
+      els.slots.lastElementChild?.querySelector('.edit-effect')?.focus();
+    });
+    li.append(add);
+  }
   addSlotDropTarget(li, index);
   return li;
 }
@@ -524,15 +639,18 @@ function render(recipe) {
   for (let i = 0; i < slotCount; i++) {
     if (recipe.slots[i]) {
       items.push(renderSlot(recipe.slots[i], i));
-    } else if (narrowScreen.matches) {
+    } else {
+      // The free slots are one short item ("Slots 4–5 free") with an Add button.
       items.push(renderEmptySlot(i, slotCount - 1));
       break;
-    } else {
-      items.push(renderEmptySlot(i));
     }
   }
   els.slots.replaceChildren(...items);
   markRowEnds(els.slots);
+  selectedSlot = clampSelection(selectedSlot, recipe.slots.length);
+  markSelected();
+  inspector?.render(recipe, recipe.slots.length ? selectedSlot : -1);
+  layoutChain();
 
   renderRecipeMeta(recipe);
   updateRollLabel();
@@ -844,6 +962,11 @@ function updateRollLabel() {
   } else {
     els.roll.textContent = lockedSlots().length ? 'Reroll the others' : 'Roll a new recipe';
   }
+  // The phone bottom bar's Create button does the same thing (#152).
+  els.rollPhone.textContent = currentMode() === 'build' ? 'Start over' : 'Create';
+  els.rollPhone.title = els.roll.textContent;
+  els.rollPhone.disabled = els.roll.disabled;
+  els.rollPhone.hidden = currentMode() === 'audio';
 }
 
 function styleChoice() {
@@ -1051,16 +1174,18 @@ function createSummaryText() {
   }
 }
 
-// Phones only: fold the Create controls into one line so the recipe is on the
-// first screen. Audio mode never folds: its file picker is the whole point.
+// Phones only: fold the Create controls away so the recipe is on the first
+// screen; "Change" in the patch bar opens them again. Audio mode never folds:
+// its file picker is the whole point.
 function foldCreate(fold) {
   const folded = fold && narrowScreen.matches && currentMode() !== 'audio';
   els.createPanel.classList.toggle('folded', folded);
-  els.createSummary.hidden = !folded;
+  els.createSummary.hidden = !narrowScreen.matches || currentMode() === 'audio';
   els.createSummary.setAttribute('aria-expanded', String(!folded));
-  if (folded) {
-    els.createSummary.replaceChildren(el('span', 'summary-text', createSummaryText()), el('span', 'summary-change', 'Change'));
-  }
+  els.createSummary.textContent = folded ? 'Change' : 'Done';
+  els.createSummary.setAttribute('aria-label', folded
+    ? `Change how recipes are made (now: ${createSummaryText()})`
+    : 'Done: fold the recipe settings away');
 }
 
 function closeShareMenu() {
@@ -1467,6 +1592,7 @@ function onModeChange({ initial = false } = {}) {
   els.library.hidden = mode !== 'build';
   els.matchSection.hidden = mode !== 'audio';
   els.createControls.hidden = mode === 'audio';
+  updateRollLabel();
   if (mode === 'build') {
     // Edit chain is on while building, for moving and removing pedals.
     if (!editingChain) toggleEditChain();
@@ -2073,6 +2199,49 @@ async function onPedalChange(event) {
 // Rows of pedals change when the window is resized, and with them the cables.
 new ResizeObserver(() => markRowEnds(els.slots)).observe(els.slots);
 
+// --- Editor layout (#152): inspector, chain fitting, Listen bar on phones ---
+
+function initEditor() {
+  inspector = initInspector({
+    effectOf: (slot) => effectsById.get(slot.effectId),
+    learn: () => learnData,
+    onChange: inspectorChange,
+    onToggle: (i) => toggleOn(i, () => document.getElementById('insp-onoff')),
+    onLock: (i) => toggleLock(i, () => document.getElementById('insp-lock')),
+    onSelect: (i) => select(i),
+    onHelp: (i) => openHelp(i),
+    phone: () => narrowScreen.matches,
+    lockable: () => currentMode() === 'random',
+  });
+  // Re-fit when the room for the chain changes (window size, side bar, fonts).
+  let frame = 0;
+  const refit = () => {
+    cancelAnimationFrame(frame);
+    frame = requestAnimationFrame(() => currentRecipe && layoutChain());
+  };
+  if (typeof ResizeObserver === 'function') new ResizeObserver(refit).observe(els.chain);
+  else window.addEventListener('resize', refit);
+  // The inspector's columns depend on its width too.
+  let lastWidth = 0;
+  window.addEventListener('resize', () => {
+    const width = document.getElementById('inspector').clientWidth;
+    if (currentRecipe?.slots.length && Math.abs(width - lastWidth) > 40) {
+      lastWidth = width;
+      inspector.render(currentRecipe, selectedSlot);
+    }
+  });
+  placeListenGroups();
+}
+
+// Phones: the Listen bar holds Play, More and Create; the tempo, source and
+// drum controls move into More's pop-up. Wider screens show them in the bar.
+function placeListenGroups() {
+  const groups = [...document.querySelectorAll('.transport .t-group')];
+  const pop = els.listenMore.querySelector('.listen-pop');
+  if (narrowScreen.matches) pop.prepend(...groups);
+  else els.listenMore.before(...groups);
+}
+
 async function init() {
   els.addonAll.addEventListener('change', selectAllAddons);
   // Pedal looks are only decoration: without them every effect gets a plain fallback look.
@@ -2116,7 +2285,6 @@ async function init() {
   } catch {
     learnUi = null;
   }
-  initWhy();
   // A share link in the address picks the pedal; otherwise the remembered one.
   // Falls back to the B2 Four if that pedal's data can't be loaded.
   const first = PEDALS[linkPedalId(location.hash)] ?? loadSelectedPedal();
@@ -2126,6 +2294,7 @@ async function init() {
     return;
   }
   els.pedalSelect.addEventListener('change', onPedalChange);
+  initEditor();
   pedalUi = initPedal(() => currentRecipe, () => effectsById, () => pedal, showPedalRecipe);
   previewUi = initPreview({
     getRecipe: () => currentRecipe, getEffectsById: () => effectsById, getPedal: () => pedal,
@@ -2157,25 +2326,37 @@ async function init() {
     foldCreate(true);
   });
   els.createSummary.addEventListener('click', () => {
+    if (!els.createPanel.classList.contains('folded')) {
+      foldCreate(true);
+      return;
+    }
+    tabs?.show('create');
     foldCreate(false);
-    els.createPanel.querySelector('.segmented input:checked')?.focus();
+    els.createPanel.querySelector('.segmented input:checked')?.focus({ preventScroll: true });
+    els.createPanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
-  // The Share menu closes on Escape and on a click anywhere else.
-  els.shareMenu.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape' && els.shareMenu.open) {
-      closeShareMenu();
-      els.shareMenu.querySelector('summary').focus();
-    }
+  // The phone bar's Create: back to the recipe, then the same as Create recipe.
+  els.rollPhone.addEventListener('click', () => {
+    if (els.createControls.hidden) return;
+    tabs?.show('create');
+    els.roll.click();
   });
+  // The drop-down menus (Vary, Share, More, Listen's More) close on Escape,
+  // on a click anywhere else, and when another one opens.
+  const menus = [els.shareMenu, els.nearMenu, els.moreMenu, els.listenMore];
+  for (const menu of menus) {
+    menu.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && menu.open) {
+        menu.open = false;
+        menu.querySelector('summary').focus();
+      }
+    });
+    menu.addEventListener('toggle', () => {
+      if (menu.open) for (const other of menus) if (other !== menu) other.open = false;
+    });
+  }
   document.addEventListener('click', (event) => {
-    if (els.shareMenu.open && !els.shareMenu.contains(event.target)) closeShareMenu();
-    if (els.nearMenu.open && !els.nearMenu.contains(event.target)) els.nearMenu.open = false;
-  });
-  els.nearMenu.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape' && els.nearMenu.open) {
-      els.nearMenu.open = false;
-      els.nearMenu.querySelector('summary').focus();
-    }
+    for (const menu of menus) if (menu.open && !menu.contains(event.target)) menu.open = false;
   });
   els.moreLike.addEventListener('click', moreLikeThis);
   els.lessLike.addEventListener('click', lessLikeThis);
@@ -2234,8 +2415,13 @@ async function init() {
   });
   if (shareSheet) els.copyLink.textContent = 'Share link';
   els.editChain.addEventListener('click', toggleEditChain);
-  // Free slots are drawn differently on phones (renderEmptySlot).
+  els.editDone.addEventListener('click', () => {
+    toggleEditChain();
+    els.slots.querySelector('.pedal.selected > .pick')?.focus();
+  });
+  // Phones draw the chain and the Listen bar differently (layoutChain, placeListenGroups).
   narrowScreen.addEventListener('change', () => {
+    placeListenGroups();
     if (currentRecipe) render(currentRecipe);
     foldCreate(narrowScreen.matches);
   });

@@ -878,167 +878,6 @@ button.small.danger { border-color: var(--danger); color: var(--danger); font-we
 .pedal .knob.live.turning .knob-value { text-decoration: underline; text-underline-offset: 3px; }
 
 
-/* --- Page layout (#66): a top bar and three columns, styled as the Glass
-   control room at the end of this file. One column on narrow screens. --- */
-[hidden] { display: none !important; }
-.visually-hidden {
-  position: absolute; width: 1px; height: 1px; overflow: hidden;
-  clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap;
-}
-body.app {
-  max-width: none;
-  padding: 0;
-  min-height: 100vh;
-  display: grid;
-  grid-template-columns: 340px minmax(0, 1fr);
-  grid-template-rows: auto 1fr auto;
-  grid-template-areas: "top top" "side centre" "foot foot";
-}
-.site-foot { grid-area: foot; padding: 16px 28px 28px; color: var(--muted); font-size: 0.8rem; }
-.topbar {
-  grid-area: top;
-  display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px;
-  padding: 10px 16px;
-}
-.col { min-width: 0; display: flex; flex-direction: column; }
-.side { grid-area: side; }
-.col-centre { grid-area: centre; }
-
-/* Sections menu (#89, #124, js/tabs.js): Create, Discover, Saved and the Pedal side bar. */
-.section-menu { position: relative; }
-.app .section-menu-button {
-  display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px 0 10px;
-  font-weight: 600;
-}
-.section-menu-pop {
-  position: absolute; z-index: 50; top: calc(100% + 8px); left: 0;
-  display: flex; flex-direction: column; gap: 2px; width: max-content; max-width: calc(100vw - 32px); min-width: 260px;
-  padding: 6px; border-radius: 16px;
-  background: #161c3c; box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.18);
-}
-.section-menu-pop[hidden] { display: none; }
-.app .section-menu-pop button {
-  display: flex; flex-direction: column; align-items: flex-start; gap: 2px; min-height: 48px; padding: 8px 12px 8px 32px;
-  position: relative; border-radius: 10px; background: transparent; text-align: left; font-weight: 600;
-}
-.app .section-menu-pop button:is(:hover, :focus-visible) { background: rgba(255, 255, 255, 0.14); }
-.app .section-menu-pop button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
-.section-menu-pop button[aria-checked="true"]::before { content: "✓"; position: absolute; left: 12px; top: 8px; color: var(--accent); }
-.menu-note { color: var(--muted); font-size: 0.78rem; font-weight: 400; }
-.menu-sep { height: 1px; margin: 4px 8px; background: var(--edge); }
-.app .pedal-bar-button { min-height: 38px; padding: 0 14px; border-radius: 999px; font-weight: 600; font-size: 0.9rem; }
-.app .pedal-bar-button[aria-expanded="true"] { background: rgba(255, 255, 255, 0.24); }
-
-/* Pedal (MIDI) side bar (#124). Fixed, so no glass (backdrop filter) on its parents. */
-.pedal-bar {
-  position: fixed; z-index: 60; top: 12px; right: 12px; bottom: 12px; width: min(400px, calc(100vw - 24px));
-  overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin;
-  padding: 18px; border-radius: 22px;
-  background: #10162f; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.2);
-}
-.pedal-bar[hidden] { display: none; }
-.app .pedal-bar.col > [data-piece]:not(.recipe):not(.library) { padding: 0; background: none; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
-.pedal-bar #pedal-title { display: flex; align-items: center; gap: 8px; min-height: 40px; margin: 0 0 6px; padding-right: 48px; }
-.app .pedal-bar-close { position: absolute; z-index: 1; top: 18px; right: 18px; width: 40px; min-height: 40px; padding: 0; border-radius: 50%; }
-/* Wide screens: the side bar sits beside the recipe instead of over it. Below
-   1280 px the recipe column would shrink to under 300 px, so it covers instead. */
-@media (min-width: 1280px) {
-  body.app.pedal-open { padding-right: 436px; }
-}
-.panel { gap: 18px; }
-.create-summary { display: none; }
-.community-card { display: flex; flex-direction: column; gap: 10px; font-size: 0.9rem; }
-.community-card h2, .community-card .note { margin: 0; }
-.community-card .note { color: var(--muted); line-height: 1.45; }
-.button-link {
-  display: inline-flex; align-items: center; justify-content: center; min-height: 40px; padding: 6px 14px;
-  border-radius: 12px; background: rgba(255, 255, 255, 0.12); text-decoration: none; font-weight: 600;
-}
-.button-link:hover { background: rgba(255, 255, 255, 0.22); }
-
-/* Options: folded settings in the Create tab. */
-.settings > summary { cursor: pointer; list-style-position: inside; }
-.settings[open] > summary { margin-bottom: 12px; }
-
-/* Share menu on the recipe card. */
-.share-menu { position: relative; }
-.share-menu > summary {
-  display: flex; align-items: center; min-height: 40px; padding: 6px 14px; border-radius: 10px;
-  background: rgba(255, 255, 255, 0.12); cursor: pointer; list-style: none; font-weight: 600;
-}
-.share-menu > summary::-webkit-details-marker { display: none; }
-.share-menu > summary::after { content: "▾"; margin-left: 6px; font-size: 0.8em; }
-.share-menu[open] > summary { background: rgba(255, 255, 255, 0.22); }
-.share-pop {
-  position: absolute; z-index: 30; right: 0; top: calc(100% + 8px);
-  width: min(320px, calc(100vw - 32px)); padding: 14px;
-  display: flex; flex-direction: column; gap: 10px;
-  background: #1b2347; border-radius: 16px; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
-}
-.share-pop label { display: flex; flex-direction: column; gap: 4px; font-size: 0.82rem; color: var(--muted); }
-.share-pop input, .share-pop textarea { width: 100%; max-width: none; font: inherit; }
-.app .share-pop button { width: 100%; }
-.recipe-notes { white-space: pre-wrap; }
-.near-distance { display: flex; gap: 6px; }
-.near-distance label { flex: 1; flex-direction: row; align-items: center; justify-content: center; gap: 6px;
-  min-height: 40px; border-radius: 10px; background: rgba(255, 255, 255, 0.08); color: inherit; font-size: 0.9rem; cursor: pointer; }
-.near-distance label:has(input:checked) { background: rgba(255, 255, 255, 0.22); font-weight: 600; }
-.share-pop .note { margin: 0; color: var(--muted); font-size: 0.82rem; line-height: 1.4; }
-
-.brand { display: flex; flex-direction: column; min-width: 0; margin-right: auto; }
-.app h1 { font-size: 1.05rem; margin: 0; letter-spacing: 0; }
-.app .lead { margin: 0; font-size: 0.78rem; line-height: 1.35; color: var(--muted); }
-.side-heading, .app .mode-switch legend, .app .pedal-select, .gen label, .describe-controls > label {
-  font-size: 0.72rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted);
-}
-.app .pedal-select { display: flex; flex-direction: column; gap: 6px; margin: 0; }
-.topbar .pedal-select { flex-direction: row; align-items: center; gap: 8px; }
-.app .pedal-select select { text-transform: none; letter-spacing: normal; font-size: 0.95rem; font-weight: 400; }
-.app select, .app input[type="text"], .app input[type="number"], .app input[type="search"] { border-color: var(--line); }
-
-.app .mode-switch { display: flex; flex-direction: column; gap: 8px; margin: 0; }
-.app .mode-switch legend { float: none; padding: 0 0 8px; margin: 0; }
-.segmented {
-  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
-  padding: 3px; gap: 3px;
-  background: var(--field); border: 1px solid var(--line); border-radius: 10px;
-}
-.app .segmented label {
-  position: relative; justify-content: center; min-height: 36px; padding: 0 10px;
-  border: 0; border-radius: 8px; color: var(--muted);
-}
-.app .segmented label:has(input:checked) { background: #2b2d33; color: #fff; font-weight: 600; }
-.app .segmented label:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 1px; }
-.app .segmented input { position: absolute; opacity: 0; pointer-events: none; }
-.mode-switch legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-
-.gen { display: flex; flex-direction: column; gap: 14px; }
-.gen:not(:has(> :not([hidden]))) { display: none; }
-.app .style-controls { flex-direction: column; flex-wrap: nowrap; gap: 12px; margin: 0; }
-.app .style-controls select { min-width: 0; width: 100%; text-transform: none; letter-spacing: normal; font-weight: 400; }
-
-.app .controls { flex-direction: column; flex-wrap: nowrap; align-items: stretch; gap: 10px; margin: 0; padding: 0; background: none; border: 0; }
-.topbar .controls { flex-direction: row; align-items: center; }
-.app .seed-form { gap: 8px; }
-.app .seed-form input { flex: 1; width: auto; min-width: 0; }
-.topbar .seed-form input { width: 9.5em; flex: none; }
-
-.settings { display: flex; flex-direction: column; gap: 12px; font-size: 0.9rem; }
-.settings .option { align-items: flex-start; }
-.settings .option input { margin-top: 0.25em; flex: none; }
-.settings .ratings-bar { gap: 6px 10px; }
-.settings .addon-list { flex-direction: column; }
-
-/* Live: a pill in the top bar. The checkbox is still the real control. */
-.live-toggle {
-  position: relative; gap: 8px; min-height: 38px; padding: 0 14px;
-  border: 1px solid var(--line); border-radius: 999px; font-weight: 600; font-size: 0.9rem;
-}
-.live-toggle input { position: absolute; opacity: 0; pointer-events: none; }
-.live-toggle:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
-.live-dot { width: 10px; height: 10px; border-radius: 50%; background: #55585e; }
-
-
 /* Match from audio (sidebar) */
 .match { display: flex; flex-direction: column; gap: 12px; padding-top: 20px; border-top: 1px solid var(--edge); font-size: 0.9rem; }
 .match .side-heading { display: flex; align-items: center; gap: 8px; margin: 0; }
@@ -1096,19 +935,11 @@ body.app {
 .sounds-like .status { margin: 0; min-height: 0; }
 .sounds-like .fine-print { margin: 0; color: var(--muted); font-size: 0.74rem; line-height: 1.4; }
 
-.app .recipe-head { margin-bottom: 14px; }
-.app .recipe-head h2 { font-size: 1.25rem; }
-.app .rate button, .app #copy, .app #copy-link, .app #save-image { min-height: 40px; padding: 6px 14px; border-radius: 10px; background: transparent; }
-.app .rate button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
 .app .favourites, .app .midi-section, .app .library { margin: 0; }
 .app .fav { background: var(--field); border-color: var(--edge); }
 .app .save-form input { max-width: none; min-width: 0; }
 .col .save-form input { flex-basis: 100%; }
 
-@media (max-width: 759px) {
-  body.app { grid-template-columns: minmax(0, 1fr); grid-template-areas: "top" "side" "centre" "foot"; }
-}
-}
 
 /* Like / dislike: a heart and a broken heart. A pressed one is filled. */
 .app .rate .icon-button { width: 44px; padding: 0; display: grid; place-items: center; }
@@ -1291,216 +1122,6 @@ body.app {
 .describe-result .describe-song { margin: 6px 0 0; line-height: 1.45; }
 .describe-result .describe-song .song-match { font-weight: 600; }
 
-/* ======================================================================
-   Glass control room (#66): frosted panels over slowly moving colour,
-   and a board that floats tilted until you reach for it.
-   ====================================================================== */
-body.app {
-  --bg: #0a1024;
-  --surface: rgba(255, 255, 255, 0.08);
-  --field: rgba(4, 8, 24, 0.42);
-  --text: #f4f7ff;
-  --muted: #c4cbe0;
-  --line: rgba(255, 255, 255, 0.2);
-  --edge: rgba(255, 255, 255, 0.12);
-  --accent: #f58ac4;
-  --accent-text: #2a0717;
-  --glass: rgba(255, 255, 255, 0.085);
-  --glass-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 18px 40px rgba(0, 0, 0, 0.28);
-  background: var(--bg);
-  grid-template-columns: 340px minmax(0, 1fr);
-  gap: 22px;
-  padding: 20px 28px 48px;
-  align-items: start;
-  isolation: isolate;
-}
-/* The moving colour behind everything. */
-body.app::before, body.app::after {
-  content: ""; position: fixed; z-index: -1; pointer-events: none; border-radius: 50%;
-}
-body.app::before {
-  left: 4vw; top: 6vh; width: 46vw; height: 46vw;
-  background: radial-gradient(circle, rgba(99, 102, 241, 0.85), transparent 64%);
-  animation: glass-a 16s ease-in-out infinite;
-}
-body.app::after {
-  right: 0; top: 24vh; width: 52vw; height: 52vw;
-  background: radial-gradient(circle, rgba(219, 39, 119, 0.55), transparent 62%), radial-gradient(circle at 20% 90%, rgba(14, 165, 233, 0.45), transparent 50%);
-  animation: glass-b 21s ease-in-out infinite;
-}
-@keyframes glass-a { 50% { transform: translate(10vw, 6vh) scale(1.12); } }
-@keyframes glass-b { 50% { transform: translate(-12vw, -5vh) scale(0.92); } }
-
-.app .topbar,
-.app .col > [data-piece]:not(.recipe):not(.library) {
-  margin: 0; padding: 20px;
-  background: var(--glass);
-  -webkit-backdrop-filter: blur(24px) saturate(160%); backdrop-filter: blur(24px) saturate(160%);
-  border: 0; border-radius: 22px;
-  box-shadow: var(--glass-shadow);
-}
-/* No backdrop filter on the library: its drag dock is position: fixed. */
-.app .col > .library {
-  padding: 20px; border: 0; border-radius: 22px;
-  background: rgba(16, 22, 48, 0.72); box-shadow: var(--glass-shadow);
-}
-.app .topbar { padding: 10px 14px; border-radius: 18px; position: sticky; top: 12px; z-index: 20; }
-.app .col { gap: 18px; }
-.app .col > [data-piece] h2:not(#recipe-title) { font-size: 0.95rem; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--text); }
-.app .side-heading { font-size: 0.95rem; letter-spacing: 0; text-transform: none; color: var(--text); }
-.app .gen label, .app .describe-controls > label, .app .mode-switch legend { letter-spacing: 0.02em; text-transform: none; font-weight: 500; font-size: 0.8rem; }
-
-.app :is(button, select, input:not([type="checkbox"]):not([type="radio"]):not([type="file"]), textarea) { border-radius: 12px; }
-.app :is(select, input:not([type="checkbox"]):not([type="radio"]):not([type="file"]), textarea) { background: var(--field); border-color: rgba(255, 255, 255, 0.14); }
-.app select option { background: #18203d; color: var(--text); }
-.app button { background: rgba(255, 255, 255, 0.12); border-color: transparent; transition: background 0.2s, transform 0.2s; }
-.app button:hover:not(:disabled) { background: rgba(255, 255, 255, 0.22); border-color: transparent; }
-.app .segmented { background: rgba(0, 0, 0, 0.28); border: 0; border-radius: 12px; padding: 4px; }
-.app .segmented label { border-radius: 9px; }
-.app .segmented label:has(input:checked) { background: rgba(255, 255, 255, 0.22); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3); }
-.app .app .app .app .live-toggle { background: rgba(255, 255, 255, 0.1); border: 0; border-radius: 12px; }
-.app .live-dot { background: #94a3b8; }
-.app .live-toggle:has(input:checked) { background: rgba(34, 197, 94, 0.3); box-shadow: 0 0 20px rgba(34, 197, 94, 0.45); }
-.app .live-toggle:has(input:checked) .live-dot { background: #4ade80; box-shadow: 0 0 8px #4ade80; }
-
-/* Create: a gradient button with a slow shine. */
-.app #roll {
-  position: relative; overflow: hidden; min-height: 52px; border-radius: 14px;
-  background: linear-gradient(135deg, #818cf8, #ec4899); color: #fff;
-  box-shadow: 0 10px 30px rgba(236, 72, 153, 0.4);
-}
-.app #roll::after {
-  content: ""; position: absolute; inset: 0 auto 0 0; width: 40%;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
-  transform: translateX(-120%) skewX(-20deg);
-  animation: glass-shine 5s ease-in-out infinite;
-}
-@keyframes glass-shine { 60%, 100% { transform: translateX(320%) skewX(-20deg); } }
-
-/* The recipe: big title, the board floating on frosted glass. */
-.app .recipe { padding: 4px 4px 0; background: none; border: 0; }
-.app #recipe-title { font-size: 2rem; font-weight: 600; letter-spacing: -0.01em; }
-.app .recipe-head { margin-bottom: 12px; }
-.app #recipe-seed { order: -1; flex-basis: 100%; margin-bottom: -10px; font-size: 0.85rem; color: var(--muted); }
-.app .recipe-head :is(#edit-chain, #copy, #copy-link, #save-image), .app #submit-gallery, .app .rate button { background: rgba(255, 255, 255, 0.12); border-color: transparent; }
-.app .recipe-head :is(#edit-chain, #copy, #copy-link, #save-image):hover:not(:disabled), .app #submit-gallery:hover:not(:disabled) { background: rgba(255, 255, 255, 0.22); }
-.app .rate .icon-button { border-radius: 50%; width: 46px; }
-.app .rate #like[aria-pressed="true"] { background: rgba(236, 72, 153, 0.45); color: #fff; box-shadow: 0 0 22px rgba(236, 72, 153, 0.55); }
-.app .patch-fields {
-  padding: 12px 16px; border-radius: 16px; background: var(--glass); box-shadow: var(--glass-shadow);
-  -webkit-backdrop-filter: blur(24px); backdrop-filter: blur(24px);
-}
-.app .slots {
-  margin: 14px 0 22px;
-  justify-content: center;
-  background: rgba(255, 255, 255, 0.1);
-  -webkit-backdrop-filter: blur(18px) saturate(140%); backdrop-filter: blur(18px) saturate(140%);
-  border-bottom: 0; border-radius: 26px;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 50px 70px rgba(0, 0, 0, 0.45);
-  transform: perspective(1600px) rotateX(9deg);
-  transform-origin: 50% 100%;
-  transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-/* Flat whenever you use it, so knobs turn and pedals drag where you see them. */
-.app .slots:is(:hover, :focus-within, .editing, .drop-ready, .reordering) { transform: none; }
-.app .fav { background: rgba(255, 255, 255, 0.07); border: 0; border-radius: 14px; }
-.app .file-actions button, .app .save-form button, .app .setlist-share button { flex: 1 1 auto; }
-.app .midi-log pre { background: rgba(0, 0, 0, 0.3); border-color: var(--edge); }
-.app .match-findings li { background: rgba(0, 0, 0, 0.25); border-color: var(--edge); border-radius: 12px; }
-.app .chip { border-color: rgba(255, 255, 255, 0.2); }
-.app a { color: #bfe6ff; }
-
-/* Tablets and small laptops: a narrower panel keeps two columns. */
-@media (max-width: 1099px) and (min-width: 760px) {
-  body.app { grid-template-columns: 300px minmax(0, 1fr); padding: 16px 16px 40px; gap: 16px; }
-}
-@media (max-width: 759px) {
-  body.app { grid-template-columns: minmax(0, 1fr); padding: 12px 12px 40px; gap: 16px; }
-  .app .topbar { top: 8px; }
-}
-/* Desktop: the side panel stays in view while the recipe scrolls. */
-@media (min-width: 760px) {
-  .app .side { position: sticky; top: 96px; max-height: calc(100vh - 110px); overflow-y: auto; padding: 2px; margin: -2px; scrollbar-width: thin; }
-}
-/* Phones (#89, #124): the recipe only on Create, the Create controls fold
-   into one line (js/main.js foldCreate) and Create recipe sticks to the
-   bottom. The menu stays in reach in the sticky top bar. Matches narrowScreen
-   in js/main.js. */
-@media (max-width: 640px) {
-  body.app { padding-bottom: calc(90px + env(safe-area-inset-bottom)); }
-  /* Keyboard focus and scrollIntoView stop above the fixed Create recipe button. */
-  html:has(body.app) { scroll-padding-bottom: calc(90px + env(safe-area-inset-bottom)); }
-  body.app:not([data-tab="create"]) .col-centre { display: none; }
-  .app .topbar { position: sticky; top: 8px; gap: 8px 10px; }
-  /* One compact row: the app name is in the window title, the select names the pedal. */
-  .app .topbar { padding: 8px 10px; }
-  .app .topbar .brand { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-  .app .topbar .pedal-select { order: 1; font-size: 0; gap: 0; flex: 1 1 100%; min-width: 0; }
-  .app .topbar .section-menu { margin-right: auto; }
-  .app .topbar .pedal-select select { width: 100%; min-height: 40px; }
-  .pedal-bar { top: 8px; right: 8px; bottom: 8px; width: calc(100vw - 16px); }
-  .create-summary {
-    display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%;
-    min-height: 52px; padding: 10px 18px; border-radius: 18px; text-align: left;
-  }
-  .create-summary[hidden] { display: none; }
-  .create-summary .summary-text { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
-  .create-summary .summary-change { flex: none; color: var(--accent); font-weight: 600; }
-  .panel.folded .create-body > :not([data-piece="create"]),
-  .panel.folded .seed-form { display: none; }
-  /* No glass behind Create recipe: a backdrop filter would pin the fixed button to the card. */
-  .app .panel .col.create-body > [data-piece="create"]:not(.recipe) { padding: 0; background: none; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
-  .app #panel-create #roll {
-    position: fixed; z-index: 39; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom));
-  }
-  .share-pop { position: fixed; z-index: 45; left: 12px; right: 12px; top: auto; bottom: calc(76px + env(safe-area-inset-bottom)); width: auto; max-height: calc(100vh - 170px); overflow-y: auto; }
-}
-@media (hover: none), (max-width: 640px) {
-  .app .slots { transform: none; }
-}
-@media (prefers-reduced-motion: reduce) {
-  body.app::before, body.app::after, .app #roll::after { animation: none !important; }
-  .app .slots { transition: none; }
-}
-
-/* "Listen" (#94): hear the recipe in the browser, on the right of the patch fields. */
-.patch-fields .listen { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-left: auto; }
-.listen-play { min-height: 38px; padding: 6px 16px; font-weight: 600; white-space: nowrap; }
-.listen-play.on { background: var(--accent); color: var(--accent-text); border-color: var(--accent); }
-.app .listen-play.on, .app .listen-play.on:hover:not(:disabled) { background: linear-gradient(90deg, #818cf8, #ec4899); color: #fff; box-shadow: 0 0 18px rgba(236, 72, 153, 0.45); }
-.patch-fields .listen select { min-height: 38px; padding: 6px 10px; max-width: 15em; }
-.patch-fields .listen #listen-cab { max-width: 11em; }
-.patch-fields .listen-volume input { width: 6.5em; min-height: 0; padding: 0; accent-color: var(--accent); }
-.patch-fields .listen-dry { font-size: 0.9rem; color: var(--muted); }
-.patch-fields .listen-tempo { display: inline-flex; align-items: center; gap: 6px; font-size: 0.9rem; color: var(--muted); }
-.patch-fields .listen-tempo input { width: 4.6em; min-height: 38px; font-variant-numeric: tabular-nums; }
-.listen-tap { min-height: 38px; padding: 6px 12px; }
-.patch-fields .listen-count-in { font-size: 0.9rem; color: var(--muted); }
-.listen-ab { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; flex-basis: 100%; }
-.listen-ab button { min-height: 38px; padding: 6px 12px; }
-.listen-ab button[hidden] { display: none; }
-.listen-ab #listen-ab[aria-pressed="true"] { border-color: var(--accent); }
-.listen-ab .option { font-size: 0.9rem; color: var(--muted); }
-.listen-ab-note { font-size: 0.85rem; color: var(--muted); flex: 1 1 14em; }
-.listen-rec { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; flex-basis: 100%; }
-.listen-rec button { min-height: 38px; padding: 6px 12px; }
-.listen-rec select { min-height: 38px; padding: 6px 10px; max-width: 16em; }
-.listen-rec select[hidden], .listen-rec [hidden] { display: none; }
-.listen-offset { display: inline-flex; align-items: center; gap: 6px; font-size: 0.9rem; color: var(--muted); }
-.listen-offset input { width: 4.6em; min-height: 38px; font-variant-numeric: tabular-nums; }
-.listen-record[aria-pressed="true"] { border-color: #ef4444; color: #fecaca; }
-.listen-takes { flex-basis: 100%; list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
-.listen-takes[hidden] { display: none; }
-.listen-takes li { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; font-size: 0.9rem; }
-.listen-takes audio { height: 34px; max-width: 100%; }
-.listen-takes .take-name { color: var(--muted); font-variant-numeric: tabular-nums; min-width: 9em; }
-.listen-status { flex-basis: 100%; margin: 0; font-size: 0.82rem; color: var(--muted); line-height: 1.4; }
-.listen-status:empty { display: none; }
-@media (max-width: 640px) {
-  .patch-fields .listen { margin-left: 0; flex-basis: 100%; }
-  .patch-fields .listen select { flex: 1 1 8em; max-width: none; }
-}
-
 /* --- Learn: '?' help for an effect and its knobs (js/learn-ui.js) --- */
 
 .pedal-top .help-toggle {
@@ -1552,16 +1173,6 @@ body.app::after {
 .effect-help-src.src-guess { color: var(--accent); }
 .effect-help-foot { margin: 16px 0 0; }
 
-/* "Why this recipe works" (js/explain.js) */
-.why-recipe {
-  margin: 14px 0 0; padding: 10px 16px;
-  border: 1px solid var(--line); border-radius: var(--radius);
-}
-.why-recipe summary { cursor: pointer; font-weight: 700; padding-block: 4px; }
-.why-intro { margin: 8px 0 6px; }
-.why-list { margin: 0; padding-left: 20px; display: grid; gap: 4px; max-width: 75ch; }
-.why-caveat { margin: 10px 0 2px; color: var(--muted); font-size: 0.85rem; }
-
 /* Offline (js/offline.js, #136) */
 .offline-chip {
   position: fixed; left: 50%; bottom: max(16px, env(safe-area-inset-bottom)); transform: translateX(-50%);
@@ -1606,3 +1217,444 @@ body.app::after {
 .backup { margin-top: 24px; }
 .backup h2 { margin-bottom: 8px; }
 .backup .file-actions { margin: 12px 0 8px; }
+
+/* ======================================================================
+   Editor layout (A, #152): a top bar, the patch bar, the generator on the
+   left, the chain with an inspector for the selected pedal in the middle,
+   and Listen as a transport bar at the bottom. Neutral chrome: colour lives
+   in the pedals, and amber marks the one main action (Create).
+   ====================================================================== */
+[hidden] { display: none !important; }
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap;
+}
+.col { min-width: 0; display: flex; flex-direction: column; }
+
+body.app {
+  --bg: #121316;
+  --surface: #17181c;
+  --raise: #1d1f23;
+  --field: #121316;
+  --line: #2a2c31;
+  --line-strong: #3a3d43;
+  --edge: #2a2c31;
+  --text: #ecebe8;
+  --muted: #a6a59f;
+  --accent: #f2b45a;
+  --accent-text: #1a1408;
+  --radius: 10px;
+  max-width: none; margin: 0; padding: 0;
+  height: 100vh; height: 100dvh; overflow: hidden;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: 56px auto minmax(0, 1fr) 64px;
+  background: var(--bg); color: var(--text);
+  font-size: 15px; line-height: 1.45;
+}
+.app :where(button, select, input:not([type="checkbox"], [type="radio"], [type="range"], [type="file"]), textarea) {
+  min-height: 36px; padding: 6px 12px; border-radius: 8px;
+  border: 1px solid var(--line-strong); background: var(--surface); color: var(--text); font: inherit;
+}
+.app button:hover:not(:disabled) { border-color: #5a5d63; }
+.app select option { background: var(--raise); color: var(--text); }
+.app :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.app button.primary { background: var(--accent); color: var(--accent-text); border: 0; font-weight: 700; min-height: 44px; }
+.app button.primary:hover:not(:disabled) { filter: brightness(1.06); }
+.app a { color: var(--text); }
+.app .hint, .app .note { color: var(--muted); }
+
+/* --- Top bar --- */
+.topbar { display: flex; align-items: center; gap: 28px; min-width: 0; padding: 0 20px; border-bottom: 1px solid var(--line); }
+.brand { align-self: stretch; display: flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none; font-weight: 700; font-size: 16px; white-space: nowrap; }
+.app .brand { color: var(--text); text-decoration: none; }
+.brand-mark { flex: none; width: 22px; height: 22px; border-radius: 6px; background: var(--accent); position: relative; }
+.brand-mark::before, .brand-mark::after { content: ""; position: absolute; top: 6px; width: 3px; height: 10px; background: var(--accent-text); border-radius: 1px; }
+.brand-mark::before { left: 6px; }
+.brand-mark::after { right: 6px; }
+.sections { display: flex; gap: 4px; align-self: stretch; }
+.app .sections :is(button, a) {
+  display: flex; align-items: center; min-height: 0; padding: 0 12px;
+  border: 0; border-bottom: 2px solid transparent; border-radius: 0; background: none;
+  color: var(--muted); text-decoration: none;
+}
+.app .sections :is(button, a):hover { color: var(--text); }
+.app .sections [aria-current] { color: var(--text); border-bottom-color: var(--text); }
+.top-right { margin-left: auto; display: flex; align-items: center; gap: 10px; min-width: 0; }
+.pedal-select { display: flex; align-items: center; margin: 0; }
+.pedal-bar-button { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
+.conn-dot { width: 8px; height: 8px; border-radius: 50%; background: #6c6e73; }
+.app .pedal-bar-button[aria-expanded="true"] { border-color: var(--text); }
+/* Live: a pill in the top bar. The checkbox is still the real control. */
+.live-toggle {
+  position: relative; gap: 8px; min-height: 36px; padding: 0 12px;
+  border: 1px solid var(--line-strong); border-radius: 999px; font-weight: 600; font-size: 0.9rem;
+}
+.live-toggle input { position: absolute; opacity: 0; pointer-events: none; }
+.live-toggle:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+.live-dot { width: 8px; height: 8px; border-radius: 50%; background: #6c6e73; }
+.live-toggle:has(input:checked) { border-color: var(--text); }
+.live-toggle:has(input:checked) .live-dot { background: #5fd38d; }
+
+/* --- Patch bar: the recipe's name and what to do with it --- */
+.patch { display: flex; align-items: center; gap: 16px; min-width: 0; padding: 8px 20px; border-bottom: 1px solid var(--line); }
+.patch-name { display: flex; align-items: baseline; gap: 14px; min-width: 0; flex-wrap: wrap; }
+.app #recipe-title { margin: 0; font-size: 22px; letter-spacing: -0.01em; }
+.seed-tag { color: var(--muted); font-variant-numeric: tabular-nums; }
+.patch-actions { margin-left: auto; display: flex; align-items: center; gap: 8px; }
+.rate { display: flex; gap: 6px; margin: 0; }
+.app .rate .icon-button { width: 36px; padding: 0; display: grid; place-items: center; }
+.rate .icon-button svg { display: block; }
+.app .rate #like[aria-pressed="true"] { color: var(--accent); border-color: var(--accent); }
+.app .rate #dislike[aria-pressed="true"] { color: var(--text); border-color: var(--text); }
+.rate [aria-pressed="true"] svg { fill: currentColor; }
+.send-button { margin-left: 8px; }
+
+/* Drop-down menus: Vary, Share, More, and Listen's More. */
+.share-menu { position: relative; }
+.app .share-menu > summary {
+  display: flex; align-items: center; gap: 6px; min-height: 36px; padding: 6px 12px;
+  border: 1px solid var(--line-strong); border-radius: 8px; background: var(--surface);
+  cursor: pointer; list-style: none; white-space: nowrap;
+}
+.share-menu > summary::-webkit-details-marker { display: none; }
+.share-menu > summary::after { content: ""; width: 6px; height: 6px; margin: -3px 0 0 2px; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); }
+.more-menu > summary { width: 36px; justify-content: center; padding: 0 !important; }
+.more-menu > summary::after { display: none; }
+.app .share-menu > summary:hover { border-color: #5a5d63; }
+.app .share-menu[open] > summary { border-color: var(--text); }
+.share-pop {
+  position: absolute; z-index: 30; right: 0; top: calc(100% + 6px);
+  width: min(320px, calc(100vw - 24px)); padding: 12px;
+  display: flex; flex-direction: column; gap: 10px;
+  background: var(--raise); border: 1px solid var(--line-strong); border-radius: 10px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+}
+.share-pop label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: var(--muted); }
+.share-pop input, .share-pop textarea { width: 100%; max-width: none; }
+.app .share-pop > button { width: 100%; text-align: left; }
+.share-pop .note { margin: 0; font-size: 13px; line-height: 1.4; }
+.share-pop .patch-fields { display: grid; grid-template-columns: minmax(0, 1fr) 6em; gap: 10px; margin: 0; }
+.share-pop .patch-fields label { flex-direction: column; align-items: stretch; }
+.share-pop #midi-name, .share-pop #midi-level { width: 100%; }
+.near-distance { display: flex; gap: 6px; }
+.near-distance label {
+  flex: 1; flex-direction: row; align-items: center; justify-content: center; gap: 6px;
+  min-height: 36px; border: 1px solid var(--line-strong); border-radius: 8px; color: var(--text); cursor: pointer;
+}
+.near-distance label:has(input:checked) { border-color: var(--text); font-weight: 600; }
+.near-distance input { accent-color: var(--text); }
+.recipe-notes { white-space: pre-wrap; }
+#edit-chain[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
+
+/* --- Work area: generator on the left, the stage beside it --- */
+.work { display: grid; grid-template-columns: 300px minmax(0, 1fr); min-height: 0; }
+.side { overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; padding: 18px 20px 24px; border-right: 1px solid var(--line); }
+.panel { gap: 16px; }
+.create-body { gap: 14px; }
+.side .panel > [data-piece] + [data-piece], .side :is(.settings, .match) { padding-top: 16px; border-top: 1px solid var(--line); }
+.app .side h2 { font-size: 15px; font-weight: 650; margin: 0 0 8px; }
+.side-heading { font-size: 15px; font-weight: 650; color: var(--text); }
+.create-summary { display: none; }
+.mode-switch { display: flex; flex-direction: column; gap: 8px; margin: 0; padding: 0; border: 0; }
+.mode-switch legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.segmented {
+  display: grid; grid-template-columns: repeat(5, auto); justify-content: space-between; gap: 2px; padding: 3px;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 9px;
+}
+.app .segmented label {
+  position: relative; display: flex; align-items: center; justify-content: center;
+  min-height: 32px; padding: 0 4px; border: 0; border-radius: 6px;
+  color: var(--muted); font-size: 13px; cursor: pointer;
+}
+.app .segmented label:has(input:checked) { background: #2b2d32; color: var(--text); font-weight: 600; }
+.app .segmented label:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 1px; }
+.app .segmented input { position: absolute; opacity: 0; pointer-events: none; }
+.mode-switch .note { color: var(--muted); font-size: 13px; }
+.gen { display: flex; flex-direction: column; gap: 12px; }
+.gen:not(:has(> :not([hidden]))) { display: none; }
+.app .style-controls { display: flex; flex-direction: column; gap: 12px; margin: 0; }
+.app .gen label, .app .describe-controls > label { display: flex; flex-direction: column; gap: 4px; color: var(--muted); font-size: 13px; }
+.app .style-controls select { width: 100%; min-width: 0; min-height: 40px; font-size: 15px; }
+.app .controls { display: flex; flex-direction: column; align-items: stretch; gap: 10px; margin: 0; padding: 0; background: none; border: 0; }
+.app #roll { width: 100%; }
+.app .seed-form { display: flex; align-items: center; gap: 8px; }
+.app .seed-form label { color: var(--muted); font-size: 13px; }
+.app .seed-form input { flex: 1; width: auto; min-width: 0; font-variant-numeric: tabular-nums; -moz-appearance: textfield; appearance: textfield; }
+.app .seed-form input::-webkit-inner-spin-button, .app .seed-form input::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+.settings { display: flex; flex-direction: column; gap: 10px; font-size: 14px; }
+.settings > summary { cursor: pointer; min-height: 32px; display: flex; align-items: center; }
+.settings .option { align-items: flex-start; }
+.settings .option input { margin-top: 0.25em; flex: none; }
+.settings .ratings-bar { gap: 6px 10px; }
+.settings .addon-list { flex-direction: column; }
+.community-card { display: flex; flex-direction: column; gap: 10px; font-size: 14px; }
+.community-card h2, .community-card .note { margin: 0; }
+.button-link {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 36px; padding: 6px 14px;
+  border: 1px solid var(--line-strong); border-radius: 8px; text-decoration: none; font-weight: 600;
+}
+.button-link:hover { border-color: #5a5d63; }
+.app .fav, .app .gig { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; }
+.app .gig-item, .app .gig-load { border-top-color: var(--line); }
+.app .file-actions button, .app .save-form button, .app .setlist-share button { flex: 1 1 auto; }
+.app .save-form input { max-width: none; min-width: 0; flex-basis: 100%; }
+.app .favourites, .app .midi-section { margin: 0; padding: 0; background: none; border: 0; }
+.app .match-findings li { background: var(--surface); border-color: var(--line); }
+.app .midi-log pre { background: var(--bg); border-color: var(--line); }
+.app .chip { border-color: var(--line-strong); }
+
+/* --- The stage: chain, inspector, and (in Build mode) the library --- */
+.stage { display: flex; flex-direction: column; min-height: 0; min-width: 0; overflow-y: auto; scrollbar-width: thin; }
+.app .recipe { display: flex; flex-direction: column; flex: 1 0 auto; min-height: 100%; margin: 0; padding: 0; background: none; border: 0; }
+.chain {
+  position: relative; flex: 1 1 0; min-height: 240px; overflow: hidden;
+  display: flex; align-items: flex-start; justify-content: center; padding: 0 48px;
+}
+.chain::before { content: ""; position: absolute; left: 20px; right: 20px; top: var(--mid, 50%); border-bottom: 1px dashed #34363b; }
+.io { position: absolute; top: calc(var(--mid, 50%) - 22px); font-size: 12px; color: var(--muted); letter-spacing: 0.06em; }
+.io-in { left: 20px; }
+.io-out { right: 20px; }
+.app .edit-done { position: absolute; z-index: 9; top: 10px; right: 20px; border-color: var(--text); font-weight: 600; }
+.app .slots {
+  position: relative; flex: none; margin: 0; padding: 12px 8px 40px;
+  display: flex; flex-wrap: nowrap; align-items: flex-end; gap: 22px;
+  background: none; border: 0; border-radius: 0; box-shadow: none;
+}
+.app .slots > .pedal { flex: none; }
+.app .slots .pedal.selected { outline: 2px solid var(--text); outline-offset: 7px; border-radius: 16px; }
+.app .pick {
+  position: absolute; z-index: 8; left: 50%; bottom: -36px; transform: translateX(-50%);
+  min-height: 26px; padding: 2px 12px; border-radius: 999px;
+  border: 1px solid var(--line-strong); background: var(--bg); color: var(--muted);
+  font-size: 13px; white-space: nowrap;
+}
+.app .pedal.selected > .pick { background: var(--text); border-color: var(--text); color: var(--bg); font-weight: 700; }
+/* The free slots: one short dashed box with an Add button. */
+.app .slots .pedal.empty.compact {
+  flex: none; width: 132px; min-height: 230px; align-self: center;
+  flex-direction: column; justify-content: center; gap: 10px; padding: 10px;
+  border: 1.5px dashed #464950; border-radius: 14px; text-align: center; color: var(--muted);
+}
+.app .slots.editing .pedal.empty.compact { width: 170px; }
+.app .slots .pedal.empty.compact .edit-pick { width: 100%; }
+.app .add-effect { min-height: 36px; padding: 4px 12px; }
+/* When the stage is shared with the library (Build mode) the chain gets a fixed share. */
+.stage:has(> .library:not([hidden])) .recipe { min-height: 0; flex: none; }
+.stage:has(> .library:not([hidden])) .chain { flex: none; height: clamp(300px, 46vh, 480px); }
+.app .recipe > .credit { padding: 6px 24px 0; }
+.app .recipe > #status { margin: 0; min-height: 0; padding: 4px 24px; }
+.app .recipe > #status:empty { padding: 0; }
+.app .library { margin: 0; padding: 18px 24px; border: 0; border-top: 1px solid var(--line); border-radius: 0; background: var(--surface); }
+.site-foot { padding: 14px 24px 18px; color: var(--muted); font-size: 12px; border-top: 1px solid var(--line); }
+.site-foot a { color: var(--muted); }
+
+/* --- Inspector: the selected pedal's settings --- */
+.inspector { display: grid; grid-template-columns: minmax(0, 1fr) 300px; border-top: 1px solid var(--line); background: var(--surface); }
+.insp-main { min-width: 0; padding: 10px 24px 14px; }
+.insp-head { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; margin-bottom: 14px; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+#insp-title { display: flex; align-items: baseline; gap: 10px; margin: 0; font-size: 19px; white-space: nowrap; }
+#insp-title .no { color: var(--muted); font-variant-numeric: tabular-nums; }
+#insp-title .cat { color: var(--muted); font-size: 12px; font-weight: 600; letter-spacing: 0.06em; }
+.insp-tabs { display: flex; align-items: center; gap: 20px; }
+.app .insp-tabs button {
+  min-height: 34px; margin-bottom: -9px; padding: 6px 0 12px;
+  border: 0; border-bottom: 2px solid transparent; border-radius: 0; background: none; color: var(--muted);
+}
+.app .insp-tabs [aria-selected="true"] { color: var(--text); border-bottom-color: var(--text); }
+.insp-tools { margin-left: auto; display: flex; gap: 6px; }
+.app .insp-tools button { min-width: 36px; }
+.app .insp-tools [aria-pressed="true"]:is(#insp-lock) { background: var(--text); color: var(--bg); border-color: var(--text); }
+.app #insp-onoff[aria-pressed="false"] { color: var(--muted); border-style: dashed; }
+.insp-panel p { margin: 0 0 8px; max-width: 70ch; }
+.insp-panel .src { color: var(--muted); font-size: 13px; }
+/* Long notes scroll inside the inspector, so the chain keeps its room. */
+#insp-about, .why-recipe { max-height: 12em; overflow-y: auto; scrollbar-width: thin; }
+.why-recipe { margin: 0; padding: 0; border: 0; }
+.why-intro { margin: 0 0 6px; }
+.why-list { margin: 0 0 8px; padding-left: 18px; display: grid; gap: 4px; max-width: 80ch; }
+.why-caveat { margin: 6px 0 0; color: var(--muted); font-size: 13px; }
+.app .link-button { min-height: 0; padding: 0; border: 0; background: none; color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
+.params { display: grid; grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr)); gap: 14px 28px; }
+.param { display: grid; gap: 6px; margin: -6px -8px -8px; padding: 6px 8px 8px; border-radius: 8px; min-width: 0; }
+.param.focus { background: #1e2024; }
+.p-top { display: flex; justify-content: space-between; align-items: baseline; gap: 6px; min-width: 0; }
+.p-top label { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--muted); font-size: 13px; font-weight: 600; letter-spacing: 0.04em; }
+.param .val { font-size: 16px; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.param.is-select .val { display: none; }
+.app .param input[type="range"] { width: 100%; min-height: 28px; margin: 0; padding: 0; accent-color: var(--text); }
+.app .param select { width: 100%; }
+.choice { display: flex; flex-wrap: wrap; gap: 6px; }
+.app .choice button { min-height: 32px; padding: 2px 10px; font-size: 13px; }
+.app .choice [aria-checked="true"] { background: var(--text); border-color: var(--text); color: var(--bg); font-weight: 700; }
+.knob-help { overflow: auto; padding: 16px 22px; border-left: 1px solid var(--line); color: #d3d2cd; font-size: 14px; }
+.knob-help h3 { display: flex; justify-content: space-between; margin: 0 0 6px; font-size: 15px; color: var(--text); }
+.knob-help p { margin: 0 0 8px; }
+.knob-help .line { color: var(--text); }
+.knob-help .range { color: var(--muted); font-size: 13px; }
+.insp-line { display: none; margin: 10px 0 0; overflow: hidden; color: var(--muted); font-size: 13px; text-overflow: ellipsis; white-space: nowrap; }
+.insp-line b { color: var(--text); font-weight: 600; }
+
+/* --- Transport: Listen --- */
+.transport { display: flex; align-items: center; gap: 16px; min-width: 0; padding: 0 20px; border-top: 1px solid var(--line); background: var(--bg); }
+.transport .listen { display: flex; align-items: center; gap: 22px; flex: 1 1 auto; min-width: 0; }
+.app .listen-play {
+  flex: none; min-height: 40px; padding: 0 18px; border: 0; border-radius: 999px;
+  background: var(--text); color: var(--bg); font-weight: 700; white-space: nowrap;
+}
+.app .listen-play:hover:not(:disabled) { filter: brightness(0.92); }
+.app .listen-play.on { background: var(--text); color: var(--bg); }
+.now { display: grid; min-width: 0; line-height: 1.25; }
+.now span { overflow: hidden; color: var(--muted); font-size: 13px; text-overflow: ellipsis; white-space: nowrap; }
+.t-group { display: flex; align-items: center; gap: 8px; padding-left: 22px; border-left: 1px solid var(--line); }
+.transport .t-group label { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); font-size: 13px; }
+.transport select { max-width: 13em; }
+.app .listen-tempo input { width: 4.2em; padding-inline: 8px; font-variant-numeric: tabular-nums; -moz-appearance: textfield; appearance: textfield; }
+.listen-tempo input::-webkit-inner-spin-button, .listen-tempo input::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+.listen-more .listen-pop { top: auto; bottom: calc(100% + 8px); right: auto; left: 0; width: min(440px, calc(100vw - 24px)); }
+.listen-pop label { flex-direction: row; align-items: center; gap: 6px; }
+.t-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
+.listen-pop .t-group { padding: 0; border: 0; flex-wrap: wrap; }
+.listen-volume { display: inline-flex; flex-direction: row !important; align-items: center; gap: 6px; }
+.app .listen-volume input { width: 7em; min-height: 0; padding: 0; accent-color: var(--text); }
+.listen-ab, .listen-rec { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; padding-top: 10px; border-top: 1px solid var(--line); }
+.listen-ab #listen-ab[aria-pressed="true"] { border-color: var(--text); }
+.listen-ab .option { font-size: 14px; }
+.listen-ab-note { flex: 1 1 14em; color: var(--muted); font-size: 13px; }
+.listen-rec label { flex-direction: row !important; align-items: center; }
+.listen-rec select { max-width: 16em; }
+.listen-offset input { width: 4.6em; font-variant-numeric: tabular-nums; }
+.listen-record[aria-pressed="true"] { border-color: #e5534b !important; color: #ffb4ad; }
+.listen-takes { flex-basis: 100%; list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.listen-takes li { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; font-size: 14px; }
+.listen-takes audio { height: 34px; max-width: 100%; }
+.listen-takes .take-name { min-width: 9em; color: var(--muted); font-variant-numeric: tabular-nums; }
+.transport .practice-hint { flex: 0 1 auto; min-width: 0; margin: 0 0 0 auto; overflow: hidden; font-size: 13px; text-overflow: ellipsis; white-space: nowrap; }
+.listen-status { flex: 0 1 26em; min-width: 0; margin: 0; color: var(--muted); font-size: 13px; line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.listen-status:empty { display: none; }
+.roll-phone { display: none !important; }
+
+/* --- Pedal (MIDI) side bar (#124), over the right edge --- */
+.pedal-bar {
+  position: fixed; z-index: 60; top: 0; right: 0; bottom: 0; width: min(420px, 100vw);
+  overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin;
+  padding: 18px 20px; background: var(--raise); border-left: 1px solid var(--line-strong);
+  box-shadow: -16px 0 40px rgba(0, 0, 0, 0.4);
+}
+.pedal-bar #pedal-title { display: flex; align-items: center; gap: 8px; min-height: 40px; margin: 0 0 6px; padding-right: 48px; }
+.app .pedal-bar-close { position: absolute; z-index: 1; top: 18px; right: 18px; width: 36px; padding: 0; }
+.pedal-bar .patch-fields { display: flex; }
+/* Wide screens: the side bar sits beside the recipe instead of over it. */
+@media (min-width: 1280px) {
+  body.app.pedal-open { padding-right: 420px; }
+  body.app.pedal-open .pedal-bar { box-shadow: none; }
+  /* Less room beside the side bar: the laptop arrangement. */
+  body.app.pedal-open .inspector { grid-template-columns: minmax(0, 1fr); }
+  body.app.pedal-open .knob-help, body.app.pedal-open .now, body.app.pedal-open .t-mix,
+  body.app.pedal-open .transport .practice-hint { display: none; }
+  body.app.pedal-open .insp-line { display: block; }
+}
+
+/* Laptops: the knob notes fold into one line under the settings. */
+@media (max-width: 1320px) and (min-width: 960px) {
+  .inspector { grid-template-columns: minmax(0, 1fr); }
+  .knob-help { display: none; }
+  .insp-line { display: block; }
+  .transport .practice-hint { display: none; }
+}
+@media (max-width: 1100px) and (min-width: 960px) {
+  .t-mix { display: none; }
+  .now { display: none; }
+  .topbar { gap: 16px; }
+}
+/* Short screens: slimmer bars, more room for the pedals. */
+@media (max-height: 820px) and (min-width: 960px) {
+  body.app { grid-template-rows: 48px auto minmax(0, 1fr) 56px; }
+  .patch { padding-block: 5px; }
+  .insp-head { margin-bottom: 10px; }
+  .insp-line { display: none; }
+  .app .listen-play { min-height: 36px; }
+}
+
+/* --- Phones and portrait tablets: one scrolling page, pedals scroll sideways, Listen and Create
+   in a bar at the bottom. Matches narrowScreen in js/main.js. --- */
+@media (max-width: 959px) {
+  body.app { display: block; height: auto; overflow: visible; font-size: 16px; padding-bottom: calc(80px + env(safe-area-inset-bottom)); }
+  html:has(body.app) { scroll-padding-bottom: calc(80px + env(safe-area-inset-bottom)); scroll-padding-top: 100px; }
+  .app :where(button, select, input:not([type="checkbox"], [type="radio"], [type="range"], [type="file"]), textarea),
+  .app .share-menu > summary { min-height: 44px; }
+  .topbar { position: sticky; top: 0; z-index: 25; flex-wrap: wrap; gap: 0 10px; padding: 4px 12px 0; background: var(--bg); }
+  .brand { min-width: 44px; min-height: 44px; }
+  .wide-only { display: none; }
+  .live-toggle { padding: 0 10px; }
+  .app .listen-play { min-height: 44px; }
+  .brand #app-title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .top-right { flex: 1 1 0; margin: 0; }
+  .pedal-select { flex: 1 1 auto; min-width: 0; }
+  .pedal-select select { width: 100%; }
+  .sections { order: 3; flex: 1 1 100%; justify-content: space-between; min-height: 44px; }
+  .app .sections :is(button, a) { flex: 1; justify-content: center; min-height: 44px; padding: 0 6px; }
+  .patch { flex-wrap: wrap; gap: 4px; padding: 6px 12px 8px; }
+  .patch-name { flex: 1 1 100%; flex-wrap: nowrap; }
+  .app #recipe-title { overflow: hidden; font-size: 19px; text-overflow: ellipsis; white-space: nowrap; }
+  .patch-name { align-items: center; gap: 10px; }
+  .app #recipe-title { flex: 0 1 auto; min-width: 0; }
+  .patch-name .seed-tag { flex: 1 1 0; min-width: 0; overflow: hidden; font-size: 13px; text-overflow: ellipsis; white-space: nowrap; }
+  .patch-actions { flex: 1 1 100%; margin: 0; gap: 6px; }
+  .app .rate .icon-button, .more-menu > summary { width: 44px; }
+  .patch-actions .send-button { display: none; }
+  .share-pop, .listen-more .listen-pop {
+    position: fixed; z-index: 45; left: 8px; right: 8px; top: auto; bottom: calc(80px + env(safe-area-inset-bottom));
+    width: auto; max-height: calc(100dvh - 180px); overflow-y: auto;
+  }
+  .work { display: flex; flex-direction: column; }
+  .side { overflow: visible; padding: 12px; border: 0; }
+  .stage { overflow: visible; }
+  body.app:not([data-tab="create"]) .stage { display: none; }
+  .app .recipe { min-height: 0; }
+  .app .create-summary { display: inline-flex; align-items: center; flex: none; margin-left: auto; padding: 0 14px; }
+  .app .create-summary[hidden] { display: none; }
+  .side:has(> #panel-create.folded:not([hidden])) { display: none; }
+  .panel.folded .create-body > :not([data-piece="create"]), .panel.folded .seed-form { display: none; }
+  .panel.folded .create-body > [data-piece="create"] { padding: 0; border: 0; }
+  .app #roll { display: none; }
+  .app .segmented { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .app .segmented label { min-height: 44px; padding: 0 2px; font-size: 13px; }
+  .chain {
+    flex: none; min-height: 0; height: auto; justify-content: flex-start; padding: 0;
+    overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scroll-padding-left: 12px; overscroll-behavior-x: contain;
+  }
+  .chain::before, .io { display: none; }
+  .app .edit-done { position: fixed; top: auto; right: 12px; bottom: calc(84px + env(safe-area-inset-bottom)); z-index: 41; background: var(--raise); }
+  .app .slots { padding: 6px 16px 64px; }
+  .app .slots > .pedal { scroll-snap-align: start; }
+  .app .pick { min-height: 44px; min-width: 88px; bottom: -56px; font-size: 15px; }
+  .app .slots .pedal.empty.compact { width: 140px; }
+  .inspector { display: block; }
+  .insp-main { padding: 12px 12px 20px; }
+  .insp-head { gap: 8px 12px; }
+  #insp-title { flex: 1 1 auto; flex-wrap: wrap; row-gap: 0; font-size: 18px; white-space: normal; }
+  .insp-tabs { order: 3; width: 100%; gap: 16px; overflow-x: auto; }
+  .app .insp-tabs button { min-height: 44px; white-space: nowrap; }
+  .app .insp-tools button { min-width: 44px; }
+  /* Each setting as a display line (name and value) with its control under it. */
+  .params { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .param .val { font-size: 18px; }
+  .app .param input[type="range"] { min-height: 44px; }
+  .app .choice button { min-width: 56px; min-height: 44px; }
+  .knob-help { display: none; }
+  .insp-line { display: block; white-space: normal; }
+  #insp-about, .why-recipe { max-height: none; }
+  .transport {
+    position: fixed; z-index: 40; left: 0; right: 0; bottom: 0;
+    height: calc(72px + env(safe-area-inset-bottom)); padding: 0 12px env(safe-area-inset-bottom); gap: 10px;
+  }
+  .transport .listen { gap: 10px; }
+  .transport .practice-hint, .transport .listen-status { display: none; }
+  .listen-more { margin-left: auto; }
+  .roll-phone { display: inline-flex !important; align-items: center; justify-content: center; flex: none; min-width: 112px; }
+  .listen-pop .t-group { display: flex; }
+  .pedal-bar { width: 100vw; border-left: 0; }
+  .app .library { padding: 16px 12px; }
+  .site-foot { padding-bottom: 24px; }
+}
