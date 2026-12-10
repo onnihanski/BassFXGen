@@ -1,0 +1,5172 @@
+{
+  "format": "msplus-kit.effects",
+  "pedal": "b2four",
+  "dataVersion": "b2four-2026.12.1",
+  "source": "ZOOM B2 FOUR Effect Types and Parameters (2023), https://zoomcorp.com/media/documents/E_B2FOUR_FX-list.pdf. The PDF is not part of this package.",
+  "notes": [
+    "The PDF lists no default values, so params have no 'default' (decided).",
+    "Param type 'range': whole numbers from min to max; 'decimals' is set when the PDF writes the range with decimals (e.g. -20.0 - 20.0).",
+    "Param type 'list': one of the listed values. Ranges with a gap or extra values (e.g. -10 - -1, 1 - 10 or OFF, 1 - 6) are written out as lists.",
+    "Delay MODE also has tempo-synced note values (BPM SYNC); they are not used (decided, #14), so only SHORT and LONG are listed here.",
+    "OUTPUT VOLUME PEDAL is left out: it has no parameters and its level is not stored in the patch.",
+    "Range knobs move in steps of 1 (0.1 with decimals) unless they have 'step', 'steps' (parts with their own step) or 'stepsByMode' (delay TIME: 1 ms steps to 599 ms in MODE SHORT, 10 ms steps from 600 ms in LONG). Checked on the pedal by the user (#27); see js/param-grid.js.",
+    "Values the PDF lists only by their ends were read from the pedal by the user: frequency (Hz) knobs, ENVELOPE GENERATOR FILTER TYPE, DUAL DELAY DEPTH and SUN CB DIST.",
+    "DUAL DELAY MODE is always TIME (decided), so it is a list with one value."
+  ],
+  "effects": [
+    {
+      "id": "dynamic-compressor",
+      "name": "DYNAMIC COMPRESSOR",
+      "category": "DYNAMICS",
+      "params": [
+        {
+          "name": "SENSE",
+          "type": "range",
+          "min": 0,
+          "max": 10
+        },
+        {
+          "name": "ATTACK",
+          "type": "list",
+          "values": [
+            "SLOW",
+            "FAST"
+          ]
+        },
+        {
+          "name": "TONE",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "VOL",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        }
+      ]
+    },
+    {
+      "id": "black-optical-compressor",
+      "name": "BLACK OPTICAL COMPRESSOR",
+      "category": "DYNAMICS",
+      "params": [
+        {
+          "name": "COMP",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "LO",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "HI",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "VOL",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        }
+      ]
+    },
+    {
+      "id": "optical-compressor",
+      "name": "OPTICAL COMPRESSOR",
+      "category": "DYNAMICS",
+      "params": [
+        {
+          "name": "DRIVE",
+          "type": "range",
+          "min": 0,
+          "max": 10
+        },
+        {
+          "name": "LO",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "HI",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "VOL",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        }
+      ]
+    },
+    {
+      "id": "dual-compressor",
+      "name": "DUAL COMPRESSOR",
+      "category": "DYNAMICS",
+      "params": [
+        {
+          "name": "FREQ",
+          "type": "list",
+          "values": [
+            "300 Hz",
+            "400 Hz",
+            "500 Hz",
+            "600 Hz",
+            "700 Hz",
+            "800 Hz",
+            "900 Hz",
+            "1.0 kHz",
+            "1.2 kHz",
+            "1.5 kHz"
+          ]
+        },
+        {
+          "name": "LOCOMP",
+          "type": "range",
+          "min": 0,
+          "max": 50
+        },
+        {
+          "name": "HICOMP",
+          "type": "range",
+          "min": 0,
+          "max": 50
+        },
+        {
+          "name": "VOL",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        }
+      ]
+    },
+    {
+      "id": "multiband-compressor",
+      "name": "MULTIBAND COMPRESSOR",
+      "category": "DYNAMICS",
+      "params": [
+        {
+          "name": "COMP",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "LOTHR",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "HITHR",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "VOL",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        }
+      ]
+    },
+    {
+      "id": "glam-compressor",
+      "name": "GLAM COMPRESSOR",
+      "category": "DYNAMICS",
+      "params": [
+        {
+          "name": "COMP",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "SHAPE",
+          "type": "range",
+          "min": 0,
+          "max": 10
+        },
+        {
+          "name": "VOL",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "DRY",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        }
+      ]
+    },
+    {
+      "id": "160-compressor",
+      "name": "160 COMPRESSOR",
+      "category": "DYNAMICS",
+      "params": [
+        {
+          "name": "THRSHLD",
+          "type": "range",
+          "min": -60,
+          "max": 0
+        },
+        {
+          "name": "RATIO",
+          "type": "range",
+          "min": 1,
+          "max": 10,
+          "decimals": 1
+        },
+        {
+          "name": "KNEE",
+          "type": "list",
+          "values": [
+            "SOFT",
+            "HARD"
+          ]
+        },
+        {
+          "name": "VOL",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        }
+      ]
+    },
+    {
+      "id": "1176-limiter",
+      "name": "1176 LIMITER",
+      "category": "DYNAMICS",
+      "params": [
+        {
+          "name": "INPUT",
+          "type": "range",
+          "min": 0,
+          "max": 80
+        },
+        {
+          "name": "RATIO",
+          "type": "list",
+          "values": [
+            "4:1",
+            "8:1",
+            "12:1",
+            "20:1"
+          ]
+        },
+        {
+          "name": "RELEASE",
+          "type": "range",
+          "min": 10,
+          "max": 70
+        },
+        {
+          "name": "OUTPUT",
+          "type": "range",
+          "min": 0,
+          "max": 80
+        }
+      ]
+    },
+    {
+      "id": "zoom-noise-reduction",
+      "name": "ZOOM NOISE REDUCTION",
+      "category": "DYNAMICS",
+      "params": [
+        {
+          "name": "DETECT",
+          "type": "list",
+          "values": [
+            "GTRIN",
+            "EFXIN"
+          ]
+        },
+        {
+          "name": "DEPTH",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "THRSHLD",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "DECAY",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        }
+      ]
+    },
+    {
+      "id": "slow-attack",
+      "name": "SLOW ATTACK",
+      "category": "DYNAMICS",
+      "params": [
+        {
+          "name": "TIME",
+          "type": "range",
+          "min": 1,
+          "max": 50
+        },
+        {
+          "name": "CURVE",
+          "type": "range",
+          "min": 0,
+          "max": 10
+        },
+        {
+          "name": "TONE",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "VOL",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        }
+      ]
+    },
+    {
+      "id": "bass-auto-wah",
+      "name": "BASS AUTO WAH",
+      "category": "FILTER",
+      "params": [
+        {
+          "name": "SENSE",
+          "type": "list",
+          "values": [
+            -10,
+            -9,
+            -8,
+            -7,
+            -6,
+            -5,
+            -4,
+            -3,
+            -2,
+            -1,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ]
+        },
+        {
+          "name": "RESO",
+          "type": "range",
+          "min": 0,
+          "max": 10
+        },
+        {
+          "name": "DRY",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "VOL",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        }
+      ]
+    },
+    {
+      "id": "envelope-filter",
+      "name": "ENVELOPE FILTER",
+      "category": "FILTER",
+      "params": [
+        {
+          "name": "THRSHLD",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "ATTACK",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "MODE",
+          "type": "list",
+          "values": [
+            "UP",
+            "DOWN"
+          ]
+        },
+        {
+          "name": "VOL",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        }
+      ]
+    },
+    {
+      "id": "auto-filter",
+      "name": "AUTO FILTER",
+      "category": "FILTER",
+      "params": [
+        {
+          "name": "MODE",
+          "type": "list",
+          "values": [
+            "UP",
+            "DOWN"
+          ]
+        },
+        {
+          "name": "SENSE",
+          "type": "range",
+          "min": 1,
+          "max": 10
+        },
+        {
+          "name": "PEAK",
+          "type": "range",
+          "min": 0,
+          "max": 10
+        },
+        {
+          "name": "DRY",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        }
+      ]
+    },
+    {
+      "id": "z-tron-filter",
+      "name": "Z TRON FILTER",
+      "category": "FILTER",
+      "params": [
+        {
+          "name": "SENSE",
+          "type": "list",
+          "values": [
+            -10,
+            -9,
+            -8,
+            -7,
+            -6,
+            -5,
+            -4,
+            -3,
+            -2,
+            -1,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ]
+        },
+        {
+          "name": "RESO",
+          "type": "range",
+          "min": 0,
+          "max": 10
+        },
+        {
+          "name": "DRY",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "VOL",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        }
+      ]
+    },
+    {
+      "id": "bass-cry-filter",
+      "name": "BASS CRY FILTER",
+      "category": "FILTER",
+      "params": [
+        {
+          "name": "RANGE",
+          "type": "range",
+          "min": 1,
+          "max": 10
+        },
+        {
+          "name": "RESO",
+          "type": "range",
+          "min": 0,
+          "max": 10
+        },
+        {
+          "name": "SENSE",
+          "type": "list",
+          "values": [
+            -10,
+            -9,
+            -8,
+            -7,
+            -6,
+            -5,
+            -4,
+            -3,
+            -2,
+            -1,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ]
+        },
+        {
+          "name": "BALANCE",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        }
+      ]
+    },
+    {
+      "id": "envelope-generator-filter",
+      "name": "ENVELOPE GENERATOR FILTER",
+      "category": "FILTER",
+      "params": [
+        {
+          "name": "FREQ1",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "FREQ2",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "RESO",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "TYPE",
+          "type": "list",
+          "values": [
+            "HPF2",
+            "HPF4",
+            "BPF2",
+            "BPF4",
+            "LPF2",
+            "LPF4"
+          ]
+        },
+        {
+          "name": "SPEED",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "BALANCE",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "VOL",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        }
+      ]
+    },
+    {
+      "id": "sequence-filter",
+      "name": "SEQUENCE FILTER",
+      "category": "FILTER",
+      "params": [
+        {
+          "name": "STEP",
+          "type": "range",
+          "min": 2,
+          "max": 8
+        },
+        {
+          "name": "PATTERN",
+          "type": "range",
+          "min": 1,
+          "max": 8
+        },
+        {
+          "name": "SPEED",
+          "type": "range",
+          "min": 1,
+          "max": 50
+        },
+        {
+          "name": "RESO",
+          "type": "range",
+          "min": 0,
+          "max": 10
+        }
+      ]
+    },
+    {
+      "id": "bass-graphic-eq",
+      "name": "BASS GRAPHIC EQ",
+      "category": "FILTER",
+      "params": [
+        {
+          "name": "50Hz",
+          "type": "range",
+          "min": -12,
+          "max": 12,
+          "decimals": 1,
+          "step": 0.5
+        },
+        {
+          "name": "120Hz",
+          "type": "range",
+          "min": -12,
+          "max": 12,
+          "decimals": 1,
+          "step": 0.5
+        },
+        {
+          "name": "400Hz",
+          "type": "range",
+          "min": -12,
+          "max": 12,
+          "decimals": 1,
+          "step": 0.5
+        },
+        {
+          "name": "500Hz",
+          "type": "range",
+          "min": -12,
+          "max": 12,
+          "decimals": 1,
+          "step": 0.5
+        },
+        {
+          "name": "800Hz",
+          "type": "range",
+          "min": -12,
+          "max": 12,
+          "decimals": 1,
+          "step": 0.5
+        },
+        {
+          "name": "4.5kHz",
+          "type": "range",
+          "min": -12,
+          "max": 12,
+          "decimals": 1,
+          "step": 0.5
+        },
+        {
+          "name": "10kHz",
+          "type": "range",
+          "min": -12,
+          "max": 12,
+          "decimals": 1,
+          "step": 0.5
+        },
+        {
+          "name": "VOL",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        }
+      ]
+    },
+    {
+      "id": "stereo-bass-graphic-eq",
+      "name": "STEREO BASS GRAPHIC EQ",
+      "category": "FILTER",
+      "params": [
+        {
+          "name": "50Hz",
+          "type": "range",
+          "min": -12,
+          "max": 12,
+          "decimals": 1,
+          "step": 0.5
+        },
+        {
+          "name": "120Hz",
+          "type": "range",
+          "min": -12,
+          "max": 12,
+          "decimals": 1,
+          "step": 0.5
+        },
+        {
+          "name": "400Hz",
+          "type": "range",
+          "min": -12,
+          "max": 12,
+          "decimals": 1,
+          "step": 0.5
+        },
+        {
+          "name": "500Hz",
+          "type": "range",
+          "min": -12,
+          "max": 12,
+          "decimals": 1,
+          "step": 0.5
+        },
+        {
+          "name": "800Hz",
+          "type": "range",
+          "min": -12,
+          "max": 12,
+          "decimals": 1,
+          "step": 0.5
+        },
+        {
+          "name": "4.5kHz",
+          "type": "range",
+          "min": -12,
+          "max": 12,
+          "decimals": 1,
+          "step": 0.5
+        },
+        {
+          "name": "10kHz",
+          "type": "range",
+          "min": -12,
+          "max": 12,
+          "decimals": 1,
+          "step": 0.5
+        },
+        {
+          "name": "VOL",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        }
+      ]
+    },
+    {
+      "id": "bass-parametric-eq",
+      "name": "BASS PARAMETRIC EQ",
+      "category": "FILTER",
+      "params": [
+        {
+          "name": "FREQ",
+          "type": "list",
+          "values": [
+            "20 Hz",
+            "25 Hz",
+            "32 Hz",
+            "40 Hz",
+            "50 Hz",
+            "63 Hz",
+            "70 Hz",
+            "80 Hz",
+            "100 Hz",
+            "120 Hz",
+            "140 Hz",
+            "150 Hz",
+            "160 Hz",
+            "180 Hz",
+            "200 Hz",
+            "250 Hz",
+            "300 Hz",
+            "350 Hz",
+            "400 Hz",
+            "450 Hz",
+            "500 Hz",
+            "630 Hz",
+            "800 Hz",
+            "1.0 kHz",
+            "1.2 kHz",
+            "1.6 kHz",
+            "2.0 kHz",
+            "2.5 kHz",
+            "3.0 kHz",
+            "3.6 kHz",
+            "4.0 kHz",
+            "4.5 kHz",
+            "6.3 kHz",
+            "8.0 kHz",
+            "10 kHz",
+            "12 kHz",
+            "16 kHz",
+            "20 kHz"
+          ]
+        },
+        {
+          "name": "Q",
+          "type": "range",
+          "min": 0.5,
+          "max": 16,
+          "decimals": 1,
+          "steps": [
+            {
+              "from": 0.5,
+              "to": 5,
+              "step": 0.1
+            },
+            {
+              "from": 5.5,
+              "to": 16,
+              "step": 0.5
+            }
+          ]
+        },
+        {
+          "name": "GAIN",
+          "type": "range",
+          "min": -20,
+          "max": 20,
+          "decimals": 1,
+          "step": 0.5
+        },
+        {
+          "name": "VOL",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        }
+      ]
+    },
+    {
+      "id": "low-eq",
+      "name": "LOW EQ",
+      "category": "FILTER",
+      "params": [
+        {
+          "name": "TYPE",
+          "type": "list",
+          "values": [
+            "SHELF",
+            "HPF"
+          ]
+        },
+        {
+          "name": "FREQ",
+          "type": "list",
+          "values": [
+            "20 Hz",
+            "30 Hz",
+            "40 Hz",
+            "50 Hz",
+            "60 Hz",
+            "70 Hz",
+            "80 Hz",
+            "90 Hz",
+            "100 Hz",
+            "110 Hz",
+            "120 Hz",
+            "130 Hz",
+            "140 Hz",
+            "150 Hz",
+            "160 Hz",
+            "170 Hz",
+            "180 Hz",
+            "190 Hz",
+            "200 Hz",
+            "210 Hz",
+            "220 Hz",
+            "230 Hz",
+            "240 Hz",
+            "250 Hz",
+            "260 Hz",
+            "270 Hz",
+            "280 Hz",
+            "290 Hz",
+            "300 Hz",
+            "310 Hz",
+            "320 Hz",
+            "330 Hz",
+            "340 Hz",
+            "350 Hz",
+            "360 Hz",
+            "370 Hz",
+            "380 Hz",
+            "390 Hz",
+            "400 Hz",
+            "410 Hz",
+            "420 Hz",
+            "430 Hz",
+            "440 Hz",
+            "450 Hz",
+            "460 Hz",
+            "470 Hz",
+            "480 Hz",
+            "490 Hz",
+            "500 Hz",
+            "520 Hz",
+            "540 Hz",
+            "560 Hz",
+            "580 Hz",
+            "600 Hz",
+            "620 Hz",
+            "640 Hz"
+          ]
+        },
+        {
+          "name": "GAIN",
+          "type": "range",
+          "min": -12,
+          "max": 12,
+          "decimals": 1,
+          "step": 0.5
+        },
+        {
+          "name": "VOL",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        }
+      ]
+    },
+    {
+      "id": "high-eq",
+      "name": "HIGH EQ",
+      "category": "FILTER",
+      "params": [
+        {
+          "name": "TYPE",
+          "type": "list",
+          "values": [
+            "SHELF",
+            "LPF"
+          ]
+        },
+        {
+          "name": "FREQ",
+          "type": "list",
+          "values": [
+            "500 Hz",
+            "600 Hz",
+            "700 Hz",
+            "800 Hz",
+            "900 Hz",
+            "1.0 kHz",
+            "1.2 kHz",
+            "1.4 kHz",
+            "1.6 kHz",
+            "1.8 kHz",
+            "2.0 kHz",
+            "2.2 kHz",
+            "2.4 kHz",
+            "2.6 kHz",
+            "2.8 kHz",
+            "3.0 kHz",
+            "3.2 kHz",
+            "3.4 kHz",
+            "3.6 kHz",
+            "3.8 kHz",
+            "4.0 kHz",
+            "4.2 kHz",
+            "4.4 kHz",
+            "4.6 kHz",
+            "4.8 kHz",
+            "5.0 kHz",
+            "5.2 kHz",
+            "5.4 kHz",
+            "5.6 kHz",
+            "5.8 kHz",
+            "6.0 kHz",
+            "6.2 kHz",
+            "6.4 kHz",
+            "6.6 kHz",
+            "6.8 kHz",
+            "7.0 kHz",
+            "7.2 kHz",
+            "7.4 kHz",
+            "7.6 kHz",
+            "7.8 kHz",
+            "8.0 kHz",
+            "8.2 kHz",
+            "8.4 kHz",
+            "8.6 kHz",
+            "8.8 kHz",
+            "9.0 kHz",
+            "9.2 kHz",
+            "9.4 kHz",
+            "9.6 kHz",
+            "9.8 kHz",
+            "10 kHz",
+            "12 kHz",
+            "14 kHz",
+            "16 kHz",
+            "18 kHz",
+            "20 kHz"
+          ]
+        },
+        {
+          "name": "GAIN",
+          "type": "range",
+          "min": -12,
+          "max": 12,
+          "decimals": 1,
+          "step": 0.5
+        },
+        {
+          "name": "VOL",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        }
+      ]
+    },
+    {
+      "id": "splitter",
+      "name": "SPLITTER",
+      "category": "FILTER",
+      "params": [
+        {
+          "name": "FREQ",
+          "type": "list",
+          "values": [
+            "80 Hz",
+            "100 Hz",
+            "125 Hz",
+            "160 Hz",
+            "200 Hz",
+            "250 Hz",
+            "315 Hz",
+            "400 Hz",
+            "500 Hz",
+            "630 Hz",
+            "800 Hz",
+            "1.0 kHz",
+            "1.3 kHz",
+            "1.6 kHz",
+            "2.0 kHz",
+            "2.5 kHz"
+          ]
+        },
+        {
+          "name": "LO",
+          "type": "range",
+          "min": 0,
+          "max": 100,
+          "step": 2
+        },
+        {
+          "name": "HI",
+          "type": "range",
+          "min": 0,
+          "max": 100,
+          "step": 2
+        },
+        {
+          "name": "VOL",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        }
+      ]
+    },
+    {
+      "id": "exciter",
+      "name": "EXCITER",
+      "category": "FILTER",
+      "params": [
+        {
+          "name": "BASS",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "TREBLE",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "VOL",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "ON/OFF",
+          "type": "list",
+          "values": [
+            "LATCH",
+            "UNLATCH"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ep-drive",
+      "name": "EP DRIVE",
+      "category": "DRIVE",
+      "params": [
+        {
+          "name": "GAIN",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "BASS",
+          "type": "range",
+          "min": -10,
+          "max": 10
+        },
+        {
+          "name": "TREBLE",
+          "type": "range",
+          "min": -10,
+          "max": 10
+        },
+        {
+          "name": "VOL",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        }
+      ]
+    },
+    {
+      "id": "rc-drive",
+      "name": "RC DRIVE",
+      "category": "DRIVE",
+      "params": [
+        {
+          "name": "GAIN",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "BASS",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "TREBLE",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "VOL",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        }
+      ]
+    },
+    {
+      "id": "bass-ts-drive",
+      "name": "BASS TS DRIVE",
+      "category": "DRIVE",
+      "params": [
+        {
+          "name": "GAIN",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "TONE",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "BALANCE",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "VOL",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        }
+      ]
+    },
+    {
+      "id": "bass-over-drive",
+      "name": "BASS OVER DRIVE",
+      "category": "DRIVE",
+      "params": [
+        {
+          "name": "GAIN",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "TONE",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "BALANCE",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "VOL",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        }
+      ]
+    },
+    {
+      "id": "blueberry-drive",
+      "name": "BLUEBERRY DRIVE",
+      "category": "DRIVE",
+      "params": [
+        {
+          "name": "GAIN",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "TONE",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "BLEND",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "VOL",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        }
+      ]
+    },
+    {
+      "id": "dark-overdrive",
+      "name": "DARK OVERDRIVE",
+      "category": "DRIVE",
+      "params": [
+        {
+          "name": "GAIN",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "ATTACK",
+          "type": "list",
+          "values": [
+            "CUT",
+            "FLAT",
+            "BOOST"
+          ]
+        },
+        {
+          "name": "BLEND",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "VOL",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        }
+      ]
+    },
+    {
+      "id": "squeak-distortion",
+      "name": "SQUEAK DISTORTION",
+      "category": "DRIVE",
+      "params": [
+        {
+          "name": "GAIN",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "FILTER",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "VOL",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "DRY",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        }
+      ]
+    },
+    {
+      "id": "voodoo-b-distortion",
+      "name": "VOODOO-B DISTORTION",
+      "category": "DRIVE",
+      "params": [
+        {
+          "name": "GAIN",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "TONE",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "BLEND",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "VOL",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        }
+      ]
+    },
+    {
+      "id": "bass-octave-fuzz",
+      "name": "BASS OCTAVE FUZZ",
+      "category": "DRIVE",
+      "params": [
+        {
+          "name": "BOOST",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "TONE",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "FUZZ",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "DRY",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        }
+      ]
+    },
+    {
+      "id": "new-york-muff-fuzz",
+      "name": "NEW YORK MUFF FUZZ",
+      "category": "DRIVE",
+      "params": [
+        {
+          "name": "SUSTAIN",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "TONE",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "BALANCE",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "VOL",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        }
+      ]
+    },
+    {
+      "id": "bass-fuzz-smile",
+      "name": "BASS FUZZ SMILE",
+      "category": "DRIVE",
+      "params": [
+        {
+          "name": "GAIN",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "TONE",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "BALANCE",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "VOL",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        }
+      ]
+    },
+    {
+      "id": "bass-metal-drive",
+      "name": "BASS METAL DRIVE",
+      "category": "DRIVE",
+      "params": [
+        {
+          "name": "GAIN",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "TONE",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "BALANCE",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "VOL",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        }
+      ]
+    },
+    {
+      "id": "ts-boost-drive",
+      "name": "TS+BOOST DRIVE",
+      "category": "DRIVE",
+      "params": [
+        {
+          "name": "GAIN",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "TONE",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "VOL",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "COMP",
+          "type": "range",
+          "min": 0,
+          "max": 2
+        },
+        {
+          "name": "BOOST",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "BASS",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "TREBLE",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "ORDER",
+          "type": "list",
+          "values": [
+            "BOOST-OD",
+            "OD-BOOST"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bass-driver-preamp",
+      "name": "BASS DRIVER PREAMP",
+      "category": "PREAMP",
+      "params": [
+        {
+          "name": "BASS",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "TREBLE",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "PRESENC",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "BLEND",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "GAIN",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "VOL",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "MID-FREQ",
+          "type": "list",
+          "values": [
+            "500 Hz",
+            "1.0 kHz"
+          ]
+        },
+        {
+          "name": "MID",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        }
+      ]
+    },
+    {
+      "id": "di-plus-preamp",
+      "name": "D.I PLUS PREAMP",
+      "category": "PREAMP",
+      "params": [
+        {
+          "name": "BASS",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "MID",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "TREBLE",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "COLOR",
+          "type": "list",
+          "values": [
+            "OFF",
+            "ON"
+          ]
+        },
+        {
+          "name": "CHANNEL",
+          "type": "list",
+          "values": [
+            "CLEAN",
+            "DIST"
+          ]
+        },
+        {
+          "name": "BLEND",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "GAIN",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "VOL",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        }
+      ]
+    },
+    {
+      "id": "dark-preamp",
+      "name": "DARK PREAMP",
+      "category": "PREAMP",
+      "params": [
+        {
+          "name": "BASS",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "LO-MID",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "HI-MID",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "TREBLE",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "BLEND",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "GAIN",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "VOL",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "BOOST",
+          "type": "list",
+          "values": [
+            "OFF",
+            "LO",
+            "HI",
+            "LO+HI"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "clear-driver-preamp",
+      "name": "CLEAR DRIVER PREAMP",
+      "category": "PREAMP",
+      "params": [
+        {
+          "name": "BASS",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "MID-FREQ",
+          "type": "list",
+          "values": [
+            "100 Hz",
+            "110 Hz",
+            "120 Hz",
+            "130 Hz",
+            "140 Hz",
+            "150 Hz",
+            "160 Hz",
+            "170 Hz",
+            "180 Hz",
+            "190 Hz",
+            "200 Hz",
+            "250 Hz",
+            "300 Hz",
+            "350 Hz",
+            "400 Hz",
+            "450 Hz",
+            "500 Hz",
+            "550 Hz",
+            "600 Hz",
+            "650 Hz",
+            "700 Hz",
+            "750 Hz",
+            "800 Hz",
+            "850 Hz",
+            "900 Hz",
+            "950 Hz",
+            "1.0 kHz"
+          ]
+        },
+        {
+          "name": "MID",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "TREBLE",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "PRESENC",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "BLEND",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "GAIN",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "VOL",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        }
+      ]
+    },
+    {
+      "id": "1073-preamp",
+      "name": "1073 PREAMP",
+      "category": "PREAMP",
+      "params": [
+        {
+          "name": "GAIN",
+          "type": "range",
+          "min": 20,
+          "max": 50,
+          "step": 5
+        },
+        {
+          "name": "BASS-F",
+          "type": "list",
+          "values": [
+            "55 Hz",
+            "220 Hz"
+          ]
+        },
+        {
+          "name": "BASS",
+          "type": "range",
+          "min": -50,
+          "max": 50
+        },
+        {
+          "name": "MID-F",
+          "type": "list",
+          "values": [
+            "350 Hz",
+            "700 Hz",
+            "1.6 kHz",
+            "3.2 kHz"
+          ]
+        },
+        {
+          "name": "MID",
+          "type": "range",
+          "min": -50,
+          "max": 50
+        },
+        {
+          "name": "TRBL-F",
+          "type": "list",
+          "values": [
+            "10 kHz",
+            "16 kHz"
+          ]
+        },
+        {
+          "name": "TREBLE",
+          "type": "range",
+          "min": -50,
+          "max": 50
+        },
+        {
+          "name": "VOL",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        }
+      ]
+    },
+    {
+      "id": "solid-preamp",
+      "name": "SOLID PREAMP",
+      "category": "PREAMP",
+      "params": [
+        {
+          "name": "GAIN",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "HARMNIC",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "LOTYPE",
+          "type": "list",
+          "values": [
+            "SHELF",
+            "PEQ"
+          ]
+        },
+        {
+          "name": "LO-FREQ",
+          "type": "list",
+          "values": [
+            "40 Hz",
+            "41 Hz",
+            "42 Hz",
+            "43 Hz",
+            "44 Hz",
+            "45 Hz",
+            "46 Hz",
+            "47 Hz",
+            "49 Hz",
+            "50 Hz",
+            "51 Hz",
+            "52 Hz",
+            "53 Hz",
+            "54 Hz",
+            "56 Hz",
+            "57 Hz",
+            "58 Hz",
+            "59 Hz",
+            "60 Hz",
+            "61 Hz",
+            "62 Hz",
+            "66 Hz",
+            "69 Hz",
+            "73 Hz",
+            "76 Hz",
+            "80 Hz",
+            "83 Hz",
+            "86 Hz",
+            "90 Hz",
+            "93 Hz",
+            "97 Hz",
+            "101 Hz",
+            "106 Hz",
+            "110 Hz",
+            "115 Hz",
+            "120 Hz",
+            "124 Hz",
+            "129 Hz",
+            "133 Hz",
+            "138 Hz",
+            "142 Hz",
+            "146 Hz",
+            "149 Hz",
+            "153 Hz",
+            "156 Hz",
+            "160 Hz",
+            "163 Hz",
+            "166 Hz",
+            "170 Hz",
+            "173 Hz",
+            "177 Hz",
+            "182 Hz",
+            "188 Hz",
+            "194 Hz",
+            "199 Hz",
+            "205 Hz",
+            "211 Hz",
+            "217 Hz",
+            "222 Hz",
+            "228 Hz",
+            "234 Hz",
+            "245 Hz",
+            "257 Hz",
+            "268 Hz",
+            "280 Hz",
+            "291 Hz",
+            "302 Hz",
+            "314 Hz",
+            "325 Hz",
+            "337 Hz",
+            "348 Hz",
+            "360 Hz",
+            "371 Hz",
+            "382 Hz",
+            "394 Hz",
+            "405 Hz",
+            "417 Hz",
+            "428 Hz",
+            "440 Hz",
+            "451 Hz",
+            "462 Hz",
+            "472 Hz",
+            "481 Hz",
+            "490 Hz",
+            "499 Hz",
+            "508 Hz",
+            "517 Hz",
+            "526 Hz",
+            "536 Hz",
+            "545 Hz",
+            "554 Hz",
+            "558 Hz",
+            "563 Hz",
+            "568 Hz",
+            "572 Hz",
+            "577 Hz",
+            "581 Hz",
+            "586 Hz",
+            "590 Hz",
+            "595 Hz",
+            "600 Hz"
+          ]
+        },
+        {
+          "name": "LO",
+          "type": "range",
+          "min": -50,
+          "max": 50
+        },
+        {
+          "name": "HI-FREQ",
+          "type": "list",
+          "values": [
+            "1.5 kHz",
+            "1.6 kHz",
+            "1.7 kHz",
+            "1.8 kHz",
+            "1.9 kHz",
+            "2.0 kHz",
+            "2.1 kHz",
+            "2.2 kHz",
+            "2.3 kHz",
+            "2.4 kHz",
+            "2.5 kHz",
+            "2.6 kHz",
+            "2.7 kHz",
+            "2.8 kHz",
+            "2.9 kHz",
+            "3.0 kHz",
+            "3.1 kHz",
+            "3.2 kHz",
+            "3.3 kHz",
+            "3.4 kHz",
+            "3.5 kHz",
+            "3.6 kHz",
+            "3.8 kHz",
+            "4.0 kHz",
+            "4.2 kHz",
+            "4.4 kHz",
+            "4.6 kHz",
+            "4.8 kHz",
+            "5.0 kHz",
+            "5.2 kHz",
+            "5.4 kHz",
+            "5.6 kHz",
+            "5.7 kHz",
+            "5.9 kHz",
+            "6.1 kHz",
+            "6.3 kHz",
+            "6.5 kHz",
+            "6.7 kHz",
+            "6.9 kHz",
+            "7.1 kHz",
+            "7.3 kHz",
+            "7.5 kHz",
+            "7.7 kHz",
+            "7.9 kHz",
+            "8.1 kHz",
+            "8.3 kHz",
+            "8.5 kHz",
+            "8.7 kHz",
+            "8.9 kHz",
+            "9.1 kHz",
+            "9.3 kHz",
+            "9.5 kHz",
+            "9.6 kHz",
+            "9.8 kHz",
+            "10.0 kHz",
+            "10.2 kHz",
+            "10.4 kHz",
+            "10.6 kHz",
+            "10.8 kHz",
+            "11.0 kHz",
+            "11.2 kHz",
+            "11.5 kHz",
+            "11.8 kHz",
+            "12.1 kHz",
+            "12.4 kHz",
+            "12.7 kHz",
+            "13.0 kHz",
+            "13.3 kHz",
+            "13.6 kHz",
+            "13.8 kHz",
+            "14.1 kHz",
+            "14.5 kHz",
+            "14.9 kHz",
+            "15.3 kHz",
+            "15.7 kHz",
+            "16.1 kHz",
+            "16.5 kHz",
+            "16.9 kHz",
+            "17.3 kHz",
+            "17.7 kHz",
+            "18.0 kHz",
+            "18.2 kHz",
+            "18.4 kHz",
+            "18.6 kHz",
+            "18.8 kHz",
+            "19.0 kHz",
+            "19.2 kHz",
+            "19.4 kHz",
+            "19.6 kHz",
+            "19.8 kHz",
+            "20.0 kHz",
+            "20.2 kHz",
+            "20.4 kHz",
+            "20.6 kHz",
+            "20.8 kHz",
+            "21.0 kHz",
+            "21.2 kHz",
+            "21.4 kHz",
+            "21.6 kHz",
+            "21.8 kHz",
+            "22.0 kHz"
+          ]
+        },
+        {
+          "name": "HI",
+          "type": "range",
+          "min": -50,
+          "max": 50
+        },
+        {
+          "name": "VOL",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        }
+      ]
+    },
+    {
+      "id": "di-5-preamp",
+      "name": "DI-5 PREAMP",
+      "category": "PREAMP",
+      "params": [
+        {
+          "name": "GAIN",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "TONE",
+          "type": "list",
+          "values": [
+            "OFF",
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ]
+        },
+        {
+          "name": "HICUT",
+          "type": "list",
+          "values": [
+            "OFF",
+            "ON"
+          ]
+        },
+        {
+          "name": "VOL",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        }
+      ]
+    },
+    {
+      "id": "sb-preamp-1",
+      "name": "SB PREAMP 1",
+      "category": "PREAMP",
+      "params": [
+        {
+          "name": "BASS",
+          "type": "range",
+          "min": 0,
+          "max": 10
+        },
+        {
+          "name": "MID",
+          "type": "range",
+          "min": -10,
+          "max": 10
+        },
+        {
+          "name": "TREBLE",
+          "type": "range",
+          "min": 0,
+          "max": 10
+        },
+        {
+          "name": "VOL",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        }
+      ]
+    },
+    {
+      "id": "bbb-preamp",
+      "name": "BBB PREAMP",
+      "category": "PREAMP",
+      "params": [
+        {
+          "name": "GAIN",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "BASS",
+          "type": "range",
+          "min": -10,
+          "max": 10
+        },
+        {
+          "name": "TREBLE",
+          "type": "range",
+          "min": -10,
+          "max": 10
+        },
+        {
+          "name": "VOL",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        }
+      ]
+    },
+    {
+      "id": "super-low-preamp",
+      "name": "SUPER LOW PREAMP",
+      "category": "PREAMP",
+      "params": [
+        {
+          "name": "GAIN",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "ENHANCE",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "SUB",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "LO",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "MID",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "HI",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "BALANCE",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "VOL",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        }
+      ]
+    },
+    {
+      "id": "djent-preamp",
+      "name": "DJENT PREAMP",
+      "category": "PREAMP",
+      "params": [
+        {
+          "name": "BASS",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "LO-MID",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "HI-MID",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "TREBLE",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "HIBOOST",
+          "type": "list",
+          "values": [
+            "OFF",
+            "ON"
+          ]
+        },
+        {
+          "name": "LOCUT",
+          "type": "list",
+          "values": [
+            "OFF",
+            "20 Hz",
+            "30 Hz",
+            "40 Hz",
+            "50 Hz",
+            "60 Hz",
+            "80 Hz",
+            "100 Hz",
+            "120 Hz"
+          ]
+        },
+        {
+          "name": "GAIN",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "VOL",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        }
+      ]
+    },
+    {
+      "id": "clone-chorus",
+      "name": "CLONE CHORUS",
+      "category": "MODULATION",
+      "params": [
+        {
+          "name": "DEPTH",
+          "type": "list",
+          "values": [
+            1,
+            2
+          ]
+        },
+        {
+          "name": "RATE",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "TONE",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "MIX",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        }
+      ]
+    },
+    {
+      "id": "chorus-one",
+      "name": "CHORUS ONE",
+      "category": "MODULATION",
+      "params": [
+        {
+          "name": "DEPTH",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "RATE",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "TONE",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "MIX",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        }
+      ]
+    },
+    {
+      "id": "tri-chorus",
+      "name": "TRI CHORUS",
+      "category": "MODULATION",
+      "params": [
+        {
+          "name": "DEPTH",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "SPEED",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "TONE",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "MIX",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        }
+      ]
+    },
+    {
+      "id": "bass-stereo-chorus",
+      "name": "BASS STEREO CHORUS",
+      "category": "MODULATION",
+      "params": [
+        {
+          "name": "DEPTH",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "RATE",
+          "type": "range",
+          "min": 1,
+          "max": 50
+        },
+        {
+          "name": "LOCUT",
+          "type": "list",
+          "values": [
+            "OFF",
+            "60 Hz",
+            "120 Hz",
+            "180 Hz",
+            "200 Hz",
+            "280 Hz",
+            "340 Hz",
+            "400 Hz",
+            "500 Hz",
+            "630 Hz",
+            "800 Hz"
+          ]
+        },
+        {
+          "name": "MIX",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        }
+      ]
+    },
+    {
+      "id": "bass-vintage-flanger",
+      "name": "BASS VINTAGE FLANGER",
+      "category": "MODULATION",
+      "params": [
+        {
+          "name": "DEPTH",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "RATE",
+          "type": "range",
+          "min": 0,
+          "max": 50
+        },
+        {
+          "name": "RESO",
+          "type": "range",
+          "min": -10,
+          "max": 10
+        },
+        {
+          "name": "LOCUT",
+          "type": "list",
+          "values": [
+            "OFF",
+            "60 Hz",
+            "120 Hz",
+            "180 Hz",
+            "200 Hz",
+            "280 Hz",
+            "340 Hz",
+            "400 Hz",
+            "500 Hz",
+            "630 Hz",
+            "800 Hz"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kick-flanger",
+      "name": "KICK FLANGER",
+      "category": "MODULATION",
+      "params": [
+        {
+          "name": "PRE DLY",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "DEPTH",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "RATE",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "RESO",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "MIX",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "RESET-F",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "ON/OFF",
+          "type": "list",
+          "values": [
+            "LATCH",
+            "UNLATCH"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bass-detune",
+      "name": "BASS DETUNE",
+      "category": "MODULATION",
+      "params": [
+        {
+          "name": "CENT",
+          "type": "range",
+          "min": -50,
+          "max": 50,
+          "step": 2
+        },
+        {
+          "name": "PRE DLY",
+          "type": "range",
+          "min": 0,
+          "max": 50
+        },
+        {
+          "name": "TONE",
+          "type": "range",
+          "min": 0,
+          "max": 10
+        },
+        {
+          "name": "MIX",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        }
+      ]
+    },
+    {
+      "id": "tremolo",
+      "name": "TREMOLO",
+      "category": "MODULATION",
+      "params": [
+        {
+          "name": "WAVE",
+          "type": "list",
+          "values": [
+            "TRIANGLE",
+            "TUBE",
+            "SQUARE"
+          ]
+        },
+        {
+          "name": "DEPTH",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "RATE",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "VOL",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        }
+      ]
+    },
+    {
+      "id": "phaser",
+      "name": "PHASER",
+      "category": "MODULATION",
+      "params": [
+        {
+          "name": "COLOR",
+          "type": "list",
+          "values": [
+            "4 STG",
+            "8 STG",
+            "INV 4",
+            "INV 8"
+          ]
+        },
+        {
+          "name": "DEPTH",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "RATE",
+          "type": "range",
+          "min": 1,
+          "max": 50
+        },
+        {
+          "name": "RESO",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        }
+      ]
+    },
+    {
+      "id": "bass-phaser",
+      "name": "BASS PHASER",
+      "category": "MODULATION",
+      "params": [
+        {
+          "name": "COLOR",
+          "type": "list",
+          "values": [
+            1,
+            2
+          ]
+        },
+        {
+          "name": "DEPTH",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "RATE",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "RESO",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        }
+      ]
+    },
+    {
+      "id": "the-vibe",
+      "name": "THE VIBE",
+      "category": "MODULATION",
+      "params": [
+        {
+          "name": "SPEED",
+          "type": "range",
+          "min": 0,
+          "max": 50
+        },
+        {
+          "name": "DEPTH",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "MODE",
+          "type": "list",
+          "values": [
+            "VIBRT",
+            "CHORS"
+          ]
+        },
+        {
+          "name": "VOL",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        }
+      ]
+    },
+    {
+      "id": "bass-octaver",
+      "name": "BASS OCTAVER",
+      "category": "PITCH SHIFT",
+      "params": [
+        {
+          "name": "OCT",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "LO",
+          "type": "range",
+          "min": 0,
+          "max": 10
+        },
+        {
+          "name": "HI",
+          "type": "range",
+          "min": 0,
+          "max": 10
+        },
+        {
+          "name": "DRY",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        }
+      ]
+    },
+    {
+      "id": "bass-analog-octaver",
+      "name": "BASS ANALOG OCTAVER",
+      "category": "PITCH SHIFT",
+      "params": [
+        {
+          "name": "OCT1",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "OCT2",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "MOD",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "DRY",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        }
+      ]
+    },
+    {
+      "id": "pitchshift",
+      "name": "PITCHSHIFT",
+      "category": "PITCH SHIFT",
+      "params": [
+        {
+          "name": "SHIFT",
+          "type": "list",
+          "values": [
+            -12,
+            -11,
+            -10,
+            -9,
+            -8,
+            -7,
+            -6,
+            -5,
+            -4,
+            -3,
+            -2,
+            -1,
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            24
+          ]
+        },
+        {
+          "name": "FINE",
+          "type": "range",
+          "min": -25,
+          "max": 25
+        },
+        {
+          "name": "TONE",
+          "type": "range",
+          "min": 0,
+          "max": 10
+        },
+        {
+          "name": "BALANCE",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        }
+      ]
+    },
+    {
+      "id": "bass-mono-pitch-shifter",
+      "name": "BASS MONO PITCH SHIFTER",
+      "category": "PITCH SHIFT",
+      "params": [
+        {
+          "name": "SHIFT",
+          "type": "list",
+          "values": [
+            -12,
+            -11,
+            -10,
+            -9,
+            -8,
+            -7,
+            -6,
+            -5,
+            -4,
+            -3,
+            -2,
+            -1,
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            24
+          ]
+        },
+        {
+          "name": "FINE",
+          "type": "range",
+          "min": -25,
+          "max": 25
+        },
+        {
+          "name": "TONE",
+          "type": "range",
+          "min": 0,
+          "max": 10
+        },
+        {
+          "name": "BALANCE",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        }
+      ]
+    },
+    {
+      "id": "harmony-pitch-shifter",
+      "name": "HARMONY PITCH SHIFTER",
+      "category": "PITCH SHIFT",
+      "params": [
+        {
+          "name": "SCALE",
+          "type": "list",
+          "values": [
+            "-6",
+            "-5",
+            "-4",
+            "-3",
+            "-m",
+            "m",
+            "3",
+            "4",
+            "5",
+            "6"
+          ]
+        },
+        {
+          "name": "KEY",
+          "type": "list",
+          "values": [
+            "C",
+            "C#",
+            "D",
+            "D#",
+            "E",
+            "F",
+            "F#",
+            "G",
+            "G#",
+            "A",
+            "A#",
+            "B"
+          ]
+        },
+        {
+          "name": "TONE",
+          "type": "range",
+          "min": 0,
+          "max": 10
+        },
+        {
+          "name": "MIX",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        }
+      ]
+    },
+    {
+      "id": "bass-polyphonic-pitch-shifter",
+      "name": "BASS POLYPHONIC PITCH SHIFTER",
+      "category": "PITCH SHIFT",
+      "params": [
+        {
+          "name": "SHIFT",
+          "type": "range",
+          "min": -24,
+          "max": 12,
+          "steps": [
+            {
+              "from": -24
+            },
+            {
+              "from": -12,
+              "to": -1,
+              "step": 1
+            },
+            {
+              "from": 1,
+              "to": 12,
+              "step": 1
+            }
+          ]
+        },
+        {
+          "name": "TONE",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "WET",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "DRY",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        }
+      ]
+    },
+    {
+      "id": "bass-synthesizer",
+      "name": "BASS SYNTHESIZER",
+      "category": "SYNTH",
+      "params": [
+        {
+          "name": "MODE",
+          "type": "list",
+          "values": [
+            "UP",
+            "DOWN"
+          ]
+        },
+        {
+          "name": "SENSE",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "ATTACK",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "RANGE",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "RESO",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "OCT",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "BALANCE",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "VOL",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        }
+      ]
+    },
+    {
+      "id": "z-synthesizer",
+      "name": "Z-SYNTHESIZER",
+      "category": "SYNTH",
+      "params": [
+        {
+          "name": "FREQ",
+          "type": "range",
+          "min": 0,
+          "max": 10
+        },
+        {
+          "name": "RANGE",
+          "type": "range",
+          "min": 0,
+          "max": 20
+        },
+        {
+          "name": "DECAY",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "RESO",
+          "type": "range",
+          "min": 0,
+          "max": 20
+        },
+        {
+          "name": "WAVE",
+          "type": "list",
+          "values": [
+            "SAW",
+            "SQUARE"
+          ]
+        },
+        {
+          "name": "TONE",
+          "type": "range",
+          "min": 0,
+          "max": 10
+        },
+        {
+          "name": "BALANCE",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "VOL",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        }
+      ]
+    },
+    {
+      "id": "bass-talk-synthesizer",
+      "name": "BASS TALK SYNTHESIZER",
+      "category": "SYNTH",
+      "params": [
+        {
+          "name": "TYPE",
+          "type": "list",
+          "values": [
+            "IA",
+            "UE",
+            "UA",
+            "OA"
+          ]
+        },
+        {
+          "name": "SENSE",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "ATTACK",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "RESO",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "TONE",
+          "type": "range",
+          "min": 0,
+          "max": 10
+        },
+        {
+          "name": "OCT",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "BALANCE",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "VOL",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        }
+      ]
+    },
+    {
+      "id": "delay",
+      "name": "DELAY",
+      "category": "DELAY",
+      "params": [
+        {
+          "name": "TIME",
+          "type": "range",
+          "min": 1,
+          "max": 4000,
+          "stepsByMode": {
+            "param": "MODE",
+            "SHORT": [
+              {
+                "from": 1,
+                "to": 599,
+                "step": 1
+              }
+            ],
+            "LONG": [
+              {
+                "from": 600,
+                "to": 4000,
+                "step": 10
+              }
+            ]
+          }
+        },
+        {
+          "name": "MODE",
+          "type": "list",
+          "values": [
+            "SHORT",
+            "LONG"
+          ]
+        },
+        {
+          "name": "REPEAT",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "MIX",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        }
+      ]
+    },
+    {
+      "id": "analog-delay",
+      "name": "ANALOG DELAY",
+      "category": "DELAY",
+      "params": [
+        {
+          "name": "TIME",
+          "type": "range",
+          "min": 1,
+          "max": 4000,
+          "stepsByMode": {
+            "param": "MODE",
+            "SHORT": [
+              {
+                "from": 1,
+                "to": 599,
+                "step": 1
+              }
+            ],
+            "LONG": [
+              {
+                "from": 600,
+                "to": 4000,
+                "step": 10
+              }
+            ]
+          }
+        },
+        {
+          "name": "MODE",
+          "type": "list",
+          "values": [
+            "SHORT",
+            "LONG"
+          ]
+        },
+        {
+          "name": "REPEAT",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "MIX",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        }
+      ]
+    },
+    {
+      "id": "tape-echo",
+      "name": "TAPE ECHO",
+      "category": "DELAY",
+      "params": [
+        {
+          "name": "TIME",
+          "type": "range",
+          "min": 1,
+          "max": 2000,
+          "stepsByMode": {
+            "param": "MODE",
+            "SHORT": [
+              {
+                "from": 1,
+                "to": 599,
+                "step": 1
+              }
+            ],
+            "LONG": [
+              {
+                "from": 600,
+                "to": 2000,
+                "step": 10
+              }
+            ]
+          }
+        },
+        {
+          "name": "MODE",
+          "type": "list",
+          "values": [
+            "SHORT",
+            "LONG"
+          ]
+        },
+        {
+          "name": "REPEAT",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "MIX",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        }
+      ]
+    },
+    {
+      "id": "dual-delay",
+      "name": "DUAL DELAY",
+      "category": "DELAY",
+      "params": [
+        {
+          "name": "TIMEA",
+          "type": "range",
+          "min": 0,
+          "max": 1490,
+          "steps": [
+            {
+              "from": 0,
+              "to": 599,
+              "step": 1
+            },
+            {
+              "from": 600,
+              "to": 1490,
+              "step": 10
+            }
+          ]
+        },
+        {
+          "name": "TIMEB",
+          "type": "range",
+          "min": 0,
+          "max": 1490,
+          "steps": [
+            {
+              "from": 0,
+              "to": 599,
+              "step": 1
+            },
+            {
+              "from": 600,
+              "to": 1490,
+              "step": 10
+            }
+          ]
+        },
+        {
+          "name": "MODE",
+          "type": "list",
+          "values": [
+            "TIME"
+          ]
+        },
+        {
+          "name": "BALANCE",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "REP A",
+          "type": "range",
+          "min": 0,
+          "max": 110
+        },
+        {
+          "name": "REP B",
+          "type": "range",
+          "min": 0,
+          "max": 110
+        },
+        {
+          "name": "DLYMX",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "DEPTH",
+          "type": "list",
+          "values": [
+            "MN-0",
+            "MN-1",
+            "MN-2",
+            "MN-3",
+            "MN-4",
+            "MN-5",
+            "MN-6",
+            "MN-7",
+            "MN-8",
+            "MN-9",
+            "MN-10",
+            "MN-11",
+            "MN-12",
+            "MN-13",
+            "MN-14",
+            "MN-15",
+            "MN-16",
+            "MN-17",
+            "MN-18",
+            "MN-19",
+            "MN-20",
+            "MN-21",
+            "MN-22",
+            "MN-23",
+            "MN-24",
+            "MN-25",
+            "MN-26",
+            "MN-27",
+            "MN-28",
+            "MN-29",
+            "MN-30",
+            "MN-31",
+            "MN-32",
+            "MN-33",
+            "MN-34",
+            "MN-35",
+            "MN-36",
+            "MN-37",
+            "MN-38",
+            "MN-39",
+            "MN-40",
+            "MN-41",
+            "MN-42",
+            "MN-43",
+            "MN-44",
+            "MN-45",
+            "MN-46",
+            "MN-47",
+            "MN-48",
+            "MN-49",
+            "MN-50",
+            "ST-0",
+            "ST-1",
+            "ST-2",
+            "ST-3",
+            "ST-4",
+            "ST-5",
+            "ST-6",
+            "ST-7",
+            "ST-8",
+            "ST-9",
+            "ST-10",
+            "ST-11",
+            "ST-12",
+            "ST-13",
+            "ST-14",
+            "ST-15",
+            "ST-16",
+            "ST-17",
+            "ST-18",
+            "ST-19",
+            "ST-20",
+            "ST-21",
+            "ST-22",
+            "ST-23",
+            "ST-24",
+            "ST-25",
+            "ST-26",
+            "ST-27",
+            "ST-28",
+            "ST-29",
+            "ST-30",
+            "ST-31",
+            "ST-32",
+            "ST-33",
+            "ST-34",
+            "ST-35",
+            "ST-36",
+            "ST-37",
+            "ST-38",
+            "ST-39",
+            "ST-40",
+            "ST-41",
+            "ST-42",
+            "ST-43",
+            "ST-44",
+            "ST-45",
+            "ST-46",
+            "ST-47",
+            "ST-48",
+            "ST-49",
+            "ST-50"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reverse-delay",
+      "name": "REVERSE DELAY",
+      "category": "DELAY",
+      "params": [
+        {
+          "name": "TIME",
+          "type": "range",
+          "min": 10,
+          "max": 2000,
+          "stepsByMode": {
+            "param": "MODE",
+            "SHORT": [
+              {
+                "from": 10,
+                "to": 599,
+                "step": 1
+              }
+            ],
+            "LONG": [
+              {
+                "from": 600,
+                "to": 2000,
+                "step": 10
+              }
+            ]
+          }
+        },
+        {
+          "name": "MODE",
+          "type": "list",
+          "values": [
+            "SHORT",
+            "LONG"
+          ]
+        },
+        {
+          "name": "REPEAT",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "BALANCE",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        }
+      ]
+    },
+    {
+      "id": "modulation-delay",
+      "name": "MODULATION DELAY",
+      "category": "DELAY",
+      "params": [
+        {
+          "name": "TIME",
+          "type": "range",
+          "min": 1,
+          "max": 2000,
+          "stepsByMode": {
+            "param": "MODE",
+            "SHORT": [
+              {
+                "from": 1,
+                "to": 599,
+                "step": 1
+              }
+            ],
+            "LONG": [
+              {
+                "from": 600,
+                "to": 2000,
+                "step": 10
+              }
+            ]
+          }
+        },
+        {
+          "name": "MODE",
+          "type": "list",
+          "values": [
+            "SHORT",
+            "LONG"
+          ]
+        },
+        {
+          "name": "REPEAT",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "MIX",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        }
+      ]
+    },
+    {
+      "id": "hold-delay",
+      "name": "HOLD DELAY",
+      "category": "DELAY",
+      "params": [
+        {
+          "name": "TIME",
+          "type": "range",
+          "min": 1,
+          "max": 4000,
+          "stepsByMode": {
+            "param": "MODE",
+            "SHORT": [
+              {
+                "from": 1,
+                "to": 599,
+                "step": 1
+              }
+            ],
+            "LONG": [
+              {
+                "from": 600,
+                "to": 4000,
+                "step": 10
+              }
+            ]
+          }
+        },
+        {
+          "name": "MODE",
+          "type": "list",
+          "values": [
+            "SHORT",
+            "LONG"
+          ]
+        },
+        {
+          "name": "REPEAT",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "HI-DMP",
+          "type": "range",
+          "min": 0,
+          "max": 10
+        },
+        {
+          "name": "TONE",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "MIX",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "P-P",
+          "type": "list",
+          "values": [
+            "MONO",
+            "P-P"
+          ]
+        },
+        {
+          "name": "TAIL",
+          "type": "list",
+          "values": [
+            "OFF",
+            "ON"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "room-reverb",
+      "name": "ROOM REVERB",
+      "category": "REVERB",
+      "params": [
+        {
+          "name": "PRE DLY",
+          "type": "range",
+          "min": 1,
+          "max": 100
+        },
+        {
+          "name": "DECAY",
+          "type": "range",
+          "min": 1,
+          "max": 30
+        },
+        {
+          "name": "MIX",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "TAIL",
+          "type": "list",
+          "values": [
+            "OFF",
+            "ON"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "brght-room-reverb",
+      "name": "BRGHT ROOM REVERB",
+      "category": "REVERB",
+      "params": [
+        {
+          "name": "PRE DLY",
+          "type": "range",
+          "min": 1,
+          "max": 100
+        },
+        {
+          "name": "DECAY",
+          "type": "range",
+          "min": 1,
+          "max": 30
+        },
+        {
+          "name": "TONE",
+          "type": "range",
+          "min": 0,
+          "max": 10
+        },
+        {
+          "name": "MIX",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        }
+      ]
+    },
+    {
+      "id": "spring-reverb",
+      "name": "SPRING REVERB",
+      "category": "REVERB",
+      "params": [
+        {
+          "name": "PRE DLY",
+          "type": "range",
+          "min": 1,
+          "max": 100
+        },
+        {
+          "name": "DECAY",
+          "type": "range",
+          "min": 1,
+          "max": 30
+        },
+        {
+          "name": "MIX",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "TAIL",
+          "type": "list",
+          "values": [
+            "OFF",
+            "ON"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "plate-reverb",
+      "name": "PLATE REVERB",
+      "category": "REVERB",
+      "params": [
+        {
+          "name": "PRE DLY",
+          "type": "range",
+          "min": 1,
+          "max": 200
+        },
+        {
+          "name": "DECAY",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "MIX",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "TAIL",
+          "type": "list",
+          "values": [
+            "OFF",
+            "ON"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hall-reverb",
+      "name": "HALL REVERB",
+      "category": "REVERB",
+      "params": [
+        {
+          "name": "PRE DLY",
+          "type": "range",
+          "min": 1,
+          "max": 100
+        },
+        {
+          "name": "DECAY",
+          "type": "range",
+          "min": 1,
+          "max": 30
+        },
+        {
+          "name": "MIX",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "TAIL",
+          "type": "list",
+          "values": [
+            "OFF",
+            "ON"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "brght-hall-reverb",
+      "name": "BRGHT HALL REVERB",
+      "category": "REVERB",
+      "params": [
+        {
+          "name": "PRE DLY",
+          "type": "range",
+          "min": 1,
+          "max": 100
+        },
+        {
+          "name": "DECAY",
+          "type": "range",
+          "min": 1,
+          "max": 30
+        },
+        {
+          "name": "TONE",
+          "type": "range",
+          "min": 0,
+          "max": 10
+        },
+        {
+          "name": "MIX",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        }
+      ]
+    },
+    {
+      "id": "hd-hall-reverb",
+      "name": "HD HALL REVERB",
+      "category": "REVERB",
+      "params": [
+        {
+          "name": "PRE DLY",
+          "type": "range",
+          "min": 1,
+          "max": 200
+        },
+        {
+          "name": "DECAY",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "MIX",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "TAIL",
+          "type": "list",
+          "values": [
+            "OFF",
+            "ON"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "air-reverb",
+      "name": "AIR REVERB",
+      "category": "REVERB",
+      "params": [
+        {
+          "name": "SIZE",
+          "type": "range",
+          "min": 1,
+          "max": 100
+        },
+        {
+          "name": "REFLECT",
+          "type": "range",
+          "min": 0,
+          "max": 10
+        },
+        {
+          "name": "MIX",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "TAIL",
+          "type": "list",
+          "values": [
+            "OFF",
+            "ON"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "loop-roll",
+      "name": "LOOP ROLL",
+      "category": "SFX",
+      "params": [
+        {
+          "name": "TIME",
+          "type": "range",
+          "min": 10,
+          "max": 4000
+        },
+        {
+          "name": "DUTY",
+          "type": "range",
+          "min": 25,
+          "max": 100
+        },
+        {
+          "name": "BALANCE",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "ON/OFF",
+          "type": "list",
+          "values": [
+            "LATCH",
+            "UNLATCH"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "phaser-distortion",
+      "name": "PHASER+DISTORTION",
+      "category": "SFX",
+      "params": [
+        {
+          "name": "MODE",
+          "type": "range",
+          "min": 1,
+          "max": 4
+        },
+        {
+          "name": "RATE",
+          "type": "range",
+          "min": 0,
+          "max": 50
+        },
+        {
+          "name": "RESO",
+          "type": "range",
+          "min": 0,
+          "max": 10
+        },
+        {
+          "name": "VOL",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        }
+      ]
+    },
+    {
+      "id": "fretless-simulator",
+      "name": "FRETLESS SIMULATOR",
+      "category": "SFX",
+      "params": [
+        {
+          "name": "SENSE",
+          "type": "range",
+          "min": 0,
+          "max": 30
+        },
+        {
+          "name": "COLOR",
+          "type": "range",
+          "min": 1,
+          "max": 10
+        },
+        {
+          "name": "TONE",
+          "type": "range",
+          "min": 1,
+          "max": 50
+        },
+        {
+          "name": "VOL",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        }
+      ]
+    },
+    {
+      "id": "bomber",
+      "name": "BOMBER",
+      "category": "SFX",
+      "params": [
+        {
+          "name": "DECAY",
+          "type": "range",
+          "min": 1,
+          "max": 100
+        },
+        {
+          "name": "TONE",
+          "type": "range",
+          "min": 0,
+          "max": 10
+        },
+        {
+          "name": "MIX",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "ON/OFF",
+          "type": "list",
+          "values": [
+            "LATCH",
+            "TRIGGER"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pedal-volume",
+      "name": "PEDAL VOLUME",
+      "category": "PEDAL",
+      "params": [
+        {
+          "name": "VOL",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "MIN",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "MAX",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "CURVE",
+          "type": "list",
+          "values": [
+            "A",
+            "B"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bass-wah",
+      "name": "BASS WAH",
+      "category": "PEDAL",
+      "params": [
+        {
+          "name": "FREQ",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "RANGE",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "DRY",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "VOL",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        }
+      ]
+    },
+    {
+      "id": "bass-pedal-pitch",
+      "name": "BASS PEDAL PITCH",
+      "category": "PEDAL",
+      "params": [
+        {
+          "name": "BEND",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "COLOR",
+          "type": "list",
+          "values": [
+            "+1 OCT",
+            "+2 OCT",
+            "-1 SEMI",
+            "-2 OCT",
+            "DOWN",
+            "-/+ OCT",
+            "-5/+4TH",
+            "DETUNE",
+            "DWN/OCT"
+          ]
+        },
+        {
+          "name": "TONE",
+          "type": "range",
+          "min": 0,
+          "max": 10
+        },
+        {
+          "name": "MODE",
+          "type": "list",
+          "values": [
+            "UP",
+            "DOWN"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bass-pedal-mono-pitch",
+      "name": "BASS PEDAL MONO PITCH",
+      "category": "PEDAL",
+      "params": [
+        {
+          "name": "BEND",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "COLOR",
+          "type": "list",
+          "values": [
+            "+1 OCT",
+            "+2 OCT",
+            "-1 SEMI",
+            "-2 OCT",
+            "DOWN",
+            "-/+ OCT",
+            "-5/+4TH",
+            "DETUNE",
+            "DWN/OCT"
+          ]
+        },
+        {
+          "name": "TONE",
+          "type": "range",
+          "min": 0,
+          "max": 10
+        },
+        {
+          "name": "MODE",
+          "type": "list",
+          "values": [
+            "UP",
+            "DOWN"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pedal-resonance",
+      "name": "PEDAL RESONANCE",
+      "category": "PEDAL",
+      "params": [
+        {
+          "name": "FREQ",
+          "type": "range",
+          "min": 1,
+          "max": 50
+        },
+        {
+          "name": "RESO",
+          "type": "range",
+          "min": 0,
+          "max": 10
+        },
+        {
+          "name": "DRY",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "VOL",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        }
+      ]
+    },
+    {
+      "id": "fliptop",
+      "name": "FLIPTOP",
+      "category": "BASS AMP",
+      "params": [
+        {
+          "name": "BRIGHT",
+          "type": "list",
+          "values": [
+            "OFF",
+            "ON"
+          ]
+        },
+        {
+          "name": "TREBLE",
+          "type": "range",
+          "min": -20,
+          "max": 20,
+          "decimals": 1,
+          "step": 0.5
+        },
+        {
+          "name": "MID",
+          "type": "range",
+          "min": -20,
+          "max": 20,
+          "decimals": 1,
+          "step": 0.5
+        },
+        {
+          "name": "BASS",
+          "type": "range",
+          "min": -20,
+          "max": 20,
+          "decimals": 1,
+          "step": 0.5
+        },
+        {
+          "name": "GAIN",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "ULTRA",
+          "type": "list",
+          "values": [
+            "OFF",
+            "HI",
+            "LOW",
+            "BOTH"
+          ]
+        },
+        {
+          "name": "VOL",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "BLEND",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        }
+      ]
+    },
+    {
+      "id": "ampg-svt",
+      "name": "AMPG SVT",
+      "category": "BASS AMP",
+      "params": [
+        {
+          "name": "BASS",
+          "type": "range",
+          "min": -20,
+          "max": 20,
+          "decimals": 1,
+          "step": 0.5
+        },
+        {
+          "name": "MID-FREQ",
+          "type": "list",
+          "values": [
+            "32 Hz",
+            "40 Hz",
+            "50 Hz",
+            "63 Hz",
+            "70 Hz",
+            "80 Hz",
+            "100 Hz",
+            "120 Hz",
+            "140 Hz",
+            "150 Hz",
+            "160 Hz",
+            "180 Hz",
+            "200 Hz",
+            "220 Hz",
+            "250 Hz",
+            "300 Hz",
+            "350 Hz",
+            "400 Hz",
+            "450 Hz",
+            "500 Hz",
+            "630 Hz",
+            "800 Hz",
+            "1.0 kHz",
+            "1.2 kHz",
+            "1.6 kHz",
+            "2.0 kHz",
+            "2.5 kHz",
+            "3.0 kHz",
+            "3.6 kHz",
+            "4.0 kHz",
+            "4.5 kHz",
+            "6.3 kHz"
+          ]
+        },
+        {
+          "name": "MID",
+          "type": "range",
+          "min": -20,
+          "max": 20,
+          "decimals": 1,
+          "step": 0.5
+        },
+        {
+          "name": "TREBLE",
+          "type": "range",
+          "min": -20,
+          "max": 20,
+          "decimals": 1,
+          "step": 0.5
+        },
+        {
+          "name": "GAIN",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "ULTRA",
+          "type": "list",
+          "values": [
+            "OFF",
+            "LOW",
+            "HI",
+            "BOTH",
+            "CUT"
+          ]
+        },
+        {
+          "name": "VOL",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "BLEND",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        }
+      ]
+    },
+    {
+      "id": "ag-750",
+      "name": "AG 750",
+      "category": "BASS AMP",
+      "params": [
+        {
+          "name": "BASS",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "MID",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "TREBLE",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "GAIN",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "BRIGHT",
+          "type": "list",
+          "values": [
+            "OFF",
+            "ON"
+          ]
+        },
+        {
+          "name": "DEEP",
+          "type": "list",
+          "values": [
+            "OFF",
+            "ON"
+          ]
+        },
+        {
+          "name": "VOL",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "BLEND",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        }
+      ]
+    },
+    {
+      "id": "smr400",
+      "name": "SMR400",
+      "category": "BASS AMP",
+      "params": [
+        {
+          "name": "BASS",
+          "type": "range",
+          "min": -15,
+          "max": 15,
+          "decimals": 1,
+          "step": 0.5
+        },
+        {
+          "name": "MID-FREQ",
+          "type": "list",
+          "values": [
+            "32 Hz",
+            "40 Hz",
+            "50 Hz",
+            "63 Hz",
+            "70 Hz",
+            "80 Hz",
+            "100 Hz",
+            "120 Hz",
+            "140 Hz",
+            "150 Hz",
+            "160 Hz",
+            "180 Hz",
+            "200 Hz",
+            "220 Hz",
+            "250 Hz",
+            "300 Hz",
+            "350 Hz",
+            "400 Hz",
+            "450 Hz",
+            "500 Hz",
+            "630 Hz",
+            "800 Hz",
+            "1.0 kHz",
+            "1.2 kHz",
+            "1.6 kHz",
+            "2.0 kHz",
+            "2.5 kHz",
+            "3.0 kHz",
+            "3.6 kHz",
+            "4.0 kHz",
+            "4.5 kHz",
+            "6.3 kHz"
+          ]
+        },
+        {
+          "name": "MID",
+          "type": "range",
+          "min": -15,
+          "max": 15,
+          "decimals": 1,
+          "step": 0.5
+        },
+        {
+          "name": "TREBLE",
+          "type": "range",
+          "min": -15,
+          "max": 15,
+          "decimals": 1,
+          "step": 0.5
+        },
+        {
+          "name": "GAIN",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "ENHANCE",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "VOL",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "BLEND",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        }
+      ]
+    },
+    {
+      "id": "ebh360",
+      "name": "EBH360",
+      "category": "BASS AMP",
+      "params": [
+        {
+          "name": "BASS",
+          "type": "range",
+          "min": -10,
+          "max": 10,
+          "decimals": 1,
+          "step": 0.5
+        },
+        {
+          "name": "MID",
+          "type": "range",
+          "min": -10,
+          "max": 10,
+          "decimals": 1,
+          "step": 0.5
+        },
+        {
+          "name": "TREBLE",
+          "type": "range",
+          "min": -10,
+          "max": 10,
+          "decimals": 1,
+          "step": 0.5
+        },
+        {
+          "name": "BRIGHT",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "DRIVE",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "VOL",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "CHARA",
+          "type": "list",
+          "values": [
+            "OFF",
+            "ON"
+          ]
+        },
+        {
+          "name": "BLEND",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        }
+      ]
+    },
+    {
+      "id": "mini-mark-b",
+      "name": "MINI MARK-B",
+      "category": "BASS AMP",
+      "params": [
+        {
+          "name": "GAIN",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "VINTAGE",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "SHAPE",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "VOL",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "BLEND",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        }
+      ]
+    },
+    {
+      "id": "te400smx",
+      "name": "TE400SMX",
+      "category": "BASS AMP",
+      "params": [
+        {
+          "name": "STYLE",
+          "type": "list",
+          "values": [
+            "PICK",
+            "SLAP",
+            "FINGER"
+          ]
+        },
+        {
+          "name": "BASS",
+          "type": "range",
+          "min": -15,
+          "max": 15,
+          "decimals": 1,
+          "step": 0.5
+        },
+        {
+          "name": "MID",
+          "type": "range",
+          "min": -15,
+          "max": 15,
+          "decimals": 1,
+          "step": 0.5
+        },
+        {
+          "name": "TREBLE",
+          "type": "range",
+          "min": -15,
+          "max": 15,
+          "decimals": 1,
+          "step": 0.5
+        },
+        {
+          "name": "GAIN",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "SHAPE",
+          "type": "list",
+          "values": [
+            "OFF",
+            1,
+            2
+          ]
+        },
+        {
+          "name": "VOL",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "BLEND",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        }
+      ]
+    },
+    {
+      "id": "b-man100",
+      "name": "B-MAN100",
+      "category": "BASS AMP",
+      "params": [
+        {
+          "name": "BASS",
+          "type": "range",
+          "min": 10,
+          "max": 100
+        },
+        {
+          "name": "MID-FREQ",
+          "type": "list",
+          "values": [
+            "32 Hz",
+            "40 Hz",
+            "50 Hz",
+            "63 Hz",
+            "70 Hz",
+            "80 Hz",
+            "100 Hz",
+            "120 Hz",
+            "140 Hz",
+            "150 Hz",
+            "160 Hz",
+            "180 Hz",
+            "200 Hz",
+            "220 Hz",
+            "250 Hz",
+            "300 Hz",
+            "350 Hz",
+            "400 Hz",
+            "450 Hz",
+            "500 Hz",
+            "630 Hz",
+            "800 Hz",
+            "1.0 kHz",
+            "1.2 kHz",
+            "1.6 kHz",
+            "2.0 kHz",
+            "2.5 kHz",
+            "3.0 kHz",
+            "3.6 kHz",
+            "4.0 kHz",
+            "4.5 kHz",
+            "6.3 kHz"
+          ]
+        },
+        {
+          "name": "MID",
+          "type": "range",
+          "min": 10,
+          "max": 100
+        },
+        {
+          "name": "TREBLE",
+          "type": "range",
+          "min": 10,
+          "max": 100
+        },
+        {
+          "name": "GAIN",
+          "type": "range",
+          "min": 10,
+          "max": 100
+        },
+        {
+          "name": "DEEP",
+          "type": "list",
+          "values": [
+            "OFF",
+            "ON"
+          ]
+        },
+        {
+          "name": "VOL",
+          "type": "range",
+          "min": 10,
+          "max": 100
+        },
+        {
+          "name": "BLEND",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        }
+      ]
+    },
+    {
+      "id": "ac-370",
+      "name": "AC 370",
+      "category": "BASS AMP",
+      "params": [
+        {
+          "name": "BASS",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "MID-FREQ",
+          "type": "list",
+          "values": [
+            "32 Hz",
+            "40 Hz",
+            "50 Hz",
+            "63 Hz",
+            "70 Hz",
+            "80 Hz",
+            "100 Hz",
+            "120 Hz",
+            "140 Hz",
+            "150 Hz",
+            "160 Hz",
+            "180 Hz",
+            "200 Hz",
+            "220 Hz",
+            "250 Hz",
+            "300 Hz",
+            "350 Hz",
+            "400 Hz",
+            "450 Hz",
+            "500 Hz",
+            "630 Hz",
+            "800 Hz",
+            "1.0 kHz",
+            "1.2 kHz",
+            "1.6 kHz",
+            "2.0 kHz",
+            "2.5 kHz",
+            "3.0 kHz",
+            "3.6 kHz",
+            "4.0 kHz",
+            "4.5 kHz",
+            "6.3 kHz"
+          ]
+        },
+        {
+          "name": "MID",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "TREBLE",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "GAIN",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "BRIGHT",
+          "type": "list",
+          "values": [
+            "OFF",
+            "ON"
+          ]
+        },
+        {
+          "name": "VOL",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "BLEND",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        }
+      ]
+    },
+    {
+      "id": "sun-cb",
+      "name": "SUN CB",
+      "category": "BASS AMP",
+      "params": [
+        {
+          "name": "INPUT",
+          "type": "list",
+          "values": [
+            "NORMAL",
+            "BRIGHT"
+          ]
+        },
+        {
+          "name": "BASS",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "MID",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "TREBLE",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "DIST",
+          "type": "list",
+          "values": [
+            "OFF",
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62,
+            63,
+            64,
+            65,
+            66,
+            67,
+            68,
+            69,
+            70,
+            71,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78,
+            79,
+            80,
+            81,
+            82,
+            83,
+            84,
+            85,
+            86,
+            87,
+            88,
+            89,
+            90,
+            91,
+            92,
+            93,
+            94,
+            95,
+            96,
+            97,
+            98,
+            99,
+            100
+          ]
+        },
+        {
+          "name": "HIBOOST",
+          "type": "list",
+          "values": [
+            "OFF",
+            "ON"
+          ]
+        },
+        {
+          "name": "VOL",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "BLEND",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        }
+      ]
+    },
+    {
+      "id": "monotone",
+      "name": "MONOTONE",
+      "category": "BASS AMP",
+      "params": [
+        {
+          "name": "BASS",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "MID",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "TREBLE",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "PRESENC",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "MODE",
+          "type": "list",
+          "values": [
+            "DARK",
+            "NORMAL",
+            "BRIGHT"
+          ]
+        },
+        {
+          "name": "VOL",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "BLEND",
+          "type": "range",
+          "min": 0,
+          "max": 100
+        }
+      ]
+    }
+  ]
+}

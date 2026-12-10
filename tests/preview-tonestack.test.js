@@ -69,8 +69,8 @@ test('the knobs do what they say', () => {
 });
 
 test('valve guitar amps get a circuit; bass amps mostly keep their EQ bands', () => {
-  const g2 = JSON.parse(readFileSync(new URL('../data/g2four-effects.json', import.meta.url))).effects;
-  const b2 = JSON.parse(readFileSync(new URL('../data/effects.json', import.meta.url))).effects;
+  const g2 = JSON.parse(readFileSync(new URL('../vendor/msplus-kit/data/g2four/effects.json', import.meta.url))).effects;
+  const b2 = JSON.parse(readFileSync(new URL('../vendor/msplus-kit/data/b2four/effects.json', import.meta.url))).effects;
   assert.equal(circuitFor('FD TWIN-R'), 'twin');
   assert.equal(circuitFor('MS 1959'), 'marshall');
   assert.equal(circuitFor('AMPG SVT'), null);

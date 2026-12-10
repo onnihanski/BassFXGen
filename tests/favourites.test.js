@@ -10,7 +10,7 @@ import {
 } from '../js/favourites.js';
 
 const { effects } = JSON.parse(
-  readFileSync(new URL('../data/effects.json', import.meta.url), 'utf8')
+  readFileSync(new URL('../vendor/msplus-kit/data/b2four/effects.json', import.meta.url), 'utf8')
 );
 const byId = new Map(effects.map((e) => [e.id, e]));
 const NOW = new Date('2026-12-08T12:00:00Z');

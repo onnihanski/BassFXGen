@@ -17,8 +17,8 @@ function load(path) {
   return new Map(json(path).effects.map((e) => [e.id, e]));
 }
 const looks = json('data/looks.json');
-const b2 = { pedal: PEDALS.b2four, byId: load('data/effects.json') };
-const g2 = { pedal: PEDALS.g2four, byId: load('data/g2four-effects.json') };
+const b2 = { pedal: PEDALS.b2four, byId: load('vendor/msplus-kit/data/b2four/effects.json') };
+const g2 = { pedal: PEDALS.g2four, byId: load('vendor/msplus-kit/data/g2four/effects.json') };
 
 // Text width without a browser: a fixed width per character, from the px size in the font.
 function measure(text, font = '400 10px sans-serif') {

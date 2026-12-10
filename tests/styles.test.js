@@ -5,7 +5,7 @@ import { generateFromStyle, recipeToText } from '../js/generator.js';
 import { validateChain, isValidValue, MAX_EFFECTS } from '../js/rules.js';
 
 const read = (path) => JSON.parse(readFileSync(new URL(path, import.meta.url), 'utf8'));
-const { effects } = read('../data/effects.json');
+const { effects } = read('../vendor/msplus-kit/data/b2four/effects.json');
 const styles = read('../data/styles.json');
 const byId = new Map(effects.map((e) => [e.id, e]));
 

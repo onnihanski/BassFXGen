@@ -11,7 +11,7 @@ import { parseCurrentPatchDump, parsePTCF, patchToRecipe } from '../js/zoom-patc
 import { KNOWN_PEDALS, parseParamAck, toHex } from '../js/zoom-sysex.js';
 
 const load = (path) => JSON.parse(readFileSync(new URL(path, import.meta.url)));
-const effects = load('../data/effects.json').effects;
+const effects = load('../vendor/msplus-kit/data/b2four/effects.json').effects;
 const midiMap = load('../data/zoom-b2four-midi.json').effects;
 const fixtures = load('./fixtures/b2four-patch-dumps.json');
 const B2 = KNOWN_PEDALS[0];

@@ -10,7 +10,7 @@ import {
   checkSetlist, loadSetlists, saveSetlists, itemsForLink, MAX_ITEMS, SONG_LENGTH, SETLIST_NOTE_LENGTH,
 } from '../js/setlist.js';
 
-const { effects } = JSON.parse(readFileSync(new URL('../data/effects.json', import.meta.url), 'utf8'));
+const { effects } = JSON.parse(readFileSync(new URL('../vendor/msplus-kit/data/b2four/effects.json', import.meta.url), 'utf8'));
 const byId = new Map(effects.map((e) => [e.id, e]));
 const NOW = new Date('2026-12-09T22:00:00Z');
 const B2 = PEDALS.b2four;

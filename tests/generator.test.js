@@ -5,7 +5,7 @@ import { generateRandom, formatValue, recipeToText } from '../js/generator.js';
 import { validateChain, MAX_EFFECTS } from '../js/rules.js';
 
 const { effects } = JSON.parse(
-  readFileSync(new URL('../data/effects.json', import.meta.url), 'utf8')
+  readFileSync(new URL('../vendor/msplus-kit/data/b2four/effects.json', import.meta.url), 'utf8')
 );
 const byId = new Map(effects.map((e) => [e.id, e]));
 const SEEDS = Array.from({ length: 1000 }, (_, i) => i * 7919 + 1);

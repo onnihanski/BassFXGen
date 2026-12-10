@@ -7,7 +7,7 @@ import { PEDALS } from '../js/pedals.js';
 import { makeSetlist, itemFromFavourite, updateItem } from '../js/setlist.js';
 import { cueSheetText, layoutCueSheet, drawCueSheet, patchLabel, cueFileName, CUE_WIDTH } from '../js/cue-sheet.js';
 
-const { effects } = JSON.parse(readFileSync(new URL('../data/effects.json', import.meta.url), 'utf8'));
+const { effects } = JSON.parse(readFileSync(new URL('../vendor/msplus-kit/data/b2four/effects.json', import.meta.url), 'utf8'));
 const byId = new Map(effects.map((e) => [e.id, e]));
 const B2 = PEDALS.b2four;
 // About 0.55 em per character, like a real sans-serif.

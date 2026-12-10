@@ -1,0 +1,19 @@
+{
+  "format": "msplus-kit.data",
+  "pedals": {
+    "b2four": {
+      "dataVersion": "b2four-2026.12.1",
+      "effects": "b2four/effects.json",
+      "rhythms": "b2four/rhythms.json"
+    },
+    "g2four": {
+      "dataVersion": "g2four-2026.12.1",
+      "effects": "g2four/effects.json",
+      "rhythms": "g2four/rhythms.json"
+    },
+    "ms60bplus": {
+      "dataVersion": "ms60bplus-2026.12.1",
+      "effects": "ms60bplus/effects.json"
+    }
+  }
+}

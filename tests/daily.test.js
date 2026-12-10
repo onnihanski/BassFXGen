@@ -8,8 +8,8 @@ import { encodeRecipe, decodeRecipe } from '../js/share-link.js';
 import { dayKey, dailySeed, dailyName, patchOfTheDay } from '../js/daily.js';
 
 const load = (path) => JSON.parse(readFileSync(new URL(`../${path}`, import.meta.url), 'utf8'));
-const b2 = { pedal: PEDALS.b2four, effects: load('data/effects.json').effects, styles: load('data/styles.json') };
-const g2 = { pedal: PEDALS.g2four, effects: load('data/g2four-effects.json').effects, styles: load('data/g2four-styles.json') };
+const b2 = { pedal: PEDALS.b2four, effects: load('vendor/msplus-kit/data/b2four/effects.json').effects, styles: load('data/styles.json') };
+const g2 = { pedal: PEDALS.g2four, effects: load('vendor/msplus-kit/data/g2four/effects.json').effects, styles: load('data/g2four-styles.json') };
 
 // 60 days from 2026-12-01, as day keys.
 const DAYS = Array.from({ length: 60 }, (_, i) => dayKey(new Date(2026, 11, 1 + i)));

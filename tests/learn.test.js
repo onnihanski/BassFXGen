@@ -5,9 +5,9 @@ import { explainKnob, explainEffect, positionWord, describeValue, coverage, SOUR
 
 const load = (path) => JSON.parse(readFileSync(new URL(path, import.meta.url), 'utf8'));
 const learn = load('../data/learn.json');
-const b2 = load('../data/effects.json').effects;
-const g2 = load('../data/g2four-effects.json').effects;
-const ms = load('../data/ms60bplus-effects.json').effects;
+const b2 = load('../vendor/msplus-kit/data/b2four/effects.json').effects;
+const g2 = load('../vendor/msplus-kit/data/g2four/effects.json').effects;
+const ms = load('../vendor/msplus-kit/data/ms60bplus/effects.json').effects;
 // An id two pedals share is the same model; the first pedal's version is enough here.
 const all = [...new Map([...b2, ...g2, ...ms].reverse().map((e) => [e.id, e])).values()].reverse();
 const byId = new Map(all.map((e) => [e.id, e]));

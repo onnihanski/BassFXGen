@@ -13,8 +13,8 @@ function load(path) {
   const { effects } = JSON.parse(readFileSync(new URL(`../${path}`, import.meta.url), 'utf8'));
   return new Map(effects.map((e) => [e.id, e]));
 }
-const b2 = { pedal: PEDALS.b2four, byId: load('data/effects.json') };
-const g2 = { pedal: PEDALS.g2four, byId: load('data/g2four-effects.json') };
+const b2 = { pedal: PEDALS.b2four, byId: load('vendor/msplus-kit/data/b2four/effects.json') };
+const g2 = { pedal: PEDALS.g2four, byId: load('vendor/msplus-kit/data/g2four/effects.json') };
 
 // What the recipe card needs to show the same patch again.
 function essence(recipe) {

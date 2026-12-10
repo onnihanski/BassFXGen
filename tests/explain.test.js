@@ -7,7 +7,7 @@ import { PEDALS } from '../js/pedals.js';
 
 const load = (path) => JSON.parse(readFileSync(new URL(path, import.meta.url), 'utf8'));
 const learn = load('../data/learn.json');
-const effects = load('../data/effects.json').effects;
+const effects = load('../vendor/msplus-kit/data/b2four/effects.json').effects;
 const styles = load('../data/styles.json');
 const effectsById = new Map(effects.map((e) => [e.id, e]));
 const opts = { effectsById, styles, learn };
@@ -17,7 +17,7 @@ const slot = (id, extra = {}) => {
 };
 
 test('order rules name real categories', () => {
-  const cats = new Set([...effects, ...load('../data/g2four-effects.json').effects].map((e) => e.category));
+  const cats = new Set([...effects, ...load('../vendor/msplus-kit/data/g2four/effects.json').effects].map((e) => e.category));
   for (const rule of learn.order) {
     for (const c of [...(rule.first ?? []), ...(rule.before ?? []), ...(rule.after ?? [])]) assert.ok(cats.has(c), c);
     assert.ok(rule.text.includes('{a}'));
