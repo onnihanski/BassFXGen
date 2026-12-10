@@ -10,19 +10,27 @@
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
   <script type="module" src="js/offline.js"></script>
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/subpage.css">
   <link rel="stylesheet" href="css/librarian.css">
   <script type="module" src="js/librarian-ui.js"></script>
 </head>
-<body class="librarian-page">
+<body class="librarian-page subpage">
+  <header class="topbar sub-top">
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span><span class="brand-name">BassFXGen</span></a>
+    <nav class="sections" aria-label="Pages">
+      <a href="index.html">Generator</a>
+      <a href="community.html">Community</a>
+      <a href="librarian.html" aria-current="page">Librarian</a>
+      <a href="calibrate.html">Calibrate</a>
+    </nav>
+  </header>
+  <div class="sub-page">
   <header class="lib-header">
     <div>
       <h1>Patch librarian</h1>
       <p class="lead">See every patch on your pedal at once: all 300 slots by bank, with their effects. Search for a
         patch by name or effect. This page only reads: it never changes anything on the pedal.</p>
     </div>
-    <nav aria-label="Page links">
-      <a class="button" href="index.html">Back to the generator</a>
-    </nav>
   </header>
 
   <section class="lib-card lib-open" aria-labelledby="open-title">
@@ -93,5 +101,6 @@
       </section>
     </div>
   </main>
+  </div>
 </body>
 </html>
