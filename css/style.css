@@ -1662,29 +1662,35 @@ body.app {
   .site-foot { padding-bottom: 24px; }
 }
 
-/* --- "Use my AI" in Describe mode (js/ai-ui.js, #166) --- */
+/* --- "Use my AI" in Describe mode (js/ai-ui.js, #166). Editor look: a surface card
+   like the saved-patch cards, 13px muted labels and 40px fields like the Style controls. --- */
 .ai-row { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; }
-.ai-row .muted { font-size: 0.8rem; color: var(--muted); }
-.ai-settings { border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; }
-.ai-settings[open] { display: flex; flex-direction: column; gap: 8px; padding-bottom: 12px; }
-.ai-settings > summary { cursor: pointer; color: var(--muted); font-size: 0.85rem; }
-.ai-settings .ai-field { display: flex; flex-direction: column; gap: 4px; font-size: 0.8rem; color: var(--muted); }
-.ai-settings .ai-field input, .ai-settings .ai-field select { min-height: 38px; padding: 6px 10px; width: 100%; }
+.ai-row .muted { font-size: 13px; color: var(--muted); }
+.ai-settings { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 0 12px; font-size: 14px; }
+.ai-settings[open] { padding-bottom: 12px; }
+/* A <details> doesn't lay its content out as flex in every browser, so plain margins. */
+.ai-settings[open] > :not(summary) { margin-top: 10px; }
+.ai-settings > summary { cursor: pointer; min-height: 36px; display: flex; align-items: center; gap: 6px; color: var(--text); font-weight: 600; }
+.ai-settings .note { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.45; }
+.app .gen .ai-settings .ai-field { display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: var(--muted); }
+.ai-settings .ai-field input, .ai-settings .ai-field select { width: 100%; min-width: 0; min-height: 40px; padding: 6px 10px; font-size: 15px; }
 .ai-settings [hidden] { display: none; }
-.ai-settings .option { font-size: 0.85rem; }
 .ai-actions { display: flex; flex-wrap: wrap; gap: 8px; }
-.ai-settings .status { margin: 0; min-height: 0; font-size: 0.85rem; }
+.ai-actions button { flex: 1 1 auto; }
+.ai-settings .status { margin: 0; min-height: 0; font-size: 13px; }
+.ai-settings .status:empty { display: none; }
 .ai-settings .status.error { color: var(--danger); }
-.ai-settings .fine-print { margin: 0; color: var(--muted); font-size: 0.74rem; line-height: 1.45; }
+.ai-settings .fine-print { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.45; }
 .ai-settings a { color: var(--accent); }
-.ai-help summary { cursor: pointer; font-size: 0.85rem; }
-.ai-help ol { margin: 6px 0 0; padding-left: 1.3em; font-size: 0.8rem; line-height: 1.5; color: var(--text); }
+.ai-help { border-top: 1px solid var(--line); padding-top: 8px; }
+.ai-help summary { cursor: pointer; min-height: 32px; display: flex; align-items: center; gap: 6px; font-size: 14px; }
+.ai-help ol { margin: 6px 0 0; padding-left: 1.3em; font-size: 13px; line-height: 1.5; color: var(--text); }
 .ai-help li { margin-bottom: 6px; }
 .ai-help ul { margin: 4px 0; padding-left: 1.1em; }
-.ai-help code { font-size: 0.78rem; background: #24262b; padding: 1px 5px; border-radius: 4px; overflow-wrap: anywhere; }
+.ai-help code { font-size: 12px; background: var(--field); border: 1px solid var(--line); padding: 0 4px; border-radius: 4px; overflow-wrap: anywhere; }
 .describe-result .ai-summary { margin: 6px 0 0; line-height: 1.45; }
 .describe-result .ai-why { margin: 4px 0 0; padding-left: 1.1em; color: var(--muted); }
 .describe-result .ai-why strong { color: var(--text); font-weight: 600; }
 .describe-result .ai-fixes { margin: 6px 0 0; color: var(--muted); font-size: 0.8rem; }
 .describe-result .ai-error { margin: 6px 0 0; color: var(--danger); }
-.app .gen .ai-row .option, .app .gen .ai-settings .option { flex-direction: row; align-items: center; gap: 8px; color: var(--text); font-size: 0.85rem; }
+.app .gen .ai-row .option, .app .gen .ai-settings .option { flex-direction: row; align-items: center; gap: 8px; color: var(--text); font-size: 14px; }
