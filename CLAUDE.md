@@ -64,6 +64,7 @@ js/sounds-like-ui.js "Sounds like" -osio sivulla
 js/song-tones.js    "Tone of a song" (#122): kappaleet ja bändit Describe-sanastoksi (withSongs), ehdotukset kirjoittaessa (puhdas, testattava)
 js/preview-plan.js  "Listen" (#94): resepti → Web Audio -rakennuspalikoiden suunnitelma, kuuluu karkealta luonnokselta, ei Zoomin ääneltä; kaikki luvut arvauksia (puhdas, testattava)
 js/preview-loops.js "Listen": selaimessa tehdyt basso- ja kitaraluupit (Karplus-Strong, ei lisenssiä), mihin tahansa tempoon (#105) (puhdas, testattava)
+js/bass-samples.js  "Listen": oikeat äänitetyt bassonuotit (#172) sormi- ja plektraluupeille (Karoryfer Black And Blue Basses, CC0, DI); WAV-luku, lataus sivulla; slap ja kitara yhä Karplus-Strong (puhdas, testattava)
 js/preview-audio.js "Listen": Web Audio -solmut suunnitelmasta, luuppi/oma tiedosto/live-sisääntulo
 js/preview-dsp.js   "Listen": näytekohtaiset efektit (oktaavijakaja, noise gate, slow attack, sävelkorkeutta seuraava syntikka) (puhdas, testattava)
 js/preview-worklet.js "Listen": ajaa preview-dsp.js:n AudioWorkletissa; ilman workletia nämä efektit kuuluvat kuivina
@@ -116,6 +117,7 @@ data/song-tones.json  kappaleet ja bändit: Describe-sanat, match (documented/co
 data/tone-words.json  Describe-tilan sanasto (sanat → genre, soittotyyli, sointi, efektit, "no X"); molemmille pedaaleille
 data/zoom-b2four-midi.json  Zoomin efekti-ID:t ja nuppien raakaarvot (lähde: thammer/zoom-explorer, MIT; ei Zoomin)
 data/pedal-defaults.json  pedaalin omat nuppien oletusarvot (B2 FOUR, MS-60B+; lähde thammer/zoom-explorer, MIT); tee uudelleen `node scripts/pedal-defaults.mjs <kansio>`, älä muokkaa käsin
+data/bass-samples/  Listenin bassonuotit (fingers.wav, pick.wav, index.json); tee uudelleen `node scripts/bass-samples.mjs <Black And Blue Basses -kansio>`, kun luuppien nuotit muuttuvat, älä muokkaa käsin
 docs/README.md      linkit Zoomin PDF:iin (Effects List, Operation Manual); PDF:iä ei pidetä repossa (päätetty 2026-12-10)
 tests/              tests/fixtures/knob-order.json lukitsee nuppien järjestyksen jakolinkkejä varten (älä järjestä nuppeja uudelleen)
                     tests/fixtures/golden-recipes.json lukitsee vanhojen siementen reseptit (uudet valinnat pois päältä = sama tulos);

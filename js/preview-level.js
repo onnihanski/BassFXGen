@@ -6,6 +6,7 @@
 import { planChain, chainShape } from './preview-plan.js';
 import { createEngine, loadWorklet } from './preview-audio.js';
 import { loopsFor, renderLoop } from './preview-loops.js';
+import { loadBassBanks } from './bass-samples.js';
 import { defaultValues, rmsOf, trimFromRms, trimmable } from './preview-trim.js';
 
 const SAMPLE_RATE = 24000;
@@ -61,7 +62,7 @@ export function createLevelMatcher({ getPedal, getEffectsById }) {
     const trims = trimsOf(pedal.id);
     const todo = [...new Set(slots.map((s) => s.effectId))].filter((id) => !trims.has(id) && effectsById.has(id));
     if (!todo.length) return false;
-    const loop = renderLoop(loopsFor(instrument)[0].id, SAMPLE_RATE);
+    const loop = renderLoop(loopsFor(instrument)[0].id, SAMPLE_RATE, undefined, await loadBassBanks());
     if (!dry.has(instrument)) dry.set(instrument, await loudness(null, effectsById, guitar, loop));
     for (const id of todo) {
       const effect = effectsById.get(id);
