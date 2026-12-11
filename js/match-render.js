@@ -8,6 +8,7 @@ import { calibrateChain } from './preview-calibrated.js';
 import { parseResults } from './calibration.js';
 import { createEngine, loadWorklet } from './preview-audio.js';
 import { loopsFor, renderLoop } from './preview-loops.js';
+import { loadBassBanks } from './bass-samples.js';
 import { prepare, analyseAudio, profileFromFeatures } from './audio-analysis.js';
 import { achievedProfile } from './match-refine.js';
 
@@ -61,9 +62,11 @@ function profileOf(channels, instrument) {
 // to the dry loop, as a tone profile. The dry loop is measured once.
 export function createMeasurer({ effectsById, guitar }) {
   const instrument = guitar ? 'guitar' : 'bass';
-  const loop = renderLoop(loopsFor(instrument)[0].id, SAMPLE_RATE);
+  let loop = null;
   let dry = null;
   return async function measure(recipe) {
+    // The bass loop plays recorded notes (#172) once they have loaded.
+    loop ??= renderLoop(loopsFor(instrument)[0].id, SAMPLE_RATE, undefined, await loadBassBanks());
     dry ??= profileOf(await render([], effectsById, guitar, loop), instrument);
     const slots = recipe.slots.filter((s) => !s.off);
     return achievedProfile(profileOf(await render(slots, effectsById, guitar, loop), instrument), dry);

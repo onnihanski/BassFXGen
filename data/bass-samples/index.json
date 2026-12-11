@@ -1,0 +1,188 @@
+{
+  "source": "Karoryfer Samples, Black And Blue Basses (CC0 1.0), github.com/sfzinstruments/karoryfer.black-and-blue-basses. Clean DI recordings. Cut by scripts/bass-samples.mjs; do not edit by hand.",
+  "license": "CC0-1.0",
+  "notes": [
+    "midi = the note played (E1 = 28). takes = [start, length] in samples of the bank file; each take starts `pre` samples before its attack.",
+    "Takes after the first are only as long as the second-longest note they play; renderLoop uses the first take for a longer note."
+  ],
+  "banks": {
+    "fingers": {
+      "file": "fingers.wav",
+      "about": "Washburn AB-95 5-string, fingers, neck pickup, DI (\"darkblack\", regular plucks, f layer)",
+      "pre": 132,
+      "notes": [
+        {
+          "midi": 28,
+          "takes": [
+            [
+              0,
+              101430
+            ],
+            [
+              101430,
+              51818
+            ]
+          ]
+        },
+        {
+          "midi": 31,
+          "takes": [
+            [
+              153248,
+              65048
+            ],
+            [
+              218296,
+              31973
+            ]
+          ]
+        },
+        {
+          "midi": 33,
+          "takes": [
+            [
+              250269,
+              65048
+            ],
+            [
+              315317,
+              51818
+            ],
+            [
+              367135,
+              51818
+            ]
+          ]
+        },
+        {
+          "midi": 35,
+          "takes": [
+            [
+              418953,
+              31973
+            ],
+            [
+              450926,
+              31973
+            ]
+          ]
+        },
+        {
+          "midi": 36,
+          "takes": [
+            [
+              482899,
+              31973
+            ]
+          ]
+        },
+        {
+          "midi": 38,
+          "takes": [
+            [
+              514872,
+              65048
+            ],
+            [
+              579920,
+              31973
+            ]
+          ]
+        },
+        {
+          "midi": 40,
+          "takes": [
+            [
+              611893,
+              31973
+            ],
+            [
+              643866,
+              18743
+            ]
+          ]
+        }
+      ]
+    },
+    "pick": {
+      "file": "pick.wav",
+      "about": "Thunderbird-shaped parts bass 5-string, pick, bridge pickup, DI (\"babyblue\", ff layer)",
+      "pre": 132,
+      "notes": [
+        {
+          "midi": 28,
+          "takes": [
+            [
+              0,
+              134505
+            ],
+            [
+              134505,
+              29988
+            ],
+            [
+              164493,
+              29988
+            ],
+            [
+              194481,
+              29988
+            ]
+          ]
+        },
+        {
+          "midi": 31,
+          "takes": [
+            [
+              224469,
+              29988
+            ],
+            [
+              254457,
+              29988
+            ]
+          ]
+        },
+        {
+          "midi": 33,
+          "takes": [
+            [
+              284445,
+              29988
+            ],
+            [
+              314433,
+              29988
+            ]
+          ]
+        },
+        {
+          "midi": 36,
+          "takes": [
+            [
+              344421,
+              29988
+            ],
+            [
+              374409,
+              29988
+            ]
+          ]
+        },
+        {
+          "midi": 38,
+          "takes": [
+            [
+              404397,
+              29988
+            ],
+            [
+              434385,
+              29988
+            ]
+          ]
+        }
+      ]
+    }
+  }
+}

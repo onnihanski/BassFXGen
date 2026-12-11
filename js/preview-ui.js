@@ -5,6 +5,7 @@
 
 import { planChain, chainShape, notSimulated } from './preview-plan.js';
 import { loopsFor, renderLoop, DEFAULT_BPM } from './preview-loops.js';
+import { loadBassBanks } from './bass-samples.js';
 import { clampBpm, tapTempo } from './practice-tempo.js';
 import { GROOVES, grooveForRhythm, renderDrums, renderCountIn } from './drum-synth.js';
 import { rms, matchGains, recipeLabel, soundKey, blindOrder } from './ab-compare.js';
@@ -275,10 +276,11 @@ export function initPreview({ getRecipe, getEffectsById, getPedal, getPractice =
   async function loopBuffer(id) {
     const tempo = bpm();
     const key = `${id}@${ctx.sampleRate}@${tempo}`;
+    const banks = await loadBassBanks(); // recorded bass notes (#172), fetched on the first play
     if (!loopCache.has(key)) {
       // Keep a few tempos only: a slow loop is several MB.
       if (loopCache.size >= 6) loopCache.delete(loopCache.keys().next().value);
-      const samples = renderLoop(id, ctx.sampleRate, tempo);
+      const samples = renderLoop(id, ctx.sampleRate, tempo, banks);
       const buffer = ctx.createBuffer(1, samples.length, ctx.sampleRate);
       buffer.copyToChannel(samples, 0);
       loopCache.set(key, buffer);
@@ -503,7 +505,7 @@ export function initPreview({ getRecipe, getEffectsById, getPedal, getPractice =
     const OfflineCtx = window.OfflineAudioContext || window.webkitOfflineAudioContext;
     const sr = 24000;
     const loopId = loopsFor(instrument).some((l) => l.id === els.source.value) ? els.source.value : loopsFor(instrument)[0].id;
-    const samples = renderLoop(loopId, sr, bpm());
+    const samples = renderLoop(loopId, sr, bpm(), await loadBassBanks());
     const seconds = Math.min(samples.length / sr, 6);
     const off = new OfflineCtx(2, Math.round(seconds * sr), sr);
     const offEngine = createEngine(off, { worklet: await loadWorklet(off) });
