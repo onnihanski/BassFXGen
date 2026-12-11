@@ -73,6 +73,8 @@ js/drum-synth.js    "Listen": selaimessa tehdyt rummut (oskillaattorit + kohina,
 js/ab-compare.js    "Listen": A/B-vertailu, äänenvoimakkuuden tasaus (offline-renderöinti), sokkotila (#113) (puhdas, testattava)
 js/take-recorder.js "Listen": otot (Listenin ääni tai oma sisääntulo + rummut), WAV-koodaus sivulla, tiedostonimet , viiveen korjaus (loopback-mittaus tai kalibrointisivun latenssi, #117) (#115) (puhdas, testattava); js/take-recorder-worklet.js tallentaa
 js/preview-ui.js    "Listen"-palkki reseptikortissa; nupit päivittävät äänen soiton aikana
+js/preview-trim.js  "Listen": tasonsovitus (#168): jokainen efekti pedaalin oletusnupeilla oletetaan yhtä kovaksi kuin ohitus (ARVAUS), trimmi kuivan luupin tasoon, enintään ±12 dB (puhdas, testattava)
+js/preview-level.js "Listen": mittaa efektin oletusnupeilla offline-renderöintinä kerran ja pitää trimmin muistissa
 js/calibration.js   kalibrointi: mittaussuunnitelma (mikä testi millekin nupille), tulostiedosto (bassfxgen.calibration), lookupMeasurement (puhdas, testattava)
 js/calibration-dsp.js kalibroinnin testisignaalit ja mittaukset (sweep, taso, särö, kaiku/RT60, modulaatio, kompressio, pitch) (puhdas, testattava)
 js/calibration-run.js kalibrointiajo rigillä (oikea tai simuloitu) (puhdas, testattava simuloidulla)
@@ -112,6 +114,7 @@ data/learn.json     "?"-ohjeiden tekstit: luokat, nuppisanasto (merkitys Zoomin 
 data/song-tones.json  kappaleet ja bändit: Describe-sanat, match (documented/commonly-cited/rough), source pakollinen ellei rough; vain nimet ja sävysanat, ei sanoituksia
 data/tone-words.json  Describe-tilan sanasto (sanat → genre, soittotyyli, sointi, efektit, "no X"); molemmille pedaaleille
 data/zoom-b2four-midi.json  Zoomin efekti-ID:t ja nuppien raakaarvot (lähde: thammer/zoom-explorer, MIT; ei Zoomin)
+data/pedal-defaults.json  pedaalin omat nuppien oletusarvot (B2 FOUR, MS-60B+; lähde thammer/zoom-explorer, MIT); tee uudelleen `node scripts/pedal-defaults.mjs <kansio>`, älä muokkaa käsin
 docs/README.md      linkit Zoomin PDF:iin (Effects List, Operation Manual); PDF:iä ei pidetä repossa (päätetty 2026-12-10)
 tests/              tests/fixtures/knob-order.json lukitsee nuppien järjestyksen jakolinkkejä varten (älä järjestä nuppeja uudelleen)
                     tests/fixtures/golden-recipes.json lukitsee vanhojen siementen reseptit (uudet valinnat pois päältä = sama tulos);
