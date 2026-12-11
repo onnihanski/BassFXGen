@@ -4,6 +4,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { planFor, planChain, chainShape, notSimulated, knobs, hzOf, shaperCurve, reverbImpulse } from '../js/preview-plan.js';
+import { CURVE_RANGE, VOICED_CURVES } from '../js/preview-voicing.js';
 import { LOOPS, loopsFor, renderLoop, LOOP_SECONDS } from '../js/preview-loops.js';
 import { startValues } from '../js/library.js';
 import { createRng } from '../js/random.js';
@@ -36,7 +37,18 @@ function checkPlan(plan, where) {
   if ('out' in plan) assert.ok(plan.out >= 0 && plan.out <= 8, `${where} out ${plan.out}`);
   if ('timeMs' in plan) assert.ok(plan.timeMs >= 1 && plan.timeMs <= 4000, `${where} timeMs ${plan.timeMs}`);
   if ('decay' in plan) assert.ok(plan.decay > 0 && plan.decay <= 12, `${where} decay ${plan.decay}`);
-  if ('preGain' in plan) assert.ok(plan.preGain >= 1 && plan.preGain <= 100, `${where} preGain ${plan.preGain}`);
+  if ('preGain' in plan && !Array.isArray(plan.stages)) assert.ok(plan.preGain >= 1 && plan.preGain <= 100, `${where} preGain ${plan.preGain}`);
+  // Voiced drives (#170): clipping stages with the original's gains, fixed filters in range.
+  if (Array.isArray(plan.stages)) {
+    assert.ok(plan.stages.length >= 1 && plan.stages.length <= 3, `${where} stages`);
+    for (const s of plan.stages) {
+      assert.ok(s.gain > 0 && s.gain * CURVE_RANGE <= 2400, `${where} stage gain ${s.gain}`);
+      assert.ok(VOICED_CURVES.includes(s.curve), `${where} stage curve ${s.curve}`);
+      for (const f of s.filters) assert.ok(f.freq >= 10 && f.freq <= 24000 && Math.abs(f.gain ?? 0) <= 18, `${where} stage filter ${f.freq}`);
+    }
+    for (const f of plan.post ?? []) assert.ok(f.freq >= 10 && f.freq <= 24000, `${where} post filter ${f.freq}`);
+    assert.ok(plan.preGain >= 1, `${where} preGain ${plan.preGain}`);
+  }
 }
 
 for (const [pedal, effects, guitar] of [['B2 Four', b2, false], ['G2 Four', g2, true]]) {

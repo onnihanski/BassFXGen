@@ -6,6 +6,7 @@
 // document how its effects work, so every number below (frequencies, times,
 // how a knob maps to gain) is a GUESS chosen to sound about right.
 
+import { voicedDrive, VOICED_CURVES, voicedCurveValue, CURVE_RANGE } from './preview-voicing.js';
 import { circuitFor } from './preview-tonestack.js';
 import { cabinetFor } from './preview-cabinet.js';
 
@@ -296,6 +297,21 @@ function drivePlan(effect, k) {
   if (k.has('BASS')) bands.push({ type: 'lowshelf', freq: 120, gain: 12 * k.tilt('BASS'), q: 0.7 });
   if (k.has('TREBLE')) bands.push({ type: 'highshelf', freq: 2500, gain: 12 * k.tilt('TREBLE'), q: 0.7 });
   if (k.has('MID')) bands.push({ type: 'peaking', freq: 700, gain: 10 * k.tilt('MID'), q: 0.9 });
+  // Drives whose original is known get its circuit (js/preview-voicing.js, #170).
+  const voiced = boostOnly ? null : voicedDrive(n, k);
+  if (voiced) {
+    const { stages } = voiced;
+    return {
+      kind: 'drive',
+      ...voiced,
+      curve: stages[0].curve,
+      preGain: stages.reduce((g, s) => g * s.gain * CURVE_RANGE, 1),
+      // The voice's tone, then any BASS/TREBLE/MID knobs the effect also has (TS+BOOST).
+      bands: [...voiced.bands, ...bands],
+      ...mixOf(k),
+      out: k.level(),
+    };
+  }
   return {
     kind: 'drive',
     curve: boostOnly ? 'soft' : driveCurveOf(n),
@@ -556,7 +572,7 @@ export function planChain(slots, effectsById, opts = {}) {
 // Same blocks in the same order -> knob turns can update the sound in place
 // instead of rebuilding it (no gap, echoes keep ringing).
 export function chainShape(planned) {
-  return planned.map((p) => `${p.effectId}:${p.plan.kind}:${p.plan.curve ?? ''}:${p.plan.stages ?? ''}:${p.plan.bands?.map((b) => b.type).join(',') ?? ''}:${p.plan.voices?.length ?? ''}:${p.plan.type ?? ''}:${p.plan.wave ?? ''}:${p.plan.toneStack?.circuit ?? ''}:${p.plan.cab ?? ''}`).join('|');
+  return planned.map((p) => `${p.effectId}:${p.plan.kind}:${p.plan.curve ?? ''}:${p.plan.voice ?? ''}:${typeof p.plan.stages === 'number' ? p.plan.stages : ''}:${p.plan.bands?.map((b) => b.type).join(',') ?? ''}:${p.plan.voices?.length ?? ''}:${p.plan.type ?? ''}:${p.plan.wave ?? ''}:${p.plan.toneStack?.circuit ?? ''}:${p.plan.cab ?? ''}`).join('|');
 }
 
 // Effects the preview only passes through, for the note under the Listen bar.
@@ -572,6 +588,11 @@ export function notSimulated(planned, { noWorklet = false } = {}) {
 // Clipper curve for a WaveShaperNode: n points over input -1..1.
 export function shaperCurve(type, n = 2048) {
   const curve = new Float32Array(n);
+  // Voiced clippers (js/preview-voicing.js) cover -CURVE_RANGE..CURVE_RANGE.
+  if (VOICED_CURVES.includes(type)) {
+    for (let i = 0; i < n; i++) curve[i] = voicedCurveValue(type, ((i / (n - 1)) * 2 - 1) * CURVE_RANGE);
+    return curve;
+  }
   const t = (x, a) => Math.tanh(a * x) / Math.tanh(a);
   for (let i = 0; i < n; i++) {
     const x = (i / (n - 1)) * 2 - 1;
