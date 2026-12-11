@@ -55,6 +55,8 @@ js/community-page.js community.html-sivu (galleria, tykkäykset, giscus-kommenti
 js/daily.js         päivän patch: päivämäärästä siemen ja tyyli, sama kaikille (#76) (puhdas, testattava)
 js/daily-ui.js      "Patch of the day" -osio (#76)
 js/describe.js      Describe-tila: vapaa tekstikuvaus → resepti sanaston ja tyylipohjien avulla (puhdas, testattava)
+js/ai-tone.js       "Use my AI" (#166): käyttäjän oma tekoäly (Claude, OpenAI, Ollama, muu OpenAI-yhteensopiva) lukee Describe-kuvauksen; pyyntö sisältää pedaalin efektit ja nuppialueet, vastaus korjataan säännöillä, askelilla ja gain-rajalla (puhdas, testattava, fetch annetaan)
+js/ai-ui.js         "Use my AI" -kytkin ja AI settings Describe-osiossa; avaimet bassfxgen.aiKeys (ei koskaan varmuuskopioon), muut asetukset bassfxgen.ai
 js/recipe-image.js  "Save as image": resepti PNG-kuvana (Glass-ilme, pedaalit, nupit, jakolinkki), asettelu ja piirto canvasille (puhdas, testattava) (#68)
 js/image-export.js  kuvan teko ja tallennus tai jakaminen puhelimessa (#68)
 js/sounds-like.js   "Sounds like": tunnettuja pedaaleja ja vahvistimia jäljittelevät valmisreseptit, tarkistus ja reseptiksi muunto (puhdas, testattava)
@@ -181,6 +183,8 @@ tests/              tests/fixtures/knob-order.json lukitsee nuppien järjestykse
 - Ei efektitiedostojen (ZD2) tai laiteohjelmiston käsittelyä.
 - Ei tekoäly-API:a, API-avaimia eikä palvelinta. Vapaan tekstin kuvaus (Describe-tila) toimii pelkällä
   käsin tehdyllä sanastolla selaimessa (käyttäjä päätti 2026-12-08).
+  Poikkeus (päätetty 2026-12-11, #166): käyttäjä voi liittää OMAN tekoälynsä ja avaimensa ("Use my AI");
+  sivu kutsuu palveluntarjoajaa suoraan selaimesta, ei omaa palvelinta. Sanasto on yhä oletus ja varalla.
 
 ## Muistiinpanot vaiheeseen 2 (myöhemmin)
 

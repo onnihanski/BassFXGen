@@ -18,6 +18,7 @@ export function recipeIntro(recipe) {
   if (recipe.built) return 'Built by hand from the pedal library: the choices are yours.';
   if (recipe.edited) return 'Edited by hand: some choices below may no longer apply.';
   if (recipe.preset) return 'A hand-set "Sounds like" preset: the effects and settings were picked to get close to the original.';
+  if (recipe.ai) return `Made by your AI${recipe.ai.model ? ` (${recipe.ai.model})` : ''} from your description, then checked against the pedal's rules and knob ranges.`;
   if (recipe.matched) return `Matched from ${recipe.matched}: effects picked to get close to the measured tone.`;
   if (recipe.daily) return `Patch of the day: a style template picked from the date${seed}.`;
   if (recipe.style?.description) return `Built from your description, read as the ${recipe.style.label.replace(/^".*" \(|\)$/g, '')} template${seed}.`;
@@ -28,7 +29,8 @@ export function recipeIntro(recipe) {
 
 // Generated recipes keep gain-type knobs under the cap; presets and hand edits needn't.
 function isGenerated(recipe) {
-  return !recipe.built && !recipe.edited && !recipe.preset && recipe.seed !== null && recipe.seed !== undefined;
+  return !recipe.built && !recipe.edited && !recipe.preset &&
+    ((recipe.seed !== null && recipe.seed !== undefined) || Boolean(recipe.ai));
 }
 
 function fill(text, a, b) {

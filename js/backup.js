@@ -17,9 +17,10 @@ export const BACKUP_VERSION = 1;
 export const CALIBRATION_KEY = 'bassfxgen.calibration';
 
 // Settings are every bassfxgen.* key plus two older b2four.* ones, except
-// these: the calibration (its own part of the file) and this-browser-only state.
+// these: the calibration (its own part of the file), this-browser-only state,
+// and the user's AI API keys (#166), which never leave this browser.
 const OLD_SETTING_KEYS = ['b2four.includePedal', 'b2four.useRatings'];
-const NOT_SETTINGS = new Set([CALIBRATION_KEY, 'bassfxgen.lastLink', 'bassfxgen.persistAsked']);
+const NOT_SETTINGS = new Set([CALIBRATION_KEY, 'bassfxgen.lastLink', 'bassfxgen.persistAsked', 'bassfxgen.aiKeys']);
 
 export function addonsKey(pedalId) {
   return `${pedalId}.installedAddons`;

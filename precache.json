@@ -117,6 +117,8 @@
     "vendor/msplus-kit/src/pedals.js",
     "vendor/msplus-kit/src/random.js",
     "vendor/msplus-kit/src/recipe.js",
-    "vendor/msplus-kit/src/rules.js"
+    "vendor/msplus-kit/src/rules.js",
+    "js/ai-tone.js",
+    "js/ai-ui.js"
   ]
 }

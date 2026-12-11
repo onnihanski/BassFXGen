@@ -30,6 +30,8 @@ import { presetsFor } from './sounds-like.js';
 import { stylesForEffects } from './pedal-data.js';
 import { initSoundsLike } from './sounds-like-ui.js';
 import { initMatch } from './match-ui.js';
+import { initAi } from './ai-ui.js';
+import { usableEffects } from './ai-tone.js';
 import { saveRecipeImage, saveCueSheetImage } from './image-export.js';
 import { cueSheetText } from './cue-sheet.js';
 import { initTabs } from './tabs.js';
@@ -183,6 +185,8 @@ let ratings = [];
 let confirmReset = false;    // "Reset ratings" was clicked once
 let pedalUi = null;          // "Pedal (MIDI)" section, see pedal-ui.js
 let matchUi = null;          // "Match from audio" section, see match-ui.js
+let aiUi = null;             // "Use my AI" in Describe mode, see ai-ui.js (#166)
+let aiAsk = 0;               // counts AI requests, so a late answer can't replace a newer card
 let dailyUi = null;          // "Patch of the day" section, see daily-ui.js
 let soundsLikeUi = null;     // "Sounds like" section, see sounds-like-ui.js
 let setlistUi = null;        // gig setlists in the Saved tab, see setlist-ui.js (#126)
@@ -535,6 +539,7 @@ function recipeOrigin(recipe) {
   if (recipe.edited) return 'edited';
   if (recipe.near) return `variation of ${recipe.near.of}, seed ${recipe.seed}`;
   if (recipe.matched) return `matched from ${recipe.matched}`;
+  if (recipe.ai) return `made by ${recipe.ai.model || 'your AI'}`;
   if (recipe.preset) return 'sounds-like preset';
   if (recipe.daily) return `patch of the day ${recipe.daily}, seed ${recipe.seed}`;
   return recipe.seed === null ? 'read from the pedal' : `seed ${recipe.seed}`;
@@ -547,6 +552,7 @@ function recipeTitle(recipe) {
   if (recipe.preset) return 'Sounds like preset';
   if (recipe.daily) return 'Patch of the day';
   if (recipe.matched) return 'Matched from audio';
+  if (recipe.ai) return 'From your AI';
   if (recipe.built) return 'Built by hand';
   if (recipe.seed === null && !recipe.edited) return 'From the pedal';
   return currentMode() === 'random' ? 'Random recipe' : 'Recipe';
@@ -961,6 +967,8 @@ function saveFlag(key, value) {
 function updateRollLabel() {
   if (currentMode() === 'build') {
     els.roll.textContent = 'Start over';
+  } else if (currentMode() === 'describe' && aiUi?.isOn()) {
+    els.roll.textContent = els.roll.disabled ? 'Asking your AI…' : 'Ask my AI';
   } else if (currentMode() === 'style' || currentMode() === 'describe') {
     els.roll.textContent = 'Create recipe';
   } else {
@@ -993,7 +1001,10 @@ function currentLean(force = false) {
 
 // Makes a recipe in the current mode. In mode B, locked slots are kept.
 // forceLean: lean to the ratings for this roll even if the switch is off.
-function show(seed, { forceLean = false } = {}) {
+// askAi: in Describe mode with "Use my AI" on, ask the user's AI (#166). Only
+// the user's own actions pass it (Create, Enter, an example), so switching
+// modes or pedals never sends a request; those use the word list.
+function show(seed, { forceLean = false, askAi = false } = {}) {
   const weights = currentWeights(forceLean);
   const lean = currentLean(forceLean);
   if (currentMode() === 'describe') {
@@ -1003,6 +1014,11 @@ function show(seed, { forceLean = false } = {}) {
       els.describeText.focus();
       return;
     }
+    if (askAi && aiUi?.isOn()) {
+      showAiRecipe(text);
+      return;
+    }
+    aiAsk++;
     const { recipe, description } = recipeFromDescription(effects, styles, describeVocab(), seed, text, {
       pedal, weights, lean, includePedal: els.includePedal.checked, installedAddons: installedAddons(),
     });
@@ -1021,6 +1037,59 @@ function show(seed, { forceLean = false } = {}) {
   els.seedInput.value = String(seed);
   els.status.textContent = '';
   pedalUi?.recipeChanged();
+}
+
+// Describe mode with the user's own AI (#166). The answer is already checked
+// and repaired (ai-tone.js). If the AI fails, the word list makes the recipe
+// and the card says why.
+async function showAiRecipe(text) {
+  const ask = ++aiAsk;
+  const askedPedal = pedal;
+  const label = aiUi.label();
+  els.status.textContent = `Asking ${label}…`;
+  els.describeResult.replaceChildren(el('p', 'describe-note', `Asking ${label}…`));
+  els.roll.disabled = true;
+  updateRollLabel();
+  try {
+    const usable = usableEffects(effects, pedal, { includePedal: els.includePedal.checked, installedAddons: installedAddons() });
+    const result = await aiUi.ask(text, usable, pedal);
+    if (ask !== aiAsk || askedPedal !== pedal || currentMode() !== 'describe') return;
+    currentRecipe = result.recipe;
+    render(currentRecipe);
+    els.seedInput.value = '';
+    els.status.textContent = `Recipe from ${label} (${result.recipe.ai.model}). Adjust by ear.`;
+    renderAiResult(result);
+    pedalUi?.recipeChanged();
+  } catch (err) {
+    if (ask !== aiAsk || askedPedal !== pedal || currentMode() !== 'describe') return;
+    show(randomSeed());
+    els.status.textContent = `${err.message} This recipe comes from the built-in word list.`;
+    els.describeResult.prepend(el('p', 'ai-error', err.message));
+  } finally {
+    if (ask === aiAsk) {
+      els.roll.disabled = false;
+      updateRollLabel();
+    }
+  }
+}
+
+// What the AI said about its recipe, and what the app had to fix.
+function renderAiResult({ summary, why, fixes }) {
+  const parts = [el('h3', '', 'Your AI says')];
+  if (summary) parts.push(el('p', 'ai-summary', summary));
+  if (why.length) {
+    const list = el('ul', 'ai-why');
+    for (const { name, text } of why) {
+      const li = el('li');
+      li.append(el('strong', '', name), `: ${text}`);
+      list.append(li);
+    }
+    parts.push(list);
+  }
+  if (fixes.length) {
+    parts.push(el('p', 'ai-fixes', `Fixed to fit the pedal: ${fixes.slice(0, 6).join('; ')}${fixes.length > 6 ? `; and ${fixes.length - 6} more` : ''}.`));
+  }
+  els.describeResult.replaceChildren(...parts);
 }
 
 // A recipe read from the pedal (pedal-ui.js). It replaces the card like a new
@@ -1494,7 +1563,7 @@ function renderSongSuggestions() {
     chip.addEventListener('click', () => {
       els.describeText.value = entryQuery(entry);
       renderSongSuggestions();
-      show(randomSeed());
+      show(randomSeed(), { askAi: true });
     });
     return chip;
   });
@@ -1554,6 +1623,8 @@ function renderDescription(description) {
 // While typing: show what the words mean, without making a recipe yet.
 function previewDescription() {
   if (!toneWords || !styles) return;
+  // With "Use my AI" on, the word list's reading would only confuse.
+  if (aiUi?.isOn()) return;
   const text = els.describeText.value.trim();
   if (!text) {
     els.describeResult.replaceChildren();
@@ -1568,7 +1639,7 @@ function initDescribe() {
     chip.type = 'button';
     chip.addEventListener('click', () => {
       els.describeText.value = text;
-      show(randomSeed());
+      show(randomSeed(), { askAi: true });
     });
     return chip;
   }));
@@ -1580,7 +1651,7 @@ function initDescribe() {
     // Enter creates the recipe; Shift+Enter still makes a new line.
     if (event.key === 'Enter' && !event.shiftKey && !event.isComposing) {
       event.preventDefault();
-      show(randomSeed());
+      show(randomSeed(), { askAi: true });
     }
   });
 }
@@ -2313,6 +2384,7 @@ async function init() {
     getPractice: () => (currentRecipe?.slots.length ? practiceHint(styles, currentRecipe) : null),
     openRecipe: showComparedRecipe,
   });
+  aiUi = initAi({ onSwitch: updateRollLabel });
   matchUi = initMatch({
     getPedal: () => pedal, getEffects: () => effects, getInstalledAddons: installedAddons, showRecipe: showMatchedRecipe,
   });
@@ -2334,7 +2406,7 @@ async function init() {
 
   els.roll.addEventListener('click', () => {
     if (currentMode() === 'build') startBuild(false);
-    else show(randomSeed());
+    else show(randomSeed(), { askAi: true });
     foldCreate(true);
   });
   els.createSummary.addEventListener('click', () => {
