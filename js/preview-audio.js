@@ -25,6 +25,11 @@ function dspParams(p) {
     case 'octave': return { sub1: p.sub1, sub2: p.sub2, toneHz: p.toneHz, dry: 0 };
     case 'gate': return { thresholdDb: p.thresholdDb, releaseMs: p.releaseMs };
     case 'swell': return { attackMs: p.attackMs, curve: p.curve };
+    case 'comp': return {
+      thresholdDb: p.threshold, ratio: p.ratio, kneeDb: p.knee, attackMs: p.attack * 1000, releaseMs: p.release * 1000,
+      style: p.style ?? 'peak', splitHz: p.splitHz ?? 0, lowThresholdDb: p.lowThreshold, highThresholdDb: p.highThreshold,
+      makeupDb: p.makeupDb ?? 0,
+    };
     case 'synth': return { wave: p.wave, octave: p.octave, baseHz: p.baseHz, rangeHz: p.rangeHz, reso: p.reso, wet: 1, dry: 0 };
     default: return {};
   }
@@ -151,7 +156,27 @@ export function createEngine(ctx, { worklet = false } = {}) {
       return { input, output, update: (q) => setBands(filters, q.bands) };
     },
 
+    // With AudioWorklet: the sample-by-sample compressor (js/preview-dsp.js, #174).
+    // Without: the browser's compressor (look-ahead and its own make-up gain).
     comp(p) {
+      if (worklet) {
+        const node = new AudioWorkletNode(ctx, 'bfx-dsp', {
+          numberOfInputs: 1,
+          numberOfOutputs: 1,
+          outputChannelCount: [1],
+          // A stereo chain before it is mixed down (the processor reads one channel).
+          channelCount: 1,
+          channelCountMode: 'explicit',
+          processorOptions: { kind: 'comp', params: dspParams(p) },
+        });
+        const filters = p.bands.map((b) => biquad(b.type, b.freq, b.q, b.gain));
+        const [, output] = series([node, ...filters]);
+        const update = (q) => {
+          node.port.postMessage(dspParams(q));
+          setBands(filters, q.bands);
+        };
+        return { input: node, output, update, stop: () => node.port.close() };
+      }
       const comp = ctx.createDynamicsCompressor();
       const filters = p.bands.map((b) => biquad(b.type, b.freq, b.q, b.gain));
       const [, output] = series([comp, ...filters]);
