@@ -198,10 +198,131 @@ export class MonoSynth {
   }
 }
 
+// --- Compressors (#174) ---------------------------------------------------------
+// Feed-forward gain computer in dB with a soft knee (Giannoulis, Massberg & Reiss,
+// "Digital Dynamic Range Compressor Design", JAES 2012). No look-ahead and no
+// automatic make-up gain, unlike the browser's DynamicsCompressorNode: a pluck's
+// first milliseconds get through, as on a pedal. The output level is the plan's
+// VOL (and Listen's level match at the pedal's defaults, #168).
+
+// Gain change in dB (<= 0) for a level in dB.
+export function gainComputer(levelDb, thresholdDb, ratio, kneeDb) {
+  const over = levelDb - thresholdDb;
+  const slope = 1 / Math.max(1, ratio) - 1;
+  if (kneeDb > 0 && Math.abs(over) <= kneeDb / 2) return (slope * (over + kneeDb / 2) ** 2) / (2 * kneeDb);
+  return over > 0 ? slope * over : 0;
+}
+
+const toDb = (x) => 20 * Math.log10(Math.max(x, 1e-9));
+
+// One band of compression. style picks how the original's detector behaves:
+//   'peak'  smooth peak detector, set attack/release (generic, Dyna Comp-like)
+//   'opto'  optical cell: release starts fast and slows the longer it compressed (GUESS)
+//   'rms'   dbx 160-style: RMS level, attack quicker for bigger overshoots
+//           (15 ms at 10 dB, 5 at 20, 3 at 30), release at a fixed 125 dB/s (dbx cut sheet)
+//   'fet'   1176-style: sub-millisecond peak attack, release faster after short peaks
+export class CompressorBand {
+  constructor(sr) {
+    this.sr = sr;
+    this.reduction = 0; // current gain change in dB (<= 0)
+    this.rms = 0;
+    this.held = 0; // how long it has been compressing, in samples (opto)
+    this.set({});
+  }
+  set({ thresholdDb = -20, ratio = 4, kneeDb = 6, attackMs = 10, releaseMs = 150, style = 'peak' }) {
+    Object.assign(this, { thresholdDb, ratio, kneeDb, style });
+    this.attackMs = attackMs;
+    this.releaseMs = releaseMs;
+    this.a = coef(attackMs, this.sr);
+    this.r = coef(releaseMs, this.sr);
+    this.rmsCoef = coef(5, this.sr); // RMS window about 5 ms (GUESS)
+    this.dbPerSample = 125 / this.sr;
+  }
+  // Gain (linear) for this sample of the side chain.
+  next(x) {
+    let levelDb;
+    if (this.style === 'rms') {
+      this.rms = this.rmsCoef * this.rms + (1 - this.rmsCoef) * x * x;
+      levelDb = toDb(Math.sqrt(2 * this.rms)); // sine RMS * sqrt 2 = its peak
+    } else {
+      levelDb = toDb(Math.abs(x));
+    }
+    const target = gainComputer(levelDb, this.thresholdDb, this.ratio, this.kneeDb);
+    if (target < this.reduction) {
+      // Attack: more gain reduction wanted.
+      let a = this.a;
+      if (this.style === 'rms') a = coef(clampMs(150 / Math.max(5, this.reduction - target)), this.sr);
+      this.reduction = a * this.reduction + (1 - a) * target;
+    } else if (this.style === 'rms') {
+      this.reduction = Math.min(target, this.reduction + this.dbPerSample);
+    } else {
+      let r = this.r;
+      if (this.style === 'opto') {
+        // Fast at first, up to 5x slower after a second of compression.
+        r = coef(this.releaseMs * (1 + 4 * Math.min(1, this.held / this.sr)), this.sr);
+      } else if (this.style === 'fet') {
+        // Quicker after a short peak, slower after long heavy compression.
+        r = coef(this.releaseMs * (0.5 + Math.min(1, this.held / (0.3 * this.sr))), this.sr);
+      }
+      this.reduction = r * this.reduction + (1 - r) * target;
+    }
+    this.held = this.reduction < -1 ? this.held + 1 : Math.max(0, this.held - 4);
+    return 10 ** (this.reduction / 20);
+  }
+}
+const clampMs = (ms) => Math.min(50, Math.max(1, ms));
+
+// The compressor block: one band, or two split at a crossover (each band with
+// its own threshold). The split is a pair of one-pole low-passes and the rest
+// as the high band, so the bands always add back up to the input.
+export class Compressor {
+  constructor(sr) {
+    this.sr = sr;
+    this.low = new CompressorBand(sr);
+    this.high = new CompressorBand(sr);
+    this.lp1 = 0;
+    this.lp2 = 0;
+    this.set({});
+  }
+  set({ thresholdDb = -20, ratio = 4, kneeDb = 6, attackMs = 10, releaseMs = 150, style = 'peak', splitHz = 0, lowThresholdDb, highThresholdDb, sidechainHz = 0, makeupDb = 0 }) {
+    this.makeup = dbToGain(makeupDb);
+    const common = { ratio, kneeDb, attackMs, releaseMs, style };
+    this.low.set({ ...common, thresholdDb: lowThresholdDb ?? thresholdDb });
+    this.high.set({ ...common, thresholdDb: highThresholdDb ?? thresholdDb });
+    this.splitHz = splitHz;
+    this.split = splitHz > 0 ? 1 - Math.exp((-2 * Math.PI * splitHz) / this.sr) : 0;
+    // Side-chain high-pass: the detector hears less of the lowest notes (GUESS for bass).
+    this.sc = sidechainHz > 0 ? Math.exp((-2 * Math.PI * sidechainHz) / this.sr) : 0;
+    this.scPrev = 0;
+    this.scOut = 0;
+  }
+  process(input, output) {
+    for (let i = 0; i < input.length; i++) {
+      const x = input[i];
+      if (this.splitHz > 0) {
+        this.lp1 += this.split * (x - this.lp1);
+        this.lp2 += this.split * (this.lp1 - this.lp2);
+        const lo = this.lp2;
+        const hi = x - lo;
+        output[i] = this.makeup * (lo * this.low.next(lo) + hi * this.high.next(hi));
+      } else {
+        let side = x;
+        if (this.sc) {
+          this.scOut = this.sc * (this.scOut + x - this.scPrev);
+          this.scPrev = x;
+          side = this.scOut;
+        }
+        output[i] = this.makeup * x * this.low.next(side);
+      }
+    }
+  }
+}
+
 // The processors the worklet can run, by name.
 export const DSP = {
   octave: OctaveDivider,
   gate: Gate,
   swell: Swell,
   synth: MonoSynth,
+  comp: Compressor,
 };

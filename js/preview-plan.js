@@ -6,6 +6,7 @@
 // document how its effects work, so every number below (frequencies, times,
 // how a knob maps to gain) is a GUESS chosen to sound about right.
 
+import { gainComputer } from './preview-dsp.js';
 import { voicedDrive, VOICED_CURVES, voicedCurveValue, CURVE_RANGE } from './preview-voicing.js';
 import { circuitFor } from './preview-tonestack.js';
 import { cabinetFor } from './preview-cabinet.js';
@@ -180,7 +181,7 @@ function dynamicsPlan(effect, k) {
   let threshold;
   const thr = k.raw(['THRSHLD', 'THRSH']);
   if (typeof thr === 'number' && thr <= 0) threshold = thr;
-  else threshold = -6 - 40 * k.unit(['COMP', 'SENSE', 'DRIVE', 'INPUT', 'LOCOMP', 'HICOMP', 'THRSHLD', 'THRSH'], 0.5);
+  else threshold = -4 - 30 * k.unit(['COMP', 'SENSE', 'DRIVE', 'INPUT', 'LOCOMP', 'HICOMP', 'THRSHLD', 'THRSH'], 0.5);
   const r = k.raw('RATIO');
   const ratio = typeof r === 'number' ? r : (/^(\d+):1$/.exec(String(r))?.[1] ?? 2 + 8 * k.unit(['COMP', 'SENSE'], 0.5));
   const attack = k.raw(['ATTACK', 'ATTCK']);
@@ -188,8 +189,9 @@ function dynamicsPlan(effect, k) {
   if (k.has('TONE')) bands.push({ type: 'highshelf', freq: 3000, gain: 6 * k.tilt('TONE'), q: 0.7 });
   if (k.has('LO')) bands.push({ type: 'lowshelf', freq: 150, gain: 6 * k.tilt('LO'), q: 0.7 });
   if (k.has('HI')) bands.push({ type: 'highshelf', freq: 3000, gain: 6 * k.tilt('HI'), q: 0.7 });
-  return {
+  const plan = {
     kind: 'comp',
+    style: 'peak',
     threshold: clamp(threshold, -60, 0),
     ratio: clamp(Number(ratio), 1, 20),
     knee: k.raw('KNEE') === 'HARD' ? 0 : 12,
@@ -197,9 +199,58 @@ function dynamicsPlan(effect, k) {
     release: 0.05 + 0.4 * k.unit(['RELEASE', 'REL'], 0.4),
     bands,
     ...mixOf(k),
-    // No extra make-up gain: the browser's compressor already adds some.
+    // No make-up gain: VOL sets the level (the browser's own compressor, used
+    // only without AudioWorklet, adds some of its own).
     out: k.level(),
   };
+  const styled = { ...plan, ...compStyle(n, k, plan) };
+  // Make-up for the sample-by-sample compressor (the browser's own adds its own):
+  // half the squeeze a typical played note (-10 dBFS) gets, like a pedal whose
+  // level is set by ear. A GUESS; the level match at the defaults (#168) does the rest.
+  const lowest = Math.min(styled.threshold, styled.lowThreshold ?? 0, styled.highThreshold ?? 0);
+  styled.makeupDb = clamp(-gainComputer(-10, lowest, styled.ratio, styled.knee) / 2, 0, 18);
+  return styled;
+}
+
+// How each compressor's original behaves, for the sample-by-sample compressor
+// (js/preview-dsp.js, #174). Facts: dbx 160A cut sheet (RMS, level-dependent
+// attack, 125 dB/s release), UREI 1176LN (20-800 us attack, 50 ms-1.1 s release).
+// Everything else here, and every knob mapping, is a GUESS.
+function compStyle(name, k, plan) {
+  if (/^DYNAMIC COMP/.test(name)) {
+    // MXR Dyna Comp: an averaging OTA compressor; SENSE sets how hard it squeezes.
+    return { release: 0.25, knee: 6 };
+  }
+  if (/OPTICAL/.test(name)) {
+    // Optical cell: gentle ratio, soft knee, release that slows with longer compression.
+    return { style: 'opto', ratio: 4, knee: 10, attack: 0.01, release: 0.08 };
+  }
+  if (/^160 COMP/.test(name)) return { style: 'rms', knee: k.raw('KNEE') === 'HARD' ? 0 : 10, attack: 0.015, release: 0.08 };
+  if (/1176/.test(name)) {
+    // Zoom's RELEASE 10..70 read like the 1176's 1..7, where 7 is fastest.
+    const release = logMap(1 - k.unit(['RELEASE'], 0.5), 0.05, 1.1);
+    return { style: 'fet', knee: 2, attack: 0.0003, release };
+  }
+  if (/^DUAL COMP/.test(name)) {
+    // Two bands split at FREQ; LOCOMP/HICOMP squeeze each band.
+    const thr = (v) => -2 - 0.8 * clamp(Number(v), 0, 50);
+    return { ratio: 4, knee: 6, attack: 0.01, release: 0.15, splitHz: k.value('FREQ', 600), lowThreshold: thr(k.raw('LOCOMP', 20)), highThreshold: thr(k.raw('HICOMP', 20)) };
+  }
+  if (/MULTIBAND/.test(name)) {
+    // Split at 250 Hz; COMP sets the ratio, LOTHR/HITHR each band's threshold (higher = later).
+    const thr = (v) => -50 + 0.5 * clamp(Number(v), 0, 100);
+    return { ratio: 1.5 + 8.5 * k.unit('COMP', 0.5), knee: 6, attack: 0.01, release: 0.15, splitHz: 250, lowThreshold: thr(k.raw('LOTHR', 50)), highThreshold: thr(k.raw('HITHR', 50)) };
+  }
+  if (/GLAM/.test(name)) {
+    // SHAPE lifts the lows and highs.
+    const shape = clamp(Number(k.raw('SHAPE', 0)), 0, 10);
+    return {
+      attack: 0.003,
+      release: 0.12,
+      bands: [...plan.bands, { type: 'lowshelf', freq: 100, gain: 1.2 * shape, q: 0.7 }, { type: 'highshelf', freq: 4000, gain: 1.2 * shape, q: 0.7 }],
+    };
+  }
+  return {};
 }
 
 // Knobs named like a frequency ("120Hz", "4.5kHz") are graphic EQ bands in dB.
