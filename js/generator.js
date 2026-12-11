@@ -364,6 +364,7 @@ export function recipeToText(recipe, effectsById, pedal = DEFAULT_PEDAL) {
   const origin = recipe.edited ? 'edited'
     : recipe.near ? `variation of ${recipe.near.of}, seed ${recipe.seed}`
     : recipe.matched ? `matched from ${recipe.matched}`
+    : recipe.ai ? `made by ${recipe.ai.model || 'your AI'} from a description`
     : recipe.preset ? 'sounds-like preset'
     : recipe.seed === null ? 'read from the pedal' : `seed ${recipe.seed}`;
   const lines = [`${pedal.name} recipe${styleNote} (${origin}${lockNote}${biasNote})`];

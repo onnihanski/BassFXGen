@@ -141,6 +141,66 @@
           well-known bassists, and some songs and
           bands. Press Enter to create. Song, band and player names only describe the sound; no affiliation.</p>
         <div id="describe-examples" class="chips" role="group" aria-label="Examples"></div>
+        <div class="ai-row">
+          <label class="option"><input id="describe-ai" type="checkbox"> Use my AI</label>
+          <span id="describe-ai-name" class="muted"></span>
+        </div>
+        <details id="ai-settings" class="ai-settings">
+          <summary>AI settings</summary>
+          <p class="note">Connect your own AI and it reads your description instead of the built-in word list.
+            The app sends it this pedal's effects and knob ranges, then checks the answer against the pedal's
+            rules, so the recipe only uses real effects and values. Without an AI, Describe works as before.</p>
+          <label class="ai-field">AI
+            <select id="ai-provider"></select>
+          </label>
+          <label class="ai-field">Model
+            <input id="ai-model" type="text" autocomplete="off" spellcheck="false">
+          </label>
+          <label class="ai-field" id="ai-url-field">Server address
+            <input id="ai-url" type="url" autocomplete="off" spellcheck="false">
+          </label>
+          <label class="ai-field" id="ai-key-field">API key
+            <input id="ai-key" type="password" autocomplete="off" spellcheck="false">
+          </label>
+          <label class="option" id="ai-remember-field">
+            <input id="ai-remember" type="checkbox" checked> Remember the key in this browser
+          </label>
+          <p class="note" id="ai-key-help" hidden>Get a key at <a id="ai-key-page" target="_blank" rel="noopener"></a>.
+            Requests are billed to your account with that provider.</p>
+          <div class="ai-actions">
+            <button type="button" id="ai-test" class="small">Test connection</button>
+            <button type="button" id="ai-forget" class="small">Forget key</button>
+          </div>
+          <p id="ai-status" class="status" role="status" aria-live="polite"></p>
+          <p class="fine-print"><strong>Privacy.</strong> Your key is kept only in this browser (or only until you
+            close the page, if you untick "Remember"). It is never put in backups or share links, and it is sent
+            only to the AI you picked. When you use your AI, your description and this pedal's effect list go
+            straight from this page to that provider, under its terms. With Ollama nothing leaves your computer.</p>
+          <details id="ai-ollama" class="ai-help">
+            <summary>Using Ollama (a free AI on your own computer)</summary>
+            <ol>
+              <li>Install Ollama from <a href="https://ollama.com/download" target="_blank" rel="noopener">ollama.com/download</a>.</li>
+              <li>Get a model. In a terminal (Command Prompt or PowerShell on Windows), run
+                <code>ollama pull gpt-oss</code>. It needs about 16 GB of memory; on a smaller computer pick a smaller
+                model from <a href="https://ollama.com/search" target="_blank" rel="noopener">ollama.com/search</a>
+                and type its name under Model.</li>
+              <li>Let this page talk to Ollama. Ollama only answers pages it trusts, so add this page's address,
+                <code class="ai-origin"></code>, to <code>OLLAMA_ORIGINS</code>:
+                <ul>
+                  <li><strong>Windows:</strong> quit Ollama (right-click its icon by the clock, Quit), run
+                    <code>setx OLLAMA_ORIGINS "<span class="ai-origin"></span>"</code>, then start Ollama again.</li>
+                  <li><strong>macOS:</strong> run <code>launchctl setenv OLLAMA_ORIGINS "<span class="ai-origin"></span>"</code>,
+                    then quit and reopen the Ollama app.</li>
+                  <li><strong>Linux:</strong> run <code>sudo systemctl edit ollama.service</code>, add
+                    <code>[Service]</code> and <code>Environment="OLLAMA_ORIGINS=<span class="ai-origin"></span>"</code>,
+                    then <code>sudo systemctl restart ollama</code>.</li>
+                </ul>
+                The app run from <code>localhost</code> needs no change: Ollama trusts it already.</li>
+              <li>Pick "Ollama (on this computer)" above, check the model name and press Test connection.
+                If the browser asks whether this page may reach devices on your network, allow it.</li>
+            </ol>
+          </details>
+        </details>
         <div id="describe-result" class="describe-result" aria-live="polite"></div>
       </section>
       </div>
