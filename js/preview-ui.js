@@ -12,6 +12,8 @@ import { joinChunks, encodeWav, takeFileName, formatDuration, MAX_TAKE_SECONDS, 
 import { findLag, syncSignal } from './calibration-dsp.js';
 import { createEngine, loadWorklet } from './preview-audio.js';
 import { calibrateChain } from './preview-calibrated.js';
+import { applyTrims } from './preview-trim.js';
+import { createLevelMatcher } from './preview-level.js';
 import { parseResults } from './calibration.js';
 
 const SOURCE_KEY = 'bassfxgen.listenSource';
@@ -113,11 +115,19 @@ export function initPreview({ getRecipe, getEffectsById, getPedal, getPractice =
     calibration = undefined;
     refresh();
   });
-  // The recipe's chain as audio blocks, with measured numbers where there are some.
+  // The recipe's chain as audio blocks, with measured numbers where there are some,
+  // each effect level-matched at the pedal's defaults once that is measured (#168).
+  const levels = createLevelMatcher({ getPedal, getEffectsById });
   function planned(recipe) {
     const effectsById = getEffectsById();
     const opts = { guitar: isGuitar() };
-    return calibrateChain(planChain(recipe.slots, effectsById, opts), recipe.slots, effectsById, calibrationResults(), opts);
+    const chain = calibrateChain(planChain(recipe.slots, effectsById, opts), recipe.slots, effectsById, calibrationResults(), opts);
+    return applyTrims(chain, levels.trims());
+  }
+  // Measures effects not yet level-matched, then plays the chain again with their trims.
+  function matchLevels(recipe) {
+    if (!recipe) return;
+    levels.measure(recipe.slots).then((added) => { if (added) refresh(); });
   }
 
   function fillSources() {
@@ -257,6 +267,7 @@ export function initPreview({ getRecipe, getEffectsById, getPedal, getPractice =
     const chain = recipe ? planned(recipe) : [];
     engine.setChain(chain, chainShape(chain));
     engine.setLevel(levelOf(recipe) * abGain());
+    matchLevels(recipe);
     measureLater();
     if (playing) say(describe());
   }

@@ -1,0 +1,1385 @@
+{
+ "source": "Factory knob defaults read from the pedals by thammer/zoom-explorer (MIT), public/zoom-effect-mappings-*.json. Not from Zoom. Made by scripts/pedal-defaults.mjs; do not edit by hand.",
+ "notes": [
+  "Values as the pedal shows them (numbers for range knobs, the list text for list knobs).",
+  "A knob without a default here has one the app cannot show (BPM SYNC delay times)."
+ ],
+ "b2four": {
+  "dynamic-compressor": {
+   "SENSE": 6,
+   "ATTACK": "SLOW",
+   "TONE": 50,
+   "VOL": 50
+  },
+  "black-optical-compressor": {
+   "COMP": 50,
+   "LO": 50,
+   "HI": 50,
+   "VOL": 76
+  },
+  "optical-compressor": {
+   "DRIVE": 7,
+   "LO": 50,
+   "HI": 50,
+   "VOL": 60
+  },
+  "dual-compressor": {
+   "FREQ": "1.5 kHz",
+   "LOCOMP": 15,
+   "HICOMP": 24,
+   "VOL": 75
+  },
+  "multiband-compressor": {
+   "COMP": 70,
+   "LOTHR": 50,
+   "HITHR": 50,
+   "VOL": 25
+  },
+  "glam-compressor": {
+   "COMP": 91,
+   "SHAPE": 8,
+   "VOL": 73,
+   "DRY": 51
+  },
+  "160-compressor": {
+   "THRSHLD": -22,
+   "RATIO": 4,
+   "KNEE": "HARD",
+   "VOL": 80
+  },
+  "1176-limiter": {
+   "INPUT": 40,
+   "RATIO": "4:1",
+   "RELEASE": 20,
+   "OUTPUT": 38
+  },
+  "zoom-noise-reduction": {
+   "DETECT": "EFXIN",
+   "DEPTH": 100,
+   "THRSHLD": 30,
+   "DECAY": 0
+  },
+  "slow-attack": {
+   "TIME": 21,
+   "CURVE": 10,
+   "TONE": 100,
+   "VOL": 80
+  },
+  "bass-auto-wah": {
+   "SENSE": 2,
+   "RESO": 8,
+   "DRY": 50,
+   "VOL": 80
+  },
+  "envelope-filter": {
+   "THRSHLD": 8,
+   "ATTACK": 66,
+   "MODE": "UP",
+   "VOL": 70
+  },
+  "auto-filter": {
+   "MODE": "UP",
+   "SENSE": 8,
+   "PEAK": 7,
+   "DRY": 10
+  },
+  "z-tron-filter": {
+   "SENSE": 7,
+   "RESO": 7,
+   "DRY": 25,
+   "VOL": 83
+  },
+  "bass-cry-filter": {
+   "RANGE": 4,
+   "RESO": 9,
+   "SENSE": 8,
+   "BALANCE": 100
+  },
+  "envelope-generator-filter": {
+   "FREQ1": 100,
+   "FREQ2": 16,
+   "RESO": 35,
+   "TYPE": "LPF2",
+   "SPEED": 25,
+   "BALANCE": 100,
+   "VOL": 72
+  },
+  "sequence-filter": {
+   "STEP": 8,
+   "PATTERN": 7,
+   "SPEED": 26,
+   "RESO": 10
+  },
+  "bass-graphic-eq": {
+   "50Hz": 0,
+   "120Hz": 0,
+   "400Hz": 0,
+   "500Hz": 0,
+   "800Hz": 0,
+   "4.5kHz": 0,
+   "10kHz": 0,
+   "VOL": 80
+  },
+  "stereo-bass-graphic-eq": {
+   "50Hz": 0,
+   "120Hz": 0,
+   "400Hz": 0,
+   "500Hz": 0,
+   "800Hz": 0,
+   "4.5kHz": 0,
+   "10kHz": 0,
+   "VOL": 80
+  },
+  "bass-parametric-eq": {
+   "FREQ": "100 Hz",
+   "Q": 1,
+   "GAIN": 0,
+   "VOL": 80
+  },
+  "low-eq": {
+   "TYPE": "SHELF",
+   "FREQ": "120 Hz",
+   "GAIN": 6,
+   "VOL": 80
+  },
+  "high-eq": {
+   "TYPE": "SHELF",
+   "FREQ": "3.2 kHz",
+   "GAIN": 6,
+   "VOL": 80
+  },
+  "splitter": {
+   "FREQ": "125 Hz",
+   "LO": 32,
+   "HI": 38,
+   "VOL": 80
+  },
+  "exciter": {
+   "BASS": 0,
+   "TREBLE": 0,
+   "VOL": 80,
+   "ON/OFF": "LATCH"
+  },
+  "ep-drive": {
+   "GAIN": 35,
+   "BASS": 0,
+   "TREBLE": -2,
+   "VOL": 62
+  },
+  "rc-drive": {
+   "GAIN": 58,
+   "BASS": 48,
+   "TREBLE": 52,
+   "VOL": 48
+  },
+  "bass-ts-drive": {
+   "GAIN": 74,
+   "TONE": 57,
+   "BALANCE": 80,
+   "VOL": 82
+  },
+  "bass-over-drive": {
+   "GAIN": 0,
+   "TONE": 20,
+   "BALANCE": 50,
+   "VOL": 88
+  },
+  "blueberry-drive": {
+   "GAIN": 50,
+   "TONE": 50,
+   "BLEND": 100,
+   "VOL": 50
+  },
+  "dark-overdrive": {
+   "GAIN": 60,
+   "ATTACK": "BOOST",
+   "BLEND": 50,
+   "VOL": 75
+  },
+  "squeak-distortion": {
+   "GAIN": 47,
+   "FILTER": 60,
+   "VOL": 79,
+   "DRY": 0
+  },
+  "voodoo-b-distortion": {
+   "GAIN": 41,
+   "TONE": 46,
+   "BLEND": 100,
+   "VOL": 80
+  },
+  "bass-octave-fuzz": {
+   "BOOST": 73,
+   "TONE": 50,
+   "FUZZ": 34,
+   "DRY": 48
+  },
+  "new-york-muff-fuzz": {
+   "SUSTAIN": 70,
+   "TONE": 55,
+   "BALANCE": 100,
+   "VOL": 58
+  },
+  "bass-fuzz-smile": {
+   "GAIN": 43,
+   "TONE": 70,
+   "BALANCE": 100,
+   "VOL": 80
+  },
+  "bass-metal-drive": {
+   "GAIN": 67,
+   "TONE": 85,
+   "BALANCE": 100,
+   "VOL": 48
+  },
+  "ts-boost-drive": {
+   "GAIN": 34,
+   "TONE": 50,
+   "VOL": 75,
+   "COMP": 1,
+   "BOOST": 60,
+   "BASS": 40,
+   "TREBLE": 50,
+   "ORDER": "BOOST-OD"
+  },
+  "bass-driver-preamp": {
+   "BASS": 40,
+   "TREBLE": 30,
+   "PRESENC": 40,
+   "BLEND": 50,
+   "GAIN": 60,
+   "VOL": 68,
+   "MID-FREQ": "1.0 kHz",
+   "MID": 50
+  },
+  "di-plus-preamp": {
+   "BASS": 50,
+   "MID": 50,
+   "TREBLE": 50,
+   "COLOR": "ON",
+   "CHANNEL": "DIST",
+   "BLEND": 70,
+   "GAIN": 70,
+   "VOL": 75
+  },
+  "dark-preamp": {
+   "BASS": 50,
+   "LO-MID": 50,
+   "HI-MID": 50,
+   "TREBLE": 50,
+   "BLEND": 50,
+   "GAIN": 50,
+   "VOL": 65,
+   "BOOST": "OFF"
+  },
+  "clear-driver-preamp": {
+   "BASS": 53,
+   "MID-FREQ": "350 Hz",
+   "MID": 63,
+   "TREBLE": 55,
+   "PRESENC": 35,
+   "BLEND": 57,
+   "GAIN": 62,
+   "VOL": 49
+  },
+  "1073-preamp": {
+   "GAIN": 50,
+   "BASS-F": "55 Hz",
+   "BASS": 0,
+   "MID-F": "1.6 kHz",
+   "MID": 0,
+   "TRBL-F": "10 kHz",
+   "TREBLE": 0,
+   "VOL": 60
+  },
+  "solid-preamp": {
+   "GAIN": 35,
+   "HARMNIC": 50,
+   "LOTYPE": "SHELF",
+   "LO-FREQ": "80 Hz",
+   "LO": 0,
+   "HI-FREQ": "3.5 kHz",
+   "HI": 0,
+   "VOL": 87
+  },
+  "di-5-preamp": {
+   "GAIN": 60,
+   "TONE": "OFF",
+   "HICUT": "OFF",
+   "VOL": 80
+  },
+  "sb-preamp-1": {
+   "BASS": 3,
+   "MID": 4,
+   "TREBLE": 3,
+   "VOL": 64
+  },
+  "bbb-preamp": {
+   "GAIN": 84,
+   "BASS": 3,
+   "TREBLE": 6,
+   "VOL": 35
+  },
+  "super-low-preamp": {
+   "GAIN": 50,
+   "ENHANCE": 50,
+   "SUB": 64,
+   "LO": 80,
+   "MID": 65,
+   "HI": 22,
+   "BALANCE": 100,
+   "VOL": 38
+  },
+  "djent-preamp": {
+   "BASS": 60,
+   "LO-MID": 35,
+   "HI-MID": 40,
+   "TREBLE": 50,
+   "HIBOOST": "ON",
+   "LOCUT": "50 Hz",
+   "GAIN": 50,
+   "VOL": 40
+  },
+  "clone-chorus": {
+   "DEPTH": 2,
+   "RATE": 23,
+   "TONE": 100,
+   "MIX": 100
+  },
+  "chorus-one": {
+   "DEPTH": 50,
+   "RATE": 50,
+   "TONE": 50,
+   "MIX": 42
+  },
+  "tri-chorus": {
+   "DEPTH": 100,
+   "SPEED": 25,
+   "TONE": 100,
+   "MIX": 100
+  },
+  "bass-stereo-chorus": {
+   "DEPTH": 75,
+   "RATE": 27,
+   "LOCUT": "180 Hz",
+   "MIX": 76
+  },
+  "bass-vintage-flanger": {
+   "DEPTH": 47,
+   "RATE": 7,
+   "RESO": 8,
+   "LOCUT": "60 Hz"
+  },
+  "kick-flanger": {
+   "PRE DLY": 4,
+   "DEPTH": 61,
+   "RATE": 41,
+   "RESO": 73,
+   "MIX": 63,
+   "RESET-F": 50,
+   "ON/OFF": "UNLATCH"
+  },
+  "bass-detune": {
+   "CENT": 20,
+   "PRE DLY": 0,
+   "TONE": 8,
+   "MIX": 60
+  },
+  "tremolo": {
+   "WAVE": "TRIANGLE",
+   "DEPTH": 90,
+   "RATE": 50,
+   "VOL": 62
+  },
+  "phaser": {
+   "COLOR": "INV 8",
+   "DEPTH": 100,
+   "RATE": 12,
+   "RESO": 50
+  },
+  "bass-phaser": {
+   "COLOR": 2,
+   "DEPTH": 100,
+   "RATE": 55,
+   "RESO": 56
+  },
+  "the-vibe": {
+   "SPEED": 25,
+   "DEPTH": 60,
+   "MODE": "CHORS",
+   "VOL": 80
+  },
+  "bass-octaver": {
+   "OCT": 52,
+   "LO": 5,
+   "HI": 9,
+   "DRY": 80
+  },
+  "bass-analog-octaver": {
+   "OCT1": 65,
+   "OCT2": 8,
+   "MOD": 25,
+   "DRY": 86
+  },
+  "pitchshift": {
+   "SHIFT": 7,
+   "FINE": 0,
+   "TONE": 7,
+   "BALANCE": 40
+  },
+  "bass-mono-pitch-shifter": {
+   "SHIFT": -12,
+   "FINE": 0,
+   "TONE": 7,
+   "BALANCE": 50
+  },
+  "harmony-pitch-shifter": {
+   "SCALE": "3",
+   "KEY": "C",
+   "TONE": 6,
+   "MIX": 70
+  },
+  "bass-polyphonic-pitch-shifter": {
+   "SHIFT": 12,
+   "TONE": 90,
+   "WET": 60,
+   "DRY": 80
+  },
+  "bass-synthesizer": {
+   "MODE": "UP",
+   "SENSE": 64,
+   "ATTACK": 50,
+   "RANGE": 58,
+   "RESO": 60,
+   "OCT": 80,
+   "BALANCE": 100,
+   "VOL": 80
+  },
+  "z-synthesizer": {
+   "FREQ": 2,
+   "RANGE": 8,
+   "DECAY": 72,
+   "RESO": 18,
+   "WAVE": "SAW",
+   "TONE": 7,
+   "BALANCE": 80,
+   "VOL": 80
+  },
+  "bass-talk-synthesizer": {
+   "TYPE": "IA",
+   "SENSE": 50,
+   "ATTACK": 85,
+   "RESO": 50,
+   "TONE": 5,
+   "OCT": 80,
+   "BALANCE": 85,
+   "VOL": 80
+  },
+  "delay": {
+   "REPEAT": 30,
+   "MIX": 70
+  },
+  "analog-delay": {
+   "REPEAT": 28,
+   "MIX": 40
+  },
+  "tape-echo": {
+   "REPEAT": 64,
+   "MIX": 56
+  },
+  "dual-delay": {
+   "BALANCE": 50,
+   "REP A": 50,
+   "REP B": 50,
+   "DLYMX": 25,
+   "DEPTH": "MN-0"
+  },
+  "reverse-delay": {
+   "TIME": 1000,
+   "MODE": "LONG",
+   "REPEAT": 20,
+   "BALANCE": 50
+  },
+  "modulation-delay": {
+   "REPEAT": 50,
+   "MIX": 62
+  },
+  "hold-delay": {
+   "REPEAT": 30,
+   "HI-DMP": 10,
+   "TONE": 100,
+   "MIX": 70,
+   "P-P": "MONO",
+   "TAIL": "OFF"
+  },
+  "room-reverb": {
+   "PRE DLY": 5,
+   "DECAY": 10,
+   "MIX": 60,
+   "TAIL": "OFF"
+  },
+  "brght-room-reverb": {
+   "PRE DLY": 5,
+   "DECAY": 10,
+   "TONE": 7,
+   "MIX": 60
+  },
+  "spring-reverb": {
+   "PRE DLY": 1,
+   "DECAY": 20,
+   "MIX": 50,
+   "TAIL": "OFF"
+  },
+  "plate-reverb": {
+   "PRE DLY": 9,
+   "DECAY": 52,
+   "MIX": 44,
+   "TAIL": "OFF"
+  },
+  "hall-reverb": {
+   "PRE DLY": 49,
+   "DECAY": 10,
+   "MIX": 46,
+   "TAIL": "OFF"
+  },
+  "brght-hall-reverb": {
+   "PRE DLY": 49,
+   "DECAY": 10,
+   "TONE": 5,
+   "MIX": 46
+  },
+  "hd-hall-reverb": {
+   "PRE DLY": 81,
+   "DECAY": 45,
+   "MIX": 62,
+   "TAIL": "OFF"
+  },
+  "air-reverb": {
+   "SIZE": 20,
+   "REFLECT": 5,
+   "MIX": 60,
+   "TAIL": "OFF"
+  },
+  "loop-roll": {
+   "DUTY": 100,
+   "BALANCE": 100,
+   "ON/OFF": "UNLATCH"
+  },
+  "phaser-distortion": {
+   "MODE": 4,
+   "RATE": 3,
+   "RESO": 10,
+   "VOL": 80
+  },
+  "fretless-simulator": {
+   "SENSE": 11,
+   "COLOR": 8,
+   "TONE": 37,
+   "VOL": 80
+  },
+  "bomber": {
+   "DECAY": 50,
+   "TONE": 4,
+   "MIX": 30,
+   "ON/OFF": "TRIGGER"
+  },
+  "pedal-volume": {
+   "VOL": 100,
+   "MIN": 0,
+   "MAX": 100,
+   "CURVE": "A"
+  },
+  "bass-wah": {
+   "FREQ": 50,
+   "RANGE": 50,
+   "DRY": 20,
+   "VOL": 80
+  },
+  "bass-pedal-pitch": {
+   "BEND": 0,
+   "COLOR": "+1 OCT",
+   "TONE": 10,
+   "MODE": "UP"
+  },
+  "bass-pedal-mono-pitch": {
+   "BEND": 0,
+   "COLOR": "+1 OCT",
+   "TONE": 10,
+   "MODE": "UP"
+  },
+  "pedal-resonance": {
+   "FREQ": 12,
+   "RESO": 7,
+   "DRY": 50,
+   "VOL": 92
+  },
+  "fliptop": {
+   "BRIGHT": "OFF",
+   "TREBLE": 4,
+   "MID": 0,
+   "BASS": 12,
+   "GAIN": 30,
+   "ULTRA": "OFF",
+   "VOL": 70,
+   "BLEND": 100
+  },
+  "ampg-svt": {
+   "BASS": 0,
+   "MID-FREQ": "220 Hz",
+   "MID": 0,
+   "TREBLE": 0,
+   "GAIN": 30,
+   "ULTRA": "OFF",
+   "VOL": 71,
+   "BLEND": 100
+  },
+  "ag-750": {
+   "BASS": 50,
+   "MID": 50,
+   "TREBLE": 50,
+   "GAIN": 50,
+   "BRIGHT": "OFF",
+   "DEEP": "OFF",
+   "VOL": 58,
+   "BLEND": 100
+  },
+  "smr400": {
+   "BASS": 7.5,
+   "MID-FREQ": "160 Hz",
+   "MID": 0,
+   "TREBLE": 0,
+   "GAIN": 50,
+   "ENHANCE": 0,
+   "VOL": 68,
+   "BLEND": 100
+  },
+  "ebh360": {
+   "BASS": 2.5,
+   "MID": 0,
+   "TREBLE": 0,
+   "BRIGHT": 30,
+   "DRIVE": 20,
+   "VOL": 50,
+   "CHARA": "OFF",
+   "BLEND": 100
+  },
+  "mini-mark-b": {
+   "GAIN": 62,
+   "VINTAGE": 50,
+   "SHAPE": 40,
+   "VOL": 50,
+   "BLEND": 100
+  },
+  "te400smx": {
+   "STYLE": "FINGER",
+   "BASS": 0.5,
+   "MID": 1.5,
+   "TREBLE": 5.5,
+   "GAIN": 20,
+   "SHAPE": "OFF",
+   "VOL": 60,
+   "BLEND": 100
+  },
+  "b-man100": {
+   "BASS": 50,
+   "MID-FREQ": "250 Hz",
+   "MID": 55,
+   "TREBLE": 63,
+   "GAIN": 55,
+   "DEEP": "OFF",
+   "VOL": 55,
+   "BLEND": 100
+  },
+  "ac-370": {
+   "BASS": 50,
+   "MID-FREQ": "350 Hz",
+   "MID": 50,
+   "TREBLE": 50,
+   "GAIN": 20,
+   "BRIGHT": "OFF",
+   "VOL": 45,
+   "BLEND": 100
+  },
+  "sun-cb": {
+   "INPUT": "NORMAL",
+   "BASS": 64,
+   "MID": 67,
+   "TREBLE": 35,
+   "DIST": 50,
+   "HIBOOST": "OFF",
+   "VOL": 46,
+   "BLEND": 100
+  },
+  "monotone": {
+   "BASS": 50,
+   "MID": 68,
+   "TREBLE": 35,
+   "PRESENC": 0,
+   "MODE": "NORMAL",
+   "VOL": 45,
+   "BLEND": 100
+  }
+ },
+ "ms60bplus": {
+  "dynamic-compressor": {
+   "SENSE": 6,
+   "ATTACK": "SLOW",
+   "TONE": 50,
+   "VOL": 50
+  },
+  "black-optical-compressor": {
+   "COMP": 50,
+   "LO": 50,
+   "HI": 50,
+   "VOL": 76
+  },
+  "optical-compressor": {
+   "DRIVE": 7,
+   "LO": 50,
+   "HI": 50,
+   "VOL": 60
+  },
+  "dual-compressor": {
+   "FREQ": "1.5 kHz",
+   "LOCOMP": 15,
+   "HICOMP": 24,
+   "VOL": 75
+  },
+  "multiband-compressor": {
+   "COMP": 70,
+   "LOTHR": 50,
+   "HITHR": 50,
+   "VOL": 25
+  },
+  "glam-compressor": {
+   "COMP": 91,
+   "SHAPE": 8,
+   "VOL": 73,
+   "DRY": 51
+  },
+  "160-compressor": {
+   "THRSHLD": -22,
+   "RATIO": 4,
+   "KNEE": "HARD",
+   "VOL": 80
+  },
+  "1176-limiter": {
+   "INPUT": 40,
+   "RATIO": "4:1",
+   "RELEASE": 20,
+   "OUTPUT": 38
+  },
+  "zoom-noise-reduction": {
+   "DETECT": "EFXIN",
+   "DEPTH": 100,
+   "THRSHLD": 30,
+   "DECAY": 0
+  },
+  "slow-attack": {
+   "TIME": 21,
+   "CURVE": 10,
+   "TONE": 100,
+   "VOL": 80
+  },
+  "bass-auto-wah": {
+   "SENSE": 2,
+   "RESO": 8,
+   "DRY": 50,
+   "VOL": 80
+  },
+  "envelope-filter": {
+   "THRSHLD": 8,
+   "ATTACK": 66,
+   "MODE": "UP",
+   "VOL": 70
+  },
+  "auto-filter": {
+   "MODE": "UP",
+   "SENSE": 8,
+   "PEAK": 7,
+   "DRY": 10
+  },
+  "z-tron-filter": {
+   "SENSE": 7,
+   "RESO": 7,
+   "DRY": 25,
+   "VOL": 83
+  },
+  "bass-cry-filter": {
+   "RANGE": 4,
+   "RESO": 9,
+   "SENSE": 8,
+   "BALANCE": 100
+  },
+  "envelope-generator-filter": {
+   "FREQ1": 100,
+   "FREQ2": 16,
+   "RESO": 35,
+   "TYPE": "LPF2",
+   "SPEED": 25,
+   "BALANCE": 100,
+   "VOL": 72
+  },
+  "sequence-filter": {
+   "STEP": 8,
+   "PATTERN": 7,
+   "SPEED": 26,
+   "RESO": 10
+  },
+  "bass-graphic-eq": {
+   "50Hz": 0,
+   "120Hz": 0,
+   "400Hz": 0,
+   "500Hz": 0,
+   "800Hz": 0,
+   "4.5kHz": 0,
+   "10kHz": 0,
+   "VOL": 80
+  },
+  "stereo-bass-graphic-eq": {
+   "50Hz": 0,
+   "120Hz": 0,
+   "400Hz": 0,
+   "500Hz": 0,
+   "800Hz": 0,
+   "4.5kHz": 0,
+   "10kHz": 0,
+   "VOL": 80
+  },
+  "bass-parametric-eq": {
+   "FREQ": "100 Hz",
+   "Q": 1,
+   "GAIN": 0,
+   "VOL": 80
+  },
+  "low-eq": {
+   "TYPE": "SHELF",
+   "FREQ": "120 Hz",
+   "GAIN": 6,
+   "VOL": 80
+  },
+  "high-eq": {
+   "TYPE": "SHELF",
+   "FREQ": "3.2 kHz",
+   "GAIN": 6,
+   "VOL": 80
+  },
+  "splitter": {
+   "FREQ": "125 Hz",
+   "LO": 32,
+   "HI": 38,
+   "VOL": 80
+  },
+  "exciter": {
+   "BASS": 0,
+   "TREBLE": 0,
+   "VOL": 80,
+   "ON/OFF": "LATCH"
+  },
+  "ep-drive": {
+   "GAIN": 35,
+   "BASS": 0,
+   "TREBLE": -2,
+   "VOL": 62
+  },
+  "rc-drive": {
+   "GAIN": 58,
+   "BASS": 48,
+   "TREBLE": 52,
+   "VOL": 48
+  },
+  "bass-ts-drive": {
+   "GAIN": 74,
+   "TONE": 57,
+   "BALANCE": 80,
+   "VOL": 82
+  },
+  "bass-over-drive": {
+   "GAIN": 0,
+   "TONE": 20,
+   "BALANCE": 50,
+   "VOL": 88
+  },
+  "blueberry-drive": {
+   "GAIN": 50,
+   "TONE": 50,
+   "BLEND": 100,
+   "VOL": 50
+  },
+  "dark-overdrive": {
+   "GAIN": 60,
+   "ATTACK": "BOOST",
+   "BLEND": 50,
+   "VOL": 75
+  },
+  "squeak-distortion": {
+   "GAIN": 47,
+   "FILTER": 60,
+   "VOL": 79,
+   "DRY": 0
+  },
+  "voodoo-b-distortion": {
+   "GAIN": 41,
+   "TONE": 46,
+   "BLEND": 100,
+   "VOL": 80
+  },
+  "bass-octave-fuzz": {
+   "BOOST": 73,
+   "TONE": 50,
+   "FUZZ": 34,
+   "DRY": 48
+  },
+  "new-york-muff-fuzz": {
+   "SUSTAIN": 70,
+   "TONE": 55,
+   "BALANCE": 100,
+   "VOL": 58
+  },
+  "bass-fuzz-smile": {
+   "GAIN": 43,
+   "TONE": 70,
+   "BALANCE": 100,
+   "VOL": 80
+  },
+  "bass-metal-drive": {
+   "GAIN": 67,
+   "TONE": 85,
+   "BALANCE": 100,
+   "VOL": 48
+  },
+  "ts-boost-drive": {
+   "GAIN": 34,
+   "TONE": 50,
+   "VOL": 75,
+   "COMP": 1,
+   "BOOST": 60,
+   "BASS": 40,
+   "TREBLE": 50,
+   "ORDER": "BOOST-OD"
+  },
+  "bass-driver-preamp": {
+   "BASS": 40,
+   "TREBLE": 30,
+   "PRESENC": 40,
+   "BLEND": 50,
+   "GAIN": 60,
+   "VOL": 68,
+   "MID-FREQ": "1.0 kHz",
+   "MID": 50
+  },
+  "di-plus-preamp": {
+   "BASS": 50,
+   "MID": 50,
+   "TREBLE": 50,
+   "COLOR": "ON",
+   "CHANNEL": "DIST",
+   "BLEND": 70,
+   "GAIN": 70,
+   "VOL": 75
+  },
+  "dark-preamp": {
+   "BASS": 50,
+   "LO-MID": 50,
+   "HI-MID": 50,
+   "TREBLE": 50,
+   "BLEND": 50,
+   "GAIN": 50,
+   "VOL": 65,
+   "BOOST": "OFF"
+  },
+  "clear-driver-preamp": {
+   "BASS": 53,
+   "MID-FREQ": "350 Hz",
+   "MID": 63,
+   "TREBLE": 55,
+   "PRESENC": 35,
+   "BLEND": 57,
+   "GAIN": 62,
+   "VOL": 49
+  },
+  "1073-preamp": {
+   "GAIN": 50,
+   "BASS-F": "55 Hz",
+   "BASS": 0,
+   "MID-F": "1.6 kHz",
+   "MID": 0,
+   "TRBL-F": "10 kHz",
+   "TREBLE": 0,
+   "VOL": 60
+  },
+  "solid-preamp": {
+   "GAIN": 35,
+   "HARMNIC": 50,
+   "LOTYPE": "SHELF",
+   "LO-FREQ": "80 Hz",
+   "LO": 0,
+   "HI-FREQ": "3.5 kHz",
+   "HI": 0,
+   "VOL": 87
+  },
+  "di-5-preamp": {
+   "GAIN": 60,
+   "TONE": "OFF",
+   "HICUT": "OFF",
+   "VOL": 80
+  },
+  "sb-preamp-1": {
+   "BASS": 3,
+   "MID": 4,
+   "TREBLE": 3,
+   "VOL": 64
+  },
+  "bbb-preamp": {
+   "GAIN": 84,
+   "BASS": 3,
+   "TREBLE": 6,
+   "VOL": 35
+  },
+  "super-low-preamp": {
+   "GAIN": 50,
+   "ENHANCE": 50,
+   "SUB": 64,
+   "LO": 80,
+   "MID": 65,
+   "HI": 22,
+   "BALANCE": 100,
+   "VOL": 38
+  },
+  "djent-preamp": {
+   "BASS": 60,
+   "LO-MID": 35,
+   "HI-MID": 40,
+   "TREBLE": 50,
+   "HIBOOST": "ON",
+   "LOCUT": "50 Hz",
+   "GAIN": 50,
+   "VOL": 40
+  },
+  "clone-chorus": {
+   "DEPTH": 2,
+   "RATE": 23,
+   "TONE": 100,
+   "MIX": 100
+  },
+  "chorus-one": {
+   "DEPTH": 50,
+   "RATE": 50,
+   "TONE": 50,
+   "MIX": 42
+  },
+  "tri-chorus": {
+   "DEPTH": 100,
+   "SPEED": 25,
+   "TONE": 100,
+   "MIX": 100
+  },
+  "bass-stereo-chorus": {
+   "DEPTH": 75,
+   "RATE": 27,
+   "LOCUT": "180 Hz",
+   "MIX": 76
+  },
+  "bass-vintage-flanger": {
+   "DEPTH": 47,
+   "RATE": 7,
+   "RESO": 8,
+   "LOCUT": "60 Hz"
+  },
+  "kick-flanger": {
+   "PRE DLY": 4,
+   "DEPTH": 61,
+   "RATE": 41,
+   "RESO": 73,
+   "MIX": 63,
+   "RESET-F": 50,
+   "ON/OFF": "UNLATCH"
+  },
+  "bass-detune": {
+   "CENT": 20,
+   "PRE DLY": 0,
+   "TONE": 8,
+   "MIX": 60
+  },
+  "tremolo": {
+   "WAVE": "TRIANGLE",
+   "DEPTH": 90,
+   "RATE": 50,
+   "VOL": 62
+  },
+  "phaser": {
+   "COLOR": "INV 8",
+   "DEPTH": 100,
+   "RATE": 12,
+   "RESO": 50
+  },
+  "bass-phaser": {
+   "COLOR": 2,
+   "DEPTH": 100,
+   "RATE": 55,
+   "RESO": 56
+  },
+  "the-vibe": {
+   "SPEED": 25,
+   "DEPTH": 60,
+   "MODE": "CHORS",
+   "VOL": 80
+  },
+  "bass-octaver": {
+   "OCT": 52,
+   "LO": 5,
+   "HI": 9,
+   "DRY": 80
+  },
+  "bass-analog-octaver": {
+   "OCT1": 65,
+   "OCT2": 8,
+   "MOD": 25,
+   "DRY": 86
+  },
+  "bass-mono-pitch-shifter": {
+   "SHIFT": -12,
+   "FINE": 0,
+   "TONE": 7,
+   "BALANCE": 50
+  },
+  "harmony-pitch-shifter": {
+   "SCALE": "3",
+   "KEY": "C",
+   "TONE": 6,
+   "MIX": 70
+  },
+  "bass-synthesizer": {
+   "MODE": "UP",
+   "SENSE": 64,
+   "ATTACK": 50,
+   "RANGE": 58,
+   "RESO": 60,
+   "OCT": 80,
+   "BALANCE": 100,
+   "VOL": 80
+  },
+  "z-synthesizer": {
+   "FREQ": 2,
+   "RANGE": 8,
+   "DECAY": 72,
+   "RESO": 18,
+   "WAVE": "SAW",
+   "TONE": 7,
+   "BALANCE": 80,
+   "VOL": 80
+  },
+  "bass-talk-synthesizer": {
+   "TYPE": "IA",
+   "SENSE": 50,
+   "ATTACK": 85,
+   "RESO": 50,
+   "TONE": 5,
+   "OCT": 80,
+   "BALANCE": 85,
+   "VOL": 80
+  },
+  "delay": {
+   "REPEAT": 30,
+   "MIX": 70
+  },
+  "analog-delay": {
+   "REPEAT": 28,
+   "MIX": 40
+  },
+  "tape-echo": {
+   "REPEAT": 64,
+   "MIX": 56
+  },
+  "dual-delay": {
+   "BALANCE": 50,
+   "REP A": 50,
+   "REP B": 50,
+   "DLYMX": 25,
+   "DEPTH": "MN-0"
+  },
+  "reverse-delay": {
+   "TIME": 1000,
+   "MODE": "LONG",
+   "REPEAT": 20,
+   "BALANCE": 50
+  },
+  "modulation-delay": {
+   "REPEAT": 50,
+   "MIX": 62
+  },
+  "hold-delay": {
+   "REPEAT": 30,
+   "HI-DMP": 10,
+   "TONE": 100,
+   "MIX": 70,
+   "P-P": "MONO",
+   "TAIL": "OFF"
+  },
+  "room-reverb": {
+   "PRE DLY": 5,
+   "DECAY": 10,
+   "MIX": 60,
+   "TAIL": "OFF"
+  },
+  "brght-room-reverb": {
+   "PRE DLY": 5,
+   "DECAY": 10,
+   "TONE": 7,
+   "MIX": 60
+  },
+  "spring-reverb": {
+   "PRE DLY": 1,
+   "DECAY": 20,
+   "MIX": 50,
+   "TAIL": "OFF"
+  },
+  "hall-reverb": {
+   "PRE DLY": 49,
+   "DECAY": 10,
+   "MIX": 46,
+   "TAIL": "OFF"
+  },
+  "brght-hall-reverb": {
+   "PRE DLY": 49,
+   "DECAY": 10,
+   "TONE": 5,
+   "MIX": 46
+  },
+  "air-reverb": {
+   "SIZE": 20,
+   "REFLECT": 5,
+   "MIX": 60,
+   "TAIL": "OFF"
+  },
+  "loop-roll": {
+   "DUTY": 100,
+   "BALANCE": 100,
+   "ON/OFF": "UNLATCH"
+  },
+  "phaser-distortion": {
+   "MODE": 4,
+   "RATE": 3,
+   "RESO": 10,
+   "VOL": 80
+  },
+  "fretless-simulator": {
+   "SENSE": 11,
+   "COLOR": 8,
+   "TONE": 37,
+   "VOL": 80
+  },
+  "bomber": {
+   "DECAY": 50,
+   "TONE": 4,
+   "MIX": 30,
+   "ON/OFF": "TRIGGER"
+  },
+  "fliptop": {
+   "GAIN": 30,
+   "VOL": 70,
+   "CABINET": 50,
+   "ULTRA": "OFF",
+   "BRIGHT": "OFF",
+   "BASS": 12,
+   "MID": 0,
+   "TREBLE": 4
+  },
+  "ampg-svt": {
+   "GAIN": 30,
+   "VOL": 71,
+   "CABINET": 50,
+   "ULTRA": "OFF",
+   "BASS": 0,
+   "MID-FREQ": "220 Hz",
+   "MID": 0,
+   "TREBLE": 0
+  },
+  "ag-750": {
+   "GAIN": 50,
+   "VOL": 58,
+   "CABINET": 50,
+   "DEEP": "OFF",
+   "BRIGHT": "OFF",
+   "BASS": 50,
+   "MID": 50,
+   "TREBLE": 50
+  },
+  "smr400": {
+   "GAIN": 50,
+   "VOL": 68,
+   "CABINET": 50,
+   "ENHANCE": 0,
+   "BASS": 7.5,
+   "MID-FREQ": "160 Hz",
+   "MID": 0,
+   "TREBLE": 0
+  },
+  "ebh360": {
+   "GAIN": 20,
+   "VOL": 50,
+   "CABINET": 50,
+   "CHARA": "OFF",
+   "BASS": 2.5,
+   "MID": 0,
+   "TREBLE": 0,
+   "BRIGHT": 30
+  },
+  "mini-mark-b": {
+   "GAIN": 62,
+   "VOL": 50,
+   "CABINET": 50,
+   "SHAPE": 40,
+   "VINTAGE": 50
+  },
+  "te400smx": {
+   "GAIN": 20,
+   "VOL": 60,
+   "CABINET": 50,
+   "STYLE": "FINGER",
+   "SHAPE": "OFF",
+   "BASS": 0.5,
+   "MID": 1.5,
+   "TREBLE": 5.5
+  },
+  "b-man100": {
+   "GAIN": 55,
+   "VOL": 55,
+   "CABINET": 50,
+   "DEEP": "OFF",
+   "BASS": 50,
+   "MID-FREQ": "250 Hz",
+   "MID": 55,
+   "TREBLE": 63
+  },
+  "ac-370": {
+   "GAIN": 20,
+   "VOL": 45,
+   "CABINET": 50,
+   "BRIGHT": "OFF",
+   "BASS": 50,
+   "MID-FREQ": "350 Hz",
+   "MID": 50,
+   "TREBLE": 50
+  },
+  "sun-cb": {
+   "DIST": 50,
+   "VOL": 46,
+   "CABINET": 50,
+   "INPUT": "NORMAL",
+   "HIBOOST": "OFF",
+   "BASS": 64,
+   "MID": 67,
+   "TREBLE": 35
+  },
+  "monotone": {
+   "VOL": 45,
+   "CABINET": 50,
+   "MODE": "NORMAL",
+   "BASS": 50,
+   "MID": 68,
+   "TREBLE": 35,
+   "PRESENC": 0
+  }
+ }
+}

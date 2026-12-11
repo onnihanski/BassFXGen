@@ -13,6 +13,12 @@ const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
 // u in 0..1 -> lo..hi on a log scale (for frequencies, times and rates).
 const logMap = (u, lo, hi) => lo * (hi / lo) ** clamp(u, 0, 1);
 
+// The pedal's VOL knob as a gain (see knobs().level). Exported for tests.
+export function volTaper(v) {
+  if (!Number.isFinite(v) || v <= 0) return 0;
+  return v <= 80 ? v / 80 : 1 + (v - 80) / 40;
+}
+
 // "1.5 kHz" -> 1500, "800 Hz" -> 800, "OFF" -> null.
 export function hzOf(text) {
   const m = /^\s*([\d.]+)\s*(k?)Hz\s*$/i.exec(String(text));
@@ -92,11 +98,16 @@ export function knobs(effect, values) {
       }
       return Number(values[p.name]);
     },
-    // Output level as a gain: 80% of the knob's top is about unity (a GUESS).
+    // Output level as a gain. VOL: the stock taper decoded on the MS Plus platform
+    // (thammer/stomphacks docs/zd2-abi.md, checked on an MS-70CDR+, assumed for
+    // the Four series): v/80 up to 80 (unity), then 1 + (v - 80)/40 (100 = 1.5x).
+    // Other level knobs: 80% of the knob's top is about unity (a GUESS).
     level(names = ['VOL', 'OUTPUT', 'LEVEL']) {
       const p = find([].concat(names));
       if (!p || p.type !== 'range') return 1;
-      return clamp(Number(values[p.name]) / (p.max * 0.8), 0, 1.6);
+      const v = Number(values[p.name]);
+      if (p.name === 'VOL') return volTaper(v);
+      return clamp(v / (p.max * 0.8), 0, 1.6);
     },
   };
 }

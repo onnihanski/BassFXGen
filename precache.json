@@ -119,6 +119,9 @@
     "vendor/msplus-kit/src/recipe.js",
     "vendor/msplus-kit/src/rules.js",
     "js/ai-tone.js",
-    "js/ai-ui.js"
+    "js/ai-ui.js",
+    "data/pedal-defaults.json",
+    "js/preview-trim.js",
+    "js/preview-level.js"
   ]
 }
