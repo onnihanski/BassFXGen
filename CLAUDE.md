@@ -67,6 +67,7 @@ js/preview-loops.js "Listen": selaimessa tehdyt basso- ja kitaraluupit (Karplus-
 js/preview-audio.js "Listen": Web Audio -solmut suunnitelmasta, luuppi/oma tiedosto/live-sisääntulo
 js/preview-dsp.js   "Listen": näytekohtaiset efektit (oktaavijakaja, noise gate, slow attack, sävelkorkeutta seuraava syntikka) (puhdas, testattava)
 js/preview-worklet.js "Listen": ajaa preview-dsp.js:n AudioWorkletissa; ilman workletia nämä efektit kuuluvat kuivina
+js/preview-voicing.js "Listen": säröjen piirit alkuperäisistä pedaaleista (#170): Tube Screamer, RAT, Big Muff, Fuzz Face (ElectroSmash), B3K; leikkausasteet, kiinteät suotimet, puhdas termi; alkuperäisten faktat, Zoomin vastaavuus ARVAUS (puhdas, testattava)
 js/preview-tonestack.js "Listen": putkivahvistimien passiivinen sävypiiri (Yeh & Smith) IIR-suotimena; mikä Zoomin vahvistin saa minkä piirin on arvaus nimestä (puhdas, testattava)
 js/preview-cabinet.js "Listen": kaiutinkaapit laskettuina impulssivasteina (ei tallenteita eikä lisenssejä); käyrät ja vahvistin→kaappi arvauksia (puhdas, testattava)
 js/drum-synth.js    "Listen": selaimessa tehdyt rummut (oskillaattorit + kohina, ei näytteitä), groovet askelruudukkoina, pedaalin rytmikuvio → groove, count-in (#109) (puhdas, testattava)

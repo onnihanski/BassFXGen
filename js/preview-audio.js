@@ -30,6 +30,7 @@ function dspParams(p) {
   }
 }
 
+const VOICED_POST = 0.35;
 const SMOOTH = 0.02; // seconds: knob turns glide instead of clicking
 const finite = (v, fallback) => (Number.isFinite(v) ? v : fallback);
 // After the clipper: unity for a clean signal (the soft curve doubles small
@@ -203,19 +204,43 @@ export function createEngine(ctx, { worklet = false } = {}) {
       return { input: filter, output: filter, update, stop: () => osc.stop() };
     },
 
+    // Clipping stages in series (a voiced drive has its own, js/preview-voicing.js;
+    // others have one), the clean term (Tube Screamer), fixed filters, tone and EQ.
     drive(p) {
-      const pre = gain(p.preGain);
-      const shaper = ctx.createWaveShaper();
-      shaper.curve = curveOf(p.curve);
-      shaper.oversample = '4x';
+      const stageList = Array.isArray(p.stages) ? p.stages : [{ filters: [], gain: p.preGain, curve: p.curve, outScale: 1 }];
+      const input = gain();
+      const sum = gain();
+      const stages = stageList.map((s) => {
+        const filters = s.filters.map((f) => biquad(f.type, f.freq, f.q ?? 0.7, f.gain ?? 0));
+        const pre = gain(s.gain);
+        const shaper = ctx.createWaveShaper();
+        shaper.curve = curveOf(s.curve);
+        shaper.oversample = '4x';
+        const scale = gain(s.outScale ?? 1);
+        return { nodes: [...filters, pre, shaper, scale], filters, pre, scale };
+      });
+      series([input, ...stages.flatMap((s) => s.nodes), sum]);
+      const clean = gain(p.unity ?? 0);
+      input.connect(clean).connect(sum);
       const dc = biquad('highpass', 25, 0.7);
+      const fixed = (p.post ?? []).map((f) => biquad(f.type, f.freq, f.q ?? 0.7, f.gain ?? 0));
       const tone = biquad('lowpass', p.toneHz, 0.7);
       const bands = p.bands.map((b) => biquad(b.type, b.freq, b.q, b.gain));
-      const post = gain(postGain(p.preGain));
-      const [input, output] = series([pre, shaper, dc, tone, ...bands, post]);
+      // Voiced stages end near the original's output swing (outScale), about 9 dB over
+      // the loops: bring that down, and the level match at the pedal's defaults (#168)
+      // does the rest (measured on the built-in bass loop).
+      const postOf = (q) => (Array.isArray(q.stages) ? VOICED_POST : postGain(q.preGain));
+      const post = gain(postOf(p));
+      const [, output] = series([sum, dc, ...fixed, tone, ...bands, post]);
       const update = (q) => {
-        set(pre.gain, q.preGain);
-        set(post.gain, postGain(q.preGain));
+        const next = Array.isArray(q.stages) ? q.stages : [{ filters: [], gain: q.preGain }];
+        stages.forEach((s, i) => {
+          if (!next[i]) return;
+          set(s.pre.gain, next[i].gain);
+          if (next[i].filters.length === s.filters.length) setBands(s.filters, next[i].filters);
+        });
+        set(clean.gain, q.unity ?? 0);
+        set(post.gain, postOf(q));
         set(tone.frequency, q.toneHz);
         setBands(bands, q.bands);
       };

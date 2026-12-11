@@ -182,7 +182,13 @@ export function calibratePlan(plan, effect, values, results, opts = {}) {
   if ((plan.kind === 'drive' || plan.kind === 'amp') && plan.curve) {
     const thd = look(GAIN_NAMES, 'thdPct');
     if (thd && thd.v > 0.5) {
-      next.preGain = preGainForThd(plan.curve, thd.v);
+      // A voiced drive (js/preview-voicing.js) gives up its clipping stages for one
+      // stage set by the measurement; its fixed filters stay.
+      if (Array.isArray(next.stages)) {
+        delete next.stages;
+        next.curve = 'soft';
+      }
+      next.preGain = preGainForThd(next.curve, thd.v);
       // Below 1 the clipper is almost linear, so the sound drops with the pre-gain: lift it back.
       if (next.preGain < 1) next.out = (next.out ?? 1) / next.preGain;
       used.push('distortion');

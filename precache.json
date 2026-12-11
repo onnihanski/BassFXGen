@@ -122,6 +122,7 @@
     "js/ai-ui.js",
     "data/pedal-defaults.json",
     "js/preview-trim.js",
-    "js/preview-level.js"
+    "js/preview-level.js",
+    "js/preview-voicing.js"
   ]
 }
