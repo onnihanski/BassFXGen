@@ -61,6 +61,9 @@ export function initToneLibrary(options) {
       : shown.length ? `${shown.length} of ${countOf(tones.length, 'tone')}` : 'No tones match.';
     $('tl-clear').hidden = !filtered;
     $('tl-list').replaceChildren(...shown.map(row));
+    $('tl-make-set').textContent = shown.length === 1 ? 'Make a setlist of this tone' : `Make a setlist of these ${shown.length} tones`;
+    $('tl-make-set').disabled = !shown.length;
+    $('tl-set-status').textContent = '';
     const count = tones.length ? Object.values(reports).filter((r) => r.verdict).length : 0;
     $('tl-reports').hidden = !count;
     $('tl-reports-count').textContent = `${countOf(count, 'pedal report')} saved in this browser. Paste them to Claude to improve the tones.`;
@@ -419,6 +422,9 @@ export function initToneLibrary(options) {
       page.report.querySelector('.status').textContent = ok
         ? 'Saved in this browser. Copy the report and paste it to Claude to improve the tone.'
         : 'The browser could not save it. Copy the report now, before you close the page.';
+      const at = tones.indexOf(tone);
+      const next = [...tones.slice(at + 1), ...tones.slice(0, at)].find((t) => !played(t));
+      if (next) page.report.querySelector('.tl-actions').append(button(`Next to try: ${next.name}`, () => show(next)));
     });
     page.report.replaceChildren(el('h3', '', 'Pedal report'), form);
   }
@@ -464,6 +470,11 @@ export function initToneLibrary(options) {
     document.querySelector('input[name="tl-kind"][value=""]').checked = true;
     renderList();
     $('tl-search').focus();
+  });
+  $('tl-make-set').addEventListener('click', () => {
+    const entries = shown.map((t) => ({ recipe: versionRecipe(t, 'base', getEffectsById(), getPedal()), name: t.name }));
+    const name = $('tl-played').value === 'no' ? 'Tones to try' : 'Tones';
+    $('tl-set-status').textContent = `${getSetlists().addSet(name, entries)} It is in Saved.`;
   });
   $('tl-switch').addEventListener('click', options.switchPedal);
   $('tl-copy-reports').addEventListener('click', async () => {
