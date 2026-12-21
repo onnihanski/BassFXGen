@@ -1,0 +1,50 @@
+{
+  "id": "thrash",
+  "kind": "genre",
+  "name": "Thrash lock-in",
+  "goal": "Fast picked notes with a big bottom, a clicky top and a clearly scooped middle, so they sit inside the kick drum and out of the guitars' way. Clean, not distorted.",
+  "status": "UNTESTED",
+  "patchName": "Thrash Lock",
+  "note": "UNTESTED. Pick, bridge end, palm lightly on the strings. No distortion: the guitars bring that.",
+  "references": [
+    {"song": "Holy Wars... The Punishment Due", "artist": "Megadeth", "year": 1990, "player": "David Ellefson"},
+    {"song": "Five Magics", "artist": "Megadeth", "year": 1990, "player": "David Ellefson"}
+  ],
+  "sources": [
+    {"n": 1, "type": "interview", "title": "David Ellefson on Metal Masters, his rig and Rust in Peace (Gear Gods)", "url": "https://geargods.net/rigged/david-ellefson-talks-metal-masters-rig-fan-letter-changed-megadeths-history", "opened": "2026-12-21"},
+    {"n": 2, "type": "interview", "title": "David Ellefson on why he switched to a pick (Blabbermouth)", "url": "https://blabbermouth.net/news/megadeths-david-ellefson-on-why-he-switched-to-playing-with-a-pick-it-was-literally-a-survival-tactic", "opened": "2026-12-21"},
+    {"n": 3, "type": "interview", "title": "David Ellefson ranks the albums of his career (Guitar World)", "url": "https://www.guitarworld.com/features/megadeths-david-ellefson-ranks-the-best-and-worst-albums-from-his-career", "opened": "2026-12-21"},
+    {"n": 4, "type": "interview", "title": "Bringing the Past Forward: David Ellefson (No Treble)", "url": "https://www.notreble.com/?p=23788", "opened": "2026-12-21"},
+    {"n": 5, "type": "article", "title": "Rust in Peace with isolated bass and drums (No Treble; lists Ellefson's album gear)", "url": "https://www.notreble.com/?p=115633", "opened": "2026-12-21"},
+    {"n": 6, "type": "interview", "title": "Dave Ellefson on playing metal bass (Joe Bosso, MusicRadar, 2011)", "url": "https://www.musicradar.com/news/guitars/interview-megadeths-dave-ellefson-on-playing-metal-bass-509162", "opened": "2026-12-21"}
+  ],
+  "claims": [
+    {"label": "CONFIRMED", "text": "He credits active electronics, the Jackson basses and the Hartke cabinets for keeping the Rust in Peace sound out of the midrange, and active pickups for his metal tone in general.", "sources": [1, 6]},
+    {"label": "CONFIRMED", "text": "Because the guitars' Marshalls are thick in the midrange, Ellefson built a sound with a strong bottom end, a clicky treble and the midrange almost completely scooped. He said this about his metal tone in general in 2011, not about this album.", "sources": [6]},
+    {"label": "CONFIRMED", "text": "He tracked Rust in Peace with two Jackson basses, a 1986 and a 1988 four-string, on Rotosound Swing Bass .045-.105 strings.", "sources": [5]},
+    {"label": "CONFIRMED", "text": "On Rust in Peace he played a Jackson bass with Jackson's own electronics into a Gallien-Krueger 800RB and two Hartke 4x10 cabinets with aluminium speakers.", "sources": [1, 5]},
+    {"label": "CONFIRMED", "text": "He wanted to sit right inside the kick drum and stay out of the guitars' midrange.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "Producer Mike Clink changed little and got the band on tape as it was.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "He began using a pick to be heard over loud Marshall stacks, for its percussive attack, and engineers preferred its sound.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "Apart from a chorus on a few songs, such as Dawn Patrol, his tone is straight in with no effects. He said this about his live rig in 2012.", "sources": [4]},
+    {"label": "CONFIRMED", "text": "He palm-mutes back at the bridge.", "sources": [4]},
+    {"label": "CONFIRMED", "text": "Five Magics has one of his favourite basslines on the album; Garth Richardson, who engineered demos for it, came up with the half-time line in the middle of Holy Wars.", "sources": [3]},
+    {"label": "MY GUESS", "text": "Fingers or pick on these two songs is unknown: he plays metal mostly with a pick, but also uses his fingers, and says engineers heard the tone change when he did. No opened source says which he used on these two songs; this tone is for a pick.", "sources": [2, 4, 6]},
+    {"label": "MY GUESS", "text": "TE400SMX, a Trace Elliot, stands in for the Gallien-Krueger, which the pedal doesn't have. It models an AH400SMX and is chosen for its PICK style and treble control, with GAIN kept low; how close it comes to the GK is unknown.", "sources": []},
+    {"label": "MY GUESS", "text": "Every EQ amount, and the 800 Hz cut. The interviews name the guitars' midrange but no frequency. GAIN -8 is less than 'almost completely scooped', because on a loud stage a full scoop disappears.", "sources": []}
+  ],
+  "slots": [
+    {"effect": "bass-parametric-eq", "why": "The scoop: a wide, deep cut where the guitars are thick. It comes before the amp, whose own TREBLE then adds the click on top.", "values": {"FREQ": "800 Hz", "Q": 0.8, "GAIN": -8, "VOL": 84}},
+    {"effect": "te400smx", "why": "A clean amp for the 800RB. BLEND 100, because Ellefson goes straight into the amp and your passive bass needs all of the added lows and top. BASS 4 gives the big bottom, and TREBLE 10.5, well above the starting value of 5.5, the click and the aluminium speakers' edge. GAIN stays near its starting value of 20 so fast notes don't smear.", "values": {"STYLE": "PICK", "BASS": 4, "MID": 0, "TREBLE": 10.5, "GAIN": 22, "SHAPE": "OFF", "VOL": 58, "BLEND": 100}}
+  ],
+  "overflow": {"risk": "low", "note": "One EQ and one amp model."},
+  "play": [
+    "Alternate-pick close to the bridge with a stiff pick, and rest the palm on the strings at the saddles for the chugs.",
+    "Lock every note to the kick drum pattern first and to the guitar riff second.",
+    "Lift the fretting hand between groups of notes. The gaps make it sound fast."
+  ],
+  "myBass": "These parts sit on the E string and up; mute the low B with the side of your thumb or palm. Ellefson credits active electronics for this sound, and your passive pickups will have less top and bottom: the amp's BASS 4 and TREBLE 10.5 make up for that (MY GUESS). Keep volume and tone full up; if it gets sharp, lower TREBLE to 9. If you have two pickups, try the bridge one a little louder (MY GUESS). Fresh roundwounds like Ellefson's Rotosounds, on your set's gauges, give the metallic edge better than more TREBLE does.",
+  "tooMuddy": {"text": "Take the boom out so the kick drum keeps the low end.", "slot": 2, "knob": "BASS", "value": -1},
+  "tooThin": {"text": "Fill in half the scoop; you'll be closer to the guitars, but heard as notes and not only as click.", "slot": 1, "knob": "GAIN", "value": -3},
+  "review": {"result": "PASS", "attempt": 3, "date": "2026-12-21", "scores": {"accuracy": 8, "specificity": 8, "usefulness": 8}, "objection": "The goal promised 'almost no middle', but the patch only dips 8 dB at 800 Hz, so the goal line oversold the sound.", "weakest": "The 800 Hz cut: no source names a frequency or an amount, yet it shapes the tone more than anything else.", "changedAfter": "Goal reworded to 'a clearly scooped middle'; the demo engineer and the finger-or-pick question are worded more carefully."}
+}

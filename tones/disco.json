@@ -1,0 +1,52 @@
+{
+  "id": "disco",
+  "kind": "genre",
+  "name": "Disco chuck",
+  "goal": "Fat, chunky low notes with a nail click on the front, from a finger used like a pick, straight into the desk. The patch keeps it clean and punchy; your muting makes it short.",
+  "status": "UNTESTED",
+  "patchName": "Disco Chuck",
+  "note": "UNTESTED. No amp. Strum with the nail side of your index finger, held against the thumb like a pick. Half the character is in that strum.",
+  "references": [
+    {"song": "Le Freak", "artist": "Chic", "year": 1978, "player": "Bernard Edwards"},
+    {"song": "Good Times", "artist": "Chic", "year": 1979, "player": "Bernard Edwards"}
+  ],
+  "sources": [
+    {"n": 1, "type": "engineer", "title": "Classic Tracks: Chic 'Le Freak' (Sound On Sound; Nile Rodgers, producer)", "url": "https://www.soundonsound.com/node/4914423", "opened": "2026-12-21"},
+    {"n": 2, "type": "interview", "title": "Nile Rodgers on the funk behind Le Freak (Nick Wells, Guitar World, 2023)", "url": "https://www.guitarworld.com/features/nile-rodgers-on-the-funk-behind-le-freak", "opened": "2026-12-21"},
+    {"n": 3, "type": "interview", "title": "Bernard Edwards' greatest basslines (Guitar World; quotes Edwards from Bass Player, and Rodgers)", "url": "https://www.guitarworld.com/artists/bassists/bernard-edwards-greatest-basslines", "opened": "2026-12-21"},
+    {"n": 4, "type": "interview", "title": "Jerry Barnes, Chic's present bassist, on Edwards' chucking (Guitar World)", "url": "https://www.guitarworld.com/features/chic-bassist-jerry-barnes-i-use-bernards-chucking-but-not-like-him-im-trying-to-keep-from-bleeding", "opened": "2026-12-21"},
+    {"n": 5, "type": "interview", "title": "Jerry Barnes on Everybody Dance (Chris Jisi, Guitar World)", "url": "https://www.guitarworld.com/artists/bassists/jerry-barnes-on-chic-everybody-dance", "opened": "2026-12-21"}
+  ],
+  "claims": [
+    {"label": "CONFIRMED", "text": "On Le Freak, Edwards played a Music Man bass straight into the desk. The rhythm tracks were played live at the Power Station, on a Neve console.", "sources": [1, 2]},
+    {"label": "CONFIRMED", "text": "Guitar World names Le Freak and Good Times among the hits built on this technique.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "The bass on Le Freak alternates between short downbeats and slides.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "Barnes also points out a ghost note Edwards plays on the 'Freak out' hook of Le Freak.", "sources": [4]},
+    {"label": "CONFIRMED", "text": "On another Chic song, Everybody Dance, Edwards chucks the theme with ghosted open A's and then switches to fingers for the groove. He pinched the string about midway between the neck and the bridge.", "sources": [5]},
+    {"label": "CONFIRMED", "text": "His 'chucking' used forefinger and thumb as if he held a pick, striking down and up with the finger.", "sources": [2, 3]},
+    {"label": "CONFIRMED", "text": "Barnes describes it as loose, like a rhythm guitarist's strum, and says it can break your fingernail.", "sources": [4]},
+    {"label": "CONFIRMED", "text": "On Good Times, Edwards says he stayed in the first five frets on the E and A strings for a fat, chunky sound.", "sources": [3]},
+    {"label": "CONFIRMED", "text": "Guitar World names old roundwound strings on his StingRay for Le Freak.", "sources": [2]},
+    {"label": "MY GUESS", "text": "How Good Times was recorded. The opened sources only describe its playing, so this patch assumes the same direct setup.", "sources": []},
+    {"label": "MY GUESS", "text": "A constant run of ghosted sixteenths, left-hand muting, and any ghosting at all on Good Times. The sources document single ghost notes on Le Freak and Everybody Dance.", "sources": []},
+    {"label": "MY GUESS", "text": "All the EQ and compressor settings. No source mentions either on these songs; the light compression is there because hard chucks jump out more than finger notes.", "sources": []},
+    {"label": "MY GUESS", "text": "1073 PREAMP is used because the studio had a Neve console. It isn't known to be the same circuit as that desk.", "sources": []}
+  ],
+  "slots": [
+    {"effect": "1073-preamp", "why": "The direct line into a console preamp. GAIN 40 is under the starting value of 50, to stay clean. MID 22 at 1.6 kHz is a clear push where the nail hits the string, BASS 10 fattens the low positions, and TREBLE replaces some of the top an active StingRay has and your passive bass doesn't.", "values": {"GAIN": 40, "BASS-F": "55 Hz", "BASS": 10, "MID-F": "1.6 kHz", "MID": 22, "TRBL-F": "10 kHz", "TREBLE": 8, "VOL": 58}},
+    {"effect": "dual-compressor", "why": "LOCOMP 28, nearly double its starting value of 15, evens out the low notes from strum to strum; HICOMP 10, under half its starting value, presses the part above 500 Hz only lightly so the nail click still jumps out.", "values": {"FREQ": "500 Hz", "LOCOMP": 28, "HICOMP": 10, "VOL": 75}}
+  ],
+  "overflow": {"risk": "low", "note": "One preamp and one compressor."},
+  "play": [
+    "Hold thumb and index finger together as if there were a pick in them. Downstrokes hit with the nail, upstrokes with the fingertip.",
+    "Keep the hand moving loosely in sixteenths and lift the left-hand finger to stop each note early; muted strokes between the notes give the ghosted chucks.",
+    "On Le Freak, cut the downbeats short and slide into the notes between them.",
+    "Keep Good Times in the first five frets on the E and A strings, as Edwards did. Strum about midway between the neck and the bridge, as he did on Everybody Dance.",
+    "For the octave lines disco is known for, switch to two fingers and keep the upper note short (general advice, not from these sources).",
+    "If your nail suffers, use a thin pick with loose downstrokes and upstrokes: the same motion, a harder click."
+  ],
+  "myBass": "Passive pickups have less top than a StingRay, which is why TREBLE is up; turn it to 0 if your strings are new. With two pickups, start with both on, or the bridge one a little louder, for the StingRay's firmer middle (MY GUESS). Worn roundwounds are right. Leave the B string muted under your thumb or left hand: the strumming will hit it otherwise.",
+  "tooMuddy": {"text": "Take weight off at 55 Hz, and lift the fretting finger sooner so the note stops before the kick.", "slot": 1, "knob": "BASS", "value": -10},
+  "tooThin": {"text": "Move the low lift up to 220 Hz, for body that small speakers can play too.", "slot": 1, "knob": "BASS-F", "value": "220 Hz"},
+  "review": {"result": "PASS", "attempt": 3, "date": "2026-12-21", "scores": {"accuracy": 9, "specificity": 8, "usefulness": 8}, "objection": "The patch itself is a plain console preamp and a light compressor: most of what makes it disco is the chucking technique, and every EQ and compressor value is a guess.", "weakest": "1073 GAIN 30 in front of the compressor may be too quiet for it to do anything.", "changedAfter": "GAIN raised from 30 to 40 with VOL lowered to match, the too-thin step now moves the lift to 220 Hz, and an octave tip was added."}
+}

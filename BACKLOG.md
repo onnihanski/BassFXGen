@@ -6,7 +6,7 @@ The first 15 use cases are the original list; 15 more were added to reach 30.
 Every tone is UNTESTED until Onni has played it on the pedal.
 
 <!-- progress -->
-**Passed so far: 3 of 15 genres, 0 of 30 use cases.** Scores are accuracy/specificity/usefulness.
+**Passed so far: 7 of 15 genres, 0 of 30 use cases.** Scores are accuracy/specificity/usefulness.
 <!-- /progress -->
 
 ## Genres (25)
@@ -17,16 +17,16 @@ Every tone is UNTESTED until Onni has played it on the pedal.
 | 2 | funk-slap | Funk slap | Thumb and pop that stay even and glassy, with lows and highs lifted and the mids eased back a little: the clean slap sound, mostly direct with some amp. | passed, UNTESTED (9/8/8) |
 | 3 | reggae | Roots reggae | Deep, dark and round: mostly fundamental with little string noise, from a dead-sounding bass into a clean 70s amp. | passed, UNTESTED (8/8/8) |
 | 4 | jazz-walking | Jazz walking | Warm, woody walking lines with clear pitch and a natural decay, near an upright. | todo |
-| 5 | punk | Punk downstroke | Tight, clanky pick eighth-notes that lock to the kick and don't blur at speed. | todo |
+| 5 | punk | Punk downstroke | Tight, clanky pick eighth-notes that lock to the kick and don't blur at speed: a Precision through a miked valve amp and a direct line together. | passed, UNTESTED (8/8/8) |
 | 6 | classic-rock | Classic rock | Growling valve-amp midrange that drives when dug into and cleans up when played softly. | todo |
-| 7 | thrash | Thrash metal | Fast fingers or pick stay readable under two rhythm guitars: tight lows, hard click. | todo |
+| 7 | thrash | Thrash metal | Fast picked notes with a big bottom, a clicky top and a clearly scooped middle, so they sit inside the kick drum and out of the guitars' way. Clean, not distorted. | passed, UNTESTED (8/8/8) |
 | 8 | doom | Doom | Huge, slow, saturated low end with a fuzz that sustains without losing the note. | todo |
 | 9 | prog | Prog rock | Bright, piano-like roundwound attack with a separate layer of grind. | todo |
-| 10 | indie | Indie / post-punk | Melodic high-register pick lines with chorus that carry the hook. | todo |
+| 10 | indie | Indie / post-punk | Melodic pick lines high on the D and G strings that carry the hook, with analogue chorus and a very short echo to thicken them. | passed, UNTESTED (8/9/8) |
 | 11 | synthwave | Synthwave | Pulsing saw-wave synth bass from fingers, tight enough for sixteenth notes. | todo |
 | 12 | hip-hop | Hip-hop / neo-soul | Thick, muted, behind-the-beat low end with almost no top. | todo |
 | 13 | gospel | Modern gospel | Clean, polished extended-range tone for runs, chords and low-B drops. | todo |
-| 14 | disco | Disco | Punchy octaves with a tight low end and clear finger attack over four-on-the-floor. | todo |
+| 14 | disco | Disco | Fat, chunky low notes with a nail click on the front, from a finger used like a pick, straight into the desk. The patch keeps it clean and punchy; your muting makes it short. | passed, UNTESTED (9/8/8) |
 | 15 | grunge | Grunge | Raw, mid-heavy pick bass with ragged overdrive under detuned guitars. | todo |
 | 16 | blues | Electric blues | Old, soft-edged small-amp thump for shuffles that leaves room for the singer. | todo |
 | 17 | country | Country two-beat | Short, clean root-five notes that sit under the kick with little sustain. | todo |
