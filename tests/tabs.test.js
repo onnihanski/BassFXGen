@@ -3,8 +3,8 @@ import assert from 'node:assert/strict';
 
 import { TABS, DEFAULT_TAB, TAB_LABELS, normaliseTab, menuIndexForKey, normalisePedalBar } from '../js/tabs.js';
 
-test('three sections in the menu, Create first and the default', () => {
-  assert.deepEqual(TABS, ['create', 'discover', 'saved']);
+test('four sections in the menu, Create first and the default', () => {
+  assert.deepEqual(TABS, ['create', 'tones', 'discover', 'saved']);
   assert.equal(DEFAULT_TAB, 'create');
   for (const tab of TABS) assert.equal(typeof TAB_LABELS[tab], 'string');
 });

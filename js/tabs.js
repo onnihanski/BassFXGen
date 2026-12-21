@@ -1,14 +1,14 @@
 // The section buttons and the Pedal side bar (#89, #124, editor layout #152).
-// Create, Discover and Saved are sections of the side panel, picked from the
+// Create, Tones, Discover and Saved are sections of the side panel, picked from the
 // buttons in the top bar. The Pedal (MIDI) tools live in a side bar that opens
 // from the Pedal button (or Send to pedal) and leaves the recipe in view.
 // The state logic is pure (tested in tests/tabs.test.js); initTabs wires it to
 // the page. The section is remembered in localStorage, never in the address:
 // the hash belongs to share links (#73), whose format must stay stable.
 
-export const TABS = ['create', 'discover', 'saved'];
+export const TABS = ['create', 'tones', 'discover', 'saved'];
 export const DEFAULT_TAB = 'create';
-export const TAB_LABELS = { create: 'Create', discover: 'Discover', saved: 'Saved' };
+export const TAB_LABELS = { create: 'Create', tones: 'Tones', discover: 'Discover', saved: 'Saved' };
 const TAB_KEY = 'bassfxgen.tab';
 const PEDAL_BAR_KEY = 'bassfxgen.pedalBar';
 

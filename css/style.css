@@ -935,15 +935,6 @@ button.small.danger { border-color: var(--danger); color: var(--danger); font-we
 .sounds-like .status { margin: 0; min-height: 0; }
 .sounds-like .fine-print { margin: 0; color: var(--muted); font-size: 0.74rem; line-height: 1.4; }
 
-/* Tone library (js/tone-library-ui.js); the card reuses "Sounds like". */
-.tl-details { margin-top: 8px; line-height: 1.45; }
-.tl-details summary { cursor: pointer; padding: 4px 0; }
-.tl-details h3 { margin: 12px 0 4px; font-size: 0.86rem; }
-.tl-details ul, .tl-details ol { margin: 0; padding-left: 1.2em; }
-.tl-details li { margin: 0 0 6px; overflow-wrap: anywhere; }
-.tl-details p { margin: 0; }
-.tl-claim { font-size: 0.72rem; font-weight: 600; color: var(--muted); }
-
 .app .favourites, .app .midi-section, .app .library { margin: 0; }
 .app .fav { background: var(--field); border-color: var(--edge); }
 .app .save-form input { max-width: none; min-width: 0; }
@@ -1453,7 +1444,7 @@ body.app {
 /* When the stage is shared with the library (Build mode) the chain gets a fixed share. */
 .stage:has(> .library:not([hidden])) .recipe { min-height: 0; flex: none; }
 .stage:has(> .library:not([hidden])) .chain { flex: none; height: clamp(300px, 46vh, 480px); }
-.app .recipe > .credit { padding: 6px 24px 0; }
+.app .recipe > .credit { flex: none; padding: 6px 24px 0; }
 .app .recipe > #status { margin: 0; min-height: 0; padding: 4px 24px; }
 .app .recipe > #status:empty { padding: 0; }
 .app .library { margin: 0; padding: 18px 24px; border: 0; border-top: 1px solid var(--line); border-radius: 0; background: var(--surface); }
@@ -1703,3 +1694,98 @@ body.app {
 .describe-result .ai-fixes { margin: 6px 0 0; color: var(--muted); font-size: 0.8rem; }
 .describe-result .ai-error { margin: 6px 0 0; color: var(--danger); }
 .app .gen .ai-row .option, .app .gen .ai-settings .option { flex-direction: row; align-items: center; gap: 8px; color: var(--text); font-size: 14px; }
+
+/* --- Tones section (js/tone-library-ui.js): the list, and one tone's page in its place. --- */
+@media (min-width: 960px) { body.app[data-tab="tones"] .work { grid-template-columns: clamp(320px, 30vw, 420px) minmax(0, 1fr); } }
+.tones { font-size: 14px; }
+.tones p { margin: 0; }
+#tl-browse, .tl-tone, .tl-other { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.app .tones h2 { margin: 0; }
+.tones .note, .tones .fine-print { color: var(--muted); font-size: 13px; line-height: 1.45; }
+.tones .status:empty { display: none; }
+#tl-search { width: 100%; }
+.app .tl-kinds, .app .tl-versions { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.app .segmented label:has(input:disabled) { opacity: 0.5; cursor: default; }
+.tl-filters { display: grid; grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); gap: 8px; }
+.tl-filters label { display: flex; flex-direction: column; gap: 4px; min-width: 0; color: var(--muted); font-size: 13px; }
+.tl-filters select { width: 100%; min-width: 0; }
+.tl-count { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 36px; color: var(--muted); }
+.tl-list, .tl-settings, .tl-claims { list-style: none; margin: 0; padding: 0; }
+.tl-list > li + li { border-top: 1px solid var(--line); }
+.app .tl-row {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 10px; align-items: baseline;
+  width: 100%; padding: 12px 8px; border: 0; border-radius: 8px; background: none; text-align: left;
+}
+.app .tl-row:hover { background: var(--surface); }
+.tl-row-name { font-size: 15px; font-weight: 600; }
+.tl-row-goal {
+  grid-column: 1 / -1; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden;
+  font-size: 13px; line-height: 1.45;
+}
+.tl-row-meta { grid-column: 1 / -1; color: var(--muted); font-size: 13px; }
+.tl-status { color: var(--muted); font-size: 13px; white-space: nowrap; }
+.tl-status::before { content: ""; display: inline-block; width: 7px; height: 7px; margin-right: 6px; border: 1.5px solid currentColor; border-radius: 50%; }
+.tl-status[data-kind="good"]::before { background: #5fd38d; border-color: #5fd38d; }
+.tl-status[data-kind="tweak"]::before { background: var(--accent); border-color: var(--accent); }
+.tl-status[data-kind="bad"]::before { background: var(--danger); border-color: var(--danger); }
+.tl-reports { display: flex; flex-direction: column; gap: 8px; padding-top: 12px; border-top: 1px solid var(--line); }
+
+.tl-nav { display: flex; gap: 8px; }
+.tl-nav > :first-child { margin-right: auto; }
+.app .tl-step { min-width: 44px; padding: 0; }
+.app .tones .tl-name { font-size: 20px; letter-spacing: -0.01em; }
+.tl-name:focus { outline: none; }
+.tl-chip { color: var(--muted); font-size: 13px; }
+.tl-chip .tl-status { margin-right: 4px; color: var(--text); }
+.tl-goal { font-size: 15px; line-height: 1.5; }
+.tl-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.tl-actions > * { flex: 1 1 auto; }
+.app .tl-actions select { width: auto; min-width: 0; max-width: 100%; }
+.app .tl-actions .primary { min-height: 36px; }
+.tl-tone section { display: flex; flex-direction: column; gap: 10px; padding-top: 14px; border-top: 1px solid var(--line); line-height: 1.5; }
+.tl-tone h3 { margin: 0; font-size: 15px; font-weight: 650; }
+.tl-tone h4 { margin: 0; font-size: 14px; font-weight: 650; }
+.tl-tone :is(ul, ol):not(.tl-settings, .tl-claims) { margin: 0; padding-left: 1.3em; }
+.tl-tone :is(ul, ol):not(.tl-settings) > li + li { margin-top: 6px; }
+.tl-tone li { overflow-wrap: anywhere; }
+.tl-settings { display: flex; flex-direction: column; gap: 10px; }
+.tl-settings > li { padding: 10px 12px; background: var(--surface); border-radius: 8px; }
+.tl-knobs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 8px 0; } /* 4 across, like the pedal's screen */
+.tl-knobs dt { color: var(--muted); font-size: 12px; }
+.tl-knobs dd { margin: 0; overflow-wrap: anywhere; font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.tl-knobs .changed dd { color: var(--accent); }
+.tl-was { color: var(--muted); font-size: 12px; font-weight: 400; }
+.tl-why { color: var(--muted); font-size: 13px; line-height: 1.45; }
+.tl-fold { border-top: 1px solid var(--line); line-height: 1.5; }
+.tl-fold > summary { cursor: pointer; padding: 12px 0; font-size: 15px; font-weight: 650; }
+.tl-fold[open] { padding-bottom: 14px; }
+.tl-fold > .note { margin-bottom: 10px; }
+.tl-claim { padding: 0 6px; border: 1px solid var(--line-strong); border-radius: 4px; color: var(--muted); font-size: 12px; white-space: nowrap; }
+.tl-claim[data-label="CONFIRMED"] { color: #5fd38d; }
+.tl-claim[data-label="DISPUTED"] { color: var(--accent); }
+.tl-type { color: var(--muted); font-size: 13px; }
+.tl-compare, .tl-compare > div { display: flex; flex-direction: column; gap: 10px; }
+.tl-compare > div:empty { display: none; }
+.tl-compare table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.tl-compare :is(th, td) { padding: 5px 8px 5px 0; border-bottom: 1px solid var(--line); text-align: left; font-weight: 400; }
+.tl-compare tr:first-child th, .tl-compare th:first-child { color: var(--muted); font-size: 13px; }
+.tl-form { display: flex; flex-direction: column; gap: 12px; }
+.tl-form fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
+.tl-form legend, .tl-form > label { padding: 0; margin-bottom: 6px; color: var(--muted); font-size: 13px; }
+.tl-form textarea { display: block; width: 100%; margin-top: 6px; }
+.tl-choices { display: flex; flex-wrap: wrap; gap: 6px; }
+.tl-choices label {
+  position: relative; display: flex; align-items: center; min-height: 34px; padding: 0 12px;
+  border: 1px solid var(--line-strong); border-radius: 8px; cursor: pointer;
+}
+.tl-choices input { position: absolute; opacity: 0; pointer-events: none; }
+.tl-choices label:has(input:checked) { border-color: var(--text); background: #2b2d32; font-weight: 600; }
+.tl-choices label:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 1px; }
+@media (max-width: 959px) {
+  .tones { font-size: 15px; }
+  .tl-choices label { min-height: 44px; }
+  .app .tl-actions .primary { min-height: 44px; }
+  .app .sections :is(button, a) { padding: 0 4px; font-size: 15px; }
+  .patch-name:has(#tone-notes:not([hidden])) .seed-tag { display: none; }
+  .app #tone-notes { flex: none; }
+}

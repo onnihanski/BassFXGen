@@ -42,7 +42,9 @@ function save(key, value) {
 // getRecipe() -> current recipe or null, getEffectsById() -> Map, getPedal() -> pedal,
 // getPractice() -> the recipe's practice hint { bpm, rhythm } (#105, #109), or null.
 // openRecipe(recipe) puts a recipe back on the card (A/B compare, #113).
-export function initPreview({ getRecipe, getEffectsById, getPedal, getPractice = () => null, openRecipe = () => {} }) {
+// onPlayChange(playing) runs when Listen starts or stops.
+// Returns { refresh, stop, play, playing, compareWith(recipe) }.
+export function initPreview({ getRecipe, getEffectsById, getPedal, getPractice = () => null, openRecipe = () => {}, onPlayChange = () => {} }) {
   const $ = (id) => document.getElementById(id);
   const els = {
     play: $('listen-play'),
@@ -71,11 +73,11 @@ export function initPreview({ getRecipe, getEffectsById, getPedal, getPractice =
     measure: $('listen-measure'),
     offsetNote: $('listen-offset-note'),
   };
-  if (!els.play) return { refresh() {} };
+  if (!els.play) return { refresh() {}, stop() {}, play() {}, playing: () => false, compareWith() {} };
   if (!(window.AudioContext || window.webkitAudioContext)) {
     els.play.disabled = true;
     els.play.title = 'This browser has no Web Audio';
-    return { refresh() {} };
+    return { refresh() {}, stop() {}, play() {}, playing: () => false, compareWith() {} };
   }
 
   let ctx = null;
@@ -151,6 +153,7 @@ export function initPreview({ getRecipe, getEffectsById, getPedal, getPractice =
     els.play.setAttribute('aria-pressed', String(on));
     els.play.textContent = on ? '■ Stop' : '▶ Listen';
     els.play.classList.toggle('on', on);
+    onPlayChange(on);
   }
 
   function describe() {
@@ -543,9 +546,8 @@ export function initPreview({ getRecipe, getEffectsById, getPedal, getPractice =
     refresh();
   }
 
-  els.setA.addEventListener('click', async () => {
-    const recipe = getRecipe();
-    if (!recipe?.slots.length) return;
+  // Keeps a copy of a recipe as A and goes on hearing B, the recipe on the card.
+  async function keepA(recipe) {
     recipeA = structuredClone(recipe);
     side = 'B';
     picked = null;
@@ -553,6 +555,11 @@ export function initPreview({ getRecipe, getEffectsById, getPedal, getPractice =
     if (els.blind.checked) blindNames = blindOrder(Math.random());
     await ensureEngine();
     refresh();
+  }
+  els.setA.addEventListener('click', async () => {
+    const recipe = getRecipe();
+    if (!recipe?.slots.length) return;
+    await keepA(recipe);
     say('A is kept. Now roll or edit a recipe (B), and press Hearing B / Hearing A to switch.');
   });
   // In blind mode the button flips 1 <-> 2, which are A and B in a hidden order.
@@ -853,5 +860,18 @@ export function initPreview({ getRecipe, getEffectsById, getPedal, getPractice =
   els.record.addEventListener('click', () => (recording ? stopRecording() : startRecording()));
 
   fillSources();
-  return { refresh, stop };
+  return {
+    refresh,
+    stop,
+    play: () => (playing ? undefined : start()),
+    playing: () => playing,
+    // Another recipe as A against the one on the card. Call it from a click (sound needs one).
+    async compareWith(recipe) {
+      await keepA(recipe);
+      if (!playing) await start();
+    },
+    // Which side is heard, and switching it (A/B from the tone page).
+    side: () => (recipeA ? side : null),
+    switchSide: () => els.ab.click(),
+  };
 }

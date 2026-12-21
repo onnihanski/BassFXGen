@@ -19,6 +19,7 @@
     <!-- Sections (#89, #124, js/tabs.js): Create, Discover, Saved; Community is its own page. -->
     <nav class="sections" aria-label="Sections" data-piece="menu">
       <button type="button" data-tab="create" aria-current="page">Create</button>
+      <button type="button" data-tab="tones">Tones</button>
       <button type="button" data-tab="discover">Discover</button>
       <button type="button" data-tab="saved">Saved</button>
       <a href="community.html">Community</a>
@@ -44,6 +45,7 @@
     <div class="patch-name">
       <h2 id="recipe-title">Recipe</h2>
       <span id="recipe-seed" class="seed-tag"></span>
+      <button type="button" id="tone-notes" title="This tone's settings, tips, sources and pedal report" hidden>Tone notes</button>
       <!-- Phones: the Create controls fold away once a recipe is showing; this opens them (js/main.js foldCreate). -->
       <button type="button" id="create-summary" class="create-summary" aria-expanded="true" aria-controls="create-body" hidden>Change</button>
     </div>
@@ -273,6 +275,46 @@
       </div>
     </div>
 
+    <!-- Researched tones (js/tone-library-ui.js): the list, and one tone's page in its place. -->
+    <div id="panel-tones" class="col panel tones" role="region" aria-label="Tones" hidden>
+      <div id="tl-other" class="tl-other" hidden>
+        <h2>Tones</h2>
+        <p class="note">Researched tones are made for the B2 Four and use its own effects.</p>
+        <button type="button" id="tl-switch">Switch to the B2 Four</button>
+      </div>
+      <section id="tl-browse" aria-labelledby="tl-title">
+        <h2 id="tl-title">Tones</h2>
+        <p class="note">Built from interviews and engineers' accounts, with every source linked.</p>
+        <input id="tl-search" type="search" placeholder="Search tones, players, songs, effects" aria-label="Search tones" autocomplete="off">
+        <div class="segmented tl-kinds" role="radiogroup" aria-label="Kind of tone">
+          <label><input type="radio" name="tl-kind" value="" checked> All</label>
+          <label><input type="radio" name="tl-kind" value="genre"> Genres</label>
+          <label><input type="radio" name="tl-kind" value="use-case"> Use cases</label>
+        </div>
+        <div class="tl-filters">
+          <label>Player <select id="tl-player"></select></label>
+          <label>Effect <select id="tl-effect"></select></label>
+          <label>On my pedal
+            <select id="tl-played">
+              <option value="">Any</option>
+              <option value="no">Not played yet</option>
+              <option value="yes">Played</option>
+            </select>
+          </label>
+        </div>
+        <p class="tl-count"><span id="tl-count" aria-live="polite"></span>
+          <button type="button" id="tl-clear" class="small" hidden>Clear filters</button></p>
+        <ul id="tl-list" class="tl-list"></ul>
+        <div id="tl-reports" class="tl-reports" hidden>
+          <p id="tl-reports-count" class="note"></p>
+          <button type="button" id="tl-copy-reports">Copy all pedal reports</button>
+          <p id="tl-reports-status" class="status" role="status" aria-live="polite"></p>
+        </div>
+        <p class="fine-print">Songs, players and products are named only to describe the sound. They are not affiliated with this app.</p>
+      </section>
+      <article id="tl-tone" class="tl-tone" aria-labelledby="tl-name" hidden></article>
+    </div>
+
     <div id="panel-discover" class="col panel" role="region" aria-label="Discover" hidden>
       <section class="daily" aria-labelledby="daily-title" data-piece="daily">
         <h2 id="daily-title">Patch of the day</h2>
@@ -307,30 +349,6 @@
         <p id="sl-status" class="status" role="status" aria-live="polite"></p>
         <p class="fine-print">Product names belong to their owners and only describe the sound.
           This app is not affiliated with or endorsed by them.</p>
-      </section>
-
-      <section id="tone-library" class="sounds-like tone-library" aria-labelledby="tl-title" data-piece="tonelibrary" hidden>
-        <h2 id="tl-title">Tone library</h2>
-        <p class="note">Researched tones for genres and playing situations, each checked against interviews and engineers' accounts.</p>
-        <label class="sl-pick">Tone
-          <select id="tl-select"></select>
-        </label>
-        <div class="daily-card sl-card">
-          <p id="tl-name" class="sl-name"></p>
-          <p id="tl-goal" class="sl-note"></p>
-          <p class="daily-meta"><span id="tl-status" class="sl-match"></span> <span id="tl-status-text"></span></p>
-          <ol id="tl-chain" class="daily-chain" aria-label="Effects"></ol>
-          <details class="tl-details">
-            <summary>How to play it, and why these settings</summary>
-            <div id="tl-details"></div>
-          </details>
-        </div>
-        <div class="daily-actions">
-          <button type="button" id="tl-open">Open</button>
-          <button type="button" id="tl-share">Copy share link</button>
-        </div>
-        <p id="tl-message" class="status" role="status" aria-live="polite"></p>
-        <p class="fine-print">Songs, players and products are named only to describe the sound. They are not affiliated with this app.</p>
       </section>
 
       <section class="community-card" aria-labelledby="community-title" data-piece="community">

@@ -318,6 +318,26 @@ export function initSetlists(options) {
     return setlist;
   }
 
+  // A recipe from elsewhere (the tone page) at the end of a setlist, or in a new
+  // one when id is empty. Returns the line to show.
+  function addRecipe(id, recipe, name) {
+    const item = itemFromRecipe(recipe, name);
+    const setlist = current(id);
+    if (!setlist) {
+      const made = makeSetlist('', [item]);
+      commit(addSetlist(setlists, made), `Setlist "${made.name}" made with "${item.name}".`);
+    } else if (setlist.items.length >= MAX_ITEMS) {
+      return `"${setlist.name}" is full: a setlist holds at most ${MAX_ITEMS} songs.`;
+    } else {
+      commit(replaceSetlist(setlists, addItems(setlist, [item])), `"${item.name}" added to "${setlist.name}".`);
+    }
+    render();
+    return els.status.textContent;
+  }
+
   els.form.addEventListener('submit', create);
-  return { pedalChanged, favouritesChanged: render, saveShared };
+  return {
+    pedalChanged, favouritesChanged: render, saveShared, addRecipe,
+    names: () => setlists.map(({ id, name }) => ({ id, name })),
+  };
 }
