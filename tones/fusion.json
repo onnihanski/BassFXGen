@@ -47,5 +47,6 @@
   ],
   "myBass": "On a fretted neck, press just behind the fret and slide rather than hammer. If you have two pickups, use the bridge one alone or nearly alone, tone knob about half to three quarters up (MY GUESS). The B string can stay as a thumb rest. Fresh roundwounds help.",
   "tooMuddy": {"text": "Bring the pitch forward in the whole signal, and pluck nearer the bridge.", "slot": 2, "knob": "GAIN", "value": 4.5},
-  "tooThin": {"text": "More of the amp, which adds low end as well as middle.", "slot": 4, "knob": "BLEND", "value": 45}
+  "tooThin": {"text": "More of the amp, which adds low end as well as middle.", "slot": 4, "knob": "BLEND", "value": 45},
+  "review": {"result": "PASS", "attempt": 4, "date": "2026-12-21", "scores": {"accuracy": 8, "specificity": 9, "usefulness": 8}, "objection": "The effect that defines the patch, FRETLESS SIMULATOR, is not in any source and colours the whole signal, though the engineer describes it as 75 percent direct. The file states this compromise openly.", "weakest": "FRETLESS SIMULATOR's COLOR 6 and TONE 34 are not explained."}
 }

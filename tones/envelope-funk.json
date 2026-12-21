@@ -1,0 +1,42 @@
+{
+  "id": "envelope-funk",
+  "kind": "use-case",
+  "name": "Envelope funk",
+  "goal": "A wet, vocal filter that opens with how hard you hit the note, with a clean direct low end underneath so the groove keeps its bottom.",
+  "status": "UNTESTED",
+  "patchName": "Gooey Funk",
+  "note": "UNTESTED. The filter follows your hand: soft notes stay dark, hard ones quack. Set your level first, then SENSE.",
+  "references": [
+    {"song": "P-Funk (Wants to Get Funked Up)", "artist": "Parliament", "year": 1975, "player": "Bootsy Collins"},
+    {"song": "Bootzilla", "artist": "Bootsy's Rubber Band", "year": 1978, "player": "Bootsy Collins"}
+  ],
+  "sources": [
+    {"n": 1, "type": "interview", "title": "Bootsy Collins: bass from outer space (Premier Guitar)", "url": "https://www.premierguitar.com/artists/bootsy-collins-bass-from-outer-space?page=2", "opened": "2026-12-21"},
+    {"n": 2, "type": "interview", "title": "Bootsy Collins on Parliament's P-Funk (Guitar World; quotes Bass Player, 1998)", "url": "https://guitarworld.com/features/bootsy-collins-on-parliaments-pfunk", "opened": "2026-12-21"},
+    {"n": 3, "type": "article", "title": "The Mu-Tron III: without it there ain't no Bootsy (Guitar World)", "url": "https://www.guitarworld.com/features/the-mu-tron-iii-without-it-there-aint-no-bootsy", "opened": "2026-12-21"}
+  ],
+  "claims": [
+    {"label": "CONFIRMED", "text": "Bootsy's filter sound came from the Mu-Tron III. He said nothing else had made the bass sound totally wacko.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "He says that how you hit the note tells the filter what to do; it opens more the harder he plays.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "On P-Funk the verse tone is clean with clipped notes, and the wet filter sound comes in the chorus.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "In his big stage rig the low end goes direct to the subwoofers, and only the mids and highs go through the effects. He describes this for his later rig, not for the 1970s records.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "Guitar World's advice for a Mu-Tron III: gain low and peak on full for a thick, dirty filter.", "sources": [3]},
+    {"label": "CONFIRMED", "text": "His present strings are DR .050-.110.", "sources": [1]},
+    {"label": "MY GUESS", "text": "The clean low end was split off on the 1970s recordings too. No opened source says so; here DRY does the job because it keeps the bottom on any system.", "sources": []},
+    {"label": "MY GUESS", "text": "That Bootzilla uses the Mu-Tron. The opened pages name the song but not its effects.", "sources": []},
+    {"label": "MY GUESS", "text": "All knob amounts, and that SENSE behaves like the Mu-Tron's gain and RESO like its peak.", "sources": []}
+  ],
+  "slots": [
+    {"effect": "z-tron-filter", "why": "The pedal's model of a Q-Tron in low-pass mode, the closest to a Mu-Tron III on the B2 Four (MY GUESS). RESO 9 is near the top, as advised for the peak. SENSE 5 is under its starting value of 7, so only firm notes open it fully. DRY 45, up from 25, is the direct low end.", "values": {"SENSE": 5, "RESO": 9, "DRY": 45, "VOL": 80}},
+    {"effect": "low-eq", "why": "Puts back some of the bottom that the closed filter hides on soft notes.", "values": {"TYPE": "SHELF", "FREQ": "90 Hz", "GAIN": 3, "VOL": 78}}
+  ],
+  "overflow": {"risk": "low", "note": "One filter and one EQ."},
+  "play": [
+    "Land hard on the one, and play the notes in between softer: the filter then speaks on the accents.",
+    "Clip the notes short in the verse with the effect off, and turn it on for the chorus, as on P-Funk.",
+    "Swing the sixteenths, and add slides at the ends of phrases."
+  ],
+  "myBass": "Passive pickups put out less than active ones, so the filter may open too little: raise SENSE one step at a time until your normal accents quack. Keep the bass's volume full up, since the filter reads your level. Tone full up gives the filter more to work with.",
+  "tooMuddy": {"text": "Take the low lift away.", "slot": 2, "knob": "GAIN", "value": 0},
+  "tooThin": {"text": "More of the clean bass under the filter.", "slot": 1, "knob": "DRY", "value": 65}
+}

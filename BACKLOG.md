@@ -6,7 +6,7 @@ The first 15 use cases are the original list; 15 more were added to reach 30.
 Every tone is UNTESTED until Onni has played it on the pedal.
 
 <!-- progress -->
-**Passed so far: 7 of 15 genres, 0 of 30 use cases.** Scores are accuracy/specificity/usefulness.
+**Passed so far: 9 of 15 genres, 0 of 30 use cases.** Scores are accuracy/specificity/usefulness.
 <!-- /progress -->
 
 ## Genres (25)
@@ -21,17 +21,17 @@ Every tone is UNTESTED until Onni has played it on the pedal.
 | 6 | classic-rock | Classic rock | Growling valve-amp midrange that drives when dug into and cleans up when played softly. | todo |
 | 7 | thrash | Thrash metal | Fast picked notes with a big bottom, a clicky top and a clearly scooped middle, so they sit inside the kick drum and out of the guitars' way. Clean, not distorted. | passed, UNTESTED (8/8/8) |
 | 8 | doom | Doom | Slow, huge and saturated, but from a small valve amp and wrecked speakers pushed too hard, not from a fuzz pedal: the pitch stays under the grit when the riff crawls. | in progress |
-| 9 | prog | Prog rock | Bright, piano-like pick attack with a pushed guitar amp on top and firm, direct lows under it: hard limiting, fresh roundwounds, treble up. | in progress |
+| 9 | prog | Prog rock | Bright, piano-like pick attack with a pushed guitar amp on top and firm, direct lows under it: hard limiting, fresh roundwounds, treble up. | passed, UNTESTED (9/8/8) |
 | 10 | indie | Indie / post-punk | Melodic pick lines high on the D and G strings that carry the hook, with analogue chorus and a very short echo to thicken them. | passed, UNTESTED (8/9/8) |
 | 11 | synthwave | Synthwave | Pulsing saw-wave synth bass from fingers, tight enough for sixteenth notes. | todo |
 | 12 | hip-hop | Hip-hop / neo-soul | Thick, muted, behind-the-beat low end from flatwounds through a small miked Ampeg only: round at the front, almost no top, squeezed gently afterwards. | in progress |
 | 13 | gospel | Modern gospel | Clean, polished extended-range tone for runs, chords and low-B drops. | todo |
 | 14 | disco | Disco | Fat, chunky low notes with a nail click on the front, from a finger used like a pick, straight into the desk. The patch keeps it clean and punchy; your muting makes it short. | passed, UNTESTED (8/8/8) |
 | 15 | grunge | Grunge | Raw, mid-heavy pick bass with ragged overdrive under detuned guitars. | todo |
-| 16 | blues | Electric blues | Soft-edged but clear valve-combo thump for slow minor blues: half small amp, half direct line, warm enough to sit under the guitar and dry enough to groove. | in progress |
+| 16 | blues | Electric blues | Soft-edged but clear valve-combo thump for late-60s electric blues, slow or funky: half small amp, half direct line, warm enough to sit under the guitar and dry enough to groove. | in progress |
 | 17 | country | Country two-beat | Short, clean root-five notes that sit under the kick with little sustain. | todo |
 | 18 | latin | Latin / tumbao | Percussive, short-sustain baby-bass thump that speaks on the and-of-two. | todo |
-| 19 | fusion | Jazz fusion fretless | A singing, vowel-like fretless line from a fretted bass: a near-direct sound with a quarter of amp, a touch of limiting and very little EQ. | in progress |
+| 19 | fusion | Jazz fusion fretless | A singing, vowel-like fretless line from a fretted bass: a near-direct sound with a quarter of amp, a touch of limiting and very little EQ. | passed, UNTESTED (8/9/8) |
 | 20 | rnb-80s | 80s R&B | Glossy, compressed, chorused bass with a hi-fi top. | todo |
 | 21 | new-wave | New wave | Bright flanged pick bass that moves without washing out. | todo |
 | 22 | stoner | Stoner rock | Woolly fuzz with a thick midrange and a dry low end that keeps the riff clear. | todo |
@@ -64,7 +64,7 @@ Every tone is UNTESTED until Onni has played it on the pedal.
 | 19 | upright-sub | Upright stand-in | Pass for an upright in a quiet set on an electric bass. | todo |
 | 20 | octave-down | Octave-down weight | Add weight under a high riff without losing the note. | todo |
 | 21 | octave-up-lead | Octave-up lead | A second voice above the riff for hooks and lead lines. | todo |
-| 22 | envelope-funk | Envelope-filter funk | A quacking filter that follows the hand, with the low end intact. | todo |
+| 22 | envelope-funk | Envelope-filter funk | A wet, vocal filter that opens with how hard you hit the note, with a clean direct low end underneath so the groove keeps its bottom. | in progress |
 | 23 | wah-solo | Wah-like lead, no pedal | A vocal, wah-like lead without an expression pedal. | todo |
 | 24 | slapback | Slapback groove | One short echo that makes a simple line bounce. | todo |
 | 25 | loop-layering | Loop layering | A clean layer that leaves room for more parts on top in the looper. | todo |
