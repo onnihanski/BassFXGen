@@ -30,6 +30,7 @@ import { presetsFor } from './sounds-like.js';
 import { stylesForEffects } from './pedal-data.js';
 import { initSoundsLike } from './sounds-like-ui.js';
 import { initToneLibrary } from './tone-library-ui.js';
+import { readToneParam, withToneParam } from './tone-browse.js';
 import { initMatch } from './match-ui.js';
 import { initAi } from './ai-ui.js';
 import { usableEffects } from './ai-tone.js';
@@ -97,6 +98,7 @@ const els = {
   lessLike: document.getElementById('less-like'),
   nearBack: document.getElementById('near-back'),
   recipeNotes: document.getElementById('recipe-notes'),
+  toneNotes: document.getElementById('tone-notes'),
   seedForm: document.getElementById('seed-form'),
   seedInput: document.getElementById('seed-input'),
   includePedal: document.getElementById('include-pedal'),
@@ -190,7 +192,7 @@ let aiUi = null;             // "Use my AI" in Describe mode, see ai-ui.js (#166
 let aiAsk = 0;               // counts AI requests, so a late answer can't replace a newer card
 let dailyUi = null;          // "Patch of the day" section, see daily-ui.js
 let toneLibrary = null;      // researched tones (data/tone-library.json), null if they didn't load
-let toneLibraryUi = null;    // "Tone library" section, see tone-library-ui.js
+let toneLibraryUi = null;    // the Tones section, see tone-library-ui.js
 let soundsLikeUi = null;     // "Sounds like" section, see sounds-like-ui.js
 let setlistUi = null;        // gig setlists in the Saved tab, see setlist-ui.js (#126)
 let editingChain = false;    // "Edit chain" is on: swap, add, remove and move pedals
@@ -576,8 +578,14 @@ function renderRecipeMeta(recipe) {
 // --- "Why this recipe works" (js/explain.js), a tab of the inspector ---
 
 function renderWhy(recipe) {
+  els.toneNotes.hidden = !recipe?.tone || !toneLibrary?.tones.some((t) => t.id === recipe.tone);
   if (!recipe?.slots.length) return;
-  const why = explainRecipe(recipe, { effectsById, pedal, styles, learn: learnData });
+  const tone = toneOf(recipe);
+  const why = tone ? {
+    intro: `${tone.name}: ${tone.goal}`,
+    reasons: tone.slots.map((s, i) => ({ text: `${recipe.slots[i].name}: ${s.why}`, source: 'app' })),
+    caveat: 'These reasons are for the tone as researched. The sources are in its tone notes.',
+  } : explainRecipe(recipe, { effectsById, pedal, styles, learn: learnData });
   els.whyIntro.textContent = why.intro;
   els.whyList.replaceChildren(...why.reasons.map((r) => el('li', r.source === 'general' ? 'why-general' : '', r.text)));
   els.whyCaveat.textContent = why.caveat;
@@ -1166,15 +1174,33 @@ function showPresetRecipe(recipe, preset) {
   showRecipeView();
 }
 
-// A researched tone (tone-library-ui.js), opened like a favourite.
-function showToneRecipe(recipe, tone) {
+// A researched tone (tone-library-ui.js), opened like a favourite. view: false
+// changes only the card, so a phone stays on the tone's page while it plays.
+function showToneRecipe(recipe, tone, { view = true } = {}) {
   currentRecipe = recipe;
   render(currentRecipe);
   els.seedInput.value = '';
   els.favName.value = tone.name;
   els.status.textContent = `"${tone.name}" opened from the tone library.${tone.status === 'TESTED' ? '' : ' Not tested on a pedal yet.'}`;
   pedalUi?.recipeChanged();
-  showRecipeView();
+  if (view) showRecipeView();
+}
+
+// The library tone a recipe came from, while it still has that tone's effects.
+function toneOf(recipe) {
+  const tone = recipe?.tone ? toneLibrary?.tones.find((t) => t.id === recipe.tone) : null;
+  const same = tone?.slots.length === recipe?.slots.length && tone.slots.every((s, i) => s.effect === recipe.slots[i].effectId);
+  return same ? tone : null;
+}
+
+// Saves a tone as a favourite without opening it. Returns the line to show.
+function saveToneFavourite(recipe, name) {
+  const fav = makeFavourite(recipe, name);
+  const same = favourites.find((f) => JSON.stringify(f.recipe) === JSON.stringify(fav.recipe));
+  if (same) return `Already in your favourites as "${same.name}".`;
+  commitFavourites(addFavourite(favourites, fav), `Saved as favourite: "${fav.name}".`);
+  askPersistentStorage();
+  return els.favStatus.textContent;
 }
 
 // Copies text for the patch of the day section; true if it worked.
@@ -1324,7 +1350,9 @@ function writeLink() {
     // The address stays as it was; the recipe card still works.
   }
   try {
-    sessionStorage.setItem(LAST_LINK_KEY, JSON.stringify({ hash, style: currentRecipe?.style ?? null }));
+    sessionStorage.setItem(LAST_LINK_KEY, JSON.stringify({
+      hash, style: currentRecipe?.style ?? null, tone: currentRecipe?.tone,
+    }));
   } catch {
     // Not remembered; a reload just shows the recipe without its style name.
   }
@@ -1339,7 +1367,9 @@ function restoreStyle(recipe, hash) {
   } catch {
     return;
   }
-  if (!last?.style || last.hash !== hash) return;
+  if (last?.hash !== hash) return;
+  if (last.tone) recipe.tone = last.tone;
+  if (!last.style) return;
   recipe.style = last.style;
   const pick = (select, value) => {
     if ([...select.options].some((o) => o.value === value)) select.value = value;
@@ -2275,10 +2305,10 @@ async function usePedal(p) {
   matchUi?.pedalChanged();
   dailyUi?.pedalChanged();
   soundsLikeUi?.pedalChanged();
-  toneLibraryUi?.pedalChanged();
   currentRecipe = null; // a recipe for the other pedal doesn't carry over
   loadPedalFavourites();
   setlistUi?.pedalChanged();
+  toneLibraryUi?.pedalChanged();
   loadPedalRatings();
   openSetlist = null; // a setlist belongs to its pedal
   renderSetlist();
@@ -2404,7 +2434,7 @@ async function init() {
   previewUi = initPreview({
     getRecipe: () => currentRecipe, getEffectsById: () => effectsById, getPedal: () => pedal,
     getPractice: () => (currentRecipe?.slots.length ? practiceHint(styles, currentRecipe) : null),
-    openRecipe: showComparedRecipe,
+    openRecipe: showComparedRecipe, onPlayChange: () => toneLibraryUi?.playChanged(),
   });
   aiUi = initAi({ onSwitch: updateRollLabel });
   matchUi = initMatch({
@@ -2422,8 +2452,19 @@ async function init() {
   });
 
   toneLibraryUi = initToneLibrary({
-    getPedal: () => pedal, getEffectsById: () => effectsById, library: toneLibrary,
-    openRecipe: showToneRecipe, copy: toClipboard,
+    getPedal: () => pedal, getEffectsById: () => effectsById, library: toneLibrary, storage,
+    getRecipe: () => currentRecipe, openRecipe: showToneRecipe, copy: toClipboard,
+    getPreview: () => previewUi, getSetlists: () => setlistUi, saveFavourite: saveToneFavourite,
+    keepStorage: askPersistentStorage,
+    switchPedal: () => {
+      els.pedalSelect.value = toneLibrary.pedal;
+      els.pedalSelect.dispatchEvent(new Event('change'));
+    },
+  });
+  els.toneNotes.addEventListener('click', () => {
+    const id = currentRecipe?.tone;
+    tabs?.show('tones');
+    toneLibraryUi.open(id);
   });
 
   initRatings();
@@ -2571,7 +2612,25 @@ async function init() {
   });
   // A reload right after a knob turn keeps that turn.
   window.addEventListener('pagehide', () => linkTimer && writeLink());
-  await openLink(location.hash);
+  const toneId = readToneParam(location.search);
+  const opened = await openLink(location.hash);
+  if (toneId) openToneLink(toneId, opened);
+}
+
+// A tone's own address (?tone=<id>#v2/...): its page opens with the recipe on the
+// card. The parameter is taken out again, so later links don't carry it.
+function openToneLink(id, opened) {
+  if (opened && pedal.id === toneLibrary?.pedal) {
+    currentRecipe.tone = id;
+    if (toneOf(currentRecipe)) renderRecipeMeta(currentRecipe);
+    else delete currentRecipe.tone;
+  }
+  if (toneLibraryUi?.open(id, { onCard: !opened })) tabs?.show('tones', { remember: false });
+  try {
+    history.replaceState(history.state, '', `${location.pathname}${withToneParam(location.search, null)}${location.hash}`);
+  } catch {
+    // The address keeps it; a reload opens the same tone.
+  }
 }
 
 init();

@@ -1,5 +1,5 @@
 // "Back up everything" (#146): one file with everything the app keeps in this
-// browser (favourites, ratings, setlists and add-ons for every pedal, settings,
+// browser (favourites, ratings, setlists, tone reports and add-ons for every pedal, settings,
 // calibration), and a restore that merges it into what is already here.
 // Moves saves between devices with no server. Pure (no DOM): functions take a
 // Storage-like object (localStorage in the browser) so they can be tested.
@@ -11,6 +11,7 @@ import { storageKey, checkFavourites, mergeFavourites } from './favourites.js';
 import { ratingsKey, loadRatings, MAX_RATINGS } from './ratings.js';
 import { setlistsKey, checkSetlist, MAX_SETLISTS } from './setlist.js';
 import { deletionsKey, loadDeletions, cleanDeletions, mergeDeletions, isDeleted } from './deletions.js';
+import { reportsKey, loadReports, cleanReports, mergeReports } from './tone-reports.js';
 
 export const BACKUP_FORMAT = 'bassfxgen.backup';
 export const BACKUP_VERSION = 1;
@@ -63,6 +64,7 @@ export function makeBackup(storage, pedals, { now = new Date() } = {}) {
       setlists: readJson(storage, setlistsKey(pedal)) ?? [],
       installedAddons: readJson(storage, addonsKey(pedal.id)) ?? [],
       deleted: loadDeletions(storage, pedal.id),
+      toneReports: loadReports(storage, pedal.id),
     };
   }
   const settings = {};
@@ -152,7 +154,7 @@ function strings(x) {
 // Returns { writes: [[key, text]], summary }.
 export function planRestore(storage, backup, pedals, effectsByPedal, { settings = false, calibration = false } = {}) {
   const writes = [];
-  const summary = { favourites: 0, duplicates: 0, ratings: 0, setlists: 0, removed: 0, skipped: 0, settings: 0, calibration: false };
+  const summary = { favourites: 0, duplicates: 0, ratings: 0, setlists: 0, toneReports: 0, removed: 0, skipped: 0, settings: 0, calibration: false };
 
   for (const pedal of pedals) {
     const part = backup.pedals[pedal.id];
@@ -195,6 +197,10 @@ export function planRestore(storage, backup, pedals, effectsByPedal, { settings 
     summary.removed += removedSetlists;
     if (setlists.added || setlists.updated || removedSetlists) writes.push([setlistsKey(pedal), JSON.stringify(setlists.list)]);
 
+    const reports = mergeReports(loadReports(storage, pedal.id), cleanReports(part.toneReports));
+    summary.toneReports += reports.changed;
+    if (reports.changed) writes.push([reportsKey(pedal.id), JSON.stringify(reports.reports)]);
+
     const addons = strings(readJson(storage, addonsKey(pedal.id)));
     const newAddons = strings(part.installedAddons).filter((id) => effectsById.has(id) && !addons.includes(id));
     if (newAddons.length) writes.push([addonsKey(pedal.id), JSON.stringify([...addons, ...newAddons])]);
@@ -235,6 +241,7 @@ export function describeRestore(summary) {
   if (summary.favourites) parts.push(plural(summary.favourites, 'favourite'));
   if (summary.ratings) parts.push(plural(summary.ratings, 'rating'));
   if (summary.setlists) parts.push(plural(summary.setlists, 'setlist'));
+  if (summary.toneReports) parts.push(plural(summary.toneReports, 'pedal report'));
   if (summary.settings) parts.push(plural(summary.settings, 'setting'));
   if (summary.calibration) parts.push('the calibration');
   let text = parts.length

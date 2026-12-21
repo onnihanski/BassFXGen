@@ -94,7 +94,7 @@ js/practice-tempo.js harjoitusvihje: tyylin tempo ja pedaalin rytmikuvio (68 kuv
 js/setlist.js       keikan setlistat (#126): kappaleet järjestyksessä, kappaleen nimi ja muistiinpano, oma resepti-kopio, localStorage <pedaali>.setlists (puhdas, testattava)
 js/setlist-ui.js    "Setlists"-osio Saved-välilehdellä (#126); "Load into pedal" (#128) kirjoittaa setlistan peräkkäisiin TYHJIIN patcheihin pedal-ui.js:n kautta
 js/cue-sheet.js     setlistan "cue sheet" (#127): teksti kaikkine nuppeineen ja tumma PNG lavalle (puhdas, testattava)
-js/tabs.js          osiopainikkeet yläpalkissa (Create, Discover, Saved) ja Pedal-sivupalkki (#89, #124, #152); osio localStorageen, ei osoitteeseen (puhdas logiikka testattava)
+js/tabs.js          osiopainikkeet yläpalkissa (Create, Tones, Discover, Saved) ja Pedal-sivupalkki (#89, #124, #152); osio localStorageen, ei osoitteeseen (puhdas logiikka testattava)
 js/editor-layout.js Editor-asettelu A (#152): ketjun sovitus tilaan (valittu pedaali vähintään 0.8), inspectorin sarakkeet ja säätimen tyyppi, valinnan siirto (puhdas, testattava)
 js/inspector.js     inspector ketjun alla (#152): valitun pedaalin asetukset liukusäätiminä/valintoina nupin oikeilla askelilla, About- ja "Why it works" -välilehdet, nupin selitys
 sw.js               service worker (#129): verkko ensin (aina no-cache, joten tavallinen uudelleenlataus näyttää uuden version), välimuisti vain ilman verkkoa
@@ -116,7 +116,10 @@ data/sounds-like.json  "Sounds like" -valmisreseptit pedaaleittain; nimi on kuva
 data/effects.json   Zoomin Effects List -PDF:stä luettu lista (sivut, alueet kuten painettu); vain sävykirjaston tarkistukseen, sovellus ei lue sitä
 tones/              tutkitut sävyt (TONE_RULES.md, BACKLOG.md), yksi tiedosto per sävy; `node scripts/check-tone.mjs`, sitten `node scripts/build-tones.mjs`
 data/tone-library.json  sovelluksen "Tone library" (vain arvioinnin läpäisseet; scripts/build-tones.mjs tekee, ei käsin)
-js/tone-library.js  "Tone library": sävyn tarkistus, vertailu toisiin ja reseptiksi muunto (puhdas, testattava); js/tone-library-ui.js osio sivulla
+js/tone-library.js  "Tone library": sävyn tarkistus, vertailu toisiin ja reseptiksi muunto (puhdas, testattava)
+js/tone-browse.js   Tones-osio: haku ja suodatus, "Fix mud"/"Fix thin" -versiot, kahden sävyn erot, sävyn oma linkki (?tone=<id>#v2/...) (puhdas, testattava)
+js/tone-reports.js  pedaaliraportit: miltä sävy kuulosti oikealla pedaalilla (<pedaali>.toneReports), teksti liitettäväksi Claudelle, mukana varmuuskopiossa; vanhenee, jos sävyn asetukset muuttuvat (puhdas, testattava)
+js/tone-library-ui.js Tones-osio sivulla: lista ja sävyn sivu (asetukset, vinkit, lähteet, vertailu, raportti)
 data/learn.json     "?"-ohjeiden tekstit: luokat, nuppisanasto (merkitys Zoomin PDF:stä omin sanoin, ei kopioitu), source zoom/general/guess (#107)
 data/song-tones.json  kappaleet ja bändit: Describe-sanat, match (documented/commonly-cited/rough), source pakollinen ellei rough; vain nimet ja sävysanat, ei sanoituksia
 data/tone-words.json  Describe-tilan sanasto (sanat → genre, soittotyyli, sointi, efektit, "no X"); molemmille pedaaleille

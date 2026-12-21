@@ -199,3 +199,18 @@ test('deletion records: one per item, broken ones dropped, capped', () => {
   assert.equal(mergeDeletions(many, []).length, MAX_DELETIONS);
   assert.equal(recordDeletion({ getItem: () => null, setItem() { throw new Error('full'); } }, 'b2four', 'favourite', 'a'), false);
 });
+
+test('pedal reports move with a backup, and a removed one is not brought back', () => {
+  const report = { tone: 'motown', name: 'Motown', at: '2026-12-22T10:00:00.000Z', verdict: 'good', issues: [], version: 'base', notes: '', rev: 'a', slots: [] };
+  const from = memoryStorage();
+  from.setItem('b2four.toneReports', JSON.stringify({ motown: report }));
+  const backup = makeBackup(from, pedals, { now: NOW });
+  const phone = memoryStorage();
+  const { writes, summary } = planRestore(phone, backup, pedals, effectsByPedal);
+  assert.equal(summary.toneReports, 1);
+  assert.equal(describeRestore(summary), 'Restored 1 pedal report.');
+  applyRestore(phone, writes);
+  assert.equal(JSON.parse(phone.getItem('b2four.toneReports')).motown.verdict, 'good');
+  phone.setItem('b2four.toneReports', JSON.stringify({ motown: { tone: 'motown', at: '2026-12-23T10:00:00.000Z', verdict: null } }));
+  assert.equal(planRestore(phone, backup, pedals, effectsByPedal).summary.toneReports, 0);
+});
