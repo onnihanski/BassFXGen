@@ -26,7 +26,7 @@ Every tone is UNTESTED until Onni has played it on the pedal.
 | 11 | synthwave | Synthwave | Pulsing saw-wave synth bass from fingers, tight enough for sixteenth notes. | todo |
 | 12 | hip-hop | Hip-hop / neo-soul | Thick, muted, behind-the-beat low end from flatwounds through a small miked Ampeg only: round at the front, almost no top, squeezed gently afterwards. | in progress |
 | 13 | gospel | Modern gospel | Clean, polished extended-range tone for runs, chords and low-B drops. | todo |
-| 14 | disco | Disco | Fat, chunky low notes with a nail click on the front, from a finger used like a pick, straight into the desk. The patch keeps it clean and punchy; your muting makes it short. | passed, UNTESTED (9/8/8) |
+| 14 | disco | Disco | Fat, chunky low notes with a nail click on the front, from a finger used like a pick, straight into the desk. The patch keeps it clean and punchy; your muting makes it short. | passed, UNTESTED (8/8/8) |
 | 15 | grunge | Grunge | Raw, mid-heavy pick bass with ragged overdrive under detuned guitars. | todo |
 | 16 | blues | Electric blues | Soft-edged but clear valve-combo thump for slow minor blues: half small amp, half direct line, warm enough to sit under the guitar and dry enough to groove. | in progress |
 | 17 | country | Country two-beat | Short, clean root-five notes that sit under the kick with little sustain. | todo |

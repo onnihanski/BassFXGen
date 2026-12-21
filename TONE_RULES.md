@@ -51,6 +51,9 @@ Fix and retry up to 3 times, then mark it BLOCKED with the reason. Never lower t
 - PROCESS OVERFLOW: Zoom doesn't document the limits (manual p. 36 only describes the warning), so
   every risk level is MY GUESS until the pedal shows otherwise.
 - Status: `todo`, `passed` (reviewed, still UNTESTED on the pedal), `BLOCKED`, `tested`.
+- The score belongs to the exact version that was reviewed. After a PASS, only wording that softens a
+  claim may change (`review.changedAfter` says so). Any other change to a setting, a tweak or a sourced
+  claim needs a fresh reviewer before the tone counts as passed.
 
 ## Brief for the reviewer
 
