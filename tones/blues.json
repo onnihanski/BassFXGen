@@ -1,0 +1,41 @@
+{
+  "id": "blues",
+  "kind": "genre",
+  "name": "Minor blues",
+  "goal": "Soft-edged but clear valve-combo thump for slow minor blues: half small amp, half direct line, warm enough to sit under the guitar and dry enough to groove.",
+  "status": "UNTESTED",
+  "patchName": "Minor Blues",
+  "note": "UNTESTED. Fingers, medium touch, dry and steady. The room and the guitar fill the space, not the bass.",
+  "references": [
+    {"song": "The Thrill Is Gone", "artist": "B.B. King", "year": 1969, "player": "Jerry Jemmott"},
+    {"song": "Why I Sing the Blues", "artist": "B.B. King", "year": 1969, "player": "Jerry Jemmott"}
+  ],
+  "sources": [
+    {"n": 1, "type": "engineer", "title": "Classic Tracks: B.B. King's The Thrill Is Gone (Mix; Bill Szymczyk)", "url": "https://www.mixonline.com/recording/classic-tracks-bb-kings-thrill-gone-365491", "opened": "2026-12-21"},
+    {"n": 2, "type": "interview", "title": "Jerry Jemmott on playing with B.B. King (Guitar World)", "url": "https://www.guitarworld.com/artists/bassists/jerry-jemmott-on-playing-with-bb-king", "opened": "2026-12-21"},
+    {"n": 3, "type": "interview", "title": "Jerry Jemmott interview (For Bass Players Only)", "url": "https://forbassplayersonly.com/interview-jerry-jemmott/", "opened": "2026-12-21"}
+  ],
+  "claims": [
+    {"label": "CONFIRMED", "text": "On The Thrill Is Gone the bass was a mix of a direct line and an Ampeg B-15 in the room. Bass and drums were recorded together.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "Both songs come from sessions in 1969, normally played live from charts, without separate tracking.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "Jemmott's main bass, a 1964 Fender Jazz, is on most of his recordings. No page says outright that it is on these two songs.", "sources": [3]},
+    {"label": "CONFIRMED", "text": "He calls his playing on these records a relentless samba groove.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "In a later interview he says he uses Ken Smith Medium Slick Rounds on all his basses. His 1969 strings aren't named on any opened page.", "sources": [3]},
+    {"label": "MY GUESS", "text": "That Why I Sing the Blues had the same amp and direct mix as The Thrill Is Gone. The recording details are only given for the latter.", "sources": []},
+    {"label": "MY GUESS", "text": "BLEND 50 for an even split, and every EQ and gain setting. Mix names the two signals but not the balance.", "sources": []},
+    {"label": "MY GUESS", "text": "The small treble cut stands in for tape, worn strings and a 15-inch speaker without a tweeter.", "sources": []}
+  ],
+  "slots": [
+    {"effect": "high-eq", "why": "Softens the string noise on both halves of the signal before the split. A shelf rather than a low-pass, so the note still has an edge.", "values": {"TYPE": "SHELF", "FREQ": "3.0 kHz", "GAIN": -4, "VOL": 80}},
+    {"effect": "fliptop", "why": "The Ampeg B-15 model. GAIN 42 is above the starting value of 30, so firm notes round off a little. BASS 6 is half its starting value of 12, because the direct half already carries lows. BLEND 50 is the direct line.", "values": {"BRIGHT": "OFF", "TREBLE": -1, "MID": 3, "BASS": 6, "GAIN": 42, "ULTRA": "OFF", "VOL": 68, "BLEND": 50}}
+  ],
+  "overflow": {"risk": "low", "note": "One EQ and one amp model."},
+  "play": [
+    "Two fingers around the neck pickup, with a steady medium touch.",
+    "Stop each note just before the next beat; the groove is in the gaps.",
+    "Keep the same pattern going under the solo and let small sixteenth-note pushes do the moving."
+  ],
+  "myBass": "If your bass has two pickups, use both for a Jazz Bass kind of sound (MY GUESS); with one, roll the tone knob back a quarter. Both songs fit on the E string and up. The low B is best kept as a thumb rest.",
+  "tooMuddy": {"text": "Take low end out of the amp half.", "slot": 2, "knob": "BASS", "value": 1},
+  "tooThin": {"text": "More of the combo's low end.", "slot": 2, "knob": "BASS", "value": 10}
+}

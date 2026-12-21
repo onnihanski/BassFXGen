@@ -1,0 +1,44 @@
+{
+  "id": "hip-hop",
+  "kind": "genre",
+  "name": "Neo-soul drag",
+  "goal": "Thick, muted, behind-the-beat low end from flatwounds through a small miked Ampeg only: round at the front, almost no top, squeezed gently afterwards.",
+  "status": "UNTESTED",
+  "patchName": "Neo Drag",
+  "note": "UNTESTED. Sit well behind the snare, but let the drummer stay put. Tone knob down a little, soft fingers.",
+  "references": [
+    {"song": "Chicken Grease", "artist": "D'Angelo", "year": 2000, "player": "Pino Palladino"},
+    {"song": "Send It On", "artist": "D'Angelo", "year": 2000, "player": "Pino Palladino"}
+  ],
+  "sources": [
+    {"n": 1, "type": "interview", "title": "Pino Palladino on D'Angelo's Voodoo (Nick Wells, Guitar World, 2025)", "url": "https://www.guitarworld.com/artists/bassists/pino-palladino-dangelo-voodoo", "opened": "2026-12-21"},
+    {"n": 2, "type": "engineer", "title": "The Low-End Legacy of D'Angelo's Voodoo (Reverb; engineer Russell Elevado, Palladino)", "url": "https://reverb.com/news/the-low-end-legacy-of-dangelos-voodoo", "opened": "2026-12-21"},
+    {"n": 3, "type": "interview", "title": "Pino Palladino: four decades of bass playing (uDiscover Music)", "url": "https://www.udiscovermusic.com/stories/pino-palladino-interview", "opened": "2026-12-21"}
+  ],
+  "claims": [
+    {"label": "CONFIRMED", "text": "On Voodoo, Palladino played a 1963 Precision tuned down to D or a Moon four-string tuned down to C sharp, both with heavy La Bella flatwounds.", "sources": [1, 2]},
+    {"label": "CONFIRMED", "text": "He plugged into a miked Ampeg B-15 and is pretty sure that was the only signal recorded.", "sources": [1, 2]},
+    {"label": "CONFIRMED", "text": "Elevado's chain after the microphone was a Neve preamp and an LA-2A compressor.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "He used a Boss octave pedal on one track; he doesn't say which. It isn't in this patch.", "sources": [1, 2]},
+    {"label": "CONFIRMED", "text": "To play this far behind the beat, he says, the drummer must ignore him: if the drummer holds back too, the tension is gone.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "D'Angelo's left hand gave the blueprints for the lines, and Palladino varied them all the time.", "sources": [1, 3]},
+    {"label": "DISPUTED", "text": "The amp: Palladino says a B-15; the Reverb article gives a B-15 or B-18. Both are small valve combos.", "sources": [1, 2]},
+    {"label": "MY GUESS", "text": "Which of the two basses is on Chicken Grease and Send It On.", "sources": []},
+    {"label": "MY GUESS", "text": "All settings. No source gives an amp, EQ or compressor setting.", "sources": []},
+    {"label": "MY GUESS", "text": "The low-pass at 2.2 kHz stands in for heavy flatwounds; if you have flatwounds on, open it to 4.0 kHz.", "sources": []}
+  ],
+  "slots": [
+    {"effect": "high-eq", "why": "Takes the ring and finger noise off roundwounds before the amp, for the flatwound front of the note. GAIN does nothing in LPF mode.", "values": {"TYPE": "LPF", "FREQ": "2.2 kHz", "GAIN": 0, "VOL": 80}},
+    {"effect": "fliptop", "why": "The B-15, and only the B-15, as Palladino remembers it, so BLEND is full. GAIN 26 is under the starting value of 30 to keep it clean. TREBLE is left alone, because the low-pass has already done the darkening.", "values": {"BRIGHT": "OFF", "TREBLE": 0, "MID": -2, "BASS": 9, "GAIN": 26, "ULTRA": "OFF", "VOL": 74, "BLEND": 100}},
+    {"effect": "optical-compressor", "why": "After the amp, where Elevado's LA-2A was: an optical type that eases long notes level. DRIVE 4 is well under its starting value of 7, so it smooths rather than squashes.", "values": {"DRIVE": 4, "LO": 50, "HI": 46, "VOL": 62}}
+  ],
+  "overflow": {"risk": "low", "note": "One EQ, one amp model and one compressor."},
+  "play": [
+    "Pluck softly with the flesh of the finger over the neck side, and rest the palm lightly on the strings for the mute (MY GUESS; the interviews don't describe muting).",
+    "Place the note late against the snare and keep it there; don't let the drums slow down to meet you.",
+    "Repeat the line, changing one small thing every few bars."
+  ],
+  "myBass": "Your low B gives you the D and C sharp that Palladino had to tune down for: use the 3rd and 2nd frets of the B string. It has more tension than a tuned-down E, so play it softer. Use the neck pickup if you have two, tone knob about halfway (MY GUESS).",
+  "tooMuddy": {"text": "Bring the amp's low end down so the kick drum has room.", "slot": 2, "knob": "BASS", "value": 4},
+  "tooThin": {"text": "Fill the lower middle of the amp.", "slot": 2, "knob": "MID", "value": 3}
+}

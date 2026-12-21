@@ -20,22 +20,22 @@ Every tone is UNTESTED until Onni has played it on the pedal.
 | 5 | punk | Punk downstroke | Tight, clanky pick eighth-notes that lock to the kick and don't blur at speed: a Precision through a miked valve amp and a direct line together. | passed, UNTESTED (8/8/8) |
 | 6 | classic-rock | Classic rock | Growling valve-amp midrange that drives when dug into and cleans up when played softly. | todo |
 | 7 | thrash | Thrash metal | Fast picked notes with a big bottom, a clicky top and a clearly scooped middle, so they sit inside the kick drum and out of the guitars' way. Clean, not distorted. | passed, UNTESTED (8/8/8) |
-| 8 | doom | Doom | Huge, slow, saturated low end with a fuzz that sustains without losing the note. | todo |
-| 9 | prog | Prog rock | Bright, piano-like roundwound attack with a separate layer of grind. | todo |
+| 8 | doom | Doom | Slow, huge and saturated, but from a small valve amp and wrecked speakers pushed too hard, not from a fuzz pedal: the pitch stays under the grit when the riff crawls. | in progress |
+| 9 | prog | Prog rock | Bright, piano-like pick attack with a pushed guitar amp on top and firm, direct lows under it: hard limiting, fresh roundwounds, treble up. | in progress |
 | 10 | indie | Indie / post-punk | Melodic pick lines high on the D and G strings that carry the hook, with analogue chorus and a very short echo to thicken them. | passed, UNTESTED (8/9/8) |
 | 11 | synthwave | Synthwave | Pulsing saw-wave synth bass from fingers, tight enough for sixteenth notes. | todo |
-| 12 | hip-hop | Hip-hop / neo-soul | Thick, muted, behind-the-beat low end with almost no top. | todo |
+| 12 | hip-hop | Hip-hop / neo-soul | Thick, muted, behind-the-beat low end from flatwounds through a small miked Ampeg only: round at the front, almost no top, squeezed gently afterwards. | in progress |
 | 13 | gospel | Modern gospel | Clean, polished extended-range tone for runs, chords and low-B drops. | todo |
 | 14 | disco | Disco | Fat, chunky low notes with a nail click on the front, from a finger used like a pick, straight into the desk. The patch keeps it clean and punchy; your muting makes it short. | passed, UNTESTED (9/8/8) |
 | 15 | grunge | Grunge | Raw, mid-heavy pick bass with ragged overdrive under detuned guitars. | todo |
-| 16 | blues | Electric blues | Old, soft-edged small-amp thump for shuffles that leaves room for the singer. | todo |
+| 16 | blues | Electric blues | Soft-edged but clear valve-combo thump for slow minor blues: half small amp, half direct line, warm enough to sit under the guitar and dry enough to groove. | in progress |
 | 17 | country | Country two-beat | Short, clean root-five notes that sit under the kick with little sustain. | todo |
 | 18 | latin | Latin / tumbao | Percussive, short-sustain baby-bass thump that speaks on the and-of-two. | todo |
-| 19 | fusion | Jazz fusion fretless | Singing bridge-pickup growl with vowel-like mids and a little doubling. | todo |
+| 19 | fusion | Jazz fusion fretless | A singing, vowel-like fretless line from a fretted bass: a near-direct sound with a quarter of amp, a touch of limiting and very little EQ. | in progress |
 | 20 | rnb-80s | 80s R&B | Glossy, compressed, chorused bass with a hi-fi top. | todo |
 | 21 | new-wave | New wave | Bright flanged pick bass that moves without washing out. | todo |
 | 22 | stoner | Stoner rock | Woolly fuzz with a thick midrange and a dry low end that keeps the riff clear. | todo |
-| 23 | djent | Djent / modern metal | Clean sub plus a separate grinding top layer for a low-tuned five-string. | todo |
+| 23 | djent | Djent / modern metal | A clean, level low end with grind only on top of it, so a very low string keeps its pitch while the attack grinds along with the guitars. | in progress |
 | 24 | psychedelic | Psychedelic rock | Swirling, echoing bass that hypnotises on a repeated riff. | todo |
 | 25 | dub | Dub | Sub-heavy bass with echoes that can be thrown at the end of a phrase. | todo |
 

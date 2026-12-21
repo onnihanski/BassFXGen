@@ -1,0 +1,43 @@
+{
+  "id": "djent",
+  "kind": "genre",
+  "name": "Djent split",
+  "goal": "A clean, level low end with grind only on top of it, so a very low string keeps its pitch while the attack grinds along with the guitars.",
+  "status": "UNTESTED",
+  "patchName": "Djent Split",
+  "note": "UNTESTED. The low string must be fresh and stiff. Loosen nothing: attack hard, mute everything else.",
+  "references": [
+    {"song": "Make Total Destroy", "artist": "Periphery", "year": 2012, "player": "Adam 'Nolly' Getgood"},
+    {"song": "Prayer Position", "artist": "Periphery", "year": 2016, "player": "Adam 'Nolly' Getgood"}
+  ],
+  "sources": [
+    {"n": 1, "type": "interview", "title": "Getting Heavier: Periphery's Adam 'Nolly' Getgood (No Treble)", "url": "https://www.notreble.com/?p=26797", "opened": "2026-12-21"},
+    {"n": 2, "type": "engineer", "title": "How Nolly Getgood builds Periphery's bass tone from a DI (Nail The Mix)", "url": "https://nailthemix.com/periphery-nolly-getgood-bass-tones-di", "opened": "2026-12-21"},
+    {"n": 3, "type": "article", "title": "Nolly Getgood builds the PIII bass tone (Gear Gods)", "url": "https://geargods.net/tutorials/peripherys-adam-nolly-getgood-builds-piii-bass-tone-with-nail-the-mix", "opened": "2026-12-21"}
+  ],
+  "claims": [
+    {"label": "CONFIRMED", "text": "Nolly praises the Darkglass Microtubes B7K because its distortion can be high-passed and the clean direct signal blended back in, which keeps the low fundamental under the grind.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "In a later studio chain for Periphery he distorts only above about 300 Hz and leaves the band below clean.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "That chain has a 1176-style compressor at 4:1 before the distortion, slow enough to let the attack through, and an SVT 8x10 cabinet impulse after it that takes the fizz off.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "Around the 2012 album he recorded the bass direct and re-amped it through an Ampeg B-15 into an SVT 8x10.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "He plays Dingwall basses with a scale of up to 37 inches and very heavy strings, down to a low F sharp on some songs, and works on his two-finger technique.", "sources": [1]},
+    {"label": "DISPUTED", "text": "The dirt changed between records: a re-amped Ampeg around 2012, software saturation in the later demonstration. The clean low end under dirty highs is the constant, and this tone follows that.", "sources": [1, 2, 3]},
+    {"label": "MY GUESS", "text": "Which exact chain is on each song. Nail The Mix links its chain to the session with Prayer Position but doesn't say it is that track's final sound.", "sources": []},
+    {"label": "MY GUESS", "text": "All knob amounts. Nolly's own B7K settings aren't given on any opened page.", "sources": []},
+    {"label": "MY GUESS", "text": "The low-pass at 6.0 kHz stands in for the 8x10 cabinet.", "sources": []}
+  ],
+  "slots": [
+    {"effect": "1176-limiter", "why": "First, at 4:1 as in Nolly's chain, so every hit reaches the distortion at the same level. INPUT 46 is a little above the starting value of 40.", "values": {"INPUT": 46, "RATIO": "4:1", "RELEASE": 40, "OUTPUT": 36}},
+    {"effect": "dark-preamp", "why": "The B7K model. BLEND 55 keeps nearly half of the direct signal for the low note, HI-MID 64 brings the grind forward, and LO-MID 40 clears the band where the guitars are thick.", "values": {"BASS": 56, "LO-MID": 40, "HI-MID": 64, "TREBLE": 54, "BLEND": 55, "GAIN": 48, "VOL": 65, "BOOST": "OFF"}},
+    {"effect": "high-eq", "why": "Last, like the cabinet impulse: it takes off the fizz and leaves the string clank. GAIN does nothing in LPF mode.", "values": {"TYPE": "LPF", "FREQ": "6.0 kHz", "GAIN": 0, "VOL": 82}}
+  ],
+  "overflow": {"risk": "medium", "note": "A limiter, a preamp with distortion and an EQ. If PROCESS OVERFLOW shows, remove HIGH EQ first (MY GUESS)."},
+  "play": [
+    "Strike hard and evenly near the bridge, with two fingers or a pick, and lock to the kick drum pattern.",
+    "Kill every note with the fretting hand: the silences are as tight as the notes.",
+    "Mute the strings you aren't using, because the compressor and the gain raise all handling noise."
+  ],
+  "myBass": "A five-string in B standard sits an octave under a seven-string guitar. To go to A or lower you need a heavier B string, around .135 to .145 (MY GUESS). Passive pickups work; use the bridge pickup more if you have two (MY GUESS). Change to new roundwounds before you add gain.",
+  "tooMuddy": {"text": "Tighten the low end under the grind.", "slot": 2, "knob": "BASS", "value": 42},
+  "tooThin": {"text": "Fill the lower middle back in.", "slot": 2, "knob": "LO-MID", "value": 54}
+}

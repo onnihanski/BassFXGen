@@ -1,0 +1,48 @@
+{
+  "id": "doom",
+  "kind": "genre",
+  "name": "Doom crawl",
+  "goal": "Slow, huge and saturated, but from a small valve amp and wrecked speakers pushed too hard, not from a fuzz pedal: the pitch stays under the grit when the riff crawls.",
+  "status": "UNTESTED",
+  "patchName": "Doom Crawl",
+  "note": "UNTESTED. Fingers, hard. The overdrive is in the amp model; if it hides the pitch, lower BLEND before GAIN.",
+  "references": [
+    {"song": "Black Sabbath", "artist": "Black Sabbath", "year": 1970, "player": "Geezer Butler"},
+    {"song": "N.I.B.", "artist": "Black Sabbath", "year": 1970, "player": "Geezer Butler"}
+  ],
+  "sources": [
+    {"n": 1, "type": "interview", "title": "Geezer Butler names his favourite bass tone (Guitar World)", "url": "https://www.guitarworld.com/features/geezer-butler-names-his-favorite-bass-tone", "opened": "2026-12-21"},
+    {"n": 2, "type": "engineer", "title": "Tom Allom on engineering the first Black Sabbath albums (Louder)", "url": "https://loudersound.com/features/tom-allom-black-sabbath", "opened": "2026-12-21"},
+    {"n": 3, "type": "interview", "title": "Geezer Butler, 1992 interview (Tony Bacon, Reverb)", "url": "https://reverb.com/news/organized-chaos-geezer-butler-on-black-sabbath-and-the-birth-of-metal-bacons-archive", "opened": "2026-12-21"},
+    {"n": 4, "type": "interview", "title": "Geezer Butler on Black Sabbath, bass playing and The End (MusicRadar)", "url": "https://musicradar.com/news/geezer-butler-talks-black-sabbath-bass-playing-and-the-end", "opened": "2026-12-21"}
+  ],
+  "claims": [
+    {"label": "CONFIRMED", "text": "For the first album Butler had a 70-watt Laney guitar amp and a Park 4x12 with only three speakers in it, two of them wrecked, and he says that is how he got the really distorted sound.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "The amp was so loud and distorted that producer Rodger Bain suggested putting the bass straight into the desk instead of miking the amp; engineer Tom Allom says Butler then heard his notes properly for the first time.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "Butler likes a slight distortion in the bass because it makes the sound really thick.", "sources": [3]},
+    {"label": "CONFIRMED", "text": "Bass: a Fender Precision. The strings were not flatwounds and had been on for about ten months.", "sources": [3]},
+    {"label": "CONFIRMED", "text": "He couldn't afford new strings and changed them only when they broke, which he says gave the record a dull, flat sound.", "sources": [4]},
+    {"label": "CONFIRMED", "text": "He plays mostly with his fingers, really hard.", "sources": [4]},
+    {"label": "CONFIRMED", "text": "The bass solo that opens N.I.B. uses a wah borrowed from Tony Iommi. This patch is the riff after it, without the wah.", "sources": [4]},
+    {"label": "DISPUTED", "text": "Where the distortion came from: Butler credits the wrecked speakers, but Allom's account has the bass going direct because that amp was unusable. The page doesn't say whether a microphone was also used. This tone keeps both: a dirty amp and a strong direct part.", "sources": [1, 2]},
+    {"label": "DISPUTED", "text": "The amp's power: in the Reverb interview Butler calls his early Laney a battered 50-watt amp; Guitar World and MusicRadar say 70 watts.", "sources": [1, 3, 4]},
+    {"label": "DISPUTED", "text": "How good it was: Butler says he was never happy with this early sound, and names Master of Reality as his favourite. No opened source gives that album's rig, so this tone follows the debut, which is documented.", "sources": [1, 4]},
+    {"label": "MY GUESS", "text": "B-MAN100, a Fender Bassman 100, stands in for the Laney. The pedal has no Laney model; this is a valve amp of that period.", "sources": []},
+    {"label": "MY GUESS", "text": "The LPF at 4.4 kHz stands in for wrecked guitar speakers and worn strings. No source gives a frequency, an EQ setting or a drive amount.", "sources": []},
+    {"label": "MY GUESS", "text": "BLEND 62: more amp than direct, for the distortion Butler wants, with enough of Allom's direct line to hear the pitch. No source gives a balance. GAIN 78 goes beyond Butler's 'slight' distortion, because modern doom is more saturated than the 1970 record.", "sources": []}
+  ],
+  "slots": [
+    {"effect": "b-man100", "why": "The overloaded amp. GAIN 78 is far above the starting value of 55, so slow notes stay thick while they ring. MID at 250 Hz adds the body, and BASS stays near the middle so low notes don't turn to mush. BLEND 62 leaves over a third of the signal clean to carry the pitch.", "values": {"BASS": 55, "MID-FREQ": "250 Hz", "MID": 70, "TREBLE": 45, "GAIN": 78, "DEEP": "OFF", "VOL": 48, "BLEND": 62}},
+    {"effect": "high-eq", "why": "After the amp, so it takes the fizz off the distortion as worn guitar speakers would. GAIN does nothing in LPF mode.", "values": {"TYPE": "LPF", "FREQ": "4.4 kHz", "GAIN": 0, "VOL": 82}}
+  ],
+  "overflow": {"risk": "low", "note": "One amp model and one EQ."},
+  "play": [
+    "Dig in hard with two fingers around the neck pickup, and let every note ring into the next.",
+    "Follow the guitar riff's notes, then fill the gaps at the end of the bar.",
+    "Leave the bass's tone knob up: the low-pass already does the darkening.",
+    "Mute the strings you aren't playing. Distortion brings up every rattle."
+  ],
+  "myBass": "Both songs work on the E string, so you can play them where Butler did, or move them to the B string from the 5th fret up for a rounder note. For riffs tuned lower than E, use the B string instead of retuning. Passive pickups with the volume full up drive the amp model well (MY GUESS). Old roundwounds suit this better than new ones.",
+  "tooMuddy": {"text": "Take low end out of the amp; go down to BLEND 50 if the pitch still hides.", "slot": 1, "knob": "BASS", "value": 35},
+  "tooThin": {"text": "More low end in the overdriven part.", "slot": 1, "knob": "BASS", "value": 72}
+}
