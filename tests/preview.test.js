@@ -29,7 +29,8 @@ function checkPlan(plan, where) {
   for (const key of FREQ_KEYS) if (key in plan) assert.ok(plan[key] >= 1 && plan[key] <= 24000, `${where} ${key} = ${plan[key]}`);
   for (const b of plan.bands ?? []) {
     assert.ok(b.freq >= 10 && b.freq <= 24000, `${where} band ${b.freq}`);
-    assert.ok(Math.abs(b.gain) <= 15, `${where} band gain ${b.gain}`);
+    // Amps with their original's EQ (#178) may cut up to 30 dB (B-15 treble).
+    assert.ok(Math.abs(b.gain) <= (plan.eqSource ? 30 : 15), `${where} band gain ${b.gain}`);
   }
   if ('feedback' in plan) assert.ok(Math.abs(plan.feedback) < 1, `${where} feedback ${plan.feedback}`);
   if ('wet' in plan) assert.ok(plan.wet >= 0 && plan.wet <= 1, `${where} wet ${plan.wet}`);
