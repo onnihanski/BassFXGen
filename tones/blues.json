@@ -1,10 +1,10 @@
 {
   "id": "blues",
   "kind": "genre",
-  "name": "Minor blues",
-  "goal": "Soft-edged but clear valve-combo thump for slow minor blues: half small amp, half direct line, warm enough to sit under the guitar and dry enough to groove.",
+  "name": "Soul-blues combo",
+  "goal": "Soft-edged but clear valve-combo thump for late-60s electric blues, slow or funky: half small amp, half direct line, warm enough to sit under the guitar and dry enough to groove.",
   "status": "UNTESTED",
-  "patchName": "Minor Blues",
+  "patchName": "Soul Blues",
   "note": "UNTESTED. Fingers, medium touch, dry and steady. The room and the guitar fill the space, not the bass.",
   "references": [
     {"song": "The Thrill Is Gone", "artist": "B.B. King", "year": 1969, "player": "Jerry Jemmott"},
@@ -17,17 +17,20 @@
   ],
   "claims": [
     {"label": "CONFIRMED", "text": "On The Thrill Is Gone the bass was a mix of a direct line and an Ampeg B-15 in the room. Bass and drums were recorded together.", "sources": [1]},
-    {"label": "CONFIRMED", "text": "Both songs come from sessions in 1969, normally played live from charts, without separate tracking.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "Jemmott describes the 1969 sessions as normally live, with charts. The strings on The Thrill Is Gone were added later.", "sources": [1, 2]},
+    {"label": "DISPUTED", "text": "Dates: Jemmott places the sessions in summer 1969; Mix puts the basic track of The Thrill Is Gone on a September evening and the album with Why I Sing the Blues earlier that year.", "sources": [1, 2]},
     {"label": "CONFIRMED", "text": "Jemmott's main bass, a 1964 Fender Jazz, is on most of his recordings. No page says outright that it is on these two songs.", "sources": [3]},
-    {"label": "CONFIRMED", "text": "He calls his playing on these records a relentless samba groove.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "In the passage about The Thrill Is Gone he calls his part a relentless samba groove.", "sources": [2]},
+    {"label": "MY GUESS", "text": "Why I Sing the Blues is a faster, funkier song. It is here for the same player and period, as the second way to use the patch.", "sources": []},
+    {"label": "MY GUESS", "text": "How he plucked and stopped the notes. None of the opened pages describes it, so the playing tips are general advice for this feel.", "sources": []},
     {"label": "CONFIRMED", "text": "In a later interview he says he uses Ken Smith Medium Slick Rounds on all his basses. His 1969 strings aren't named on any opened page.", "sources": [3]},
     {"label": "MY GUESS", "text": "That Why I Sing the Blues had the same amp and direct mix as The Thrill Is Gone. The recording details are only given for the latter.", "sources": []},
     {"label": "MY GUESS", "text": "BLEND 50 for an even split, and every EQ and gain setting. Mix names the two signals but not the balance.", "sources": []},
-    {"label": "MY GUESS", "text": "The small treble cut stands in for tape, worn strings and a 15-inch speaker without a tweeter.", "sources": []}
+    {"label": "MY GUESS", "text": "The amp half is darkened to stand in for a 15-inch speaker without a tweeter. The direct half is left nearly as it is, so the note stays clear.", "sources": []}
   ],
   "slots": [
-    {"effect": "high-eq", "why": "Softens the string noise on both halves of the signal before the split. A shelf rather than a low-pass, so the note still has an edge.", "values": {"TYPE": "SHELF", "FREQ": "3.0 kHz", "GAIN": -4, "VOL": 80}},
-    {"effect": "fliptop", "why": "The Ampeg B-15 model. GAIN 42 is above the starting value of 30, so firm notes round off a little. BASS 6 is half its starting value of 12, because the direct half already carries lows. BLEND 50 is the direct line.", "values": {"BRIGHT": "OFF", "TREBLE": -1, "MID": 3, "BASS": 6, "GAIN": 42, "ULTRA": "OFF", "VOL": 68, "BLEND": 50}}
+    {"effect": "high-eq", "why": "A light touch: takes a little new-string sizzle off both halves of the signal, and leaves the direct half clear.", "values": {"TYPE": "SHELF", "FREQ": "4.0 kHz", "GAIN": -2, "VOL": 80}},
+    {"effect": "fliptop", "why": "The Ampeg B-15 model. GAIN 42 is above the starting value of 30, so firm notes round off a little. BASS 6 is half its starting value of 12, because the direct half already carries lows. TREBLE -3, well under its starting value of 4, makes the amp the soft half. BLEND 50 is the direct line.", "values": {"BRIGHT": "OFF", "TREBLE": -3, "MID": 3, "BASS": 6, "GAIN": 42, "ULTRA": "OFF", "VOL": 68, "BLEND": 50}}
   ],
   "overflow": {"risk": "low", "note": "One EQ and one amp model."},
   "play": [

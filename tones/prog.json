@@ -46,5 +46,6 @@
   ],
   "myBass": "Fresh roundwounds matter more than any knob here. If your bass has two pickups, use both as Squire did: bridge one full up, neck one a touch lower, tone at about three quarters. The low B isn't needed; mute it with the palm, because the limiter pulls up its rumble.",
   "tooMuddy": {"text": "Clean up the lows in the overdriven part.", "slot": 2, "knob": "BASS", "value": 25},
-  "tooThin": {"text": "Let more of the full, direct signal through under the grind.", "slot": 2, "knob": "BLEND", "value": 48}
+  "tooThin": {"text": "Let more of the full, direct signal through under the grind.", "slot": 2, "knob": "BLEND", "value": 48},
+  "review": {"result": "PASS", "attempt": 4, "date": "2026-12-21", "scores": {"accuracy": 9, "specificity": 8, "usefulness": 8}, "objection": "The name and the 'pushed guitar amp' lean on breakup that no source documents for these songs, while Squire says he preferred a clean sound. The file says so and labels it a guess.", "weakest": "The too-muddy step only trims lows in the amp part, which are already cut, so the mud may barely change."}
 }
