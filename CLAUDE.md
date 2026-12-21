@@ -113,6 +113,10 @@ data/community-patches.json  sivun lukema galleriadata (scripts/gallery-build.mj
 scripts/            GitHub Actionsien Node-skriptit (gallery-submit.mjs, gallery-build.mjs) ja vendor-kit.mjs (kirjaston kopiointi)
 .github/            CI (test.yml), galleria-workflowt ja "Submit a patch" -issue-lomake
 data/sounds-like.json  "Sounds like" -valmisreseptit pedaaleittain; nimi on kuvaus, alkuperäinen tuote vain inspiredBy-kentässä; aliases tunnistetaan Describe-tilassa
+data/effects.json   Zoomin Effects List -PDF:stä luettu lista (sivut, alueet kuten painettu); vain sävykirjaston tarkistukseen, sovellus ei lue sitä
+tones/              tutkitut sävyt (TONE_RULES.md, BACKLOG.md), yksi tiedosto per sävy; `node scripts/check-tone.mjs`, sitten `node scripts/build-tones.mjs`
+data/tone-library.json  sovelluksen "Tone library" (vain arvioinnin läpäisseet; scripts/build-tones.mjs tekee, ei käsin)
+js/tone-library.js  "Tone library": sävyn tarkistus, vertailu toisiin ja reseptiksi muunto (puhdas, testattava); js/tone-library-ui.js osio sivulla
 data/learn.json     "?"-ohjeiden tekstit: luokat, nuppisanasto (merkitys Zoomin PDF:stä omin sanoin, ei kopioitu), source zoom/general/guess (#107)
 data/song-tones.json  kappaleet ja bändit: Describe-sanat, match (documented/commonly-cited/rough), source pakollinen ellei rough; vain nimet ja sävysanat, ei sanoituksia
 data/tone-words.json  Describe-tilan sanasto (sanat → genre, soittotyyli, sointi, efektit, "no X"); molemmille pedaaleille

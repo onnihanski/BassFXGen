@@ -1,0 +1,50 @@
+{
+  "id": "punk",
+  "kind": "genre",
+  "name": "Punk downstroke",
+  "goal": "Tight, clanky pick eighth-notes that lock to the kick and don't blur at speed: a Precision through a miked valve amp and a direct line together.",
+  "status": "UNTESTED",
+  "patchName": "Punk Down",
+  "note": "UNTESTED. Downstrokes only, hard, with a pick. Keep them short; the click near 2 kHz is what you hear in a band.",
+  "references": [
+    {"song": "Rock 'n' Roll High School", "artist": "Ramones", "year": 1979, "player": "Dee Dee Ramone"},
+    {"song": "Basket Case", "artist": "Green Day", "year": 1994, "player": "Mike Dirnt"}
+  ],
+  "sources": [
+    {"n": 1, "type": "engineer", "title": "Classic Tracks: Rock 'n' Roll High School, Ramones (Mix; Ed Stasium)", "url": "https://www.mixonline.com/recording/classic-tracks/classic-tracks-rock-n-roll-high-school-ramones-423158", "opened": "2026-12-21"},
+    {"n": 2, "type": "interview", "title": "Tommy Ramone interview (Tape Op 46; drummer and co-producer)", "url": "https://tapeop.com/interviews/46/tommy-ramone", "opened": "2026-12-21"},
+    {"n": 3, "type": "interview", "title": "CJ Ramone on the Ramones (Guitar World)", "url": "https://www.guitarworld.com/artists/bassists/cj-ramone-the-ramones", "opened": "2026-12-21"},
+    {"n": 4, "type": "interview", "title": "Mike Dirnt on American Idiot (Guitar World)", "url": "https://www.guitarworld.com/artists/bassists/mike-dirnt-green-day-american-idiot", "opened": "2026-12-21"},
+    {"n": 5, "type": "interview", "title": "Mike Dirnt on the making of Longview (Nick Wells, Guitar World, 2023)", "url": "https://www.guitarworld.com/features/mike-dirnt-on-the-making-of-longview", "opened": "2026-12-21"},
+    {"n": 6, "type": "article", "title": "Green Day: Dookie (Mike Brooks, Guitar World, 2023)", "url": "https://guitarworld.com/features/green-day-dookie-thelowlist", "opened": "2026-12-21"},
+    {"n": 7, "type": "engineer", "title": "Classic Tracks: Green Day 'Basket Case' (Sound On Sound; Neill King)", "url": "https://www.soundonsound.com/techniques/classic-tracks-green-day-basket-case", "opened": "2026-12-21"}
+  ],
+  "claims": [
+    {"label": "CONFIRMED", "text": "On Rock 'n' Roll High School, Dee Dee's Precision went direct; engineer Ed Stasium says he probably also miked the SVT rig.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "Tommy Ramone says they used Ampeg SVTs for the bass, miked and direct, and mixed the two.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "On Basket Case the bass was DI'd and also went through a miked Ampeg rig; engineer Neill King doesn't name the model.", "sources": [7]},
+    {"label": "CONFIRMED", "text": "The Ramones played all downstrokes; CJ Ramone, who replaced Dee Dee, had to learn to use a pick for his audition.", "sources": [3]},
+    {"label": "CONFIRMED", "text": "Dirnt says he plays really hard with a pick, because he doesn't have limber wrists; the article adds that he moves the arm more than the wrist.", "sources": [5]},
+    {"label": "DISPUTED", "text": "Which bass is on Basket Case: Dirnt says he recorded most of Dookie on a 1985 Precision, King remembers a black, fairly new Precision. Both say Precision.", "sources": [5, 7]},
+    {"label": "CONFIRMED", "text": "Speaking around American Idiot, Dirnt says he cuts through the guitars with midrange, and that article puts the pick click he wants at 2 kHz. He also wants the sound round and warm.", "sources": [4]},
+    {"label": "CONFIRMED", "text": "Rock 'n' Roll High School exists in several mixes and a remake; this tone follows Stasium's own mix, first released in 1988 on Ramones Mania and now labelled 'Ed Stasium Version'. Listen to that one.", "sources": [1]},
+    {"label": "DISPUTED", "text": "Mids: a Guitar World article calls the Dookie tone scooped, while Dirnt himself later describes cutting through with midrange and upper mids. This tone follows Dirnt: no scoop at the click.", "sources": [4, 6]},
+    {"label": "MY GUESS", "text": "The GAIN, EQ amounts and the 30 Hz low cut. No source gives settings, and none of them mentions a low cut.", "sources": []},
+    {"label": "MY GUESS", "text": "Strings: no opened source names Dee Dee's or Dirnt's strings on these songs. Roundwounds are assumed.", "sources": []}
+  ],
+  "slots": [
+    {"effect": "low-eq", "why": "First, before the amp model, so rumble below the open E of hard downstrokes doesn't hit the gain stage and smear at speed. The open E loses a little of its fundamental (MY GUESS: up to 3 dB). GAIN does nothing in HPF mode.", "values": {"TYPE": "HPF", "FREQ": "30 Hz", "GAIN": 0, "VOL": 80}},
+    {"effect": "ampg-svt", "why": "The SVT both Ramones sources name; Basket Case used an Ampeg rig too. GAIN 48 is above the effect's starting value of 30, so hard strokes should bark. MID at 2 kHz is the pick click Dirnt describes. BLEND 65 mixes the amp with the direct signal, as both songs were recorded.", "values": {"BASS": 0, "MID-FREQ": "2.0 kHz", "MID": 5, "TREBLE": 2, "GAIN": 48, "ULTRA": "OFF", "VOL": 68, "BLEND": 65}}
+  ],
+  "overflow": {"risk": "low", "note": "One EQ and one amp model."},
+  "play": [
+    "Use downstrokes only for eighth notes, even at speed, with a medium or heavier pick held short.",
+    "Move from the arm rather than the wrist and hit every note equally hard; the evenness comes from you, because there is no compressor here.",
+    "Pick over the pickup, or a little towards the bridge for more click, and lift the fretting hand to stop notes dead at the end of a section.",
+    "Slow it down until every eighth has the same click, then speed up."
+  ],
+  "myBass": "Passive pickups suit this: volume and tone full up. If it has two pickups, start with the neck one alone, as the closest to a Precision, and add the bridge pickup only for more click (MY GUESS). The low B will flub at this speed, so play these parts from the E string up; if a song needs notes under E, switch LOW EQ off. Fresh roundwounds give most of the click.",
+  "tooMuddy": {"text": "Raise the low cut until fast eighths separate; this trims the lowest E-string notes a little.", "slot": 1, "knob": "FREQ", "value": "50 Hz"},
+  "tooThin": {"text": "Turn up the amp's low end.", "slot": 2, "knob": "BASS", "value": 4},
+  "review": {"result": "PASS", "attempt": 3, "date": "2026-12-21", "scores": {"accuracy": 8, "specificity": 8, "usefulness": 8}, "objection": "The too-muddy step understates its cost: a 50 Hz high-pass is above the open E, so that fundamental could drop about 5 dB, more than 'a little'.", "weakest": "The too-muddy step, LOW EQ at 50 Hz."}
+}

@@ -1,0 +1,51 @@
+{
+  "id": "prog",
+  "kind": "genre",
+  "name": "Prog grind",
+  "goal": "Bright, piano-like pick attack with a pushed guitar amp on top and firm, direct lows under it: hard limiting, fresh roundwounds, treble up.",
+  "status": "UNTESTED",
+  "patchName": "Prog Grind",
+  "note": "UNTESTED. Heavy pick, thumb brushing the string just after it. The treble is the point; take it out at the amp, not on the bass.",
+  "references": [
+    {"song": "Roundabout", "artist": "Yes", "year": 1971, "player": "Chris Squire"},
+    {"song": "Yours Is No Disgrace", "artist": "Yes", "year": 1971, "player": "Chris Squire"}
+  ],
+  "sources": [
+    {"n": 1, "type": "interview", "title": "Chris Squire interview (Paul Gallotta, International Musician, February 1985)", "url": "https://www.muzines.co.uk/articles/chris-squire/5048", "opened": "2026-12-21"},
+    {"n": 2, "type": "interview", "title": "Chris Squire's bassline on Roundabout (Guitar World; quotes Bass Player, December 1993)", "url": "https://guitarworld.com/features/chris-squire-bassine-on-roundabout", "opened": "2026-12-21"},
+    {"n": 3, "type": "article", "title": "Chris Squire's bass tone (Joel McIver, Guitar World, 2022; quotes Squire)", "url": "https://www.guitarworld.com/features/chris-squire-bass-tone", "opened": "2026-12-21"},
+    {"n": 4, "type": "engineer", "title": "Classic Tracks: Yes 'Good People' and 'Roundabout' (Mix; Eddy Offord, Rick Wakeman)", "url": "https://www.mixonline.com/recording/ct-yes-goodpeople-roundabout", "opened": "2026-12-21"}
+  ],
+  "claims": [
+    {"label": "CONFIRMED", "text": "Squire used a Rickenbacker rewired so each pickup had its own output.", "sources": [2, 3]},
+    {"label": "DISPUTED", "text": "Why he did it: in one account the pickups were unbalanced and he wanted the treble end as loud as the bass pickup; in another he liked the neck pickup's fuzz but found the bridge pickup's horribly nasal.", "sources": [2, 3]},
+    {"label": "CONFIRMED", "text": "Speaking in 1985: treble pickup flat out, bass pickup close to it, tone controls at about three quarters. He describes a trebly, piano-like sound.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "The bridge pickup went to a guitar amp.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "He always recorded with an old 100-watt Marshall. On I've Seen All Good People, from the same album as Yours Is No Disgrace, its cabinet was miked from a few feet away.", "sources": [1, 4]},
+    {"label": "CONFIRMED", "text": "Offord calls his basic sound pretty trebly, his trademark.", "sources": [4]},
+    {"label": "CONFIRMED", "text": "Offord compressed the bass heavily with a UREI compressor on The Yes Album and Fragile; Squire also credits Offord's limiters on Roundabout.", "sources": [1, 3]},
+    {"label": "CONFIRMED", "text": "Rotosound Swing Bass roundwounds.", "sources": [1, 3]},
+    {"label": "CONFIRMED", "text": "Heavy Herco pick, held so that the side of his thumb touches the string on each downstroke: a click, then a rounder note.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "He says he always preferred a clean sound to the boomy tone of finger players. No opened source says the amp was breaking up on these songs, so the breakup here is kept light.", "sources": [2]},
+    {"label": "DISPUTED", "text": "What doubled the bass on Roundabout: Squire says Steve Howe's Gibson ES-150, miked acoustically; Mix says one of Howe's Telecasters. Either way an added guitar is part of the brightness, and one bass can't copy that.", "sources": [2, 4]},
+    {"label": "DISPUTED", "text": "Direct signal: in 1985 Squire says he records through the amp and also direct to the desk, but never straight from the instrument. No source gives the 1971 balance.", "sources": [1]},
+    {"label": "MY GUESS", "text": "B-MAN100 (a Fender Bassman 100) stands in for the Marshall, as the pedal has no Marshall model. Both are 100-watt valve amps.", "sources": []},
+    {"label": "MY GUESS", "text": "All knob amounts, the light breakup from GAIN 62, BLEND 62, and the limiter's place after the amp. No source says where Offord put it; last in the chain is how a desk compressor would catch amp and direct sound together.", "sources": []},
+    {"label": "MY GUESS", "text": "1176 LIMITER as the compressor: the sources say UREI and limiters, not which model. A mono pedal can't split the pickups.", "sources": []}
+  ],
+  "slots": [
+    {"effect": "high-eq", "why": "By one of his accounts, Squire raised the weaker treble side to match the neck pickup. One mono shelf (the amount is MY GUESS) before the amp does it here, and it brightens the direct part as well.", "values": {"TYPE": "SHELF", "FREQ": "2.4 kHz", "GAIN": 4, "VOL": 78}},
+    {"effect": "b-man100", "why": "The valve amp for the bridge pickup's guitar amp, which Guitar World says gave the clear top: TREBLE 78 and MID 66 at 1.0 kHz put the pick's knock forward (MY GUESS). GAIN 62 is a little above the starting value of 55, so hard strokes roughen and the rest stays clear; BASS is low because the clean signal left by BLEND 62 carries the lows.", "values": {"BASS": 38, "MID-FREQ": "1.0 kHz", "MID": 66, "TREBLE": 78, "GAIN": 62, "DEEP": "OFF", "VOL": 52, "BLEND": 62}},
+    {"effect": "1176-limiter", "why": "Last, for Offord's heavy compression: it holds amp and direct sound together at one level. INPUT 54 is well above the starting value of 40. RELEASE is in the middle, because Zoom doesn't say which way is faster: turn it both ways and keep the side where the note swells back after the click.", "values": {"INPUT": 54, "RATIO": "8:1", "RELEASE": 40, "OUTPUT": 32}}
+  ],
+  "overflow": {"risk": "low", "note": "A limiter, one EQ and one amp model."},
+  "play": [
+    "Heavy pick, blunt edge or rounded corner, and let the side of your thumb touch the string right after the pick.",
+    "Pick between the pickups or nearer the bridge, and dig in for grind or ease off for clarity: the amp follows your hand, and the limiter then evens out the level.",
+    "Let notes ring to full length in the melodic parts and choke them hard in the fast ones."
+  ],
+  "myBass": "Fresh roundwounds matter more than any knob here. If your bass has two pickups, use both as Squire did: bridge one full up, neck one a touch lower, tone at about three quarters. The low B isn't needed; mute it with the palm, because the limiter pulls up its rumble.",
+  "tooMuddy": {"text": "Clean up the lows in the overdriven part.", "slot": 2, "knob": "BASS", "value": 25},
+  "tooThin": {"text": "Let more of the full, direct signal through under the grind.", "slot": 2, "knob": "BLEND", "value": 48},
+  "review": {"result": "PASS", "attempt": 4, "date": "2026-12-21", "scores": {"accuracy": 9, "specificity": 8, "usefulness": 8}, "objection": "The name and the 'pushed guitar amp' lean on breakup that no source documents for these songs, while Squire says he preferred a clean sound. The file says so and labels it a guess.", "weakest": "The too-muddy step only trims lows in the amp part, which are already cut, so the mud may barely change."}
+}

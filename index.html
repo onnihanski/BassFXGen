@@ -309,6 +309,30 @@
           This app is not affiliated with or endorsed by them.</p>
       </section>
 
+      <section id="tone-library" class="sounds-like tone-library" aria-labelledby="tl-title" data-piece="tonelibrary" hidden>
+        <h2 id="tl-title">Tone library</h2>
+        <p class="note">Researched tones for genres and playing situations, each checked against interviews and engineers' accounts.</p>
+        <label class="sl-pick">Tone
+          <select id="tl-select"></select>
+        </label>
+        <div class="daily-card sl-card">
+          <p id="tl-name" class="sl-name"></p>
+          <p id="tl-goal" class="sl-note"></p>
+          <p class="daily-meta"><span id="tl-status" class="sl-match"></span> <span id="tl-status-text"></span></p>
+          <ol id="tl-chain" class="daily-chain" aria-label="Effects"></ol>
+          <details class="tl-details">
+            <summary>How to play it, and why these settings</summary>
+            <div id="tl-details"></div>
+          </details>
+        </div>
+        <div class="daily-actions">
+          <button type="button" id="tl-open">Open</button>
+          <button type="button" id="tl-share">Copy share link</button>
+        </div>
+        <p id="tl-message" class="status" role="status" aria-live="polite"></p>
+        <p class="fine-print">Songs, players and products are named only to describe the sound. They are not affiliated with this app.</p>
+      </section>
+
       <section class="community-card" aria-labelledby="community-title" data-piece="community">
         <h2 id="community-title">Community patches</h2>
         <p class="note">Patches other players shared, with likes and comments. Open one, change it and share your version.</p>

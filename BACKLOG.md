@@ -1,0 +1,75 @@
+# Tone backlog
+
+Tones to research and build under [TONE_RULES.md](TONE_RULES.md). Two per round, in this order unless noted.
+Target (Onni, 2026-12-21): keep building until at least **15 genres** and **30 use cases** have passed.
+The first 15 use cases are the original list; 15 more were added to reach 30.
+Every tone is UNTESTED until Onni has played it on the pedal.
+
+<!-- progress -->
+**Passed so far: 9 of 15 genres, 0 of 30 use cases.** Scores are accuracy/specificity/usefulness.
+<!-- /progress -->
+
+## Genres (25)
+
+| # | id | Tone | Goal | Status |
+| --- | --- | --- | --- | --- |
+| 1 | motown | Motown | Round, thumping direct bass with a hint of edge, like a worn-in flatwound Precision through the studio's own DI. Foam makes it die quickly. | passed, UNTESTED (8/8/8) |
+| 2 | funk-slap | Funk slap | Thumb and pop that stay even and glassy, with lows and highs lifted and the mids eased back a little: the clean slap sound, mostly direct with some amp. | passed, UNTESTED (9/8/8) |
+| 3 | reggae | Roots reggae | Deep, dark and round: mostly fundamental with little string noise, from a dead-sounding bass into a clean 70s amp. | passed, UNTESTED (8/8/8) |
+| 4 | jazz-walking | Jazz walking | Warm, woody walking lines with clear pitch and a natural decay, near an upright. | todo |
+| 5 | punk | Punk downstroke | Tight, clanky pick eighth-notes that lock to the kick and don't blur at speed: a Precision through a miked valve amp and a direct line together. | passed, UNTESTED (8/8/8) |
+| 6 | classic-rock | Classic rock | Growling valve-amp midrange that drives when dug into and cleans up when played softly. | todo |
+| 7 | thrash | Thrash metal | Fast picked notes with a big bottom, a clicky top and a clearly scooped middle, so they sit inside the kick drum and out of the guitars' way. Clean, not distorted. | passed, UNTESTED (8/8/8) |
+| 8 | doom | Doom | Slow, huge and saturated, but from a small valve amp and wrecked speakers pushed too hard, not from a fuzz pedal: the pitch stays under the grit when the riff crawls. | in progress |
+| 9 | prog | Prog rock | Bright, piano-like pick attack with a pushed guitar amp on top and firm, direct lows under it: hard limiting, fresh roundwounds, treble up. | passed, UNTESTED (9/8/8) |
+| 10 | indie | Indie / post-punk | Melodic pick lines high on the D and G strings that carry the hook, with analogue chorus and a very short echo to thicken them. | passed, UNTESTED (8/9/8) |
+| 11 | synthwave | Synthwave | Pulsing saw-wave synth bass from fingers, tight enough for sixteenth notes. | todo |
+| 12 | hip-hop | Hip-hop / neo-soul | Thick, muted, behind-the-beat low end from flatwounds through a small miked Ampeg only: round at the front, almost no top, squeezed gently afterwards. | in progress |
+| 13 | gospel | Modern gospel | Clean, polished extended-range tone for runs, chords and low-B drops. | todo |
+| 14 | disco | Disco | Fat, chunky low notes with a nail click on the front, from a finger used like a pick, straight into the desk. The patch keeps it clean and punchy; your muting makes it short. | passed, UNTESTED (8/8/8) |
+| 15 | grunge | Grunge | Raw, mid-heavy pick bass with ragged overdrive under detuned guitars. | todo |
+| 16 | blues | Electric blues | Soft-edged but clear valve-combo thump for late-60s electric blues, slow or funky: half small amp, half direct line, warm enough to sit under the guitar and dry enough to groove. | in progress |
+| 17 | country | Country two-beat | Short, clean root-five notes that sit under the kick with little sustain. | todo |
+| 18 | latin | Latin / tumbao | Percussive, short-sustain baby-bass thump that speaks on the and-of-two. | todo |
+| 19 | fusion | Jazz fusion fretless | A singing, vowel-like fretless line from a fretted bass: a near-direct sound with a quarter of amp, a touch of limiting and very little EQ. | passed, UNTESTED (8/9/8) |
+| 20 | rnb-80s | 80s R&B | Glossy, compressed, chorused bass with a hi-fi top. | todo |
+| 21 | new-wave | New wave | Bright flanged pick bass that moves without washing out. | todo |
+| 22 | stoner | Stoner rock | Woolly fuzz with a thick midrange and a dry low end that keeps the riff clear. | todo |
+| 23 | djent | Djent / modern metal | A clean, level low end with grind only on top of it, so a very low string keeps its pitch while the attack grinds along with the guitars. | in progress |
+| 24 | psychedelic | Psychedelic rock | Swirling, echoing bass that hypnotises on a repeated riff. | todo |
+| 25 | dub | Dub | Sub-heavy bass with echoes that can be thrown at the end of a phrase. | todo |
+
+## Use cases (30)
+
+| # | id | Tone | Goal | Status |
+| --- | --- | --- | --- | --- |
+| 1 | rehearsal | Band rehearsal | Be heard in a loud, boomy room without turning up. | todo |
+| 2 | two-guitars | Cut through two guitars | Own the gap the guitars leave, so the notes are heard and not only felt. | todo |
+| 3 | headphone-practice | Quiet headphone practice | Sound like a bass in a room at low volume, without tiring the ears. | todo |
+| 4 | direct-recording | Direct recording | A finished-sounding DI track that still takes EQ later. | todo |
+| 5 | solo | Solo boost | Step forward for a melodic solo: more mids and sustain, not only more volume. | todo |
+| 6 | fretless-style | Fretless-style on a fretted bass | Swelling, singing notes with a softened attack. | todo |
+| 7 | synth-bass | Synth bass for a covers band | Replace a keyboard bass part with one patch that tracks cleanly. | todo |
+| 8 | small-speakers | Small speakers | Make the bass line audible on phones and laptops through its harmonics. | todo |
+| 9 | chords | Chords and double stops | Keep stacked notes clear: no low-end mud, gentle shimmer. | todo |
+| 10 | tapping | Two-hand tapping | Even level between hammered and tapped notes, with a clear top. | todo |
+| 11 | pick-tight | Tight pick playing | Control pick clank and low-string flub for fast picked parts. | todo |
+| 12 | palm-mute-vintage | Palm-muted vintage thump | Get the old foam-mute sound with the side of the hand. | todo |
+| 13 | low-b-clarity | Clear low B | Make the five-string's B string speak with pitch, not just rumble. | todo |
+| 14 | ambient-swells | Ambient swells | Pad-like notes without attack for intros and quiet sections. | todo |
+| 15 | drum-and-bass-duo | Bass and drums duo | Fill the guitar's space with one bass: lows and a guitar-like top. | todo |
+| 16 | boomy-room | Boomy stage or room | Take out the frequencies the room adds and keep the line readable. | todo |
+| 17 | in-ear-monitors | In-ear monitors, no amp | Feel an amp and speaker when there is only a direct signal. | todo |
+| 18 | acoustic-duo | Acoustic duo or singer | Support a voice and one acoustic guitar without covering them. | todo |
+| 19 | upright-sub | Upright stand-in | Pass for an upright in a quiet set on an electric bass. | todo |
+| 20 | octave-down | Octave-down weight | Add weight under a high riff without losing the note. | todo |
+| 21 | octave-up-lead | Octave-up lead | A second voice above the riff for hooks and lead lines. | todo |
+| 22 | envelope-funk | Envelope-filter funk | A wet, vocal filter that opens with how hard you hit the note, with a clean direct low end underneath so the groove keeps its bottom. | in progress |
+| 23 | wah-solo | Wah-like lead, no pedal | A vocal, wah-like lead without an expression pedal. | todo |
+| 24 | slapback | Slapback groove | One short echo that makes a simple line bounce. | todo |
+| 25 | loop-layering | Loop layering | A clean layer that leaves room for more parts on top in the looper. | todo |
+| 26 | dynamic-fingers | Even out uneven fingers | Level a player's own dynamics while keeping the feel of the attack. | todo |
+| 27 | ballad | Slow ballad sustain | Long, even, warm notes that hold for whole bars. | todo |
+| 28 | clean-to-dirty | Clean-to-dirty by touch | One patch that is clean when soft and growls when hit hard. | todo |
+| 29 | tremolo-texture | Tremolo and vibe texture | A moving, rippling part for a verse without chords from the band. | todo |
+| 30 | church-low-volume | Low-volume worship set | Full and warm at low stage volume, with pads and in quiet verses. | todo |

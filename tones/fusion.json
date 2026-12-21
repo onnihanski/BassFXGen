@@ -1,0 +1,52 @@
+{
+  "id": "fusion",
+  "kind": "genre",
+  "name": "Fusion fretless",
+  "goal": "A singing, vowel-like fretless line from a fretted bass: a near-direct sound with a quarter of amp, a touch of limiting and very little EQ.",
+  "status": "UNTESTED",
+  "patchName": "Fusion Sing",
+  "note": "UNTESTED. The singing is in the left hand: slides and slow vibrato. Pluck close to the bridge pickup, lightly.",
+  "references": [
+    {"song": "Havona", "artist": "Weather Report", "year": 1977, "player": "Jaco Pastorius"},
+    {"song": "Teen Town", "artist": "Weather Report", "year": 1977, "player": "Jaco Pastorius"}
+  ],
+  "sources": [
+    {"n": 1, "type": "engineer", "title": "Inside Jaco's Weather Report audition and the making of Havona (Guitar World; engineer Brian Risner)", "url": "https://guitarworld.com/features/come-and-see-this-inside-jacos-weather-report-audition-and-the-making-of-havona", "opened": "2026-12-21"},
+    {"n": 2, "type": "interview", "title": "Jaco Pastorius with Clive Williamson, BBC, 1978 (jacopastorius.com)", "url": "https://jacopastorius.com/features-2/interviews/interview-with-clive-williamson-bbc/", "opened": "2026-12-21"},
+    {"n": 3, "type": "interview", "title": "Jaco Pastorius, the Florida Flash (Neil Tesser, DownBeat, 1977)", "url": "https://www.allaboutjazz.com/news/a-1977-interview-with-jaco-pastorius-the-florida-flash/", "opened": "2026-12-21"},
+    {"n": 4, "type": "interview", "title": "Jaco Pastorius, first Guitar World interview (1983)", "url": "https://www.guitarworld.com/features/jaco-pastorius-1983", "opened": "2026-12-21"}
+  ],
+  "claims": [
+    {"label": "CONFIRMED", "text": "On Havona, about 75 percent of the bass was the direct signal, with a drop of limiting in a few spots from a Universal Audio 1176; about 25 percent was his Acoustic 360 amp, miked with an RE-20.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "At Jaco's earlier audition for the band, on Cannonball, engineer Ron Malo pointed out how little was being done to the bass: at most about 3 dB of peak limiting set up, which the signal wasn't even reaching, and almost no EQ.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "Bass: a 1962 Fender Jazz with the frets out , in his words a standard 1962 he took the frets out of.", "sources": [1, 2]},
+    {"label": "CONFIRMED", "text": "New Rotosound roundwound strings on Havona.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "Jaco says there are no tricks, that it's all in the hands, and that he uses real vibrato and plays in tune like a cellist.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "In 1977 he said the sound comes from knowing exactly where to touch the strings and how hard to press.", "sources": [3]},
+    {"label": "CONFIRMED", "text": "Live in 1983 he had a compressor, fuzz and digital delay. This tone follows the 1977 studio sound instead.", "sources": [4]},
+    {"label": "CONFIRMED", "text": "He coated the neck with Petit's Poly-Poxy.", "sources": [4]},
+    {"label": "DISPUTED", "text": "Who took the frets out: in 1978 Jaco said he did; in 1983 he said they were already out when he bought the bass.", "sources": [2, 4]},
+    {"label": "DISPUTED", "text": "Amp in the studio: in 1978 Jaco said he goes straight into the desk without an amp and uses two Acoustic 360s on stage. Risner says a quarter of the sound was miked amp. This tone follows Risner, who worked on the track.", "sources": [1, 2]},
+    {"label": "MY GUESS", "text": "That Teen Town was recorded the same way. It is on the same album, but none of the opened sources describes its bass sound.", "sources": []},
+    {"label": "MY GUESS", "text": "Doubling is left out. Risner says several bass tracks were available for Havona, but not that they were layered.", "sources": []},
+    {"label": "MY GUESS", "text": "FRETLESS SIMULATOR is not part of the original chain. It is here for a fretted bass; its settings are guesses. It has no blend knob, so it colours the whole signal before the amp split: that is the biggest step away from Risner's chain.", "sources": []},
+    {"label": "MY GUESS", "text": "The 2 dB lift at 800 Hz, standing in for bridge-pickup growl. Malo spoke of almost no EQ, so it is kept small.", "sources": []},
+    {"label": "MY GUESS", "text": "Plucking close to the bridge pickup. The opened interviews don't say where along the string he plucked or which pickup he used.", "sources": []}
+  ],
+  "slots": [
+    {"effect": "1176-limiter", "why": "The limiter Risner names, set to touch only the hardest notes: INPUT is far under its starting value of 40. OUTPUT makes up the level.", "values": {"INPUT": 26, "RATIO": "4:1", "RELEASE": 35, "OUTPUT": 50}},
+    {"effect": "bass-parametric-eq", "why": "A small, wide lift where the growl of a bridge pickup sits. It works on the whole signal, so it is also the knob to use when the pitch gets lost.", "values": {"FREQ": "800 Hz", "Q": 0.8, "GAIN": 2, "VOL": 80}},
+    {"effect": "fretless-simulator", "why": "Gives a fretted bass the swelling start and vowel of a fretless note. SENSE 16 is clearly above its starting value of 11, so that light plucking should trigger it (MY GUESS). On a real fretless, switch this off; the rest of the patch still works.", "values": {"SENSE": 16, "COLOR": 6, "TONE": 34, "VOL": 80}},
+    {"effect": "ac-370", "why": "Acoustic's 370, the closest model to Jaco's 360. BLEND 25 is Risner's quarter of amp. At that BLEND its EQ only shades the sound, so the small lift at 630 Hz matters more when you turn BLEND up.", "values": {"BASS": 55, "MID-FREQ": "630 Hz", "MID": 58, "TREBLE": 50, "GAIN": 22, "BRIGHT": "OFF", "VOL": 52, "BLEND": 25}}
+  ],
+  "overflow": {"risk": "low", "note": "Four effects: a limiter, an EQ, one special effect and one amp model; none is known as heavy (MY GUESS)."},
+  "play": [
+    "Slide into long notes from a fret below. On frets, add a small, slow bend vibrato across the string; on a real fretless, roll the finger along it.",
+    "Pluck close to the bridge pickup with the pads of two fingers, lightly. Hard plucking hides the swell.",
+    "Mute every note you have left behind; fast lines like Teen Town need clean stops more than sustain."
+  ],
+  "myBass": "On a fretted neck, press just behind the fret and slide rather than hammer. If you have two pickups, use the bridge one alone or nearly alone, tone knob about half to three quarters up (MY GUESS). The B string can stay as a thumb rest. Fresh roundwounds help.",
+  "tooMuddy": {"text": "Bring the pitch forward in the whole signal, and pluck nearer the bridge.", "slot": 2, "knob": "GAIN", "value": 4.5},
+  "tooThin": {"text": "More of the amp, which adds low end as well as middle.", "slot": 4, "knob": "BLEND", "value": 45},
+  "review": {"result": "PASS", "attempt": 4, "date": "2026-12-21", "scores": {"accuracy": 8, "specificity": 9, "usefulness": 8}, "objection": "The effect that defines the patch, FRETLESS SIMULATOR, is not in any source and colours the whole signal, though the engineer describes it as 75 percent direct. The file states this compromise openly.", "weakest": "FRETLESS SIMULATOR's COLOR 6 and TONE 34 are not explained."}
+}

@@ -1,0 +1,45 @@
+{
+  "id": "djent",
+  "kind": "genre",
+  "name": "Djent split",
+  "goal": "A clean, level low end with grind only on top of it, so a very low string keeps its pitch while the attack grinds along with the guitars.",
+  "status": "UNTESTED",
+  "patchName": "Djent Split",
+  "note": "UNTESTED. Fresh, heavy strings and full muting come first. Clean low end, dirty top: if the pitch goes, lower BLEND.",
+  "references": [
+    {"song": "Make Total Destroy", "artist": "Periphery", "year": 2012, "player": "Adam 'Nolly' Getgood"},
+    {"song": "Prayer Position", "artist": "Periphery", "year": 2016, "player": "Adam 'Nolly' Getgood"}
+  ],
+  "sources": [
+    {"n": 1, "type": "interview", "title": "Getting Heavier: Periphery's Adam 'Nolly' Getgood (No Treble)", "url": "https://www.notreble.com/?p=26797", "opened": "2026-12-21"},
+    {"n": 2, "type": "interview", "title": "Adam 'Nolly' Getgood, 2014 (For Bass Players Only)", "url": "https://forbassplayersonly.com/?p=6946", "opened": "2026-12-21"},
+    {"n": 3, "type": "article", "title": "Building Periphery's bass tone from a DI (Nail The Mix staff; the page promotes their session with Nolly)", "url": "https://nailthemix.com/periphery-nolly-getgood-bass-tones-di", "opened": "2026-12-21"},
+    {"n": 4, "type": "article", "title": "Nolly Getgood builds the PIII bass tone (Gear Gods; about the same session)", "url": "https://geargods.net/tutorials/peripherys-adam-nolly-getgood-builds-piii-bass-tone-with-nail-the-mix", "opened": "2026-12-21"}
+  ],
+  "claims": [
+    {"label": "CONFIRMED", "text": "On the 2012 album the bass was recorded direct, then sent through his Darkglass Microtubes B7K, an early-70s Ampeg B-15 and an SVT 8x10.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "Nolly praises the B7K because its distortion can be high-passed and the clean direct signal blended back in, which keeps the low fundamental under the grind.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "In 2014 he called his tone very distorted, with the midrange doing the cutting.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "The later Nail The Mix demonstration, which Gear Gods calls similar to the record, distorts only above about 300 Hz and leaves the band below clean.", "sources": [3, 4]},
+    {"label": "CONFIRMED", "text": "That chain starts with a high-shelf boost around 7.5 to 10 kHz, then a 1176-style compressor at 4:1 with a slow attack; an SVT 8x10 impulse afterwards takes the fizz off, and a bass enhancer adds the fundamental back at the end.", "sources": [3]},
+    {"label": "CONFIRMED", "text": "He plays Dingwall basses with a scale of up to 37 inches and very heavy strings, down to a low F sharp on some songs.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "Fingers: he works hard on his two-finger technique, and in 2014 said finger style wasn't his strong point.", "sources": [1, 2]},
+    {"label": "MY GUESS", "text": "Make Total Destroy is taken to be from the 2012 album; the interview only shows it as a live video.", "sources": []},
+    {"label": "MY GUESS", "text": "All knob amounts. His own B7K settings aren't given on any opened page.", "sources": []},
+    {"label": "MY GUESS", "text": "What this patch leaves out: the high-shelf boost (TREBLE and HI-MID stand in for it), the slow attack (the pedal's limiter has no ATTACK knob) and the final bass enhancer. BLEND only approximates the split at 300 Hz.", "sources": []}
+  ],
+  "slots": [
+    {"effect": "1176-limiter", "why": "First, at 4:1 as in Nolly's chain, so every hit reaches the distortion at the same level. INPUT 46 is a little above the starting value of 40; RELEASE 40 is the middle of the range (MY GUESS).", "values": {"INPUT": 46, "RATIO": "4:1", "RELEASE": 40, "OUTPUT": 36}},
+    {"effect": "dark-preamp", "why": "The B7K model, the pedal he used in 2012. HI-MID 70 and GAIN 58 are above their starting values of 50, for the midrange that cuts. BLEND 60 leaves a good part of the direct signal for the low note, and LO-MID 44 makes a little room for the guitars (MY GUESS).", "values": {"BASS": 54, "LO-MID": 44, "HI-MID": 70, "TREBLE": 60, "BLEND": 60, "GAIN": 58, "VOL": 60, "BOOST": "OFF"}},
+    {"effect": "high-eq", "why": "Last, like the 8x10 cabinet: it takes off the fizz and leaves the string clank. GAIN does nothing in LPF mode.", "values": {"TYPE": "LPF", "FREQ": "6.0 kHz", "GAIN": 0, "VOL": 82}}
+  ],
+  "overflow": {"risk": "medium", "note": "A limiter, a preamp with distortion and an EQ. If PROCESS OVERFLOW shows, remove HIGH EQ first (MY GUESS)."},
+  "play": [
+    "Strike hard and evenly near the bridge with two fingers, and lock to the kick drum pattern. A stiff pick gives more click (MY GUESS).",
+    "Kill every note with the fretting hand: the silences must be as tight as the notes.",
+    "Mute the strings you aren't using, because the limiter and the gain raise all handling noise."
+  ],
+  "myBass": "A low B sits an octave under a seven-string guitar's. For A or lower you need a heavier B string, around .135 to .145 (MY GUESS). Change to new roundwounds before you add gain, and use the bridge pickup more if you have two (MY GUESS).",
+  "tooMuddy": {"text": "Tighten the low end.", "slot": 2, "knob": "BASS", "value": 40},
+  "tooThin": {"text": "Fill the lower middle back in.", "slot": 2, "knob": "LO-MID", "value": 56}
+}

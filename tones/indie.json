@@ -1,0 +1,52 @@
+{
+  "id": "indie",
+  "kind": "genre",
+  "name": "Post-punk high line",
+  "goal": "Melodic pick lines high on the D and G strings that carry the hook, with analogue chorus and a very short echo to thicken them.",
+  "status": "UNTESTED",
+  "patchName": "High Line",
+  "note": "UNTESTED. Play high on the D and G strings with a pick, hard. Down low the chorus gets blurry; switch it off there.",
+  "references": [
+    {"song": "Twenty Four Hours", "artist": "Joy Division", "year": 1980, "player": "Peter Hook"},
+    {"song": "Love Will Tear Us Apart", "artist": "Joy Division", "year": 1980, "player": "Peter Hook"}
+  ],
+  "sources": [
+    {"n": 1, "type": "interview", "title": "Peter Hook: revisiting Joy Division and Factory Records (Line 6 blog, 2023)", "url": "https://blog.line6.com/2023/04/21/peter-hook-revisiting-joy-division-and-factory-records/", "opened": "2026-12-21"},
+    {"n": 2, "type": "interview", "title": "Peter Hook: I've never liked to be hidden (MusicRadar)", "url": "https://www.musicradar.com/news/peter-hook-ive-never-liked-to-be-hidden-and-i-dont-like-to-be-patronised-i-dont-buy-into-the-idea-that-the-bass-player-is-the-quiet-one", "opened": "2026-12-21"},
+    {"n": 3, "type": "interview", "title": "Peter Hook on Joy Division and New Order (Guitar World)", "url": "https://www.guitarworld.com/artists/bassists/peter-hook-joy-division-new-order", "opened": "2026-12-21"},
+    {"n": 4, "type": "interview", "title": "Peter Hook on Joy Division (Guitar World)", "url": "https://www.guitarworld.com/artists/bassists/peter-hook-joy-division", "opened": "2026-12-21"},
+    {"n": 5, "type": "interview", "title": "Peter Hook's sweet revenge (Premier Guitar)", "url": "https://www.premierguitar.com/artists/peter-hooks-sweet-revenge?page=2", "opened": "2026-12-21"}
+  ],
+  "claims": [
+    {"label": "CONFIRMED", "text": "On Closer, the album with Twenty Four Hours, Hook used an Electro-Harmonix Clone Theory chorus and a Yamaha delay set to 80 milliseconds.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "He played a Shergold Marathon six-string on most songs on Closer.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "The MusicRadar writer, not Hook, treats Twenty Four Hours as the last piece of his signature sound.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "He began playing high because his first amp and speaker made low notes sound awful and he couldn't hear himself over the guitar; Ian Curtis told him to keep going high. Hook says 24 Hours and Love Will Tear Us Apart came about that way.", "sources": [2, 3, 4]},
+    {"label": "CONFIRMED", "text": "He always uses a pick and hits the strings as hard as he can.", "sources": [1, 3]},
+    {"label": "CONFIRMED", "text": "On the bass itself he leaves the bass and treble knobs all the way up, but not the mids.", "sources": [3]},
+    {"label": "CONFIRMED", "text": "Producer Martin Hannett recorded both the amp and a direct signal, and used EMT plate reverbs at Strawberry Studios.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "Hook says he never needed a compressor, because he hits the strings so hard.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "His present live gear includes a Stereo Clone Theory , .045-.105 Elites strings and 1.0 mm nylon picks. No opened source gives his 1980 strings.", "sources": [5]},
+    {"label": "CONFIRMED", "text": "His playing on a Hondo copy of a Rickenbacker inspired the vocal melody of Love Will Tear Us Apart. The page doesn't say it is the bass on the record.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "Amps over time: a Sound City 120 he disliked, then a Hiwatt, and an Alembic and Amcron rig that Hannett helped design. No source says which is on these songs.", "sources": [2, 4]},
+    {"label": "MY GUESS", "text": "That the chorus and 80 ms delay are on these two songs. Hook ties them to Closer, not to single tracks, and Love Will Tear Us Apart isn't on Closer.", "sources": []},
+    {"label": "MY GUESS", "text": "Which bass is on either song, and that plate reverb was used on them.", "sources": []},
+    {"label": "MY GUESS", "text": "EBH360 as a clean, loud amp: none of Hook's amps is modelled on the pedal. The chorus, delay and reverb amounts are guesses too.", "sources": []}
+  ],
+  "slots": [
+    {"effect": "ebh360", "why": "A clean amp with the top up, close to Hook's own bright setting, and the middle left in because the melody lives there. DRIVE 12 is under the starting value of 20, to stay clean when you hit hard, and BLEND 60 mixes amp and direct as Hannett did.", "values": {"BASS": 2, "MID": 1, "TREBLE": 4, "BRIGHT": 45, "DRIVE": 12, "VOL": 52, "CHARA": "OFF", "BLEND": 60}},
+    {"effect": "clone-chorus", "why": "Electro-Harmonix's Small Clone, probably the nearest model to the Clone Theory (MY GUESS). MIX 75 makes the chorus plain to hear; the shallower DEPTH keeps the melody in tune.", "values": {"DEPTH": 1, "RATE": 26, "TONE": 85, "MIX": 75}},
+    {"effect": "delay", "why": "Hook's 80 ms: a tight doubling just behind the pick. The low MIX keeps it under the note.", "values": {"TIME": 80, "MODE": "SHORT", "REPEAT": 8, "MIX": 24}},
+    {"effect": "plate-reverb", "why": "A small amount of Hannett's plate, last, so the line sits in a room without washing out.", "values": {"PRE DLY": 10, "DECAY": 34, "MIX": 14, "TAIL": "OFF"}}
+  ],
+  "overflow": {"risk": "medium", "note": "Four effects, with a reverb and a delay. If PROCESS OVERFLOW shows, remove PLATE REVERB first (MY GUESS)."},
+  "play": [
+    "Play the melody above the 7th fret on the D and G strings, and let the open D or A string ring under it.",
+    "Pick hard with downstrokes near the bridge pickup, with a 1 mm nylon pick or similar.",
+    "Keep lines simple and repeat them: the hook comes from the repetition."
+  ],
+  "myBass": "Hook used a six-string bass for most of Closer; your G string high up the neck covers most of it. Keep volume and tone full up; without an active EQ you can't copy his bass and treble boost on the instrument, so the amp model adds the treble. If you have two pickups, use both (MY GUESS). Keep the low B muted, because the chorus and delay smear its rumble.",
+  "tooMuddy": {"text": "Less chorus, so the pitch is clearer.", "slot": 2, "knob": "MIX", "value": 50},
+  "tooThin": {"text": "More middle for the melody.", "slot": 1, "knob": "MID", "value": 4},
+  "review": {"result": "PASS", "attempt": 3, "date": "2026-12-21", "scores": {"accuracy": 8, "specificity": 9, "usefulness": 8}, "objection": "The chorus and 80 ms delay are tied to the album Closer, not to either reference song, so the tone's identity still rests on a guess, which the file states openly.", "weakest": "CLONE CHORUS is still milder than the effect's own starting values, although chorus is the signature."}
+}
