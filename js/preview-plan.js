@@ -9,6 +9,7 @@
 import { gainComputer } from './preview-dsp.js';
 import { voicedDrive, VOICED_CURVES, voicedCurveValue, CURVE_RANGE } from './preview-voicing.js';
 import { circuitFor } from './preview-tonestack.js';
+import { ampEqFor } from './preview-amp-eq.js';
 import { cabinetFor } from './preview-cabinet.js';
 
 const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
@@ -386,17 +387,21 @@ function ampPlan(effect, k, { guitar }) {
     middle: k.unit(['MID', 'MIDDLE'], 0.5),
     treble: k.unit('TREBLE'),
   };
-  const bands = toneStack ? [] : [
+  // Amps whose original's manual gives its EQ (js/preview-amp-eq.js) use that instead.
+  const documented = toneStack ? null : ampEqFor(effect.name, k);
+  const bands = toneStack ? [] : documented ? documented.bands : [
     { type: 'lowshelf', freq: k.value(['BASS-F', 'LO-FREQ'], guitar ? 120 : 90), gain: 12 * k.tilt(['BASS', 'LO', 'BOTTOM'], 0), q: 0.7 },
     { type: 'peaking', freq: midHz, gain: 12 * k.tilt(['MID', 'MIDDLE', 'MID CUT'], 0), q: 0.8 },
     { type: 'highshelf', freq: k.value(['TRBL-F', 'HI-FREQ'], guitar ? 2500 : 2200), gain: 12 * k.tilt(['TREBLE', 'HI', 'TOP'], 0), q: 0.7 },
   ];
-  if (k.has('LO-MID')) bands.push({ type: 'peaking', freq: 300, gain: 12 * k.tilt('LO-MID'), q: 0.9 });
-  if (k.has('HI-MID')) bands.push({ type: 'peaking', freq: 1400, gain: 12 * k.tilt('HI-MID'), q: 0.9 });
-  if (k.has('PRESENC', 'PRESENCE')) bands.push({ type: 'highshelf', freq: 5000, gain: 9 * k.tilt(['PRESENC', 'PRESENCE']), q: 0.7 });
-  const on = (name) => ['ON', 'HI', 'BOTH', 'BRIGHT', 'BRILL'].includes(String(k.raw(name, 'OFF')));
-  if (on('BRIGHT') || on('BRGHT') || on('HIBOOST')) bands.push({ type: 'highshelf', freq: 3500, gain: 5, q: 0.7 });
-  if (on('DEEP') || ['LOW', 'BOTH'].includes(String(k.raw('ULTRA', '')))) bands.push({ type: 'lowshelf', freq: 70, gain: 5, q: 0.7 });
+  if (!documented) {
+    if (k.has('LO-MID')) bands.push({ type: 'peaking', freq: 300, gain: 12 * k.tilt('LO-MID'), q: 0.9 });
+    if (k.has('HI-MID')) bands.push({ type: 'peaking', freq: 1400, gain: 12 * k.tilt('HI-MID'), q: 0.9 });
+    if (k.has('PRESENC', 'PRESENCE')) bands.push({ type: 'highshelf', freq: 5000, gain: 9 * k.tilt(['PRESENC', 'PRESENCE']), q: 0.7 });
+    const on = (name) => ['ON', 'HI', 'BOTH', 'BRIGHT', 'BRILL'].includes(String(k.raw(name, 'OFF')));
+    if (on('BRIGHT') || on('BRGHT') || on('HIBOOST')) bands.push({ type: 'highshelf', freq: 3500, gain: 5, q: 0.7 });
+    if (on('DEEP') || ['LOW', 'BOTH'].includes(String(k.raw('ULTRA', '')))) bands.push({ type: 'lowshelf', freq: 70, gain: 5, q: 0.7 });
+  }
   const amount = gainOf(k, ['GAIN', 'DRIVE', 'DIST', 'INPUT', 'GAIN1', 'INPUT1']);
   const amp = /AMP/.test(effect.category);
   const { wet, dry } = k.has('BLEND') ? { wet: k.unit('BLEND'), dry: 1 - k.unit('BLEND') } : { wet: 1, dry: 0 };
@@ -404,6 +409,7 @@ function ampPlan(effect, k, { guitar }) {
     kind: 'amp',
     bands,
     toneStack,
+    eqSource: documented ? documented.source : null,
     curve: 'soft',
     preGain: 1 + (guitar ? 50 : 14) * amount ** 1.5,
     // The speaker cabinet (js/preview-cabinet.js); preamps are heard without one.
