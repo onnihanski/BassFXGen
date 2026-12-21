@@ -1,0 +1,51 @@
+{
+  "id": "reggae",
+  "kind": "genre",
+  "name": "Roots reggae",
+  "goal": "Deep, dark and round: mostly fundamental with little string noise, from a dead-sounding bass into a clean 70s amp.",
+  "status": "UNTESTED",
+  "patchName": "Roots Reggae",
+  "note": "UNTESTED. Neck pickup alone, tone knob at zero, pluck near the end of the neck. Leave space: the rests carry the groove.",
+  "references": [
+    {"song": "Is This Love", "artist": "Bob Marley & The Wailers", "year": 1978, "player": "Aston \"Family Man\" Barrett"},
+    {"song": "Exodus", "artist": "Bob Marley & The Wailers", "year": 1977, "player": "Aston \"Family Man\" Barrett"}
+  ],
+  "sources": [
+    {"n": 1, "type": "interview", "title": "Aston \"Family Man\" Barrett interview (Bill Murphy, Bass Player, October 2007; Guitar World)", "url": "https://www.guitarworld.com/features/aston-family-man-barrett-interview", "opened": "2026-12-21"},
+    {"n": 2, "type": "interview", "title": "Legend: an interview with Aston \"Family Man\" Barrett (No Treble)", "url": "https://www.notreble.com/?p=34027", "opened": "2026-12-21"},
+    {"n": 3, "type": "article", "title": "Remembering Aston \"Family Man\" Barrett (Bill Leigh, Premier Guitar, 2024)", "url": "https://www.premierguitar.com/pro-advice/the-root-of-it-all/remembering-aston-family-man-barrett", "opened": "2026-12-21"},
+    {"n": 4, "type": "article", "title": "On Bass: Entering the Reggae Trance (Victor Broden, Premier Guitar, 2018)", "url": "https://www.premierguitar.com/articles/27182-on-bass-entering-the-reggae-trance", "opened": "2026-12-21"},
+    {"n": 5, "type": "reference", "title": "Aston Barrett (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Aston_Barrett", "opened": "2026-12-21"}
+  ],
+  "claims": [
+    {"label": "CONFIRMED", "text": "Barrett played a Fender Jazz Bass strung with flatwounds.", "sources": [2, 3]},
+    {"label": "CONFIRMED", "text": "His stage rig was Acoustic amplifiers with two 18-inch cabinets and two 4x15 cabinets.", "sources": [1, 3]},
+    {"label": "CONFIRMED", "text": "In a later interview he says they always mike a 15-inch Ampeg in the studio. He names no Marley session.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "Wikipedia names the amp as an Acoustic 370, and also an Ampeg SVT.", "sources": [5]},
+    {"label": "CONFIRMED", "text": "He normally set the tone controls flat and the amps at low gain.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "He mostly used his thumb in the early years, and two fingers when the song called for it. A 2007 video shows the thumb between the end of the neck and the neck pickup. The interview calls Exodus a deceptively simple two-finger riff.", "sources": [1, 3]},
+    {"label": "CONFIRMED", "text": "His son says he now uses a drive pedal with his passive bass. This patch stays clean on purpose, because it aims at the low-gain Marley-era sound.", "sources": [1, 2]},
+    {"label": "CONFIRMED", "text": "Reggae players get the sound with old or flatwound strings, the neck pickup alone and the tone control at zero.", "sources": [4]},
+    {"label": "DISPUTED", "text": "Mic or DI: in 2007 he said some tracks used a miked bass and some a DI; to No Treble he said they always used the mic, with the DI as well. The BLEND here keeps mostly the amp.", "sources": [1, 2]},
+    {"label": "CONFIRMED", "text": "A how-to article notes that Jamerson-style low-mid thump is not very present in reggae. The mids stay flat here because Barrett set his controls flat; lower MID to 42 if it sounds more like Motown.", "sources": [1, 4]},
+    {"label": "MY GUESS", "text": "Using the stage amp for songs known from studio records: no source says which amp is on them.", "sources": []},
+    {"label": "MY GUESS", "text": "The low-pass and low shelf stand in for flatwounds and the 18-inch speakers. The frequencies are guesses, not measurements.", "sources": []}
+  ],
+  "slots": [
+    {"effect": "high-eq", "why": "First, because the darkness comes from the bass: flatwounds and a closed tone control. With the tone knob at zero, a low-pass at 1.4 kHz takes off the rest of the finger and fret noise. With the tone knob open, 900 Hz should do about the same (MY GUESS). GAIN does nothing in LPF mode.", "values": {"TYPE": "LPF", "FREQ": "1.4 kHz", "GAIN": 0, "VOL": 80}},
+    {"effect": "ac-370", "why": "Acoustic 370, one of the two amps he is credited with, chosen because two sources put Acoustic gear in his Marley-era rig. GAIN low and the tone controls near flat, as he set them; BRIGHT off. BLEND 85 is a miked amp with a little DI.", "values": {"BASS": 55, "MID-FREQ": "350 Hz", "MID": 50, "TREBLE": 40, "GAIN": 12, "BRIGHT": "OFF", "VOL": 55, "BLEND": 85}},
+    {"effect": "low-eq", "why": "Last, a stand-in for his 18-inch stage cabinets: a broad lift under 90 Hz, after the amp so it adds weight without driving it.", "values": {"TYPE": "SHELF", "FREQ": "90 Hz", "GAIN": 4, "VOL": 78}}
+  ],
+  "overflow": {"risk": "low", "note": "Two EQs and one amp."},
+  "play": [
+    "For Is This Love, pluck with the flesh of the thumb between the end of the neck and the neck pickup (using it on that song is MY GUESS).",
+    "For Exodus, try two plucking fingers in the same area and push the riff ahead steadily. Both the reading of \"two-finger riff\" and the position are MY GUESS.",
+    "A foam mute under the strings deadens them further; it is a common reggae setup.",
+    "Leave the first beat empty when the drums play a one-drop, and keep the line singable.",
+    "Start with the neck pickup alone and the tone knob at zero."
+  ],
+  "myBass": "Use the neck pickup alone if yours has two. With flatwounds, raise the HIGH EQ to 2.0 kHz. The low B is tempting here, but these lines were written for four strings: use it for a root now and then, and stay between low E and the D string for the rest.",
+  "tooMuddy": {"text": "Take the low shelf down to 1 dB.", "slot": 3, "knob": "GAIN", "value": 1},
+  "tooThin": {"text": "Move the low shelf up so the same lift fills out the upper bass, without pushing the low mids. If it is dull rather than thin, open the bass's tone knob a little and set HIGH EQ to 2.0 kHz.", "slot": 3, "knob": "FREQ", "value": "120 Hz"},
+  "review": {"result": "PASS", "attempt": 4, "date": "2026-12-21", "scores": {"accuracy": 8, "specificity": 8, "usefulness": 8}, "objection": "The claim about his thumb merged two eras: no source confirms the plucking position for the 1977-78 songs.", "weakest": "The amp's mids left flat, although one source says low-mid thump is not very present in reggae.", "changedAfter": "Wording only: the thumb claim was split and the mids explained. The third review saw an unchanged file because of a save error, so the fixes were reviewed three times in all."}
+}

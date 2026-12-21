@@ -6,16 +6,16 @@ The first 15 use cases are the original list; 15 more were added to reach 30.
 Every tone is UNTESTED until Onni has played it on the pedal.
 
 <!-- progress -->
-**Passed so far: 1 of 15 genres, 0 of 30 use cases.** Scores are accuracy/specificity/usefulness.
+**Passed so far: 3 of 15 genres, 0 of 30 use cases.** Scores are accuracy/specificity/usefulness.
 <!-- /progress -->
 
 ## Genres (25)
 
 | # | id | Tone | Goal | Status |
 | --- | --- | --- | --- | --- |
-| 1 | motown | Motown | Round, thumping, slightly overdriven direct bass that dies quickly, like a worn-in flatwound Precision through the studio's own DI. | passed, UNTESTED (8/8/8) |
-| 2 | funk-slap | Funk slap | Thumb and pop that stay even and glassy, with scooped mids and a snappy top. | todo |
-| 3 | reggae | Roots reggae | Deep, dark and almost all fundamental: felt more than heard, with no string noise. | todo |
+| 1 | motown | Motown | Round, thumping direct bass with a hint of edge, like a worn-in flatwound Precision through the studio's own DI. Foam makes it die quickly. | passed, UNTESTED (8/8/8) |
+| 2 | funk-slap | Funk slap | Thumb and pop that stay even and glassy, with lows and highs lifted and the mids eased back a little: the clean slap sound, mostly direct with some amp. | passed, UNTESTED (9/8/8) |
+| 3 | reggae | Roots reggae | Deep, dark and round: mostly fundamental with little string noise, from a dead-sounding bass into a clean 70s amp. | passed, UNTESTED (8/8/8) |
 | 4 | jazz-walking | Jazz walking | Warm, woody walking lines with clear pitch and a natural decay, near an upright. | todo |
 | 5 | punk | Punk downstroke | Tight, clanky pick eighth-notes that lock to the kick and don't blur at speed. | todo |
 | 6 | classic-rock | Classic rock | Growling valve-amp midrange that drives when dug into and cleans up when played softly. | todo |

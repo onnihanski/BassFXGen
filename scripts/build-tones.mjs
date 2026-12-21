@@ -26,7 +26,9 @@ export function statusOf(tone) {
 
 export function backlogText(text, tones) {
   const byId = new Map(tones.map((t) => [t.id, t]));
-  const rows = text.replace(/^(\| \d+ \| ([a-z0-9-]+) \|.*\| )[^|]* \|$/gm, (_, start, id) => `${start}${statusOf(byId.get(id))} |`);
+  // A finished tone's own goal replaces the first idea in the list.
+  const rows = text.replace(/^(\| \d+ \| ([a-z0-9-]+) \| [^|]* \|) ([^|]*) \| [^|]* \|$/gm,
+    (_, start, id, goal) => `${start} ${byId.get(id)?.goal ?? goal} | ${statusOf(byId.get(id))} |`);
   const done = (kind) => tones.filter((t) => t.kind === kind && reviewPassed(t.review)).length;
   return rows.replace(/(<!-- progress -->\n)[\s\S]*?(<!-- \/progress -->)/,
     `$1**Passed so far: ${done('genre')} of 15 genres, ${done('use-case')} of 30 use cases.** Scores are accuracy/specificity/usefulness.\n$2`);
