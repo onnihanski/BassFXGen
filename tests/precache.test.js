@@ -18,11 +18,12 @@ function walk(dir) {
 
 // What the app needs offline: every page, its scripts, styles, data, icons and
 // the vendored msplus-kit library.
-// Not docs/ or data/community/ (read only by the gallery Action).
+// Not docs/, data/community/ (read only by the gallery Action) or data/effects.json
+// (Zoom's list, read only by the tone scripts and tests).
 function appFiles() {
   const pages = readdirSync(root).filter((name) => name.endsWith('.html'));
   const folders = ['js', 'css', 'data', 'icons', 'vendor'].flatMap(walk)
-    .filter((path) => !path.startsWith('data/community/'));
+    .filter((path) => !path.startsWith('data/community/') && path !== 'data/effects.json');
   return [...pages, ...folders, 'manifest.webmanifest'];
 }
 

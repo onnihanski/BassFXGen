@@ -935,6 +935,15 @@ button.small.danger { border-color: var(--danger); color: var(--danger); font-we
 .sounds-like .status { margin: 0; min-height: 0; }
 .sounds-like .fine-print { margin: 0; color: var(--muted); font-size: 0.74rem; line-height: 1.4; }
 
+/* Tone library (js/tone-library-ui.js); the card reuses "Sounds like". */
+.tl-details { margin-top: 8px; line-height: 1.45; }
+.tl-details summary { cursor: pointer; padding: 4px 0; }
+.tl-details h3 { margin: 12px 0 4px; font-size: 0.86rem; }
+.tl-details ul, .tl-details ol { margin: 0; padding-left: 1.2em; }
+.tl-details li { margin: 0 0 6px; overflow-wrap: anywhere; }
+.tl-details p { margin: 0; }
+.tl-claim { font-size: 0.72rem; font-weight: 600; color: var(--muted); }
+
 .app .favourites, .app .midi-section, .app .library { margin: 0; }
 .app .fav { background: var(--field); border-color: var(--edge); }
 .app .save-form input { max-width: none; min-width: 0; }

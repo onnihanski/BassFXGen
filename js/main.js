@@ -29,6 +29,7 @@ import { describeTone, recipeFromDescription, withPresets } from './describe.js'
 import { presetsFor } from './sounds-like.js';
 import { stylesForEffects } from './pedal-data.js';
 import { initSoundsLike } from './sounds-like-ui.js';
+import { initToneLibrary } from './tone-library-ui.js';
 import { initMatch } from './match-ui.js';
 import { initAi } from './ai-ui.js';
 import { usableEffects } from './ai-tone.js';
@@ -188,6 +189,8 @@ let matchUi = null;          // "Match from audio" section, see match-ui.js
 let aiUi = null;             // "Use my AI" in Describe mode, see ai-ui.js (#166)
 let aiAsk = 0;               // counts AI requests, so a late answer can't replace a newer card
 let dailyUi = null;          // "Patch of the day" section, see daily-ui.js
+let toneLibrary = null;      // researched tones (data/tone-library.json), null if they didn't load
+let toneLibraryUi = null;    // "Tone library" section, see tone-library-ui.js
 let soundsLikeUi = null;     // "Sounds like" section, see sounds-like-ui.js
 let setlistUi = null;        // gig setlists in the Saved tab, see setlist-ui.js (#126)
 let editingChain = false;    // "Edit chain" is on: swap, add, remove and move pedals
@@ -540,6 +543,7 @@ function recipeOrigin(recipe) {
   if (recipe.near) return `variation of ${recipe.near.of}, seed ${recipe.seed}`;
   if (recipe.matched) return `matched from ${recipe.matched}`;
   if (recipe.ai) return `made by ${recipe.ai.model || 'your AI'}`;
+  if (recipe.tone) return 'tone library';
   if (recipe.preset) return 'sounds-like preset';
   if (recipe.daily) return `patch of the day ${recipe.daily}, seed ${recipe.seed}`;
   return recipe.seed === null ? 'read from the pedal' : `seed ${recipe.seed}`;
@@ -1158,6 +1162,17 @@ function showPresetRecipe(recipe, preset) {
   els.seedInput.value = '';
   els.favName.value = preset.name;
   els.status.textContent = `"${preset.name}" opened: inspired by ${preset.inspiredBy}. Turn the knobs to taste.`;
+  pedalUi?.recipeChanged();
+  showRecipeView();
+}
+
+// A researched tone (tone-library-ui.js), opened like a favourite.
+function showToneRecipe(recipe, tone) {
+  currentRecipe = recipe;
+  render(currentRecipe);
+  els.seedInput.value = '';
+  els.favName.value = tone.name;
+  els.status.textContent = `"${tone.name}" opened from the tone library.${tone.status === 'TESTED' ? '' : ' Not tested on a pedal yet.'}`;
   pedalUi?.recipeChanged();
   showRecipeView();
 }
@@ -2260,6 +2275,7 @@ async function usePedal(p) {
   matchUi?.pedalChanged();
   dailyUi?.pedalChanged();
   soundsLikeUi?.pedalChanged();
+  toneLibraryUi?.pedalChanged();
   currentRecipe = null; // a recipe for the other pedal doesn't carry over
   loadPedalFavourites();
   setlistUi?.pedalChanged();
@@ -2361,6 +2377,12 @@ async function init() {
   } catch {
     soundsLike = null;
   }
+  // So is the tone library.
+  try {
+    toneLibrary = await loadJson('data/tone-library.json');
+  } catch {
+    toneLibrary = null;
+  }
   // Help texts for effects and knobs ('?' buttons) are optional as well.
   try {
     learnData = await loadJson('data/learn.json');
@@ -2397,6 +2419,11 @@ async function init() {
   soundsLikeUi = initSoundsLike({
     getPedal: () => pedal, getEffectsById: () => effectsById, getPresets: currentPresets,
     groups: soundsLike?.groups ?? [], openRecipe: showPresetRecipe, copy: toClipboard,
+  });
+
+  toneLibraryUi = initToneLibrary({
+    getPedal: () => pedal, getEffectsById: () => effectsById, library: toneLibrary,
+    openRecipe: showToneRecipe, copy: toClipboard,
   });
 
   initRatings();
