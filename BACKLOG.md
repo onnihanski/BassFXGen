@@ -6,10 +6,10 @@ The first 15 use cases are the original list; 15 more were added to reach 30.
 Every tone is UNTESTED until Onni has played it on the pedal.
 
 <!-- progress -->
-**Passed so far: 47 of 15 genres, 31 of 30 use cases.** Scores are accuracy/specificity/usefulness.
+**Passed so far: 48 of 15 genres, 31 of 30 use cases.** Scores are accuracy/specificity/usefulness.
 <!-- /progress -->
 
-## Genres (54)
+## Genres (55)
 
 | # | id | Tone | Goal | Status |
 | --- | --- | --- | --- | --- |
@@ -67,6 +67,7 @@ Every tone is UNTESTED until Onni has played it on the pedal.
 | 52 | growl-lead | Growling new-wave punk lead | The bass as the loudest and rudest voice in the band: a pick near the bridge, a bright amp with its knobs up, a torn speaker that rattles, and a hard squeeze over everything. | passed, UNTESTED (8/9/8) |
 | 53 | dry-hook | Bone-dry rock disco | A hook made of a few short bass notes and the holes between them, with a stadium band holding back around it: tight at the bottom, scooped at 500 Hz, held level and completely dry. | passed, UNTESTED (8/8/8) |
 | 54 | homemade-funk | Homemade modern funk | A barking, dry bridge-pickup bass that sings the melody of the song: straight in, with a midrange growl, a rounded top and a compressor you can hear working. | passed, UNTESTED (8/8/8) |
+| 55 | death-metal | Death metal finger engine | Fast three-finger lines on a very low tuning that stay notes, not a rumble: a clean, cranked, bright bass with only a little grit, for riffs where guitars and kick drum already fill everything. | passed, UNTESTED (8/8/8) |
 
 ## Use cases (40)
 
