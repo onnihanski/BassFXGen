@@ -6,7 +6,7 @@ The first 15 use cases are the original list; 15 more were added to reach 30.
 Every tone is UNTESTED until Onni has played it on the pedal.
 
 <!-- progress -->
-**Passed so far: 15 of 15 genres, 7 of 30 use cases.** Scores are accuracy/specificity/usefulness.
+**Passed so far: 17 of 15 genres, 8 of 30 use cases.** Scores are accuracy/specificity/usefulness.
 <!-- /progress -->
 
 ## Genres (26)
@@ -18,7 +18,7 @@ Every tone is UNTESTED until Onni has played it on the pedal.
 | 3 | reggae | Roots reggae | Deep, dark and round: mostly fundamental with little string noise, from a dead-sounding bass into a clean 70s amp. | passed, UNTESTED (8/8/8) |
 | 4 | jazz-walking | Jazz walking | Warm walking lines in Steve Swallow's way, on an electric that borrows an upright's warmth without imitating one: picked, clear in pitch, soft at the front, with a natural fade and nothing you would notice as an effect. | passed, UNTESTED (8/8/8) |
 | 5 | punk | Punk downstroke | Tight, clanky pick eighth-notes that lock to the kick and don't blur at speed: a Precision through a miked valve amp and a direct line together. | passed, UNTESTED (8/8/8) |
-| 6 | classic-rock | Classic rock | Growling valve-amp midrange that drives when dug into and cleans up when played softly. | todo |
+| 6 | classic-rock | Classic rock | A Rickenbacker picked hard into a valve stack that breaks up more than its owner liked: clank and midrange growl under a fast riff, loud enough to stand next to a guitar and an organ. | passed, UNTESTED (9/8/8) |
 | 7 | thrash | Thrash metal | Fast picked notes with a big bottom, a clicky top and a clearly scooped middle, so they sit inside the kick drum and out of the guitars' way. Clean, not distorted. | passed, UNTESTED (8/8/8) |
 | 8 | doom | Doom | Slow, huge and saturated, but from a small valve amp and wrecked speakers pushed too hard, not from a fuzz pedal: the pitch stays under the grit when the riff crawls. | in progress |
 | 9 | prog | Prog rock | Bright, piano-like pick attack with a pushed guitar amp on top and firm, direct lows under it: hard limiting, fresh roundwounds, treble up. | passed, UNTESTED (9/8/8) |
@@ -36,7 +36,7 @@ Every tone is UNTESTED until Onni has played it on the pedal.
 | 21 | new-wave | New wave | A clear, slightly whiny Precision with a lot of upper middle, playing busy, spiky riffs built from the chords, with every note standing out and a compressor to hold them level. | passed, UNTESTED (9/8/8) |
 | 22 | stoner | Stoner rock | Woolly fuzz with a thick midrange and a dry low end that keeps the riff clear. | todo |
 | 23 | djent | Djent / modern metal | A mostly clean, level low end with grind only on top of it, so a very low string keeps its pitch while the attack grinds along with the guitars. | passed, UNTESTED (8/8/8) |
-| 24 | psychedelic | Psychedelic rock | Swirling, echoing bass that hypnotises on a repeated riff. | todo |
+| 24 | psychedelic | Psychedelic rock | One picked note turned into a galloping riff by a tape-style echo: bright and hypnotic, with repeats nearly as loud as the note itself. | passed, UNTESTED (8/9/8) |
 | 25 | dub | Dub | Sub-heavy bass with echoes that can be thrown at the end of a phrase. | todo |
 | 26 | alt-rock | Alternative rock | A fuzz bass that leads the song: a clean low end, a thick fuzz on top of it and a nasal, biting edge, so fast sixteenth-note riffs stay readable. | passed, UNTESTED (9/8/8) |
 
@@ -57,7 +57,7 @@ Every tone is UNTESTED until Onni has played it on the pedal.
 | 11 | pick-tight | Tight pick playing | Control pick clank and low-string flub for fast picked parts. | todo |
 | 12 | palm-mute-vintage | Palm-muted vintage thump | The short, round pick note of 1960s Los Angeles pop records, made with the side of your hand and a little help from the pedal instead of a strip of felt. | passed, UNTESTED (8/8/8) |
 | 13 | low-b-clarity | Clear low B | Make the five-string's B string speak with pitch, not just rumble. | todo |
-| 14 | ambient-swells | Ambient swells | Notes that fade in like a bowed pad, repeat softly and hang in a big hall, for an intro or a quiet section without drums. | in progress |
+| 14 | ambient-swells | Ambient swells | Notes that fade in like a bowed pad, repeat softly and hang in a big hall, for an intro or a quiet section without drums. | passed, UNTESTED (9/8/8) |
 | 15 | drum-and-bass-duo | Bass and drums duo | One bass that fills a guitarist's space too: a low note that stays solid, with a fuzzed octave above it, for riffs with only a drummer. | passed, UNTESTED (8/8/8) |
 | 16 | boomy-room | Boomy stage or room | Take out the frequencies the room adds and keep the line readable. | todo |
 | 17 | in-ear-monitors | In-ear monitors, no amp | Feel an amp and speaker when there is only a direct signal. | todo |

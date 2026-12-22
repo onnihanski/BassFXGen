@@ -1,0 +1,47 @@
+{
+  "id": "psychedelic",
+  "kind": "genre",
+  "name": "Echo-driven space rock",
+  "goal": "One picked note turned into a galloping riff by a tape-style echo: bright and hypnotic, with repeats nearly as loud as the note itself.",
+  "status": "UNTESTED",
+  "patchName": "Pieces Of Echo",
+  "note": "UNTESTED. Set the echo to your song first: TIME in ms = 40000 divided by the tempo. The patch is set for 120 BPM.",
+  "references": [
+    {"song": "One of These Days", "artist": "Pink Floyd", "year": 1971, "player": "David Gilmour and Roger Waters"},
+    {"song": "Sheep", "artist": "Pink Floyd", "year": 1977, "player": "David Gilmour"}
+  ],
+  "sources": [
+    {"n": 1, "type": "interview", "title": "David Gilmour (A. DiPerna, Guitar World, February 1993; archived by a fan site)", "url": "https://pfco.neptunepinkfloyd.co.uk/band/interviews/djg/djgGW93.html", "opened": "2026-12-21"},
+    {"n": 2, "type": "reference", "title": "One of These Days (Wikipedia, with its cited books and interviews)", "url": "https://en.wikipedia.org/wiki/One_of_These_Days_(instrumental)", "opened": "2026-12-21"},
+    {"n": 3, "type": "article", "title": "Rock star basses: Roger Waters' Fender Precision (Roger Newell, MusicRadar, 2011)", "url": "https://www.musicradar.com/news/bass/rock-star-basses-roger-waters-fender-precision-512643", "opened": "2026-12-21"},
+    {"n": 4, "type": "reference", "title": "Sheep (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Sheep_(Pink_Floyd_song)", "opened": "2026-12-21"},
+    {"n": 5, "type": "article", "title": "How to use delay pedals on bass guitar (Dan Veall, Guitar World, 2020)", "url": "https://www.guitarworld.com/lessons/how-to-use-delay-pedals-on-bass-guitar", "opened": "2026-12-21"}
+  ],
+  "claims": [
+    {"label": "DISPUTED", "text": "Where the riff began: Gilmour says Roger Waters took the Binson Echorec tricks he was developing and tried them on bass. Wikipedia says Gilmour first made the riff on guitar with effects, and Waters suggested bass.", "sources": [1, 2]},
+    {"label": "CONFIRMED", "text": "Two basses play the opening: Gilmour first, and Waters a bar later on the other side of the stereo picture.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "The second bass sounds dull because it had no fresh strings. The roadie sent to buy some went to see his girlfriend instead.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "In the riff, the delay repeats in quarter-note triplets, so plain quarter notes come out as a long-short pattern.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "The middle section is a separate piece that Gilmour made up on bass and spliced in: there the delay ran at three quarters of the beat, with an amp's vibrato in time with the beat.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "Pink Floyd used the same delay technique again on the bass line of Sheep. Gilmour overdubbed that bass, in a style close to Waters.", "sources": [2, 4]},
+    {"label": "CONFIRMED", "text": "Waters was mostly a pick player. His Precision from the Dark Side of the Moon years had Rotosound flatwounds.", "sources": [3]},
+    {"label": "CONFIRMED", "text": "One of These Days is a classic example of delayed bass; for normal bass lines the same writer advises keeping delay out of the low end.", "sources": [5]},
+    {"label": "MY GUESS", "text": "That the bass on Sheep sounds like this one beyond the delay. No opened page describes its tone.", "sources": []},
+    {"label": "MY GUESS", "text": "TAPE ECHO for the Echorec, how loud the repeats are, the tempo of 120 BPM and every setting.", "sources": []},
+    {"label": "MY GUESS", "text": "The bright tone. We only know that the second bass was dull for lack of new strings; that the first was brighter follows from that.", "sources": []}
+  ],
+  "slots": [
+    {"effect": "bass-graphic-eq", "why": "For the brighter bass of the pair, so each pick stroke marks the rhythm (MY GUESS). The small dip around 400 to 500 Hz keeps the overlapping repeats from sounding boxy. It comes before the echo so the repeats are bright too.", "values": {"50Hz": 0, "120Hz": 0, "400Hz": -2, "500Hz": -2, "800Hz": 0, "4.5kHz": 6, "10kHz": 3, "VOL": 80}},
+    {"effect": "tape-echo", "why": "The Echorec's part. TIME 333 is two thirds of a beat at 120 BPM: the first repeat of each quarter note makes the long-short gallop. REPEAT is far below its starting value of 64, because the second repeat would fill in the gap and blur the gallop. MIX is above its starting 56 so that first repeat is loud.", "values": {"TIME": 333, "MODE": "SHORT", "REPEAT": 26, "MIX": 72}}
+  ],
+  "overflow": {"risk": "low", "note": "One equaliser and one echo."},
+  "play": [
+    "Main riff: pick plain, even quarter notes on one low string and let the echo play the notes in between.",
+    "Match TIME to the song: 40000 divided by the tempo. At 100 BPM that is 400, at 130 BPM about 308. Below 67 BPM, change MODE to LONG.",
+    "Middle section: set TIME to 45000 divided by the tempo (375 at 120 BPM) and let single notes ring. For the pulsing vibrato, add TREMOLO after the echo and set RATE by ear to the beat."
+  ],
+  "myBass": "Use the bridge pickup, tone knob open and a pick; roll the tone knob off for the dull bass with old strings (MY GUESS). The riff sits well on the open A or low B string.",
+  "tooMuddy": {"text": "A quieter repeat, so it overlaps the low notes less.", "slot": 2, "knob": "MIX", "value": 56},
+  "tooThin": {"text": "A real lift in the low end, before the echo.", "slot": 1, "knob": "120Hz", "value": 5},
+  "review": {"result": "PASS", "attempt": 3, "date": "2026-12-22", "scores": {"accuracy": 8, "specificity": 9, "usefulness": 8}, "objection": "No source calls the first bass bright, so that side of the tone is an inference. Both songs are Pink Floyd, so this is one band's echo riff, not psychedelic bass in general.", "weakest": "BASS GRAPHIC EQ: the lift at 4.5 and 10 kHz is a guess that also adds string and pick noise, which the echo repeats."}
+}
