@@ -42,7 +42,8 @@
     "When the guitar and the full kit come in, turn the flanger off and keep the delay for the breaks.",
     "To set TIME for a dotted eighth, divide 45000 by the tempo. For 90 beats per minute that is 500. For 75 and slower it goes over 599, so set MODE to LONG, which moves in steps of 10."
   ],
-  "myBass": "Bridge pickup, tone knob open: a flanger needs highs to work on (MY GUESS). Your G string is where the sweep is clearest. Low notes stay out of the sweep, but the delay repeats them in full, so use the low B for one long note at a time.",
+  "myBass": "Bridge pickup, tone knob open: a flanger needs highs to work on (MY GUESS). Your G string is where the sweep is clearest. The bottom of low notes stays out of the sweep, but the delay repeats them in full, so use the low B for one long note at a time.",
   "tooMuddy": {"text": "Fewer repeats, so the figure stays readable.", "slot": 2, "knob": "REPEAT", "value": 20},
-  "tooThin": {"text": "Leaves more of the note out of the sweep, for a fuller bottom.", "slot": 1, "knob": "LOCUT", "value": "400 Hz"}
+  "tooThin": {"text": "Leaves more of the note out of the sweep, for a fuller bottom.", "slot": 1, "knob": "LOCUT", "value": "400 Hz"},
+  "review": {"result": "PASS", "attempt": 3, "date": "2026-12-22", "scores": {"accuracy": 9, "specificity": 8, "usefulness": 8}, "objection": "The patch rests on one short quote, a delay and a flange pedal, with no knobs, delay time or neck position known. The delay also repeats the full low end, because the low cut only protects the flanger.", "weakest": "The too-muddy tweak: fewer repeats shorten the trail, but the first and loudest repeat stays as loud. Turning MIX down to 38 would do more.", "changedAfter": "Wording only: which part of a low note stays out of the sweep."}
 }

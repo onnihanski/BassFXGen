@@ -6,7 +6,7 @@ The first 15 use cases are the original list; 15 more were added to reach 30.
 Every tone is UNTESTED until Onni has played it on the pedal.
 
 <!-- progress -->
-**Passed so far: 20 of 15 genres, 20 of 30 use cases.** Scores are accuracy/specificity/usefulness.
+**Passed so far: 20 of 15 genres, 21 of 30 use cases.** Scores are accuracy/specificity/usefulness.
 <!-- /progress -->
 
 ## Genres (26)
@@ -75,4 +75,4 @@ Every tone is UNTESTED until Onni has played it on the pedal.
 | 28 | clean-to-dirty | Clean-to-dirty by touch | One sound that is nearly clean when you play softly and growls when you dig in: thick in the middle, short on top, with no compressor to even out your hands. | passed, UNTESTED (8/8/8) |
 | 29 | tremolo-texture | Tremolo and vibe texture | A moving, rippling part for a verse without chords from the band. | todo |
 | 30 | church-low-volume | Low-volume worship set | Full and warm at low stage volume, with pads and in quiet verses. | todo |
-| 31 | flanged-riff | Flanged riff over drums | A high, picked bass riff with room around it, over drums and little else, washed in a slow flanger sweep and its own repeats, while the bottom of each note stays put. | in progress |
+| 31 | flanged-riff | Flanged riff over drums | A high, picked bass riff with room around it, over drums and little else, washed in a slow flanger sweep and its own repeats, while the bottom of each note stays put. | passed, UNTESTED (9/8/8) |
