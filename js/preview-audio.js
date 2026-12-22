@@ -23,6 +23,7 @@ export async function loadWorklet(ctx) {
 function dspParams(p) {
   switch (p.kind) {
     case 'octave': return { sub1: p.sub1, sub2: p.sub2, toneHz: p.toneHz, style: p.style, minHz: p.minHz, mod: p.mod, loDb: p.loDb, hiDb: p.hiDb, dry: p.innerDry ?? 0 };
+    case 'vibe': return { speedHz: p.speedHz, depth: p.depth, chorus: p.chorus };
     case 'gate': return { thresholdDb: p.thresholdDb, releaseMs: p.releaseMs };
     case 'swell': return { attackMs: p.attackMs, curve: p.curve };
     case 'comp': return {

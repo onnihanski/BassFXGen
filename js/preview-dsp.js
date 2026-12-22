@@ -163,6 +163,64 @@ export class OctaveDivider {
   }
 }
 
+// THE VIBE (#184), modelled on the Uni-Vibe after Darabundit, Wedelich and
+// Bischoff (DAFx 2019): four first-order all-pass stages with unequal
+// capacitors (15 nF, 220 nF, 470 pF, 4.7 nF), each with its own light-dependent
+// resistor lit by one lamp, and a sine LFO of about 0 to 7.6 Hz. Chorus mode
+// mixes the result evenly with the dry sound; vibrato is the result alone.
+// Facts from the paper; the lamp and LDR timing (fast on, slow off) and the
+// light-to-resistance curve are GUESSES, as is Zoom's match to the original.
+const VIBE_STAGES = [
+  { c: 15e-9, rMin: 12.7e3, rMax: 2.59e6 },
+  // The paper's table gives each LDR's own range; the middle two here are
+  // placed between the first and last (GUESS where they differ).
+  { c: 220e-9, rMin: 10e3, rMax: 3.2e6 },
+  { c: 470e-12, rMin: 8e3, rMax: 3.7e6 },
+  { c: 4.7e-9, rMin: 6.22e3, rMax: 4.16e6 },
+];
+export class Vibe {
+  constructor(sr) {
+    this.sr = sr;
+    this.phase = 0;
+    this.lamp = 0;
+    this.on = coef(4, sr); // GUESS
+    this.off = coef(40, sr); // GUESS
+    this.x1 = new Float64Array(4);
+    this.y1 = new Float64Array(4);
+    this.set({});
+  }
+  // speedHz: LFO; depth 0..1: how far the lamp swings; chorus: mix with dry.
+  set({ speedHz = 2, depth = 0.7, chorus = true }) {
+    this.speed = speedHz;
+    this.depth = depth;
+    this.chorus = chorus;
+  }
+  process(input, output) {
+    const step = (2 * Math.PI * this.speed) / this.sr;
+    for (let i = 0; i < input.length; i++) {
+      this.phase += step;
+      if (this.phase > 2 * Math.PI) this.phase -= 2 * Math.PI;
+      // The lamp is never fully dark: depth sets how far down it swings.
+      const drive = 1 - this.depth * 0.5 * (1 - Math.sin(this.phase));
+      const c = drive > this.lamp ? this.on : this.off;
+      this.lamp = c * this.lamp + (1 - c) * drive;
+      let v = input[i];
+      for (let n = 0; n < 4; n++) {
+        const st = VIBE_STAGES[n];
+        // Brighter lamp, lower resistance (log-linear, GUESS).
+        const r = st.rMax * (st.rMin / st.rMax) ** this.lamp;
+        const t = Math.tan(Math.min(1.5, Math.PI / (2 * Math.PI * r * st.c * this.sr)));
+        const a = (t - 1) / (t + 1);
+        const y = a * v + this.x1[n] - a * this.y1[n];
+        this.x1[n] = v;
+        this.y1[n] = y;
+        v = y;
+      }
+      output[i] = this.chorus ? 0.5 * (input[i] + v) : v;
+    }
+  }
+}
+
 // Noise gate: closes when the playing falls under the threshold.
 export class Gate {
   constructor(sr) {
@@ -382,6 +440,7 @@ export class Compressor {
 // The processors the worklet can run, by name.
 export const DSP = {
   octave: OctaveDivider,
+  vibe: Vibe,
   gate: Gate,
   swell: Swell,
   synth: MonoSynth,

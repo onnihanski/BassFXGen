@@ -1,7 +1,7 @@
 // "Listen" (#94): the sample-by-sample effects in js/preview-dsp.js.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { PitchTracker, OctaveDivider, Gate, Swell, MonoSynth, DSP } from '../js/preview-dsp.js';
+import { PitchTracker, OctaveDivider, Vibe, Gate, Swell, MonoSynth, DSP } from '../js/preview-dsp.js';
 import { LOOPS, renderLoop } from '../js/preview-loops.js';
 
 const SR = 16000;
@@ -108,6 +108,26 @@ test('MOD and LO/HI change the octaver sound but stay finite', () => {
   for (const v of y) assert.ok(Number.isFinite(v));
   const rms = (a) => Math.sqrt(a.reduce((t, v) => t + v * v, 0) / a.length);
   assert.ok(rms(y.subarray(4000)) > 1.5 * rms(x.subarray(4000)), 'LO 10 lifts a 55 Hz note');
+});
+
+test('THE VIBE (#184): phase stages sweep with the lamp, chorus mixes dry, vibrato bends pitch', () => {
+  const x = note(110, 2);
+  const still = new Vibe(SR);
+  still.set({ speedHz: 0, depth: 0 });
+  const y0 = run(still, x);
+  for (const v of y0) assert.ok(Number.isFinite(v) && Math.abs(v) < 2);
+  // Chorus mode at a fixed lamp: an all-pass sum, same RMS order as the input.
+  const rms = (a) => Math.sqrt(a.reduce((t, v) => t + v * v, 0) / a.length);
+  assert.ok(rms(y0.subarray(4000)) > 0.2 * rms(x.subarray(4000)));
+  // Vibrato: all-pass only keeps the level, but the sweep moves the phase (pitch wobble).
+  const vib = new Vibe(SR);
+  vib.set({ speedHz: 5, depth: 1, chorus: false });
+  const y = run(vib, x);
+  const r = rms(y.subarray(4000)) / rms(x.subarray(4000));
+  assert.ok(r > 0.9 && r < 1.1, `vibrato level ${r}`);
+  let diff = 0;
+  for (let i = 4000; i < 20000; i++) diff += Math.abs(y[i] - x[i]);
+  assert.ok(diff / 16000 > 0.05, 'the sweep changes the waveform');
 });
 
 test('synth follows the played pitch', () => {

@@ -14,7 +14,7 @@ const read = (path) => JSON.parse(readFileSync(new URL(path, import.meta.url), '
 const b2 = read('../vendor/msplus-kit/data/b2four/effects.json').effects;
 const g2 = read('../vendor/msplus-kit/data/g2four/effects.json').effects;
 const find = (list, name) => list.find((e) => e.name === name);
-const KINDS = new Set(['pass', 'eq', 'comp', 'envfilter', 'lfofilter', 'drive', 'amp', 'chorus', 'phaser', 'tremolo', 'pan', 'ring', 'pitch', 'delay', 'reverb', 'octave', 'gate', 'swell', 'synth']);
+const KINDS = new Set(['pass', 'eq', 'comp', 'envfilter', 'lfofilter', 'drive', 'amp', 'chorus', 'phaser', 'tremolo', 'pan', 'ring', 'pitch', 'delay', 'reverb', 'octave', 'vibe', 'gate', 'swell', 'synth']);
 const FREQ_KEYS = ['freq', 'base', 'toneHz', 'dampHz', 'cabLowpass', 'cabHighpass', 'smoothHz', 'trackHz', 'baseHz'];
 
 // Every number in a plan must be usable by Web Audio.
@@ -129,6 +129,13 @@ test('knobs move the sound the right way', () => {
   const analog = find(b2, 'BASS ANALOG OCTAVER');
   const an = planFor(analog, { ...startValues(analog), OCT1: 100, MOD: 50, DRY: 80 });
   assert.deepEqual([an.style, an.minHz, an.mod, an.dry, an.innerDry], ['analog', 42, 0.5, 0.8, 0]);
+
+  const vibe = find(b2, 'THE VIBE');
+  const vp = planFor(vibe, { ...startValues(vibe), SPEED: 50, MODE: 'VIBRT' });
+  assert.deepEqual([vp.kind, vp.speedHz, vp.chorus], ['vibe', 7.6, false]);
+  assert.equal(planFor(vibe, { ...startValues(vibe), MODE: 'CHORS' }).chorus, true);
+  const clone = find(b2, 'CLONE CHORUS');
+  assert.ok(planFor(clone, { ...startValues(clone), TONE: 100 }).toneHz <= 7000);
 
   const swell = find(b2, 'SLOW ATTACK');
   assert.ok(planFor(swell, { ...startValues(swell), TIME: 40 }).attackMs > planFor(swell, { ...startValues(swell), TIME: 5 }).attackMs);

@@ -147,7 +147,7 @@ const GAIN_NAMES = ['GAIN', 'DRIVE', 'DIST', 'FUZZ', 'SUSTAIN', 'SUSTN', 'GAIN1'
 
 // Sample-by-sample blocks (js/preview-dsp.js in an AudioWorklet). If the
 // browser has no AudioWorklet they pass the sound through instead.
-export const WORKLET_KINDS = ['octave', 'gate', 'swell', 'synth'];
+export const WORKLET_KINDS = ['octave', 'vibe', 'gate', 'swell', 'synth'];
 // The pitch follower listens below this frequency: low enough that a bass
 // string's second harmonic doesn't fool it. A GUESS tuned on the built-in loops.
 const trackHz = (guitar) => (guitar ? 500 : 100);
@@ -452,6 +452,18 @@ function modulationPlan(effect, k, { guitar }) {
     return { kind: 'ring', freq: logMap(k.unit('FREQ', 0.4), 30, 2000), ...mixOf(k, { defaultWet: 1 }), out: k.level() };
   }
   const vibeMode = /VIBE/.test(n) ? String(k.raw('MODE', 'CHORS')) : '';
+  // THE VIBE: the Uni-Vibe's four lamp-lit all-pass stages (js/preview-dsp.js Vibe, #184).
+  if (/^THE VIBE$/.test(n)) {
+    return {
+      kind: 'vibe',
+      speedHz: 7.6 * k.unit('SPEED', 0.3),
+      depth: k.unit('DEPTH', 0.6),
+      chorus: vibeMode !== 'VIBRT',
+      wet: 1,
+      dry: 0,
+      out: k.level(),
+    };
+  }
   if (/PHASER/.test(n) || (/VIBE/.test(n) && vibeMode !== 'VIBRT')) {
     const color = String(k.raw('COLOR', '4 STG'));
     return {
@@ -477,7 +489,9 @@ function modulationPlan(effect, k, { guitar }) {
     rate: rateOf(k, 0.1, flanger ? 5 : 8),
     feedback: flanger ? 0.85 * k.signed('RESO', 0.4) : 0,
     lowCut: k.value('LOCUT', 0) || 0,
-    toneHz: k.has('TONE') ? toneHz(k, ['TONE'], 1500, 14000) : 14000,
+    // Bucket-brigade units (Small Clone, CH-1, vintage flanger) can't pass the
+    // top end through their delay chip: the wet sound stops near 7 kHz (GUESS, #184).
+    toneHz: Math.min(k.has('TONE') ? toneHz(k, ['TONE'], 1500, 14000) : 14000, /CLONE|CHORUS ONE|VINTAGE FLANGER/.test(n) ? 7000 : 14000),
     // A flanger without a MIX knob mixes half and half.
     ...(flanger && !k.has('MIX') ? { wet: 0.7, dry: 0.7 } : mix),
     out: k.level(),
