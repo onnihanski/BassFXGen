@@ -6,10 +6,10 @@ The first 15 use cases are the original list; 15 more were added to reach 30.
 Every tone is UNTESTED until Onni has played it on the pedal.
 
 <!-- progress -->
-**Passed so far: 25 of 15 genres, 30 of 30 use cases.** Scores are accuracy/specificity/usefulness.
+**Passed so far: 26 of 15 genres, 30 of 30 use cases.** Scores are accuracy/specificity/usefulness.
 <!-- /progress -->
 
-## Genres (32)
+## Genres (33)
 
 | # | id | Tone | Goal | Status |
 | --- | --- | --- | --- | --- |
@@ -45,6 +45,7 @@ Every tone is UNTESTED until Onni has played it on the pedal.
 | 30 | new-romantic | New Romantic pop | Quick, springy fingerstyle for early-80s dance pop: ghost notes you can hear, a direct line beside a clean amp, and a console-style push in the middle that puts the bass right at the front of the mix. | passed, UNTESTED (9/8/8) |
 | 31 | funk-metal | Funk metal | A riff close to a slapped line, but played hard with a pick: an overdriven solid-state amp and the hallway it stands in, with a hole cut for the guitars. | passed, UNTESTED (8/9/8) |
 | 32 | rap-metal | Rap metal | One riff on the bass that a whole field can jump to: a clean, deep rig that is always on, and a dirty one on top of it that is raw but not fizzy. | passed, UNTESTED (8/8/8) |
+| 33 | dance-punk | Dance-punk stacks | Fast picked riffs that are the bass and the guitar at once: a pushed solid-state amp with a sharp attack, spread wide by a chorus, over a firm plain bottom you can dance to. | passed, UNTESTED (8/8/8) |
 
 ## Use cases (40)
 

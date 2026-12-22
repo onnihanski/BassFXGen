@@ -1,0 +1,56 @@
+{
+  "id": "dance-punk",
+  "kind": "genre",
+  "name": "Dance-punk stacks",
+  "goal": "Fast picked riffs that are the bass and the guitar at once: a pushed solid-state amp with a sharp attack, spread wide by a chorus, over a firm plain bottom you can dance to.",
+  "status": "UNTESTED",
+  "patchName": "Dance Punk",
+  "note": "UNTESTED. Best in stereo from both OUTPUT jacks. Set the dirt with the volume knob on the bass, starting at about two thirds.",
+  "references": [
+    {"song": "Never Swim Alone", "artist": "Death from Above", "year": 2017, "player": "Jesse F. Keeler"},
+    {"song": "NYC Power Elite", "artist": "Death from Above 1979", "year": 2021, "player": "Jesse F. Keeler"}
+  ],
+  "sources": [
+    {"n": 1, "type": "rig rundown", "title": "Rig Rundown: Death From Above 1979, by Steve Cook (Premier Guitar, 2014)", "url": "https://www.premierguitar.com/rig-rundown-death-from-above-1979", "opened": "2026-12-21"},
+    {"n": 2, "type": "interview", "title": "Jesse Keeler interview by Freddy Villano (Premier Guitar, 2017)", "url": "https://www.premierguitar.com/artists/death-from-aboves-jesse-keeler-like-an-ant-looking-at-the-moon-through-a-cloud", "opened": "2026-12-21"},
+    {"n": 3, "type": "interview", "title": "Striking a Chord: Death From Above 1979 (Ernie Ball)", "url": "https://ca.ernieball.com/strikingachord/death-from-above-1979", "opened": "2026-12-21"},
+    {"n": 4, "type": "interview", "title": "Death from Above 1979 interview by Greg Prato (Songfacts, 2021)", "url": "https://www.songfacts.com/blog/interviews/death-from-above-1979", "opened": "2026-12-21"}
+  ],
+  "claims": [
+    {"label": "CONFIRMED", "text": "His distortion comes mainly from the amp.", "sources": [1, 4]},
+    {"label": "CONFIRMED", "text": "That amp is an early-1970s Peavey Super Festival 800B; an Acoustic 450B runs beside it.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "He uses both heads because neither was enough alone: he calls the Peavey too muddy, and says the Acoustic didn't get the low end right.", "sources": [3]},
+    {"label": "CONFIRMED", "text": "A stereo Ibanez chorus splits the bass to the two amps.", "sources": [1, 3]},
+    {"label": "CONFIRMED", "text": "He chose solid-state amps for the attack: he says there is no mush even with a ridiculous amount of distortion.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "In 2017 he recorded a direct signal as well, filtered to roughly 200 Hz and below.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "The first pedal in his chain is an EQ that turns the bass down, because his pickups drive the amp too hard; it also cuts around 30 Hz.", "sources": [3, 4]},
+    {"label": "CONFIRMED", "text": "In 2021 he said he had the volume on the bass at about 65 percent most of the time, and at maybe 20 percent on NYC Power Elite.", "sources": [4]},
+    {"label": "CONFIRMED", "text": "He keeps the tone control on the bass wide open for the attack.", "sources": [3]},
+    {"label": "CONFIRMED", "text": "He plays with a 0.73 mm Tortex pick, on Ernie Ball Regular Slinky roundwounds, 50 to 105, tuned down to D.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "A Death By Audio Echo Dream 2 is on almost every song of the 2017 album.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "He overdubs by playing the same part again.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "Bass: an Ampeg Dan Armstrong plexi from 1969.", "sources": [1, 2]},
+    {"label": "DISPUTED", "text": "Whether any pedal adds distortion: the 2014 rundown says all of it comes from the amp, and in 2021 he says he generally hasn't used distortion pedals. But at Premier Guitar in 2017 he praises the Echo Dream, an echo pedal with a fuzz in it, for that album. This tone takes the amp as the source.", "sources": [1, 2, 4]},
+    {"label": "MY GUESS", "text": "SUN CB, which Zoom calls a vintage solid-state amp from the 70s, stands in for the Peavey. The pedal has one AMP slot, so the second head is not modelled.", "sources": []},
+    {"label": "MY GUESS", "text": "The clean share in BLEND, together with the low shelf at the end, stands in for his filtered direct signal. BLEND is clean over the full range, not only below 200 Hz.", "sources": []},
+    {"label": "MY GUESS", "text": "Every knob value. No opened source gives amp settings, chorus settings or an echo time. How much of this rig is on each of the two songs isn't documented beyond the claims above.", "sources": []}
+  ],
+  "slots": [
+    {"effect": "bass-graphic-eq", "why": "His first pedal: an EQ that turns the bass down before the amp. VOL 66 is under the starting value of 80. 50Hz is the band nearest to his cut at 30 Hz: less deep bass into the distortion keeps it tight. The small lifts at 800 Hz and 4.5 kHz send more pick into the amp.", "values": {"50Hz": -6, "120Hz": -2, "400Hz": 0, "500Hz": 0, "800Hz": 2, "4.5kHz": 2, "10kHz": 0, "VOL": 66}},
+    {"effect": "sun-cb", "why": "The Peavey's job, and all of the dirt. DIST goes from 50 to 76, because the EQ before it takes level away. BASS is down from 64 against the mud he complains about, and TREBLE is up from 35 for the pick. BLEND 74 leaves a quarter clean, so the note stays under the grind.", "values": {"INPUT": "NORMAL", "BASS": 50, "MID": 64, "TREBLE": 50, "DIST": 76, "HIBOOST": "OFF", "VOL": 48, "BLEND": 74}},
+    {"effect": "bass-stereo-chorus", "why": "The chorus that joins his two amps. His comes before the amps and splits to them; with one amp model it goes after, as a compromise. RATE is up from 27 for the quick movement between the sides, with DEPTH down from 75 so the riff stays in tune. LOCUT 200 Hz keeps the bottom in the middle, which is also where his direct signal stops.", "values": {"DEPTH": 40, "RATE": 34, "LOCUT": "200 Hz", "MIX": 50}},
+    {"effect": "delay", "why": "One quick repeat that thickens the riff like a second take. MIX is far under the starting value of 70 so that it isn't heard as an echo on fast riffs. The time is MY GUESS.", "values": {"TIME": 95, "MODE": "SHORT", "REPEAT": 10, "MIX": 18}},
+    {"effect": "low-eq", "why": "Puts back after the distortion the bottom that the first EQ took out before it. It does the job of his low direct signal.", "values": {"TYPE": "SHELF", "FREQ": "80 Hz", "GAIN": 5, "VOL": 74}}
+  ],
+  "overflow": {"risk": "medium", "note": "One amp model and four light effects. If PROCESS OVERFLOW shows, take DELAY out: the riff loses a little width and nothing else."},
+  "play": [
+    "Play with a pick, close to the bridge pickup, in even downstrokes where the tempo allows (the downstrokes and the place are MY GUESS).",
+    "Turn the volume on the bass to about two thirds for the main sound, as he does. For his NYC Power Elite method, go down to about a fifth and turn the pedal's output up.",
+    "Mute with both hands between the notes. The gaps make it danceable, and the amp fills any gap you leave open.",
+    "Double the guitar's job: play riffs around the 12th fret, then drop to a low open string."
+  ],
+  "myBass": "He tunes down to D, which should make his strings D, G, C and F. On your five-string leave the tuning alone: his low D is the 3rd fret of your B string. Passive pickups suit this patch, because the first EQ has less to hold back. If they are quiet and the amp stays clean, raise the first EQ's VOL to 76. Use fresh roundwounds and keep the tone knob fully open.",
+  "tooMuddy": {"text": "Less bottom inside the amp. The low shelf at the end keeps the floor.", "slot": 2, "knob": "BASS", "value": 34},
+  "tooThin": {"text": "More clean weight under the riff, after the distortion.", "slot": 5, "knob": "GAIN", "value": 9},
+  "review": {"result": "PASS", "attempt": 1, "date": "2026-12-22", "scores": {"accuracy": 8, "specificity": 8, "usefulness": 8}, "objection": "The delay works against the tone's own goal: a full-range repeat at 95 ms blurs the immediate attack Keeler praises and puts sound into the gaps the riff needs.", "weakest": "DELAY in slot 4: a quiet fixed repeat is neither a second take nor his echo with fuzz. At MIX 18 it is a small flaw.", "changedAfter": "After the pass, only wording was softened: amp as the main source of dirt, the tuning, and which play tips are guesses."}
+}
