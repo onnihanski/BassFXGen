@@ -6,10 +6,10 @@ The first 15 use cases are the original list; 15 more were added to reach 30.
 Every tone is UNTESTED until Onni has played it on the pedal.
 
 <!-- progress -->
-**Passed so far: 45 of 15 genres, 31 of 30 use cases.** Scores are accuracy/specificity/usefulness.
+**Passed so far: 46 of 15 genres, 31 of 30 use cases.** Scores are accuracy/specificity/usefulness.
 <!-- /progress -->
 
-## Genres (52)
+## Genres (53)
 
 | # | id | Tone | Goal | Status |
 | --- | --- | --- | --- | --- |
@@ -65,6 +65,7 @@ Every tone is UNTESTED until Onni has played it on the pedal.
 | 50 | pop-punk | Pop-punk downstrokes | The even, punchy pick bass of polished pop-punk around 2001: pushed middle, solid lows and a rounded top, so eighth-note downstrokes cut through without clank or sizzle. | passed, UNTESTED (9/8/8) |
 | 51 | arena-restraint | Arena rock restraint | A deep, dull bass with hardly any middle under a huge, sparkling guitar: the same quiet eighth notes for a whole song. Three moves turn it into the band's other bass, full of midrange and warm distortion. | passed, UNTESTED (9/8/8) |
 | 52 | growl-lead | Growling new-wave punk lead | The bass as the loudest and rudest voice in the band: a pick near the bridge, a bright amp with its knobs up, a torn speaker that rattles, and a hard squeeze over everything. | passed, UNTESTED (8/9/8) |
+| 53 | dry-hook | Bone-dry rock disco | A hook made of a few short bass notes and the holes between them, with a stadium band holding back around it: tight at the bottom, scooped at 500 Hz, held level and completely dry. | passed, UNTESTED (8/8/8) |
 
 ## Use cases (40)
 
