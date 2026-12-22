@@ -1,0 +1,52 @@
+{
+  "id": "nu-metal",
+  "kind": "genre",
+  "name": "Nu-metal clack",
+  "goal": "A five-string used as a drum: hard clicks and rattle that cut through two low-tuned guitars, almost no middle, and just enough bottom to feel the note under the noise.",
+  "status": "UNTESTED",
+  "patchName": "NuMetal Clack",
+  "note": "UNTESTED. It sounds thin and noisy alone, on purpose: judge it with drums and guitars. The low string must be loose enough to hit the frets.",
+  "references": [
+    {"song": "Blind", "artist": "Korn", "year": 1994, "player": "Reginald \"Fieldy\" Arvizu"},
+    {"song": "Freak on a Leash", "artist": "Korn", "year": 1998, "player": "Reginald \"Fieldy\" Arvizu"}
+  ],
+  "sources": [
+    {"n": 1, "type": "interview", "title": "Korn's Fieldy: \"I want it to be an almost percussion-sounding instrument\", by Joel McIver (Guitar World, 2020)", "url": "https://www.guitarworld.com/features/korns-fieldy-i-want-it-to-be-an-almost-percussion-sounding-instrument-rather-than-a-bass", "opened": "2026-12-21"},
+    {"n": 2, "type": "interview", "title": "Fieldy (Reginald Arvizu), by Gary Graff (For Bass Players Only, 2015)", "url": "https://forbassplayersonly.com/interview-fieldy-reginald-arvizu-2/", "opened": "2026-12-21"},
+    {"n": 3, "type": "interview", "title": "Korn's Fieldy: my top 5 tips for bassists, by Amit Sharma (MusicRadar, 2018)", "url": "https://musicradar.com/news/korns-fieldy-my-top-5-tips-for-bassists", "opened": "2026-12-21"},
+    {"n": 4, "type": "rig rundown", "title": "Rig Rundown: Korn, by John Bohlinger (Premier Guitar, 2013)", "url": "https://www.premierguitar.com/rig-rundown-korn", "opened": "2026-12-21"},
+    {"n": 5, "type": "article", "title": "Fieldy bass rig gear and equipment (UberProAudio, no sources given)", "url": "https://www.uberproaudio.com/who-plays-what/503-fieldy-bass-rig-gear-and-equipment", "opened": "2026-12-21"}
+  ],
+  "claims": [
+    {"label": "CONFIRMED", "text": "Fieldy wants the bass to be almost a percussion instrument, and calls his tone clicky, clangy and noisy, so that it cuts through two seven-string guitars.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "He says that if it were up to him, all the bass would be rolled out of his sound.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "He has played five-string basses all through his career.", "sources": [3]},
+    {"label": "CONFIRMED", "text": "His studio bass is his first Ibanez K-5, which he thinks is on at least ten Korn albums; its pickups are active.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "On the 2013 tour he played a five-string Ibanez K-5.", "sources": [4]},
+    {"label": "CONFIRMED", "text": "Live, his engineer mostly uses the direct signal and adds a little of the amp.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "On stage he uses 8x10 cabinets with a horn in the middle, and Mesa/Boogie amps, which he had come back to by 2020. He credits 4x10 cabinets with a horn, together with his active pickups, for his hot sound.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "For recording he suggests keeping three signals: direct, a low one and a high one.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "He favours slapping and plucking, and says the right hand is who you are.", "sources": [3]},
+    {"label": "DISPUTED", "text": "How much low end: in 2015 he wants the bass rolled out, but in 2018 he says his fingers love the low end and that he has some brightness there too. In 2020 he says the guitars and the five-string cover the low end between them. This tone keeps a controlled bottom.", "sources": [1, 2, 3]},
+    {"label": "MY GUESS", "text": "A gear page without sources lists bright Dean Markley strings, Mesa/Boogie M-2000 heads with no mids and a heavily changed EQ, a Boss GEB-7 bass equalizer and, for 1997, a SansAmp. It fits what he says, but we couldn't confirm it.", "sources": [5]},
+    {"label": "MY GUESS", "text": "BASS GRAPHIC EQ has seven bands at the same places as the GEB-7, as far as we know, and BASS DRIVER PREAMP is Zoom's model of the SansAmp Bass Driver. Which SansAmp he had isn't said.", "sources": []},
+    {"label": "MY GUESS", "text": "No opened source gives an EQ setting, or says what was used on these two songs. What we know of the rig comes from pages dated 2013 to 2020, and the wide cut in the middle is our reading of clicky, clangy and noisy.", "sources": []},
+    {"label": "MY GUESS", "text": "The compressor is our choice; no page mentions one.", "sources": []}
+  ],
+  "slots": [
+    {"effect": "glam-compressor", "why": "It pushes the smack of the string forward (MY GUESS). Zoom says SHAPE emphasizes both the high and the low frequencies, so it comes down from 8 to 4: the EQ after it should decide how much bottom is left. COMP is well under the starting value of 91 and DRY stays near half, so that hard hits still jump out.", "values": {"COMP": 56, "SHAPE": 4, "VOL": 70, "DRY": 46}},
+    {"effect": "bass-graphic-eq", "why": "The missing middle and the clack, and the job of the GEB-7 on his gear list (MY GUESS). 400 and 500 Hz go almost to the limit, which removes most of what makes it sound like a normal bass. 4.5 kHz is where we expect the string hitting the fret. 120 Hz comes down a little so the low string doesn't boom, and 50 Hz is left almost alone to keep a floor.", "values": {"50Hz": 1, "120Hz": -3, "400Hz": -9, "500Hz": -9, "800Hz": -5, "4.5kHz": 9, "10kHz": 4, "VOL": 82}},
+    {"effect": "bass-driver-preamp", "why": "A little amp sound behind the direct one, as his engineer mixes it: BLEND 38 is under the starting value of 50. PRESENC and TREBLE go up for the job of the horn in his cabinets. MID comes far down at 500 Hz so that the preamp doesn't fill the hole the EQ made. GAIN is low, because this is noise from the strings and not from distortion.", "values": {"BASS": 42, "TREBLE": 58, "PRESENC": 64, "BLEND": 38, "GAIN": 22, "VOL": 62, "MID-FREQ": "500 Hz", "MID": 22}}
+  ],
+  "overflow": {"risk": "low", "note": "A compressor, an EQ and one preamp."},
+  "play": [
+    "Hit the low string with the side of the thumb close to the end of the neck, and pull the next string for the answer. Most of the sound is string on fret.",
+    "Mute at once after each hit. The hole after the clack is what makes it sound like a drum.",
+    "Lock the thumb to the bass drum and the pull to the snare. Leave the melody to someone else.",
+    "If the room booms, turn the bass knob on your amp down before you touch the patch: this sound disappears under a loud low end."
+  ],
+  "myBass": "This one is made for your five-string: use the B string for most of it. Tuning it down to A gives the slack that lets the string rattle (the tuning is MY GUESS). His hot sound depends on active pickups and yours are passive, so expect a little less click: use the bridge pickup or both, volume and tone fully up. If the click is weak, put on new bright roundwounds first, then raise 4.5kHz to 11. Raise the EQ's VOL only if the whole patch is too quiet.",
+  "tooMuddy": {"text": "Takes the boom out of the low string and leaves the deep floor.", "slot": 2, "knob": "120Hz", "value": -7},
+  "tooThin": {"text": "More floor under the clack, without filling the middle.", "slot": 2, "knob": "50Hz", "value": 5},
+  "review": {"result": "PASS", "attempt": 3, "date": "2026-12-22", "scores": {"accuracy": 8, "specificity": 9, "usefulness": 8}, "objection": "None of the five sources gives a tone setting or the gear used on these two songs, so the EQ curve and the compressor are our own reading of what Fieldy says about his sound.", "weakest": "The too-thin tweak: 50 Hz is barely heard on a small amp, and 120 Hz may be the better band to raise."}
+}
