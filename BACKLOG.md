@@ -6,7 +6,7 @@ The first 15 use cases are the original list; 15 more were added to reach 30.
 Every tone is UNTESTED until Onni has played it on the pedal.
 
 <!-- progress -->
-**Passed so far: 19 of 15 genres, 20 of 30 use cases.** Scores are accuracy/specificity/usefulness.
+**Passed so far: 20 of 15 genres, 20 of 30 use cases.** Scores are accuracy/specificity/usefulness.
 <!-- /progress -->
 
 ## Genres (26)
@@ -39,7 +39,7 @@ Every tone is UNTESTED until Onni has played it on the pedal.
 | 24 | psychedelic | Psychedelic rock | One picked note turned into a galloping riff by a tape-style echo: bright and hypnotic, with repeats nearly as loud as the note itself. | passed, UNTESTED (8/9/8) |
 | 25 | dub | Dub | Sub-heavy bass with echoes that can be thrown at the end of a phrase. | todo |
 | 26 | alt-rock | Alternative rock | A fuzz bass that leads the song: a clean low end, a thick fuzz on top of it and a nasal, biting edge, so fast sixteenth-note riffs stay readable. | passed, UNTESTED (9/8/8) |
-| 27 | hard-rock | Hard rock with chorus | A percussive pick tone with solid lows, a crisp top and a slow chorus, for a bass part that opens the song and then has to fit between two loud guitars. | in progress |
+| 27 | hard-rock | Hard rock with chorus | A percussive pick tone with solid lows, a crisp top and a slow chorus, for a bass part that opens the song and then has to fit between two loud guitars. | passed, UNTESTED (9/8/8) |
 
 ## Use cases (31)
 
@@ -75,4 +75,4 @@ Every tone is UNTESTED until Onni has played it on the pedal.
 | 28 | clean-to-dirty | Clean-to-dirty by touch | One sound that is nearly clean when you play softly and growls when you dig in: thick in the middle, short on top, with no compressor to even out your hands. | passed, UNTESTED (8/8/8) |
 | 29 | tremolo-texture | Tremolo and vibe texture | A moving, rippling part for a verse without chords from the band. | todo |
 | 30 | church-low-volume | Low-volume worship set | Full and warm at low stage volume, with pads and in quiet verses. | todo |
-| 31 | flanged-riff | Flanged intro riff | Open a long, heavy song alone: one high, picked bass figure soaked in a slow sweep and its own repeats, wet enough to be the whole arrangement until the drums come in. | in progress |
+| 31 | flanged-riff | Flanged riff over drums | A high, picked bass riff with room around it, over drums and little else, washed in a slow flanger sweep and its own repeats, while the bottom of each note stays put. | in progress |

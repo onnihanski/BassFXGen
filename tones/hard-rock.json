@@ -22,7 +22,7 @@
     {"label": "CONFIRMED", "text": "The bass on Appetite for Destruction is a Japanese-made Fender Jazz Special from 1986.", "sources": [1]},
     {"label": "CONFIRMED", "text": "He found his tone with the Fender he bought in 1986, Rotosound strings and a Gallien-Krueger rig.", "sources": [3]},
     {"label": "CONFIRMED", "text": "His Gallien-Kruegers were first a 400RB, then an 800RB, and by 2004 a 2001RB.", "sources": [2]},
-    {"label": "CONFIRMED", "text": "In 2004, talking about the same bass on a Velvet Revolver album, he says his tone cuts through: nice low end, a top, the attack, and almost percussive.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "In 2004, in an interview about a Velvet Revolver album, he says his tone cuts through: nice low end, a top, the attack, and almost percussive.", "sources": [2]},
     {"label": "CONFIRMED", "text": "He didn't want a big fuzz tone where you can't hear the notes. He fits between one thin, sparse guitar and one big one.", "sources": [3]},
     {"label": "CONFIRMED", "text": "He started out with downstrokes and now also uses up and down strokes. His picks are Dunlop Tortex, .73 mm.", "sources": [4]},
     {"label": "CONFIRMED", "text": "His gear list from 2019 has an Ibanez CS9 Stereo Chorus and Rotosound roundwounds, .045 to .105.", "sources": [4]},
@@ -33,7 +33,7 @@
     {"label": "MY GUESS", "text": "All settings. No page gives knob positions for the amp or the pedal. The 400RB or 800RB, and how the amp was recorded in 1987, are not settled here either.", "sources": []}
   ],
   "slots": [
-    {"effect": "bass-stereo-chorus", "why": "For the Ibanez pedal in front of the amp. The pedal has no Ibanez model, so this is Zoom's own bass chorus, chosen for LOCUT: at 180 Hz the lows stay solid and only the upper part of the note moves. RATE is under half its starting value of 27, because a slow sweep suits a line that rings. DEPTH comes down from 75 and MIX from 76, so it is a colour and not a wobble.", "values": {"DEPTH": 48, "RATE": 12, "LOCUT": "180 Hz", "MIX": 60}},
+    {"effect": "bass-stereo-chorus", "why": "For the Ibanez pedal in front of the amp. The pedal has no Ibanez model, so this is Zoom's own bass chorus, chosen for LOCUT: left at its 180 Hz, the lows stay solid and only the upper part of the note moves. RATE is under half its starting value of 27, because a slow sweep suits a line that rings. DEPTH comes down from 75 and MIX from 76, so it is a colour and not a wobble.", "values": {"DEPTH": 48, "RATE": 12, "LOCUT": "180 Hz", "MIX": 60}},
     {"effect": "sun-cb", "why": "A solid-state amp, clean. DIST is OFF because he wants to hear the notes. TREBLE goes up from 35 for the attack and top he talks about. MID stays at its starting value, because the bass needs its own place between a thin guitar and a big one. BASS is about where it starts. VOL is over its 46, because DIST is off (MY GUESS).", "values": {"INPUT": "NORMAL", "BASS": 62, "MID": 67, "TREBLE": 56, "DIST": "OFF", "HIBOOST": "OFF", "VOL": 52, "BLEND": 100}}
   ],
   "overflow": {"risk": "low", "note": "A chorus and an amp."},
@@ -44,5 +44,6 @@
   ],
   "myBass": "Both pickups on, tone knob open. He prefers passive basses, so your pickups are the right kind. Fresh roundwounds matter more than any knob here (MY GUESS).",
   "tooMuddy": {"text": "Less low end under the pick, for a room with a loud kick drum.", "slot": 2, "knob": "BASS", "value": 50},
-  "tooThin": {"text": "More middle, for playing without a second guitar.", "slot": 2, "knob": "MID", "value": 77}
+  "tooThin": {"text": "More middle, for playing without a second guitar.", "slot": 2, "knob": "MID", "value": 77},
+  "review": {"result": "PASS", "attempt": 2, "date": "2026-12-22", "scores": {"accuracy": 9, "specificity": 8, "usefulness": 8}, "objection": "The amp is linked to his Gallien-Krueger only by being solid-state, and the attack and top he describes rest almost entirely on one knob, TREBLE 56.", "weakest": "SUN CB with INPUT NORMAL and TREBLE only moderately raised, for a goal that promises a percussive pick tone with a crisp top.", "changedAfter": "Wording only: one quote's date and the low cut's reason made more exact."}
 }
