@@ -6,10 +6,10 @@ The first 15 use cases are the original list; 15 more were added to reach 30.
 Every tone is UNTESTED until Onni has played it on the pedal.
 
 <!-- progress -->
-**Passed so far: 35 of 15 genres, 30 of 30 use cases.** Scores are accuracy/specificity/usefulness.
+**Passed so far: 36 of 15 genres, 30 of 30 use cases.** Scores are accuracy/specificity/usefulness.
 <!-- /progress -->
 
-## Genres (43)
+## Genres (44)
 
 | # | id | Tone | Goal | Status |
 | --- | --- | --- | --- | --- |
@@ -56,6 +56,7 @@ Every tone is UNTESTED until Onni has played it on the pedal.
 | 41 | jam-band | Jam band bubble | The bass as a lead voice in a long jam: firm notes open a filter and soft ones stay dark, with a quiet octave below to hold the bottom and a slow flanger that thickens it all. | passed, UNTESTED (8/8/8) |
 | 42 | heavy-metal | Birth of heavy metal | A dark, thick bass that riffs along with the guitar and bends like one: a small valve amp turned right up into a guitar cabinet with torn speakers, old strings, and fingers that hit hard near the neck. | passed, UNTESTED (8/8/8) |
 | 43 | funk-rock | Funk rock, hit hard | A big, simple, clear rock bass that growls only when the hand does: half direct, half amp and speaker, evened out and with a little extra bottom. Loud strokes snarl and quiet ones stay clean. | passed, UNTESTED (8/8/8) |
+| 44 | jangle-pop | Jangle pop counterline | A picked bass that plays a tune against a ringing guitar: plenty of middle, a little buzz, and the air of an amp heard by a distant microphone in a small corridor. | passed, UNTESTED (8/8/8) |
 
 ## Use cases (40)
 
