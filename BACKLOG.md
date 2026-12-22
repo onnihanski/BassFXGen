@@ -6,10 +6,10 @@ The first 15 use cases are the original list; 15 more were added to reach 30.
 Every tone is UNTESTED until Onni has played it on the pedal.
 
 <!-- progress -->
-**Passed so far: 58 of 15 genres, 32 of 30 use cases.** Scores are accuracy/specificity/usefulness.
+**Passed so far: 59 of 15 genres, 32 of 30 use cases.** Scores are accuracy/specificity/usefulness.
 <!-- /progress -->
 
-## Genres (65)
+## Genres (66)
 
 | # | id | Tone | Goal | Status |
 | --- | --- | --- | --- | --- |
@@ -78,6 +78,7 @@ Every tone is UNTESTED until Onni has played it on the pedal.
 | 63 | three-way | Three-way rock blend | An active, Precision-driven rock bass after a blend of three tracks: a growl with a focused middle, a round old valve amp, and bass that passes beside them for the punch. | passed, UNTESTED (8/8/8) |
 | 64 | big-bottom-metal | Four-rig big-bottom metal | A picked metal bass that you hear under two walls of guitar: deep weight, a valve rumble in the middle, a rough edge from guitar cabinets, and the click of a pick. | passed, UNTESTED (8/9/8) |
 | 65 | twang-jangle | Twang under a jangle | A trebly, wiry bass that fills a band of one guitar: bright strings, no fretless smoothness, and a line as busy as a second guitar. | passed, UNTESTED (9/8/8) |
+| 66 | twin-lead | Flanged pick under twin leads | A warm, middle-heavy picked bass that carries two harmony guitars, with a slow flanger that gives it an edge on top but no clack. | passed, UNTESTED (8/8/8) |
 
 ## Use cases (41)
 

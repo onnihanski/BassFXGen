@@ -1,0 +1,44 @@
+{
+  "id": "twin-lead",
+  "kind": "genre",
+  "name": "Flanged pick under twin leads",
+  "goal": "A warm, middle-heavy picked bass that carries two harmony guitars, with a slow flanger that gives it an edge on top but no clack.",
+  "status": "UNTESTED",
+  "patchName": "Twin Lead",
+  "note": "UNTESTED. The flanger should make the top of the note move slowly, and leave the bottom still. If you notice it before the riff, turn its DEPTH down.",
+  "references": [
+    {"song": "Waiting for an Alibi", "artist": "Thin Lizzy", "year": 1979, "player": "Phil Lynott"},
+    {"song": "The Boys Are Back in Town", "artist": "Thin Lizzy", "year": 1976, "player": "Phil Lynott"}
+  ],
+  "sources": [
+    {"n": 1, "type": "interview", "title": "What makes a Renegade tick: Phil Lynott, 1981 (Tony Bacon, Reverb, 2019)", "url": "https://reverb.com/news/interview-thin-lizzy-phil-lynott-what-makes-a-renegade-tick-bacons-archive", "opened": "2026-12-21"},
+    {"n": 2, "type": "article", "title": "Play-Alike Thin Lizzy, Phil Lynott (Thomas Meinlschmidt, Bonedo, 2023, in German)", "url": "https://www.bonedo.de/artikel/play-alike-thin-lizzy-phil-lynott", "opened": "2026-12-21"},
+    {"n": 3, "type": "article", "title": "Bass players to know: Phil Lynott (Ryan Madora, No Treble, 2015)", "url": "https://www.notreble.com/?p=38505", "opened": "2026-12-21"},
+    {"n": 4, "type": "article", "title": "The life of Phil Lynott (Joel McIver, Guitar World, 2025)", "url": "https://www.guitarworld.com/artists/bassists/the-life-of-phil-lynott-thin-lizzy-frontman", "opened": "2026-12-21"}
+  ],
+  "claims": [
+    {"label": "CONFIRMED", "text": "Lynott had a flanger on the bass, to give it a bit of top without it being clacky. By this interview, in 1981, he had gone off it, and he speaks of it while the talk is of touring amps. He also says that in the studio he just records direct.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "His main bass was a black Precision, almost always with a pick, with Rotosound strings and Hiwatt and Marshall amps. A mild overdrive is audible now and then, which the writer puts down to the amp.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "Waiting for an Alibi has a chorus-like effect on the bass.", "sources": [3]},
+    {"label": "CONFIRMED", "text": "Guitar World describes his tone as warm and middle-heavy, and Bonedo as round and full.", "sources": [2, 4]},
+    {"label": "CONFIRMED", "text": "His pick attack is crisp and hard, on top of the beat, in driving eighth notes and triplets.", "sources": [3]},
+    {"label": "DISPUTED", "text": "Which effect he used. He speaks of a flanger himself, while two articles name a chorus.", "sources": [1, 2, 3]},
+    {"label": "MY GUESS", "text": "That the effect on Waiting for an Alibi is his flanger, since he names no song or year for it, and that The Boys Are Back in Town has none.", "sources": []},
+    {"label": "MY GUESS", "text": "That these songs were recorded direct, as he says of 1981, and all settings.", "sources": []}
+  ],
+  "slots": [
+    {"effect": "bass-parametric-eq", "why": "The warm, heavy middle. It is first, so that the overdrive after it works most on this part of the note. Q 0.6 is wide, for a full sound and not a honk.", "values": {"FREQ": "450 Hz", "Q": 0.6, "GAIN": 4, "VOL": 77}},
+    {"effect": "rc-drive", "why": "A trace of the overdrive of a loud valve amp. The pedal has no Hiwatt or Marshall model, so a light booster takes that part (MY GUESS). On the records it is heard only now and then, and leaving it on is a choice of this patch, so GAIN is far under its starting value of 58. TREBLE stays near 52, for the flanger.", "values": {"GAIN": 34, "BASS": 50, "TREBLE": 50, "VOL": 60}},
+    {"effect": "bass-vintage-flanger", "why": "His flanger, which brings the top. DEPTH is about at its starting value, so that you hear it move. RESO goes from 8 to 4, against a jet sound. LOCUT 280 Hz keeps it out of the bottom, and a slow RATE keeps it from wobbling.", "values": {"DEPTH": 50, "RATE": 4, "RESO": 4, "LOCUT": "280 Hz"}}
+  ],
+  "overflow": {"risk": "low", "note": "An EQ, a light drive and a flanger."},
+  "play": [
+    "A pick, hard and a little ahead of the beat. No Treble puts him on top of it.",
+    "Waiting for an Alibi: keep the driving line even, and let the flanger do the moving.",
+    "The Boys Are Back in Town: switch the flanger off. Guitar World hears mostly root notes in the verses. On the live version, No Treble hears quick fills of octave, fifth and root."
+  ],
+  "myBass": "Both pickups up, tone knob open, roundwounds: the flanger needs some highs to work on. If the pick clacks, turn the tone knob down a little, or the TREBLE of the second slot to 44. Leave the low B for one long last note.",
+  "tooMuddy": {"text": "Less of the thick middle.", "slot": 1, "knob": "GAIN", "value": 1.5},
+  "tooThin": {"text": "More bottom from the booster.", "slot": 2, "knob": "BASS", "value": 62},
+  "review": {"result": "PASS", "attempt": 2, "date": "2026-12-22", "scores": {"accuracy": 8, "specificity": 8, "usefulness": 8}, "objection": "The flanger is the core of the patch, but its link to the main song is a guess. Lynott names no song for it, and two articles hear a chorus. The tone says so.", "weakest": "The light drive is always on, while the records have it only now and then. GAIN 22 and TREBLE 56 would be nearly clean and give the flanger more to work on.", "changedAfter": "Wording only: each description names its source."}
+}
