@@ -1,0 +1,57 @@
+{
+  "id": "groove-metal",
+  "kind": "genre",
+  "name": "Groove metal wall",
+  "goal": "Downstroked riffs under a saw-like guitar: a big tube amp with punch in the middle, and a pick attack placed around where the guitar bites, so that the riff hits as one and the bass still stands out.",
+  "status": "UNTESTED",
+  "patchName": "Groove Metal",
+  "note": "UNTESTED. The attack knob is GAIN on BASS PARAMETRIC EQ. Set it with the guitar playing, not alone.",
+  "references": [
+    {"song": "Walk", "artist": "Pantera", "year": 1992, "player": "Rex Brown"},
+    {"song": "I'm Broken", "artist": "Pantera", "year": 1994, "player": "Rex Brown"}
+  ],
+  "sources": [
+    {"n": 1, "type": "interview", "title": "How Rex Brown reinvented his bass tone with Pantera, by Nick Wells (Guitar World, 2026)", "url": "https://www.guitarworld.com/artists/bassists/how-rex-brown-reinvented-his-bass-tone-with-pantera", "opened": "2026-12-21"},
+    {"n": 2, "type": "interview", "title": "How Dimebag Darrell pushed Pantera's Rex Brown to his limit, by Nick Wells and E.E. Bradman (Guitar World, 2026)", "url": "https://www.guitarworld.com/artists/bassists/how-dimebag-darrell-pushed-pantera-bassist-rex-brown-to-his-limit", "opened": "2026-12-21"},
+    {"n": 3, "type": "engineer", "title": "Secrets of the Masters: Walk by Pantera, by Chris Baseford, who worked with the multitrack recording (Premier Guitar, 2010)", "url": "https://www.premierguitar.com/artists/secrets-of-the-masters-walk-by-pantera", "opened": "2026-12-21"},
+    {"n": 4, "type": "interview", "title": "Rex Brown on his top five Pantera basslines, by Joe Bosso (MusicRadar, 2022)", "url": "https://www.musicradar.com/news/bass/rex-brown-on-his-top-five-pantera-basslines-595130", "opened": "2026-12-21"},
+    {"n": 5, "type": "rig rundown", "title": "Rig Rundown: Pantera, by Chris Kies (Premier Guitar, 2024)", "url": "https://www.premierguitar.com/videos/rig-rundown/pantera?rebelltitem=3", "opened": "2026-12-21"}
+  ],
+  "claims": [
+    {"label": "CONFIRMED", "text": "Dimebag's guitar bit at about 3.5 to 4 kHz, and Rex Brown says that is where he tried to put his bass attack.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "He says his SVT stacks, which he got around the first official Pantera record, changed everything.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "He downstrokes a lot. When the guitar went up high for a solo, he kept it solid on the bottom, down with the bass drum.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "He says he used an old black Charvel on the first two records, because it was more consistent than his Jackson. Far Beyond Driven, the album with I'm Broken, was all Spector apart from a couple of parts on a Music Man five-string.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "He likes Spectors for their really strong mids.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "He played with a pick on these records, and says he can't play the fast parts with his fingers: it is less brutal and less tight.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "Walk has a direct bass track and an amp track. Most mixes lean on the direct sound and add the amp for flavour; the engineer got closer to the original by using more of the amp than that.", "sources": [3]},
+    {"label": "CONFIRMED", "text": "He says he had to have a real mid-punch, and to write parts that stood out against the guitar.", "sources": [4]},
+    {"label": "CONFIRMED", "text": "He recorded I'm Broken after the drums and the guitars.", "sources": [4]},
+    {"label": "CONFIRMED", "text": "In the chorus of Walk he plays chords instead of single notes.", "sources": [3]},
+    {"label": "CONFIRMED", "text": "In 2024 his always-on rack held an Origin Effects BassRig Super Vintage preamp, a Cali76 compressor, a Darkglass noise gate and a Noble preamp DI, with an Ampeg SVT-4 Pro as the amp.", "sources": [5]},
+    {"label": "CONFIRMED", "text": "On I'm Broken the guitar was tuned down a full step, and he was tuned to D.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "He is almost positive that the first two albums, Cowboys from Hell and Vulgar Display of Power (the album with Walk), were tuned to about D sharp plus 40 cents.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "He wanted a huge sound under the guitar, but says you can't always have one.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "At fast tempos he had to stay articulate.", "sources": [1]},
+    {"label": "MY GUESS", "text": "The band of the mid-punch. No page gives a frequency; 630 Hz is our choice, above the low end and well below the bite of the guitar.", "sources": []},
+    {"label": "MY GUESS", "text": "The compressor is documented for the 2024 stage rig only, and that Cali76 Stacked Edition has two stages, so one limiter is an approximation. No opened page says what was used on these two songs in the 1990s.", "sources": []},
+    {"label": "MY GUESS", "text": "Every knob value, including the blend and how much the amp breaks up. For the bass on Walk we join two answers: he says 'the first two records' and, in his answer about tuning, means Cowboys from Hell and Vulgar.", "sources": []},
+    {"label": "MY GUESS", "text": "The playing advice is ours, apart from the downstrokes, the pick, the chords in Walk and staying low under a solo.", "sources": []}
+  ],
+  "slots": [
+    {"effect": "bass-parametric-eq", "why": "His attack at 3.5 to 4 kHz: 3.6 kHz is the nearest step. It comes first, so the direct half and the amp half both get it, and the amp grips the front of the note a little harder. Q 1.0 covers the whole band he names. VOL is a little under 80 to make room for the boost.", "values": {"FREQ": "3.6 kHz", "Q": 1, "GAIN": 6, "VOL": 76}},
+    {"effect": "ampg-svt", "why": "His SVT. BLEND 65 keeps some direct sound but lets the amp lead, more than in a usual mix; the number is MY GUESS. MID +6 at 630 Hz is the mid-punch, and stands in for the strong mids of the Spector he played on I'm Broken. GAIN goes up from 30 to 46 for some valve grit on hard downstrokes (MY GUESS). BASS +4 adds weight without making fast riffs slow, and TREBLE stays at 0 because the EQ has already placed the attack.", "values": {"BASS": 4, "MID-FREQ": "630 Hz", "MID": 6, "TREBLE": 0, "GAIN": 46, "ULTRA": "OFF", "VOL": 66, "BLEND": 65}},
+    {"effect": "1176-limiter", "why": "The job of the Cali76, in the pedal's nearest model. INPUT is a step above the starting value of 40, so it evens out hard and less hard downstrokes. OUTPUT comes down from 38 to match. The place at the end of the chain is our choice.", "values": {"INPUT": 46, "RATIO": "4:1", "RELEASE": 26, "OUTPUT": 35}}
+  ],
+  "overflow": {"risk": "low", "note": "An EQ, one amp model and a limiter."},
+  "play": [
+    "Use a pick and downstrokes, fairly close to the bridge, and stop the string with the palm the moment the guitar stops.",
+    "Rehearse with only the guitar, without drums. The two of you should start and end each note together.",
+    "Where the riff opens up, as in the chorus of Walk, try a fifth or an octave on top of the root instead of single notes.",
+    "Under a guitar solo, stay low and steady with the bass drum. There is no second guitar to fill the hole."
+  ],
+  "myBass": "Your B string covers the low tuning: D is its 3rd fret, so you can play these riffs at normal pitch without retuning. To play along with the record of Walk, tune the whole bass about 60 cents flat (D sharp plus 40 cents for the E string, by his memory). A Spector has strong mids of its own, so if your bass sounds hollow here, raise MID on the amp to 8. Use the bridge pickup or both with the tone fully open. Passive pickups give this EQ less top to work with, so if the attack is dull, change to fresh steel roundwounds before you raise GAIN on the EQ.",
+  "tooMuddy": {"text": "Less weight in the amp, so the palm-muted notes separate.", "slot": 2, "knob": "BASS", "value": 0},
+  "tooThin": {"text": "More weight under the same attack.", "slot": 2, "knob": "BASS", "value": 8},
+  "review": {"result": "PASS", "attempt": 3, "date": "2026-12-22", "scores": {"accuracy": 9, "specificity": 8, "usefulness": 8}, "objection": "The boost that places the pick attack sits before an amp with some breakup and a limiter, and both can blunt the attack it is meant to place.", "weakest": "The EQ in front of the amp: after the amp, the boost would act on the direct and amp sound together."}
+}
