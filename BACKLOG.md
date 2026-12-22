@@ -6,10 +6,10 @@ The first 15 use cases are the original list; 15 more were added to reach 30.
 Every tone is UNTESTED until Onni has played it on the pedal.
 
 <!-- progress -->
-**Passed so far: 40 of 15 genres, 30 of 30 use cases.** Scores are accuracy/specificity/usefulness.
+**Passed so far: 42 of 15 genres, 30 of 30 use cases.** Scores are accuracy/specificity/usefulness.
 <!-- /progress -->
 
-## Genres (48)
+## Genres (49)
 
 | # | id | Tone | Goal | Status |
 | --- | --- | --- | --- | --- |
@@ -23,7 +23,7 @@ Every tone is UNTESTED until Onni has played it on the pedal.
 | 8 | doom | Funeral doom duo | One bass playing the part of a whole doom band: slow fuzzed low notes that stay solid, with a chorused, echoing top that a tapped melody can float in. | BLOCKED: Failed four reviews. The pedal has one chain, and his sound depends on splitting the bass to three amps. The sourcing errors are corrected in the file; a pedal test of the cleaner amp setting (GAIN 28, BALANCE 55) would show if the idea works. |
 | 9 | prog | Prog grind | Bright, piano-like pick attack with a pushed guitar amp on top and firm, direct lows under it: hard limiting, fresh roundwounds, treble up. | passed, UNTESTED (9/8/8) |
 | 10 | indie | Post-punk high line | Melodic pick lines high on the D and G strings that carry the hook, with analogue chorus and a very short echo to thicken them. | passed, UNTESTED (8/9/8) |
-| 11 | synthwave | Synthwave | Pulsing saw-wave synth bass from fingers, tight enough for sixteenth notes. | todo |
+| 11 | synthwave | Synthwave pulse | A sawtooth synth bass played on strings: each note opens bright and closes dark, quick enough for sixteenth notes, with some grit and a light polysynth chorus on top. | passed, UNTESTED (8/8/8) |
 | 12 | hip-hop | Neo-soul drag | Thick, muted, behind-the-beat low end from flatwounds through a small miked Ampeg only: round at the front, almost no top, squeezed gently afterwards. | passed, UNTESTED (8/8/8) |
 | 13 | gospel | Modern gospel | Clean, polished extended-range tone for runs, chords and low-B drops. | todo |
 | 14 | disco | Disco chuck | Fat, chunky low notes with a nail click on the front, from a finger used like a pick, straight into the desk. The patch keeps it clean and punchy; your muting makes it short. | passed, UNTESTED (8/8/8) |
@@ -61,6 +61,7 @@ Every tone is UNTESTED until Onni has played it on the pedal.
 | 46 | acid-rock | San Francisco acid rock | A hollow, singing lead bass from the late 1960s: sweet and round when you play softly, and full of grit and long sustain when you dig in. The amp answers your fingers, and there is no fuzz pedal. | passed, UNTESTED (8/8/8) |
 | 47 | township-fretless | Township fretless | The dancing fretless of South African township pop: a voice-like middle, hardly any boom, and a short reverb around slides and octaves. | passed, UNTESTED (8/8/8) |
 | 48 | quiet-loud | Quiet-loud alternative | The plain picked eighth notes that hold a quiet-loud alternative band together: a thin direct sound and a thick amp heard as one bass. | passed, UNTESTED (8/8/8) |
+| 49 | art-funk | Minimal art-funk | A small hollow bass that repeats a few deep notes under a crowd of guitars and drums: round, woody and direct, with a faint studio thickening and the middle left to the others. | passed, UNTESTED (9/8/8) |
 
 ## Use cases (40)
 
