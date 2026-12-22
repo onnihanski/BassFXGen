@@ -1,0 +1,43 @@
+{
+  "id": "studio-groove",
+  "kind": "genre",
+  "name": "Los Angeles studio groove",
+  "goal": "A flatwound Precision straight into the desk and lightly squeezed: warm and full, just clear enough to follow double stops, slides and ghost notes through very rich chords.",
+  "status": "UNTESTED",
+  "patchName": "LA Groove",
+  "note": "UNTESTED. There is no amp in it, on purpose. On its own it may sound plain. Judge it under a piano and two guitars.",
+  "references": [
+    {"song": "Aja", "artist": "Steely Dan", "year": 1977, "player": "Chuck Rainey"},
+    {"song": "Kid Charlemagne", "artist": "Steely Dan", "year": 1976, "player": "Chuck Rainey"}
+  ],
+  "sources": [
+    {"n": 1, "type": "engineer", "title": "Classic Tracks: Steely Dan, Aja, with the engineer Bill Schnee (Dave Lockwood, Sound On Sound, 2020)", "url": "https://www.soundonsound.com/techniques/classic-tracks-steely-dan-aja?page=2", "opened": "2026-12-21"},
+    {"n": 2, "type": "interview", "title": "Chuck Rainey on Kid Charlemagne (Nick Wells and Karl Coryat, Guitar World, 2023)", "url": "https://guitarworld.com/features/chuck-rainey-isolated-bass-on-steely-dan-kid-charlemagne", "opened": "2026-12-21"},
+    {"n": 3, "type": "article", "title": "A bassist's guide to Chuck Rainey (Joe Shooman, MusicRadar, 2019)", "url": "https://musicradar.com/news/a-bassists-guide-to-chuck-rainey", "opened": "2026-12-21"}
+  ],
+  "claims": [
+    {"label": "CONFIRMED", "text": "For Aja the bass was a Precision with flatwounds, taken direct with no amp, through an LA-2 compressor. That is the tracking engineer's own memory.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "The writer hears the bass of Aja as warm and full, with just enough articulation. The engineer says that in general he used very little EQ on the way to tape.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "On Kid Charlemagne he recorded direct with his 1957 Precision. The line has slides, double stops, ghost notes and a slapped solo, as the writers describe it.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "Rainey himself says that, passing notes apart, everything he played on it was mostly root, fifth and root again.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "On the song Aja the writer hears lovely interjections and tight root notes. He describes double stops and pentatonic fills on Peg, and double stops on Josie.", "sources": [3]},
+    {"label": "CONFIRMED", "text": "The band had warned him off slapping, so on Peg he turned his bass out of sight and slapped the chorus anyway.", "sources": [3]},
+    {"label": "MY GUESS", "text": "That the strings on Kid Charlemagne were flatwounds too, and that a compressor was on it. He used flatwounds with Aretha Franklin a few years before.", "sources": [3]},
+    {"label": "MY GUESS", "text": "How hard the compressor worked, and all settings.", "sources": []}
+  ],
+  "slots": [
+    {"effect": "high-eq", "why": "The flatwounds. It takes the ring and finger noise off roundwounds, and it is the only slot that darkens. GAIN does nothing in LPF mode.", "values": {"TYPE": "LPF", "FREQ": "3.6 kHz", "GAIN": 0, "VOL": 82}},
+    {"effect": "optical-compressor", "why": "The LA-2, by an optical compressor of no named make (MY GUESS). DRIVE is under its starting value of 7, so that ghost notes stay quieter than real ones. LO is a touch up, for the full side of the record.", "values": {"DRIVE": 5, "LO": 54, "HI": 50, "VOL": 62}},
+    {"effect": "bass-parametric-eq", "why": "Gives back the articulation after the dark filter: slides, passing notes and the front of each note. It is one small, wide lift, in the spirit of an engineer who used little EQ (MY GUESS). The library's Motown tone pushes a console preamp at 700 Hz for its knock. This one leaves the preamp out.", "values": {"FREQ": "1.0 kHz", "Q": 0.5, "GAIN": 3, "VOL": 78}}
+  ],
+  "overflow": {"risk": "low", "note": "Two EQs and a compressor."},
+  "play": [
+    "Our advice: fingers over or near the neck pickup, with a light touch, and ghost notes that are felt more than heard. Walter Becker called his way of playing a very unusual technique, and this patch does not copy it. [2]",
+    "Kid Charlemagne: root, fifth and octave are enough. Reach the next chord through a passing note.",
+    "Aja: tight root notes, with a short answer higher up only where the piano leaves room."
+  ],
+  "myBass": "Neck pickup alone, which is nearest to where a Precision has its own, and tone knob at two thirds. Add a little of the bridge one only if fast notes blur. With flatwounds, switch the first slot off. The low B is not on these records.",
+  "tooMuddy": {"text": "The low control of the compressor.", "slot": 2, "knob": "LO", "value": 36},
+  "tooThin": {"text": "The same control the other way.", "slot": 2, "knob": "LO", "value": 64},
+  "review": {"result": "PASS", "attempt": 3, "date": "2026-12-22", "scores": {"accuracy": 9, "specificity": 8, "usefulness": 8}, "objection": "The patch is close to a plain flatwound Precision into a DI: a low-pass, a light compressor and a wide 3 dB lift. Much of the Los Angeles studio identity comes from the playing notes and the references, not from the settings.", "weakest": "Slot 3 at 1.0 kHz is so wide that it lifts the general middle as much as the articulation. 1.6 kHz with Q 0.7 would be nearer to the finger attack and further from the Motown tone."}
+}
