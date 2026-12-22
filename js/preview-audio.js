@@ -7,7 +7,24 @@ import { shaperCurve, reverbImpulse, WORKLET_KINDS } from './preview-plan.js';
 import { toneStackFilter } from './preview-tonestack.js';
 import { cabinetImpulse } from './preview-cabinet.js';
 
-// Load the sample-by-sample effects (octaver, gate, swell, synth) into the
+// The pitch-shift library works on blocks of sound. Its default (120 ms) is too short
+// for a bass: low notes came out up to a semitone off. Twice that keeps them within
+// about 30 cents, and the block length is also the delay.
+export const STRETCH_BLOCK = { blockMs: 240, intervalMs: 40 };
+export const STRETCH_LATENCY = STRETCH_BLOCK.blockMs / 1000;
+const STRETCH_URL = new URL('../vendor/signalsmith-stretch/SignalsmithStretch.mjs', import.meta.url).href;
+const STRETCH_TIMEOUT = 8000; // ms to load it before the delay-line shifter takes over
+let stretchLib = null;
+// Fetched only when a recipe first needs it; a failed download is tried again next time.
+function loadStretch() {
+  stretchLib ??= import(STRETCH_URL).then((m) => {
+    m.default.moduleUrl = STRETCH_URL; // load the worklet from the same file (no blob)
+    return m.default;
+  }).catch((err) => { stretchLib = null; throw err; });
+  return stretchLib;
+}
+
+// Load the sample-by-sample effects (octaver, gate, swell, synth, single-note pitch shifter) into the
 // audio context. Returns false if the browser can't; those effects then pass through.
 export async function loadWorklet(ctx) {
   try {
@@ -32,6 +49,10 @@ function dspParams(p) {
       makeupDb: p.makeupDb ?? 0,
     };
     case 'synth': return { wave: p.wave, octave: p.octave, baseHz: p.baseHz, rangeHz: p.rangeHz, reso: p.reso, wet: 1, dry: 0 };
+    case 'envfilter': return {
+      source: p.source, type: p.type, poles: p.poles, base: p.base, octaves: p.octaves, down: p.down, sense: p.sense,
+      attackMs: p.attackMs, releaseMs: p.releaseMs, wave: p.wave, steps: p.steps, rate: p.rate, glideMs: p.glideMs, q: p.q, formant: p.formant,
+    };
     default: return {};
   }
 }
@@ -144,6 +165,9 @@ export function createEngine(ctx, { worklet = false } = {}) {
   });
 
   // --- One builder per plan kind: returns { input, output, update(plan), stop() } ---
+  // Playing live input: effects must answer at once (see pitch).
+  let live = false;
+
   const builders = {
     pass() {
       const g = gain();
@@ -193,41 +217,35 @@ export function createEngine(ctx, { worklet = false } = {}) {
       return { input: comp, output, update };
     },
 
+    // Moving filters without AudioWorklet: a plain filter pushed by the playing level or
+    // an oscillator, in Hz. With it, js/preview-dsp.js SweepFilter does them (#188).
     envfilter(p) {
-      const input = gain();
+      if (worklet) return dsp(p);
       const filter = biquad(p.type, p.base, p.q);
-      input.connect(filter);
-      // Envelope follower: rectify, smooth, scale, and push the filter's frequency.
-      const rect = ctx.createWaveShaper();
-      rect.curve = curveOf('abs');
-      const smooth = biquad('lowpass', p.smoothHz, 0.5);
       const amount = gain(0);
-      series([input, rect, smooth, amount]);
       amount.connect(filter.frequency);
-      // Played notes average about 0.2 after rectifying (loops peak at 0.5): a GUESS.
+      const input = gain();
+      input.connect(filter);
+      let osc = null;
+      if (p.source === 'lfo') {
+        osc = lfo(p.wave === 'sine' || p.wave === 'tri' ? 'sine' : 'square', p.rate);
+        osc.connect(amount);
+      } else {
+        const rect = ctx.createWaveShaper();
+        rect.curve = curveOf('abs');
+        series([input, rect, biquad('lowpass', 10, 0.5), amount]);
+      }
       const update = (q) => {
-        set(filter.frequency, Math.max(20, q.base));
+        const top = q.base * 2 ** q.octaves;
+        const range = (top - q.base) * (q.down ? -1 : 1);
         set(filter.Q, q.q);
-        set(smooth.frequency, q.smoothHz);
-        set(amount.gain, q.range * 5);
+        set(filter.frequency, osc ? (top + q.base) / 2 : q.down ? top : q.base);
+        // Played notes average about 0.2 after rectifying (loops peak at 0.5): a GUESS.
+        set(amount.gain, osc ? range / 2 : range * Math.min(4, q.sense));
+        if (osc) set(osc.frequency, q.wave === 'steps' || q.wave === 'random' ? q.rate / 2 : q.rate);
       };
       update(p);
-      return { input, output: filter, update };
-    },
-
-    lfofilter(p) {
-      const filter = biquad(p.type, p.base, p.q);
-      const osc = lfo(p.wave, p.rate);
-      const depth = gain(0);
-      osc.connect(depth).connect(filter.frequency);
-      const update = (q) => {
-        set(filter.frequency, q.base + q.range / 2);
-        set(depth.gain, q.range / 2);
-        set(filter.Q, q.q);
-        set(osc.frequency, q.rate);
-      };
-      update(p);
-      return { input: filter, output: filter, update, stop: () => osc.stop() };
+      return { input, output: filter, update, stop: () => osc?.stop() };
     },
 
     // Clipping stages in series (a voiced drive has its own, js/preview-voicing.js;
@@ -410,11 +428,12 @@ export function createEngine(ctx, { worklet = false } = {}) {
     // delay-line pitch shifter. Grainy, but octaves and harmonies come through.
     // The ramp is a looped buffer, not an oscillator: built-in sawtooth waves
     // are scaled down to make room for their ripple, which would detune the shift.
-    pitch(p) {
+    // Used for a few cents of detune, and for everything when there is no AudioWorklet.
+    pitchDelayLine(p) {
       const input = gain();
       const pre = ctx.createDelay(1);
       pre.delayTime.value = p.preDelayMs / 1000;
-      const output = gain();
+      const output = biquad('lowpass', p.toneHz ?? 14000, 0.7);
       input.connect(pre);
       const WINDOW = 0.07; // seconds of delay each tap sweeps over
       const voices = p.voices.map(() => {
@@ -454,6 +473,7 @@ export function createEngine(ctx, { worklet = false } = {}) {
           set(voice.level.gain, v.level);
         });
         set(pre.delayTime, q.preDelayMs / 1000);
+        set(output.frequency, q.toneHz ?? 14000);
       };
       update(p);
       return {
@@ -462,6 +482,77 @@ export function createEngine(ctx, { worklet = false } = {}) {
         update,
         stop: () => voices.forEach((v) => v.taps.forEach((t) => t.ramp.stop())),
       };
+    },
+
+    // Single notes, cycle by cycle (js/preview-dsp.js MonoShifter).
+    pitchMono(p) {
+      const node = new AudioWorkletNode(ctx, 'bfx-dsp', {
+        numberOfInputs: 1,
+        numberOfOutputs: 1,
+        outputChannelCount: [1],
+        channelCount: 1,
+        channelCountMode: 'explicit',
+        processorOptions: { kind: 'shift', params: { semitones: p.voices[0].semitones, harmony: p.harmony } },
+      });
+      const tone = biquad('lowpass', p.toneHz, 0.7);
+      const output = gain(p.voices[0].level);
+      node.connect(tone).connect(output);
+      const update = (q) => {
+        node.port.postMessage({ semitones: q.voices[0].semitones, harmony: q.harmony });
+        set(tone.frequency, q.toneHz);
+        set(output.gain, q.voices[0].level);
+      };
+      return { input: node, output, update, stop: () => node.port.close() };
+    },
+
+    // Three shifters (#186, see pitchPlan). The library (vendor/signalsmith-stretch) is
+    // STRETCH_LATENCY late, so the block delays its dry sound to match and the engine
+    // delays the drums. It is silent until it has loaded; if it can't load, and for live
+    // playing, the single-note shifter does the job.
+    pitch(p) {
+      if (!worklet || !p.shifter || p.shifter === 'delay') return builders.pitchDelayLine(p);
+      if (live || p.shifter === 'mono') return builders.pitchMono(p);
+      const input = gain();
+      const output = gain();
+      let last = p;
+      let node = null;
+      let tone = null;
+      let fallback = null;
+      let stopped = false;
+      const fx = {
+        input,
+        output,
+        latency: STRETCH_LATENCY,
+        update(q) {
+          last = q;
+          if (fallback) return fallback.update(q);
+          if (!node) return undefined;
+          set(tone.frequency, q.toneHz);
+          set(output.gain, q.voices[0].level);
+          return node.schedule({ active: true, semitones: q.voices[0].semitones });
+        },
+        stop() {
+          stopped = true;
+          fallback?.stop();
+          if (node) releaseStretch(node);
+        },
+      };
+      fx.ready = stretchNode().then((n) => {
+        if (stopped) { releaseStretch(n); return; }
+        node = n;
+        tone = biquad('lowpass', last.toneHz, 0.7);
+        input.connect(node).connect(tone).connect(output);
+        // Wait for the shift to reach the audio thread: an offline render may start at once.
+        return fx.update(last);
+      }).catch(() => {
+        if (stopped) return;
+        fallback = builders.pitchMono(last);
+        input.connect(fallback.input);
+        fallback.output.connect(output);
+        fx.latency = 0;
+        fx.onLatency?.();
+      });
+      return fx;
     },
 
     delay(p) {
@@ -525,6 +616,26 @@ export function createEngine(ctx, { worklet = false } = {}) {
   };
   for (const kind of WORKLET_KINDS) builders[kind] = dsp;
 
+  // The library's nodes never end by themselves, so a removed one is kept for the
+  // next pitch shifter instead of piling up.
+  const idleStretch = [];
+  function stretchNode() {
+    const idle = idleStretch.pop();
+    if (idle) return Promise.resolve(idle);
+    let timer;
+    const late = new Promise((_, reject) => { timer = setTimeout(() => reject(new Error('timeout')), STRETCH_TIMEOUT); });
+    const made = loadStretch().then((create) => create(ctx, {
+      numberOfInputs: 1, numberOfOutputs: 1, outputChannelCount: [1], channelCount: 1, channelCountMode: 'explicit',
+    })).then(async (node) => { await node.configure(STRETCH_BLOCK); return node; });
+    return Promise.race([made, late]).finally(() => clearTimeout(timer));
+  }
+  function releaseStretch(node) {
+    node.disconnect();
+    node.schedule({ active: false });
+    node.configure(STRETCH_BLOCK); // forget the sound still inside
+    idleStretch.push(node);
+  }
+
   // Every block gets the same wrapper: dry and wet levels, output level, and
   // the footswitch (off = the sound goes straight through).
   function block(entry) {
@@ -533,7 +644,15 @@ export function createEngine(ctx, { worklet = false } = {}) {
     const dry = gain(0);
     const wet = gain(0);
     const out = gain(1);
-    input.connect(dry).connect(out);
+    // A late effect (the pitch-shift library) gets its dry sound equally late.
+    const dryDelay = fx.latency ? ctx.createDelay(1) : null;
+    if (dryDelay) {
+      dryDelay.delayTime.value = fx.latency;
+      input.connect(dryDelay).connect(dry).connect(out);
+      fx.onLatency = () => { dryDelay.delayTime.value = fx.latency; alignDrums(); };
+    } else {
+      input.connect(dry).connect(out);
+    }
     input.connect(fx.input);
     fx.output.connect(wet).connect(out);
     const update = (e) => {
@@ -549,6 +668,8 @@ export function createEngine(ctx, { worklet = false } = {}) {
       input,
       output: out,
       update,
+      ready: fx.ready,
+      get latency() { return fx.latency ?? 0; },
       stop() {
         fx.stop?.();
         input.disconnect();
@@ -574,11 +695,21 @@ export function createEngine(ctx, { worklet = false } = {}) {
   limiter.attack.value = 0.003;
   limiter.release.value = 0.15;
   chainOut.connect(level).connect(volume);
-  inputBus.connect(dryPath).connect(volume);
   volume.connect(limiter).connect(ctx.destination);
   // Drums (#109) skip the chain and the Level knob, and follow the listening volume.
   const drumBus = gain(0.55);
-  drumBus.connect(volume);
+  // Late by as much as the chain, and so is the dry comparison, to keep them together.
+  const drumDelay = ctx.createDelay(2);
+  const dryPathDelay = ctx.createDelay(2);
+  drumDelay.delayTime.value = 0;
+  dryPathDelay.delayTime.value = 0;
+  drumBus.connect(drumDelay).connect(volume);
+  inputBus.connect(dryPathDelay).connect(dryPath).connect(volume);
+  function alignDrums() {
+    const seconds = Math.min(2, blocks.reduce((sum, b) => sum + b.latency, 0));
+    drumDelay.delayTime.value = seconds;
+    dryPathDelay.delayTime.value = seconds;
+  }
   let drumSources = [];
 
   let blocks = [];
@@ -603,10 +734,11 @@ export function createEngine(ctx, { worklet = false } = {}) {
 
   function rebuild(planned) {
     inputBus.disconnect();
-    inputBus.connect(dryPath);
+    inputBus.connect(dryPathDelay);
     for (const b of blocks) b.stop();
     blocks = planned.map(block);
     wire();
+    alignDrums();
   }
 
   return {
@@ -635,6 +767,11 @@ export function createEngine(ctx, { worklet = false } = {}) {
       shape = null; // forces a rebuild
       this.setChain(lastPlanned, lastShape);
     },
+    // Resolves when the chain is built and its libraries have loaded (for offline renders).
+    async ready() {
+      while (pending) await new Promise((resolve) => setTimeout(resolve, 5));
+      await Promise.all(blocks.map((b) => b.ready));
+    },
     // Hear the source without any effects, to compare.
     setDry(on) {
       dryOnly = on;
@@ -647,6 +784,15 @@ export function createEngine(ctx, { worklet = false } = {}) {
     // to start a buffer at (0 = now), so it can line up with the drums.
     play(input, when = 0) {
       this.stopSource();
+      // Live playing can't wait for the pitch-shift library: use the single-note shifter.
+      const nowLive = !(input instanceof AudioBuffer);
+      if (nowLive !== live) {
+        live = nowLive;
+        if (lastPlanned.some((e) => e.plan.shifter === 'poly')) {
+          shape = null;
+          this.setChain(lastPlanned, lastShape);
+        }
+      }
       if (input instanceof AudioBuffer) {
         const node = ctx.createBufferSource();
         node.buffer = input;
@@ -685,10 +831,10 @@ export function createEngine(ctx, { worklet = false } = {}) {
     // Takes (#115): send the final mix ('output') or the drums alone ('drums')
     // into a recorder node too.
     tap(node, what = 'output') {
-      (what === 'drums' ? drumBus : limiter).connect(node);
+      (what === 'drums' ? drumDelay : limiter).connect(node);
     },
     untap(node) {
-      for (const from of [limiter, drumBus]) {
+      for (const from of [limiter, drumDelay]) {
         try { from.disconnect(node); } catch { /* wasn't connected */ }
       }
     },

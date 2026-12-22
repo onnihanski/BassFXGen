@@ -14,7 +14,7 @@ const read = (path) => JSON.parse(readFileSync(new URL(path, import.meta.url), '
 const b2 = read('../vendor/msplus-kit/data/b2four/effects.json').effects;
 const g2 = read('../vendor/msplus-kit/data/g2four/effects.json').effects;
 const find = (list, name) => list.find((e) => e.name === name);
-const KINDS = new Set(['pass', 'eq', 'comp', 'envfilter', 'lfofilter', 'drive', 'amp', 'chorus', 'phaser', 'tremolo', 'pan', 'ring', 'pitch', 'delay', 'reverb', 'octave', 'vibe', 'gate', 'swell', 'synth']);
+const KINDS = new Set(['pass', 'eq', 'comp', 'envfilter', 'drive', 'amp', 'chorus', 'phaser', 'tremolo', 'pan', 'ring', 'pitch', 'delay', 'reverb', 'octave', 'vibe', 'gate', 'swell', 'synth']);
 const FREQ_KEYS = ['freq', 'base', 'toneHz', 'dampHz', 'cabLowpass', 'cabHighpass', 'smoothHz', 'trackHz', 'baseHz'];
 
 // Every number in a plan must be usable by Web Audio.
@@ -159,6 +159,49 @@ test('reverb styles (#184): plates start dense and stay bright, rooms and halls 
   }
   const plateFx = find(b2, 'PLATE REVERB');
   assert.equal(planFor(plateFx, startValues(plateFx)).style, 'plate');
+});
+
+test('pitch shifters (#186): each effect gets the right shifter, HARMONY intervals come from Zoom\'s table', () => {
+  const shifters = { PITCHSHIFT: 'poly', 'BASS POLYPHONIC PITCH SHIFTER': 'poly', 'BASS MONO PITCH SHIFTER': 'mono', 'HARMONY PITCH SHIFTER': 'mono' };
+  for (const [name, shifter] of Object.entries(shifters)) {
+    const p = planFor(find(b2, name), startValues(find(b2, name)));
+    assert.deepEqual([p.kind, p.shifter, p.voices.length], ['pitch', shifter, 1], name);
+  }
+  const detune = find(b2, 'BASS DETUNE');
+  assert.equal(planFor(detune, startValues(detune)).shifter, undefined);
+  const harmony = find(b2, 'HARMONY PITCH SHIFTER');
+  const semis = (SCALE) => planFor(harmony, { ...startValues(harmony), SCALE }).voices[0].semitones;
+  const scales = harmony.params.find((p) => p.name === 'SCALE').values;
+  assert.deepEqual(scales.map(semis), [-9, -7, -5, -4, -3, 3, 4, 5, 7, 9]);
+  const shift = find(b2, 'PITCHSHIFT');
+  const tone = (TONE) => planFor(shift, { ...startValues(shift), TONE }).toneHz;
+  assert.ok(tone(2) < tone(9));
+});
+
+test('moving filters (#188): direction, sensitivity and the generator at rest', () => {
+  const plan = (list, name, values = {}, opts) => planFor(find(list, name), { ...startValues(find(list, name)), ...values }, opts);
+  const wah = (SENSE) => plan(b2, 'BASS AUTO WAH', { SENSE });
+  assert.deepEqual([wah(5).down, wah(-5).down], [false, true]);
+  assert.equal(wah(5).sense, wah(-5).sense);
+  assert.ok(wah(-9).sense > wah(-1).sense);
+  assert.equal(plan(b2, 'AUTO FILTER', { MODE: 'DOWN' }).down, true);
+  const mxr = (ATTACK) => plan(b2, 'ENVELOPE FILTER', { ATTACK }).attackMs;
+  assert.ok(mxr(90) < mxr(10), 'ATTACK up = opens faster');
+  // Nobody presses the foot switch: the filter rests at FREQ1, whatever FREQ2 says.
+  const gen = (FREQ2) => plan(b2, 'ENVELOPE GENERATOR FILTER', { FREQ1: 50, FREQ2, TYPE: 'HPF4' });
+  assert.deepEqual(gen(10), gen(90));
+  assert.deepEqual(gen(10).bands.map((b) => b.type), ['highpass', 'highpass']);
+  const seq = plan(b2, 'SEQUENCE FILTER', { STEP: 5, PATTERN: 2 });
+  assert.deepEqual([seq.wave, seq.steps.length], ['steps', 5]);
+  assert.equal(plan(g2, 'LFO FILTER', { WAVE: 'SAWUP' }, { guitar: true }).wave, 'sawup');
+});
+
+test('HARMONY follows KEY (#188): the plan carries the scale', () => {
+  const fx = find(b2, 'HARMONY PITCH SHIFTER');
+  const h = (SCALE, KEY) => planFor(fx, { ...startValues(fx), SCALE, KEY }).harmony;
+  assert.deepEqual(h('3', 'G'), { root: 7, minor: false, steps: 2 });
+  assert.deepEqual(h('-m', 'A'), { root: 9, minor: true, steps: -2 });
+  assert.deepEqual(h('-6', 'C'), { root: 0, minor: false, steps: -5 });
 });
 
 test('chain plan: footswitch, shape and effects heard dry', () => {

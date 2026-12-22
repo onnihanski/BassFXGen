@@ -1,7 +1,8 @@
 // "Listen" (#94): sample-by-sample effects that plain Web Audio nodes can't do
-// well: a tracking octave down, a noise gate, a slow-attack swell and a simple
-// pitch-following synth. Pure (no Web Audio), so node --test can check them;
-// js/preview-worklet.js runs them in the browser's audio thread.
+// well: a tracking octave down, a noise gate, a slow-attack swell, moving
+// filters, a note-following pitch shifter and a simple synth. Pure (no Web Audio),
+// so node --test can check them; js/preview-worklet.js runs them in the browser's
+// audio thread.
 //
 // They imitate the kind of effect, not Zoom's version. Times, thresholds and
 // filter settings are GUESSES.
@@ -158,6 +159,257 @@ export class OctaveDivider {
         this.hi = this.hiC * this.hi + (1 - this.hiC) * y;
         y += this.loGain * this.lo + this.hiGain * (y - this.hi);
       }
+      output[i] = y;
+    }
+  }
+}
+
+// Pitch shifter for single notes (#186). It reads the last moments of the sound
+// faster or slower than they came in; when it runs out of room it jumps back or
+// ahead by whole cycles of the note, found by comparing the sound with itself
+// (the well-known WSOLA idea), so the seams line up and the note stays in tune.
+// About 20 ms late on average. Chords have no single cycle to line up: those use
+// the Signalsmith Stretch library (js/preview-audio.js).
+export class MonoShifter {
+  constructor(sr) {
+    this.sr = sr;
+    this.level = new Envelope(sr, 1, 60);
+    this.note = null; // the pitch class the harmony follows now
+    this.heard = null; // a new one, waiting to be sure
+    this.agreed = 0;
+    this.minLag = Math.round(0.006 * sr);
+    this.maxLag = Math.round(0.042 * sr); // a bit over one cycle of 24 Hz
+    this.compare = Math.round(0.03 * sr); // how much sound each comparison looks at
+    this.stride = Math.max(1, Math.round(sr / 8000)); // coarse search first
+    let n = 1;
+    while (n < sr * 0.25) n *= 2;
+    this.buf = new Float32Array(n);
+    this.mask = n - 1;
+    this.w = 0;
+    this.fade = 0; // samples left of the current cross-fade
+    this.fadeLength = 1;
+    this.delay = this.maxLag;
+    this.from = this.delay; // the tap being faded out
+    this.set({});
+  }
+  // harmony { root, minor, steps }: the shift follows the played note in a scale (#188);
+  // semitones is used until a note is recognised.
+  set({ semitones = 0, harmony = null }) {
+    this.semitones = semitones;
+    this.harmony = harmony;
+    this.tune();
+  }
+  tune() {
+    const semis = this.harmony && this.note !== null ? scaleShift(this.note, this.harmony) : this.semitones;
+    this.ratio = 2 ** (semis / 12);
+  }
+  // Every 10 ms: which note is this? A new one counts when two looks in a row agree.
+  follow(x) {
+    const loud = this.level.next(x) > 0.004;
+    if (this.w % Math.round(0.01 * this.sr) || !loud) return;
+    const period = this.findPeriod();
+    if (!period) return;
+    const pitch = 69 + 12 * Math.log2(this.sr / period / 440);
+    const near = Math.round(pitch);
+    if (Math.abs(pitch - near) > 0.4) return; // between two notes: a slide or a bend
+    const pc = ((near % 12) + 12) % 12;
+    this.agreed = pc === this.heard ? this.agreed + 1 : 1;
+    this.heard = pc;
+    if (this.agreed >= 2 && pc !== this.note) {
+      this.note = pc;
+      this.tune();
+    }
+  }
+  // The length of one cycle in samples, or 0 when the sound doesn't repeat (28 to 700 Hz).
+  findPeriod() {
+    const step = this.stride;
+    const lo = Math.floor(this.sr / 700 / step);
+    const hi = Math.ceil(this.maxLag / step);
+    const scores = (this.scores ??= new Float32Array(hi + 1));
+    let top = 0;
+    for (let i = lo; i <= hi; i++) {
+      scores[i] = this.likeness(this.w, this.w - i * step, step);
+      // The falling start is the sound being like itself, not a repeat.
+      if (i > lo && scores[i] > top && scores[i] >= scores[i - 1]) top = scores[i];
+    }
+    if (top < 0.8) return 0;
+    // Two or three cycles match as well as one: take the first good match.
+    let first = 0;
+    for (let i = lo + 1; i < hi && !first; i++) {
+      if (scores[i] > top - 0.06 && scores[i] >= scores[i - 1] && scores[i] >= scores[i + 1]) first = i * step;
+    }
+    if (!first) return 0;
+    // Measure finely over one cycle, then over as many as fit, for accuracy.
+    const fine = (about, reach) => {
+      let best = about;
+      let score = -Infinity;
+      for (let lag = about - reach; lag <= about + reach; lag++) {
+        const v = this.likeness(this.w, this.w - lag, step);
+        if (v > score) { score = v; best = lag; }
+      }
+      return best;
+    };
+    let period = fine(first, step);
+    for (let n = 2; n * period <= this.maxLag; n *= 2) period = fine(Math.round(n * period), n) / n;
+    return period;
+  }
+  read(delay) {
+    const at = this.w - delay;
+    const i = Math.floor(at);
+    const f = at - i;
+    const a = this.buf[i & this.mask];
+    return a + f * (this.buf[(i + 1) & this.mask] - a);
+  }
+  // How alike the sound just before two points is (1 = the same).
+  likeness(a, b, step) {
+    let ab = 0;
+    let aa = 1e-9;
+    let bb = 1e-9;
+    for (let j = 0; j < this.compare; j += step) {
+      const x = this.buf[(a - j) & this.mask];
+      const y = this.buf[(b - j) & this.mask];
+      ab += x * y;
+      aa += x * x;
+      bb += y * y;
+    }
+    return ab / Math.sqrt(aa * bb);
+  }
+  // The jump that lands on the most similar spot. sign: +1 ahead, -1 back.
+  bestLag(sign) {
+    const at = Math.round(this.w - this.delay);
+    let best = this.minLag;
+    let score = -Infinity;
+    for (let lag = this.minLag; lag <= this.maxLag; lag += this.stride) {
+      const v = this.likeness(at, at + sign * lag, this.stride);
+      if (v > score) { score = v; best = lag; }
+    }
+    const centre = best;
+    for (let lag = centre - this.stride + 1; lag < centre + this.stride; lag++) {
+      const v = this.likeness(at, at + sign * lag, this.stride);
+      if (v > score) { score = v; best = lag; }
+    }
+    return best;
+  }
+  process(input, output) {
+    for (let i = 0; i < input.length; i++) {
+      if (this.harmony) this.follow(input[i]);
+      const drift = 1 - this.ratio; // how the delay changes per sample
+      const speed = Math.abs(drift);
+      this.buf[this.w & this.mask] = input[i];
+      if (this.fade <= 0 && speed > 1e-6) {
+        const length = Math.round(Math.min(0.008 * this.sr, (0.5 * this.minLag) / speed));
+        const ahead = drift > 0 && this.delay >= this.maxLag + 2;
+        const back = drift < 0 && this.delay <= length * speed + 3;
+        if (ahead || back) {
+          const lag = this.bestLag(ahead ? 1 : -1);
+          this.from = this.delay;
+          this.delay += ahead ? -lag : lag;
+          this.fade = length;
+          this.fadeLength = length;
+        }
+      }
+      let y = this.read(this.delay);
+      if (this.fade > 0) {
+        const g = this.fade / this.fadeLength;
+        y += g * (this.read(this.from) - y);
+        this.from += drift;
+        this.fade--;
+      }
+      this.delay = Math.min(this.mask - this.compare - this.maxLag, Math.max(1, this.delay + drift));
+      output[i] = y;
+      this.w++;
+    }
+  }
+}
+
+// How far a harmony lies from a played note, in semitones (#188). note and root are
+// pitch classes (0 = C); steps counts scale steps (2 = a third up, -2 = a third down).
+// Notes outside the scale take the shift of the scale note just below them (GUESS).
+const MAJOR = [0, 2, 4, 5, 7, 9, 11];
+const MINOR = [0, 2, 3, 5, 7, 8, 10];
+export function scaleShift(note, { root = 0, minor = false, steps = 0 }) {
+  const scale = minor ? MINOR : MAJOR;
+  const above = (((note - root) % 12) + 12) % 12;
+  let degree = 6;
+  while (scale[degree] > above) degree--;
+  const to = degree + steps;
+  return scale[((to % 7) + 7) % 7] + 12 * Math.floor(to / 7) - scale[degree];
+}
+
+// A filter that moves with the playing or by itself (#188): envelope filters, auto-wahs,
+// sequence and LFO filters. The cutoff moves in octaves, not Hz, so a sweep sounds even.
+// source 'env': playing level x sense opens it, levelling off at the top of the sweep.
+// source 'lfo': wave 'sine', 'tri', 'sawup', 'sawdown', 'steps' (a list of 0..1), 'random'.
+// The filter is the usual trapezoidal state-variable one, stable while it moves.
+export class SweepFilter {
+  constructor(sr) {
+    this.sr = sr;
+    this.env = new Envelope(sr);
+    this.ic = new Float64Array(6); // three filters, two memories each
+    this.phase = 0;
+    this.step = 0;
+    this.seed = 1;
+    this.rand = 0.5;
+    this.move = 0;
+    this.tick = 0;
+    this.g = 0;
+    this.set({});
+  }
+  set({ source = 'env', type = 'lowpass', poles = 2, base = 110, octaves = 4, down = false, sense = 3, attackMs = 8, releaseMs = 160, wave = 'sine', steps = null, rate = 2, glideMs = 3, q = 2, formant = 0 }) {
+    Object.assign(this, { source, type, poles, base, octaves, down, sense, wave, steps, rate, q, formant });
+    this.env.set(attackMs, releaseMs);
+    this.glide = coef(glideMs, this.sr);
+  }
+  wander() {
+    this.seed = (Math.imul(this.seed, 1664525) + 1013904223) >>> 0;
+    return this.seed / 2 ** 32;
+  }
+  // Where the sweep is, 0..1.
+  position(x) {
+    if (this.source === 'env') return 1 - Math.exp(-this.sense * this.env.next(x));
+    this.phase += this.rate / this.sr;
+    if (this.phase >= 1) {
+      this.phase -= 1;
+      this.step++;
+      this.rand = this.wander();
+    }
+    const u = this.phase;
+    let to;
+    if (this.wave === 'steps' && this.steps?.length) to = this.steps[this.step % this.steps.length];
+    else if (this.wave === 'random') to = this.rand;
+    else if (this.wave === 'tri') to = 1 - Math.abs(2 * u - 1);
+    else if (this.wave === 'sawup') to = u;
+    else if (this.wave === 'sawdown') to = 1 - u;
+    else to = 0.5 - 0.5 * Math.cos(2 * Math.PI * u);
+    this.move = this.glide * this.move + (1 - this.glide) * to;
+    return this.move;
+  }
+  // One state-variable filter; n picks its memories.
+  filter(x, n, g, k) {
+    const ic = this.ic;
+    const a1 = 1 / (1 + g * (g + k));
+    const v3 = x - ic[n + 1];
+    const v1 = a1 * ic[n] + a1 * g * v3;
+    const v2 = ic[n + 1] + g * v1;
+    ic[n] = 2 * v1 - ic[n];
+    ic[n + 1] = 2 * v2 - ic[n + 1];
+    if (this.type === 'lowpass') return v2;
+    if (this.type === 'highpass') return x - k * v1 - v2;
+    return k * v1; // band-pass, as loud as the input at its peak
+  }
+  process(input, output) {
+    const k = 1 / this.q;
+    for (let i = 0; i < input.length; i++) {
+      const x = input[i];
+      const at = this.position(x);
+      if (this.tick++ % 8 === 0) {
+        const f = this.base * 2 ** (this.octaves * (this.down ? 1 - at : at));
+        this.g = Math.tan(Math.PI * Math.min(0.45, f / this.sr));
+        this.g2 = Math.tan(Math.PI * Math.min(0.45, (f * (this.formant || 1)) / this.sr));
+      }
+      let y = this.filter(x, 0, this.g, k);
+      if (this.poles === 4) y = this.filter(y, 2, this.g, 1.4);
+      if (this.formant) y += 0.6 * this.filter(x, 4, this.g2, k);
       output[i] = y;
     }
   }
@@ -441,6 +693,8 @@ export class Compressor {
 export const DSP = {
   octave: OctaveDivider,
   vibe: Vibe,
+  shift: MonoShifter,
+  envfilter: SweepFilter,
   gate: Gate,
   swell: Swell,
   synth: MonoSynth,

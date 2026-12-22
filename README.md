@@ -96,6 +96,8 @@ The code is released under the [MIT License](LICENSE).
   [thammer/zoom-explorer](https://github.com/thammer/zoom-explorer),
   Copyright (c) 2024-2025 Thomas Hammer, MIT License.
 - Protocol notes also from [mungewell/zoom-zt2](https://github.com/mungewell/zoom-zt2) (MIT).
+- Listen's chord-capable pitch shifter is [Signalsmith Stretch](https://signalsmith-audio.co.uk/code/stretch/)
+  (`vendor/signalsmith-stretch/`), Copyright (c) 2022 Geraint Luff / Signalsmith Audio Ltd., MIT License.
 - Zoom's manuals and effect lists are not part of this repository and not covered by its
   license; [`docs/README.md`](docs/README.md) links them.
 

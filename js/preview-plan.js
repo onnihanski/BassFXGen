@@ -67,6 +67,11 @@ export function knobs(effect, values) {
       const p = find([].concat(names));
       return p ? values[p.name] : fallback;
     },
+    // The knob's lowest and highest number.
+    span(names) {
+      const p = find([].concat(names));
+      return p ? span(p) : [0, 1];
+    },
     // 0..1 from the bottom to the top of the knob.
     unit(names, fallback = 0.5) {
       const p = find([].concat(names));
@@ -261,7 +266,7 @@ function graphicBands(effect, values) {
     .map((p) => ({ type: 'peaking', freq: hzOf(p.name), gain: clamp(Number(values[p.name]), -15, 15), q: 1.4 }));
 }
 
-function filterPlan(effect, k, values) {
+function filterPlan(effect, k, values, { guitar }) {
   const n = effect.name;
   const out = k.level();
   const graphic = graphicBands(effect, values);
@@ -290,44 +295,101 @@ function filterPlan(effect, k, values) {
       { type: 'highshelf', freq: 3500, gain: 9 * k.unit('TREBLE', 0), q: 0.7 },
     ], wet: 1, dry: 0, out };
   }
-  if (/SEQUENCE|LFO FILTER|RANDOM FILTER|STEP FILTER/.test(n)) {
-    return {
-      kind: 'lfofilter',
-      type: 'lowpass',
-      wave: /LFO/.test(n) ? 'sine' : 'square',
-      base: 180,
-      range: 2400,
-      rate: logMap(k.unit(['SPEED', 'RATE'], 0.4), 0.5, 10),
-      q: 1 + 14 * k.unit(['RESO'], 0.5),
-      ...mixOf(k),
-      out,
-    };
+  if (/SEQUENCE|LFO FILTER|RANDOM FILTER|STEP FILTER/.test(n)) return sweepPlan(n, k, { out, guitar });
+  if (/ENVELOPE GENERATOR/.test(n)) {
+    // Zoom: "controlled using the foot switch", which glides from FREQ1 to FREQ2. Nobody
+    // presses it here, so the filter rests at FREQ1 ("when the foot switch is off").
+    const type = filterType(k, 'lowpass');
+    const band = { type, freq: logMap(k.unit('FREQ1'), 60, 8000), gain: 0, q: filterQ(k.unit('RESO', 0.3)) };
+    return { kind: 'eq', bands: /4$/.test(String(k.raw('TYPE', ''))) ? [band, { ...band, q: 0.7 }] : [band], ...mixOf(k), out };
   }
-  // Envelope filters and auto-wahs: the filter opens as you play harder.
-  const sense = k.unit(['SENSE', 'THRSHLD', 'THRSH', 'RANGE'], 0.6);
-  const reso = k.unit(['RESO', 'PEAK', 'Q'], 0.5);
-  const down = /DOWN/.test(String(k.raw('MODE', '')));
-  let type = 'bandpass';
-  const t = String(k.raw('TYPE', ''));
-  if (/^HPF/.test(t)) type = 'highpass';
-  else if (/^LPF/.test(t) || /Z TRON|ENVELOPE FILTER|AUTO FILTER/.test(n)) type = 'lowpass';
-  let base = 220;
-  let range = 300 + 2600 * sense;
-  if (k.has('FREQ1') && k.has('FREQ2')) {
-    base = logMap(k.unit('FREQ1'), 100, 4000);
-    range = logMap(k.unit('FREQ2'), 100, 4000) - base;
-  }
-  if (down) { base += range; range = -range; }
-  const attackRaw = k.raw(['ATTACK', 'ATTCK']);
+  // Envelope filters and auto-wahs: the filter moves as you play harder
+  // (js/preview-dsp.js SweepFilter, #188). SENSE below zero is read as "sweeps down",
+  // as other Zoom filters say with MODE; Zoom's list doesn't explain it (GUESS).
+  const senseValue = Number(k.raw('SENSE', 0));
+  const signedSense = k.has('SENSE') && k.span('SENSE')[0] < 0;
+  const sense = signedSense ? clamp(Math.abs(senseValue) / k.span('SENSE')[1], 0, 1) : k.unit(['SENSE', 'THRSHLD'], 0.6);
+  const down = /DOWN/.test(String(k.raw('MODE', ''))) || (signedSense && senseValue < 0);
+  const reso = k.unit(['RESO', 'PEAK'], 0.5);
+  const mxr = /^ENVELOPE FILTER/.test(n);
+  const cry = /CRY/.test(n);
+  // Q-Tron "in LP mode" (Zoom); the MXR is two low-pass-like stages; wahs are band-passes.
+  const type = /Z TRON|ENVELOPE FILTER|AUTO FILTER|RESONANCE/.test(n) ? 'lowpass' : 'bandpass';
+  const base = (guitar ? 220 : 110) * (cry ? 2 ** (1.5 * k.unit('RANGE', 0.4)) : 1);
+  const octaves = cry ? 2.5 : 4;
+  // Attack: the MXR's knob opens the filter faster when turned up (Analog Man's manual for
+  // its remake of the same circuit). AUTO FILTER has "a sharp envelope" (Zoom).
+  const attackMs = mxr ? logMap(1 - k.unit('ATTACK', 0.5), 2, 80) : /AUTO FILTER/.test(n) ? 2 : 8;
+  const q = filterQ(reso);
   return {
     kind: 'envfilter',
+    source: 'env',
     type,
+    poles: 2,
     base,
-    range,
-    q: type === 'bandpass' ? 1.5 + 8 * reso : 1 + 14 * reso,
-    smoothHz: attackRaw === 'FAST' ? 25 : attackRaw === 'SLOW' ? 5 : logMap(1 - k.unit(['ATTACK', 'SPEED'], 0.5), 3, 30),
+    octaves,
+    down,
+    // SENSE as a gain on the playing level: at the top even soft notes open it fully.
+    // The MXR leaves the factory at THRSHLD 8 of 100, so its low end must already work.
+    sense: sense > 0 || !signedSense ? logMap(sense, mxr ? 2.5 : 0.6, mxr ? 14 : 10) : 0,
+    attackMs,
+    releaseMs: /AUTO FILTER/.test(n) ? 90 : 160,
+    q,
+    // A talking modulator has two peaks, like the first two formants of a voice.
+    formant: cry ? 2.6 : 0,
     ...mixOf(k),
     // A narrow band-pass lets little through: lift it back up.
+    out: type === 'bandpass' ? out * (2 + 2.5 * reso) : out,
+  };
+}
+
+// Resonance knob 0..1 to a filter Q (GUESS).
+const filterQ = (reso) => 0.8 * 10 ** reso;
+const filterType = (k, fallback) => {
+  const t = String(k.raw('TYPE', ''));
+  return /^HPF/.test(t) ? 'highpass' : /^BPF/.test(t) ? 'bandpass' : /^LPF/.test(t) ? 'lowpass' : fallback;
+};
+
+// SEQUENCE FILTER's eight patterns: Zoom numbers them but doesn't show them, so these
+// are made up (GUESS). 0 = closed, 1 = open; STEP uses the first 2 to 8 values.
+const STEP_PATTERNS = [
+  [0, 1, 0, 1, 0, 1, 0, 1],
+  [0, 0.33, 0.67, 1, 0, 0.33, 0.67, 1],
+  [1, 0.67, 0.33, 0, 1, 0.67, 0.33, 0],
+  [0, 0.5, 1, 0.5, 0, 0.5, 1, 0.5],
+  [0, 0.14, 0.29, 0.43, 0.57, 0.71, 0.86, 1],
+  [1, 0, 0.6, 0, 0.8, 0, 0.4, 0],
+  [0.2, 0.9, 0.4, 0, 0.7, 0.3, 1, 0.5],
+  [1, 1, 0, 0.5, 1, 0, 0.5, 0],
+];
+
+// Filters that move by themselves: steps, a wave, or at random (#188).
+function sweepPlan(n, k, { out, guitar }) {
+  const steps = /SEQUENCE/.test(n)
+    ? STEP_PATTERNS[clamp(k.value(['PATTERN', 'PTTRN'], 1), 1, 8) - 1].slice(0, clamp(k.value('STEP', 8), 2, 8))
+    : null;
+  const wave = steps ? 'steps' : /LFO/.test(n) ? String(k.raw('WAVE', 'SINE')).toLowerCase() : 'random';
+  const depth = k.unit('DEPTH', 1);
+  const octaves = 4 * depth;
+  const reso = k.unit('RESO', 0.5);
+  const type = filterType(k, /LFO|STEP/.test(n) ? 'lowpass' : 'bandpass');
+  return {
+    kind: 'envfilter',
+    source: 'lfo',
+    type,
+    poles: 2,
+    base: (guitar ? 220 : 130) * 2 ** ((4 - octaves) / 2),
+    octaves,
+    down: false,
+    wave,
+    steps,
+    // Turns of the wave, or steps, per second.
+    rate: /LFO/.test(n) ? logMap(k.unit('RATE', 0.4), 0.1, 10) : logMap(k.unit(['SPEED', 'RATE'], 0.4), 1, 16),
+    // How smoothly one step slides into the next; STEP FILTER's SHAPE sets it.
+    glideMs: 3 + 60 * (1 - k.unit('SHAPE', 1)),
+    q: filterQ(reso),
+    formant: 0,
+    ...mixOf(k),
     out: type === 'bandpass' ? out * (2 + 2.5 * reso) : out,
   };
 }
@@ -432,6 +494,7 @@ function modulationPlan(effect, k, { guitar }) {
       kind: 'pitch',
       voices: [{ semitones: cents / 100, level: 1 }],
       preDelayMs: k.value('PRE DLY', 10),
+      toneHz: k.has('TONE') ? toneHz(k, ['TONE'], 700, 14000) : 14000,
       ...mixOf(k),
       out: 1,
     };
@@ -498,9 +561,21 @@ function modulationPlan(effect, k, { guitar }) {
   };
 }
 
-// Major-scale steps for HARMONY PITCH SHIFTER's SCALE (-6..6): a GUESS that it counts scale degrees.
-const MAJOR = [0, 2, 4, 5, 7, 9, 11, 12];
-const scaleSemis = (s) => Math.sign(s) * MAJOR[Math.min(7, Math.abs(s))];
+// HARMONY PITCH SHIFTER's SCALE is an interval (Zoom's Effects List, table 1): "3" is
+// a third up in the major scale, "-m" a third down in the minor scale. KEY is "the tonic (root) of the
+// scale used" (Zoom), so the shifter picks the exact third, sixth, ... for each played
+// note (js/preview-dsp.js scaleShift, #188). The fixed size below is for playing without
+// AudioWorklet and until the first note is recognised.
+const INTERVALS = { m: 3, 3: 4, 4: 5, 5: 7, 6: 9 };
+const KEYS = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
+const scaleSteps = (scale) => {
+  const [, down, name] = /^(-?)(\w)$/.exec(String(scale)) ?? [];
+  return (down ? -1 : 1) * ((name === 'm' ? 3 : Number(name ?? 1)) - 1);
+};
+const scaleSemis = (scale) => {
+  const [, down, name] = /^(-?)(\w)$/.exec(String(scale)) ?? [];
+  return (down ? -1 : 1) * (INTERVALS[name] ?? 0);
+};
 
 function pitchPlan(effect, k, { guitar }) {
   const n = effect.name;
@@ -528,8 +603,11 @@ function pitchPlan(effect, k, { guitar }) {
   }
   const voices = [];
   let mix;
+  let harmony = null;
   if (k.has('SCALE')) {
-    voices.push({ semitones: scaleSemis(k.value('SCALE', 3)), level: 1 });
+    const scale = k.raw('SCALE', '3');
+    voices.push({ semitones: scaleSemis(scale), level: 1 });
+    harmony = { root: Math.max(0, KEYS.indexOf(String(k.raw('KEY', 'C')))), minor: /m/.test(String(scale)), steps: scaleSteps(scale) };
     mix = mixOf(k, { defaultWet: 0.5, defaultDry: 1 });
   } else if (k.has('SHIFT', 'PITCH')) {
     voices.push({ semitones: k.value(['SHIFT', 'PITCH'], 0) + k.value('FINE', 0) / 100, level: 1 });
@@ -543,7 +621,20 @@ function pitchPlan(effect, k, { guitar }) {
   } else {
     return PASS(NOT_SIMULATED);
   }
-  return { kind: 'pitch', voices, preDelayMs: 0, ...mix, out: k.level() };
+  return {
+    kind: 'pitch',
+    voices,
+    preDelayMs: 0,
+    // Which shifter plays it (#186). 'mono': cycle by cycle, for the effects that follow
+    // one note at a time (Zoom: the mono one is "designed specifically for playing
+    // single notes"). 'poly': the Signalsmith Stretch library, which handles chords.
+    // 'delay': a doubler's few cents are fine as a plain moving delay.
+    shifter: /DOUBLER/.test(n) ? 'delay' : /MONO|HARMONY/.test(n) ? 'mono' : 'poly',
+    harmony,
+    toneHz: k.has('TONE') ? toneHz(k, ['TONE'], 700, 14000) : 14000,
+    ...mix,
+    out: k.level(),
+  };
 }
 
 // Synths: a saw or square wave that follows the played note through a
@@ -624,7 +715,7 @@ export function planFor(effect, values, opts = {}) {
   const k = knobs(effect, values ?? {});
   switch (effect.category) {
     case 'DYNAMICS': return dynamicsPlan(effect, k);
-    case 'FILTER': return filterPlan(effect, k, values);
+    case 'FILTER': return filterPlan(effect, k, values, opts);
     case 'DRIVE': return drivePlan(effect, k);
     case 'PREAMP':
     case 'BASS AMP':
