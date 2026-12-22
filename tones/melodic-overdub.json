@@ -1,0 +1,53 @@
+{
+  "id": "melodic-overdub",
+  "kind": "use-case",
+  "name": "Melodic bass, recorded last",
+  "goal": "A second melody on the bass, added when the rest of the song is there: every note round, close to the same level high and low on the neck, with a small room around it.",
+  "status": "UNTESTED",
+  "patchName": "Last Overdub",
+  "note": "UNTESTED. Made for recording at home over a finished song. Use a pick. Slot 3 is a microphone some way from the amp, so keep it low if your song has much reverb already.",
+  "references": [
+    {"song": "Lucy in the Sky with Diamonds", "artist": "The Beatles", "year": 1967, "player": "Paul McCartney"},
+    {"song": "With a Little Help from My Friends", "artist": "The Beatles", "year": 1967, "player": "Paul McCartney"}
+  ],
+  "sources": [
+    {"n": 1, "type": "engineer", "title": "Getting the Beatles' Pepper-era bass (Jerry Hammack, author of The Beatles Recording Reference Manuals, Produce Like a Pro, 2018)", "url": "https://producelikeapro.com/blog/classic-studio-techniques-getting-the-beatles-pepper-era-bass/", "opened": "2026-12-21"},
+    {"n": 2, "type": "interview", "title": "Paul McCartney on his life as a bassist (Tony Bacon, 1994, Reverb)", "url": "https://reverb.com/news/interview-paul-mccartney-on-his-life-as-a-bassist", "opened": "2026-12-21"},
+    {"n": 3, "type": "interview", "title": "Paul McCartney on his favourite basses, key lines and influential players (Tony Bacon, 1994, MusicRadar)", "url": "https://www.musicradar.com/news/classic-interview-paul-mccartney-on-his-favourite-basses-key-lines-and-influential-players", "opened": "2026-12-21"},
+    {"n": 4, "type": "engineer", "title": "Conversations with George Martin, Geoff Emerick and Ken Townsend (Tony Bacon, 1987, Reverb)", "url": "https://reverb.com/news/recording-sgt-peppers-unpublished-conversations-with-george-martin-geoff-emerick-and-ken-townsend-bacons-archive", "opened": "2026-12-21"},
+    {"n": 5, "type": "reference", "title": "Recording With a Little Help from My Friends (The Paul McCartney Project; quotes Emerick and Martin)", "url": "https://www.the-paulmccartney-project.com/session/recording-with-a-little-help-from-my-friends/amp/", "opened": "2026-12-21"},
+    {"n": 6, "type": "article", "title": "A guide to the gear on Sgt. Pepper (Christopher Scapelliti, Guitar World, 2019)", "url": "https://www.guitarworld.com/artists/guide-recording-equipment-and-instruments-featured-beatles-sgt-peppers-lonely-hearts-club-band", "opened": "2026-12-21"}
+  ],
+  "claims": [
+    {"label": "CONFIRMED", "text": "He often asked the others if they could leave the bass off and added it afterwards. Emerick says they usually replaced the bass part as an overdub.", "sources": [2, 4]},
+    {"label": "CONFIRMED", "text": "He calls the independent melodies his strongest thing on bass, and names Lucy in the Sky as one where plain root notes would have worked too.", "sources": [2, 3]},
+    {"label": "CONFIRMED", "text": "James Jamerson and Brian Wilson were his two biggest influences.", "sources": [2, 3]},
+    {"label": "CONFIRMED", "text": "He played with both pick and fingers, but took a pick when it was important, because he felt safer.", "sources": [3]},
+    {"label": "CONFIRMED", "text": "His main bass on the album was a Rickenbacker 4001S.", "sources": [1, 6]},
+    {"label": "CONFIRMED", "text": "Its main amps were a 1963 Fender Bassman and a 1966 Vox, both with two 12-inch speakers.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "Two microphones: one close to the cabinet and one about eight feet away. Emerick speaks of one about six feet away.", "sources": [1, 6]},
+    {"label": "CONFIRMED", "text": "A modified Altec compressor evened him out, so that the notes high on the neck sat level with the low ones. Hammack uses an 1176, as the closest he has.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "On With a Little Help the bass went through the studio's own monitor amp and an Altec cabinet, not the Bassman.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "That bass part was added late at night, at the end of March 1967. Emerick remembers him working on it, note by note, after the others had gone home.", "sources": [5]},
+    {"label": "DISPUTED", "text": "Whether that bass came before or after the vocals. The page's own sources don't agree.", "sources": [5]},
+    {"label": "MY GUESS", "text": "That he used a pick on these two songs, and which amp is on Lucy in the Sky.", "sources": []},
+    {"label": "MY GUESS", "text": "All settings.", "sources": []}
+  ],
+  "slots": [
+    {"effect": "b-man100", "why": "A Fender Bassman, one of the main amps of the sessions, though a later and larger model. With a Little Help used another amp, and the amp on Lucy in the Sky is not known. GAIN is down from 55, so that it is round and nearly clean. MID goes up from 55, and its place from 250 to 500 Hz, so that the melody speaks on small notes high on the neck. TREBLE is a little under its 63 for a soft top.", "values": {"BASS": 52, "MID-FREQ": "500 Hz", "MID": 66, "TREBLE": 58, "GAIN": 38, "DEEP": "OFF", "VOL": 56, "BLEND": 92}},
+    {"effect": "1176-limiter", "why": "The compressor, after the amp as in the studio, in the model Hammack uses as the closest he has. INPUT goes up from 40, so that it works on every note and the high ones keep up with the low ones. RELEASE stays at its starting value, since Zoom's list doesn't say which way its numbers run.", "values": {"INPUT": 46, "RATIO": "4:1", "RELEASE": 20, "OUTPUT": 36}},
+    {"effect": "air-reverb", "why": "The second microphone, about eight feet away. SIZE is under its starting value of 20 and MIX far under its 60, so it is air around the note and not an echo.", "values": {"SIZE": 14, "REFLECT": 6, "MIX": 18, "TAIL": "OFF"}}
+  ],
+  "overflow": {"risk": "medium", "note": "A large amp model, a limiter and a reverb."},
+  "play": [
+    "Learn the song's chords and tune first. Then play the notes that the singer leaves free: a third, a sixth or a run, and not only the root.",
+    "Pick over the middle of the strings, near the neck, with a medium pick, and let each note touch the next.",
+    "Record short pieces and repeat them until each phrase is right. That is how the second song here was done.",
+    "Go up the neck in the verses and come down to low roots for the chorus.",
+    "Stop now and then and listen to the song without the bass. If you miss nothing in a bar, leave that bar empty."
+  ],
+  "myBass": "Both pickups, tone knob half open. Flat or worn strings may help (MY GUESS). Leave the low B alone: this style lives on the upper four strings.",
+  "tooMuddy": {"text": "Less bottom from the amp.", "slot": 1, "knob": "BASS", "value": 38},
+  "tooThin": {"text": "More body under the high notes.", "slot": 1, "knob": "BASS", "value": 68},
+  "review": {"result": "PASS", "attempt": 1, "date": "2026-12-22", "scores": {"accuracy": 8, "specificity": 8, "usefulness": 8}, "objection": "Neither song is documented with the amp in slot 1: one used the studio monitor amp and the amp of the other is unknown, so this is a mix of the period and not the sound of either song.", "weakest": "The room in slot 3: it is printed onto an overdub for a finished song and cannot be taken away later.", "changedAfter": "After the pass only wording was softened: the compressor claim, two reasons and the note on strings."}
+}

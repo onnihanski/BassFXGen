@@ -6,7 +6,7 @@ The first 15 use cases are the original list; 15 more were added to reach 30.
 Every tone is UNTESTED until Onni has played it on the pedal.
 
 <!-- progress -->
-**Passed so far: 25 of 15 genres, 28 of 30 use cases.** Scores are accuracy/specificity/usefulness.
+**Passed so far: 25 of 15 genres, 29 of 30 use cases.** Scores are accuracy/specificity/usefulness.
 <!-- /progress -->
 
 ## Genres (32)
@@ -46,7 +46,7 @@ Every tone is UNTESTED until Onni has played it on the pedal.
 | 31 | funk-metal | Funk metal | A riff close to a slapped line, but played hard with a pick: an overdriven solid-state amp and the hallway it stands in, with a hole cut for the guitars. | passed, UNTESTED (8/9/8) |
 | 32 | rap-metal | Rap metal | One riff on the bass that a whole field can jump to: a clean, deep rig that is always on, and a dirty one on top of it that is raw but not fizzy. | passed, UNTESTED (8/8/8) |
 
-## Use cases (37)
+## Use cases (39)
 
 | # | id | Tone | Goal | Status |
 | --- | --- | --- | --- | --- |
@@ -87,3 +87,5 @@ Every tone is UNTESTED until Onni has played it on the pedal.
 | 35 | damped-tub | Damped notes with a huge bottom | The "super wonder nappy sound": short, tubby notes with as much bottom as possible and no ring after them, for the bassy last part of a slow song. | passed, UNTESTED (9/8/8) |
 | 36 | slide-bass | Two-string slide bass | Bass as the lead voice, played with a slide: long, growling notes that glide into each other in the same range as a low voice and a baritone sax. | BLOCKED: Four reviews without a pass. The settings were accepted in the last one; what failed is how the sources are reported, since most facts about his gear come second-hand. |
 | 37 | fuzz-entrance | Fuzz entrance in a quiet song | A song that starts without any bass, until one stamp brings in a wide, sputtering wall of fuzz under the last chorus. | passed, UNTESTED (8/8/8) |
+| 38 | filter-runs | Filtered line under chords | A bass line whose every pluck opens a filter softly and lets some of the bright string through, so that it sounds like a warm old synth under a second bass, or a keyboard, that plays the chords. | in progress |
+| 39 | melodic-overdub | Melodic bass, recorded last | A second melody on the bass, added when the rest of the song is there: every note round, close to the same level high and low on the neck, with a small room around it. | passed, UNTESTED (8/8/8) |
