@@ -6,10 +6,10 @@ The first 15 use cases are the original list; 15 more were added to reach 30.
 Every tone is UNTESTED until Onni has played it on the pedal.
 
 <!-- progress -->
-**Passed so far: 53 of 15 genres, 31 of 30 use cases.** Scores are accuracy/specificity/usefulness.
+**Passed so far: 54 of 15 genres, 31 of 30 use cases.** Scores are accuracy/specificity/usefulness.
 <!-- /progress -->
 
-## Genres (60)
+## Genres (61)
 
 | # | id | Tone | Goal | Status |
 | --- | --- | --- | --- | --- |
@@ -73,6 +73,7 @@ Every tone is UNTESTED until Onni has played it on the pedal.
 | 58 | robot-rock | Robotic desert dance-rock | A deep fuzz that talks: thick, buzzing bass pushed into an envelope filter and cut off hard by a gate, so that every picked note opens like a mouth over a stiff dance beat. | BLOCKED: Failed the fourth review 7/9/8: slot 3 stated as fact that the pedal's MXR envelope filter is the MXR Bass Envelope Filter that Shuman uses. That wording is corrected now, but the attempts are used up. |
 | 59 | power-pop | Nylon-and-pick power pop | The bass as the lead voice of a skinny-tie band: plump nylon-wound strings hit fast with a pick, through a clean valve amp with the treble turned nearly all the way up. It should be trebly but round, with a click and little metallic hiss. | passed, UNTESTED (9/8/8) |
 | 60 | glam-rock | Glam rock storyteller | A short-scale Gibson sound for a melodic early 70s rock band: thick in the low mids, smooth on top, mostly straight into the desk with an edge of amp behind it, lightly limited and always moving. | passed, UNTESTED (9/8/8) |
+| 61 | dubby-soul | Slow-burning dub soul | An R&B hit slowed down until it aches: a round flatwound bass, fat as in dub, through a big valve amp pushed into a warm, singing distortion that blooms on long notes. | passed, UNTESTED (8/8/8) |
 
 ## Use cases (40)
 

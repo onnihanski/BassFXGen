@@ -1,0 +1,45 @@
+{
+  "id": "dubby-soul",
+  "kind": "genre",
+  "name": "Slow-burning dub soul",
+  "goal": "An R&B hit slowed down until it aches: a round flatwound bass, fat as in dub, through a big valve amp pushed into a warm, singing distortion that blooms on long notes.",
+  "status": "UNTESTED",
+  "patchName": "Time Flies",
+  "note": "UNTESTED. Saved for Funny How Time Flies. This is amp distortion and not fuzz: long notes should bloom, and soft ones stay nearly clean.",
+  "references": [
+    {"song": "Funny How Time Flies (When You're Having Fun)", "artist": "Meshell Ndegeocello", "year": 2018, "player": "Meshell Ndegeocello"},
+    {"song": "Don't Disturb This Groove", "artist": "Meshell Ndegeocello", "year": 2018, "player": "Meshell Ndegeocello"}
+  ],
+  "sources": [
+    {"n": 1, "type": "interview", "title": "Meshell Ndegeocello: you're trying to express the inexpressible (Alison Richter, MusicRadar, 2019)", "url": "https://www.musicradar.com/news/meshell-ndegeocello-youre-trying-to-express-the-inexpressible-to-feed-your-heart", "opened": "2026-12-21"},
+    {"n": 2, "type": "interview", "title": "Touching bass with Meshell Ndegeocello (Reverb)", "url": "https://reverb.com/news/meshell-ndegeocello-interview", "opened": "2026-12-21"},
+    {"n": 3, "type": "interview", "title": "For Meshell Ndegeocello, the groove comes first (Nick Wells, Guitar World, 2023)", "url": "https://www.guitarworld.com/features/for-meshell-ndgeocello-the-groove-comes-first", "opened": "2026-12-21"},
+    {"n": 4, "type": "interview", "title": "The melody, the lyric and the beat (Nick Millevoi, Premier Guitar, 2018)", "url": "https://www.premierguitar.com/artists/meshell-ndegeocello-the-melody-the-lyric-and-the-beat", "opened": "2026-12-21"}
+  ],
+  "claims": [
+    {"label": "CONFIRMED", "text": "Funny How Time Flies has a Precision through a Hiwatt amp. She calls it the best distortion you could ever want. For the album she also names a 1974 Fender Jazz with flatwounds, and says that there is a lot of a bass called Olympic on the record.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "Her version of Don't Disturb This Groove takes a warm, island dub approach to a song with a machine-like bass line.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "In another interview she says that the man who persuaded her to switch to flatwounds was David Gamson.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "With a drummer who has a fat sound, she turns the front pickup down for a little more definition. With a tight, high-pitched one, her dubby tone works and fills the space. She says that she plays like a pop bass player who has listened to a lot of Family Man Barrett, and that she is also a Jaco-head.", "sources": [3]},
+    {"label": "CONFIRMED", "text": "The band recorded as if to tape, picked the best take and fixed what needed it.", "sources": [4]},
+    {"label": "CONFIRMED", "text": "An octave pedal, an envelope filter and a Malekko B:assmaster are in her gear, but neither source ties them to these songs.", "sources": [1, 4]},
+    {"label": "MY GUESS", "text": "That the Precision on Funny How Time Flies had flatwounds. The bass and amp on Don't Disturb This Groove are not given, and the cleaner setting for it is a guess.", "sources": []},
+    {"label": "MY GUESS", "text": "The amp model (the pedal has no Hiwatt, and her gear list of 2018 names Aguilar) and all settings.", "sources": []}
+  ],
+  "slots": [
+    {"effect": "high-eq", "why": "The flatwounds. It is before the amp, so that the distortion is made from a round note and gets its own edge from the amp, not from the strings. GAIN does nothing in LPF mode.", "values": {"TYPE": "LPF", "FREQ": "2.0 kHz", "GAIN": 0, "VOL": 82}},
+    {"effect": "ampg-svt", "why": "The big valve amp, pushed. A large, loud valve head stands in for the Hiwatt. GAIN goes up from 30 to where a firm note distorts and a soft one is nearly clean. MID at 450 Hz lets it sing, and BLEND 68 keeps a third of the plain note beside it, which is where the clean, deep dub bottom comes from.", "values": {"BASS": 3, "MID-FREQ": "450 Hz", "MID": 4, "TREBLE": 0, "GAIN": 58, "ULTRA": "OFF", "VOL": 60, "BLEND": 68}},
+    {"effect": "low-eq", "why": "The dubby bottom. After the amp it lifts the whole mix of plain and distorted sound, and does not push the amp harder.", "values": {"TYPE": "SHELF", "FREQ": "80 Hz", "GAIN": 3, "VOL": 76}},
+    {"effect": "high-eq", "why": "Takes off the fizz that the distortion adds above the note, so that it sings and stays warm. The first filter can't do this, because it is before the amp. No compressor: the amp already evens the note out, and the soft notes should stay soft. GAIN does nothing in LPF mode.", "values": {"TYPE": "LPF", "FREQ": "3.6 kHz", "GAIN": 0, "VOL": 80}}
+  ],
+  "overflow": {"risk": "low", "note": "One amp and three simple EQs."},
+  "play": [
+    "Play far behind the beat, with few notes, and let each one last until the next.",
+    "Funny How Time Flies: dig in on the first note of a phrase and let the amp carry it.",
+    "Don't Disturb This Groove: turn the GAIN of the amp down to 35 for the warm dub side, raise its VOL to match, and shorten the notes."
+  ],
+  "myBass": "Both pickups up for the dubby tone. If the drums are fat or the mix is crowded, turn the neck pickup down a little, as she does. With flatwounds, switch the first slot off. The low B suits the dub song, but distorted low notes blur, so stay above low E on the other.",
+  "tooMuddy": {"text": "Takes away the lift under 80 Hz, the one low boost that is not in the amp.", "slot": 3, "knob": "GAIN", "value": 0},
+  "tooThin": {"text": "More of the singing middle.", "slot": 2, "knob": "MID", "value": 8},
+  "review": {"result": "PASS", "attempt": 3, "date": "2026-12-22", "scores": {"accuracy": 8, "specificity": 8, "usefulness": 8}, "objection": "The patch is built for one song. The second reference only works after the player turns the amp's GAIN down by hand, and an Ampeg model stands in for the Hiwatt on a guess.", "weakest": "The tweak for too muddy only removes a small lift at 80 Hz; opening the first filter from 2.0 to 3.0 kHz may help more.", "changedAfter": "Wording only: the takes were fixed rather than built on, the Jaco half of her quote and the Aguilar in her gear list are given."}
+}
