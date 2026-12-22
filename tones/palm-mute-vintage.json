@@ -23,7 +23,7 @@
     {"label": "CONFIRMED", "text": "For years her bass was a Fender Precision with flatwounds and a high action.", "sources": [2]},
     {"label": "CONFIRMED", "text": "She played at low volume in the studio, through guitar amps: two Fender Super Reverbs, later smaller Versatone combos.", "sources": [2]},
     {"label": "CONFIRMED", "text": "Wouldn't It Be Nice is the Precision through a Fender Super Reverb 4x10 combo.", "sources": [3]},
-    {"label": "CONFIRMED", "text": "She gave more high end on Beach Boys dates, at Brian Wilson's request, and kept the low end in for singers like Andy Williams. A string bass played alongside her on Pet Sounds, so the lows on that record aren't hers alone.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "She gave more high end on Beach Boys dates, at Brian Wilson's request, and kept the low end in for singers like Andy Williams. A string bass was sometimes used along with her, as on Pet Sounds.", "sources": [1]},
     {"label": "CONFIRMED", "text": "On Wichita Lineman the song opens with her bouncy little part.", "sources": [3]},
     {"label": "CONFIRMED", "text": "Palm muting is more flexible than a fixed mute, but it ties your hand to the bridge.", "sources": [4]},
     {"label": "MY GUESS", "text": "Which bass and amp are on Wichita Lineman, and that the felt was on for these two songs. The pages describe her general habit.", "sources": []},
@@ -41,7 +41,8 @@
     "Pick the way you tap your foot: down on the beat, up between the beats. Kaye describes it that way for River Deep, Mountain High. (Guitar World)",
     "Use a hard pick and hit evenly; don't rest on open strings."
   ],
-  "myBass": "A headless bridge often has less room for the palm, so try the mute right on the saddles (MY GUESS). For the real thing, double a strip of felt and tape it on top of the strings close to the bridge, as she did; your hand is then free. Use the neck pickup, tone knob half open. The low B needs more palm than the G string.",
+  "myBass": "A headless bridge often has less room for the palm, so try the mute right on the saddles (MY GUESS). For the real thing, double a strip of felt and tape it on top of the strings close to the bridge, as she did; your hand is then free. Use the neck pickup, tone knob open at first. The low B needs more palm than the G string.",
   "tooMuddy": {"text": "Less low end from the amp.", "slot": 3, "knob": "BASS", "value": 38},
-  "tooThin": {"text": "More of the short thump.", "slot": 2, "knob": "120Hz", "value": 4}
+  "tooThin": {"text": "More of the short thump.", "slot": 2, "knob": "120Hz", "value": 4},
+  "review": {"result": "PASS", "attempt": 2, "date": "2026-12-22", "scores": {"accuracy": 8, "specificity": 8, "usefulness": 8}, "objection": "The defining part of the sound, the short decay, comes entirely from the hand; the patch itself is a mild tilt of the tone. The file says so openly.", "weakest": "800 Hz +2 in the EQ and MID 62 at 1.0 kHz in the amp lift nearly the same band twice.", "changedAfter": "Wording only: tone knob advice and the string bass claim were softened."}
 }

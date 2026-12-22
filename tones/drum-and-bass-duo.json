@@ -17,7 +17,7 @@
   ],
   "claims": [
     {"label": "CONFIRMED", "text": "Kerr emulates the top end of a guitar, fuzzes it and puts it through guitar amps.", "sources": [1]},
-    {"label": "CONFIRMED", "text": "The octave comes from an Electro-Harmonix POG2.", "sources": [1, 2, 3]},
+    {"label": "CONFIRMED", "text": "The octave comes from an Electro-Harmonix POG2.", "sources": [1, 2]},
     {"label": "CONFIRMED", "text": "He doesn't like the POG on its own; on a guitar, he says, it always sounded eggy. He says he uses only two of its settings.", "sources": [2]},
     {"label": "CONFIRMED", "text": "The article says he splits the signal to different amps. Kerr names Fender Super-Sonics and Bassmans in 2020; in 2021 he says all his guitar parts went through one cheap amp that he won't name.", "sources": [2, 3]},
     {"label": "CONFIRMED", "text": "The Z.Vex Mastotron fuzz is on Loose Change, and he doesn't think he has used it anywhere else, to keep that song's sound special. This patch doesn't aim at that song.", "sources": [2]},
@@ -34,8 +34,8 @@
   ],
   "slots": [
     {"effect": "bass-polyphonic-pitch-shifter", "why": "The POG2's job: a clean octave up. WET 68, above its starting value of 60, sends a strong upper voice into the fuzz, and DRY stays at its starting value of 80 so the low note leads. TONE 55, down from 90, softens the clean octave that slips past the fuzz.", "values": {"SHIFT": 12, "TONE": 55, "WET": 68, "DRY": 80}},
-    {"effect": "bass-fuzz-smile", "why": "The fuzz comes after the octave, as Kerr describes: make the top, then fuzz it. GAIN 66 is far above its starting value of 43. BALANCE 78 lets about a fifth of the unfuzzed sound past: mostly the plain low note, with a little clean octave in it.", "values": {"GAIN": 66, "TONE": 66, "BALANCE": 78, "VOL": 72}},
-    {"effect": "b-man100", "why": "The Fender Bassman model, an amp he names. MID 68 at 1 kHz puts the fuzzed octave where a guitar sits. GAIN 34 is far under its starting value of 55, because the fuzz already does the dirtying.", "values": {"BASS": 55, "MID-FREQ": "1.0 kHz", "MID": 68, "TREBLE": 56, "GAIN": 34, "DEEP": "OFF", "VOL": 52, "BLEND": 70}}
+    {"effect": "bass-fuzz-smile", "why": "The fuzz comes after the octave, as Kerr describes: make the top, then fuzz it. GAIN 66 is far above its starting value of 43. BALANCE 78 lets about a fifth of the unfuzzed sound past: the plain low note with a somewhat quieter, softened clean octave.", "values": {"GAIN": 66, "TONE": 66, "BALANCE": 78, "VOL": 72}},
+    {"effect": "b-man100", "why": "A Fender Bassman model, of the same family as an amp he names. MID 68 at 1 kHz puts the fuzzed octave where a guitar sits. GAIN 34 is far under its starting value of 55, because the fuzz already does the dirtying.", "values": {"BASS": 55, "MID-FREQ": "1.0 kHz", "MID": 68, "TREBLE": 56, "GAIN": 34, "DEEP": "OFF", "VOL": 52, "BLEND": 70}}
   ],
   "overflow": {"risk": "high", "note": "A polyphonic pitch shifter, a fuzz and an amp model together are a heavy load. If PROCESS OVERFLOW shows, remove B-MAN100 first; then use DRY on the pitch shifter, 70 for less mud and 90 for more weight (MY GUESS)."},
   "play": [
@@ -46,5 +46,6 @@
   ],
   "myBass": "Turn the volume full up and use the bridge pickup, or the bridge side of two, for a clear signal to track. Your low B covers his low tunings, but the octave may wobble on the lowest notes, so keep riffs at the 3rd fret of the B string (D) or higher (MY GUESS).",
   "tooMuddy": {"text": "Tighten the bottom of the amp.", "slot": 3, "knob": "BASS", "value": 38},
-  "tooThin": {"text": "More low end from the amp, without pushing the octave back.", "slot": 3, "knob": "BASS", "value": 68}
+  "tooThin": {"text": "More low end from the amp, without pushing the octave back.", "slot": 3, "knob": "BASS", "value": 68},
+  "review": {"result": "PASS", "attempt": 4, "date": "2026-12-22", "scores": {"accuracy": 8, "specificity": 8, "usefulness": 8}, "objection": "The fuzz hits the low note as well as the octave; only about a fifth of plain signal protects the low note, and it carries the bare octave Kerr dislikes.", "weakest": "BASS FUZZ SMILE at GAIN 66 and BALANCE 78 on the full-range signal: no source ties a Fuzz Face to Kerr."}
 }
