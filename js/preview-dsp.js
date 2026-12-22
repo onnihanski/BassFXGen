@@ -66,9 +66,17 @@ export class PitchTracker {
   }
 }
 
-// Analog-style octaver: a flip-flop flips on every cycle of the note (one
-// octave down) and a second one on every other flip (two octaves down). The
-// square waves follow the playing level and are rounded off by a low-pass.
+// Octaver. A flip-flop flips on every cycle of the note (one octave down) and a
+// second one on every other flip (two octaves down) (#182).
+// style 'analog' (BASS ANALOG OCTAVER): as in the Boss OC-2 type circuit (Valve
+//   Wizard's U-Boat write-up): the flip-flops switch the polarity of the
+//   low-passed input, so the sub keeps the note's own shape and dynamics. MOD
+//   (Zoom: "how much the octave below sound is modulated") is a slow chorus on
+//   the sub; its rate and depth are GUESSES. Below minHz the sub drops out: one
+//   user report says the pedal's analog octaver doesn't track at or below low E
+//   (GUESS from that report).
+// style 'clean' (BASS OCTAVER): rounded square waves that follow the playing
+//   level, with Zoom's LO and HI knobs as low and high shelves (5 = flat, GUESS).
 export class OctaveDivider {
   constructor(sr, { cutoffHz = 300 } = {}) {
     this.sr = sr;
@@ -78,14 +86,46 @@ export class OctaveDivider {
     this.flip2 = 1;
     this.smooth1 = 0;
     this.smooth2 = 0;
+    this.in1 = 0;
+    this.in2 = 0;
+    this.on = 0; // sub level while the tracker holds a usable pitch
+    this.onCoef = coef(15, sr);
+    this.lpIn = Math.exp((-2 * Math.PI * 1000) / sr); // the input filter before the switch
+    this.buf = new Float32Array(Math.ceil(sr * 0.03));
+    this.w = 0;
+    this.phase = 0;
+    this.lo = 0;
+    this.hi = 0;
+    this.loC = Math.exp((-2 * Math.PI * 150) / sr);
+    this.hiC = Math.exp((-2 * Math.PI * 2000) / sr);
     this.set({});
   }
   // sub1, sub2: levels of one and two octaves down; dry: the played note; toneHz: rounding.
-  set({ sub1 = 1, sub2 = 0, dry = 1, toneHz = 500 }) {
+  set({ sub1 = 1, sub2 = 0, dry = 1, toneHz = 500, style = 'clean', minHz = 0, mod = 0, loDb = 0, hiDb = 0 }) {
     this.sub1 = sub1;
     this.sub2 = sub2;
     this.dry = dry;
     this.tone = Math.exp((-2 * Math.PI * toneHz) / this.sr);
+    this.style = style;
+    this.minHz = minHz;
+    this.mod = mod;
+    this.loGain = dbToGain(loDb) - 1;
+    this.hiGain = dbToGain(hiDb) - 1;
+  }
+  // The sub through a slow modulated delay (MOD), mixed with itself.
+  chorus(x) {
+    const n = this.buf.length;
+    this.buf[this.w] = x;
+    this.phase += (2 * Math.PI * 0.7) / this.sr;
+    if (this.phase > 2 * Math.PI) this.phase -= 2 * Math.PI;
+    const d = (0.008 + 0.006 * this.mod * Math.sin(this.phase)) * this.sr;
+    let r = this.w - d;
+    while (r < 0) r += n;
+    const i = Math.floor(r);
+    const f = r - i;
+    const y = this.buf[i] * (1 - f) + this.buf[(i + 1) % n] * f;
+    this.w = (this.w + 1) % n;
+    return x * (1 - 0.5 * this.mod) + y * 0.5 * this.mod;
   }
   process(input, output) {
     for (let i = 0; i < input.length; i++) {
@@ -94,10 +134,31 @@ export class OctaveDivider {
         this.flip1 = -this.flip1;
         if (this.flip1 > 0) this.flip2 = -this.flip2;
       }
-      const e = this.env.next(x);
-      this.smooth1 = this.tone * this.smooth1 + (1 - this.tone) * this.flip1 * e;
-      this.smooth2 = this.tone * this.smooth2 + (1 - this.tone) * this.flip2 * e;
-      output[i] = this.dry * x + 1.4 * (this.sub1 * this.smooth1 + this.sub2 * this.smooth2);
+      const hz = this.tracker.hz;
+      const target = hz > 0 && hz >= this.minHz ? 1 : 0;
+      this.on = this.onCoef * this.on + (1 - this.onCoef) * target;
+      let sub;
+      if (this.style === 'analog') {
+        this.in1 = this.lpIn * this.in1 + (1 - this.lpIn) * x;
+        this.in2 = this.lpIn * this.in2 + (1 - this.lpIn) * this.in1;
+        const v = this.in2;
+        this.smooth1 = this.tone * this.smooth1 + (1 - this.tone) * this.flip1 * v;
+        this.smooth2 = this.tone * this.smooth2 + (1 - this.tone) * this.flip2 * v;
+        sub = 2 * (this.sub1 * this.smooth1 + this.sub2 * this.smooth2) * this.on;
+        if (this.mod > 0) sub = this.chorus(sub);
+      } else {
+        const e = this.env.next(x);
+        this.smooth1 = this.tone * this.smooth1 + (1 - this.tone) * this.flip1 * e;
+        this.smooth2 = this.tone * this.smooth2 + (1 - this.tone) * this.flip2 * e;
+        sub = 1.4 * (this.sub1 * this.smooth1 + this.sub2 * this.smooth2) * this.on;
+      }
+      let y = this.dry * x + sub;
+      if (this.loGain || this.hiGain) {
+        this.lo = this.loC * this.lo + (1 - this.loC) * y;
+        this.hi = this.hiC * this.hi + (1 - this.hiC) * y;
+        y += this.loGain * this.lo + this.hiGain * (y - this.hi);
+      }
+      output[i] = y;
     }
   }
 }

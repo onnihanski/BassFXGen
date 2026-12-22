@@ -121,7 +121,14 @@ test('knobs move the sound the right way', () => {
   assert.equal(oct.kind, 'octave');
   assert.equal(oct.sub1, 1);
   assert.equal(oct.dry, 0);
+  assert.equal(oct.innerDry, 0);
+  assert.equal(oct.style, 'clean');
   assert.equal(oct.trackHz, 100);
+  assert.equal(planFor(octaver, { ...startValues(octaver), LO: 5, HI: 5 }).loDb, 0);
+  assert.ok(planFor(octaver, { ...startValues(octaver), LO: 10 }).loDb > 0);
+  const analog = find(b2, 'BASS ANALOG OCTAVER');
+  const an = planFor(analog, { ...startValues(analog), OCT1: 100, MOD: 50, DRY: 80 });
+  assert.deepEqual([an.style, an.minHz, an.mod, an.dry, an.innerDry], ['analog', 42, 0.5, 0.8, 0]);
 
   const swell = find(b2, 'SLOW ATTACK');
   assert.ok(planFor(swell, { ...startValues(swell), TIME: 40 }).attackMs > planFor(swell, { ...startValues(swell), TIME: 5 }).attackMs);

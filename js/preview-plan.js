@@ -497,10 +497,18 @@ function pitchPlan(effect, k, { guitar }) {
       kind: 'octave',
       sub1: k.unit(['OCT1', 'OCT'], 0),
       sub2: k.unit('OCT2', 0),
-      toneHz: k.has('TONE') ? logMap(k.unit('TONE'), 150, 1500) : 500,
+      // js/preview-dsp.js OctaveDivider (#182): the analog one switches the input's polarity.
+      style: /ANALOG/.test(n) ? 'analog' : 'clean',
+      minHz: /ANALOG/.test(n) && !guitar ? 42 : 0,
+      mod: k.unit('MOD', 0),
+      loDb: k.has('LO') ? 2.4 * (k.value('LO', 5) - 5) : 0,
+      hiDb: k.has('HI') ? 2.4 * (k.value('HI', 5) - 5) : 0,
+      toneHz: k.has('TONE') ? logMap(k.unit('TONE'), 150, 1500) : /ANALOG/.test(n) ? 700 : 500,
       trackHz: trackHz(guitar),
       wet: 1,
-      dry: k.unit('DRY', 1),
+      // With LO/HI the shelves shape the played note too, so the dry mix happens inside.
+      dry: k.has('LO', 'HI') ? 0 : k.unit('DRY', 1),
+      innerDry: k.has('LO', 'HI') ? k.unit('DRY', 1) : 0,
       out: k.level(),
     };
   }

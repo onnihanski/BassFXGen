@@ -22,7 +22,7 @@ export async function loadWorklet(ctx) {
 // does wet, dry and output level).
 function dspParams(p) {
   switch (p.kind) {
-    case 'octave': return { sub1: p.sub1, sub2: p.sub2, toneHz: p.toneHz, dry: 0 };
+    case 'octave': return { sub1: p.sub1, sub2: p.sub2, toneHz: p.toneHz, style: p.style, minHz: p.minHz, mod: p.mod, loDb: p.loDb, hiDb: p.hiDb, dry: p.innerDry ?? 0 };
     case 'gate': return { thresholdDb: p.thresholdDb, releaseMs: p.releaseMs };
     case 'swell': return { attackMs: p.attackMs, curve: p.curve };
     case 'comp': return {
