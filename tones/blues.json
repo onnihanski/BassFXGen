@@ -46,5 +46,6 @@
   ],
   "myBass": "If your bass has two pickups, use both for a Jazz Bass kind of sound (MY GUESS); with one, roll the tone knob back a quarter. Both songs fit on the E string and up. The low B is best kept as a thumb rest. If you already use flatwounds, open the low-pass to 6.0 kHz.",
   "tooMuddy": {"text": "Turn the lift into a small cut on the whole signal.", "slot": 3, "knob": "GAIN", "value": -2},
-  "tooThin": {"text": "More low end on the whole signal.", "slot": 3, "knob": "GAIN", "value": 5}
+  "tooThin": {"text": "More low end on the whole signal.", "slot": 3, "knob": "GAIN", "value": 5},
+  "review": {"result": "BLOCKED", "attempt": 4, "date": "2026-12-22", "scores": {"accuracy": 8, "specificity": 7, "usefulness": 7}, "objection": "The goal promised a soft-edged valve combo, but the amp was nearly clean at a quarter of the mix, so the patch was close to a general dark direct sound. The funkier second song had no tip of its own.", "weakest": "FLIPTOP at GAIN 32 and BLEND 25: the only effect that could give the valve edge was set almost clean and mostly out of the mix.", "reason": "Failed four reviews. The sources disagree on how much amp is on the record, so more amp and less amp were each rejected in turn."}
 }

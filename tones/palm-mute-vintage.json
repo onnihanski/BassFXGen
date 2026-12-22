@@ -1,0 +1,47 @@
+{
+  "id": "palm-mute-vintage",
+  "kind": "use-case",
+  "name": "Felt-mute pick thump",
+  "goal": "The short, round pick note of 1960s Los Angeles pop records, made with the side of your hand and a little help from the pedal instead of a strip of felt.",
+  "status": "UNTESTED",
+  "patchName": "Felt And Pick",
+  "note": "UNTESTED. Hard pick, palm on the strings by the bridge. The muting is your hand's job; the pedal gives the old amp and string sound around it.",
+  "references": [
+    {"song": "Wouldn't It Be Nice", "artist": "The Beach Boys", "year": 1966, "player": "Carol Kaye"},
+    {"song": "Wichita Lineman", "artist": "Glen Campbell", "year": 1968, "player": "Carol Kaye"}
+  ],
+  "sources": [
+    {"n": 1, "type": "interview", "title": "Carol Kaye (Jon Erickson, Tape Op 45, 2005; only the free part of the page was read)", "url": "https://tapeop.com/tutorials/45/carol-kaye", "opened": "2026-12-21"},
+    {"n": 2, "type": "article", "title": "Forgotten Heroes: Carol Kaye (Bill Murphy, Premier Guitar, 2012)", "url": "https://www.premierguitar.com/artists/forgotten-heroes-carol-kaye", "opened": "2026-12-21"},
+    {"n": 3, "type": "interview", "title": "Carol Kaye's 10 greatest basslines (Nick Wells, Guitar World, 2025)", "url": "https://www.guitarworld.com/artists/bassists/carol-kaye-greatest-basslines", "opened": "2026-12-21"},
+    {"n": 4, "type": "article", "title": "Bass Bench: a staccato blast from the past (Heiko Hoepfinger, Premier Guitar, 2016)", "url": "https://www.premierguitar.com/bass-bench-a-staccato-blast-from-the-past", "opened": "2026-12-21"}
+  ],
+  "claims": [
+    {"label": "CONFIRMED", "text": "Kaye doubled a piece of felt and taped it on the strings, to stop the ringing overtones.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "The felt sits on top of the strings, in front of the bridge. It was about 1.5 inches wide.", "sources": [2, 4]},
+    {"label": "CONFIRMED", "text": "She always played with a hard pick; a thin one, she says, gives a clicky sound and not a very good bass note.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "For years her bass was a Fender Precision with flatwounds and a high action.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "She played at low volume in the studio, through guitar amps: two Fender Super Reverbs, later smaller Versatone combos.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "Wouldn't It Be Nice is the Precision through a Fender Super Reverb 4x10 combo.", "sources": [3]},
+    {"label": "CONFIRMED", "text": "She gave more high end on Beach Boys dates, at Brian Wilson's request, and kept the low end in for singers like Andy Williams. A string bass played alongside her on Pet Sounds, so the lows on that record aren't hers alone.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "On Wichita Lineman the song opens with her bouncy little part.", "sources": [3]},
+    {"label": "CONFIRMED", "text": "Palm muting is more flexible than a fixed mute, but it ties your hand to the bridge.", "sources": [4]},
+    {"label": "MY GUESS", "text": "Which bass and amp are on Wichita Lineman, and that the felt was on for these two songs. The pages describe her general habit.", "sources": []},
+    {"label": "MY GUESS", "text": "Every setting. The pedal has no Super Reverb for bass, so a clean Bassman stands in: another Fender valve amp.", "sources": []},
+    {"label": "MY GUESS", "text": "The pedal has no effect that mutes a string, so your palm, or felt, does that part.", "sources": []}
+  ],
+  "slots": [
+    {"effect": "high-eq", "why": "Turns roundwounds towards flatwounds but leaves the knock of the pick and some of the top she kept for the Beach Boys. GAIN does nothing in LPF mode.", "values": {"TYPE": "LPF", "FREQ": "4.4 kHz", "GAIN": 0, "VOL": 80}},
+    {"effect": "bass-graphic-eq", "why": "Helps the mute: less of the deepest ring at 50 Hz, more of the short thump at 120 Hz and the pick's knock at 800 Hz (MY GUESS).", "values": {"50Hz": -2, "120Hz": 2, "400Hz": 0, "500Hz": 0, "800Hz": 2, "4.5kHz": 0, "10kHz": 0, "VOL": 78}},
+    {"effect": "b-man100", "why": "A clean Fender valve amp at low volume: GAIN 22 is far under its starting value of 55. BLEND 85 lets the amp lead, since her sound was a guitar amp's. TREBLE 66, a little above its starting value of 63, keeps it open.", "values": {"BASS": 55, "MID-FREQ": "1.0 kHz", "MID": 62, "TREBLE": 66, "GAIN": 22, "DEEP": "OFF", "VOL": 60, "BLEND": 85}}
+  ],
+  "overflow": {"risk": "low", "note": "Two EQs and a clean amp model."},
+  "play": [
+    "Lay the side of the picking hand on the strings right at the bridge; move it a few millimetres towards the neck for a deader note.",
+    "Pick the way you tap your foot: down on the beat, up between the beats. Kaye describes it that way for River Deep, Mountain High. (Guitar World)",
+    "Use a hard pick and hit evenly; don't rest on open strings."
+  ],
+  "myBass": "A headless bridge often has less room for the palm, so try the mute right on the saddles (MY GUESS). For the real thing, double a strip of felt and tape it on top of the strings close to the bridge, as she did; your hand is then free. Use the neck pickup, tone knob half open. The low B needs more palm than the G string.",
+  "tooMuddy": {"text": "Less low end from the amp.", "slot": 3, "knob": "BASS", "value": 38},
+  "tooThin": {"text": "More of the short thump.", "slot": 2, "knob": "120Hz", "value": 4}
+}

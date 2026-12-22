@@ -6,7 +6,7 @@ The first 15 use cases are the original list; 15 more were added to reach 30.
 Every tone is UNTESTED until Onni has played it on the pedal.
 
 <!-- progress -->
-**Passed so far: 11 of 15 genres, 0 of 30 use cases.** Scores are accuracy/specificity/usefulness.
+**Passed so far: 13 of 15 genres, 2 of 30 use cases.** Scores are accuracy/specificity/usefulness.
 <!-- /progress -->
 
 ## Genres (25)
@@ -16,7 +16,7 @@ Every tone is UNTESTED until Onni has played it on the pedal.
 | 1 | motown | Motown | Round, thumping direct bass with a hint of edge, like a worn-in flatwound Precision through the studio's own DI. Foam makes it die quickly. | passed, UNTESTED (8/8/8) |
 | 2 | funk-slap | Funk slap | Thumb and pop that stay even and glassy, with lows and highs lifted and the mids eased back a little: the clean slap sound, mostly direct with some amp. | passed, UNTESTED (9/8/8) |
 | 3 | reggae | Roots reggae | Deep, dark and round: mostly fundamental with little string noise, from a dead-sounding bass into a clean 70s amp. | passed, UNTESTED (8/8/8) |
-| 4 | jazz-walking | Jazz walking | Warm, woody walking lines with clear pitch and a natural decay, near an upright. | todo |
+| 4 | jazz-walking | Jazz walking | Warm walking lines in Steve Swallow's way, on an electric that borrows an upright's warmth without imitating one: picked, clear in pitch, soft at the front, with a natural fade and nothing you would notice as an effect. | passed, UNTESTED (8/8/8) |
 | 5 | punk | Punk downstroke | Tight, clanky pick eighth-notes that lock to the kick and don't blur at speed: a Precision through a miked valve amp and a direct line together. | passed, UNTESTED (8/8/8) |
 | 6 | classic-rock | Classic rock | Growling valve-amp midrange that drives when dug into and cleans up when played softly. | todo |
 | 7 | thrash | Thrash metal | Fast picked notes with a big bottom, a clicky top and a clearly scooped middle, so they sit inside the kick drum and out of the guitars' way. Clean, not distorted. | passed, UNTESTED (8/8/8) |
@@ -27,8 +27,8 @@ Every tone is UNTESTED until Onni has played it on the pedal.
 | 12 | hip-hop | Hip-hop / neo-soul | Thick, muted, behind-the-beat low end from flatwounds through a small miked Ampeg only: round at the front, almost no top, squeezed gently afterwards. | passed, UNTESTED (8/8/8) |
 | 13 | gospel | Modern gospel | Clean, polished extended-range tone for runs, chords and low-B drops. | todo |
 | 14 | disco | Disco | Fat, chunky low notes with a nail click on the front, from a finger used like a pick, straight into the desk. The patch keeps it clean and punchy; your muting makes it short. | passed, UNTESTED (8/8/8) |
-| 15 | grunge | Grunge | Raw, mid-heavy pick bass with ragged overdrive under detuned guitars. | todo |
-| 16 | blues | Electric blues | Soft-edged but clear valve-combo thump for late-60s electric blues, slow or funky: mostly the direct sound of a flatwound Jazz Bass, with a little small valve amp behind it, dry enough to groove. | in progress |
+| 15 | grunge | Grunge | Warm, fuzzy, thumpy pick bass that fills out a clean guitar in the verse and still punches through the wall of guitars in the chorus, without changing the patch. | passed, UNTESTED (8/8/8) |
+| 16 | blues | Electric blues | Soft-edged but clear valve-combo thump for late-60s electric blues, slow or funky: mostly the direct sound of a flatwound Jazz Bass, with a little small valve amp behind it, dry enough to groove. | BLOCKED: Failed four reviews. The sources disagree on how much amp is on the record, so more amp and less amp were each rejected in turn. |
 | 17 | country | Country two-beat | Short, clean root-five notes that sit under the kick with little sustain. | todo |
 | 18 | latin | Latin / tumbao | Percussive, short-sustain baby-bass thump that speaks on the and-of-two. | todo |
 | 19 | fusion | Jazz fusion fretless | A singing, vowel-like fretless line from a fretted bass: a near-direct sound with a quarter of amp, a touch of limiting and very little EQ. | passed, UNTESTED (8/9/8) |
@@ -46,7 +46,7 @@ Every tone is UNTESTED until Onni has played it on the pedal.
 | 1 | rehearsal | Band rehearsal | Be heard in a loud, boomy room without turning up. | todo |
 | 2 | two-guitars | Cut through two guitars | Own the gap the guitars leave, so the notes are heard and not only felt. | todo |
 | 3 | headphone-practice | Quiet headphone practice | Sound like a bass in a room at low volume, without tiring the ears. | todo |
-| 4 | direct-recording | Direct recording | A finished-sounding DI track that still takes EQ later. | todo |
+| 4 | direct-recording | Direct recording | A direct recording that already sounds like part of a rock record: a clean, full DI with a thin layer of grit over it, evened out but not squashed, so you can still EQ it later. | passed, UNTESTED (8/8/8) |
 | 5 | solo | Solo boost | Step forward for a melodic solo: more mids and sustain, not only more volume. | todo |
 | 6 | fretless-style | Fretless-style on a fretted bass | Swelling, singing notes with a softened attack. | todo |
 | 7 | synth-bass | Synth bass for a covers band | Replace a keyboard bass part with one patch that tracks cleanly. | todo |
@@ -54,17 +54,17 @@ Every tone is UNTESTED until Onni has played it on the pedal.
 | 9 | chords | Chords and double stops | Keep stacked notes clear: no low-end mud, gentle shimmer. | todo |
 | 10 | tapping | Two-hand tapping | Even level between hammered and tapped notes, with a clear top. | todo |
 | 11 | pick-tight | Tight pick playing | Control pick clank and low-string flub for fast picked parts. | todo |
-| 12 | palm-mute-vintage | Palm-muted vintage thump | Get the old foam-mute sound with the side of the hand. | todo |
+| 12 | palm-mute-vintage | Palm-muted vintage thump | The short, round pick note of 1960s Los Angeles pop records, made with the side of your hand and a little help from the pedal instead of a strip of felt. | in progress |
 | 13 | low-b-clarity | Clear low B | Make the five-string's B string speak with pitch, not just rumble. | todo |
 | 14 | ambient-swells | Ambient swells | Pad-like notes without attack for intros and quiet sections. | todo |
-| 15 | drum-and-bass-duo | Bass and drums duo | Fill the guitar's space with one bass: lows and a guitar-like top. | todo |
+| 15 | drum-and-bass-duo | Bass and drums duo | One bass that fills a guitarist's space too: a low note that stays solid, with a fuzzed octave above it, for riffs with only a drummer. | in progress |
 | 16 | boomy-room | Boomy stage or room | Take out the frequencies the room adds and keep the line readable. | todo |
 | 17 | in-ear-monitors | In-ear monitors, no amp | Feel an amp and speaker when there is only a direct signal. | todo |
 | 18 | acoustic-duo | Acoustic duo or singer | Support a voice and one acoustic guitar without covering them. | todo |
 | 19 | upright-sub | Upright stand-in | Pass for an upright in a quiet set on an electric bass. | todo |
 | 20 | octave-down | Octave-down weight | Add weight under a high riff without losing the note. | todo |
 | 21 | octave-up-lead | Octave-up lead | A second voice above the riff for hooks and lead lines. | todo |
-| 22 | envelope-funk | Envelope-filter funk | A wet, vocal filter that opens with how hard you hit the note, with some clean bass mixed underneath so the groove keeps its bottom. | in progress |
+| 22 | envelope-funk | Envelope-filter funk | A wet, vocal filter that opens with how hard you hit the note, with some clean bass mixed underneath so the groove keeps its bottom. | passed, UNTESTED (8/8/8) |
 | 23 | wah-solo | Wah-like lead, no pedal | A vocal, wah-like lead without an expression pedal. | todo |
 | 24 | slapback | Slapback groove | One short echo that makes a simple line bounce. | todo |
 | 25 | loop-layering | Loop layering | A clean layer that leaves room for more parts on top in the looper. | todo |
