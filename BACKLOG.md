@@ -6,10 +6,10 @@ The first 15 use cases are the original list; 15 more were added to reach 30.
 Every tone is UNTESTED until Onni has played it on the pedal.
 
 <!-- progress -->
-**Passed so far: 57 of 15 genres, 31 of 30 use cases.** Scores are accuracy/specificity/usefulness.
+**Passed so far: 58 of 15 genres, 32 of 30 use cases.** Scores are accuracy/specificity/usefulness.
 <!-- /progress -->
 
-## Genres (64)
+## Genres (65)
 
 | # | id | Tone | Goal | Status |
 | --- | --- | --- | --- | --- |
@@ -77,8 +77,9 @@ Every tone is UNTESTED until Onni has played it on the pedal.
 | 62 | doubled-pick | Doubled pick, new wave trio | A lean, very clear picked bass that seems to have a guitar playing the same line on top of it, so that three people can sound like more. | passed, UNTESTED (9/8/8) |
 | 63 | three-way | Three-way rock blend | An active, Precision-driven rock bass after a blend of three tracks: a growl with a focused middle, a round old valve amp, and bass that passes beside them for the punch. | passed, UNTESTED (8/8/8) |
 | 64 | big-bottom-metal | Four-rig big-bottom metal | A picked metal bass that you hear under two walls of guitar: deep weight, a valve rumble in the middle, a rough edge from guitar cabinets, and the click of a pick. | passed, UNTESTED (8/9/8) |
+| 65 | twang-jangle | Twang under a jangle | A trebly, wiry bass that fills a band of one guitar: bright strings, no fretless smoothness, and a line as busy as a second guitar. | passed, UNTESTED (9/8/8) |
 
-## Use cases (40)
+## Use cases (41)
 
 | # | id | Tone | Goal | Status |
 | --- | --- | --- | --- | --- |
@@ -122,3 +123,4 @@ Every tone is UNTESTED until Onni has played it on the pedal.
 | 38 | filter-runs | Filtered line under chords | A bass line whose every pluck opens a filter softly and lets some of the bright string through, so that it sounds like a warm old synth under a second bass, or a keyboard, that plays the chords. | BLOCKED: Four reviews without a pass. The pedal has no envelope low-pass filter with an attack knob, which the Moogerfooger sound needs. The last reviewer's version (no compressor, PEAK 7, DRY 14, amp MID 50) is the place to start again. |
 | 39 | melodic-overdub | Melodic bass, recorded last | A second melody on the bass, added when the rest of the song is there: every note round, close to the same level high and low on the neck, with a small room around it. | passed, UNTESTED (8/8/8) |
 | 40 | loop-riff | Looped pop riff | A two-bar bass riff that sounds a little fake on purpose: short, rubbery and all middle, driven slightly, with a shimmer on it. It is the hook of the verse, and it stops when the chorus comes. | passed, UNTESTED (8/8/8) |
+| 41 | twelve-string | Twelve strings from one bass | For a ringing riff with space around it: each note comes with a pair of octave strings that are not quite in tune with each other, like a twelve-string bass. | passed, UNTESTED (8/8/8) |
