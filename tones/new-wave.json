@@ -2,7 +2,7 @@
   "id": "new-wave",
   "kind": "genre",
   "name": "New wave melody",
-  "goal": "A middly, clear Precision that sings a busy counter-melody under the vocal, with every note standing out and a compressor to hold the runs level.",
+  "goal": "A clear, slightly whiny Precision with a lot of upper middle, playing busy, spiky riffs built from the chords, with every note standing out and a compressor to hold them level.",
   "status": "UNTESTED",
   "patchName": "Attraction",
   "note": "UNTESTED. The mids are the point. Play cleanly with a firm touch: every note is heard, wrong ones too.",
@@ -14,31 +14,39 @@
     {"n": 1, "type": "interview", "title": "Bruce Thomas recounts his career (Guitar World; from Bass Player, 2016)", "url": "https://www.guitarworld.com/features/bruce-thomas-recounts-his-career", "opened": "2026-12-21"},
     {"n": 2, "type": "interview", "title": "How Bruce Thomas transformed Chelsea (Brian Fox, Guitar World; from 2014)", "url": "https://guitarworld.com/features/how-bruce-thomas-transformed-elvis-costello-I-dont-want-to-go-to-chelsea", "opened": "2026-12-21"},
     {"n": 3, "type": "interview", "title": "Bruce Thomas (Jon Liebman, For Bass Players Only, 2012)", "url": "https://forbassplayersonly.com/?p=518", "opened": "2026-12-21"},
-    {"n": 4, "type": "article", "title": "Bruce Thomas' bass line on Oliver's Army (Tim Fletcher, No Treble, 2017)", "url": "https://www.notreble.com/?p=49966", "opened": "2026-12-21"}
+    {"n": 4, "type": "article", "title": "Bruce Thomas' bass line on Oliver's Army (Tim Fletcher, No Treble, 2017)", "url": "https://www.notreble.com/?p=49966", "opened": "2026-12-21"},
+    {"n": 5, "type": "engineer", "title": "Classic Tracks: Elvis Costello & the Attractions' Pump It Up (Barbara Schultz, Mix, 2007; Roger Bechirian)", "url": "https://www.mixonline.com/recording/classic-tracks/classic-tracks-elvis-costello-attractions-pump-it-365773", "opened": "2026-12-21"}
   ],
   "claims": [
     {"label": "CONFIRMED", "text": "Thomas says he likes a middly bass sound, because he wants each note to stand out.", "sources": [1]},
-    {"label": "CONFIRMED", "text": "The amp he used most was an Ampeg SVT. He had cabinets with 15-inch speakers, which he didn't like: not as deep as 18s, not as toppy as 10s.", "sources": [1]},
-    {"label": "CONFIRMED", "text": "The only effect he really set store by was compression, from a Trace Elliot amp or a Boss pedal.", "sources": [1]},
-    {"label": "DISPUTED", "text": "The bass: he says his Precision was a 1965; No Treble calls it a 1964. He had reshaped the body and rewired it, and reverse-wound the pickups.", "sources": [2, 3, 4]},
-    {"label": "CONFIRMED", "text": "He played with heavy strings, .055 to .110, and a high action.", "sources": [2]},
-    {"label": "CONFIRMED", "text": "He took his melodic cues from the vocals and his rhythm from the drums.", "sources": [1]},
+    {"label": "DISPUTED", "text": "The amp: he says he used an Ampeg SVT most over the years, but that with Costello he played Peavey gear, with 15-inch cabinets he didn't like. The Mix article on Pump It Up says the bass was taken direct.", "sources": [1, 5]},
+    {"label": "CONFIRMED", "text": "In the mix, producer Nick Lowe wanted the bass to sit well with the kick, and engineer Roger Bechirian says they worked on that quite a bit.", "sources": [5]},
+    {"label": "CONFIRMED", "text": "Compression was the only effect he really set store by, from a Trace Elliot amp or what he calls a Boss graphic pedal. He never really used effects, he says, except choruses, octave pedals and delays on their last tour. The Trace Elliot came after his Peavey years.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "He calls the 1965 Precision he played on Chelsea quite whiny, because he had reverse-wound the pickups. Its action was too low, with fret buzz and rattle.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "His favourite bass for recording, he says, was a Danelectro; the salmon pink Precision was his live favourite.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "No Treble dates the pink Precision to 1964.", "sources": [4]},
+    {"label": "CONFIRMED", "text": "As a general habit he used heavy strings, .055 to .110, with a high action; the Chelsea bass was the exception with its low action.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "He likes a middly sound although it fought with Costello's middly voice; he calls that a creative tension. He took his melodic cues from the vocals and his rhythm from the drums.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "On Chelsea he turned slow chords into an arpeggiated riff, spikier and more urgent. He says it was a bit like what John Entwistle plays at the end of the live My Generation.", "sources": [2]},
     {"label": "CONFIRMED", "text": "Seven tracks of This Year's Model were recorded in one afternoon.", "sources": [3]},
-    {"label": "MY GUESS", "text": "That the SVT and a compressor are on these two songs. He names them as his general gear; the Trace Elliot amp came later than 1978.", "sources": []},
+    {"label": "MY GUESS", "text": "A compressor on these two songs. No opened page says he used one on them. The patch has no amp model, because Pump It Up was recorded direct; whether Chelsea was too isn't stated for that song.", "sources": []},
     {"label": "MY GUESS", "text": "Pick or fingers. None of the opened pages says.", "sources": []},
-    {"label": "MY GUESS", "text": "Every setting, and 800 Hz as his middle.", "sources": []}
+    {"label": "MY GUESS", "text": "That Pump It Up was a Precision too; no opened page names the bass on that song or describes its sound. If it was the Danelectro, this patch still aims at the Precision of Chelsea.", "sources": []},
+    {"label": "MY GUESS", "text": "Every setting, and 1.2 kHz as the place of the whine.", "sources": []}
   ],
   "slots": [
-    {"effect": "black-optical-compressor", "why": "The one effect he cared about. COMP 44 is a little under its starting value of 50, so runs come out level but accents survive. LO 46 and HI 54 lean very slightly to the upper side, so the low strings don't cover the melody.", "values": {"COMP": 44, "LO": 46, "HI": 54, "VOL": 74}},
-    {"effect": "ampg-svt", "why": "The SVT he used most. MID 7 at 800 Hz is the middly sound, the biggest move in the patch. BASS -2 leaves the bottom to the kick drum, and TREBLE 3 gives some of the top he missed in 15-inch speakers. GAIN 32 stays next to its starting value of 30.", "values": {"BASS": -2, "MID-FREQ": "800 Hz", "MID": 7, "TREBLE": 3, "GAIN": 32, "ULTRA": "OFF", "VOL": 68, "BLEND": 85}}
+    {"effect": "bass-parametric-eq", "why": "The middly, whiny Precision. A wide lift on the whole signal, not on an amp blended under it. VOL is a little lower to make up for the boost.", "values": {"FREQ": "1.2 kHz", "Q": 0.8, "GAIN": 7, "VOL": 74}},
+    {"effect": "low-eq", "why": "One clear cut at the bottom, so the bass can sit with the kick drum instead of on top of it.", "values": {"TYPE": "SHELF", "FREQ": "100 Hz", "GAIN": -3, "VOL": 80}},
+    {"effect": "black-optical-compressor", "why": "The one effect he really set store by. COMP is raised from its starting value of 50, so quick riffs come out level and every note is heard.", "values": {"COMP": 64, "LO": 50, "HI": 50, "VOL": 77}}
   ],
-  "overflow": {"risk": "low", "note": "One compressor and one amp model."},
+  "overflow": {"risk": "low", "note": "Two equalisers and one compressor."},
   "play": [
-    "Follow the singer, not the guitar: fill the gaps in the vocal line and get out of the way when it comes back.",
-    "Lock the rhythm of the line to the drums, and keep the notes short enough to hear the snare.",
-    "Play the melodic parts high on the D and G strings and drop to the E string for the choruses (MY GUESS)."
+    "For Chelsea, take the chord apart into a riff and play the notes short and urgent, not slowly strummed. Start from root, fifth and octave (the note choice is MY GUESS).",
+    "Take the rhythm from the drums, as he says he did, and place the low notes with the kick (MY GUESS for Pump It Up).",
+    "Take melody ideas from the vocal, but play them in another register from the singer, since a middly bass and a middly voice fight (MY GUESS)."
   ],
   "myBass": "Passive pickups suit this. Use the neck pickup, or both, with the tone knob open. Heavier strings give a firmer note; if yours are light, pick or pluck a little nearer the bridge (MY GUESS). The low B isn't part of this style, so rest your thumb on it.",
-  "tooMuddy": {"text": "Less low end from the amp.", "slot": 2, "knob": "BASS", "value": -6},
-  "tooThin": {"text": "More low end from the amp, with the mids left alone.", "slot": 2, "knob": "BASS", "value": 3}
+  "tooMuddy": {"text": "A deeper cut below 100 Hz.", "slot": 2, "knob": "GAIN", "value": -7},
+  "tooThin": {"text": "Gives the low end back, with the mids left alone.", "slot": 2, "knob": "GAIN", "value": 1},
+  "review": {"result": "PASS", "attempt": 3, "date": "2026-12-22", "scores": {"accuracy": 9, "specificity": 8, "usefulness": 8}, "objection": "A plain middle boost, low cut and compressor, and the link to these two records is thin: the 1.2 kHz centre, the compressor and the Precision on Pump It Up are all guesses. The file says so.", "weakest": "BASS PARAMETRIC EQ: so wide that it also lifts 600 to 800 Hz, which can sound boxy instead of whiny."}
 }

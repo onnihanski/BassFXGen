@@ -1,0 +1,46 @@
+{
+  "id": "ambient-swells",
+  "kind": "use-case",
+  "name": "Ambient swells",
+  "goal": "Notes that fade in like a bowed pad, repeat softly and hang in a big hall, for an intro or a quiet section without drums.",
+  "status": "UNTESTED",
+  "patchName": "Slow Bloom",
+  "note": "UNTESTED. Play slower than feels natural and leave a gap between notes: SLOW ATTACK needs the gap to fade in again.",
+  "references": [
+    {"song": "Chance", "artist": "Steve Lawson", "year": 2000, "player": "Steve Lawson"},
+    {"song": "Grace and Gratitude", "artist": "Steve Lawson", "year": 2004, "player": "Steve Lawson"}
+  ],
+  "sources": [
+    {"n": 1, "type": "interview", "title": "More Beauty and Desolation: Steve Lawson, part 2 (Kevin Johnson, No Treble, 2018)", "url": "https://www.notreble.com/?p=56497", "opened": "2026-12-21"},
+    {"n": 2, "type": "interview", "title": "Beauty and Desolation: Steve Lawson (No Treble, 2018)", "url": "https://www.notreble.com/?p=55818", "opened": "2026-12-21"},
+    {"n": 3, "type": "interview", "title": "In conversation: Steve Lawson and Michael Manring (Bass Guitar Magazine, 2002)", "url": "https://www.stevelawson.net/?p=1620", "opened": "2026-12-21"},
+    {"n": 4, "type": "interview", "title": "Interview from BassRocket.com (January 2005)", "url": "https://www.stevelawson.net/interview-from-bassrocketcom/", "opened": "2026-12-21"},
+    {"n": 5, "type": "interview", "title": "Steve talks recording (Kit Monsters)", "url": "https://kitmonsters.com/bands/l/steve-lawson", "opened": "2026-12-21"}
+  ],
+  "claims": [
+    {"label": "CONFIRMED", "text": "On his track Chance he used volume swells to make what he calls a weird tapestry.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "Grace and Gratitude was improvised first and then recorded again.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "He says volume is a parameter to be altered like any other, and that he thinks in layers and textures as much as in harmony and melody.", "sources": [3]},
+    {"label": "CONFIRMED", "text": "Early on, he says, everything he did was washed in EBow, a device that keeps a string sounding without plucking.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "Around 2005 he used Modulus basses, an EBow, two Lexicon MPX-G2 effects processors and two Echoplex loopers.", "sources": [4]},
+    {"label": "CONFIRMED", "text": "By 2018 a Dunlop volume pedal came first in his chain, with a TC Flashback delay and an MXR reverb among the effects, into two Aguilar amps in stereo.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "He also sets a looper to a very short loop with low feedback and uses it as a delay.", "sources": [5]},
+    {"label": "MY GUESS", "text": "That a volume knob, a volume pedal or an EBow made the swells on Chance; the page doesn't say which.", "sources": []},
+    {"label": "MY GUESS", "text": "Which effects were on Chance and Grace and Gratitude, and with what settings. The echo and the hall here follow his later gear lists.", "sources": []},
+    {"label": "MY GUESS", "text": "SLOW ATTACK in place of a volume pedal, and every setting in the patch.", "sources": []}
+  ],
+  "slots": [
+    {"effect": "slow-attack", "why": "The volume swell without a pedal, first in the chain like his volume pedal. TIME 30 is longer than its starting value of 21, so the pluck is gone and the note opens slowly. TONE 70 takes off some string noise. VOL makes up for the missing attack.", "values": {"TIME": 30, "CURVE": 6, "TONE": 70, "VOL": 88}},
+    {"effect": "modulation-delay", "why": "Repeats that move a little in pitch, so each swell is answered by a softer copy. REPEAT and MIX are under their starting values of 50 and 62 to leave the note itself in front.", "values": {"TIME": 680, "MODE": "LONG", "REPEAT": 42, "MIX": 48}},
+    {"effect": "hd-hall-reverb", "why": "The space the notes hang in. DECAY is longer than its starting value of 45, and TAIL ON should let the last note ring out when you switch the reverb off. MIX is a little under its starting 62 so the pitch stays clear.", "values": {"PRE DLY": 60, "DECAY": 62, "MIX": 54, "TAIL": "ON"}}
+  ],
+  "overflow": {"risk": "medium", "note": "Only three effects, but a delay and an HD reverb together may be heavy. If PROCESS OVERFLOW shows, change HD HALL to HALL REVERB (MY GUESS)."},
+  "play": [
+    "Fade each note by letting the last one stop first, then pluck softly. Two notes a bar at 60 BPM is plenty.",
+    "Stay above the 7th fret, and build a chord by letting notes overlap in the echo instead of plucking them together.",
+    "If you have an EBow, play it through the same patch with a light touch: it holds the note for as long as you like."
+  ],
+  "myBass": "Use the neck pickup with the tone knob about half down for a rounder pad (MY GUESS). Save the low B for one long note under everything, because low notes pile up fast in the hall.",
+  "tooMuddy": {"text": "Less hall, so the notes don't smear into each other.", "slot": 3, "knob": "MIX", "value": 36},
+  "tooThin": {"text": "Opens the top of the swell again.", "slot": 1, "knob": "TONE", "value": 100}
+}

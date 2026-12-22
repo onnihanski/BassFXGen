@@ -6,7 +6,7 @@ The first 15 use cases are the original list; 15 more were added to reach 30.
 Every tone is UNTESTED until Onni has played it on the pedal.
 
 <!-- progress -->
-**Passed so far: 14 of 15 genres, 5 of 30 use cases.** Scores are accuracy/specificity/usefulness.
+**Passed so far: 15 of 15 genres, 7 of 30 use cases.** Scores are accuracy/specificity/usefulness.
 <!-- /progress -->
 
 ## Genres (26)
@@ -33,7 +33,7 @@ Every tone is UNTESTED until Onni has played it on the pedal.
 | 18 | latin | Latin / tumbao | Percussive, short-sustain baby-bass thump that speaks on the and-of-two. | todo |
 | 19 | fusion | Jazz fusion fretless | A singing, vowel-like fretless line from a fretted bass: a near-direct sound with a quarter of amp, a touch of limiting and very little EQ. | passed, UNTESTED (8/9/8) |
 | 20 | rnb-80s | 80s R&B | Glossy, compressed, chorused bass with a hi-fi top. | todo |
-| 21 | new-wave | New wave | A middly, clear Precision that sings a busy counter-melody under the vocal, with every note standing out and a compressor to hold the runs level. | in progress |
+| 21 | new-wave | New wave | A clear, slightly whiny Precision with a lot of upper middle, playing busy, spiky riffs built from the chords, with every note standing out and a compressor to hold them level. | passed, UNTESTED (9/8/8) |
 | 22 | stoner | Stoner rock | Woolly fuzz with a thick midrange and a dry low end that keeps the riff clear. | todo |
 | 23 | djent | Djent / modern metal | A mostly clean, level low end with grind only on top of it, so a very low string keeps its pitch while the attack grinds along with the guitars. | passed, UNTESTED (8/8/8) |
 | 24 | psychedelic | Psychedelic rock | Swirling, echoing bass that hypnotises on a repeated riff. | todo |
@@ -49,7 +49,7 @@ Every tone is UNTESTED until Onni has played it on the pedal.
 | 3 | headphone-practice | Quiet headphone practice | Sound like a bass in a room at low volume, without tiring the ears. | todo |
 | 4 | direct-recording | Direct recording | A direct recording that already sounds like part of a rock record: a clean, full DI with a thin layer of grit over it, evened out but not squashed, so you can still EQ it later. | passed, UNTESTED (8/8/8) |
 | 5 | solo | Solo boost | Step forward for a melodic solo: more mids and sustain, not only more volume. | todo |
-| 6 | fretless-style | Fretless-style on a fretted bass | Swelling, singing notes with a softened attack. | todo |
+| 6 | fretless-style | Fretless-style on a fretted bass | The big, singing, chorused fretless of an early 1980s ballad, from a fretted bass: slides, swells and wobble loud enough to carry an intro alone. | passed, UNTESTED (8/8/8) |
 | 7 | synth-bass | Synth bass for a covers band | Replace a keyboard bass part with one patch that tracks cleanly. | todo |
 | 8 | small-speakers | Small speakers | Make the bass line audible on phones and laptops through its harmonics. | todo |
 | 9 | chords | Chords and double stops | Keep stacked notes clear: no low-end mud, gentle shimmer. | todo |
@@ -57,13 +57,13 @@ Every tone is UNTESTED until Onni has played it on the pedal.
 | 11 | pick-tight | Tight pick playing | Control pick clank and low-string flub for fast picked parts. | todo |
 | 12 | palm-mute-vintage | Palm-muted vintage thump | The short, round pick note of 1960s Los Angeles pop records, made with the side of your hand and a little help from the pedal instead of a strip of felt. | passed, UNTESTED (8/8/8) |
 | 13 | low-b-clarity | Clear low B | Make the five-string's B string speak with pitch, not just rumble. | todo |
-| 14 | ambient-swells | Ambient swells | Pad-like notes without attack for intros and quiet sections. | todo |
+| 14 | ambient-swells | Ambient swells | Notes that fade in like a bowed pad, repeat softly and hang in a big hall, for an intro or a quiet section without drums. | in progress |
 | 15 | drum-and-bass-duo | Bass and drums duo | One bass that fills a guitarist's space too: a low note that stays solid, with a fuzzed octave above it, for riffs with only a drummer. | passed, UNTESTED (8/8/8) |
 | 16 | boomy-room | Boomy stage or room | Take out the frequencies the room adds and keep the line readable. | todo |
 | 17 | in-ear-monitors | In-ear monitors, no amp | Feel an amp and speaker when there is only a direct signal. | todo |
 | 18 | acoustic-duo | Acoustic duo or singer | Support a voice and one acoustic guitar without covering them. | todo |
 | 19 | upright-sub | Upright stand-in | Pass for an upright in a quiet set on an electric bass. | todo |
-| 20 | octave-down | Octave-down weight | Add weight under a high riff without losing the note. | todo |
+| 20 | octave-down | Octave-down weight | A second voice one octave down under a clean direct bass, for the hook of a song: heavy under a riff played up the neck, while the note you play still leads. | passed, UNTESTED (8/8/8) |
 | 21 | octave-up-lead | Octave-up lead | A second voice above the riff for hooks and lead lines. | todo |
 | 22 | envelope-funk | Envelope-filter funk | A wet, vocal filter that opens with how hard you hit the note, with some clean bass mixed underneath so the groove keeps its bottom. | passed, UNTESTED (8/8/8) |
 | 23 | wah-solo | Wah-like lead, no pedal | A snarling, vocal lead for a bass solo, where the filter opens and closes with your fingers because you have no wah pedal under your foot. | passed, UNTESTED (8/8/8) |

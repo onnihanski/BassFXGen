@@ -1,0 +1,45 @@
+{
+  "id": "fretless-style",
+  "kind": "use-case",
+  "name": "Fretless ballad voice",
+  "goal": "The big, singing, chorused fretless of an early 1980s ballad, from a fretted bass: slides, swells and wobble loud enough to carry an intro alone.",
+  "status": "UNTESTED",
+  "patchName": "Hat On Frets",
+  "note": "UNTESTED. Slide into notes and let them ring. The wobble is meant to be heard; turn MIX down when you go back to backing.",
+  "references": [
+    {"song": "Wherever I Lay My Hat", "artist": "Paul Young", "year": 1983, "player": "Pino Palladino"},
+    {"song": "Give Blood", "artist": "Pete Townshend", "year": 1985, "player": "Pino Palladino"}
+  ],
+  "sources": [
+    {"n": 1, "type": "article", "title": "Skill Centre: Pino Palladino (Making Music, November 1986)", "url": "https://www.muzines.co.uk/articles/skill-centre-pino-palladino/7003", "opened": "2026-12-21"},
+    {"n": 2, "type": "interview", "title": "Pino Palladino on his signature StingRay (Andrew Daly, Guitar World, 2025)", "url": "https://www.guitarworld.com/artists/bassists/pino-palladino-ernie-ball-music-man-signature-stingray", "opened": "2026-12-21"},
+    {"n": 3, "type": "article", "title": "Living in the Pocket: a Pino Palladino bass retrospective (Reverb)", "url": "https://reverb.com/news/living-in-the-pocket-a-pino-palladino-bass-retrospective", "opened": "2026-12-21"}
+  ],
+  "claims": [
+    {"label": "CONFIRMED", "text": "He recorded Wherever I Lay My Hat on a Music Man StingRay fretless, direct, with plenty of chorus wobble from Eventide and AMS studio effects.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "The StingRay is a 1979 one, bought in New York in 1981; it was close to his only instrument until the mid-1990s.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "The slowed-down arrangement left room for a bass intro, so he made up a fretless melody to lead into the vocal.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "The bass was loud and on its own, and he has said it sounded a bit out of tune to him (Reverb quotes this from a 2018 Guardian piece).", "sources": [3]},
+    {"label": "CONFIRMED", "text": "He had the idea of doubling a line an octave higher and bought a Boss OC-2 to do that live; he used the octaver on Give Blood.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "His trick in the first chorus: hold the F on the A string, let harmonics ring at the 5th position on the G string and the 7th on the D string, then press those two strings down and slide them down towards the B flat of the next phrase. He also wobbles the finger on the last note to make it speak, and damps with both hands.", "sources": [1]},
+    {"label": "MY GUESS", "text": "His strings and his EQ on the StingRay. No opened page gives them.", "sources": []},
+    {"label": "MY GUESS", "text": "All settings, and FRETLESS SIMULATOR as the stand-in for a real fretless.", "sources": []},
+    {"label": "MY GUESS", "text": "A stereo chorus for the studio effects. How the Eventide and AMS units were set isn't documented.", "sources": []},
+    {"label": "MY GUESS", "text": "The octaver is left out. Give Blood is here for the player only: only Wherever I Lay My Hat is documented with this chorused fretless sound.", "sources": []}
+  ],
+  "slots": [
+    {"effect": "fretless-simulator", "why": "Gives the fretted note a swelling, vowel-like front. SENSE is raised from its starting value of 11 so that gentle plucking should still trigger it (MY GUESS). COLOR and TONE stay at their starting values. On a real fretless, switch it off.", "values": {"SENSE": 20, "COLOR": 8, "TONE": 37, "VOL": 80}},
+    {"effect": "1073-preamp", "why": "A clean studio channel for the direct sound. GAIN stays just under its starting value of 50 for cleanness; VOL is above its 60 so the bass can stand alone. Match it to bypass by ear with VOL (MY GUESS). The small lifts at the bottom and the top lean towards an active StingRay, which your passive bass isn't (MY GUESS). MID 10 at 700 Hz keeps the pitch of the slides clear.", "values": {"GAIN": 45, "BASS-F": "55 Hz", "BASS": 8, "MID-F": "700 Hz", "MID": 10, "TRBL-F": "10 kHz", "TREBLE": 6, "VOL": 70}},
+    {"effect": "bass-stereo-chorus", "why": "The wobble: DEPTH and MIX are above their starting values of 75 and 76, so the movement is easy to hear on a held note. RATE is a little slower than its starting value of 27 so it sways under long notes. LOCUT 180 Hz should keep the lowest part steady (MY GUESS).", "values": {"DEPTH": 82, "RATE": 20, "LOCUT": "180 Hz", "MIX": 84}}
+  ],
+  "overflow": {"risk": "medium", "note": "A simulator, a preamp and a stereo chorus. If PROCESS OVERFLOW shows, remove 1073 first (MY GUESS)."},
+  "play": [
+    "Slide into the long notes from a fret or two below. End them with a small, slow bend across the string; rolling the finger along the string only works on a real fretless.",
+    "Try his trick: hold the F at the 8th fret of the A string, ring the harmonics at the 7th fret of the D string and the 5th of the G string, wait until they ring, then press both strings down and slide them down. He did it on a fretless; on frets the harmonics may choke and the slide goes in steps, so treat it as an experiment (MY GUESS).",
+    "Pluck gently with the soft part of the finger a little in front of the bridge, and let each phrase breathe before the next (MY GUESS)."
+  ],
+  "myBass": "Use the bridge pickup, or both with the bridge one louder, for the StingRay's bark (MY GUESS). Slides on a fretted bass click over the frets: press lightly while you move. The low B gives you a low D or C under the last chord (MY GUESS).",
+  "tooMuddy": {"text": "Less low end from the channel.", "slot": 2, "knob": "BASS", "value": -6},
+  "tooThin": {"text": "More of the 700 Hz middle, where a melody played above the low strings gets its body.", "slot": 2, "knob": "MID", "value": 22},
+  "review": {"result": "PASS", "attempt": 4, "date": "2026-12-22", "scores": {"accuracy": 8, "specificity": 8, "usefulness": 8}, "objection": "The chorus should wobble hard enough to sound a bit out of tune, but its low cut at 180 Hz keeps many melody notes partly unchorused, so it may wobble less than the goal promises.", "weakest": "BASS STEREO CHORUS LOCUT 180 Hz: 120 Hz or 60 Hz would move more of the note."}
+}
