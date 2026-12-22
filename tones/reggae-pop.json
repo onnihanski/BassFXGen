@@ -1,0 +1,47 @@
+{
+  "id": "reggae-pop",
+  "kind": "genre",
+  "name": "Reggae-pop thumb hook",
+  "goal": "A simple bass hook played with the soft side of the thumb: full and warm at the bottom, calm on top, but with more attack than pure reggae, so it still carries a pop song on the radio.",
+  "status": "UNTESTED",
+  "patchName": "Thumb Hook",
+  "note": "UNTESTED. The thumb is half of the sound. Play one simple line from start to end without a fill.",
+  "references": [
+    {"song": "Underneath It All", "artist": "No Doubt", "year": 2001, "player": "Tony Kanal"},
+    {"song": "Start the Fire", "artist": "No Doubt", "year": 2001, "player": "Tony Kanal"}
+  ],
+  "sources": [
+    {"n": 1, "type": "interview", "title": "Track by track: Tony Kanal on Rock Steady (Bass Player, April 2002, archived)", "url": "https://nicole-barker-2fh2.squarespace.com/dreamcar-interviews/2019/5/4/bass-player-april-2002", "opened": "2026-12-21"},
+    {"n": 2, "type": "interview", "title": "Bass for the fun of it: No Doubt (Yamaha All Access, summer 2004)", "url": "https://www.yamaha.com/allaccess/artists/pdf/issue8-kanal_tony.pdf", "opened": "2026-12-21"},
+    {"n": 3, "type": "article", "title": "Best bass riffs: Underneath It All (Thomas Meinlschmidt, Bonedo, 2023, in German)", "url": "https://www.bonedo.de/artikel/die-besten-bass-riffs-in-noten-und-tabs-no-doubt-sly-robbie-underneath-it-all", "opened": "2026-12-21"},
+    {"n": 4, "type": "interview", "title": "Tony Kanal on Robbie Shakespeare (Rolling Stone)", "url": "https://www.rollingstone.com/music/music-features/tony-kanal-no-doubt-robbie-shakespeare-tribute-1268355/", "opened": "2026-12-21"},
+    {"n": 5, "type": "interview", "title": "Diving in: No Doubt's Tony Kanal (Bass Player, November 2002, archived)", "url": "https://nicole-barker-2fh2.squarespace.com/dreamcar-interviews/2019/3/12/bass-player-november-2002", "opened": "2026-12-21"}
+  ],
+  "claims": [
+    {"label": "CONFIRMED", "text": "Kanal is a finger player, but Robbie Shakespeare, who produced with Sly Dunbar, had him pluck his Yamaha with the thumb on Underneath It All.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "The advice was to play with the meat of the thumb, for a rounder attack, and to hold back.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "He believes that an amp and a 4x10 cabinet were used on Underneath It All. In general the band works more with the direct sound than with a miked amp.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "By his account in April 2002, on Start the Fire he again plucked his Yamaha with the thumb, to keep it meaty and thick, and the producers Steely & Clevie rolled off the highs, to make it sound like a keyboard bass.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "Shakespeare made him play the song in one take from top to end, without punching in, and Kanal wanted the part as simple and repetitious as possible, so that it becomes a hook.", "sources": [4]},
+    {"label": "CONFIRMED", "text": "Bonedo hears a full, warm low end with restrained highs, and more attack and presence than in pure reggae. It suspects light compression, and a miked amp blended with a direct signal.", "sources": [3]},
+    {"label": "CONFIRMED", "text": "On another song of the album, Hella Good, he used a Gallien-Krueger 800RB with an Ampeg SVT 8x10 cabinet, and a direct line.", "sources": [1]},
+    {"label": "MY GUESS", "text": "Which Yamaha model and which strings are on these two songs, and all settings. The amp model is a guess, too: the pedal has no Gallien-Krueger, so an Ampeg stands in, after the cabinet he used with it.", "sources": []},
+    {"label": "DISPUTED", "text": "Start the Fire: in April 2002 he said that it is all real bass, but in November 2002 it is listed among the four songs with synth bass.", "sources": [1, 5]}
+  ],
+  "slots": [
+    {"effect": "ampg-svt", "why": "The miked half. The pedal has no Gallien-Krueger, so an Ampeg stands in (MY GUESS). MID is up at 800 Hz so that the soft pluck of the thumb can be heard: this is the extra attack and presence that separates the song from pure reggae. GAIN comes down from 30 to keep it clean. BLEND 52 mixes amp and direct sound about evenly, so that the push is heard.", "values": {"BASS": 0, "MID-FREQ": "800 Hz", "MID": 4, "TREBLE": 0, "GAIN": 20, "ULTRA": "OFF", "VOL": 71, "BLEND": 52}},
+    {"effect": "bass-parametric-eq", "why": "The full, warm bottom that Bonedo hears, on the amp and the direct sound together. It is wide and small, so it doesn't boom.", "values": {"FREQ": "100 Hz", "Q": 0.8, "GAIN": 3, "VOL": 78}},
+    {"effect": "black-optical-compressor", "why": "Light compression only: COMP is well under its starting value of 50, so the thumb stays soft but the notes of the hook come closer in loudness.", "values": {"COMP": 36, "LO": 50, "HI": 50, "VOL": 74}},
+    {"effect": "high-eq", "why": "The restrained highs, on the amp and the direct sound together, so it comes last. 3.6 kHz is high enough to leave the attack of the thumb. GAIN does nothing in LPF mode.", "values": {"TYPE": "LPF", "FREQ": "3.6 kHz", "GAIN": 0, "VOL": 80}}
+  ],
+  "overflow": {"risk": "medium", "note": "Four effects, but only one amp, and the other three are light."},
+  "play": [
+    "Rest the fingertips on the thinner strings or on the body below them, and stroke down through the string with the soft side of the thumb, not the nail. Hold back: Shakespeare found him too aggressive. Mute lightly with the side of the hand if notes ring too long (MY GUESS).",
+    "In the verse, let the note on beat 1 last, answer it on beat 3 and leave beat 4 open, and save the busier sixteenths for the chorus.",
+    "Start the Fire: turn FREQ in the last slot down to 1.2 kHz for the rolled-off, keyboard-like sound."
+  ],
+  "myBass": "Neck pickup, or both even, with the tone knob about half down for roundwounds and open for flats (MY GUESS). The low B lets you play low notes higher up the neck, where they are thicker under the thumb.",
+  "tooMuddy": {"text": "Takes out the lift at 100 Hz.", "slot": 2, "knob": "GAIN", "value": 0},
+  "tooThin": {"text": "Twice the lift at 100 Hz, for more body. If it is dull and not thin, turn FREQ in the last slot up to 5 kHz.", "slot": 2, "knob": "GAIN", "value": 6},
+  "review": {"result": "PASS", "attempt": 4, "date": "2026-12-22", "scores": {"accuracy": 9, "specificity": 8, "usefulness": 8}, "objection": "The amp slot is close to the one in the baggy tone, and the small push at 800 Hz is halved by the direct signal, so the extra attack comes more from the direct half and the open top than from the amp.", "weakest": "MID 4 at 800 Hz carries the main promise of the tone but is small; 7 would make the thumb stand out.", "changedAfter": "Wording only: the compressor's promise was softened."}
+}

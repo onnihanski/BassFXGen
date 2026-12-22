@@ -6,10 +6,10 @@ The first 15 use cases are the original list; 15 more were added to reach 30.
 Every tone is UNTESTED until Onni has played it on the pedal.
 
 <!-- progress -->
-**Passed so far: 48 of 15 genres, 31 of 30 use cases.** Scores are accuracy/specificity/usefulness.
+**Passed so far: 49 of 15 genres, 31 of 30 use cases.** Scores are accuracy/specificity/usefulness.
 <!-- /progress -->
 
-## Genres (55)
+## Genres (56)
 
 | # | id | Tone | Goal | Status |
 | --- | --- | --- | --- | --- |
@@ -68,6 +68,7 @@ Every tone is UNTESTED until Onni has played it on the pedal.
 | 53 | dry-hook | Bone-dry rock disco | A hook made of a few short bass notes and the holes between them, with a stadium band holding back around it: tight at the bottom, scooped at 500 Hz, held level and completely dry. | passed, UNTESTED (8/8/8) |
 | 54 | homemade-funk | Homemade modern funk | A barking, dry bridge-pickup bass that sings the melody of the song: straight in, with a midrange growl, a rounded top and a compressor you can hear working. | passed, UNTESTED (8/8/8) |
 | 55 | death-metal | Death metal finger engine | Fast three-finger lines on a very low tuning that stay notes, not a rumble: a clean, cranked, bright bass with only a little grit, for riffs where guitars and kick drum already fill everything. | passed, UNTESTED (8/8/8) |
+| 56 | reggae-pop | Reggae-pop thumb hook | A simple bass hook played with the soft side of the thumb: full and warm at the bottom, calm on top, but with more attack than pure reggae, so it still carries a pop song on the radio. | passed, UNTESTED (9/8/8) |
 
 ## Use cases (40)
 
