@@ -147,7 +147,7 @@ const GAIN_NAMES = ['GAIN', 'DRIVE', 'DIST', 'FUZZ', 'SUSTAIN', 'SUSTN', 'GAIN1'
 
 // Sample-by-sample blocks (js/preview-dsp.js in an AudioWorklet). If the
 // browser has no AudioWorklet they pass the sound through instead.
-export const WORKLET_KINDS = ['octave', 'gate', 'swell', 'synth'];
+export const WORKLET_KINDS = ['octave', 'vibe', 'gate', 'swell', 'synth'];
 // The pitch follower listens below this frequency: low enough that a bass
 // string's second harmonic doesn't fool it. A GUESS tuned on the built-in loops.
 const trackHz = (guitar) => (guitar ? 500 : 100);
@@ -452,6 +452,18 @@ function modulationPlan(effect, k, { guitar }) {
     return { kind: 'ring', freq: logMap(k.unit('FREQ', 0.4), 30, 2000), ...mixOf(k, { defaultWet: 1 }), out: k.level() };
   }
   const vibeMode = /VIBE/.test(n) ? String(k.raw('MODE', 'CHORS')) : '';
+  // THE VIBE: the Uni-Vibe's four lamp-lit all-pass stages (js/preview-dsp.js Vibe, #184).
+  if (/^THE VIBE$/.test(n)) {
+    return {
+      kind: 'vibe',
+      speedHz: 7.6 * k.unit('SPEED', 0.3),
+      depth: k.unit('DEPTH', 0.6),
+      chorus: vibeMode !== 'VIBRT',
+      wet: 1,
+      dry: 0,
+      out: k.level(),
+    };
+  }
   if (/PHASER/.test(n) || (/VIBE/.test(n) && vibeMode !== 'VIBRT')) {
     const color = String(k.raw('COLOR', '4 STG'));
     return {
@@ -477,7 +489,9 @@ function modulationPlan(effect, k, { guitar }) {
     rate: rateOf(k, 0.1, flanger ? 5 : 8),
     feedback: flanger ? 0.85 * k.signed('RESO', 0.4) : 0,
     lowCut: k.value('LOCUT', 0) || 0,
-    toneHz: k.has('TONE') ? toneHz(k, ['TONE'], 1500, 14000) : 14000,
+    // Bucket-brigade units (Small Clone, CH-1, vintage flanger) can't pass the
+    // top end through their delay chip: the wet sound stops near 7 kHz (GUESS, #184).
+    toneHz: Math.min(k.has('TONE') ? toneHz(k, ['TONE'], 1500, 14000) : 14000, /CLONE|CHORUS ONE|VINTAGE FLANGER/.test(n) ? 7000 : 14000),
     // A flanger without a MIX knob mixes half and half.
     ...(flanger && !k.has('MIX') ? { wet: 0.7, dry: 0.7 } : mix),
     out: k.level(),
@@ -497,10 +511,18 @@ function pitchPlan(effect, k, { guitar }) {
       kind: 'octave',
       sub1: k.unit(['OCT1', 'OCT'], 0),
       sub2: k.unit('OCT2', 0),
-      toneHz: k.has('TONE') ? logMap(k.unit('TONE'), 150, 1500) : 500,
+      // js/preview-dsp.js OctaveDivider (#182): the analog one switches the input's polarity.
+      style: /ANALOG/.test(n) ? 'analog' : 'clean',
+      minHz: /ANALOG/.test(n) && !guitar ? 42 : 0,
+      mod: k.unit('MOD', 0),
+      loDb: k.has('LO') ? 2.4 * (k.value('LO', 5) - 5) : 0,
+      hiDb: k.has('HI') ? 2.4 * (k.value('HI', 5) - 5) : 0,
+      toneHz: k.has('TONE') ? logMap(k.unit('TONE'), 150, 1500) : /ANALOG/.test(n) ? 700 : 500,
       trackHz: trackHz(guitar),
       wet: 1,
-      dry: k.unit('DRY', 1),
+      // With LO/HI the shelves shape the played note too, so the dry mix happens inside.
+      dry: k.has('LO', 'HI') ? 0 : k.unit('DRY', 1),
+      innerDry: k.has('LO', 'HI') ? k.unit('DRY', 1) : 0,
       out: k.level(),
     };
   }
@@ -570,6 +592,7 @@ function reverbPlan(effect, k) {
     preDelayMs: clamp(preRaw, 0, 1000),
     toneHz: k.has('TONE') ? toneHz(k, ['TONE'], 1500, 14000) : /BRGHT|BRIGHT|PLATE/.test(n) ? 12000 : /SPRING/.test(n) ? 5000 : 8000,
     gated: /GATE/.test(n),
+    style: /PLATE/.test(n) ? 'plate' : /SPRING/.test(n) ? 'spring' : /ROOM|EARLY|AMBIENCE/.test(n) ? 'room' : /HALL|CHURCH/.test(n) ? 'hall' : 'other',
     ...mixOf(k, { keepDry: true, defaultWet: 0.3, defaultDry: 1 }),
     out: 1,
   };
@@ -672,7 +695,12 @@ export function shaperCurve(type, n = 2048) {
 
 // Stereo reverb impulse: decaying noise that gets darker over time. Uses a
 // small seeded generator so the same settings give the same impulse.
-export function reverbImpulse(sampleRate, { decay, toneHz = 8000, gated = false, seed = 7 }) {
+// style (#184): 'plate' builds up at once and stays bright longer (a metal sheet
+// has no walls to reflect off); 'room' and 'hall' start with a few early
+// reflections before the dense tail; 'spring' is darker and repeats a faint
+// drip as the wave runs up and down the spring (a plain echo, not the patented
+// dispersive-delay method). Reflection times and spring delay are GUESSES.
+export function reverbImpulse(sampleRate, { decay, toneHz = 8000, gated = false, seed = 7, style = 'hall' }) {
   const seconds = gated ? Math.min(0.35, decay) : Math.min(decay * 1.2, 10);
   const length = Math.max(1, Math.round(seconds * sampleRate));
   let s = seed >>> 0;
@@ -684,17 +712,37 @@ export function reverbImpulse(sampleRate, { decay, toneHz = 8000, gated = false,
     return ((t ^ (t >>> 14)) >>> 0) / 4294967296 * 2 - 1;
   };
   const channels = [new Float32Array(length), new Float32Array(length)];
-  for (const ch of channels) {
+  const plate = style === 'plate';
+  // How far the tail darkens: plates keep their top end longest.
+  const darken = plate ? 0.35 : 0.66;
+  // The dense tail fades in over this time (rooms and halls), after the early reflections.
+  const buildUp = plate || gated ? 0 : style === 'room' ? 0.012 : style === 'hall' ? 0.03 : 0.005;
+  channels.forEach((ch, c) => {
     let lp = 0;
     for (let i = 0; i < length; i++) {
       const time = i / sampleRate;
-      // Cutoff falls from toneHz to a third of it over the tail.
-      const cutoff = toneHz * (1 - 0.66 * Math.min(1, time / decay));
+      // Cutoff falls from toneHz over the tail.
+      const cutoff = toneHz * (1 - darken * Math.min(1, time / decay));
       const a = Math.exp((-2 * Math.PI * cutoff) / sampleRate);
       lp = (1 - a) * rand() + a * lp;
       const env = gated ? 1 - 0.3 * (time / seconds) : Math.exp((-6.9 * time) / decay); // -60 dB at `decay`
-      ch[i] = lp * env;
+      const fade = buildUp ? Math.min(1, time / buildUp) : 1;
+      ch[i] = lp * env * fade;
     }
-  }
+    if (style === 'room' || style === 'hall') {
+      // A few early reflections, different on each side.
+      const span = style === 'room' ? 0.025 : 0.07;
+      for (let n = 1; n <= 6; n++) {
+        const t = span * (n / 6) ** 1.3 * (1 + 0.08 * (c ? 1 : -1) * (n % 2 ? 1 : -1));
+        const i = Math.round(t * sampleRate);
+        if (i < length) ch[i] += (n % 2 ? 0.5 : -0.45) * 0.85 ** n;
+      }
+    }
+    if (style === 'spring') {
+      // The drip: each pass along the spring returns a quieter, darker copy.
+      const d = Math.round(0.033 * sampleRate);
+      for (let i = d; i < length; i++) ch[i] += 0.35 * ch[i - d];
+    }
+  });
   return channels;
 }

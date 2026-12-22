@@ -22,7 +22,8 @@ export async function loadWorklet(ctx) {
 // does wet, dry and output level).
 function dspParams(p) {
   switch (p.kind) {
-    case 'octave': return { sub1: p.sub1, sub2: p.sub2, toneHz: p.toneHz, dry: 0 };
+    case 'octave': return { sub1: p.sub1, sub2: p.sub2, toneHz: p.toneHz, style: p.style, minHz: p.minHz, mod: p.mod, loDb: p.loDb, hiDb: p.hiDb, dry: p.innerDry ?? 0 };
+    case 'vibe': return { speedHz: p.speedHz, depth: p.depth, chorus: p.chorus };
     case 'gate': return { thresholdDb: p.thresholdDb, releaseMs: p.releaseMs };
     case 'swell': return { attackMs: p.attackMs, curve: p.curve };
     case 'comp': return {
@@ -492,7 +493,7 @@ export function createEngine(ctx, { worklet = false } = {}) {
       let timer = null;
       const make = (q) => {
         // Re-make the impulse only when its sound changes (it takes a moment).
-        const key = `${q.decay.toFixed(2)}:${Math.round(q.toneHz)}:${q.gated}`;
+        const key = `${q.decay.toFixed(2)}:${Math.round(q.toneHz)}:${q.gated}:${q.style}`;
         if (key === made) return;
         made = key;
         const [l, r] = reverbImpulse(ctx.sampleRate, q);
