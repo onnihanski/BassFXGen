@@ -6,10 +6,10 @@ The first 15 use cases are the original list; 15 more were added to reach 30.
 Every tone is UNTESTED until Onni has played it on the pedal.
 
 <!-- progress -->
-**Passed so far: 43 of 15 genres, 31 of 30 use cases.** Scores are accuracy/specificity/usefulness.
+**Passed so far: 45 of 15 genres, 31 of 30 use cases.** Scores are accuracy/specificity/usefulness.
 <!-- /progress -->
 
-## Genres (50)
+## Genres (52)
 
 | # | id | Tone | Goal | Status |
 | --- | --- | --- | --- | --- |
@@ -63,6 +63,8 @@ Every tone is UNTESTED until Onni has played it on the pedal.
 | 48 | quiet-loud | Quiet-loud alternative | The plain picked eighth notes that hold a quiet-loud alternative band together: a thin direct sound and a thick amp heard as one bass. | passed, UNTESTED (8/8/8) |
 | 49 | art-funk | Minimal art-funk | A small hollow bass that repeats a few deep notes under a crowd of guitars and drums: round, woody and direct, with a faint studio thickening and the middle left to the others. | passed, UNTESTED (9/8/8) |
 | 50 | pop-punk | Pop-punk downstrokes | The even, punchy pick bass of polished pop-punk around 2001: pushed middle, solid lows and a rounded top, so eighth-note downstrokes cut through without clank or sizzle. | passed, UNTESTED (9/8/8) |
+| 51 | arena-restraint | Arena rock restraint | A deep, dull bass with hardly any middle under a huge, sparkling guitar: the same quiet eighth notes for a whole song. Three moves turn it into the band's other bass, full of midrange and warm distortion. | passed, UNTESTED (9/8/8) |
+| 52 | growl-lead | Growling new-wave punk lead | The bass as the loudest and rudest voice in the band: a pick near the bridge, a bright amp with its knobs up, a torn speaker that rattles, and a hard squeeze over everything. | passed, UNTESTED (8/9/8) |
 
 ## Use cases (40)
 

@@ -1,0 +1,53 @@
+{
+  "id": "growl-lead",
+  "kind": "genre",
+  "name": "Growling new-wave punk lead",
+  "goal": "The bass as the loudest and rudest voice in the band: a pick near the bridge, a bright amp with its knobs up, a torn speaker that rattles, and a hard squeeze over everything.",
+  "status": "UNTESTED",
+  "patchName": "Torn Cone",
+  "note": "UNTESTED. It is supposed to sound broken at the edges. Keep it for lines the band leaves room for: under two loud guitars the rattle only turns to noise.",
+  "references": [
+    {"song": "Peaches", "artist": "The Stranglers", "year": 1977, "player": "Jean-Jacques Burnel"},
+    {"song": "No More Heroes", "artist": "The Stranglers", "year": 1977, "player": "Jean-Jacques Burnel"}
+  ],
+  "sources": [
+    {"n": 1, "type": "interview", "title": "The world of Jean-Jacques Burnel (Scott Rowley, Bassist 1999; Guitar World, 2023)", "url": "https://www.guitarworld.com/features/to-be-honest-im-not-really-a-bass-player-ive-scammed-people-all-this-time-the-world-of-jean-jacques-burnel", "opened": "2026-12-21"},
+    {"n": 2, "type": "engineer", "title": "Martin Rushent, producer (Tom Flint, Sound On Sound, 2007)", "url": "https://www.soundonsound.com/people/martin-rushent-producer", "opened": "2026-12-21"},
+    {"n": 3, "type": "article", "title": "JJ Burnel on the birth of the Peaches bass part (Will Groves, MusicRadar, 2023)", "url": "https://www.musicradar.com/news/stranglers-peaches-jj-burnell-bass-reggae", "opened": "2026-12-21"},
+    {"n": 4, "type": "article", "title": "Play-Alike: JJ Burnel (Oliver Poschmann, Bonedo, 2013, in German)", "url": "https://www.bonedo.de/artikel/play-alike-52-bass-edition-the-strangler-jj-burnel", "opened": "2026-12-21"}
+  ],
+  "claims": [
+    {"label": "CONFIRMED", "text": "He describes the sound of the first two albums as leaving the equalization alone: full treble on the bass, a flat amp and a bust speaker that had been torn for ages and flapped about, making real distortion.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "Producer Martin Rushent recorded a microphone on the amp plus a direct signal. The amp was a little thin, so the direct signal was equalized to add the low end.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "Rushent says Burnel drove the amp hard, boosted the middle and the top, and had almost all the knobs up full.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "Rushent compressed the bass heavily, with a fast attack and release.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "He came from the guitar and played with a pick on heavy-gauge flatwound strings.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "The two albums, Rattus Norvegicus and No More Heroes, were recorded at virtually the same time with that same speaker, and he had a Fender Precision.", "sources": [3]},
+    {"label": "CONFIRMED", "text": "The three notes of Peaches came from hearing a reggae sound system, which gave him the idea that the bass should be the dominant feature.", "sources": [3]},
+    {"label": "CONFIRMED", "text": "He picks hard, mostly near the bridge.", "sources": [4]},
+    {"label": "DISPUTED", "text": "The amp's knobs: he remembers them flat, Rushent remembers the middle and top boosted and almost all of them up full. Both describe a lot of treble and distortion.", "sources": [1, 2]},
+    {"label": "DISPUTED", "text": "The torn speaker: Burnel names it as the source of the distortion, and singer Hugh Cornwell says the cabinet's sixteen or so ten-inch speakers blew one after the other. Bonedo treats a broken speaker as a rumour and describes a Hiwatt valve amp miked at a 12-inch speaker.", "sources": [1, 3, 4]},
+    {"label": "DISPUTED", "text": "The low end: Burnel says he likes a lot of bottom now, which that old sound never had. Rushent says he took lows from the direct signal and equalized them.", "sources": [1, 2]},
+    {"label": "MY GUESS", "text": "That the song No More Heroes has the same sound as Peaches. Burnel speaks of the albums; no page describes the bass on that song.", "sources": []},
+    {"label": "MY GUESS", "text": "SUN CB as the loud bright head, because the pedal has no Hiwatt. It models a solid-state amp, not a valve one.", "sources": []},
+    {"label": "MY GUESS", "text": "A distortion pedal model as the torn speaker. All settings.", "sources": []},
+    {"label": "MY GUESS", "text": "The room sound Bonedo hears around the bass is left out, because your own room will add one.", "sources": []}
+  ],
+  "slots": [
+    {"effect": "sun-cb", "why": "The loud amp with the middle and top boosted, as Rushent tells it. MID and TREBLE go far up from 67 and 35 and INPUT is BRIGHT for the twang of the pick. BASS goes down from 64, because this amp track was thin. DIST stays about where it starts, so the amp growls but leaves room for the speaker. BLEND 78 keeps some clean bass under the dirt.", "values": {"INPUT": "BRIGHT", "BASS": 50, "MID": 88, "TREBLE": 80, "DIST": 48, "HIBOOST": "OFF", "VOL": 46, "BLEND": 78}},
+    {"effect": "squeak-distortion", "why": "The torn speaker, which Burnel names as the real distortion, so you should hear it clearly on every hard note. It sits after the amp, where the speaker is. DRY 58 keeps the amp's own sound beside it, and GAIN and VOL are under their starting values of 47 and 79, so it stays a rattle and not a wall of fuzz. FILTER goes up from 60 to 66, a touch darker if it works like the original pedal's knob (MY GUESS), because a cone flaps more than it fizzes.", "values": {"GAIN": 36, "FILTER": 66, "VOL": 62, "DRY": 58}},
+    {"effect": "low-eq", "why": "A little of the low end Rushent took from the direct signal. Only 2, because Burnel remembers a sound without much bottom. It lifts the dirty lows along with the clean ones, so more would get woolly.", "values": {"TYPE": "SHELF", "FREQ": "90 Hz", "GAIN": 2, "VOL": 78}},
+    {"effect": "1176-limiter", "why": "The heavy, fast compression, last. INPUT is far up from 40 and RATIO goes from 4:1 to 8:1, so every note is pressed to the front and its growl swells as it dies away. RELEASE stays at its starting value, because Zoom doesn't say which way is faster: hold a note, try 20 and 60, and keep the one where the growl swells back sooner. OUTPUT comes down from 38 to match.", "values": {"INPUT": 54, "RATIO": "8:1", "RELEASE": 20, "OUTPUT": 32}}
+  ],
+  "overflow": {"risk": "high", "note": "A distorted amp, a distortion, an EQ and a limiter. If PROCESS OVERFLOW shows, leave out LOW EQ and turn the amp's BASS up to 56 (MY GUESS)."},
+  "play": [
+    "Pick hard, close to the bridge; downstrokes help (MY GUESS). The growl comes from the hand as much as from the patch. If the rattle hides, raise SQUEAK's VOL to about 70.",
+    "For Peaches, leave the holes: the silence after three notes is what makes them heavy (MY GUESS). Mute the strings with both hands there, and turn the 1176's INPUT down to about 46 if the gaps hiss.",
+    "For a driving line like No More Heroes, pick steadily and a little lighter, so the rattle marks the accents and doesn't smear every note (MY GUESS).",
+    "Don't let the guitar cover you: agree with the band that the bass carries the tune."
+  ],
+  "myBass": "Bridge pickup louder, tone control full up, as he had the treble on his bass. He used heavy flatwounds; on roundwounds turn SUN CB's TREBLE down to about 70 (MY GUESS). Mute the low B with the heel of your hand, or the limiter will pull its ringing up.",
+  "tooMuddy": {"text": "Less low end from the amp, towards the thin track Rushent describes.", "slot": 1, "knob": "BASS", "value": 34},
+  "tooThin": {"text": "More of the producer's added lows, for a band without a second low instrument.", "slot": 3, "knob": "GAIN", "value": 5},
+  "review": {"result": "PASS", "attempt": 4, "date": "2026-12-22", "scores": {"accuracy": 8, "specificity": 9, "usefulness": 8}, "objection": "The torn speaker that defines the sound is a RAT model behind a solid-state amp model, and neither is a sourced match for his rig. The four effects are also rated a high overflow risk.", "weakest": "LOW EQ gives back a little of the low end the amp's BASS has just taken away; dropping it and setting BASS to 56 would save a slot.", "changedAfter": "Wording only: the advice on downstrokes is marked MY GUESS."}
+}

@@ -1,0 +1,47 @@
+{
+  "id": "arena-restraint",
+  "kind": "genre",
+  "name": "Arena rock restraint",
+  "goal": "A deep, dull bass with hardly any middle under a huge, sparkling guitar: the same quiet eighth notes for a whole song. Three moves turn it into the band's other bass, full of midrange and warm distortion.",
+  "status": "UNTESTED",
+  "patchName": "In Your Boots",
+  "note": "UNTESTED. Set for With or Without You. For Bullet the Blue Sky make three moves: HIGH EQ off, AG 750's MID to 62, BLUEBRY's BLEND to 75.",
+  "references": [
+    {"song": "With or Without You", "artist": "U2", "year": 1987, "player": "Adam Clayton"},
+    {"song": "Bullet the Blue Sky", "artist": "U2", "year": 1987, "player": "Adam Clayton"}
+  ],
+  "sources": [
+    {"n": 1, "type": "interview", "title": "Adam Clayton on his Fender amp and U2's basslines (Amit Sharma, Guitar World, 2023)", "url": "https://www.guitarworld.com/features/u2-adam-clayton-fender-acb-50", "opened": "2026-12-21"},
+    {"n": 2, "type": "interview", "title": "Adam Clayton on the U2 sound (Brian Fox, Bass Player 2006; Guitar World, 2024)", "url": "https://guitarworld.com/features/adam-clayton-on-the-u2-sound", "opened": "2026-12-21"},
+    {"n": 3, "type": "article", "title": "Fender's Adam Clayton ACB 50, with his words from the demo (Jonathan Horsley, MusicRadar, 2023)", "url": "https://www.musicradar.com/news/fender-adam-clayton-acb50-signature-bass-amp-u2", "opened": "2026-12-21"},
+    {"n": 4, "type": "engineer", "title": "Robbie Adams: recording U2's Achtung Baby and Zooropa (Paul Tingen, Sound On Sound, 1994)", "url": "https://www.soundonsound.com/people/robbie-adams-recording-u2s-achtung-baby-zooropa", "opened": "2026-12-21"}
+  ],
+  "claims": [
+    {"label": "CONFIRMED", "text": "On With or Without You he played a little Ibanez that had a lot of low end and no mids, so it didn't cut. The band wanted a dull, down-in-your-boots bass sound, and he says it is the only track he used it on.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "He describes Bullet the Blue Sky as almost a one-note groove without changes. The bass is far forward in the mix, and he counts the sound among his favourites on any U2 record.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "Early Stranglers records showed him that the Precision Bass was right for him. In a three-piece with a light, arpeggiating guitar, midrange and distortion filled out the sound of the band.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "In a 2023 demo he sums his sound up as distortion and midrange, with a little top end to punch through.", "sources": [3]},
+    {"label": "CONFIRMED", "text": "He calls himself a low-end junkie and dislikes too much high end. The sound he was after was that of Entwistle and Burnel, warm and throaty in the upper middle.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "He names Ampeg, Aguilar and Ashdown as the amps he used before the Fender.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "He starts with a plectrum for his core sound and goes to fingers from there.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "Engineer Robbie Adams recorded U2's bass with a direct signal from the bass, one from the amp, and sometimes a U47 on the cabinet.", "sources": [4]},
+    {"label": "MY GUESS", "text": "That the Joshua Tree was recorded the same way. Adams describes the records after it.", "sources": []},
+    {"label": "MY GUESS", "text": "The three moves for Bullet the Blue Sky. That midrange and distortion are his sound in general is documented; how much of them is on that song is my guess.", "sources": []},
+    {"label": "MY GUESS", "text": "The Aguilar model, because it is one of his three; no page says which amp is on the album. All settings, his strings, and whether he used a pick or fingers on these two recordings.", "sources": []}
+  ],
+  "slots": [
+    {"effect": "blueberry-drive", "why": "A trace of warmth that you miss when it is off rather than hear as an effect. BLEND comes far down from 100 and GAIN and TONE go down from 50, because this song's bass is dull and not driven. BLEND 75 makes it the warm, throaty distortion of his usual sound.", "values": {"GAIN": 36, "TONE": 38, "BLEND": 25, "VOL": 56}},
+    {"effect": "ag-750", "why": "The amp, set like the little Ibanez: BASS up, MID and TREBLE down from 50, so your bass has lots of low end and little middle. GAIN is under 50 to stay clean. BLEND 68 leaves some of the sound from before the amp, as Adams did with his direct signal.", "values": {"BASS": 64, "MID": 38, "TREBLE": 30, "GAIN": 38, "BRIGHT": "OFF", "DEEP": "OFF", "VOL": 62, "BLEND": 68}},
+    {"effect": "high-eq", "why": "The dull top: a soft shelf over the noise of the pick or the finger, but not a full cut, so the front of each note can still be found.", "values": {"TYPE": "SHELF", "FREQ": "2.0 kHz", "GAIN": -4, "VOL": 84}}
+  ],
+  "overflow": {"risk": "medium", "note": "A drive, an amp and an EQ. If PROCESS OVERFLOW shows, leave out HIGH EQ and set the amp's TREBLE to about 20 (MY GUESS)."},
+  "play": [
+    "With or Without You: straight eighth notes, all the same length and weight, one root for each chord. Don't add a fill when the song grows; the others grow around you.",
+    "Bullet the Blue Sky: one short rhythm on nearly one note, round and round. Pick it hard with the drums, and don't vary it.",
+    "Start with a plectrum, as he does, and go to fingers if the front of the note is still too sharp for the quiet song."
+  ],
+  "myBass": "Neck pickup for With or Without You, both pickups for Bullet the Blue Sky (MY GUESS). On five strings you can take the D at the 3rd fret of the B string instead of the one an octave above it; save that for the end.",
+  "tooMuddy": {"text": "Back to neutral lows from the amp.", "slot": 2, "knob": "BASS", "value": 50},
+  "tooThin": {"text": "Gives back some of the middle this song leaves out, for a small speaker or a busy band.", "slot": 2, "knob": "MID", "value": 50},
+  "review": {"result": "PASS", "attempt": 2, "date": "2026-12-22", "scores": {"accuracy": 9, "specificity": 8, "usefulness": 8}, "objection": "The Bullet the Blue Sky version is the weaker half: its three moves leave the amp's treble and the drive's gain low, so it may come out darker and cleaner than the warm distortion the goal promises.", "weakest": "BLUEBRY's BLEND as the only change of drive for the second song, while GAIN stays at 36; GAIN 48 and TREBLE 46 would go further."}
+}
