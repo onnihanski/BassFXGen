@@ -1,0 +1,47 @@
+{
+  "id": "funk-metal",
+  "kind": "genre",
+  "name": "Funk metal",
+  "goal": "A riff close to a slapped line, but played hard with a pick: an overdriven solid-state amp and the hallway it stands in, with a hole cut for the guitars.",
+  "status": "UNTESTED",
+  "patchName": "Hallway Funk",
+  "note": "UNTESTED. Pick hard near the bridge. The room reverb in slot 3 is part of the sound, not a decoration, so don't switch it off first.",
+  "references": [
+    {"song": "Epic", "artist": "Faith No More", "year": 1989, "player": "Billy Gould"},
+    {"song": "From Out of Nowhere", "artist": "Faith No More", "year": 1989, "player": "Billy Gould"}
+  ],
+  "sources": [
+    {"n": 1, "type": "engineer", "title": "Classic Track: Epic, with producer Matt Wallace (Markkus Rovito, Mix, 2015)", "url": "https://www.mixonline.com/recording/classic-tracks/classic-track-epic-faith-no-more-424971", "opened": "2026-12-21"},
+    {"n": 2, "type": "interview", "title": "Billy Gould on his bass playing in Faith No More (Joel McIver, Guitar World, 2024)", "url": "https://www.guitarworld.com/features/how-billy-gould-crafted-his-bass-tone-with-faith-no-more", "opened": "2026-12-21"},
+    {"n": 3, "type": "interview", "title": "Billy Gould in Bassist (David Katz, March 1995)", "url": "https://www.fnmfollowers.com/post/bassist-magazine-march-1995", "opened": "2026-12-21"},
+    {"n": 4, "type": "interview", "title": "Faith No More: Resurrection (Chris Kies, Premier Guitar, 2015)", "url": "https://www.premierguitar.com/artists/faith-no-more-resurrection?page=2", "opened": "2026-12-21"}
+  ],
+  "claims": [
+    {"label": "CONFIRMED", "text": "On Epic the bass was a Gibson Grabber through a Peavey solid-state guitar head, overdriven. The speakers stood in a hallway, with one microphone tight to the cabinet, a condenser microphone in the hallway, and a direct line.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "Producer Matt Wallace says Gould really attacks the bass, and that the sound is like a Marshall guitar amp pitched down an octave.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "Wallace says the band's sound is two distances: between the snare drum and its compressed room sound, and between the distorted, solid-state bass amp and the hallway, \"and then how much compression is on them\". He puts the bass sound down to the pick, the overdriven amp and the room.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "Bass and guitar fought for the same frequencies, so he took frequencies away in the mix.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "Gould plays Epic with a pick. It is close to the slapped line of We Care a Lot, but with a different feel.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "In 1995 he said Peavey is about the only amp that grunts the way he needs. He plays very simple one-note things off the kick drum.", "sources": [3]},
+    {"label": "CONFIRMED", "text": "The record of 2015 was made with a completely dry bass signal: no effects, a .88 mm pick and nickel strings. A preamp inside the bass, for a little drive and edge, is for the live rig only, where it replaced a Fulltone Bass-Drive. This patch follows the 1989 sound with its hallway.", "sources": [4]},
+    {"label": "MY GUESS", "text": "That From Out of Nowhere has the same bass sound. It is on the same album, but the pages describe Epic.", "sources": []},
+    {"label": "MY GUESS", "text": "The picking place near the bridge, and the octave pattern in the tips. No page gives them.", "sources": []},
+    {"label": "MY GUESS", "text": "How far away the hallway microphone stood, which frequencies were cut, and all settings. The pedal has no Peavey guitar head, so its 1970s solid-state bass amp stands in.", "sources": []}
+  ],
+  "slots": [
+    {"effect": "sun-cb", "why": "The overdriven solid-state amp. DIST is a little over its starting value of 50, for a hard edge that is not fuzz. MID goes up from 67 for the grunt and TREBLE from 35 for the pick, with the BRIGHT input for the same reason. BASS goes down from 64, so that fast low notes stay separate. BLEND 76 leaves a quarter for the direct line that was also recorded.", "values": {"INPUT": "BRIGHT", "BASS": 58, "MID": 74, "TREBLE": 52, "DIST": 56, "HIBOOST": "OFF", "VOL": 46, "BLEND": 76}},
+    {"effect": "1176-limiter", "why": "The compression Wallace mentions, on the amp and before the hallway, so that the room stays a distance behind the note and is not pumped. INPUT is a little over its starting value of 40, for a hard hit that stays level. Which unit he used, and how hard, is not on the page, so the settings are MY GUESS.", "values": {"INPUT": 44, "RATIO": "4:1", "RELEASE": 20, "OUTPUT": 36}},
+    {"effect": "room-reverb", "why": "The hallway microphone. DECAY is half its starting value and MIX is far under its 60, so it is a hard wall behind each note and not a wash. PRE DLY is up from 5, so that the pick is heard before the room answers (MY GUESS).", "values": {"PRE DLY": 12, "DECAY": 5, "MIX": 24, "TAIL": "OFF"}},
+    {"effect": "bass-parametric-eq", "why": "Wallace's subtraction, last, on the whole sound. The place is MY GUESS: the low mids where the amp, the room and distorted guitars pile up, kept under the grunt that MID in slot 1 brings out.", "values": {"FREQ": "250 Hz", "Q": 1.4, "GAIN": -3, "VOL": 82}}
+  ],
+  "overflow": {"risk": "medium", "note": "An amp, a limiter, a reverb and an EQ. If PROCESS OVERFLOW shows, take out the EQ and turn MID in slot 1 back to its starting value, 67."},
+  "play": [
+    "Use a pick of about .88 mm, as Gould does, and dig in near the bridge. Every note gets the same hard hit.",
+    "Play what a slap player would play: octaves with short, muted notes between them, but all with the pick.",
+    "Lock the low notes to the kick drum and leave out the ones it doesn't play.",
+    "Damp the strings with the side of your picking hand between notes, so that the room can be heard."
+  ],
+  "myBass": "Bridge pickup or both, tone knob open, nickel roundwounds. Keep the fast picked octaves on the upper four strings; a low B can't stop fast enough for them. For a slow, heavy last riff it is fine.",
+  "tooMuddy": {"text": "Less bottom from the amp; the hallway stays.", "slot": 1, "knob": "BASS", "value": 44},
+  "tooThin": {"text": "More bottom from the amp.", "slot": 1, "knob": "BASS", "value": 72}
+}

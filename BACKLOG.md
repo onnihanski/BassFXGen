@@ -6,10 +6,10 @@ The first 15 use cases are the original list; 15 more were added to reach 30.
 Every tone is UNTESTED until Onni has played it on the pedal.
 
 <!-- progress -->
-**Passed so far: 23 of 15 genres, 26 of 30 use cases.** Scores are accuracy/specificity/usefulness.
+**Passed so far: 24 of 15 genres, 26 of 30 use cases.** Scores are accuracy/specificity/usefulness.
 <!-- /progress -->
 
-## Genres (30)
+## Genres (32)
 
 | # | id | Tone | Goal | Status |
 | --- | --- | --- | --- | --- |
@@ -43,6 +43,8 @@ Every tone is UNTESTED until Onni has played it on the pedal.
 | 28 | speed-rock | Loud and fast rock and roll | One bass that fills the space of a rhythm guitar: a big valve amp turned up until it growls, with only the middle left on, so chords and ringing open strings come through as one roar. | passed, UNTESTED (8/9/8) |
 | 29 | psych-funk | Laid-back psych-funk | Round, dead-string bass lines that lead a quiet trio: flatwound thump with a soft middle, every note at one level, clean, with the deep lows held back so there is space around it. | passed, UNTESTED (8/8/8) |
 | 30 | new-romantic | New Romantic pop | Quick, springy fingerstyle for early-80s dance pop: ghost notes you can hear, a direct line beside a clean amp, and a console-style push in the middle that puts the bass right at the front of the mix. | passed, UNTESTED (9/8/8) |
+| 31 | funk-metal | Funk metal | A riff close to a slapped line, but played hard with a pick: an overdriven solid-state amp and the hallway it stands in, with a hole cut for the guitars. | in progress |
+| 32 | rap-metal | Rap metal | One riff on the bass that a whole field can jump to: a clean, deep rig that is always on, and a dirty one on top of it that is raw but not fizzy. | passed, UNTESTED (8/8/8) |
 
 ## Use cases (34)
 
@@ -77,7 +79,7 @@ Every tone is UNTESTED until Onni has played it on the pedal.
 | 27 | ballad | Slow ballad melody | The sound of old flatwounds played with a pick: a dark, round note with a small click in front, on a line that is plain under the verse and sings a slide or a high fill between vocal phrases. | BLOCKED: Failed four reviews. The remaining conflict is between dark flatwound notes and a clear pick click; each fix for one side weakened the other. |
 | 28 | clean-to-dirty | Clean to dirty by touch | One sound that is nearly clean when you play softly and growls when you dig in: thick in the middle, short on top, with no compressor to even out your hands. | passed, UNTESTED (8/8/8) |
 | 29 | tremolo-texture | Tremolo texture | Long, ringing notes that pulse close to the tempo of the song, for a verse where nobody else plays chords: a gritty picked bass whose volume goes up and down by itself. | passed, UNTESTED (8/8/8) |
-| 30 | church-low-volume | Low-volume worship set | Full and warm when the room is quiet: long, even notes under pads and an acoustic guitar, with some of the bottom and the top that the ear loses at low volume put back. | in progress |
+| 30 | church-low-volume | Low-volume worship set | Soft, round notes with space between them, for a quiet room with pads and an acoustic guitar, with some of the bottom and the top that the ear loses at low volume put back. | BLOCKED: Four reviews, each with one score below 8. The sources describe the players and their gear, but none of them describes a quiet performance. |
 | 31 | flanged-riff | Flanged riff over drums | A high, picked bass riff with room around it, over drums and little else, washed in a slow flanger sweep and its own repeats, while the bottom of each note stays put. | passed, UNTESTED (9/8/8) |
 | 32 | muted-sixteenths | Muted sixteenth notes | Fast finger sixteenths where the muted and ghosted notes stay audible beside the pitched ones: fat at the bottom, clear on top, light in the middle, and dry. | BLOCKED: Four reviews without a pass. Each compressor setting either flattened the accents or left the ghost notes too quiet. The last reviewer's version (LOCOMP 28, HICOMP 28, VOL 78, amp MID -1) is the place to start again. |
 | 33 | lead-bass | Lead bass in a trio | Fill the space of a second guitar with a busy, clear bass line: squeezed so it sustains, through a clean solid-state amp set flat, with a small lift in the middle and everything you don't play muted by hand. | passed, UNTESTED (8/8/8) |

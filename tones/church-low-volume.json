@@ -2,10 +2,10 @@
   "id": "church-low-volume",
   "kind": "use-case",
   "name": "Low-volume worship set",
-  "goal": "Full and warm when the room is quiet: long, even notes under pads and an acoustic guitar, with some of the bottom and the top that the ear loses at low volume put back.",
+  "goal": "Soft, round notes with space between them, for a quiet room with pads and an acoustic guitar, with some of the bottom and the top that the ear loses at low volume put back.",
   "status": "UNTESTED",
   "patchName": "Quiet Sunday",
-  "note": "UNTESTED. For a quiet room with a direct line or a small amp. Slot 3 lifts what the ear loses at low volume. If the hall itself is loud, switch it off, because it reaches the desk too.",
+  "note": "UNTESTED. For a quiet room, through a small amp or a quiet PA. Slot 3 lifts what the ear loses at low volume: leave it on while the bass is quiet in the room, off when the PA is loud.",
   "references": [
     {"song": "Jesus I Come", "artist": "Elevation Worship", "year": 2014, "player": "David Curran"},
     {"song": "Deeper in Love", "artist": "Charlie Hall", "year": 2010, "player": "Quint Anderson"}
@@ -22,33 +22,36 @@
     {"label": "CONFIRMED", "text": "Curran likes a vintage sounding tone with a hint of modern tone. His backup bass is a 1979 Fender Precision.", "sources": [1]},
     {"label": "CONFIRMED", "text": "He splits his signal: one clean line through a direct box, and one line with effects, among them a reverb, through a tube direct box.", "sources": [1]},
     {"label": "CONFIRMED", "text": "His amp was an Ampeg SVT Classic with an 8x10 cabinet, and he hears himself in in-ear monitors.", "sources": [1]},
-    {"label": "CONFIRMED", "text": "Jesus I Come is his favourite song to play.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "He loves playing Jesus I Come.", "sources": [1]},
     {"label": "CONFIRMED", "text": "Anderson sends the direct line first. The amp on stage is only for his own reference, and he also uses in-ears.", "sources": [2]},
     {"label": "CONFIRMED", "text": "Anderson plays a five-string Zon Mosaic with coated D'Addario strings through a Gallien-Krueger head.", "sources": [2]},
-    {"label": "CONFIRMED", "text": "On Deeper in Love he counts in six, keeps it simple at the front, and tries to make each pass at the end a little different.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "On Deeper in Love he first played an upright bass on tour, and took its feel to the five-string: a real thud, like a plucked upright, with space between the notes. He tries to make each pass at the end a little different.", "sources": [2]},
     {"label": "CONFIRMED", "text": "Deeper in Love is on the album The Rising, released in September 2010.", "sources": [6]},
-    {"label": "CONFIRMED", "text": "Two of the five worship boards on one page have a Boss RV-5 reverb, and Mat Ogden has a Keeley compressor straight after his tuner.", "sources": [3]},
+    {"label": "CONFIRMED", "text": "One page shows two worship boards with an RV-5 reverb, and a later board of Curran's own: one clean line, and one line through effects. Mat Ogden's has a compressor straight after the tuner.", "sources": [3]},
     {"label": "CONFIRMED", "text": "At low volume the ear is less sensitive to very low and very high tones, so music can sound thin. Loudness compensation boosts both.", "sources": [4]},
     {"label": "CONFIRMED", "text": "The engineer Jeff Sandstrom calls stage volume a big issue in a church of 200 to 300 people.", "sources": [5]},
-    {"label": "MY GUESS", "text": "That either player is on the record of these songs, or used these effects there. The interviews describe their rigs and how they play the songs, not the recordings. The year 2014 for Jesus I Come is from memory too.", "sources": []},
-    {"label": "MY GUESS", "text": "The compressor. Neither player names one, and neither says how he plucks.", "sources": []},
+    {"label": "MY GUESS", "text": "That Curran is on the record of Jesus I Come, and its year, 2014. The interview only says he loves to play it. That Anderson is on the record of Deeper in Love: he describes his part, but no page lists the credits. The effects on the song Jesus I Come, and on Deeper in Love itself, are not known.", "sources": []},
+    {"label": "MY GUESS", "text": "That these songs suit a quiet set. No page describes a low-volume performance of them; the sources give the players' tone and spacing, and the low-volume part of this patch rests on how hearing works and on the note about stage volume.", "sources": []},
+    {"label": "MY GUESS", "text": "How Curran plucks. He doesn't say.", "sources": []},
+    {"label": "MY GUESS", "text": "The compressor. Neither player names one.", "sources": []},
     {"label": "MY GUESS", "text": "All settings. The B-15 model was chosen over an SVT because it is meant for quiet work.", "sources": []}
   ],
   "slots": [
-    {"effect": "black-optical-compressor", "why": "Long notes under a pad must stay level when nobody else covers the gaps. COMP goes up from 50 for that (MY GUESS). It comes first, as on Mat Ogden's board.", "values": {"COMP": 60, "LO": 50, "HI": 50, "VOL": 78}},
-    {"effect": "fliptop", "why": "The vintage half: a small Ampeg studio amp, with a little more clean direct signal beside it, after Curran's two lines. TREBLE stays at its starting value. MID goes up from 0, for a note that is heard under a pad. GAIN is under its starting value of 30 to stay clean. BASS is half its 12, because an amp's boost at that place turns boomy in a small room.", "values": {"BRIGHT": "OFF", "TREBLE": 4, "MID": 3, "BASS": 6, "GAIN": 24, "ULTRA": "OFF", "VOL": 70, "BLEND": 45}},
-    {"effect": "exciter", "why": "The slot that makes this a low-volume patch: a light lift of the lows and the highs, which the ear loses first when the volume is down. Zoom calls the knobs phase correction, so using them for this is MY GUESS. Both start at 0. LATCH means one press turns it on or off.", "values": {"BASS": 24, "TREBLE": 18, "VOL": 78, "ON/OFF": "LATCH"}},
-    {"effect": "hall-reverb", "why": "A hint of space for verses with only a voice and a pad. Curran has a reverb on his effects line. DECAY and MIX are far under their starting values of 10 and 46, so it is felt and not heard.", "values": {"PRE DLY": 30, "DECAY": 6, "MIX": 12, "TAIL": "ON"}}
+    {"effect": "black-optical-compressor", "why": "Keeps soft notes at one level when nobody else covers the gaps. COMP goes up a little from 50 for that (MY GUESS). It comes first, as on Mat Ogden's board.", "values": {"COMP": 56, "LO": 50, "HI": 50, "VOL": 77}},
+    {"effect": "fliptop", "why": "The vintage half: a small Ampeg studio amp, with a little more clean direct signal beside it, after Curran's two lines. TREBLE stays at its starting value. MID goes up from 0, for a note that is heard under a pad. GAIN is under its starting value of 30 to stay clean. BASS is half its 12, because the low lift is left to slot 3, where one switch removes it when the room gets loud.", "values": {"BRIGHT": "OFF", "TREBLE": 4, "MID": 3, "BASS": 6, "GAIN": 24, "ULTRA": "OFF", "VOL": 70, "BLEND": 45}},
+    {"effect": "bass-graphic-eq", "why": "The slot that makes this a low-volume patch: a light lift at both ends, which the ear loses first when the volume is down. The amounts are MY GUESS. 50 Hz stays flat, because a small amp can't play it and a small room booms there. The small dip at 400 Hz leaves space for the body of the acoustic guitar.", "values": {"50Hz": 0, "120Hz": 2.5, "400Hz": -1.5, "500Hz": 0, "800Hz": 0, "4.5kHz": 2.5, "10kHz": 0, "VOL": 79}},
+    {"effect": "hall-reverb", "why": "A hint of space in the holes between the notes. Curran has a reverb on his effects line. DECAY and MIX are far under their starting values of 10 and 46, so it is felt and not heard. TAIL is on, so it fades out naturally if you switch it off after the last note.", "values": {"PRE DLY": 30, "DECAY": 6, "MIX": 12, "TAIL": "ON"}}
   ],
-  "overflow": {"risk": "medium", "note": "A compressor, an amp, an exciter and a reverb. If PROCESS OVERFLOW shows, take out the reverb first (MY GUESS)."},
+  "overflow": {"risk": "medium", "note": "A compressor, an amp, an EQ and a reverb. If PROCESS OVERFLOW shows, take out the reverb first (MY GUESS)."},
   "play": [
-    "Pluck softly over the neck pickup with the flesh of your finger, and hold every note for its full length (MY GUESS).",
-    "Keep the first verses simple, with whole notes. Towards the end, make each pass a little different, as Anderson does.",
-    "If the bass goes to the desk, ask for the lift in your ears only, and switch slot 3 off.",
+    "Pluck softly over the end of the neck with the flesh of your thumb or finger, as on an upright, and let go of the note a little before the next one.",
+    "Keep the first verses to the main beats. Towards the end, make each pass a little different, as Anderson does.",
+    "Go by how loud the bass is in the room, not by where it is plugged in. Quiet, through an amp or the PA: slot 3 on. Loud PA: slot 3 off, and ask the sound engineer for a little more low end in your own monitor if you miss it.",
     "Set the level of the pads against your longest low note before the service, not against a busy line.",
-    "Leave the last note of a song to die by itself; the reverb covers the end."
+    "Let the last note of a song ring to its end; the reverb covers it."
   ],
   "myBass": "Neck pickup, tone knob about two thirds open. Use the low B for the last chorus only. In a small room a quiet low B can still set the walls ringing, so try it in the soundcheck.",
-  "tooMuddy": {"text": "Less of the added bottom.", "slot": 3, "knob": "BASS", "value": 8},
-  "tooThin": {"text": "More body from the amp half.", "slot": 2, "knob": "BASS", "value": 9}
+  "tooMuddy": {"text": "Takes the lift out of the upper bass.", "slot": 3, "knob": "120Hz", "value": 0},
+  "tooThin": {"text": "More body from the amp half.", "slot": 2, "knob": "BASS", "value": 9},
+  "review": {"result": "BLOCKED", "attempt": 4, "date": "2026-12-22", "scores": {"accuracy": 7, "specificity": 8, "usefulness": 7}, "objection": "The too-thin fix turned up the low end of the amp model, which a small amp can hardly play, instead of the upper bass in slot 3 that the patch is built around.", "weakest": "The too-thin tweak: thin sound is the main problem a low-volume patch has to solve.", "reason": "Four reviews, each with one score below 8. The sources describe the players and their gear, but none of them describes a quiet performance."}
 }
