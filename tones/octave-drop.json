@@ -1,0 +1,44 @@
+{
+  "id": "octave-drop",
+  "kind": "use-case",
+  "name": "Octave drop",
+  "goal": "One long note with the boom of a drum machine under it: the octave below is louder than the note you play, with some grit on it, and your own slow slide makes it fall.",
+  "status": "UNTESTED",
+  "patchName": "Floor Drop",
+  "note": "UNTESTED. For single long notes at the start of a section, not whole verses. The pedal adds the octave; the fall is your slide. Turn down before the first try: this is a lot of sub.",
+  "references": [
+    {"song": "Lazarus", "artist": "David Bowie", "year": 2016, "player": "Tim Lefebvre"},
+    {"song": "Blackstar", "artist": "David Bowie", "year": 2016, "player": "Tim Lefebvre"}
+  ],
+  "sources": [
+    {"n": 1, "type": "article", "title": "Tim Lefebvre's bass on Lazarus (Chris Jisi, Guitar World, 2025)", "url": "https://www.guitarworld.com/artists/bassists/tim-lefebvre-david-bowie-blackstar", "opened": "2026-12-21"},
+    {"n": 2, "type": "interview", "title": "Ben Monder and Tim Lefebvre on Blackstar (David Von Bader, Premier Guitar, 2016)", "url": "https://premierguitar.com/artists/david-bowies-ben-monder-and-tim-lefebvre-just-like-that-bluebird?page=1", "opened": "2026-12-21"},
+    {"n": 3, "type": "interview", "title": "Tim Lefebvre (Alison Richter, MusicRadar, 2019)", "url": "https://musicradar.com/news/session-bass-ace-tim-lefebvre-even-if-its-obtuse-harmonically-if-its-funky-people-will-respond-to-it", "opened": "2026-12-21"}
+  ],
+  "claims": [
+    {"label": "CONFIRMED", "text": "On Lazarus he overdubbed two \"808 drops\" with a Boss OC-2 octave pedal, and also stepped on it for the bridge at 2:43.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "He played a 1968 Fender Precision with DR flatwounds, muted with the palm, and a .73 mm pick.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "The bass went direct through an Avalon box, and through a small Yamaha unit into an Ampeg B-15. One page calls the Yamaha a mixer, the other a PA head.", "sources": [1, 2]},
+    {"label": "CONFIRMED", "text": "His pedals for the album included a Boss OC-2, his own 3Leaf Octabvre, an Amptweaker TightFuzz and a Darkglass Vintage Deluxe. The page doesn't say which song has which.", "sources": [2, 3]},
+    {"label": "CONFIRMED", "text": "In 2019 he says that for a simple gig he brings an octave and a distortion, and that's it. With Tedeschi Trucks he drops an occasional octave bomb.", "sources": [3]},
+    {"label": "MY GUESS", "text": "That there is any grit on the two drops. The page only names the octave pedal. The drive is here because octave and distortion are his basic pair, and because it adds higher tones that small speakers can play.", "sources": []},
+    {"label": "MY GUESS", "text": "No page names an octave pedal on the song Blackstar. It is here only for his playing on the same album: he describes busy pick bass and loose fills.", "sources": [2]},
+    {"label": "MY GUESS", "text": "All settings. He gives none.", "sources": []}
+  ],
+  "slots": [
+    {"effect": "bass-analog-octaver", "why": "The Boss-style octave. OCT1 goes far up from 65 and DRY down from 86, so the octave is the note and your own pitch only marks its start. OCT2 is off, because two octaves down is below what most speakers play. MOD is off so the pitch stays still.", "values": {"OCT1": 92, "OCT2": 0, "MOD": 0, "DRY": 46}},
+    {"effect": "dark-overdrive", "why": "Zoom's model of a Darkglass drive, a relative of the one on his list. It comes after the octave, so the low voice gets the grit that small speakers can play. GAIN is under its starting value of 60 and BLEND a little under its 50, so more than half of the clean sub stays. ATTACK CUT keeps the pick from fizzing.", "values": {"GAIN": 45, "ATTACK": "CUT", "BLEND": 45, "VOL": 72}},
+    {"effect": "fliptop", "why": "The Ampeg B-15 beside a direct line, half and half, as both were recorded (the balance is MY GUESS). BASS is under its starting value of 12, because the octave already brings the weight, and GAIN is under its 30 to stay clean.", "values": {"BRIGHT": "OFF", "TREBLE": -2, "MID": 2, "BASS": 8, "GAIN": 24, "ULTRA": "OFF", "VOL": 68, "BLEND": 50}}
+  ],
+  "overflow": {"risk": "medium", "note": "An octaver, a drive and an amp. If PROCESS OVERFLOW shows, take out the amp first (MY GUESS)."},
+  "play": [
+    "Pick one note between the 7th and the 12th fret of the A string and let it ring. The octave then lands between about 41 and 55 Hz, which a normal bass cabinet can still play. From the E string's low frets it falls under 37 Hz and mostly rumbles. (MY GUESS for your speakers)",
+    "Mute every other string with both hands. An octaver of this kind stumbles over two notes at once (MY GUESS).",
+    "For the fall, slide down slowly as the note dies. Below about the 5th fret the octave fades out on most speakers. No page mentions a slide on the Lazarus drops; it is our addition.",
+    "Put the patch next to your normal one and change on the last beat before the drop."
+  ],
+  "myBass": "Neck pickup, tone knob half closed, for a clean note that the octave can follow. Pick firmly once, over the end of the neck, so the note is long but not clacky. Leave the low B alone with this patch: an octave under it is only rumble. (MY GUESS)",
+  "tooMuddy": {"text": "Less bottom from the amp, so the drop is one note and not a cloud.", "slot": 3, "knob": "BASS", "value": 2},
+  "tooThin": {"text": "More of the note you play on top of the octave.", "slot": 1, "knob": "DRY", "value": 66},
+  "review": {"result": "PASS", "attempt": 2, "date": "2026-12-22", "scores": {"accuracy": 8, "specificity": 8, "usefulness": 8}, "objection": "The only documented drops, two overdubs on Lazarus, are described as a Boss OC-2 and nothing else. The grit and the falling pitch that define this patch are our additions, and no page names an octave pedal on the second song. The file says so.", "weakest": "DARK OVERDRIVE at GAIN 45 and BLEND 45: the least supported effect, and it colours the drop more than a guess about small speakers justifies.", "changedAfter": "Wording only: the slide marked as our addition, with a warning about how low it goes."}
+}
