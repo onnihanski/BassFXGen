@@ -43,5 +43,6 @@
   ],
   "myBass": "Both pickups, tone knob open, so that the filter has something to open. Your B string reaches the lowest notes, but the filter opens less clearly there, so keep the accents on the E and A strings. If your output is low, turn SENSE up.",
   "tooMuddy": {"text": "Less bottom from the amp.", "slot": 3, "knob": "BASS", "value": 40},
-  "tooThin": {"text": "More of the plain, deep string beside the filter. You hear the filter a little less.", "slot": 1, "knob": "DRY", "value": 36}
+  "tooThin": {"text": "More of the plain, deep string beside the filter. You hear the filter a little less.", "slot": 1, "knob": "DRY", "value": 36},
+  "review": {"result": "BLOCKED", "attempt": 4, "date": "2026-12-22", "scores": {"accuracy": 8, "specificity": 7, "usefulness": 7}, "objection": "The goal is a filter that opens softly, but the chosen filter effect has a sharp envelope and no attack knob, so the likely result is a mild auto-wah and not a warm old synth.", "weakest": "The compressor after the filter: no source names one, and it evens out the difference between soft and hard notes that the tips rely on.", "reason": "Four reviews without a pass. The pedal has no envelope low-pass filter with an attack knob, which the Moogerfooger sound needs. The last reviewer's version (no compressor, PEAK 7, DRY 14, amp MID 50) is the place to start again."}
 }
