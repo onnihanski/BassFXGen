@@ -1,0 +1,46 @@
+{
+  "id": "glam-rock",
+  "kind": "genre",
+  "name": "Glam rock storyteller",
+  "goal": "A short-scale Gibson sound for a melodic early 70s rock band: thick in the low mids, smooth on top, mostly straight into the desk with an edge of amp behind it, lightly limited and always moving.",
+  "status": "UNTESTED",
+  "patchName": "Mars Bass",
+  "note": "UNTESTED. The edge should only show when you dig in. If single soft notes sound dirty, turn the GAIN of the amp down.",
+  "references": [
+    {"song": "Moonage Daydream", "artist": "David Bowie", "year": 1972, "player": "Trevor Bolder"},
+    {"song": "Ziggy Stardust", "artist": "David Bowie", "year": 1972, "player": "Trevor Bolder"}
+  ],
+  "sources": [
+    {"n": 1, "type": "engineer", "title": "Ziggy Stardust in Atmos, with Ken Scott (Sam Inglis, Sound On Sound, 2024)", "url": "https://www.soundonsound.com/people/ziggy-stardust-atmos", "opened": "2026-12-21"},
+    {"n": 2, "type": "engineer", "title": "Classic tracks: Five Years, Soul Love, Moonage Daydream (Rick Clark, Mix)", "url": "https://www.mixonline.com/recording/classic-tracks-david-bowies-five-yearssoul-lovemoonage-daydream-365365", "opened": "2026-12-21"},
+    {"n": 3, "type": "article", "title": "Trevor Bolder's lowlist: Ziggy Stardust (Mike Brooks, Guitar World, 2023)", "url": "https://www.guitarworld.com/features/ziggy-stardust-trevor-bolder-lowlist", "opened": "2026-12-21"},
+    {"n": 4, "type": "interview", "title": "Trevor Bolder on his history with David Bowie (Chris Jisi, Guitar World, 2024)", "url": "https://www.guitarworld.com/artists/bassists/trevor-bolder-speaks-out-on-his-history-with-david-bowie", "opened": "2026-12-21"},
+    {"n": 5, "type": "engineer", "title": "Ken Scott on recording David Bowie, from his book (Bobby Owsinski, 2019)", "url": "https://bobbyowsinskiblog.com/ken-scott-david-bowie-recording/", "opened": "2026-12-21"}
+  ],
+  "claims": [
+    {"label": "CONFIRMED", "text": "Ken Scott, who recorded the album, says that he thinks the bass was direct more often than not, and that at times an amp was mixed in with it.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "The album was recorded on a Trident A Range desk and mixed on another. Scott says that there would have been some initial limiting or compression on the bass.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "In a chapter on Hunky Dory, Scott says that Bolder's Gibson EB-3 was usually recorded direct, and that the setup was the same for the other Bowie albums. Its compressors were two UREI 1176s and two Teletronix LA-2As.", "sources": [5]},
+    {"label": "CONFIRMED", "text": "Guitar World says that Bolder used an EB-3 on Ziggy Stardust and Aladdin Sane, direct or through Marshall and Ampeg amplifiers. From the sound, the writer infers flatwounds.", "sources": [3]},
+    {"label": "CONFIRMED", "text": "Bolder said that he had a slight edge of distortion, as a fan of Jack Bruce, with no pedals. With Bowie he used a 100-watt Marshall bass head. The article doesn't say if he means the stage or the studio.", "sources": [3]},
+    {"label": "CONFIRMED", "text": "The song Ziggy Stardust is played with a pick, with slides. Moonage Daydream has grace notes that go up and down in the verses.", "sources": [3]},
+    {"label": "CONFIRMED", "text": "In an interview of 2008 he said that he strikes the strings with the tips of his fingernails, near the bridge, and uses a pick now and then. That is about his later playing, not about these sessions.", "sources": [4]},
+    {"label": "MY GUESS", "text": "That the edge he describes is on these two songs, and that it came from an amp in the mix.", "sources": []},
+    {"label": "MY GUESS", "text": "All settings. The pedal has no Trident desk, and no source says which of the compressors was on the bass.", "sources": []}
+  ],
+  "slots": [
+    {"effect": "solid-preamp", "why": "The desk, first, because the bass goes straight into it. LO is a clear push at 200 Hz for the thick, woolly pickup at the neck of an EB-3, which a clearer long-scale bass lacks (MY GUESS). HI comes down for flatwounds. GAIN and VOL stay at their starting values and HARMNIC goes down from 50, so that this part is clean and smooth and only the amp has an edge.", "values": {"GAIN": 35, "HARMNIC": 40, "LOTYPE": "PEQ", "LO-FREQ": "199 Hz", "LO": 18, "HI-FREQ": "3.5 kHz", "HI": -14, "VOL": 87}},
+    {"effect": "ampg-svt", "why": "The amp mixed in behind the direct sound: BLEND 36 keeps the desk in front. An Ampeg, because it is the only one of his two amp makes on the pedal. GAIN goes up from 30, so that this part breaks up a little when you dig in.", "values": {"BASS": 0, "MID-FREQ": "450 Hz", "MID": 2, "TREBLE": -3, "GAIN": 54, "ULTRA": "OFF", "VOL": 66, "BLEND": 36}},
+    {"effect": "optical-compressor", "why": "The limiting on the bass, in the place of one of Scott's LA-2As (MY GUESS). An optical type rather than the pedal's 1176, because it is slower and softer on a line that keeps moving. DRIVE is a step under its starting value of 7.", "values": {"DRIVE": 6, "LO": 48, "HI": 50, "VOL": 61}}
+  ],
+  "overflow": {"risk": "medium", "note": "A preamp, an amp and a compressor."},
+  "play": [
+    "Pluck near the bridge with the tips of the nails, as he described his later playing, so that a thick sound still speaks clearly.",
+    "Ziggy Stardust: take a pick, and slide into the long notes.",
+    "Moonage Daydream: add short grace notes that climb and fall, and keep the line singing under the voice."
+  ],
+  "myBass": "Neck pickup mostly, with a little of the bridge one, and the tone knob a little down for roundwounds. You can leave the low B alone: his bass had four strings.",
+  "tooMuddy": {"text": "Less of the push at 200 Hz.", "slot": 1, "knob": "LO", "value": 6},
+  "tooThin": {"text": "More of the push at 200 Hz, for body. It also drives the amp harder, so turn the GAIN of the amp down if soft notes get dirty.", "slot": 1, "knob": "LO", "value": 28},
+  "review": {"result": "PASS", "attempt": 4, "date": "2026-12-22", "scores": {"accuracy": 9, "specificity": 8, "usefulness": 8}, "objection": "The top is softened three times, in the desk, the amp and the bass's own tone knob, on top of a push at 200 Hz, so on this bass it could turn woolly and bury the grace notes.", "weakest": "SOLID PREAMP LO 18 with HI -14 corrects for the pickup that the tips then ask for anyway; LO 12 and HI -8 would leave more speech.", "changedAfter": "Wording only: the limiting is given as Scott's recollection, and the mixing desk is told apart."}
+}
