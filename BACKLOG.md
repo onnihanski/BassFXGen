@@ -6,7 +6,7 @@ The first 15 use cases are the original list; 15 more were added to reach 30.
 Every tone is UNTESTED until Onni has played it on the pedal.
 
 <!-- progress -->
-**Passed so far: 25 of 15 genres, 26 of 30 use cases.** Scores are accuracy/specificity/usefulness.
+**Passed so far: 25 of 15 genres, 27 of 30 use cases.** Scores are accuracy/specificity/usefulness.
 <!-- /progress -->
 
 ## Genres (32)
@@ -46,7 +46,7 @@ Every tone is UNTESTED until Onni has played it on the pedal.
 | 31 | funk-metal | Funk metal | A riff close to a slapped line, but played hard with a pick: an overdriven solid-state amp and the hallway it stands in, with a hole cut for the guitars. | passed, UNTESTED (8/9/8) |
 | 32 | rap-metal | Rap metal | One riff on the bass that a whole field can jump to: a clean, deep rig that is always on, and a dirty one on top of it that is raw but not fizzy. | passed, UNTESTED (8/8/8) |
 
-## Use cases (34)
+## Use cases (37)
 
 | # | id | Tone | Goal | Status |
 | --- | --- | --- | --- | --- |
@@ -84,3 +84,6 @@ Every tone is UNTESTED until Onni has played it on the pedal.
 | 32 | muted-sixteenths | Muted sixteenth notes | Fast finger sixteenths where the muted and ghosted notes stay audible beside the pitched ones: fat at the bottom, clear on top, light in the middle, and dry. | BLOCKED: Four reviews without a pass. Each compressor setting either flattened the accents or left the ghost notes too quiet. The last reviewer's version (LOCOMP 28, HICOMP 28, VOL 78, amp MID -1) is the place to start again. |
 | 33 | lead-bass | Lead bass in a trio | Fill the space of a second guitar with a busy, clear bass line: squeezed so it sustains, through a clean solid-state amp set flat, with a small lift in the middle and everything you don't play muted by hand. | passed, UNTESTED (8/8/8) |
 | 34 | octave-drop | Octave drop | One long note with the boom of a drum machine under it: the octave below is louder than the note you play, with some grit on it, and your own slow slide makes it fall. | passed, UNTESTED (8/8/8) |
+| 35 | damped-tub | Damped notes with a huge bottom | The "super wonder nappy sound": short, tubby notes with as much bottom as possible and no ring after them, for the bassy last part of a slow song. | passed, UNTESTED (9/8/8) |
+| 36 | slide-bass | Two-string slide bass | Bass as the lead voice, played with a slide: long, growling notes that glide into each other in the same range as a low voice and a baritone sax. | in progress |
+| 37 | fuzz-entrance | Fuzz entrance in a quiet song | A song that starts without any bass, until one stamp brings in a wide, sputtering wall of fuzz under the last chorus. | in progress |

@@ -1,0 +1,52 @@
+{
+  "id": "fuzz-entrance",
+  "kind": "use-case",
+  "name": "Fuzz entrance in a quiet song",
+  "goal": "A song that starts without any bass, until one stamp brings in a wide, sputtering wall of fuzz under the last chorus.",
+  "status": "UNTESTED",
+  "patchName": "Last Chorus",
+  "note": "UNTESTED. Slot 1 is the entrance: leave it off, and don't play, until the moment comes. Try the stamp before the show; the level should jump, but not hurt.",
+  "references": [
+    {"song": "Exit Music (For a Film)", "artist": "Radiohead", "year": 1997, "player": "Colin Greenwood"},
+    {"song": "Myxomatosis", "artist": "Radiohead", "year": 2003, "player": "Colin Greenwood"}
+  ],
+  "sources": [
+    {"n": 1, "type": "article", "title": "Gear Rundown: Radiohead's OK Computer (Mixdown)", "url": "https://mixdownmag.com.au/features/rig-rundown-radioheads-ok-computer/", "opened": "2026-12-21"},
+    {"n": 2, "type": "article", "title": "The Gear of Radiohead's OK Computer (Reverb, 2022)", "url": "https://reverb.com/news/the-gear-of-radioheads-ok-computer", "opened": "2026-12-21"},
+    {"n": 3, "type": "interview", "title": "Colin Greenwood: How To Disappear Completely (Jon D'Auria, Bass Magazine, 2019)", "url": "https://bassmagazine.com/artists/colin-greenwood-how-to-disappear-completely", "opened": "2026-12-21"},
+    {"n": 4, "type": "reference", "title": "Exit Music (For a Film) (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Exit_Music_(For_a_Film)", "opened": "2026-12-21"},
+    {"n": 5, "type": "reference", "title": "Shin-ei Companion FY-2 (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Shin-ei_Companion_FY-2", "opened": "2026-12-21"}
+  ],
+  "claims": [
+    {"label": "CONFIRMED", "text": "The fuzz on Exit Music is a Shin-Ei Companion FY-2, which he bought in a pawn shop for 60 dollars.", "sources": [1, 2]},
+    {"label": "DISPUTED", "text": "When he bought it: one page says 1996, the other 1995.", "sources": [1, 2]},
+    {"label": "CONFIRMED", "text": "Exit Music opens with voice and acoustic guitar, joined by a Mellotron choir. Drums and the fuzzed bass come at the climax, and then it fades back.", "sources": [4]},
+    {"label": "CONFIRMED", "text": "The FY-2 is known for a raw, gated fuzz. Most versions have a tone circuit that cuts the middle.", "sources": [5]},
+    {"label": "CONFIRMED", "text": "On most of that album he played a sunburst Precision through a Gallien-Krueger 800RB head and an Ampeg SVT cabinet.", "sources": [1, 2]},
+    {"label": "CONFIRMED", "text": "The cabinet was an 8x10. A vintage Ampeg GV22 combo gave some of the distorted sounds.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "The second page warns that its source lists mostly touring gear, so the studio setup may differ.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "He plays mostly with his fingers.", "sources": [3]},
+    {"label": "MY GUESS", "text": "That Myxomatosis has the same pedal. One reference page says so without a source. It shows the fuzz sound; it is not a quiet song with an entrance.", "sources": [5]},
+    {"label": "CONFIRMED", "text": "For a long time the band didn't let him have pedals, because he would step on one by accident and cause wild distortion.", "sources": [3]},
+    {"label": "MY GUESS", "text": "That a Big Muff model with a cut middle and a gate comes near the FY-2. The pedal has no model of it. How the gate behaves with soft notes is also a guess.", "sources": []},
+    {"label": "MY GUESS", "text": "All settings, and that he plays Exit Music with his fingers.", "sources": []}
+  ],
+  "slots": [
+    {"effect": "new-york-muff-fuzz", "why": "The entrance. SUSTAIN goes up from 70, for a wall. BALANCE 86, down from 100, leaves a little plain bass, so the note stays in tune under the noise. TONE goes up a little from 55, so that the buzz stays clear of the drums. VOL is over its 58, so that the stamp is a clear step up.", "values": {"SUSTAIN": 82, "TONE": 60, "BALANCE": 86, "VOL": 66}},
+    {"effect": "zoom-noise-reduction", "why": "The gate of the FY-2: it listens to the bare string and shuts the fuzz hard when the note gets weak. THRSHLD goes up from 30, so that this happens while the note can still be heard. Before the entrance it keeps the bass silent. How much it sputters is MY GUESS.", "values": {"DETECT": "GTRIN", "DEPTH": 100, "THRSHLD": 48, "DECAY": 0}},
+    {"effect": "bass-parametric-eq", "why": "The hollow middle of the FY-2's tone circuit. The place is MY GUESS. It is wide and in front of the amp, and it leaves the voice a hole to sing through.", "values": {"FREQ": "630 Hz", "Q": 0.7, "GAIN": -6, "VOL": 84}},
+    {"effect": "ampg-svt", "why": "The big cabinet, kept clean: GAIN is under its starting value of 30, so that all the dirt comes from the pedal. The Gallien-Krueger head has no model here. BASS goes up a little, so that the quiet part is full too.", "values": {"BASS": 5, "MID-FREQ": "220 Hz", "MID": 0, "TREBLE": 1, "GAIN": 22, "ULTRA": "OFF", "VOL": 72, "BLEND": 100}}
+  ],
+  "overflow": {"risk": "medium", "note": "A fuzz, a gate, an EQ and a large amp model. If PROCESS OVERFLOW shows, take out the gate and mute by hand."},
+  "play": [
+    "Don't play before the entrance. The bass is new when it comes, and that is most of the effect.",
+    "If the song needs a plain bass before the entrance, turn THRSHLD in slot 2 down to 30, so that soft notes get through. The fuzz then sputters less.",
+    "Stamp on the beat before the entrance and mute the strings while you do it, so the first fuzz note starts clean.",
+    "Play single notes, never two together: this fuzz turns two notes into mud.",
+    "Dig in and hold each note for its full length. When it starts to sputter, let it, or pluck again.",
+    "On the last note, stamp slot 1 off, and end with the plain bass."
+  ],
+  "myBass": "Neck pickup, tone knob open. Use the E string for the fuzz notes and the low B only for one last note; a low B through fuzz loses its pitch.",
+  "tooMuddy": {"text": "Less bottom from the amp under the fuzz.", "slot": 4, "knob": "BASS", "value": -1},
+  "tooThin": {"text": "Gives back most of the middle that was cut.", "slot": 3, "knob": "GAIN", "value": -2}
+}
