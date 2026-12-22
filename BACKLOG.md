@@ -6,7 +6,7 @@ The first 15 use cases are the original list; 15 more were added to reach 30.
 Every tone is UNTESTED until Onni has played it on the pedal.
 
 <!-- progress -->
-**Passed so far: 18 of 15 genres, 16 of 30 use cases.** Scores are accuracy/specificity/usefulness.
+**Passed so far: 18 of 15 genres, 17 of 30 use cases.** Scores are accuracy/specificity/usefulness.
 <!-- /progress -->
 
 ## Genres (26)
@@ -52,7 +52,7 @@ Every tone is UNTESTED until Onni has played it on the pedal.
 | 6 | fretless-style | Fretless-style on a fretted bass | The big, singing, chorused fretless of an early 1980s ballad, from a fretted bass: slides, swells and wobble loud enough to carry an intro alone. | passed, UNTESTED (8/8/8) |
 | 7 | synth-bass | Synth bass for a covers band | A fat analog-style synth line from bass strings: a buzzing filter that opens on each note, an added octave and a little fuzz, so a keyboard part can be covered without a keyboard. | passed, UNTESTED (8/8/8) |
 | 8 | small-speakers | Small speakers | Make the bass line audible on phones and laptops through its harmonics. | todo |
-| 9 | chords | Chords and double stops | Two and three notes at once stay separate: trimmed low end, a clear, unscooped middle, and gentle control over how they ring. | in progress |
+| 9 | chords | Chords and double stops | Two and three notes at once stay separate: trimmed low end, a clear, unscooped middle, and gentle control over how they ring. | passed, UNTESTED (8/8/8) |
 | 10 | tapping | Two-hand tapping | Even level between hammered and tapped notes, with a clear top. | todo |
 | 11 | pick-tight | Tight pick playing | Fast funk sixteenths with a pick where the low strings don't flub and the pick click is rounded off: short, even, mid-heavy notes that still sound picked. | BLOCKED: Failed four reviews. Holding the click down was rejected for dulling the pick attack, and leaving the attack alone was rejected for not taming the click. |
 | 12 | palm-mute-vintage | Palm-muted vintage thump | The short, round pick note of 1960s Los Angeles pop records, made with the side of your hand and a little help from the pedal instead of a strip of felt. | passed, UNTESTED (8/8/8) |
