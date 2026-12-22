@@ -1,0 +1,49 @@
+{
+  "id": "quiet-loud",
+  "kind": "genre",
+  "name": "Quiet-loud alternative",
+  "goal": "The plain picked eighth notes that hold a quiet-loud alternative band together: a thin direct sound and a thick amp heard as one bass.",
+  "status": "UNTESTED",
+  "patchName": "Thin and Thick",
+  "note": "UNTESTED. Play verse and chorus at the same steady level and let the guitars make the jump. To hear the thin and the thick side, turn BLEND.",
+  "references": [
+    {"song": "Monkey Gone to Heaven", "artist": "Pixies", "year": 1989, "player": "Kim Deal"},
+    {"song": "Gigantic", "artist": "Pixies", "year": 1988, "player": "Kim Deal"}
+  ],
+  "sources": [
+    {"n": 1, "type": "interview", "title": "Kim Deal, 2004 interview (Bill Leigh, Bass Player; Guitar World, 2025)", "url": "https://www.guitarworld.com/artists/bassists/kim-deal-the-pixies", "opened": "2026-12-21"},
+    {"n": 2, "type": "engineer", "title": "Classic Tracks: Monkey Gone to Heaven (Richard Buskin, Sound On Sound, 2005)", "url": "https://www.soundonsound.com/techniques/classic-tracks-pixies-monkey-gone-heaven", "opened": "2026-12-21"},
+    {"n": 3, "type": "interview", "title": "Paz Lenchantin powers the Pixies (Jon D'Auria, Guitar World, 2020)", "url": "https://www.guitarworld.com/features/paz-lenchantin-powers-the-pixies", "opened": "2026-12-21"},
+    {"n": 4, "type": "rig rundown", "title": "Gear Rundown: Kim Deal of The Pixies (Mixdown, 2026)", "url": "https://mixdownmag.com.au/features/gear-rundown-kim-deal/", "opened": "2026-12-21"}
+  ],
+  "claims": [
+    {"label": "CONFIRMED", "text": "She recorded a miked combo and a direct signal next to it, to have something thin and something thick. The first two records were her Peavey Combo 300 and an Aria bass.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "For the Doolittle sessions, which gave Monkey Gone to Heaven, the bass was recorded direct and with a U47 microphone on the cabinet.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "She plays with a pick, the green Dunlops with the turtle, and hopes her strings are old.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "She calls the bass in Pixies just glue and plays eighth notes most of the time. She finds players who lag behind irritating, and says finger players never really get a good attack at the top.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "Gil Norton turned down her Aria Cardinal for Doolittle, so she bought another bass in Boston.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "That other bass was a Fender Precision, a 1962 reissue.", "sources": [4]},
+    {"label": "CONFIRMED", "text": "In 1990 she said she used a Trace Elliot live with the Pixies. By the 2004 reunion it was an Ampeg SVT.", "sources": [4]},
+    {"label": "CONFIRMED", "text": "In 1991 she said she had a compressor on stage mainly because sound engineers like it, even on bypass, and didn't know which one it was.", "sources": [4]},
+    {"label": "CONFIRMED", "text": "Doolittle was mixed with reverb and compression to smooth things out. Producer Gil Norton says there isn't a lot of trickery on it.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "Paz Lenchantin, who later played these parts, kept the older songs as they are on the records and says the music wants a pick.", "sources": [3]},
+    {"label": "MY GUESS", "text": "That the two songs share a sound. Gigantic is from the first two records, with the Aria; Monkey Gone to Heaven is from Doolittle, after the change of bass, and its cabinet isn't named.", "sources": []},
+    {"label": "MY GUESS", "text": "How the direct and the miked sound were balanced, and whether the bass itself was compressed or equalized on the records. Compression is documented for the Doolittle mix as a whole and for her stage rig.", "sources": []},
+    {"label": "MY GUESS", "text": "All settings. Zoom has no Peavey model and the Doolittle bass amp isn't named. TE400SMX is bigger than her combo; I chose it because she described using a Trace Elliot live around 1990, a year after Doolittle.", "sources": []}
+  ],
+  "slots": [
+    {"effect": "bass-graphic-eq", "why": "Makes the thin side. It takes the lows out before the amp, so that the direct half is lean. The EQ reaches the amp half, too; the next effect puts the lows and low middle back there. 4.5 kHz goes up for the good attack she asks of an eighth-note player, while 10 kHz comes down for the old strings she hopes for (numbers are MY GUESS).", "values": {"50Hz": -7, "120Hz": -3, "400Hz": 0, "500Hz": 0, "800Hz": 0, "4.5kHz": 4, "10kHz": -6, "VOL": 82}},
+    {"effect": "te400smx", "why": "Makes the thick side. BLEND 52 is the point of the patch: half is the lean sound from before the amp and half is the amp. BASS 9 and MID 5, up from 0.5 and 1.5, put back what the EQ took out, but only in the amp half. TREBLE comes down from 5.5 to -2, so that the click of the pick comes from the direct half. GAIN goes up from 20 to 36 for some push. SHAPE stays OFF, so the middle isn't scooped.", "values": {"STYLE": "PICK", "BASS": 9, "MID": 5, "TREBLE": -2, "GAIN": 36, "SHAPE": "OFF", "VOL": 60, "BLEND": 52}},
+    {"effect": "160-compressor", "why": "Glues the two halves, after the amp, the way a mix compressor holds both tracks. A little lower than the starting value of -22, with a SOFT knee instead of HARD, so the pick still comes through while uneven notes are brought level.", "values": {"THRSHLD": -24, "RATIO": 4, "KNEE": "SOFT", "VOL": 82}}
+  ],
+  "overflow": {"risk": "low", "note": "An EQ, one amp and one compressor."},
+  "play": [
+    "Use a medium pick, hit every eighth note clearly at the front, and don't lag behind. Downstrokes only make that easier (MY GUESS).",
+    "Don't dig in when the chorus gets loud. The part works as glue because it doesn't change.",
+    "Hold root notes for their full length, and leave out fills unless they are the hook."
+  ],
+  "myBass": "Use the neck pickup alone, or both with the neck one louder, for a Precision's thick middle (MY GUESS). Old strings suit this. With the pick, rest your palm lightly at the bridge, and leave the low B alone: the part belongs on the four upper strings (MY GUESS).",
+  "tooMuddy": {"text": "Thins the thick half and leaves the direct half as it is.", "slot": 2, "knob": "BASS", "value": 4},
+  "tooThin": {"text": "Brings up more of the thick amp half and less of the lean direct half.", "slot": 2, "knob": "BLEND", "value": 68},
+  "review": {"result": "PASS", "attempt": 3, "date": "2026-12-22", "scores": {"accuracy": 8, "specificity": 8, "usefulness": 8}, "objection": "The split between a thin and a thick side is only partial, because one EQ feeds both halves and the amp has to undo part of it.", "weakest": "BASS GRAPHIC EQ: 120 Hz is only 3 dB down, so the direct half keeps much of its body and the contrast may be smaller than promised.", "changedAfter": "Wording only: the U47 claim now speaks of the Doolittle sessions, her remark on finger players is split from the one on lagging behind, and a doubled word is gone."}
+}

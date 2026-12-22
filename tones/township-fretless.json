@@ -1,0 +1,49 @@
+{
+  "id": "township-fretless",
+  "kind": "genre",
+  "name": "Township fretless",
+  "goal": "The dancing fretless of South African township pop: a voice-like middle, hardly any boom, and a short reverb around slides and octaves.",
+  "status": "UNTESTED",
+  "patchName": "Oil Can Dance",
+  "note": "UNTESTED. Leave the bottom to the drums: the line should sing through the band, not shake it. Switch the reverb off in a boomy room.",
+  "references": [
+    {"song": "The Boy in the Bubble", "artist": "Paul Simon", "year": 1986, "player": "Bakithi Kumalo"},
+    {"song": "You Can Call Me Al", "artist": "Paul Simon", "year": 1986, "player": "Bakithi Kumalo"}
+  ],
+  "sources": [
+    {"n": 1, "type": "interview", "title": "Bakithi Kumalo on The Boy in the Bubble (Chris Jisi, Guitar World, 2024)", "url": "https://www.guitarworld.com/artists/bassists/bakithi-kumalo-paul-simon-the-boy-in-the-bubble", "opened": "2026-12-21"},
+    {"n": 2, "type": "engineer", "title": "Classic Tracks: You Can Call Me Al, with engineer Roy Halee (Richard Buskin, Sound On Sound, 2008)", "url": "https://www.soundonsound.com/techniques/classic-tracks-paul-simon-you-can-call-me-al", "opened": "2026-12-21"},
+    {"n": 3, "type": "interview", "title": "Graceland and the fretless bass (Bass Player staff, Guitar World, 2023)", "url": "https://guitarworld.com/features/paul-simons-graceland-fretless-bass-playing-would-never-be-the-same-again", "opened": "2026-12-21"},
+    {"n": 4, "type": "interview", "title": "How Bakithi Kumalo became a go-to bassist (Andrew Daly, Guitar World, 2024)", "url": "https://www.guitarworld.com/features/bakithi-kumalo-paul-simon", "opened": "2026-12-21"}
+  ],
+  "claims": [
+    {"label": "CONFIRMED", "text": "Kumalo says a fretless bass shouldn't be bottom-heavy: it needs presence in the midrange, like a trombone or a cello, to cut through.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "For the G notes in the first chorus of The Boy in the Bubble he left the 10th fret of the A string, which sounded too fat, for the thinner D string, and slid into the first note and off the last.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "The feel of The Boy in the Bubble is based on a Sutu shuffle, traditionally played on an oil can. His advice is to sit in the pocket instead of pushing.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "The fretless Washburn was recorded with a direct feed and an amplifier, picked up by a dynamic mic.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "The bass solo in You Can Call Me Al is a line he played, copied to a mono machine and put back in backwards.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "He credits Roy Halee with recognizing his sound and putting reverb on his bass.", "sources": [3]},
+    {"label": "CONFIRMED", "text": "Halee describes the reverb: the South African way was a small amount of very short chamber on the bass, and it worked very well with this fretless.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "The bass on Graceland was a fretless Washburn B-40; the Fender that Simon bought him later was for the Zimbabwe shows.", "sources": [4, 3]},
+    {"label": "CONFIRMED", "text": "He likes space more than a lot of notes, followed the accordion on the record, and found an Ampeg too massive for a singer as quiet as Simon.", "sources": [4]},
+    {"label": "MY GUESS", "text": "Which amp was used on the record, his strings and his pickup balance. No opened page gives them.", "sources": []},
+    {"label": "MY GUESS", "text": "How long and how loud the chamber was in numbers, and which songs it is on. ROOM is my stand-in for it.", "sources": []},
+    {"label": "MY GUESS", "text": "All settings, FRETLESS SIMULATOR as the stand-in for a fretless, and SMR400 as the amp.", "sources": []}
+  ],
+  "slots": [
+    {"effect": "fretless-simulator", "why": "Gives fretted notes a swelling, vowel-like start. SENSE goes up from 11 so that normal plucking triggers it. COLOR comes down from 8 so that quick notes stay notes, and TONE goes up from 37 to keep the voice forward (all MY GUESS). On a real fretless, switch it off.", "values": {"SENSE": 17, "COLOR": 5, "TONE": 42, "VOL": 80}},
+    {"effect": "smr400", "why": "The amp that was recorded next to the direct feed; BLEND 65 keeps some of the sound from before the amp. BASS goes from its starting value of 7.5 down to -2, because he doesn't want it bottom-heavy and found a big Ampeg too massive behind Simon. MID +6 at 500 Hz is the trombone and cello range, MY GUESS at the frequency. GAIN is well under 50 to stay clean, and TREBLE a little down keeps fret noise back.", "values": {"BASS": -2, "MID-FREQ": "500 Hz", "MID": 6, "TREBLE": -2, "GAIN": 28, "ENHANCE": 0, "VOL": 72, "BLEND": 65}},
+    {"effect": "room-reverb", "why": "The small amount of very short chamber that Halee describes. DECAY 4 and MIX 20 are far under their starting values of 10 and 60, so it thickens the note and is gone before the next one. PRE DLY goes up a little from 5 to keep the slide at the front clear (numbers are MY GUESS).", "values": {"PRE DLY": 8, "DECAY": 4, "MIX": 20, "TAIL": "OFF"}}
+  ],
+  "overflow": {"risk": "medium", "note": "A simulator, an amp and a reverb. If PROCESS OVERFLOW shows, remove ROOM first (MY GUESS)."},
+  "play": [
+    "Choose the thinner string when a note sounds fat. A G at the 5th fret of the D string sings more than the same G at the 10th fret of the A string.",
+    "Slide into the first note of a phrase and off the last one, and play the ones between them plainly.",
+    "Get your octaves and fifths in tune first, then add the slides. Lay back into the shuffle; leave gaps and let them stay empty.",
+    "Don't chase the backwards bar in You Can Call Me Al with an effect. On the record it is an edit of a tape copy, so learn it as a line of its own."
+  ],
+  "myBass": "Use both pickups with the bridge one a little louder for the singing middle (MY GUESS). On frets, slide with a light finger and stop just behind the fret. Keep to the four upper strings and save the low B for a rare long root (MY GUESS).",
+  "tooMuddy": {"text": "Takes more low end from the amp, the boom he warns about.", "slot": 2, "knob": "BASS", "value": -7},
+  "tooThin": {"text": "Gives the roots some body and leaves the singing middle alone.", "slot": 2, "knob": "BASS", "value": 3},
+  "review": {"result": "PASS", "attempt": 2, "date": "2026-12-22", "scores": {"accuracy": 8, "specificity": 8, "usefulness": 8}, "objection": "The goal promises hardly any boom, but the only low cut is a small one on the amp, and part of the signal goes around the amp. The leaner balance comes mostly from the lift in the middle.", "weakest": "SMR400 BASS -2 at BLEND 65 is close to flat; BASS -5 would go further."}
+}

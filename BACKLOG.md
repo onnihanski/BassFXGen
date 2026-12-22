@@ -6,10 +6,10 @@ The first 15 use cases are the original list; 15 more were added to reach 30.
 Every tone is UNTESTED until Onni has played it on the pedal.
 
 <!-- progress -->
-**Passed so far: 38 of 15 genres, 30 of 30 use cases.** Scores are accuracy/specificity/usefulness.
+**Passed so far: 40 of 15 genres, 30 of 30 use cases.** Scores are accuracy/specificity/usefulness.
 <!-- /progress -->
 
-## Genres (46)
+## Genres (48)
 
 | # | id | Tone | Goal | Status |
 | --- | --- | --- | --- | --- |
@@ -59,6 +59,8 @@ Every tone is UNTESTED until Onni has played it on the pedal.
 | 44 | jangle-pop | Jangle pop counterline | A picked bass that plays a tune against a ringing guitar: plenty of middle, a little buzz, and the air of an amp heard by a distant microphone in a small corridor. | passed, UNTESTED (8/8/8) |
 | 45 | straight-rock | Straight eighths under two guitars | Bass that you feel more than notice: a fat, short thump with a pick at the front and no glassy top, locked to the drums, so that two loud guitars sound even bigger. | passed, UNTESTED (9/8/8) |
 | 46 | acid-rock | San Francisco acid rock | A hollow, singing lead bass from the late 1960s: sweet and round when you play softly, and full of grit and long sustain when you dig in. The amp answers your fingers, and there is no fuzz pedal. | passed, UNTESTED (8/8/8) |
+| 47 | township-fretless | Township fretless | The dancing fretless of South African township pop: a voice-like middle, hardly any boom, and a short reverb around slides and octaves. | passed, UNTESTED (8/8/8) |
+| 48 | quiet-loud | Quiet-loud alternative | The plain picked eighth notes that hold a quiet-loud alternative band together: a thin direct sound and a thick amp heard as one bass. | passed, UNTESTED (8/8/8) |
 
 ## Use cases (40)
 
