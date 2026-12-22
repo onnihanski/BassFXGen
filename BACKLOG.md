@@ -6,7 +6,7 @@ The first 15 use cases are the original list; 15 more were added to reach 30.
 Every tone is UNTESTED until Onni has played it on the pedal.
 
 <!-- progress -->
-**Passed so far: 25 of 15 genres, 27 of 30 use cases.** Scores are accuracy/specificity/usefulness.
+**Passed so far: 25 of 15 genres, 28 of 30 use cases.** Scores are accuracy/specificity/usefulness.
 <!-- /progress -->
 
 ## Genres (32)
@@ -85,5 +85,5 @@ Every tone is UNTESTED until Onni has played it on the pedal.
 | 33 | lead-bass | Lead bass in a trio | Fill the space of a second guitar with a busy, clear bass line: squeezed so it sustains, through a clean solid-state amp set flat, with a small lift in the middle and everything you don't play muted by hand. | passed, UNTESTED (8/8/8) |
 | 34 | octave-drop | Octave drop | One long note with the boom of a drum machine under it: the octave below is louder than the note you play, with some grit on it, and your own slow slide makes it fall. | passed, UNTESTED (8/8/8) |
 | 35 | damped-tub | Damped notes with a huge bottom | The "super wonder nappy sound": short, tubby notes with as much bottom as possible and no ring after them, for the bassy last part of a slow song. | passed, UNTESTED (9/8/8) |
-| 36 | slide-bass | Two-string slide bass | Bass as the lead voice, played with a slide: long, growling notes that glide into each other in the same range as a low voice and a baritone sax. | in progress |
-| 37 | fuzz-entrance | Fuzz entrance in a quiet song | A song that starts without any bass, until one stamp brings in a wide, sputtering wall of fuzz under the last chorus. | in progress |
+| 36 | slide-bass | Two-string slide bass | Bass as the lead voice, played with a slide: long, growling notes that glide into each other in the same range as a low voice and a baritone sax. | BLOCKED: Four reviews without a pass. The settings were accepted in the last one; what failed is how the sources are reported, since most facts about his gear come second-hand. |
+| 37 | fuzz-entrance | Fuzz entrance in a quiet song | A song that starts without any bass, until one stamp brings in a wide, sputtering wall of fuzz under the last chorus. | passed, UNTESTED (8/8/8) |

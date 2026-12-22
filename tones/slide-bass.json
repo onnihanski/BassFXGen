@@ -5,7 +5,7 @@
   "goal": "Bass as the lead voice, played with a slide: long, growling notes that glide into each other in the same range as a low voice and a baritone sax.",
   "status": "UNTESTED",
   "patchName": "Two Strings",
-  "note": "UNTESTED. Use the D and G strings only, with a metal slide and a pick. For Buena, tune D down to C and leave G. For Thursday, use D and tune G up to A. Not a dropped D: it is an octave higher.",
+  "note": "UNTESTED. Use the D and G strings only, with a slide and a pick. For Buena, tune D down to C and leave G. For Thursday, use D and tune G up to A. Not a dropped D: it is an octave higher.",
   "references": [
     {"song": "Buena", "artist": "Morphine", "year": 1993, "player": "Mark Sandman"},
     {"song": "Thursday", "artist": "Morphine", "year": 1993, "player": "Mark Sandman"}
@@ -16,11 +16,13 @@
     {"n": 3, "type": "article", "title": "Mark Sandman's 2-string slide bass in a 1994 session (Jody Miller, No Treble, 2026)", "url": "https://www.notreble.com/?p=114753", "opened": "2026-12-21"},
     {"n": 4, "type": "article", "title": "Low End Theory (Phoenix New Times; no date on the page, about 1997)", "url": "https://www.phoenixnewtimes.com/music/low-end-theory-6423358/", "opened": "2026-12-21"},
     {"n": 5, "type": "reference", "title": "Mark Sandman (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Mark_Sandman", "opened": "2026-12-21"},
-    {"n": 6, "type": "interview", "title": "Mark Sandman in Rip It Up (John Taite, March 1994)", "url": "https://paperspast.natlib.govt.nz/periodicals/RIU19940301.2.15", "opened": "2026-12-21"}
+    {"n": 6, "type": "interview", "title": "Mark Sandman in Rip It Up (John Taite, March 1994)", "url": "https://paperspast.natlib.govt.nz/periodicals/RIU19940301.2.15", "opened": "2026-12-21"},
+    {"n": 7, "type": "reference", "title": "Forum thread that copies out a part of an article on Sandman's gear in Musician magazine, May 1997 (TalkBass)", "url": "https://www.talkbass.com/threads/mark-sandmans-effects-in-morphine.516284/", "opened": "2026-12-21"}
   ],
   "claims": [
     {"label": "CONFIRMED", "text": "He took all strings but one off a bass because he liked the sound of a slide on it. By the time of the album Cure for Pain he was up to two.", "sources": [1]},
-    {"label": "CONFIRMED", "text": "He says two strings let him play much cleaner than four, and that with so few it is much harder to hit a wrong note.", "sources": [1, 6]},
+    {"label": "CONFIRMED", "text": "He says two strings let him play much cleaner than four.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "He also says that with so few strings it is much harder to hit the wrong note.", "sources": [6]},
     {"label": "CONFIRMED", "text": "His voice, the bass and the sax were all in the same range, and the band didn't expect so many low sounds to stay clear together.", "sources": [1]},
     {"label": "CONFIRMED", "text": "He says the band's drummers tuned their drums to him and to the saxophone player.", "sources": [1]},
     {"label": "MY GUESS", "text": "The bass was an old Premier with a split Precision style pickup, one half near the bridge and one near the neck, and he used a pick and a metal slide, which gave a cutting brightness. Only one page says this, and it is by a guitar maker that sells a Sandman bass.", "sources": [2]},
@@ -28,23 +30,28 @@
     {"label": "MY GUESS", "text": "The exact notes, from the same guitar maker's page: D2 and A2 on Thursday, C2 and G2 on Buena. It says this is not a dropped D below a normal bass, and starts from the D and G strings of a normal set.", "sources": [2]},
     {"label": "DISPUTED", "text": "One newspaper says both strings were tuned to the same note. The guitar maker's page lists that among his other tunings, and Wikipedia says he usually tuned to a fifth, so they may describe different songs.", "sources": [2, 4, 5]},
     {"label": "CONFIRMED", "text": "No Treble hears unmistakable slide runs and a signature growl in Buena, with the bass as both foundation and lead voice.", "sources": [3]},
-    {"label": "MY GUESS", "text": "Where the growl comes from. No page names an amp or a pedal, so the light overdrive is our way to get it.", "sources": []},
+    {"label": "MY GUESS", "text": "The amp: a big Ampeg SVT, with the bass played through it with a slide. We could only read this second-hand, in a forum post that copies out the magazine. The same text gives him two studio compressors.", "sources": [7]},
+    {"label": "DISPUTED", "text": "How bright he was. The guitar maker's page hears a cutting brightness; Wikipedia calls the sound murky and slurring.", "sources": [2, 5]},
+    {"label": "DISPUTED", "text": "The slide: metal on the guitar maker's page, glass according to one forum poster.", "sources": [2, 7]},
+    {"label": "MY GUESS", "text": "That the growl comes from the amp being pushed a little. Forum posters hear light overdrive in Buena, but no page says how it was made.", "sources": []},
     {"label": "MY GUESS", "text": "All settings.", "sources": []}
   ],
   "slots": [
-    {"effect": "optical-compressor", "why": "A slide lets a note die sooner than a finger on a fret, so this holds it up. DRIVE goes up from 7 for longer glides. It comes before the overdrive, so that the growl stays even while a note slides.", "values": {"DRIVE": 8, "LO": 46, "HI": 54, "VOL": 60}},
-    {"effect": "bbb-preamp", "why": "The growl: a light bass overdrive. GAIN is under its starting value of 84, so that two notes at once stay clear. BASS and TREBLE are a little under their 3 and 6.", "values": {"GAIN": 66, "BASS": 1, "TREBLE": 4, "VOL": 44}},
-    {"effect": "bass-graphic-eq", "why": "Keeps the bass apart from a voice and a sax in the same range. 800 Hz lifts the growl and 4.5 kHz the cutting edge of pick and metal, while the crowded middle around 400 Hz stays flat. 120 Hz gives some body to strings that are tuned higher than a normal bass. 10 kHz takes off the scrape of the slide. The amounts are MY GUESS.", "values": {"50Hz": 0, "120Hz": 3, "400Hz": 0, "500Hz": 0, "800Hz": 3, "4.5kHz": 4, "10kHz": -6, "VOL": 76}}
+    {"effect": "optical-compressor", "why": "Holds the note up while the slide moves, because a slide doesn't press the string down as firmly as a finger (MY GUESS). DRIVE goes up from 7 for longer glides. It comes before the amp, so that the growl stays even on the way.", "values": {"DRIVE": 8, "LO": 46, "HI": 54, "VOL": 60}},
+    {"effect": "ampg-svt", "why": "The growl, from the amp he is said to have used. GAIN goes up from 30, just into the amp's own dirt, so that two notes at once stay clear. MID at 800 Hz brings the growl forward. BASS and TREBLE stay flat, since the sources don't agree on how bright he was.", "values": {"BASS": 0, "MID-FREQ": "800 Hz", "MID": 4, "TREBLE": 0, "GAIN": 46, "ULTRA": "OFF", "VOL": 66, "BLEND": 100}},
+    {"effect": "bass-graphic-eq", "why": "Keeps the bass apart from a voice and a sax in the same range: a small dip at 400 Hz where all three are thick, and a little edge at 4.5 kHz for the pick. 120 Hz gives body to strings that are tuned higher than a normal bass. 10 kHz takes off some of the slide's scrape. The amounts are MY GUESS.", "values": {"50Hz": 0, "120Hz": 3, "400Hz": -2, "500Hz": 0, "800Hz": 0, "4.5kHz": 2, "10kHz": -6, "VOL": 78}}
   ],
-  "overflow": {"risk": "low", "note": "A compressor, a light overdrive and an EQ."},
+  "overflow": {"risk": "medium", "note": "A compressor, a large amp model and an EQ."},
   "play": [
     "Wear the slide on your ring or little finger, and lay it on the string without pressing it to the fret. The note is in tune right over the fret wire, not behind it.",
     "Rest the fingers behind the slide lightly on the strings, so that the short end doesn't rattle.",
+    "Metal gives a harder edge and glass a rounder one (MY GUESS). Try both if you can.",
     "Pick once and slide to two or three notes. Start a little below the note and arrive on the beat.",
     "Both strings at the same fret make a power chord under the slide. Use it for the riff, and one string for the melody.",
     "If your drummer will tune drums, ask for the notes of your two strings. Sandman's drummers did that with him and the sax."
   ],
   "myBass": "Both pickups, tone knob open. Your own D and G strings should do: the guitar maker's page starts from about .065 and .045. D down to C is quick on a headless tuner. G up to A pulls harder: go slowly, or play Thursday a whole step lower in the Buena tuning. Damp the B, E and A strings with the side of your picking hand or a hair tie. A bass set low will rattle under a slide, so press lightly or raise the action a little.",
   "tooMuddy": {"text": "Less upper bass, so the sax and the voice get room.", "slot": 3, "knob": "120Hz", "value": -1},
-  "tooThin": {"text": "More upper bass, which gives both strings more body.", "slot": 3, "knob": "120Hz", "value": 6}
+  "tooThin": {"text": "More upper bass, which gives both strings more body.", "slot": 3, "knob": "120Hz", "value": 6},
+  "review": {"result": "BLOCKED", "attempt": 4, "date": "2026-12-22", "scores": {"accuracy": 7, "specificity": 8, "usefulness": 8}, "objection": "The file says only one page names the old Premier bass, but a magazine excerpt it cites names it too, and one source would not open for the reviewer.", "weakest": "The gain of the amp model, which makes the growl, is a pure guess.", "reason": "Four reviews without a pass. The settings were accepted in the last one; what failed is how the sources are reported, since most facts about his gear come second-hand."}
 }
