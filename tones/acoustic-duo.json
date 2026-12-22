@@ -26,11 +26,11 @@
     {"label": "CONFIRMED", "text": "He is happy to play a whole note if the song asks for it.", "sources": [3]},
     {"label": "CONFIRMED", "text": "For an acoustic setting another writer suggests flatwounds, plucking nearer the neck, the neck pickup and a gentle attack.", "sources": [5]},
     {"label": "MY GUESS", "text": "That these two songs were recorded direct. His habit is from later; no opened page gives the signal path, the strings or the bass sound of either song.", "sources": []},
-    {"label": "MY GUESS", "text": "Turning it into a duo sound. Both are band recordings with drums, chosen for how the bass leaves room for the voice and the acoustic guitar.", "sources": []},
+    {"label": "MY GUESS", "text": "Turning it into a duo sound. Both are band recordings with drums or percussion (from memory, not from an opened page), chosen for how the bass leaves room for the voice and the acoustic guitar.", "sources": []},
     {"label": "MY GUESS", "text": "Every setting, and which frequencies clash with the guitar.", "sources": []}
   ],
   "slots": [
-    {"effect": "di-5-preamp", "why": "The board he plugs into. GAIN is well under its starting value of 60 to stay clean, HICUT softens finger noise next to an acoustic guitar, and VOL makes up the level.", "values": {"GAIN": 34, "TONE": "OFF", "HICUT": "ON", "VOL": 86}},
+    {"effect": "di-5-preamp", "why": "The board he plugs into. GAIN is well under its starting value of 60 to stay clean, HICUT softens finger noise next to an acoustic guitar, and VOL is raised to help make up the level (MY GUESS).", "values": {"GAIN": 34, "TONE": "OFF", "HICUT": "ON", "VOL": 86}},
     {"effect": "bass-graphic-eq", "why": "Small moves only. 400 and 500 Hz come down where a strummed guitar's body is, 800 Hz comes up a little so quiet notes keep their pitch, and 4.5 kHz leaves the pick strokes to the guitar. 120 Hz stays, because in a duo the bass is the only low end. Leaving out a compressor is our choice, inspired by his wish to manage his own dynamics.", "values": {"50Hz": 0, "120Hz": 0, "400Hz": -3.5, "500Hz": -1.5, "800Hz": 2, "4.5kHz": -2, "10kHz": 0, "VOL": 82}}
   ],
   "overflow": {"risk": "low", "note": "One preamp and one equaliser."},
@@ -41,5 +41,6 @@
   ],
   "myBass": "Neck pickup, tone knob between half and full. Roundwounds are fine; flatwounds or a bit of foam at the bridge get you closer to an acoustic feel. Save the low B for one or two long last notes (MY GUESS).",
   "tooMuddy": {"text": "More room for the guitar's low strings.", "slot": 2, "knob": "120Hz", "value": -4},
-  "tooThin": {"text": "Fuller, for a small-bodied guitar or a ukulele.", "slot": 2, "knob": "120Hz", "value": 3}
+  "tooThin": {"text": "Fuller, for a small-bodied guitar or a ukulele.", "slot": 2, "knob": "120Hz", "value": 3},
+  "review": {"result": "PASS", "attempt": 2, "date": "2026-12-22", "scores": {"accuracy": 8, "specificity": 8, "usefulness": 8}, "objection": "The patch is close to a flat clean direct sound, and no opened source describes the bass sound or signal path of either reference song, so it rests on Sklar's general habits plus guesses.", "weakest": "HICUT ON in the DI-5 PREAMP, because its depth isn't documented and it stacks with other top cuts.", "changedAfter": "Wording only: two unsourced statements softened."}
 }

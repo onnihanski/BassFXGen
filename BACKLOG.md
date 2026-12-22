@@ -6,7 +6,7 @@ The first 15 use cases are the original list; 15 more were added to reach 30.
 Every tone is UNTESTED until Onni has played it on the pedal.
 
 <!-- progress -->
-**Passed so far: 18 of 15 genres, 11 of 30 use cases.** Scores are accuracy/specificity/usefulness.
+**Passed so far: 18 of 15 genres, 13 of 30 use cases.** Scores are accuracy/specificity/usefulness.
 <!-- /progress -->
 
 ## Genres (26)
@@ -50,7 +50,7 @@ Every tone is UNTESTED until Onni has played it on the pedal.
 | 4 | direct-recording | Direct recording | A direct recording that already sounds like part of a rock record: a clean, full DI with a thin layer of grit over it, evened out but not squashed, so you can still EQ it later. | passed, UNTESTED (8/8/8) |
 | 5 | solo | Solo boost | Step forward for a melodic solo: more mids and sustain, not only more volume. | todo |
 | 6 | fretless-style | Fretless-style on a fretted bass | The big, singing, chorused fretless of an early 1980s ballad, from a fretted bass: slides, swells and wobble loud enough to carry an intro alone. | passed, UNTESTED (8/8/8) |
-| 7 | synth-bass | Synth bass for a covers band | A fat analog-style synth line from bass strings: a buzzing filter that opens on each note, an added octave and a little fuzz, so a keyboard part can be covered without a keyboard. | in progress |
+| 7 | synth-bass | Synth bass for a covers band | A fat analog-style synth line from bass strings: a buzzing filter that opens on each note, an added octave and a little fuzz, so a keyboard part can be covered without a keyboard. | passed, UNTESTED (8/8/8) |
 | 8 | small-speakers | Small speakers | Make the bass line audible on phones and laptops through its harmonics. | todo |
 | 9 | chords | Chords and double stops | Keep stacked notes clear: no low-end mud, gentle shimmer. | todo |
 | 10 | tapping | Two-hand tapping | Even level between hammered and tapped notes, with a clear top. | todo |
@@ -61,7 +61,7 @@ Every tone is UNTESTED until Onni has played it on the pedal.
 | 15 | drum-and-bass-duo | Bass and drums duo | One bass that fills a guitarist's space too: a low note that stays solid, with a fuzzed octave above it, for riffs with only a drummer. | passed, UNTESTED (8/8/8) |
 | 16 | boomy-room | Boomy stage or room | Take out the frequencies the room adds and keep the line readable. | todo |
 | 17 | in-ear-monitors | In-ear monitors, no amp | Feel an amp and speaker when there is only a direct signal. | todo |
-| 18 | acoustic-duo | Acoustic duo or singer | A plain, clear, direct bass that leaves the voice and the acoustic guitar alone: gentle top, no mud where the guitar's body sits, and all of your own dynamics left in. | in progress |
+| 18 | acoustic-duo | Acoustic duo or singer | A plain, clear, direct bass that leaves the voice and the acoustic guitar alone: gentle top, no mud where the guitar's body sits, and all of your own dynamics left in. | passed, UNTESTED (8/8/8) |
 | 19 | upright-sub | Upright stand-in | Pass for an upright in a quiet set on an electric bass. | todo |
 | 20 | octave-down | Octave-down weight | A second voice one octave down under a clean direct bass, for the hook of a song: heavy under a riff played up the neck, while the note you play still leads. | passed, UNTESTED (8/8/8) |
 | 21 | octave-up-lead | Octave-up lead | A second voice above the riff for hooks and lead lines. | todo |

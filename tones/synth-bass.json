@@ -22,15 +22,15 @@
     {"label": "CONFIRMED", "text": "Uprising was influenced by Goldfrapp.", "sources": [1]},
     {"label": "CONFIRMED", "text": "The Deep Impact is a bass synth pedal from the 1990s; its successor is built from oscillators, filters and envelopes. Wolstenholme says the new one is as good as the original.", "sources": [3]},
     {"label": "CONFIRMED", "text": "Live, the Deep Impact sat in a loop feeding all three of his amps, together with an octave pedal and a Big Muff. Mostly, though, the Big Muff stays on the second amp and the first one stays clean.", "sources": [1]},
-    {"label": "CONFIRMED", "text": "On the 2026 tour his rig sends a clean direct signal straight to front of house, beside a clean amp sound and two distortions.", "sources": [4]},
+    {"label": "CONFIRMED", "text": "In a 2026 rig rundown his rig sends a clean direct signal straight to front of house, beside a clean amp sound and two distortions.", "sources": [4]},
     {"label": "CONFIRMED", "text": "He mostly plays with his fingers, because a pick costs him bottom end and fatness.", "sources": [1]},
     {"label": "MY GUESS", "text": "That BASS SYNTHESIZER comes close to a Deep Impact preset. Zoom names no model for it.", "sources": []},
     {"label": "MY GUESS", "text": "Which effects made the synth-like sound of Uprising. The pages only say it wasn't a synth. This patch is modelled on I Belong to You, so for Uprising it is only a loose match.", "sources": []},
     {"label": "MY GUESS", "text": "The strings on both songs, whether his live loops match the record, and every setting in the patch.", "sources": []}
   ],
   "slots": [
-    {"effect": "bass-synthesizer", "why": "The Deep Impact's job, first in the chain so it hears the plain bass. The filter opens upwards on each note. RANGE sets how far it moves, so it is over its starting value of 58 to make the opening easy to hear. RESO is a little under its 60, for a fat buzz more than a whistle. SENSE is over its 64 because passive pickups are quieter, and ATTACK is over its 50 to shape a clearer opening. OCT is under its 80 so the added octave doesn't boom, and BALANCE 80 instead of 100 lets some real bass through so the pitch stays firm. How it all sounds is our guess.", "values": {"MODE": "UP", "SENSE": 70, "ATTACK": 66, "RANGE": 66, "RESO": 54, "OCT": 55, "BALANCE": 80, "VOL": 80}},
-    {"effect": "new-york-muff-fuzz", "why": "The Big Muff from the same loop, about a third of the mix, so notes hang on longer like a held key. The other two thirds stay unfuzzed, close to his habit of keeping one amp clean. SUSTAIN is under its starting value of 70, because more fuzz would flatten the filter movement.", "values": {"SUSTAIN": 50, "TONE": 50, "BALANCE": 34, "VOL": 58}}
+    {"effect": "bass-synthesizer", "why": "The Deep Impact's job, first in the chain so it hears the plain bass. The filter opens upwards on each note. RANGE sets how far it moves, so it is over its starting value of 58 to make the opening easy to hear. RESO is a little under its 60, for a fat buzz more than a whistle. SENSE is over its 64 because passive pickups are quieter, and ATTACK is over its 50 for a faster, sharper start. OCT is under its 80 so the added octave doesn't boom, and BALANCE 80 instead of 100 lets some real bass through so the pitch stays firm. How it all sounds is our guess.", "values": {"MODE": "UP", "SENSE": 70, "ATTACK": 66, "RANGE": 66, "RESO": 54, "OCT": 55, "BALANCE": 80, "VOL": 80}},
+    {"effect": "new-york-muff-fuzz", "why": "The Big Muff from the same loop, about a third of the mix, meant to make notes hang on longer like a held key (MY GUESS). It comes from his live rig, not from the account of that recording. The other two thirds stay unfuzzed, close to his habit of keeping one amp clean. SUSTAIN is under its starting value of 70, because more fuzz would flatten the filter movement.", "values": {"SUSTAIN": 50, "TONE": 50, "BALANCE": 34, "VOL": 58}}
   ],
   "overflow": {"risk": "medium", "note": "A synth and a fuzz together may be heavy. If PROCESS OVERFLOW shows, remove the fuzz: the synth is the part that matters (MY GUESS)."},
   "play": [
@@ -40,5 +40,6 @@
   ],
   "myBass": "Neck pickup with the tone knob about half down gives the synth a simpler wave to follow (MY GUESS). Play from the E string up; notes on the low B may be too low for the synth and its octave.",
   "tooMuddy": {"text": "Less of the added octave.", "slot": 1, "knob": "OCT", "value": 40},
-  "tooThin": {"text": "More real bass next to the synth, for body and pitch.", "slot": 1, "knob": "BALANCE", "value": 60}
+  "tooThin": {"text": "More real bass next to the synth, for body and pitch.", "slot": 1, "knob": "BALANCE", "value": 60},
+  "review": {"result": "PASS", "attempt": 3, "date": "2026-12-22", "scores": {"accuracy": 8, "specificity": 8, "usefulness": 8}, "objection": "The patch is modelled on I Belong to You, whose source credits only a semi-acoustic bass through the Deep Impact. The fuzz comes from his live rig, and Uprising is an admitted loose match that needs two knob changes.", "weakest": "NEW YORK MUFF FUZZ: it isn't documented on the main reference song and adds overflow risk.", "changedAfter": "Wording only: reasons softened or marked as guesses."}
 }
