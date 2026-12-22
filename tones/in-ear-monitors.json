@@ -1,0 +1,49 @@
+{
+  "id": "in-ear-monitors",
+  "kind": "use-case",
+  "name": "In-ear monitors, no amp",
+  "goal": "A direct signal for a stage without a bass amp: the weight of a cabinet, some grit under your fingers, and a level that is steady enough to have right in your ears.",
+  "status": "UNTESTED",
+  "patchName": "Stage Dryers",
+  "note": "UNTESTED. The desk and your ears get the same signal. Start with a low level in your ears.",
+  "references": [
+    {"song": "Headlong Flight", "artist": "Rush", "year": 2012, "player": "Geddy Lee"},
+    {"song": "One Little Victory", "artist": "Rush", "year": 2002, "player": "Geddy Lee"}
+  ],
+  "sources": [
+    {"n": 1, "type": "engineer", "title": "How I got that sound: Richard Chycki on Caravan (Joe Matera, Sound On Sound, 2022)", "url": "https://www.soundonsound.com/techniques/how-got-sound-richard-chycki", "opened": "2026-12-21"},
+    {"n": 2, "type": "interview", "title": "Rush rolls again (Jon Wiederhorn, On Stage, 2002, transcript)", "url": "https://pwrwindows.2112.net/transcripts/20020900onstage.htm", "opened": "2026-12-21"},
+    {"n": 3, "type": "interview", "title": "Guitar Center talks with Geddy Lee (2001, transcript)", "url": "https://pwrwindows.2112.net/transcripts/20010900guitarcenter.htm", "opened": "2026-12-21"},
+    {"n": 4, "type": "rig rundown", "title": "All access: Rush (Steve Jennings, Mix, 2013)", "url": "https://www.mixonline.com/live-sound/all-access-rush-368292", "opened": "2026-12-21"}
+  ],
+  "claims": [
+    {"label": "CONFIRMED", "text": "On the 2002 tour he used no bass cabinets at all: the band heard the direct feeds in their in-ear monitors, and clothes dryers filled the space on stage.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "Three direct boxes made the sound: an Avalon U5 for a clear dry signal, a Palmer speaker simulator for low end and a Tech 21 SansAmp for distortion.", "sources": [2, 3]},
+    {"label": "CONFIRMED", "text": "The engineer mixed the three to suit the song and the hall. In 2001 he still had Trace Elliot amps and cabinets on stage to hear himself.", "sources": [3]},
+    {"label": "CONFIRMED", "text": "In 2002 the Palmer was fed by a Trace Elliot valve amp, for a tube tone.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "He says in-ear monitors improved his singing a great deal.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "On the 2012 tour the band was on in-ears again, and a Palmer stood in for the cabinet of an Orange amp.", "sources": [4]},
+    {"label": "CONFIRMED", "text": "On Caravan, from the same album as Headlong Flight, the bass is four channels: clean, clean with more low end through a Palmer, a gritty SansAmp, and a loud Orange amp with a microphone. All of them went through Fairchild compressors.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "His main basses are Fender Jazz Basses from the 1970s.", "sources": [2, 3]},
+    {"label": "MY GUESS", "text": "The bass sound on the two reference songs themselves. The 2001 and 2002 pages describe the live rig, and the engineer describes Caravan.", "sources": []},
+    {"label": "MY GUESS", "text": "BASS DRIVER as his rack SansAmp and TE400SMX as the Trace Elliot. They are related products, not the same ones. Every setting is a guess.", "sources": []},
+    {"label": "MY GUESS", "text": "Leaving out the Avalon as its own effect. The pedal has a model of it, but effects here run one after the other, not side by side, so the clean layer comes from the BLEND knobs instead.", "sources": []},
+    {"label": "MY GUESS", "text": "Strings, pickup setting and playing style. The opened pages don't give them. He is known as a finger player, so STYLE is FINGER.", "sources": []},
+    {"label": "MY GUESS", "text": "Compressing the live signal. No page mentions a compressor on his bass on tour; the Fairchilds are from the studio.", "sources": []}
+  ],
+  "slots": [
+    {"effect": "bass-driver-preamp", "why": "The SansAmp for grit. BLEND is under its starting value of 50 so clean signal stays under the grit. How loud each box was in his mix isn't known; it changed (MY GUESS). TREBLE is over its 30 so the grit has some snap; the amp after it then rounds the very top. MID goes to 500 Hz, up from 50, so a vocal can sit above it.", "values": {"BASS": 44, "TREBLE": 40, "PRESENC": 44, "BLEND": 38, "GAIN": 62, "VOL": 66, "MID-FREQ": "500 Hz", "MID": 56}},
+    {"effect": "te400smx", "why": "The Trace Elliot and the speaker simulator, which he used for low end, and the stand-in for the cabinet that isn't there. BLEND is a little under its starting value of 100, so most of what you hear has been through the amp and a trace of the direct line stays for clarity. BASS is over its 0.5 for the push of a cabinet, and TREBLE is under its 5.5, because hiss and string noise are easy to hear in earphones (MY GUESS).", "values": {"STYLE": "FINGER", "BASS": 3, "MID": 0, "TREBLE": 2, "GAIN": 25, "SHAPE": "OFF", "VOL": 60, "BLEND": 86}},
+    {"effect": "160-compressor", "why": "A gentle hand on the level, last, because in earphones a sudden loud note is unpleasant (MY GUESS). RATIO is under its starting value of 4 and KNEE goes from HARD to SOFT so you don't hear it work, and THRSHLD is close to its -22.", "values": {"THRSHLD": -20, "RATIO": 3, "KNEE": "SOFT", "VOL": 80}}
+  ],
+  "overflow": {"risk": "medium", "note": "A preamp, an amp and a compressor. If PROCESS OVERFLOW shows, remove the compressor and ask the desk for a limiter in your ears (MY GUESS)."},
+  "play": [
+    "If the bass feels too close, ask the desk for a little room reverb in your ears only, not in this patch (MY GUESS).",
+    "Ask for some of the kick drum and one ambient microphone in your mix, so you hear the band's timing and the room, too (MY GUESS).",
+    "Without a loud amp you hear every scrape. Lift your fingers cleanly and mute the strings you don't play.",
+    "In a busy song turn BLEND in slot 1 up to about 55; in a quiet one, down to about 25. His engineer changed the mix of the three boxes from song to song."
+  ],
+  "myBass": "Both pickups on, or the bridge pickup with a little neck pickup, tone knob open. Many earphones reach the low B, so check it at a low level first (MY GUESS).",
+  "tooMuddy": {"text": "Less cabinet, more note.", "slot": 2, "knob": "BASS", "value": -2},
+  "tooThin": {"text": "More weight. Check it on the main speakers, too.", "slot": 2, "knob": "BASS", "value": 6}
+}

@@ -1,0 +1,42 @@
+{
+  "id": "clean-to-dirty",
+  "kind": "use-case",
+  "name": "Clean to dirty by touch",
+  "goal": "One sound that is nearly clean when you play softly and growls when you dig in: thick in the middle, short on top, with nothing in the chain that evens out your hands.",
+  "status": "UNTESTED",
+  "patchName": "From The Hand",
+  "note": "UNTESTED. Set GAIN with your own hands: soft notes just clean, your hardest notes clearly dirty. Don't add a compressor before it.",
+  "references": [
+    {"song": "Politician", "artist": "Cream", "year": 1968, "player": "Jack Bruce"},
+    {"song": "Sunshine of Your Love", "artist": "Cream", "year": 1967, "player": "Jack Bruce"}
+  ],
+  "sources": [
+    {"n": 1, "type": "interview", "title": "Jack Bruce, the classic interview (Joel McIver, Guitar World, 2003 interview)", "url": "https://www.guitarworld.com/features/jack-bruce-classic-interview", "opened": "2026-12-21"},
+    {"n": 2, "type": "interview", "title": "Jack Bruce talks beloved basses, Baker and blowing speakers (Matt Parker, MusicRadar, 2014)", "url": "https://www.musicradar.com/news/bass/jack-bruce-talks-beloved-basses-baker-and-blowing-speakers-596528", "opened": "2026-12-21"},
+    {"n": 3, "type": "interview", "title": "Jack Bruce: the silver lining (Jon D'Auria, Premier Guitar, 2014)", "url": "https://www.premierguitar.com/articles/20775-jack-bruce-the-silver-lining", "opened": "2026-12-21"}
+  ],
+  "claims": [
+    {"label": "CONFIRMED", "text": "The way he plays, the distortion comes from the fingers anyway, he says.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "He chose the Gibson EB-3 for a particular kind of distorted sound, and to bend the strings like a guitarist.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "In his early days he always played with a loud, distorted tone. Some of that was blown speakers, from playing too loud and too hard.", "sources": [3]},
+    {"label": "CONFIRMED", "text": "He says he blew speakers because his attack is very physical, not because he played that loud.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "His amp settings look like a frown: middle up, highs and lows down.", "sources": [3]},
+    {"label": "CONFIRMED", "text": "He likes to change his volume while he plays, and keeps the knob around the middle for that.", "sources": [3]},
+    {"label": "CONFIRMED", "text": "Later he wanted his amps clean, used no pedals, and recorded straight into the desk or with a couple of amps beside it.", "sources": [1, 3]},
+    {"label": "MY GUESS", "text": "The amp, the settings and the signal path on the two Cream songs. No opened page gives them.", "sources": []},
+    {"label": "MY GUESS", "text": "Using a drive pedal at all. He says pedals get in the way of the bass; here one stands in for an amp and speakers at their limit. Zoom gives no picture of how BLUEBERRY reacts to touch, so that is a guess, too.", "sources": []}
+  ],
+  "slots": [
+    {"effect": "bass-graphic-eq", "why": "His frown-shaped setting, before the drive, so the middle is what breaks up first and the low end doesn't turn to fuzz. VOL is a little over its starting value of 80 to give the drive a firmer push from passive pickups.", "values": {"50Hz": -3, "120Hz": 0, "400Hz": 3, "500Hz": 3, "800Hz": 2, "4.5kHz": -3, "10kHz": -8, "VOL": 84}},
+    {"effect": "blueberry-drive", "why": "The amp and speakers at the edge. GAIN is under its starting value of 50, so soft notes stay below the point where it breaks up. TONE is under its 50 for the dull top of a worn speaker. BLEND is down from 100, so a little clean string keeps the pitch of the low notes, and VOL is over its 50 to match the lower GAIN.", "values": {"GAIN": 42, "TONE": 40, "BLEND": 88, "VOL": 54}}
+  ],
+  "overflow": {"risk": "low", "note": "One equaliser and one drive."},
+  "play": [
+    "Pluck softly near the neck for the clean side, and hard near the bridge pickup for the dirty side. Your hand is the switch.",
+    "Use the bass's volume knob as a second control, as he did: around the middle for a verse, full for the riff.",
+    "Bend the long notes a little, like a guitarist. It is part of how his lines sing."
+  ],
+  "myBass": "Neck pickup for the woofy side of a Gibson, tone knob half open. The low B breaks up sooner than the other strings, so touch it lightly (MY GUESS).",
+  "tooMuddy": {"text": "Less low end into the drive, so hard notes growl instead of flapping.", "slot": 1, "knob": "120Hz", "value": -4},
+  "tooThin": {"text": "More clean bass under the growl, at the price of a softer switch between the two.", "slot": 2, "knob": "BLEND", "value": 65}
+}
