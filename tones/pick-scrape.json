@@ -1,0 +1,42 @@
+{
+  "id": "pick-scrape",
+  "kind": "genre",
+  "name": "Pick scrape under heavy harmonies",
+  "goal": "A fat, low valve bass with the scrape of a hard pick on top, heavy and simple enough for dense detuned guitars and two voices in harmony to ride on it.",
+  "status": "UNTESTED",
+  "patchName": "Pick Scrape",
+  "note": "UNTESTED. Dig in much harder than usual. If you hear only the low part of the note, the pick is too thin or too soft.",
+  "references": [
+    {"song": "The One You Know", "artist": "Alice in Chains", "year": 2018, "player": "Mike Inez"},
+    {"song": "Rainier Fog", "artist": "Alice in Chains", "year": 2018, "player": "Mike Inez"}
+  ],
+  "sources": [
+    {"n": 1, "type": "interview", "title": "Mike Inez: picking very hard is part of my tone secret (Freddy Villano, Guitar World, 2020)", "url": "https://www.guitarworld.com/features/alice-in-chains-mike-inez-picking-very-hard-is-part-of-my-tone-secret-i-attribute-that-to-zakk-wylde", "opened": "2026-12-21"},
+    {"n": 2, "type": "interview", "title": "Mike Inez: I think beat-up basses sound better, somehow (Joel McIver, MusicRadar, 2018)", "url": "https://www.musicradar.com/news/alice-in-chains-mike-inez-i-think-beat-up-basses-sound-better-somehow", "opened": "2026-12-21"},
+    {"n": 3, "type": "interview", "title": "Mike Inez of Alice in Chains (Nick Wells, Guitar World, 2025)", "url": "https://www.guitarworld.com/artists/bassists/mike-inez-alice-in-chains", "opened": "2026-12-21"}
+  ],
+  "claims": [
+    {"label": "CONFIRMED", "text": "On the album Rainier Fog, which has both songs, he used a 1969 Ampeg SVT with an 8x10 cabinet and a bit of a Tech 21 SansAmp, compressed a little.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "The album is all played with a pick. He says that picking very hard is part of the secret, and credits Zakk Wylde for it. A soundman once told him that his sound is the scrape of the pick.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "Most of the album was recorded on an old, beaten-up Warwick Streamer with EMG pickups.", "sources": [1, 2]},
+    {"label": "CONFIRMED", "text": "Old Ampegs are his thing, for a nice fat sound. The band's usual tuning is half a step down, with drop D when they need to go lower, for which he takes a Spector.", "sources": [1, 2]},
+    {"label": "CONFIRMED", "text": "Their music is so dense with guitars and vocals that he sometimes just stays heavy and low, and lets everything ride on top. Behind solos he slams fifths and power chords.", "sources": [3]},
+    {"label": "MY GUESS", "text": "Which bass and tuning are on each of the two songs.", "sources": []},
+    {"label": "MY GUESS", "text": "Where in the chain the SansAmp and the compressor were, and all settings.", "sources": []}
+  ],
+  "slots": [
+    {"effect": "160-compressor", "why": "Compressed a little, in his words. THRSHLD goes up only a little from -22, so that it catches the hardest strokes. It is first, so that the scrape reaches the drive at an even level.", "values": {"THRSHLD": -20, "RATIO": 3, "KNEE": "SOFT", "VOL": 82}},
+    {"effect": "bass-driver-preamp", "why": "The bit of SansAmp. BLEND is under 50, since it is only a bit. PRESENC goes far up from 40, because that is where the scrape of the pick is, TREBLE goes up from 30 to help it, and BASS goes down so that the amp makes the bottom.", "values": {"BASS": 36, "TREBLE": 52, "PRESENC": 66, "BLEND": 34, "GAIN": 46, "VOL": 64, "MID-FREQ": "1.0 kHz", "MID": 54}},
+    {"effect": "ampg-svt", "why": "The old SVT, for the nice fat sound. MID at 220 Hz is the thickness. GAIN is only a little over 30, because the SansAmp brings the grit. BLEND 84 lets a little of the scrape past the amp.", "values": {"BASS": 6, "MID-FREQ": "220 Hz", "MID": 4, "TREBLE": 1, "GAIN": 36, "ULTRA": "OFF", "VOL": 66, "BLEND": 84}}
+  ],
+  "overflow": {"risk": "medium", "note": "A compressor, a preamp model and an amp. If the pedal refuses, leave out the compressor."},
+  "play": [
+    "A thick pick, about 1 mm, and hard downstrokes a little in front of the bridge pickup (MY GUESS).",
+    "Stay low and simple under the voices. Save the slides and the vibrato for the ends of lines.",
+    "Behind a solo, play fifths and power chords to fill the hole that the second guitar leaves."
+  ],
+  "myBass": "Bridge pickup a little ahead of the neck one, new roundwounds, for something like his active bass. Tune half a step down, or use your low B for the drop D notes.",
+  "tooMuddy": {"text": "Less of the thick part at 220 Hz.", "slot": 3, "knob": "MID", "value": -2},
+  "tooThin": {"text": "More of the amp's bottom.", "slot": 3, "knob": "BASS", "value": 10},
+  "review": {"result": "PASS", "attempt": 1, "date": "2026-12-22", "scores": {"accuracy": 9, "specificity": 8, "usefulness": 8}, "objection": "The scrape is the point of the tone, but it is lifted only in a slot that is one third wet, and then goes into an amp with two low boosts, which may bury it.", "weakest": "BASS 6 on top of MID 4 at 220 Hz, with TREBLE at only 1. BASS 4, MID 3 and TREBLE 3 would give the pick more room.", "changedAfter": "Wording only: the raised TREBLE is explained, the picking spot is marked as a guess, and the Spector for drop D is named."}
+}

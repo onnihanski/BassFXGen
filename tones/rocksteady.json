@@ -1,0 +1,44 @@
+{
+  "id": "rocksteady",
+  "kind": "genre",
+  "name": "Muted thumb rocksteady",
+  "goal": "The slowed-down Jamaican bass of 1966 to 1968: a Precision plucked with a muted thumb, warm at the bottom, short enough to leave the kick drum its place, and melodic enough to be the tune.",
+  "status": "UNTESTED",
+  "patchName": "Rocksteady",
+  "note": "UNTESTED. Your hand comes first: play with a muted thumb and the patch off. The first slot only trims the end of a note. If it cuts notes you want, turn its THRSHLD down.",
+  "references": [
+    {"song": "Girl I've Got a Date", "artist": "Alton Ellis", "year": 1966, "player": "Jackie Jackson"},
+    {"song": "Queen Majesty", "artist": "The Techniques", "year": 1967, "player": "Jackie Jackson"}
+  ],
+  "sources": [
+    {"n": 1, "type": "article", "title": "Clifton Jackie Jackson: a towering gentleman of the bass (Herbie Miller, Jamaica Gleaner, 2026)", "url": "https://jamaica-gleaner.com/article/entertainment/20261025/clifton-jackie-jackson-towering-gentleman-bass", "opened": "2026-12-21"},
+    {"n": 2, "type": "interview", "title": "Hail Jackie Jackson (Howard Campbell, Jamaica Observer, 2025)", "url": "https://www.jamaicaobserver.com/2025/03/02/hail-jackie-jacksonbassy-plans-resume-touring-year/", "opened": "2026-12-21"},
+    {"n": 3, "type": "interview", "title": "Jackie Jackson talks Treasure Isle (Angus Taylor, United Reggae, 2016)", "url": "https://unitedreggae.com/articles/n2117/080516/interview-jackie-jackson-talks-treasure-isle", "opened": "2026-12-21"}
+  ],
+  "claims": [
+    {"label": "CONFIRMED", "text": "He says that a four-string Fender Precision made all the hits at Treasure Isle.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "Robbie Shakespeare admired his warm bottom end, his muted thumb and his effortless timing.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "According to the article, Family Man Barrett spoke of Jackson's strict economy of motion. Jackson left room for the kick drum and anchored the rhythm with syncopated weight.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "On Girl I've Got a Date, his first session there, the bass plays the introduction with the guitar of Lynn Taitt, against the advice of the bandleader. He calls the line his national anthem.", "sources": [3]},
+    {"label": "CONFIRMED", "text": "He learned Motown bass lines note for note, and admired James Jamerson.", "sources": [3]},
+    {"label": "CONFIRMED", "text": "Queen Majesty is one of the rocksteady bass lines he likes best.", "sources": [2]},
+    {"label": "MY GUESS", "text": "How the bass was recorded, since no source here gives an amp, a microphone or strings. The desk and all settings are a guess.", "sources": []},
+    {"label": "MY GUESS", "text": "That his thumb mute was done with the side of the palm on the strings, and that a gate helps to copy it.", "sources": []}
+  ],
+  "slots": [
+    {"effect": "zoom-noise-reduction", "why": "The mute, helped along: when a note gets weak, it fades out quickly and leaves the hole for the kick drum (MY GUESS). DEPTH 70 rather than 100 and a DECAY over 0 make that a fade and not a cut. Your palm still does most of it.", "values": {"DETECT": "GTRIN", "DEPTH": 70, "THRSHLD": 44, "DECAY": 24}},
+    {"effect": "high-eq", "why": "A thumb has no click and little ring. This takes both off, so that it is darker than the Motown tone of this library but keeps more of the tune than the reggae one. GAIN does nothing in LPF mode.", "values": {"TYPE": "LPF", "FREQ": "2.0 kHz", "GAIN": 0, "VOL": 80}},
+    {"effect": "solid-preamp", "why": "A clean studio desk (MY GUESS). LO is the warm bottom, and 160 Hz puts it above most of the kick drum, so that the drum keeps its place. GAIN stays at its starting value, and HARMNIC goes down from 50, because this sound should be round and not buzzy.", "values": {"GAIN": 35, "HARMNIC": 30, "LOTYPE": "PEQ", "LO-FREQ": "160 Hz", "LO": 14, "HI-FREQ": "2.5 kHz", "HI": -8, "VOL": 82}},
+    {"effect": "bass-parametric-eq", "why": "The tune. A muted thumb has little top, so I look for the pitch of a melodic line here (MY GUESS).", "values": {"FREQ": "400 Hz", "Q": 1, "GAIN": 4, "VOL": 76}}
+  ],
+  "overflow": {"risk": "low", "note": "A noise gate, two EQs and one preamp."},
+  "play": [
+    "Rest the side of your palm on the strings by the bridge, and pluck with the thumb as near the neck pickup as it reaches in comfort (our advice). The note should stop by itself.",
+    "Our advice: leave the first beat out sometimes, and let the hole do the work.",
+    "Girl I've Got a Date: play the introduction locked to the guitar, and then let the line be the tune."
+  ],
+  "myBass": "Neck pickup only. With roundwounds, turn the tone knob down to a third. With flatwounds, leave it open, or the melody gets lost. He has said that the B string gives depth, but these records were made on four strings, so keep to low E and up.",
+  "tooMuddy": {"text": "Less of the warm push.", "slot": 3, "knob": "LO", "value": 4},
+  "tooThin": {"text": "More of the warm bottom.", "slot": 3, "knob": "LO", "value": 22},
+  "review": {"result": "PASS", "attempt": 4, "date": "2026-12-22", "scores": {"accuracy": 9, "specificity": 8, "usefulness": 8}, "objection": "No source describes how the bass was recorded, so all four slots rest on a guess, and most of the character comes from the palm and the thumb. The patch alone may sound close to a plain dark direct bass.", "weakest": "The HI cut of the preamp comes after a low-pass and has little left to do. The gate at THRSHLD 44 could clip soft notes on passive pickups; 36 is the careful start.", "changedAfter": "Wording only: the thumb goes where it reaches in comfort."}
+}

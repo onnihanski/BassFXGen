@@ -6,10 +6,10 @@ The first 15 use cases are the original list; 15 more were added to reach 30.
 Every tone is UNTESTED until Onni has played it on the pedal.
 
 <!-- progress -->
-**Passed so far: 60 of 15 genres, 32 of 30 use cases.** Scores are accuracy/specificity/usefulness.
+**Passed so far: 62 of 15 genres, 32 of 30 use cases.** Scores are accuracy/specificity/usefulness.
 <!-- /progress -->
 
-## Genres (67)
+## Genres (69)
 
 | # | id | Tone | Goal | Status |
 | --- | --- | --- | --- | --- |
@@ -80,6 +80,8 @@ Every tone is UNTESTED until Onni has played it on the pedal.
 | 65 | twang-jangle | Twang under a jangle | A trebly, wiry bass that fills a band of one guitar: bright strings, no fretless smoothness, and a line as busy as a second guitar. | passed, UNTESTED (9/8/8) |
 | 66 | twin-lead | Flanged pick under twin leads | A warm, middle-heavy picked bass that carries two harmony guitars, with a slow flanger that gives it an edge on top but no clack. | passed, UNTESTED (8/8/8) |
 | 67 | horn-rock | Fingernail attack in a horn band | An old-stringed Precision through a miked valve head, played with the back of a fingernail: round and thick, with a hard front, so that it gets through a guitar and three horns. | passed, UNTESTED (8/8/8) |
+| 68 | rocksteady | Muted thumb rocksteady | The slowed-down Jamaican bass of 1966 to 1968: a Precision plucked with a muted thumb, warm at the bottom, short enough to leave the kick drum its place, and melodic enough to be the tune. | passed, UNTESTED (9/8/8) |
+| 69 | pick-scrape | Pick scrape under heavy harmonies | A fat, low valve bass with the scrape of a hard pick on top, heavy and simple enough for dense detuned guitars and two voices in harmony to ride on it. | passed, UNTESTED (9/8/8) |
 
 ## Use cases (41)
 
