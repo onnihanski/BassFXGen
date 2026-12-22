@@ -6,7 +6,7 @@ The first 15 use cases are the original list; 15 more were added to reach 30.
 Every tone is UNTESTED until Onni has played it on the pedal.
 
 <!-- progress -->
-**Passed so far: 18 of 15 genres, 17 of 30 use cases.** Scores are accuracy/specificity/usefulness.
+**Passed so far: 18 of 15 genres, 18 of 30 use cases.** Scores are accuracy/specificity/usefulness.
 <!-- /progress -->
 
 ## Genres (26)
@@ -60,7 +60,7 @@ Every tone is UNTESTED until Onni has played it on the pedal.
 | 14 | ambient-swells | Ambient swells | Notes that fade in like a bowed pad, repeat softly and hang in a big hall, for an intro or a quiet section without drums. | passed, UNTESTED (9/8/8) |
 | 15 | drum-and-bass-duo | Bass and drums duo | One bass that fills a guitarist's space too: a low note that stays solid, with a fuzzed octave above it, for riffs with only a drummer. | passed, UNTESTED (8/8/8) |
 | 16 | boomy-room | Boomy stage or room | Take out the frequencies the room adds and keep the line readable. | todo |
-| 17 | in-ear-monitors | In-ear monitors, no amp | A direct signal for a stage without a bass amp: the weight of a cabinet, some grit under your fingers, and a level that is steady enough to have right in your ears. | in progress |
+| 17 | in-ear-monitors | In-ear monitors, no amp | A direct signal for a stage without a bass amp: the weight of a cabinet, some grit under your fingers, and a level that is steady enough to have right in your ears. | passed, UNTESTED (8/8/8) |
 | 18 | acoustic-duo | Acoustic duo or singer | A plain, clear, direct bass that leaves the voice and the acoustic guitar alone: gentle top, no mud where the guitar's body sits, and all of your own dynamics left in. | passed, UNTESTED (8/8/8) |
 | 19 | upright-sub | Upright stand-in | The dark, thumpy note of a miked upright from an electric bass in a quiet set: a soft front, a strong low middle, a quick fade and no string noise. | passed, UNTESTED (8/8/8) |
 | 20 | octave-down | Octave-down weight | A second voice one octave down under a clean direct bass, for the hook of a song: heavy under a riff played up the neck, while the note you play still leads. | passed, UNTESTED (8/8/8) |
@@ -71,6 +71,6 @@ Every tone is UNTESTED until Onni has played it on the pedal.
 | 25 | loop-layering | Loop layering | A soft, spacious layer to stack on top of a bass loop: no real low end, a quiet wobbling echo and a large hall, so a third and a fourth part still fit. | passed, UNTESTED (8/8/8) |
 | 26 | dynamic-fingers | Even out uneven fingers | Level a player's own dynamics while keeping the feel of the attack. | todo |
 | 27 | ballad | Slow ballad sustain | The sound of old flatwounds played with a pick: a dark, round note with a small click in front, on a line that is plain under the verse and sings a slide or a high fill between vocal phrases. | BLOCKED: Failed four reviews. The remaining conflict is between dark flatwound notes and a clear pick click; each fix for one side weakened the other. |
-| 28 | clean-to-dirty | Clean-to-dirty by touch | One sound that is nearly clean when you play softly and growls when you dig in: thick in the middle, short on top, with nothing in the chain that evens out your hands. | in progress |
+| 28 | clean-to-dirty | Clean-to-dirty by touch | One sound that is nearly clean when you play softly and growls when you dig in: thick in the middle, short on top, with no compressor to even out your hands. | in progress |
 | 29 | tremolo-texture | Tremolo and vibe texture | A moving, rippling part for a verse without chords from the band. | todo |
 | 30 | church-low-volume | Low-volume worship set | Full and warm at low stage volume, with pads and in quiet verses. | todo |
