@@ -2,7 +2,7 @@
   "id": "muted-sixteenths",
   "kind": "use-case",
   "name": "Muted sixteenth notes",
-  "goal": "Fast finger sixteenths where the muted and ghosted notes are heard as clearly as the pitched ones: fat at the bottom, clear on top, light in the middle, and dry.",
+  "goal": "Fast finger sixteenths where the muted and ghosted notes stay audible beside the pitched ones: fat at the bottom, clear on top, light in the middle, and dry.",
   "status": "UNTESTED",
   "patchName": "Dead Notes",
   "note": "UNTESTED. Your left hand makes this sound. The patch only keeps the quiet, dead notes from disappearing.",
@@ -17,30 +17,32 @@
     {"n": 4, "type": "interview", "title": "Rocco Prestia (Joel McIver, MusicRadar, 2017)", "url": "https://www.musicradar.com/news/rocco-prestia-if-you-attack-everything-like-its-the-first-time-you-ever-played-it-itll-stay-fresh-and-will-lead-to-new-ideas", "opened": "2026-12-21"}
   ],
   "claims": [
-    {"label": "CONFIRMED", "text": "His fretting hand lies flat over the strings: index and middle finger fret, the third finger and little finger damp. A dead note is fretted and then muted; a ghosted note is a finger that rests on the string without pressing it to the fret.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "His fretting hand lies flat across the strings: index and middle finger mostly fret, the third finger and little finger damp. A dead note is fretted and then muted; a ghosted note is a finger that rests on the string without pressing it to the fret.", "sources": [1]},
     {"label": "CONFIRMED", "text": "His plucking hand alternates index and middle finger about midway between neck and bridge, with the thumb on the pickup or the E string.", "sources": [1]},
     {"label": "CONFIRMED", "text": "He plays a lot of sixteenth notes and a lot of non-notes, which makes his style very percussive.", "sources": [2]},
     {"label": "CONFIRMED", "text": "He wants the bass as fat and punchy as possible, and dislikes a thin tone.", "sources": [1]},
     {"label": "CONFIRMED", "text": "He uses few mids: bass and treble first, middle only when it is needed.", "sources": [2, 3]},
     {"label": "CONFIRMED", "text": "He played Fender Precisions through the 1970s and 1980s.", "sources": [1]},
-    {"label": "CONFIRMED", "text": "In the early 1970s he had an Ampeg SVT top with two Sunn cabinets, and at times a Fender.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "From about 1970 to 1975, 76 or 77 he had an Ampeg SVT top with two Sunn cabinets.", "sources": [2]},
     {"label": "CONFIRMED", "text": "He uses no pedals.", "sources": [4]},
     {"label": "CONFIRMED", "text": "He says that adding a lot of effects makes a bass lose its quality as a bass.", "sources": [2]},
-    {"label": "DISPUTED", "text": "Pickups on his later ESP basses, a reversed P and a J. In 2014 the J is turned down to just a taste; in the 2018 interview he plays with both all the way up.", "sources": [1, 2]},
+    {"label": "DISPUTED", "text": "Pickups on his later ESP basses, a reversed P and a J. In 2014 the J is turned down to just a taste; in the 2018 interview he plays with both all the way up. He may simply have changed his mind.", "sources": [1, 2]},
     {"label": "MY GUESS", "text": "The compressor is ours and not his. He gets evenness from his hands; this patch helps while you learn it.", "sources": []},
     {"label": "MY GUESS", "text": "How the two songs were recorded, his strings in 1973, and every setting. He spoke about his EQ many years later.", "sources": []}
   ],
   "slots": [
-    {"effect": "160-compressor", "why": "Brings the quiet dead notes closer to the pitched ones. THRSHLD is far under its starting value of -22 so that most notes are held a little. RATIO is down from 4 to 2: it takes about half of the difference between a ghost note and an accent away and leaves the other half, because the accents make the groove. VOL goes up from 80 to give back the level. It comes before the amp, so ghost notes reach it a little stronger.", "values": {"THRSHLD": -34, "RATIO": 2, "KNEE": "SOFT", "VOL": 86}},
-    {"effect": "ampg-svt", "why": "The Ampeg SVT he had in the early 1970s, with the EQ he described decades later for other amps: bass and treble up, middle back. MID-FREQ is up from 220 to 500 Hz, so the cut stays above the punch of the note. GAIN is under its 30 for a clean, quick front, and BLEND leaves a fifth of the direct sound in for the finger noise that makes a dead note a sound.", "values": {"BASS": 5, "MID-FREQ": "500 Hz", "MID": -4, "TREBLE": 5, "GAIN": 22, "ULTRA": "OFF", "VOL": 74, "BLEND": 80}}
+    {"effect": "dual-compressor", "why": "Two compressors, one under and one over 500 Hz. A dead note is mostly click and little bass, so it must not be held down by the big low end of the note before it. LOCOMP goes up from 15 and holds the lows of the pitched notes firmly. HICOMP goes down from 24, so the clicks and accents keep their shape. FREQ is down from 1.5 kHz to split the two where the thud ends. How much this helps depends on your touch (MY GUESS).", "values": {"FREQ": "500 Hz", "LOCOMP": 28, "HICOMP": 16, "VOL": 76}},
+    {"effect": "ampg-svt", "why": "The Ampeg SVT he had in the early 1970s, with the EQ he described decades later for other amps: bass and treble up, middle back. MID-FREQ is up from 220 to 500 Hz, to leave the low middle alone. The cut is small, because it also takes a little of the thud out of the dead notes, and TREBLE brings their click up instead (MY GUESS). GAIN is under its 30 for a clean, quick front. BLEND leaves a fifth of the direct sound in for finger noise.", "values": {"BASS": 5, "MID-FREQ": "500 Hz", "MID": -3, "TREBLE": 5, "GAIN": 22, "ULTRA": "OFF", "VOL": 74, "BLEND": 80}}
   ],
   "overflow": {"risk": "low", "note": "A compressor and an amp."},
   "play": [
-    "Fret with index and middle finger, and let the third and little finger lie flat on the strings behind. Lift the fretting finger off the fret, not off the string, to stop a note.",
+    "Fret with index and middle finger. Keep the third and little finger just over the string on the bridge side, and touch the string with them to kill a note. Keep them off it while a note should ring.",
+    "Learn the two muted sounds apart. Dead: fret the note, pluck, then mute. Ghosted: rest a finger on the string without pressing, and pluck.",
     "Start with one pitch in steady sixteenths and mute every second note. Add accents only when it is even.",
-    "Pluck lightly halfway between neck and bridge. Turning up and playing softer keeps it even at speed (MY GUESS)."
+    "Pluck lightly halfway between neck and bridge."
   ],
   "myBass": "Start with the neck pickup full and a little bridge pickup, his 2014 way. Both full is his 2018 way, and it gives more finger noise (MY GUESS). Lay the thumb over the low B, or it rings along with every muted note.",
   "tooMuddy": {"text": "Takes the weight down so fast notes separate.", "slot": 2, "knob": "BASS", "value": 1},
-  "tooThin": {"text": "Gives the middle back; fatter in a small band, but less like him.", "slot": 2, "knob": "MID", "value": 0}
+  "tooThin": {"text": "Gives the middle back. Try this first, too, if your dead notes get lost.", "slot": 2, "knob": "MID", "value": 0},
+  "review": {"result": "BLOCKED", "attempt": 4, "date": "2026-12-22", "scores": {"accuracy": 9, "specificity": 8, "usefulness": 7}, "objection": "The goal is that quiet dead notes stay audible, but HICOMP 16 is under the pedal's starting value of 24, so the band where dead notes live gets less evening-out than stock.", "weakest": "DUAL COMPRESSOR HICOMP 16, together with the amp's cut at 500 Hz, which takes some of the thud out of the same notes.", "reason": "Four reviews without a pass. Each compressor setting either flattened the accents or left the ghost notes too quiet. The last reviewer's version (LOCOMP 28, HICOMP 28, VOL 78, amp MID -1) is the place to start again."}
 }

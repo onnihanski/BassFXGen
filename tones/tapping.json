@@ -20,19 +20,20 @@
     {"label": "CONFIRMED", "text": "Sheehan's bass has two outputs. The neck pickup feeds an amp for very deep lows, and the P pickup feeds two channels of a preamp, one clean and one distorted.", "sources": [1]},
     {"label": "CONFIRMED", "text": "The clean sound is bright with little low end and always on. The distorted one also has little low end, and he can switch it off.", "sources": [1]},
     {"label": "CONFIRMED", "text": "Each system runs through an Ashly SC-50 compressor.", "sources": [1]},
-    {"label": "CONFIRMED", "text": "He likes the overdriven, harmonic content of a Hammond B3 organ and brought that into his bass sound. A super clean tone isn't to his taste.", "sources": [3]},
+    {"label": "CONFIRMED", "text": "He likes the overdriven, harmonic content of a Hammond B3 organ and brought that into his bass sound. A super clean tone isn't to his taste. The article describes his Talas solos as a distorted bass tone, two-handed tapping and harmonics together.", "sources": [3]},
     {"label": "CONFIRMED", "text": "Putting the middle finger on top of the index finger of the right hand brings a tapped note close to a plucked one in volume. Brodén's column, about learning Shyboy, credits the tip to Sheehan.", "sources": [2]},
     {"label": "CONFIRMED", "text": "His action is not all that low; on tour he starts lighter and ends up with it set pretty high. He says his sound comes from the hands more than the gear.", "sources": [1, 4]},
     {"label": "CONFIRMED", "text": "He uses Rotosound strings with a heavy .110 E string.", "sources": [1, 4]},
-    {"label": "DISPUTED", "text": "How distorted the tapping is. Brodén talks about Sheehan's undistorted tapping, while Bass Musician describes his sound as clean and distorted blended. This patch blends them and lets you switch the dirt off.", "sources": [2, 3]},
+    {"label": "CONFIRMED", "text": "Brodén heard him play the Shyboy tapping section without his usual distortion, with the tapped notes matching the plucked ones in attack and volume.", "sources": [2]},
+    {"label": "MY GUESS", "text": "How distorted the tapping is on the Shyboy record. The pages describe a demonstration without distortion and older solos with it. This patch blends both and lets you switch the dirt off.", "sources": []},
     {"label": "MY GUESS", "text": "That this rig, described in 2011, is what is on the two records from 1986 and 1989. No page here says how those were recorded, or what he plays with two hands on Addicted to That Rush.", "sources": []},
     {"label": "MY GUESS", "text": "All settings, and doing it in one line of effects. The pedal can't send two pickups to two amps, so a clean and dirty blend inside one drive effect stands in.", "sources": []}
   ],
   "slots": [
     {"effect": "160-compressor", "why": "For his Ashly compressors. THRSHLD goes down from -22 so that light taps are caught, too, and not only plucked notes, and RATIO up from 4 to bring the two closer. SOFT keeps it from grabbing. VOL goes up from 80 to give back the level.", "values": {"THRSHLD": -32, "RATIO": 5, "KNEE": "SOFT", "VOL": 88}},
-    {"effect": "bass-ts-drive", "why": "His distorted channel without much low end: a Tube Screamer type is already light in the lows. BALANCE at 48, down from 80, puts about as much clean bass beside it, and that clean half carries the note. GAIN is down from 74 so two notes at once stay clear, and TONE up only a little from 57, because slot 4 brightens everything.", "values": {"GAIN": 52, "TONE": 60, "BALANCE": 48, "VOL": 82}},
-    {"effect": "low-eq", "why": "A small version of his deep-lows amp, after the drive so it stays clean of new grit. Without it a tapped part high on the neck leaves the band with no bottom (MY GUESS).", "values": {"TYPE": "SHELF", "FREQ": "80 Hz", "GAIN": 3, "VOL": 78}},
-    {"effect": "high-eq", "why": "His clean channel is a bright one. This lifts the top of the clean half, where the click of a tap is, and it still works when you switch the drive off.", "values": {"TYPE": "SHELF", "FREQ": "3.2 kHz", "GAIN": 4, "VOL": 78}}
+    {"effect": "bass-ts-drive", "why": "His distorted channel without much low end: a Tube Screamer type is already light in the lows. BALANCE at 48, down from 80, puts roughly as much clean bass beside it (how the knob mixes is a guess), and that clean half carries the note. GAIN is down from 74 so two notes at once stay clear, and TONE up only a little from 57, because slot 4 brightens everything.", "values": {"GAIN": 52, "TONE": 60, "BALANCE": 48, "VOL": 82}},
+    {"effect": "bass-parametric-eq", "why": "Weight for the tapped notes themselves. Around the 12th fret the D string is at 147 Hz and the G string at 196, and a wide peak at 200 Hz covers them. It lifts the open low strings much less than a low shelf would. It comes after the drive, so it lifts the clean and the distorted layer together. His own way is a separate amp for very deep lows, which this doesn't copy.", "values": {"FREQ": "200 Hz", "Q": 0.7, "GAIN": 3, "VOL": 78}},
+    {"effect": "high-eq", "why": "His clean channel is a bright one, and the click of a tap is up here. It lifts the top of the distorted layer, too, so it is kept small, and it still works when you switch the drive off. If it fizzes, lower TONE on slot 2.", "values": {"TYPE": "SHELF", "FREQ": "3.2 kHz", "GAIN": 3, "VOL": 78}}
   ],
   "overflow": {"risk": "low", "note": "A compressor, a drive and two EQs."},
   "play": [
@@ -40,7 +41,8 @@
     "Practise the same phrase plucked and tapped until you can't hear which is which. The patch narrows the gap, but the finger closes it.",
     "Rest the unused fingers of both hands on the other strings. Compression makes every accidental ring louder."
   ],
-  "myBass": "Fresh roundwounds and the bridge pickup up a little give taps their click. Tap on the D and G strings first. Damp the low B with the thumb of your plucking hand, since the shelf in slot 3 lifts it most (MY GUESS).",
-  "tooMuddy": {"text": "Takes the extra low end out when a guitar or a kick drum is playing.", "slot": 3, "knob": "GAIN", "value": 0},
-  "tooThin": {"text": "More clean bass under the drive.", "slot": 2, "knob": "BALANCE", "value": 36}
+  "myBass": "Fresh roundwounds and the bridge pickup up a little give taps their click. Tap on the D and G strings first, and damp the low B and E with the thumb of your plucking hand, since compression brings up every open string (MY GUESS).",
+  "tooMuddy": {"text": "Turns the lift into a small cut, when a guitar or keyboard fills the same range.", "slot": 3, "knob": "GAIN", "value": -2},
+  "tooThin": {"text": "More clean bass under the drive.", "slot": 2, "knob": "BALANCE", "value": 36},
+  "review": {"result": "PASS", "attempt": 4, "date": "2026-12-22", "scores": {"accuracy": 8, "specificity": 8, "usefulness": 8}, "objection": "The two EQ lifts are the builder's own idea. Sheehan's clean and distorted channels both have little low end, yet the patch adds 3 dB at 200 Hz after the drive, and the lift at 3.2 kHz also brings up the drive's fizz.", "weakest": "HIGH EQ after the drive: it brightens the distorted layer and the hiss as well as the clean half. In front of the drive it would do its job better."}
 }
