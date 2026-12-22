@@ -1,0 +1,52 @@
+{
+  "id": "straight-rock",
+  "kind": "genre",
+  "name": "Straight eighths under two guitars",
+  "goal": "Bass that you feel more than notice: a fat, short thump with a pick at the front and no glassy top, locked to the drums, so that two loud guitars sound even bigger.",
+  "status": "UNTESTED",
+  "patchName": "Solid Eighths",
+  "note": "UNTESTED. Listen with the guitars. Alone it should sound almost too plain.",
+  "references": [
+    {"song": "Shoot to Thrill", "artist": "AC/DC", "year": 1980, "player": "Cliff Williams"},
+    {"song": "Hells Bells", "artist": "AC/DC", "year": 1980, "player": "Cliff Williams"}
+  ],
+  "sources": [
+    {"n": 1, "type": "engineer", "title": "Classic Tracks: AC/DC 'Back In Black', with engineer Tony Platt, by Richard Buskin (Sound On Sound, 2014)", "url": "https://www.soundonsound.com/techniques/classic-tracks-acdc-back-black", "opened": "2026-12-21"},
+    {"n": 2, "type": "interview", "title": "How Cliff Williams found his sound with AC/DC, by Nick Wells (Guitar World, 2026)", "url": "https://www.guitarworld.com/artists/bassists/how-cliff-williams-found-his-sound-with-acdc", "opened": "2026-12-21"},
+    {"n": 3, "type": "interview", "title": "Cliff Williams: AC/DC's songs are very guitar-driven, by Joel McIver (Guitar World, 2021)", "url": "https://guitarworld.com/features/cliff-williams-acdcs-songs-are-very-guitar-driven-so-i-dont-need-to-be-noodling-around-underneath-i-just-need-to-be-driving-it", "opened": "2026-12-21"},
+    {"n": 4, "type": "engineer", "title": "Recording Back in Black, the album: interviews with Tony Platt, collected forum questions and answers (SoloDallas, 2010)", "url": "https://solodallas.com/blogs/blog/recording-back-in-black-the-album-interviews-with-tony-platt", "opened": "2026-12-21"}
+  ],
+  "claims": [
+    {"label": "CONFIRMED", "text": "On the album Back in Black, which has both songs, the bass was recorded through an Ampeg amp, a Portaflex in one account, along with a direct signal.", "sources": [1, 4]},
+    {"label": "CONFIRMED", "text": "The engineer says 'Probably 1176 compression' about the bass.", "sources": [4]},
+    {"label": "CONFIRMED", "text": "The bass amp stood in a separate booth while the band played together.", "sources": [4]},
+    {"label": "DISPUTED", "text": "The microphones on the bass amp: the engineer's own accounts differ. In one interview he mentions a D20 and possibly a 414. In the other he says two microphones and a direct signal, and his own microphone list there has a D12 and a direct signal.", "sources": [1, 4]},
+    {"label": "DISPUTED", "text": "Which bass is on the album. The engineer remembers a Fender Jazz Bass. Guitar World says Williams had moved to a Music Man in 1979. We don't try to copy either one.", "sources": [2, 4]},
+    {"label": "CONFIRMED", "text": "The backing tracks were two guitars, bass and drums playing complete takes together, with some edits.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "Guitar World says he moved to a Music Man in 1979.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "His main bass is a 1979 StingRay.", "sources": [3]},
+    {"label": "CONFIRMED", "text": "Guitar World reports D'Addario flatwounds, 50 to 105, set high for hard downstrokes.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "He prefers the punch and the fatness of flatwounds. The roundwounds he used when younger had too much clatter for him.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "He plays mostly downstrokes.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "He turns the bass's treble knob back a little, which gets rid of the glass and leaves a good, solid punch.", "sources": [3]},
+    {"label": "CONFIRMED", "text": "He mutes by feel with the pad of his hand, slightly, when a note rings too much, to keep it all even.", "sources": [3]},
+    {"label": "CONFIRMED", "text": "He says he doesn't need to noodle around underneath the guitars: he plays the framework and drives the rhythm section.", "sources": [3]},
+    {"label": "MY GUESS", "text": "Whether he already had flatwounds in 1980. He says he has used them for decades, but no opened page names the strings on this album.", "sources": []},
+    {"label": "MY GUESS", "text": "Every knob value and the balance of amp and direct signal. The treble habit and the muting are from a 2021 interview, not from 1980.", "sources": []}
+  ],
+  "slots": [
+    {"effect": "bass-graphic-eq", "why": "Flatwounds and a treble knob turned back, for a bass that may have neither (MY GUESS). -6 at 10 kHz takes off the glass and +1 at 4.5 kHz keeps the front of the pick. +3 at 120 Hz is the thump you feel, -3 at 400 Hz leaves room for two guitars, and +2 at 800 Hz lets you hear which note it is.", "values": {"50Hz": 0, "120Hz": 3, "400Hz": -3, "500Hz": 0, "800Hz": 2, "4.5kHz": 1, "10kHz": -6, "VOL": 79}},
+    {"effect": "fliptop", "why": "The Portaflex, with the direct signal beside it. BASS comes down from 12 to 7, because the EQ has already added the thump, and TREBLE from 4 to 0. MID stays at 0, because the EQ shapes the middle. GAIN 38 is a little over its starting value of 30: warm, but not dirty. BLEND 64 lets the amp lead (MY GUESS).", "values": {"BRIGHT": "OFF", "TREBLE": 0, "MID": 0, "BASS": 7, "GAIN": 38, "ULTRA": "OFF", "VOL": 68, "BLEND": 64}},
+    {"effect": "1176-limiter", "why": "The engineer's probable 1176, last, on the amp and the direct sound together. INPUT is just over the starting value of 40, so a hard downstroke is held closer to the others and the front of the note still comes through. RELEASE stays at its starting value, because Zoom doesn't say which way its numbers run. If the level pumps between eighth notes, turn it slowly both ways and keep the side where it stays level.", "values": {"INPUT": 42, "RATIO": "4:1", "RELEASE": 20, "OUTPUT": 37}}
+  ],
+  "overflow": {"risk": "low", "note": "An EQ, one amp model and a limiter."},
+  "play": [
+    "Downstrokes, all at the same strength. If your arm gets tired, it is right.",
+    "Hold the framework: change with the chord, not before it, and leave the fills to the guitars.",
+    "Mute lightly with the pad of your picking hand when a note rings too long. Short, even notes throughout are our choice for this patch (MY GUESS)."
+  ],
+  "myBass": "Flatwounds are half of this sound. Start with your tone control fully up, because the patch already cuts the top. With roundwounds, turn it down only until the glassy top is gone and the front of the pick is still there. Use the bridge pickup or both. Play the low notes on the E string, and keep the B string quiet with the same hand that mutes.",
+  "tooMuddy": {"text": "Takes out the added thump and leaves the amp's own low end.", "slot": 1, "knob": "120Hz", "value": 0},
+  "tooThin": {"text": "The amp's own starting value: more weight under the same punch.", "slot": 2, "knob": "BASS", "value": 12},
+  "review": {"result": "PASS", "attempt": 4, "date": "2026-12-22", "scores": {"accuracy": 9, "specificity": 8, "usefulness": 8}, "objection": "The limiter may hardly work: INPUT 42 is close to the starting value, and a quiet passive bass may never reach it.", "weakest": "INPUT 42 on 1176 LIMITER: if your strokes come out uneven, raise it towards 48 and lower OUTPUT."}
+}

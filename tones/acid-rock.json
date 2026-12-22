@@ -1,0 +1,51 @@
+{
+  "id": "acid-rock",
+  "kind": "genre",
+  "name": "San Francisco acid rock",
+  "goal": "A hollow, singing lead bass from the late 1960s: sweet and round when you play softly, and full of grit and long sustain when you dig in. The amp answers your fingers, and there is no fuzz pedal.",
+  "status": "UNTESTED",
+  "patchName": "Acid Bass",
+  "note": "UNTESTED. Set GAIN on FLIPTOP so that soft notes are clean and hard ones growl. That is the whole trick.",
+  "references": [
+    {"song": "Crown of Creation", "artist": "Jefferson Airplane", "year": 1968, "player": "Jack Casady"},
+    {"song": "Somebody to Love (live)", "artist": "Jefferson Airplane", "year": 1969, "player": "Jack Casady"}
+  ],
+  "sources": [
+    {"n": 1, "type": "interview", "title": "Jack Casady: a career retrospective and appreciation, by Jim Roberts (Bass Magazine, 2019)", "url": "https://bassmagazine.com/artists/jack-casady-a-career-retrospective-appreciation", "opened": "2026-12-21"},
+    {"n": 2, "type": "rig rundown", "title": "Profiles in Tone: Jack Casady, by Kevin Johnson (No Treble, 2014)", "url": "https://www.notreble.com/buzz/2014/01/30/profiles-in-tone-jack-casady/", "opened": "2026-12-21"},
+    {"n": 3, "type": "article", "title": "The basses, amps and signature tone of Jack Casady, by Nick Wells (Guitar World, 2026)", "url": "https://www.guitarworld.com/artists/bassists/the-basses-amps-and-signature-tone-of-jefferson-airplane-bassist-jack-casady", "opened": "2026-12-21"},
+    {"n": 4, "type": "interview", "title": "Jack Casady on why he plays hollowbody basses, by Greg Prato (Guitar World, 2022)", "url": "https://guitarworld.com/features/jack-casady-jefferson-airplane-hot-tuna-tour-interview", "opened": "2026-12-21"}
+  ],
+  "claims": [
+    {"label": "CONFIRMED", "text": "From late 1967 he played a Guild Starfire, a short-scale hollowbody, which let him take a more melodic approach.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "The Versatone is a small tube amp with separate bass and treble channels mixed into one 12-inch speaker. He says that when he cranked it up, he could get grit and sustain out of it.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "With the volume about halfway, it distorted only when he played harder, and that became a key part of his sound.", "sources": [3]},
+    {"label": "CONFIRMED", "text": "At about 10 o'clock the Versatone is warm and sweet; at about 12 o'clock it distorts on even harmonics.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "Dan Schwartz wrote that the sound of the Guild overdriving the Versatone is omnipresent on Crown of Creation.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "The live album from late 1968, Bless Its Pointed Little Head, is recommended for his playing, with Somebody to Love on the list.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "In a 2014 profile he plays with his fingers, strikes the string near or over the end of the fretboard for a bigger growl, and uses the whole length of the finger.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "He mostly stays between the 3rd and 9th frets, for the thicker tone.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "On stage in the Airplane years he put a microphone on the Versatone and brought it in with a volume pedal, like an effect, beside his main rig.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "That main rig was Fender Showman heads used as preamps, into McIntosh tube power amps and large cabinets.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "Owsley Stanley worked on the electronics of his Guild. He added a resonance filter and lowered the impedance of the pickups.", "sources": [1, 4]},
+    {"label": "CONFIRMED", "text": "On Somebody to Love he wanted a line that keeps moving, for aggression, excitement and flow. The album version was played on a Fender Jazz Bass with a Precision pickup added.", "sources": [1, 3]},
+    {"label": "MY GUESS", "text": "The live album's bass sound. The Guild and the two-part stage rig fit the date, but no opened page says how much of the Versatone is heard on that recording.", "sources": []},
+    {"label": "MY GUESS", "text": "FLIPTOP, an Ampeg B-15, for the Versatone. The pedal has no Versatone. Both are small tube amps with one speaker, and that is the only likeness we claim.", "sources": []},
+    {"label": "MY GUESS", "text": "Every knob value, and the EQ move that stands in for a hollow, short-scale bass with a filter of its own.", "sources": []}
+  ],
+  "slots": [
+    {"effect": "bass-parametric-eq", "why": "A solid, long-scale bass moved towards a hollow short one: a broad lift where a hollowbody blooms (MY GUESS). It comes first, so that this range reaches the amp's drive first and the growl is thick and not fizzy.", "values": {"FREQ": "300 Hz", "Q": 0.8, "GAIN": 4, "VOL": 78}},
+    {"effect": "fliptop", "why": "The Versatone at about 12 o'clock. GAIN goes up from 30 to 62, so that soft notes stay sweet and hard ones distort. MID +6 lets the bass sing as a lead voice. BASS comes down from 12 to 6 so that the drive doesn't choke on low notes. BLEND 82 keeps some direct sound under the grit, in the place of his cleaner main rig (MY GUESS). For Crown of Creation, where the overdriven amp is everywhere, turn BLEND up to 100.", "values": {"BRIGHT": "OFF", "TREBLE": -2, "MID": 6, "BASS": 6, "GAIN": 62, "ULTRA": "OFF", "VOL": 60, "BLEND": 82}},
+    {"effect": "optical-compressor", "why": "Only for the long sustain of a cranked tube amp (MY GUESS: the pages mention no compressor). DRIVE is far under the starting value of 7, and it comes after the amp, so it can't flatten the difference between soft and hard before the amp hears it.", "values": {"DRIVE": 3, "LO": 50, "HI": 50, "VOL": 64}}
+  ],
+  "overflow": {"risk": "low", "note": "An EQ, one amp model and a light compressor."},
+  "play": [
+    "Pluck over the end of the neck with the whole length of the finger. Soft for the sweet sound, hard for the growl. Change between them inside a phrase.",
+    "Keep moving. Walk through the chords as on Somebody to Love, instead of repeating a pattern. For its verses try BLEND at about 50, and bring it up when the song lifts: that is the nearest you get to his volume pedal.",
+    "Stay mostly between the 3rd and 9th frets, and climb only for a solo or an accent."
+  ],
+  "myBass": "Neck pickup alone, tone at about two thirds: the roundest your headless bass gets, against a Starfire's hollow body (MY GUESS). Turning your volume down a little cleans up the amp, much like playing softer. The low B isn't part of this sound, so rest your thumb on it.",
+  "tooMuddy": {"text": "Takes away the hollow lift, so the growl gets clearer.", "slot": 1, "knob": "GAIN", "value": 0},
+  "tooThin": {"text": "Close to the amp's own starting value: more floor under the same growl.", "slot": 2, "knob": "BASS", "value": 11},
+  "review": {"result": "PASS", "attempt": 2, "date": "2026-12-22", "scores": {"accuracy": 8, "specificity": 8, "usefulness": 8}, "objection": "The heart of it, clean when soft and gritty when hard, rests on the guess that FLIPTOP at GAIN 62 breaks up where his small Versatone amp did. It may growl all the time.", "weakest": "Two middle boosts in a row, at 300 Hz and MID +6: the result may be boxy instead of hollow."}
+}
