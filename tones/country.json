@@ -1,0 +1,45 @@
+{
+  "id": "country",
+  "kind": "genre",
+  "name": "Modern country",
+  "goal": "The big, plain Nashville bass of 2000s arena country: a five-string straight into good studio boxes with the tone controls flat, firm in the middle, so you hear the bass and not a rig.",
+  "status": "UNTESTED",
+  "patchName": "Hear the Wood",
+  "note": "UNTESTED. It is meant to sound like almost nothing. Judge it with a drummer, not alone.",
+  "references": [
+    {"song": "She's Country", "artist": "Jason Aldean", "year": 2009, "player": "Tully Kennedy"},
+    {"song": "Big Green Tractor", "artist": "Jason Aldean", "year": 2009, "player": "Tully Kennedy"}
+  ],
+  "sources": [
+    {"n": 1, "type": "interview", "title": "Jason Aldean bassist Tully Kennedy (Alison Richter, MusicRadar, 2018)", "url": "https://musicradar.com/news/jason-aldean-bassist-tully-kennedy-being-a-studio-musician-in-nashville-is-challenging-you-dont-spend-two-days-on-a-song-youve-got-a-half-hour", "opened": "2026-12-21"},
+    {"n": 2, "type": "rig rundown", "title": "Rig rundown: Jason Aldean band (Tessa Jeffers, Premier Guitar, 2014)", "url": "https://www.premierguitar.com/rig-rundown-jason-aldean-band", "opened": "2026-12-21"},
+    {"n": 3, "type": "interview", "title": "Rachel Loy: Nashville's finest (Jon D'Auria, Bass Magazine, 2021)", "url": "https://bassmagazine.com/issues/issue-9/rachel-loy-nashvilles-finest/", "opened": "2026-12-21"},
+    {"n": 4, "type": "interview", "title": "Jason Aldean on his album and band (Jessica Nicholson, MusicRow, 2019)", "url": "https://musicrow.com/2019/11/jason-aldean-talks-crafting-his-latest-album-ken-burns-country-music-and-returning-to-vegas-interview/", "opened": "2026-12-21"}
+  ],
+  "claims": [
+    {"label": "CONFIRMED", "text": "Kennedy says his Sadowsky five-strings, with a P and a J pickup, are the sound on every Jason Aldean record.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "In the studio he records without an amp, through an Aguilar 680, and runs it flat. He calls it clean and direct with tons of punch, and says he likes to hear the wood of the bass.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "On stage in 2014 the amp was an Aguilar DB 750 with two 1x12 cabinets, and the sound engineer got an Avalon preamp with an Aguilar valve preamp split from it.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "He uses nickel-plated Dean Markley Blue Steel strings, and a lot of the songs are in low tunings.", "sources": [1, 2]},
+    {"label": "CONFIRMED", "text": "Aldean records with his touring band, Kennedy included. The article's writer describes the sound as a country framework in hard rock rhythms.", "sources": [4]},
+    {"label": "CONFIRMED", "text": "Rachel Loy, another Nashville session player, arrived with a scooped sound and learned that it was neither rock nor country; it needed more punch.", "sources": [3]},
+    {"label": "CONFIRMED", "text": "Her favourite studio chain is a valve direct box, a preamp and a valve compressor, and she learned to even out her playing by hand.", "sources": [3]},
+    {"label": "DISPUTED", "text": "String gauge: the 2014 page says medium. In 2018 Kennedy says the D and G of the medium set were too heavy for him.", "sources": [1, 2]},
+    {"label": "MY GUESS", "text": "That the flat DB 680 was already used on these 2009 songs. He says he no longer records with an amp, but not since when.", "sources": []},
+    {"label": "MY GUESS", "text": "All settings, and that Zoom's DB 750 can stand in for the 680, which is a preamp in the same family (MY GUESS). The pedal has no 680.", "sources": []},
+    {"label": "MY GUESS", "text": "The compressor and the small lift in the middle are not Kennedy's. He mentions neither. They follow Loy, who plays a Precision, often with a pick.", "sources": []}
+  ],
+  "slots": [
+    {"effect": "ag-750", "why": "One Aguilar, run nearly flat, for the one Aguilar he records through. BASS and TREBLE stay at 50 and both switches are OFF. BLEND goes down from 100 to 60 to keep a lot of the plain bass, as his records have no amp. MID is a little over 50, for Loy's punch and because passive pickups have no active preamp behind them. GAIN is under its 50, so it stays clean when you dig in.", "values": {"BASS": 50, "MID": 56, "TREBLE": 50, "GAIN": 40, "BRIGHT": "OFF", "DEEP": "OFF", "VOL": 60, "BLEND": 60}},
+    {"effect": "optical-compressor", "why": "A slow, soft compressor at the end, for the valve compressor in Loy's chain; Kennedy doesn't mention one. DRIVE is under its starting value of 7, so it only rounds the loudest notes.", "values": {"DRIVE": 5, "LO": 50, "HI": 50, "VOL": 64}}
+  ],
+  "overflow": {"risk": "low", "note": "An amp and a compressor."},
+  "play": [
+    "Root and fifth, right with the kick drum, and end the note when the snare hits.",
+    "Pluck with firm, even fingers over the front pickup or just behind it, and let the hands do most of the levelling.",
+    "For songs in drop D, play the low notes on your B string instead of retuning. A song that Kennedy plays on a five-string tuned down a half step, such as This Nothin' Town, needs you to tune down, too."
+  ],
+  "myBass": "This one fits your five-string directly. Both pickups up, tone knob about three quarters open. Nickel-plated roundwounds that are a few weeks old suit it best (MY GUESS).",
+  "tooMuddy": {"text": "A little less low end, so the kick drum and low B don't fight.", "slot": 1, "knob": "BASS", "value": 40},
+  "tooThin": {"text": "More low end, still without more amp.", "slot": 1, "knob": "BASS", "value": 60}
+}

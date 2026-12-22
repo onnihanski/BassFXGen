@@ -1,0 +1,46 @@
+{
+  "id": "tapping",
+  "kind": "use-case",
+  "name": "Two-hand tapping",
+  "goal": "Tapped and hammered notes that come out as strong as plucked ones: clean and singing with a layer of bright distortion on top, so notes hold without the low end going fuzzy.",
+  "status": "UNTESTED",
+  "patchName": "Both Hands",
+  "note": "UNTESTED. Turn slot 2 off for a clean, bright tapping sound; the player this follows keeps his clean channel on and switches the dirt.",
+  "references": [
+    {"song": "Shyboy", "artist": "David Lee Roth", "year": 1986, "player": "Billy Sheehan"},
+    {"song": "Addicted to That Rush", "artist": "Mr. Big", "year": 1989, "player": "Billy Sheehan"}
+  ],
+  "sources": [
+    {"n": 1, "type": "interview", "title": "Billy Sheehan: 4-string commando (Greg Olwell, Premier Guitar, 2011)", "url": "https://www.premierguitar.com/billy-sheehan-4-string-commando?page=2", "opened": "2026-12-21"},
+    {"n": 2, "type": "article", "title": "On bass: the reluctant tapper (Victor Brodén, Premier Guitar, 2015)", "url": "https://www.premierguitar.com/articles/23423-on-bass-the-reluctant-tapper", "opened": "2026-12-21"},
+    {"n": 3, "type": "interview", "title": "Billy Sheehan: hard work and all play (Steve Gregory, Bass Musician Magazine, 2013)", "url": "https://bassmusicianmagazine.com/2013/05/billy-sheehan-hard-work-and-all-play-by-steve-gregory-bass-musician-magazine-may-2013/", "opened": "2026-12-21"},
+    {"n": 4, "type": "interview", "title": "Billy Sheehan: my top 6 tips for bassists (Amit Sharma, MusicRadar, 2023)", "url": "https://www.musicradar.com/news/billy-sheehan-my-top-6-tips-for-bassists", "opened": "2026-12-21"}
+  ],
+  "claims": [
+    {"label": "CONFIRMED", "text": "Sheehan's bass has two outputs. The neck pickup feeds an amp for very deep lows, and the P pickup feeds two channels of a preamp, one clean and one distorted.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "The clean sound is bright with little low end and always on. The distorted one also has little low end, and he can switch it off.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "Each system runs through an Ashly SC-50 compressor.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "He likes the overdriven, harmonic content of a Hammond B3 organ and brought that into his bass sound. A super clean tone isn't to his taste.", "sources": [3]},
+    {"label": "CONFIRMED", "text": "Putting the middle finger on top of the index finger of the right hand brings a tapped note close to a plucked one in volume. Brodén's column, about learning Shyboy, credits the tip to Sheehan.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "His action is not all that low; on tour he starts lighter and ends up with it set pretty high. He says his sound comes from the hands more than the gear.", "sources": [1, 4]},
+    {"label": "CONFIRMED", "text": "He uses Rotosound strings with a heavy .110 E string.", "sources": [1, 4]},
+    {"label": "DISPUTED", "text": "How distorted the tapping is. Brodén talks about Sheehan's undistorted tapping, while Bass Musician describes his sound as clean and distorted blended. This patch blends them and lets you switch the dirt off.", "sources": [2, 3]},
+    {"label": "MY GUESS", "text": "That this rig, described in 2011, is what is on the two records from 1986 and 1989. No page here says how those were recorded, or what he plays with two hands on Addicted to That Rush.", "sources": []},
+    {"label": "MY GUESS", "text": "All settings, and doing it in one line of effects. The pedal can't send two pickups to two amps, so a clean and dirty blend inside one drive effect stands in.", "sources": []}
+  ],
+  "slots": [
+    {"effect": "160-compressor", "why": "For his Ashly compressors. THRSHLD goes down from -22 so that light taps are caught, too, and not only plucked notes, and RATIO up from 4 to bring the two closer. SOFT keeps it from grabbing. VOL goes up from 80 to give back the level.", "values": {"THRSHLD": -32, "RATIO": 5, "KNEE": "SOFT", "VOL": 88}},
+    {"effect": "bass-ts-drive", "why": "His distorted channel without much low end: a Tube Screamer type is already light in the lows. BALANCE at 48, down from 80, puts about as much clean bass beside it, and that clean half carries the note. GAIN is down from 74 so two notes at once stay clear, and TONE up only a little from 57, because slot 4 brightens everything.", "values": {"GAIN": 52, "TONE": 60, "BALANCE": 48, "VOL": 82}},
+    {"effect": "low-eq", "why": "A small version of his deep-lows amp, after the drive so it stays clean of new grit. Without it a tapped part high on the neck leaves the band with no bottom (MY GUESS).", "values": {"TYPE": "SHELF", "FREQ": "80 Hz", "GAIN": 3, "VOL": 78}},
+    {"effect": "high-eq", "why": "His clean channel is a bright one. This lifts the top of the clean half, where the click of a tap is, and it still works when you switch the drive off.", "values": {"TYPE": "SHELF", "FREQ": "3.2 kHz", "GAIN": 4, "VOL": 78}}
+  ],
+  "overflow": {"risk": "low", "note": "A compressor, a drive and two EQs."},
+  "play": [
+    "Put the middle finger on top of the index finger of your plucking hand and tap with both, straight down on the fret, then pull off slightly to the side.",
+    "Practise the same phrase plucked and tapped until you can't hear which is which. The patch narrows the gap, but the finger closes it.",
+    "Rest the unused fingers of both hands on the other strings. Compression makes every accidental ring louder."
+  ],
+  "myBass": "Fresh roundwounds and the bridge pickup up a little give taps their click. Tap on the D and G strings first. Damp the low B with the thumb of your plucking hand, since the shelf in slot 3 lifts it most (MY GUESS).",
+  "tooMuddy": {"text": "Takes the extra low end out when a guitar or a kick drum is playing.", "slot": 3, "knob": "GAIN", "value": 0},
+  "tooThin": {"text": "More clean bass under the drive.", "slot": 2, "knob": "BALANCE", "value": 36}
+}

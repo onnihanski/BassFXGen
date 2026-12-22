@@ -6,10 +6,10 @@ The first 15 use cases are the original list; 15 more were added to reach 30.
 Every tone is UNTESTED until Onni has played it on the pedal.
 
 <!-- progress -->
-**Passed so far: 20 of 15 genres, 21 of 30 use cases.** Scores are accuracy/specificity/usefulness.
+**Passed so far: 21 of 15 genres, 21 of 30 use cases.** Scores are accuracy/specificity/usefulness.
 <!-- /progress -->
 
-## Genres (26)
+## Genres (28)
 
 | # | id | Tone | Goal | Status |
 | --- | --- | --- | --- | --- |
@@ -29,7 +29,7 @@ Every tone is UNTESTED until Onni has played it on the pedal.
 | 14 | disco | Disco | Fat, chunky low notes with a nail click on the front, from a finger used like a pick, straight into the desk. The patch keeps it clean and punchy; your muting makes it short. | passed, UNTESTED (8/8/8) |
 | 15 | grunge | Grunge | Warm, fuzzy, thumpy pick bass that fills out a clean guitar in the verse and still punches through the wall of guitars in the chorus, without changing the patch. | passed, UNTESTED (8/8/8) |
 | 16 | blues | Electric blues | Soft-edged but clear valve-combo thump for late-60s electric blues, slow or funky: mostly the direct sound of a flatwound Jazz Bass, with a little small valve amp behind it, dry enough to groove. | BLOCKED: Failed four reviews. The sources disagree on how much amp is on the record, so more amp and less amp were each rejected in turn. |
-| 17 | country | Country two-beat | Short, clean root-five notes that sit under the kick with little sustain. | todo |
+| 17 | country | Modern country | The big, plain Nashville bass of 2000s arena country: a five-string straight into good studio boxes with the tone controls flat, firm in the middle, so you hear the bass and not a rig. | in progress |
 | 18 | latin | Latin / tumbao | Percussive, short-sustain baby-bass thump that speaks on the and-of-two. | todo |
 | 19 | fusion | Jazz fusion fretless | A singing, vowel-like fretless line from a fretted bass: a near-direct sound with a quarter of amp, a touch of limiting and very little EQ. | passed, UNTESTED (8/9/8) |
 | 20 | rnb-80s | 80s R&B | Glossy, firm fingerstyle for a smooth 80s groove: strong low notes with a clear, hi-fi top, held level by a studio compressor, and a faint doubled shimmer from the years of synth and bass together. | passed, UNTESTED (8/8/8) |
@@ -40,8 +40,9 @@ Every tone is UNTESTED until Onni has played it on the pedal.
 | 25 | dub | Dub | Sub-heavy bass with echoes that can be thrown at the end of a phrase. | todo |
 | 26 | alt-rock | Alternative rock | A fuzz bass that leads the song: a clean low end, a thick fuzz on top of it and a nasal, biting edge, so fast sixteenth-note riffs stay readable. | passed, UNTESTED (9/8/8) |
 | 27 | hard-rock | Hard rock with chorus | A percussive pick tone with solid lows, a crisp top and a slow chorus, for a bass part that opens the song and then has to fit between two loud guitars. | passed, UNTESTED (9/8/8) |
+| 28 | speed-rock | Loud and fast rock and roll | One bass that fills the space of a rhythm guitar: a big valve amp turned up until it growls, with only the middle left on, so chords and ringing open strings come through as one roar. | passed, UNTESTED (8/9/8) |
 
-## Use cases (31)
+## Use cases (32)
 
 | # | id | Tone | Goal | Status |
 | --- | --- | --- | --- | --- |
@@ -54,7 +55,7 @@ Every tone is UNTESTED until Onni has played it on the pedal.
 | 7 | synth-bass | Synth bass for a covers band | A fat analog-style synth line from bass strings: a buzzing filter that opens on each note, an added octave and a little fuzz, so a keyboard part can be covered without a keyboard. | passed, UNTESTED (8/8/8) |
 | 8 | small-speakers | Small speakers | Make the bass line audible on phones and laptops through its harmonics. | todo |
 | 9 | chords | Chords and double stops | Two and three notes at once stay separate: trimmed low end, a clear, unscooped middle, and gentle control over how they ring. | passed, UNTESTED (8/8/8) |
-| 10 | tapping | Two-hand tapping | Even level between hammered and tapped notes, with a clear top. | todo |
+| 10 | tapping | Two-hand tapping | Tapped and hammered notes that come out as strong as plucked ones: clean and singing with a layer of bright distortion on top, so notes hold without the low end going fuzzy. | in progress |
 | 11 | pick-tight | Tight pick playing | Fast funk sixteenths with a pick where the low strings don't flub and the pick click is rounded off: short, even, mid-heavy notes that still sound picked. | BLOCKED: Failed four reviews. Holding the click down was rejected for dulling the pick attack, and leaving the attack alone was rejected for not taming the click. |
 | 12 | palm-mute-vintage | Palm-muted vintage thump | The short, round pick note of 1960s Los Angeles pop records, made with the side of your hand and a little help from the pedal instead of a strip of felt. | passed, UNTESTED (8/8/8) |
 | 13 | low-b-clarity | Clear low B | A direct, articulate five-string where notes on the low B speak with pitch and stop on time, as even as the strings above it, with a little extra middle to cut through a full band. | passed, UNTESTED (8/8/8) |
@@ -76,3 +77,4 @@ Every tone is UNTESTED until Onni has played it on the pedal.
 | 29 | tremolo-texture | Tremolo and vibe texture | A moving, rippling part for a verse without chords from the band. | todo |
 | 30 | church-low-volume | Low-volume worship set | Full and warm at low stage volume, with pads and in quiet verses. | todo |
 | 31 | flanged-riff | Flanged riff over drums | A high, picked bass riff with room around it, over drums and little else, washed in a slow flanger sweep and its own repeats, while the bottom of each note stays put. | passed, UNTESTED (9/8/8) |
+| 32 | muted-sixteenths | Muted sixteenth notes | Fast finger sixteenths where the muted and ghosted notes are heard as clearly as the pitched ones: fat at the bottom, clear on top, light in the middle, and dry. | in progress |
