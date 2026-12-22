@@ -1,0 +1,51 @@
+{
+  "id": "loop-riff",
+  "kind": "use-case",
+  "name": "Looped pop riff",
+  "goal": "A two-bar bass riff that sounds a little fake on purpose: short, rubbery and all middle, driven slightly, with a shimmer on it. It is the hook of the verse, and it stops when the chorus comes.",
+  "status": "UNTESTED",
+  "patchName": "Rubber Loop",
+  "note": "UNTESTED. For a riff that loops through the verses. Play it the same each time. The small, plastic sound is meant. Only the first song below documents it.",
+  "references": [
+    {"song": "The Less I Know the Better", "artist": "Tame Impala", "year": 2015, "player": "Kevin Parker"},
+    {"song": "Borderline", "artist": "Tame Impala", "year": 2020, "player": "Kevin Parker"}
+  ],
+  "sources": [
+    {"n": 1, "type": "interview", "title": "Kevin Parker takes apart his songs (Bruce Fagerstrom, Guitar World, 2022)", "url": "https://www.guitarworld.com/features/tame-impala-kevin-parker", "opened": "2026-12-21"},
+    {"n": 2, "type": "interview", "title": "Tame Impala: Kevin Parker on The Slow Rush (Tom Doyle, Sound On Sound, July 2020, second page)", "url": "https://www.soundonsound.com/node/4921408?page=2", "opened": "2026-12-21"},
+    {"n": 3, "type": "article", "title": "Gear Rundown: Kevin Parker of Tame Impala (Mixdown, 2026)", "url": "https://mixdownmag.com.au/features/rig-rundown-kevin-parker-of-tame-impala/", "opened": "2026-12-21"},
+    {"n": 4, "type": "article", "title": "Tame Impala production tricks (Flynn Hendry, a producer, Reverb Machine, 2018)", "url": "https://reverbmachine.com/blog/tame-impala-production-tricks/", "opened": "2026-12-21"}
+  ],
+  "claims": [
+    {"label": "CONFIRMED", "text": "The bass on The Less I Know the Better is no bass at all, but the Precision Bass preset of a guitar synth. Parker says the preset sounds terrible, and that the riff is hilariously bad without the overdrive and filter he added.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "He was only putting some notes down to go with the chords and the melody. The riff is about two bars, looped, and he decided it had to stay. That is why the song doesn't have it in the chorus or the outro, which he recorded weeks later.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "Afterwards he put overdrive and something like a chorus on it. He also speaks of overdrive and filter.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "The synth was a Roland GR-55.", "sources": [1, 3]},
+    {"label": "CONFIRMED", "text": "A guitar was played through it, an octave down and driven slightly.", "sources": [3]},
+    {"label": "CONFIRMED", "text": "His 1960s Hofner violin bass is on almost every bass note of the band's songs, he says. When he had to leave a rented house because of a wildfire, he took it with him.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "He recorded the bass of Borderline again while he was redoing the song.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "A producer who copies his bass sound uses a compressor, more middle for a rubbery sound, a saturator, and a filter that takes away some of the top. He wants the bass to fill the low end. That is his own recipe, not Parker's.", "sources": [4]},
+    {"label": "MY GUESS", "text": "Which bass is on Borderline, and how it was treated. No page says.", "sources": []},
+    {"label": "MY GUESS", "text": "How and where on the neck to play it. The high strings, the light touch over the bridge pickup and the slide are our suggestions.", "sources": []},
+    {"label": "MY GUESS", "text": "All settings, and the order. No page gives any numbers.", "sources": []}
+  ],
+  "slots": [
+    {"effect": "low-eq", "why": "Takes away the bottom, so that the riff sounds small, like a preset, and the drive works on the middle. It has to be this high, because the open D and G strings start at about 73 and 98 Hz. This is our choice (MY GUESS); the producer above would rather keep the low end. GAIN does nothing in HPF mode.", "values": {"TYPE": "HPF", "FREQ": "120 Hz", "GAIN": 0, "VOL": 84}},
+    {"effect": "rc-drive", "why": "The slight overdrive: GAIN is under its starting value of 58. BASS and TREBLE come down a little from 48 and 52, to keep the dirt in the middle.", "values": {"GAIN": 48, "BASS": 42, "TREBLE": 46, "VOL": 58}},
+    {"effect": "bass-parametric-eq", "why": "The rubber: a wide lift where a bass sounds like a voice. It comes after the drive, so that it lifts the dirt as well.", "values": {"FREQ": "630 Hz", "Q": 0.8, "GAIN": 5, "VOL": 74}},
+    {"effect": "high-eq", "why": "The filter, which takes away string noise and pick click, so that it sounds less like a real bass. GAIN does nothing in LPF mode.", "values": {"TYPE": "LPF", "FREQ": "3.0 kHz", "GAIN": 0, "VOL": 82}},
+    {"effect": "chorus-one", "why": "Something like a chorus, last. RATE goes down from 50 and MIX from 42, for a slow shimmer that keeps the pitch of the riff steady.", "values": {"DEPTH": 46, "RATE": 34, "TONE": 50, "MIX": 36}}
+  ],
+  "overflow": {"risk": "low", "note": "Five slots, but all of them small effects."},
+  "play": [
+    "Write two bars and stop there. High notes on the D and G strings, with one slide or bend that people wait for.",
+    "Pluck lightly over the bridge pickup and cut each note short with the fretting hand.",
+    "Play it the same every time, or record two good bars and let a looper repeat them. We leave out a compressor, so an even hand matters.",
+    "Play the riff in the verses only, and a plain, long-note line in the chorus with slots 1 and 5 off. When the riff comes back, people notice it.",
+    "If the riff disappears on small speakers, move it up the neck before you turn anything."
+  ],
+  "myBass": "Bridge pickup, tone knob half open. Your low B has no part in this riff. Save it for the chorus line, with slot 1 off.",
+  "tooMuddy": {"text": "Takes away more of the bottom.", "slot": 1, "knob": "FREQ", "value": "180 Hz"},
+  "tooThin": {"text": "Lets the full note back in.", "slot": 1, "knob": "FREQ", "value": "70 Hz"},
+  "review": {"result": "PASS", "attempt": 4, "date": "2026-12-22", "scores": {"accuracy": 8, "specificity": 8, "usefulness": 8}, "objection": "The small sound without bottom is our own choice: the player only calls the untreated preset terrible, and the producer cited wants the bass to fill the low end.", "weakest": "The high-pass at 120 Hz in slot 1: with no other low instrument the verse can sound empty."}
+}
