@@ -1,0 +1,57 @@
+{
+  "id": "ambient-dub",
+  "kind": "genre",
+  "name": "Ambient dub depths",
+  "goal": "A huge, slow bottom for long pieces: the low half of the bass turned up far over the rest, with quiet harmonics on open strings drifting and echoing above it.",
+  "status": "UNTESTED",
+  "patchName": "Ambient Dub",
+  "note": "UNTESTED. Start soft: the bottom is much louder than on the other patches. Balance the two halves with LO and HI on SPLITTER.",
+  "references": [
+    {"song": "Mantra (single)", "artist": "Material", "year": 1993, "player": "Bill Laswell"},
+    {"song": "The Science of Imaginary Solutions", "artist": "Dave Douglas, Bill Laswell and Hideo Yamaki", "year": 2016, "player": "Bill Laswell"}
+  ],
+  "sources": [
+    {"n": 1, "type": "interview", "title": "Bill Laswell: Four Strings, Zero Limits, by Freddy Villano (Premier Guitar, 2017)", "url": "https://www.premierguitar.com/artists/bill-laswell-four-strings-zero-limits", "opened": "2026-12-21"},
+    {"n": 2, "type": "interview", "title": "The Process: An Interview with Bill Laswell, by Kevin Johnson (No Treble, 2014)", "url": "https://www.notreble.com/?p=36470", "opened": "2026-12-21"},
+    {"n": 3, "type": "interview", "title": "Bill Laswell interview, by Eric Larson (FretlessBass.com, 2019)", "url": "https://www.fretlessbass.com/?p=10357", "opened": "2026-12-21"},
+    {"n": 4, "type": "interview", "title": "Bill Laswell, by Peter Wetherbee (Tape Op 93, 2013)", "url": "https://tapeop.com/interviews/93/bill-laswell", "opened": "2026-12-21"},
+    {"n": 5, "type": "reference", "title": "Mantra (Material song) (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Mantra_(Material_song)", "opened": "2026-12-21"}
+  ],
+  "claims": [
+    {"label": "CONFIRMED", "text": "He keeps a DOD 545 wah filter on a setting that gives only bottom end.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "He says of his old DOD pedal that, set the right way, it gives massive low end, and that he doesn't use it as an envelope.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "His amps are Ampeg SVTs, with 8x10 and folded-horn 2x15 cabinets.", "sources": [1, 2]},
+    {"label": "CONFIRMED", "text": "He says of the amps: same setting, same head.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "His main bass is a fretless 1970s Fender Precision, heavily modified.", "sources": [1, 2]},
+    {"label": "CONFIRMED", "text": "Strings: D'Addario ENR72 half rounds, 50 to 105.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "He plays mostly with his fingers, and uses the open strings for their harmonics.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "The 2017 gear list has an EBS UniChorus and Boss DD-3 and DD-7 delays.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "The pedals change all the time, apart from a few that stay.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "A Pigtronix Envelope Phaser is his back-up bottom end, and he uses a DigiTech Whammy II detuned.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "The Science of Imaginary Solutions is one 45-minute instrumental, recorded live in New York in August 2016.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "He played the bass on Mantra in one take of about seven minutes.", "sources": [4]},
+    {"label": "CONFIRMED", "text": "Mantra came out as a single in 1993; its album, Hallucination Engine, is from 1994.", "sources": [5]},
+    {"label": "DISPUTED", "text": "Which year it is from: Premier Guitar lists a 1977, while in 2019 he guesses 1976 for his heavily modified fretless Fender, which we take to be the same bass.", "sources": [1, 3]},
+    {"label": "MY GUESS", "text": "Which pedals are on these two pieces isn't documented. The rig is the one described in 2014 and 2017, close to the second piece and twenty years after the first.", "sources": []},
+    {"label": "MY GUESS", "text": "SPLITTER stands in for the DOD. He uses a filter for a fixed, bottom-heavy balance, and this effect does that without moving: it cuts the bass into two bands and mixes them. It has no filter peak, so it will sound plainer than his pedal. The Envelope Phaser and the Whammy are left out, because one tool for the bottom is enough.", "sources": []},
+    {"label": "MY GUESS", "text": "No page says how he uses the chorus and the delays. Putting them on the harmonics is our choice, and so is a clean amp.", "sources": []},
+    {"label": "MY GUESS", "text": "Every knob value and the echo time. No opened source gives any setting.", "sources": []}
+  ],
+  "slots": [
+    {"effect": "splitter", "why": "The fixed bottom-only balance. FREQ goes from 125 to 250 Hz, so the low band holds the whole body of the low notes. LO goes up from 32 to 80 for the weight, and HI stays a little under its 38: there is enough left for the harmonics and the start of the note. VOL is under the starting value of 80 because LO adds level.", "values": {"FREQ": "250 Hz", "LO": 80, "HI": 34, "VOL": 74}},
+    {"effect": "ampg-svt", "why": "The SVT. GAIN is well under the starting value of 30, because the strong low band before it would push it into dirt. The small lifts in the bass and at 220 Hz suggest the big cabinets; the second one keeps the note audible on small speakers.", "values": {"BASS": 3, "MID-FREQ": "220 Hz", "MID": 3, "TREBLE": 0, "GAIN": 18, "ULTRA": "OFF", "VOL": 72, "BLEND": 100}},
+    {"effect": "bass-stereo-chorus", "why": "The EBS chorus's job. LOCUT 280 Hz leaves the bottom still and moves only the harmonics. RATE is far under the starting value of 27, for a slow drift. MIX is down from 76, enough to hear the drift on a harmonic.", "values": {"DEPTH": 48, "RATE": 10, "LOCUT": "280 Hz", "MIX": 46}},
+    {"effect": "delay", "why": "A digital echo as on his gear list, last, so the repeats keep the whole sound. MIX is about half the starting value of 70, because the low notes repeat too and would pile up. At 70 BPM, 640 ms is three sixteenths, so the repeats fall between your notes.", "values": {"TIME": 640, "MODE": "LONG", "REPEAT": 42, "MIX": 36}}
+  ],
+  "overflow": {"risk": "low", "note": "A band splitter, an amp model, a chorus and a delay. None is a known heavy combination."},
+  "play": [
+    "Pluck with the flesh of the finger, over the neck pickup, and let long notes ring for their full length.",
+    "Leave space. One low note per bar is enough while the echo answers it.",
+    "Touch the open strings over the 12th, 7th and 5th frets for harmonics, and let them ring into the chorus and echo.",
+    "For the bass line, stop the note with the plucking hand before the next one, so the repeats have room."
+  ],
+  "myBass": "His bass is fretless with half rounds. On your fretted five-string, slide into long notes and use a slow vibrato to get closer. Your B string goes lower than his bass did, so use it for one or two notes and not for the whole line. Neck pickup for the low notes, tone knob fully up so the harmonics speak: the splitter does the darkening. Flat or half-round strings help, but aren't needed.",
+  "tooMuddy": {"text": "More of the upper half, so each note has a clear start. If that isn't enough, bring LO down to 65.", "slot": 1, "knob": "HI", "value": 58},
+  "tooThin": {"text": "More weight from the amp, after the filter.", "slot": 2, "knob": "BASS", "value": 10},
+  "review": {"result": "BLOCKED", "attempt": 4, "date": "2026-12-22", "scores": {"accuracy": 8, "specificity": 7, "usefulness": 6}, "objection": "The crossover works against the goal: with the split at 250 Hz and the chorus cut at 280 Hz, most of the open-string harmonics sit in the loud, dry low half instead of floating above it.", "weakest": "SPLITTER FREQ 250 Hz with LOCUT 280 Hz.", "reason": "Failed four reviews. The B2 Four has no filter that surely stands still like his, and each stand-in failed for another reason. The last reviewer proposes SPLITTER 125 Hz, LO 80, HI 44 with chorus LOCUT 120 Hz: a good place to start again."}
+}

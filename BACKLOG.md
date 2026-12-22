@@ -6,10 +6,10 @@ The first 15 use cases are the original list; 15 more were added to reach 30.
 Every tone is UNTESTED until Onni has played it on the pedal.
 
 <!-- progress -->
-**Passed so far: 25 of 15 genres, 27 of 30 use cases.** Scores are accuracy/specificity/usefulness.
+**Passed so far: 26 of 15 genres, 30 of 30 use cases.** Scores are accuracy/specificity/usefulness.
 <!-- /progress -->
 
-## Genres (32)
+## Genres (34)
 
 | # | id | Tone | Goal | Status |
 | --- | --- | --- | --- | --- |
@@ -20,7 +20,7 @@ Every tone is UNTESTED until Onni has played it on the pedal.
 | 5 | punk | Punk downstroke | Tight, clanky pick eighth-notes that lock to the kick and don't blur at speed: a Precision through a miked valve amp and a direct line together. | passed, UNTESTED (8/8/8) |
 | 6 | classic-rock | Early 70s hard rock growl | A Rickenbacker picked hard into a valve stack that breaks up more than its owner liked: clank and midrange growl under a fast riff, loud enough to stand next to a guitar and an organ. | passed, UNTESTED (9/8/8) |
 | 7 | thrash | Thrash lock-in | Fast picked notes with a big bottom, a clicky top and a clearly scooped middle, so they sit inside the kick drum and out of the guitars' way. Clean, not distorted. | passed, UNTESTED (8/8/8) |
-| 8 | doom | Doom crawl | Slow, huge and saturated, but from a small valve amp and wrecked speakers pushed too hard, not from a fuzz pedal: the pitch stays under the grit when the riff crawls. | in progress |
+| 8 | doom | Funeral doom duo | One bass playing the part of a whole doom band: slow fuzzed low notes that stay solid, with a chorused, echoing top that a tapped melody can float in. | BLOCKED: Failed four reviews. The pedal has one chain, and his sound depends on splitting the bass to three amps. The sourcing errors are corrected in the file; a pedal test of the cleaner amp setting (GAIN 28, BALANCE 55) would show if the idea works. |
 | 9 | prog | Prog grind | Bright, piano-like pick attack with a pushed guitar amp on top and firm, direct lows under it: hard limiting, fresh roundwounds, treble up. | passed, UNTESTED (9/8/8) |
 | 10 | indie | Post-punk high line | Melodic pick lines high on the D and G strings that carry the hook, with analogue chorus and a very short echo to thicken them. | passed, UNTESTED (8/9/8) |
 | 11 | synthwave | Synthwave | Pulsing saw-wave synth bass from fingers, tight enough for sixteenth notes. | todo |
@@ -45,8 +45,10 @@ Every tone is UNTESTED until Onni has played it on the pedal.
 | 30 | new-romantic | New Romantic pop | Quick, springy fingerstyle for early-80s dance pop: ghost notes you can hear, a direct line beside a clean amp, and a console-style push in the middle that puts the bass right at the front of the mix. | passed, UNTESTED (9/8/8) |
 | 31 | funk-metal | Funk metal | A riff close to a slapped line, but played hard with a pick: an overdriven solid-state amp and the hallway it stands in, with a hole cut for the guitars. | passed, UNTESTED (8/9/8) |
 | 32 | rap-metal | Rap metal | One riff on the bass that a whole field can jump to: a clean, deep rig that is always on, and a dirty one on top of it that is raw but not fizzy. | passed, UNTESTED (8/8/8) |
+| 33 | dance-punk | Dance-punk stacks | Fast picked riffs that are the bass and the guitar at once: a pushed solid-state amp with a sharp attack, spread wide by a chorus, over a firm plain bottom you can dance to. | passed, UNTESTED (8/8/8) |
+| 34 | ambient-dub | Ambient dub depths | A huge, slow bottom for long pieces: the low half of the bass turned up far over the rest, with quiet harmonics on open strings drifting and echoing above it. | BLOCKED: Failed four reviews. The B2 Four has no filter that surely stands still like his, and each stand-in failed for another reason. The last reviewer proposes SPLITTER 125 Hz, LO 80, HI 44 with chorus LOCUT 120 Hz: a good place to start again. |
 
-## Use cases (37)
+## Use cases (40)
 
 | # | id | Tone | Goal | Status |
 | --- | --- | --- | --- | --- |
@@ -85,5 +87,8 @@ Every tone is UNTESTED until Onni has played it on the pedal.
 | 33 | lead-bass | Lead bass in a trio | Fill the space of a second guitar with a busy, clear bass line: squeezed so it sustains, through a clean solid-state amp set flat, with a small lift in the middle and everything you don't play muted by hand. | passed, UNTESTED (8/8/8) |
 | 34 | octave-drop | Octave drop | One long note with the boom of a drum machine under it: the octave below is louder than the note you play, with some grit on it, and your own slow slide makes it fall. | passed, UNTESTED (8/8/8) |
 | 35 | damped-tub | Damped notes with a huge bottom | The "super wonder nappy sound": short, tubby notes with as much bottom as possible and no ring after them, for the bassy last part of a slow song. | passed, UNTESTED (9/8/8) |
-| 36 | slide-bass | Two-string slide bass | Bass as the lead voice, played with a slide: long, growling notes that glide into each other in the same range as a low voice and a baritone sax. | in progress |
-| 37 | fuzz-entrance | Fuzz entrance in a quiet song | A song that starts without any bass, until one stamp brings in a wide, sputtering wall of fuzz under the last chorus. | in progress |
+| 36 | slide-bass | Two-string slide bass | Bass as the lead voice, played with a slide: long, growling notes that glide into each other in the same range as a low voice and a baritone sax. | BLOCKED: Four reviews without a pass. The settings were accepted in the last one; what failed is how the sources are reported, since most facts about his gear come second-hand. |
+| 37 | fuzz-entrance | Fuzz entrance in a quiet song | A song that starts without any bass, until one stamp brings in a wide, sputtering wall of fuzz under the last chorus. | passed, UNTESTED (8/8/8) |
+| 38 | filter-runs | Filtered line under chords | A bass line whose every pluck opens a filter softly and lets some of the bright string through, so that it sounds like a warm old synth under a second bass, or a keyboard, that plays the chords. | BLOCKED: Four reviews without a pass. The pedal has no envelope low-pass filter with an attack knob, which the Moogerfooger sound needs. The last reviewer's version (no compressor, PEAK 7, DRY 14, amp MID 50) is the place to start again. |
+| 39 | melodic-overdub | Melodic bass, recorded last | A second melody on the bass, added when the rest of the song is there: every note round, close to the same level high and low on the neck, with a small room around it. | passed, UNTESTED (8/8/8) |
+| 40 | loop-riff | Looped pop riff | A two-bar bass riff that sounds a little fake on purpose: short, rubbery and all middle, driven slightly, with a shimmer on it. It is the hook of the verse, and it stops when the chorus comes. | passed, UNTESTED (8/8/8) |

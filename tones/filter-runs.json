@@ -1,0 +1,48 @@
+{
+  "id": "filter-runs",
+  "kind": "use-case",
+  "name": "Filtered line under chords",
+  "goal": "A bass line whose every pluck opens a filter softly and lets some of the bright string through, so that it sounds like a warm old synth under a second bass, or a keyboard, that plays the chords.",
+  "status": "UNTESTED",
+  "patchName": "Silk Filter",
+  "note": "UNTESTED. Set SENSE in slot 1 to your own hand first: a soft note should open the filter a little, a hard one most of the way. Fingers only.",
+  "references": [
+    {"song": "Them Changes", "artist": "Thundercat", "year": 2015, "player": "Stephen Bruner (Thundercat)"},
+    {"song": "Oh Sheit It's X", "artist": "Thundercat", "year": 2013, "player": "Stephen Bruner (Thundercat)"}
+  ],
+  "sources": [
+    {"n": 1, "type": "interview", "title": "Thundercat takes apart Them Changes (Song Exploder, episode 45, transcript)", "url": "https://songexploder.net/transcripts/thundercat-transcript.pdf", "opened": "2026-12-21"},
+    {"n": 2, "type": "interview", "title": "Thundercat on his basses, effects and hands (E.E. Bradman, Guitar World, 2020)", "url": "https://www.guitarworld.com/features/thundercat-ill-try-anything-even-if-i-hear-something-i-dont-like-ill-go-for-it-theres-no-wrong-way", "opened": "2026-12-21"},
+    {"n": 3, "type": "article", "title": "Gear Rundown: Thundercat (Mixdown, 2026)", "url": "https://mixdownmag.com.au/features/gear-rundown-thundercat/", "opened": "2026-12-21"},
+    {"n": 4, "type": "interview", "title": "Nine Lives of Thundercat (E.E. Bradman, Bass Magazine, 2020)", "url": "https://bassmagazine.com/artists/nine-lives-of-thundercat", "opened": "2026-12-21"}
+  ],
+  "claims": [
+    {"label": "CONFIRMED", "text": "On Them Changes the main bass line goes through a Moogerfooger envelope filter. He says those pedals have inspired his playing.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "He built that song over drums, from the chords and then the bass line that follows them. The transcript has the chorded bass as a part of its own, before the filter comes up. He often writes on a six-string bass.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "The bass on the song has a maple body and neck, and he calls it bright.", "sources": [1]},
+    {"label": "MY GUESS", "text": "That an envelope filter made the sound of Oh Sheit It's X. One writer calls it Mu-Tron flavoured, and names no pedal.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "He uses no pick, only his fingers, and has a ramp between the pickups.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "Live he mostly uses La Bella flatwounds, with nylon strings at times. In the studio he used medium-light Dean Markley SR2000 strings.", "sources": [2, 3]},
+    {"label": "CONFIRMED", "text": "In one interview his live pedals are a DigiTech Whammy, set an octave up because he finds the sound a bit muddled without it, and a Pigtronix envelope phaser. This patch follows the record and not that board.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "His amps are Aguilar, with two 4x10 cabinets: the DB 750 or its close relative, the DB 751.", "sources": [2, 3, 4]},
+    {"label": "MY GUESS", "text": "Which Moogerfooger it was. An article lists the MF-101 low pass filter among his older pedals, but does not mention this song. How its knobs were set is not known, and no page names a compressor.", "sources": [3]},
+    {"label": "MY GUESS", "text": "The amp on the records. The Aguilar is his live amp.", "sources": []},
+    {"label": "MY GUESS", "text": "All settings. The pedal has no Moog model, and Zoom names no original for its Auto Filter. We take it over the Z Tron, which imitates a Q-Tron, because Zoom describes a resonant filter with a sharp envelope, nearer to a synth than to a quacking wah.", "sources": []}
+  ],
+  "slots": [
+    {"effect": "auto-filter", "why": "The Moogerfooger's part, first in line so it feels your fingers. SENSE goes down from 8, so that a run of soft notes doesn't throw it wide open. PEAK goes down from 7, for a round opening and not a quack. DRY goes up from 10, to keep the low string solid.", "values": {"MODE": "UP", "SENSE": 7, "PEAK": 5, "DRY": 18}},
+    {"effect": "optical-compressor", "why": "Light levelling after the filter, so that a soft note and a hard one come out closer together but the filter still opens differently for each. DRIVE goes down from 7 to stay gentle. This slot is our own addition (MY GUESS).", "values": {"DRIVE": 3, "LO": 50, "HI": 50, "VOL": 62}},
+    {"effect": "ag-750", "why": "His amp, kept clean: GAIN is well under its starting value of 50. TREBLE stays near the middle, so that you hear the filter open, as on his bright maple bass. BASS and MID are only nudged; the filter does the shaping.", "values": {"BASS": 54, "MID": 46, "TREBLE": 48, "GAIN": 34, "BRIGHT": "OFF", "DEEP": "OFF", "VOL": 62, "BLEND": 100}}
+  ],
+  "overflow": {"risk": "medium", "note": "A filter, a compressor and a large amp model."},
+  "play": [
+    "Play the line in the low positions and leave a gap before each accent, so that the filter can close first.",
+    "Put the chords down first, with a looper, a friend or a keyboard, then play this under them, as he built the song. For the chords themselves use a plain sound.",
+    "In fast runs pluck lightly and evenly. The filter follows your hand, so one hard note is an accent you can place.",
+    "Turn SENSE before you turn anything else when you change basses or strings."
+  ],
+  "myBass": "Both pickups, tone knob open, so that the filter has something to open. Your B string reaches the lowest notes, but the filter opens less clearly there, so keep the accents on the E and A strings. If your output is low, turn SENSE up.",
+  "tooMuddy": {"text": "Less bottom from the amp.", "slot": 3, "knob": "BASS", "value": 40},
+  "tooThin": {"text": "More of the plain, deep string beside the filter. You hear the filter a little less.", "slot": 1, "knob": "DRY", "value": 36},
+  "review": {"result": "BLOCKED", "attempt": 4, "date": "2026-12-22", "scores": {"accuracy": 8, "specificity": 7, "usefulness": 7}, "objection": "The goal is a filter that opens softly, but the chosen filter effect has a sharp envelope and no attack knob, so the likely result is a mild auto-wah and not a warm old synth.", "weakest": "The compressor after the filter: no source names one, and it evens out the difference between soft and hard notes that the tips rely on.", "reason": "Four reviews without a pass. The pedal has no envelope low-pass filter with an attack knob, which the Moogerfooger sound needs. The last reviewer's version (no compressor, PEAK 7, DRY 14, amp MID 50) is the place to start again."}
+}

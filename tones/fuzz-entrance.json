@@ -27,15 +27,15 @@
     {"label": "CONFIRMED", "text": "The second page warns that its source lists mostly touring gear, so the studio setup may differ.", "sources": [2]},
     {"label": "CONFIRMED", "text": "He plays mostly with his fingers.", "sources": [3]},
     {"label": "MY GUESS", "text": "That Myxomatosis has the same pedal. One reference page says so without a source. It shows the fuzz sound; it is not a quiet song with an entrance.", "sources": [5]},
-    {"label": "CONFIRMED", "text": "For a long time the band didn't let him have pedals, because he would step on one by accident and cause wild distortion.", "sources": [3]},
+    {"label": "CONFIRMED", "text": "In the 2019 interview he says his bandmates have now let him have pedals. Before that he would step on one by accident and cause wild distortion.", "sources": [3]},
     {"label": "MY GUESS", "text": "That a Big Muff model with a cut middle and a gate comes near the FY-2. The pedal has no model of it. How the gate behaves with soft notes is also a guess.", "sources": []},
     {"label": "MY GUESS", "text": "All settings, and that he plays Exit Music with his fingers.", "sources": []}
   ],
   "slots": [
     {"effect": "new-york-muff-fuzz", "why": "The entrance. SUSTAIN goes up from 70, for a wall. BALANCE 86, down from 100, leaves a little plain bass, so the note stays in tune under the noise. TONE goes up a little from 55, so that the buzz stays clear of the drums. VOL is over its 58, so that the stamp is a clear step up.", "values": {"SUSTAIN": 82, "TONE": 60, "BALANCE": 86, "VOL": 66}},
-    {"effect": "zoom-noise-reduction", "why": "The gate of the FY-2: it listens to the bare string and shuts the fuzz hard when the note gets weak. THRSHLD goes up from 30, so that this happens while the note can still be heard. Before the entrance it keeps the bass silent. How much it sputters is MY GUESS.", "values": {"DETECT": "GTRIN", "DEPTH": 100, "THRSHLD": 48, "DECAY": 0}},
-    {"effect": "bass-parametric-eq", "why": "The hollow middle of the FY-2's tone circuit. The place is MY GUESS. It is wide and in front of the amp, and it leaves the voice a hole to sing through.", "values": {"FREQ": "630 Hz", "Q": 0.7, "GAIN": -6, "VOL": 84}},
-    {"effect": "ampg-svt", "why": "The big cabinet, kept clean: GAIN is under its starting value of 30, so that all the dirt comes from the pedal. The Gallien-Krueger head has no model here. BASS goes up a little, so that the quiet part is full too.", "values": {"BASS": 5, "MID-FREQ": "220 Hz", "MID": 0, "TREBLE": 1, "GAIN": 22, "ULTRA": "OFF", "VOL": 72, "BLEND": 100}}
+    {"effect": "zoom-noise-reduction", "why": "The gate of the FY-2: it listens to the bare string and cuts the fuzz off when the note gets weak. THRSHLD goes up from 30, so that this happens while the fuzz can still be heard. Before the entrance it keeps hum and handling noise down; a plucked note still opens it. How much it sputters is MY GUESS.", "values": {"DETECT": "GTRIN", "DEPTH": 100, "THRSHLD": 42, "DECAY": 3}},
+    {"effect": "bass-parametric-eq", "why": "The hollow middle of the FY-2's tone circuit. The place is MY GUESS. The cut is moderate, because a Big Muff is already hollow by itself, and the wall must still be heard behind drums and guitars.", "values": {"FREQ": "630 Hz", "Q": 1, "GAIN": -4, "VOL": 82}},
+    {"effect": "ampg-svt", "why": "The big cabinet, kept clean: GAIN is under its starting value of 30, so that all the dirt comes from the pedal. The Gallien-Krueger head has no model here. BASS goes up a little, so that the fuzz has a floor under it.", "values": {"BASS": 5, "MID-FREQ": "220 Hz", "MID": 0, "TREBLE": 1, "GAIN": 22, "ULTRA": "OFF", "VOL": 72, "BLEND": 100}}
   ],
   "overflow": {"risk": "medium", "note": "A fuzz, a gate, an EQ and a large amp model. If PROCESS OVERFLOW shows, take out the gate and mute by hand."},
   "play": [
@@ -44,9 +44,10 @@
     "Stamp on the beat before the entrance and mute the strings while you do it, so the first fuzz note starts clean.",
     "Play single notes, never two together: this fuzz turns two notes into mud.",
     "Dig in and hold each note for its full length. When it starts to sputter, let it, or pluck again.",
-    "On the last note, stamp slot 1 off, and end with the plain bass."
+    "End on the fuzz: hold the last note and let the gate cut it. If you want a plain last note instead, switch off slots 1 and 2, or the gate will cut that one too."
   ],
   "myBass": "Neck pickup, tone knob open. Use the E string for the fuzz notes and the low B only for one last note; a low B through fuzz loses its pitch.",
   "tooMuddy": {"text": "Less bottom from the amp under the fuzz.", "slot": 4, "knob": "BASS", "value": -1},
-  "tooThin": {"text": "Gives back most of the middle that was cut.", "slot": 3, "knob": "GAIN", "value": -2}
+  "tooThin": {"text": "Gives back the middle that was cut.", "slot": 3, "knob": "GAIN", "value": 0},
+  "review": {"result": "PASS", "attempt": 4, "date": "2026-12-22", "scores": {"accuracy": 8, "specificity": 8, "usefulness": 8}, "objection": "The gate is what separates this from the alt-rock tone, which has the same fuzz, EQ and amp models, and how it sputters is a guess.", "weakest": "The gate in slot 2: with passive pickups it may cut held notes too early and break up the wall of fuzz."}
 }
