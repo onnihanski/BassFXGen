@@ -6,7 +6,7 @@ The first 15 use cases are the original list; 15 more were added to reach 30.
 Every tone is UNTESTED until Onni has played it on the pedal.
 
 <!-- progress -->
-**Passed so far: 18 of 15 genres, 19 of 30 use cases.** Scores are accuracy/specificity/usefulness.
+**Passed so far: 19 of 15 genres, 19 of 30 use cases.** Scores are accuracy/specificity/usefulness.
 <!-- /progress -->
 
 ## Genres (26)
@@ -32,7 +32,7 @@ Every tone is UNTESTED until Onni has played it on the pedal.
 | 17 | country | Country two-beat | Short, clean root-five notes that sit under the kick with little sustain. | todo |
 | 18 | latin | Latin / tumbao | Percussive, short-sustain baby-bass thump that speaks on the and-of-two. | todo |
 | 19 | fusion | Jazz fusion fretless | A singing, vowel-like fretless line from a fretted bass: a near-direct sound with a quarter of amp, a touch of limiting and very little EQ. | passed, UNTESTED (8/9/8) |
-| 20 | rnb-80s | 80s R&B | Glossy, compressed, chorused bass with a hi-fi top. | todo |
+| 20 | rnb-80s | 80s R&B | Glossy, firm fingerstyle for a smooth 80s groove: strong low notes with a clear, hi-fi top, held level by a studio compressor, and a faint doubled shimmer from the years of synth and bass together. | passed, UNTESTED (8/8/8) |
 | 21 | new-wave | New wave | A clear, slightly whiny Precision with a lot of upper middle, playing busy, spiky riffs built from the chords, with every note standing out and a compressor to hold them level. | passed, UNTESTED (9/8/8) |
 | 22 | stoner | Stoner rock | The thick, creamy growl of a big valve amp with every tone knob turned up, tuned low, where one string drones while others move. No fuzz pedal. | passed, UNTESTED (8/8/8) |
 | 23 | djent | Djent / modern metal | A mostly clean, level low end with grind only on top of it, so a very low string keeps its pitch while the attack grinds along with the guitars. | passed, UNTESTED (8/8/8) |
@@ -69,7 +69,7 @@ Every tone is UNTESTED until Onni has played it on the pedal.
 | 23 | wah-solo | Wah-like lead, no pedal | A snarling, vocal lead for a bass solo, where the filter opens and closes with your fingers because you have no wah pedal under your foot. | passed, UNTESTED (8/8/8) |
 | 24 | slapback | Slapback groove | One quick echo close behind each picked note, so a simple riff trips over itself and gains a second rhythm: a growling middle with a little metal edge. | passed, UNTESTED (8/8/8) |
 | 25 | loop-layering | Loop layering | A soft, spacious layer to stack on top of a bass loop: no real low end, a quiet wobbling echo and a large hall, so a third and a fourth part still fit. | passed, UNTESTED (8/8/8) |
-| 26 | dynamic-fingers | Even out uneven fingers | Level a player's own dynamics while keeping the feel of the attack. | todo |
+| 26 | dynamic-fingers | Even out uneven fingers | Big, round finger notes that come out at the same level from every string and every finger, with the front of the note still there, so a simple part feels solid. | in progress |
 | 27 | ballad | Slow ballad sustain | The sound of old flatwounds played with a pick: a dark, round note with a small click in front, on a line that is plain under the verse and sings a slide or a high fill between vocal phrases. | BLOCKED: Failed four reviews. The remaining conflict is between dark flatwound notes and a clear pick click; each fix for one side weakened the other. |
 | 28 | clean-to-dirty | Clean-to-dirty by touch | One sound that is nearly clean when you play softly and growls when you dig in: thick in the middle, short on top, with no compressor to even out your hands. | passed, UNTESTED (8/8/8) |
 | 29 | tremolo-texture | Tremolo and vibe texture | A moving, rippling part for a verse without chords from the band. | todo |
