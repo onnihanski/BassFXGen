@@ -6,10 +6,10 @@ The first 15 use cases are the original list; 15 more were added to reach 30.
 Every tone is UNTESTED until Onni has played it on the pedal.
 
 <!-- progress -->
-**Passed so far: 56 of 15 genres, 31 of 30 use cases.** Scores are accuracy/specificity/usefulness.
+**Passed so far: 57 of 15 genres, 31 of 30 use cases.** Scores are accuracy/specificity/usefulness.
 <!-- /progress -->
 
-## Genres (63)
+## Genres (64)
 
 | # | id | Tone | Goal | Status |
 | --- | --- | --- | --- | --- |
@@ -76,6 +76,7 @@ Every tone is UNTESTED until Onni has played it on the pedal.
 | 61 | dubby-soul | Slow-burning dub soul | An R&B hit slowed down until it aches: a round flatwound bass, fat as in dub, through a big valve amp pushed into a warm, singing distortion that blooms on long notes. | passed, UNTESTED (8/8/8) |
 | 62 | doubled-pick | Doubled pick, new wave trio | A lean, very clear picked bass that seems to have a guitar playing the same line on top of it, so that three people can sound like more. | passed, UNTESTED (9/8/8) |
 | 63 | three-way | Three-way rock blend | An active, Precision-driven rock bass after a blend of three tracks: a growl with a focused middle, a round old valve amp, and bass that passes beside them for the punch. | passed, UNTESTED (8/8/8) |
+| 64 | big-bottom-metal | Four-rig big-bottom metal | A picked metal bass that you hear under two walls of guitar: deep weight, a valve rumble in the middle, a rough edge from guitar cabinets, and the click of a pick. | passed, UNTESTED (8/9/8) |
 
 ## Use cases (40)
 
