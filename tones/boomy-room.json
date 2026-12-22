@@ -1,0 +1,47 @@
+{
+  "id": "boomy-room",
+  "kind": "use-case",
+  "name": "Boomy stage or room",
+  "goal": "Keep a rock bass line readable when the room adds its own low end: less of what the room already gives, more of the front of the note.",
+  "status": "UNTESTED",
+  "patchName": "Less Room",
+  "note": "UNTESTED. This will sound thin at home. Set it up in the room, with the band, and walk out front to check it.",
+  "references": [
+    {"song": "Best of You", "artist": "Foo Fighters", "year": 2005, "player": "Nate Mendel"},
+    {"song": "The Pretender", "artist": "Foo Fighters", "year": 2007, "player": "Nate Mendel"}
+  ],
+  "sources": [
+    {"n": 1, "type": "interview", "title": "Foo Fighters bassist Nate Mendel (Brian Fox, Guitar World, 2024; interview from 2011)", "url": "https://guitarworld.com/features/foo-fighters-bassist-nate-mendel", "opened": "2026-12-21"},
+    {"n": 2, "type": "article", "title": "How to make your live bass sound better than ever (Ed Friedland, Guitar World, 2020)", "url": "https://guitarworld.com/lessons/how-to-make-your-live-bass-sound-better-than-ever", "opened": "2026-12-21"},
+    {"n": 3, "type": "article", "title": "Phil Jones on bass and room acoustics (Bass Magazine, issue 5)", "url": "https://issuu.com/bassmagazine/docs/bass_issue5_ph2_issuu/s/161839", "opened": "2026-12-21"},
+    {"n": 4, "type": "article", "title": "The space of the bass (Victor Brodén, Premier Guitar, 2012)", "url": "https://www.premierguitar.com/articles/The_Space_of_the_Bass", "opened": "2026-12-21"},
+    {"n": 5, "type": "interview", "title": "Nate Mendel on his signature Fender P-Bass (Matthew Parker, MusicRadar, 2013)", "url": "https://musicradar.com/news/guitars/foo-fighters-nate-mendel-on-his-signature-fender-p-bass-571441", "opened": "2026-12-21"}
+  ],
+  "claims": [
+    {"label": "CONFIRMED", "text": "With three guitarists there is a lot of distortion already, so Mendel keeps his bass clean and in line with the kick drum. He wants it to come across with bite and precision even in a big, echoey venue.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "He plays with a pick, and says he only started using downstrokes on the fifth Foo Fighters record.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "His first choice is a 1970s natural Precision with a maple neck, which he says cuts through perfectly. He puts Seymour Duncan Quarter Pound pickups in his basses.", "sources": [1, 5]},
+    {"label": "CONFIRMED", "text": "His touring rig in 2013 was an all-valve Ashdown head and a Fulltone distortion pedal, so his sound was not always as clean as in the first interview.", "sources": [5]},
+    {"label": "CONFIRMED", "text": "Friedland: most bass rigs can't reproduce the very lowest frequencies, and they muddy the room. A high-pass filter can make the bass seem fuller and clearer.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "Friedland adds a small peak at 1.2 kHz on a passive Precision for the attack of his fingers. He warns against copying the number to another bass.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "Phil Jones: when the room's echo muddies the low end, try cutting somewhere from 160 to 300 Hz.", "sources": [3]},
+    {"label": "CONFIRMED", "text": "With a big, slow and warm kick drum, Brodén goes the other way: low-mid attack, crisp top and less of the lowest lows.", "sources": [4]},
+    {"label": "DISPUTED", "text": "Whether to cut the low middle. Friedland says 120 to 250 Hz gives a live bass its impact, Jones says a cut from 160 to 300 Hz clears up an echoey room, and warns that wide cuts take away body. This tone makes one modest, narrow-ish cut at 200 Hz.", "sources": [2, 3]},
+    {"label": "MY GUESS", "text": "That the two songs were recorded anything like this. They are examples of the kind of picked, even line that has to stay readable, and no source here describes how the bass was recorded.", "sources": []},
+    {"label": "MY GUESS", "text": "Every amount, and the filter at 50 Hz. The sources give frequency areas; your room decides the rest. Mendel's strings are not in these pages.", "sources": []}
+  ],
+  "slots": [
+    {"effect": "low-eq", "why": "Friedland's high-pass filter. At 50 Hz it takes some of the lowest part of the open E (41 Hz) and more of the low B, which a boomy room gives back. GAIN does nothing in this mode.", "values": {"TYPE": "HPF", "FREQ": "50 Hz", "GAIN": 0, "VOL": 80}},
+    {"effect": "bass-parametric-eq", "why": "Jones's cut, near the low end of his range. Q is up from 1 to 1.5, so the cut is narrower and leaves more of Friedland's impact area alone. Move FREQ until the note that booms most calms down.", "values": {"FREQ": "200 Hz", "Q": 1.5, "GAIN": -5, "VOL": 80}},
+    {"effect": "bass-parametric-eq", "why": "Friedland's attack peak for a passive bass, so the front of each note arrives before the room's echo covers it. VOL is a little over its starting value of 80 to make up for the two cuts.", "values": {"FREQ": "1.2 kHz", "Q": 1, "GAIN": 4, "VOL": 84}}
+  ],
+  "overflow": {"risk": "low", "note": "Three EQs, no drive, amp or reverb."},
+  "play": [
+    "Play notes a little shorter than at home. The room fills the gaps, and a gap is what lets the next note be heard.",
+    "To find the worst note, play slowly over all the strings at one volume. If one note booms, its number helps: the open A is 55 Hz, the open D 73 and the open G 98. Set FREQ on the second slot near it, or an octave above, and set Q higher for a narrower cut.",
+    "Use a pick and downstrokes, as Mendel does, or fingers close to the bridge."
+  ],
+  "myBass": "Your passive pickups are like Friedland's case, a passive bass that needs a little help around 1.2 kHz, but the right spot can differ: try 800 Hz too. Keep the tone knob open. Leave the low B for the notes you need, because this filter and the room both make it less clear (MY GUESS).",
+  "tooMuddy": {"text": "Takes more of the lowest part away, for a really bad room.", "slot": 1, "knob": "FREQ", "value": "70 Hz"},
+  "tooThin": {"text": "Gives back most of the low middle and its impact.", "slot": 2, "knob": "GAIN", "value": -2}
+}

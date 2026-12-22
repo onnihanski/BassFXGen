@@ -2,7 +2,7 @@
   "id": "dynamic-fingers",
   "kind": "use-case",
   "name": "Even out uneven fingers",
-  "goal": "Big, round finger notes that come out at the same level from every string and every finger, with the front of the note still there, so a simple part feels solid.",
+  "goal": "Big, round finger notes at a more even level from string to string and finger to finger, with enough of the front left that a simple part still has a pulse.",
   "status": "UNTESTED",
   "patchName": "Engine Room",
   "note": "UNTESTED. Practise without this patch. It hides uneven notes from the audience, not from your hands.",
@@ -21,24 +21,26 @@
     {"label": "CONFIRMED", "text": "An engineer told Hurley he plays so evenly that he could be plugged into the tape machine with no compressor.", "sources": [3]},
     {"label": "CONFIRMED", "text": "He still has an EBS MultiComp on his board for the John Mayer tour, to beef up the tone just a bit.", "sources": [2]},
     {"label": "CONFIRMED", "text": "On that tour the audience heard a vintage Ampeg B-15 in an isolated cabinet, with a direct signal blended in. He calls it his studio sound, on the road.", "sources": [2]},
-    {"label": "CONFIRMED", "text": "His studio list has a tube direct box and an EBS ValveDrive, among others. On tour, the ValveDrive in front of the B-15 has its middle all the way up and its bass low.", "sources": [1, 2]},
+    {"label": "CONFIRMED", "text": "His studio list has a tube direct box and an EBS ValveDrive, among others. On tour he uses the ValveDrive with the B-15, its middle all the way up and its bass low.", "sources": [1, 2]},
     {"label": "CONFIRMED", "text": "He tries to play big, fat notes together with the kick drum, and says a Precision has a bit of snot to cut through a lot of guitars.", "sources": [1]},
-    {"label": "CONFIRMED", "text": "On Queen of California he thought of Paul McCartney, and calls the finished groove the engine room that keeps spinning.", "sources": [5]},
+    {"label": "CONFIRMED", "text": "On Queen of California he thought of Paul McCartney. The interview uses the engine room, spinning along, as its picture of the locked-in bass part.", "sources": [5]},
     {"label": "CONFIRMED", "text": "Another touring bassist uses a dual-band compressor subtly, to even out the strings and add punch, and practises without it to catch his own unevenness.", "sources": [4]},
     {"label": "MY GUESS", "text": "That this gear is on the two songs. The pages describe his tour rig and studio list, not these recordings.", "sources": []},
     {"label": "MY GUESS", "text": "How hard to compress, and in which mode. He doesn't say which MultiComp mode he uses, and he uses it lightly; this patch goes further, because its job is to help hands that are less even than his. Every setting is a guess.", "sources": []}
   ],
   "slots": [
-    {"effect": "multiband-compressor", "why": "Zoom's model of the EBS MultiComp, the pedal on his board, in its multiband mode. LOTHR is well under its starting value of 50, so the low, heavy part of every note is held at one level, soft or loud. HITHR is over its 50, so the high part is only held on the hardest hits and the front of the note stays. COMP is under its 70 so it doesn't pump, and VOL is up from 25 because less compression gives less level.", "values": {"COMP": 60, "LOTHR": 38, "HITHR": 62, "VOL": 28}},
+    {"effect": "multiband-compressor", "why": "Zoom's model of the EBS MultiComp, the pedal on his board, in its multiband mode. LOTHR is well under its starting value of 50, so the low, heavy part of a note is held at normal loudness and not only when you dig in. HITHR sits just under its 50, so the plucks of two fingers are evened out, too, and only some of the front is lost. COMP stays at its starting value, which is already a firm hold. VOL goes up from 25 to give back the level that the lower thresholds take away (MY GUESS). It goes before the amp so the amp gets an even level (MY GUESS).", "values": {"COMP": 70, "LOTHR": 38, "HITHR": 48, "VOL": 30}},
     {"effect": "fliptop", "why": "The B-15 with a direct signal blended in, as on his tour. BLEND is under its starting value of 100 for that. MID goes up from 0 and BASS down from 12, the direction of his ValveDrive, so an even line has a clear centre and no boom. GAIN is a little under its 30 to keep it clean, and TREBLE under its 4 because the direct signal brings enough.", "values": {"BRIGHT": "OFF", "TREBLE": 2, "MID": 5, "BASS": 6, "GAIN": 26, "ULTRA": "OFF", "VOL": 72, "BLEND": 76}}
   ],
   "overflow": {"risk": "low", "note": "A compressor and an amp."},
   "play": [
-    "Play whole notes with alternating fingers and listen: every second note should not be louder. Then turn the first slot off and see how much it was helping.",
-    "Rest your thumb on the string below the one you play, and pluck through to it, so each finger travels the same way (MY GUESS).",
+    "Play whole notes with alternating fingers and listen: every second note should not be louder. Set VOL on the first slot so that on and off are about equally loud, then switch it off to hear how much it was helping.",
+    "If notes are still uneven, lower LOTHR first, then HITHR. If the front of the note disappears, raise HITHR towards 58 (MY GUESS).",
+    "Rest your thumb on the string below the one you play and pluck through towards it, so both fingers travel the same way (MY GUESS).",
     "Aim each note at the kick drum, and let it ring until the next one."
   ],
   "myBass": "Neck pickup or both, tone knob half open. If your low B jumps out or falls behind, raise or lower that side of the pickup first; the pedal hears all strings as one signal (MY GUESS).",
   "tooMuddy": {"text": "Cleaner low strings, with the levelling unchanged.", "slot": 2, "knob": "BASS", "value": 2},
-  "tooThin": {"text": "All amp, for a rounder and fuller note.", "slot": 2, "knob": "BLEND", "value": 100}
+  "tooThin": {"text": "All amp, for a rounder and fuller note.", "slot": 2, "knob": "BLEND", "value": 100},
+  "review": {"result": "BLOCKED", "attempt": 4, "date": "2026-12-22", "scores": {"accuracy": 7, "specificity": 8, "usefulness": 8}, "objection": "The tone quotes Sean Hurley's ValveDrive settings selectively: the source also has treble well up, while the patch turns TREBLE down and doesn't say so.", "weakest": "FLIPTOP TREBLE 2, under its starting value of 4, which goes against the player's own setting and dulls the front of the note.", "reason": "Four reviews without a pass. The last one found the treble going the opposite way from the documented setting. The reviewer's own version (TREBLE 6, HITHR 52) is a good place to start again."}
 }
