@@ -1,0 +1,44 @@
+{
+  "id": "stoner",
+  "kind": "genre",
+  "name": "Desert valve overdrive",
+  "goal": "The thick, creamy growl of a big valve amp with every tone knob turned up, tuned low, where one string drones while others move. No fuzz pedal.",
+  "status": "UNTESTED",
+  "patchName": "Knobs All Up",
+  "note": "UNTESTED. The dirt comes from the amp model, so your hand sets how much. Watch the level: every tone knob is up.",
+  "references": [
+    {"song": "Gardenia", "artist": "Kyuss", "year": 1994, "player": "Scott Reeder"},
+    {"song": "Demon Cleaner", "artist": "Kyuss", "year": 1994, "player": "Scott Reeder"}
+  ],
+  "sources": [
+    {"n": 1, "type": "interview", "title": "Remember the Story: Scott Reeder (No Treble)", "url": "https://www.notreble.com/?p=51411", "opened": "2026-12-21"},
+    {"n": 2, "type": "interview", "title": "Scott Reeder: I play left-handed but the bass is strung right-handed (Mike Brooks, Guitar World, 2020)", "url": "https://www.guitarworld.com/features/scott-reeder-i-play-left-handed-but-the-bass-is-strung-right-handed-so-i-cant-just-walk-into-a-store-and-try-a-bass-not-one", "opened": "2026-12-21"},
+    {"n": 3, "type": "interview", "title": "Lockdown check-in with Scott Reeder (Jon D'Auria, Bass Magazine, 2020)", "url": "https://bassmagazine.com/bass-magazine-lockdown-check-in-with-scott-reeder/", "opened": "2026-12-21"},
+    {"n": 4, "type": "reference", "title": "Welcome to Sky Valley (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Welcome_to_Sky_Valley", "opened": "2026-12-21"}
+  ],
+  "claims": [
+    {"label": "CONFIRMED", "text": "On Welcome to Sky Valley he used a 1970 Ampeg SVT. His overdrive came from the amp: bass, middle and treble all the way up, with the volume only at about three.", "sources": [1, 3]},
+    {"label": "CONFIRMED", "text": "Everyone always wants the Sky Valley SVT, or his later Bison amp, he says, talking about the amps he reamps other bands through.", "sources": [3]},
+    {"label": "CONFIRMED", "text": "Much of his Kyuss playing was droning on one string while playing chords on the others.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "He plays left-handed on a bass strung for a right-hander, so popping and slapping aren't his thing.", "sources": [1, 2]},
+    {"label": "CONFIRMED", "text": "He always uses medium strings, 45 to 105, tuned down to C sharp in the band he had in 2020; heavier ones were too stiff for his bends.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "The album was recorded at Sound City in early 1993, and it was his first with Kyuss.", "sources": [4]},
+    {"label": "CONFIRMED", "text": "He also plays a Warwick Thumb, which he says has a lot of midrange growl.", "sources": [2]},
+    {"label": "MY GUESS", "text": "Which bass, tuning and speaker cabinet are on these songs. No opened page says. That he plays on both follows from him being the album's bassist.", "sources": []},
+    {"label": "MY GUESS", "text": "How far each knob of the pedal's SVT model has to go to match a real one turned all the way up, and all the settings.", "sources": []}
+  ],
+  "slots": [
+    {"effect": "ampg-svt", "why": "The whole sound: his SVT with all three tone knobs far up, though not at their limit of 20, to leave some headroom. With GAIN 58, about twice its starting value of 30, that much tone boost should push the amp into overdrive (MY GUESS; he kept his own volume at about three). VOL is well under its starting 71 to pay for it. No clean blend, because he describes only the amp.", "values": {"BASS": 14, "MID-FREQ": "800 Hz", "MID": 14, "TREBLE": 14, "GAIN": 58, "ULTRA": "OFF", "VOL": 46, "BLEND": 100}},
+    {"effect": "high-eq", "why": "A big cabinet has no real top end, so this takes the fizz off the overdrive and keeps the growl (MY GUESS). GAIN does nothing in this mode.", "values": {"TYPE": "LPF", "FREQ": "4.6 kHz", "GAIN": 0, "VOL": 82}}
+  ],
+  "overflow": {"risk": "low", "note": "One amp model and one filter."},
+  "play": [
+    "Drone on the open low B and play the riff, or two-note shapes, on the D and G strings above it. That puts you in B.",
+    "Play it behind the beat and loud with your fingers; the amp smooths out the attack (MY GUESS).",
+    "If chords turn to mush, pick two notes further apart, such as a root and its fifth an octave up."
+  ],
+  "myBass": "The open low B is your drone string, so you can stay in standard tuning. For a song in C or C sharp, tune the B string up instead of holding the drone with a finger. Both pickups on, tone knob open (MY GUESS).",
+  "tooMuddy": {"text": "Less bass into the amp, so the overdrive tightens.", "slot": 1, "knob": "BASS", "value": 4},
+  "tooThin": {"text": "Moves the big middle lift down to where the body of the note is.", "slot": 1, "knob": "MID-FREQ", "value": "220 Hz"},
+  "review": {"result": "PASS", "attempt": 2, "date": "2026-12-22", "scores": {"accuracy": 8, "specificity": 8, "usefulness": 8}, "objection": "His recipe is every tone knob up with the volume low. The patch partly does the reverse: the tone knobs stop at 14 of 20 and GAIN is nearly twice its starting value.", "weakest": "AMPG SVT GAIN 58: much of the dirt comes from gain instead of from the turned-up tone knobs he describes.", "changedAfter": "Wording only: two statements were softened."}
+}

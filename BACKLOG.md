@@ -6,7 +6,7 @@ The first 15 use cases are the original list; 15 more were added to reach 30.
 Every tone is UNTESTED until Onni has played it on the pedal.
 
 <!-- progress -->
-**Passed so far: 17 of 15 genres, 8 of 30 use cases.** Scores are accuracy/specificity/usefulness.
+**Passed so far: 18 of 15 genres, 8 of 30 use cases.** Scores are accuracy/specificity/usefulness.
 <!-- /progress -->
 
 ## Genres (26)
@@ -34,7 +34,7 @@ Every tone is UNTESTED until Onni has played it on the pedal.
 | 19 | fusion | Jazz fusion fretless | A singing, vowel-like fretless line from a fretted bass: a near-direct sound with a quarter of amp, a touch of limiting and very little EQ. | passed, UNTESTED (8/9/8) |
 | 20 | rnb-80s | 80s R&B | Glossy, compressed, chorused bass with a hi-fi top. | todo |
 | 21 | new-wave | New wave | A clear, slightly whiny Precision with a lot of upper middle, playing busy, spiky riffs built from the chords, with every note standing out and a compressor to hold them level. | passed, UNTESTED (9/8/8) |
-| 22 | stoner | Stoner rock | Woolly fuzz with a thick midrange and a dry low end that keeps the riff clear. | todo |
+| 22 | stoner | Stoner rock | The thick, creamy growl of a big valve amp with every tone knob turned up, tuned low, where one string drones while others move. No fuzz pedal. | passed, UNTESTED (8/8/8) |
 | 23 | djent | Djent / modern metal | A mostly clean, level low end with grind only on top of it, so a very low string keeps its pitch while the attack grinds along with the guitars. | passed, UNTESTED (8/8/8) |
 | 24 | psychedelic | Psychedelic rock | One picked note turned into a galloping riff by a tape-style echo: bright and hypnotic, with repeats nearly as loud as the note itself. | passed, UNTESTED (8/9/8) |
 | 25 | dub | Dub | Sub-heavy bass with echoes that can be thrown at the end of a phrase. | todo |
@@ -70,7 +70,7 @@ Every tone is UNTESTED until Onni has played it on the pedal.
 | 24 | slapback | Slapback groove | One short echo that makes a simple line bounce. | todo |
 | 25 | loop-layering | Loop layering | A clean layer that leaves room for more parts on top in the looper. | todo |
 | 26 | dynamic-fingers | Even out uneven fingers | Level a player's own dynamics while keeping the feel of the attack. | todo |
-| 27 | ballad | Slow ballad sustain | Long, even, warm notes that hold for whole bars. | todo |
+| 27 | ballad | Slow ballad sustain | The sound of old flatwounds played with a pick: a dark, round note with a small click in front, on a line that is plain under the verse and sings a slide or a high fill between vocal phrases. | BLOCKED: Failed four reviews. The remaining conflict is between dark flatwound notes and a clear pick click; each fix for one side weakened the other. |
 | 28 | clean-to-dirty | Clean-to-dirty by touch | One patch that is clean when soft and growls when hit hard. | todo |
 | 29 | tremolo-texture | Tremolo and vibe texture | A moving, rippling part for a verse without chords from the band. | todo |
 | 30 | church-low-volume | Low-volume worship set | Full and warm at low stage volume, with pads and in quiet verses. | todo |
