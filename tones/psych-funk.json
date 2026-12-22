@@ -1,0 +1,47 @@
+{
+  "id": "psych-funk",
+  "kind": "genre",
+  "name": "Laid-back psych-funk",
+  "goal": "Round, dead-string bass lines that lead a quiet trio: flatwound thump with a soft middle, every note at one level, clean, with the deep lows held back so there is space around it.",
+  "status": "UNTESTED",
+  "patchName": "Old Flats",
+  "note": "UNTESTED. Play quietly in the band, loudly with your fingers. The compressor stays on all the time.",
+  "references": [
+    {"song": "Maria También", "artist": "Khruangbin", "year": 2018, "player": "Laura Lee Ochoa"},
+    {"song": "White Gloves", "artist": "Khruangbin", "year": 2015, "player": "Laura Lee Ochoa"}
+  ],
+  "sources": [
+    {"n": 1, "type": "interview", "title": "Khruangbin's Laura Lee (Ryan Madora, Guitar World, 2022)", "url": "https://www.guitarworld.com/features/khruangbin-laura-lee", "opened": "2026-12-21"},
+    {"n": 2, "type": "rig rundown", "title": "Rig rundown: Khruangbin (John Bohlinger, Premier Guitar, 2018)", "url": "https://www.premierguitar.com/gear/rig-rundown-khruangbin", "opened": "2026-12-21"},
+    {"n": 3, "type": "engineer", "title": "The making of Khruangbin's Mordechai (with engineer Steve Christensen, MusicTech)", "url": "https://musictech.net/features/khruangbin-steven-christensen-mordechai-interview/", "opened": "2026-12-21"},
+    {"n": 4, "type": "interview", "title": "Laura Lee Ochoa on a buzz-free bass tone (Janelle Borg, Guitar World, 2025)", "url": "https://www.guitarworld.com/artists/bassists/khruangbin-laura-lee-ochoa-reveals-the-little-trick-shes-picked-up-along-the-way-to-ensure-a-buzz-free-bass-tone", "opened": "2026-12-21"},
+    {"n": 5, "type": "interview", "title": "How Laura Lee found her sound (Nick Millevoi, Premier Guitar, 2024)", "url": "https://www.premierguitar.com/features/artist-features/how-laura-lee-found-her-sound", "opened": "2026-12-21"}
+  ],
+  "claims": [
+    {"label": "CONFIRMED", "text": "She plays a cheap SX copy of a Jazz Bass with DiMarzio pickups and flatwound strings that she hadn't changed in 12 years.", "sources": [1, 2]},
+    {"label": "CONFIRMED", "text": "In 2018 and 2022 her stage amp is a Fender Bassman Ten; the 2018 page dates it to the late 1960s. She calls it more midrange-sounding, and she used to ask sound engineers to cut the lows.", "sources": [1, 2]},
+    {"label": "CONFIRMED", "text": "A 2024 page lists an Ampeg bass amp instead, with a Motown-style direct box. This patch follows the Bassman years.", "sources": [5]},
+    {"label": "CONFIRMED", "text": "In 2018 her only effect was a Keeley compressor, on nearly the whole time. She has changed compressors since, and uses one because she plays very hard live.", "sources": [1, 2]},
+    {"label": "CONFIRMED", "text": "She uses a Simplifier Bass Station to hear the high end of her fingers and get more definition. She also runs a Motown-style direct box, live and in the studio.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "For the album Mordechai the engineer recorded the bass through a direct box with a dynamic microphone laid underneath, and only compressed it lightly.", "sources": [3]},
+    {"label": "CONFIRMED", "text": "She puts foam under the strings, beneath the bridge cover.", "sources": [4]},
+    {"label": "CONFIRMED", "text": "She has no technical training. She attaches two of her fingers together and doesn't use all four, and compares that to Jamerson's one-finger playing.", "sources": [5]},
+    {"label": "MY GUESS", "text": "How these two songs were recorded. The studio details are for a later album, and the amp is the stage amp.", "sources": []},
+    {"label": "MY GUESS", "text": "All settings. No page gives any. Where she plucks isn't said either. The filter that imitates old flatwounds is ours, for players with newer or brighter strings.", "sources": []}
+  ],
+  "slots": [
+    {"effect": "160-compressor", "why": "The compressor that is always on, first in line. THRSHLD goes down from -22 so ordinary notes are held and not only hard ones, and RATIO up from 4, because she plays hard and the line still sounds level. SOFT hides the work. VOL is up from 80 to give back the level.", "values": {"THRSHLD": -30, "RATIO": 5, "KNEE": "SOFT", "VOL": 86}},
+    {"effect": "b-man100", "why": "Zoom's Fender Bassman, the larger valve relative of her Bassman Ten. BASS goes well down from 50, for the lows she used to ask engineers to cut, and BLEND keeps only a quarter of the direct sound, so that cut is heard. MID at 500 Hz goes up from 55 for the midrange she describes in that amp. TREBLE is a little under its 63. GAIN is under half its 55 to stay clean.", "values": {"BASS": 32, "MID-FREQ": "500 Hz", "MID": 70, "TREBLE": 52, "GAIN": 26, "DEEP": "OFF", "VOL": 60, "BLEND": 74}},
+    {"effect": "high-eq", "why": "Takes the ring and hiss off newer strings, and leaves the sound of the fingers, which she wants to hear. If you have old flatwounds, switch this slot off. GAIN does nothing in LPF mode.", "values": {"TYPE": "LPF", "FREQ": "4.4 kHz", "GAIN": 0, "VOL": 82}}
+  ],
+  "overflow": {"risk": "low", "note": "A compressor, an amp and an EQ."},
+  "play": [
+    "Pluck firmly over the neck pickup, and leave as much silence as sound (MY GUESS).",
+    "Put a strip of foam under the strings near the bridge, as she does.",
+    "Repeat a short pentatonic line and change only one note at a time."
+  ],
+  "myBass": "Neck pickup, or both with the neck louder, tone knob about half. Flatwounds would do more than any knob here. Low B: use it for single long notes, since the amp's BASS is turned down (MY GUESS).",
+  "tooMuddy": {"text": "Less of the deep lows, as she used to ask her engineers.", "slot": 2, "knob": "BASS", "value": 18},
+  "tooThin": {"text": "More bottom, for a room that swallows it.", "slot": 2, "knob": "BASS", "value": 52},
+  "review": {"result": "PASS", "attempt": 2, "date": "2026-12-22", "scores": {"accuracy": 8, "specificity": 8, "usefulness": 8}, "objection": "She wants the high end of her fingers for definition, yet the patch lowers TREBLE below the pedal's starting value and adds a low-pass at 4.4 kHz, so a bass with ordinary strings can lose the definition she asks for.", "weakest": "HIGH EQ as a low-pass at 4.4 kHz on top of an amp whose TREBLE is already turned down; 6 kHz would keep more finger attack.", "changedAfter": "Wording only: three reasons moved to the past tense or softened to match the interview."}
+}

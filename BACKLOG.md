@@ -6,10 +6,10 @@ The first 15 use cases are the original list; 15 more were added to reach 30.
 Every tone is UNTESTED until Onni has played it on the pedal.
 
 <!-- progress -->
-**Passed so far: 21 of 15 genres, 22 of 30 use cases.** Scores are accuracy/specificity/usefulness.
+**Passed so far: 22 of 15 genres, 22 of 30 use cases.** Scores are accuracy/specificity/usefulness.
 <!-- /progress -->
 
-## Genres (28)
+## Genres (29)
 
 | # | id | Tone | Goal | Status |
 | --- | --- | --- | --- | --- |
@@ -41,6 +41,7 @@ Every tone is UNTESTED until Onni has played it on the pedal.
 | 26 | alt-rock | Alternative rock fuzz wall | A fuzz bass that leads the song: a clean low end, a thick fuzz on top of it and a nasal, biting edge, so fast sixteenth-note riffs stay readable. | passed, UNTESTED (9/8/8) |
 | 27 | hard-rock | Hard rock with chorus | A percussive pick tone with solid lows, a crisp top and a slow chorus, for a bass part that opens the song and then has to fit between two loud guitars. | passed, UNTESTED (9/8/8) |
 | 28 | speed-rock | Loud and fast rock and roll | One bass that fills the space of a rhythm guitar: a big valve amp turned up until it growls, with only the middle left on, so chords and ringing open strings come through as one roar. | passed, UNTESTED (8/9/8) |
+| 29 | psych-funk | Laid-back psych-funk | Round, dead-string bass lines that lead a quiet trio: flatwound thump with a soft middle, every note at one level, clean, with the deep lows held back so there is space around it. | passed, UNTESTED (8/8/8) |
 
 ## Use cases (32)
 
@@ -66,7 +67,7 @@ Every tone is UNTESTED until Onni has played it on the pedal.
 | 18 | acoustic-duo | Singer and acoustic guitar | A plain, clear, direct bass that leaves the voice and the acoustic guitar alone: gentle top, no mud where the guitar's body sits, and all of your own dynamics left in. | passed, UNTESTED (8/8/8) |
 | 19 | upright-sub | Upright stand-in | The dark, thumpy note of a miked upright from an electric bass in a quiet set: a soft front, a strong low middle, a quick fade and no string noise. | passed, UNTESTED (8/8/8) |
 | 20 | octave-down | Octave-down weight | A second voice one octave down under a clean direct bass, for the hook of a song: heavy under a riff played up the neck, while the note you play still leads. | passed, UNTESTED (8/8/8) |
-| 21 | octave-up-lead | Octave-up lead | A second voice above the riff for hooks and lead lines. | todo |
+| 21 | octave-up-lead | Octave-up riff | Move the bass up into guitar range for a loud riff without losing its body: shift every note up an octave, put the original pitch back underneath, then overdrive the pair hard. | in progress |
 | 22 | envelope-funk | Envelope funk | A wet, vocal filter that opens with how hard you hit the note, with some clean bass mixed underneath so the groove keeps its bottom. | passed, UNTESTED (8/8/8) |
 | 23 | wah-solo | Fuzz-wah lead, no pedal | A snarling, vocal lead for a bass solo, where the filter opens and closes with your fingers because you have no wah pedal under your foot. | passed, UNTESTED (8/8/8) |
 | 24 | slapback | Short echo groove | One quick echo close behind each picked note, so a simple riff trips over itself and gains a second rhythm: a growling middle with a little metal edge. | passed, UNTESTED (8/8/8) |
