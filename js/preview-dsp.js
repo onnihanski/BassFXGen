@@ -163,6 +163,101 @@ export class OctaveDivider {
   }
 }
 
+// Pitch shifter for single notes (#186). It reads the last moments of the sound
+// faster or slower than they came in; when it runs out of room it jumps back or
+// ahead by whole cycles of the note, found by comparing the sound with itself
+// (the well-known WSOLA idea), so the seams line up and the note stays in tune.
+// About 20 ms late on average. Chords have no single cycle to line up: those use
+// the Signalsmith Stretch library (js/preview-audio.js).
+export class MonoShifter {
+  constructor(sr) {
+    this.sr = sr;
+    this.minLag = Math.round(0.006 * sr);
+    this.maxLag = Math.round(0.042 * sr); // a bit over one cycle of 24 Hz
+    this.compare = Math.round(0.03 * sr); // how much sound each comparison looks at
+    this.stride = Math.max(1, Math.round(sr / 8000)); // coarse search first
+    let n = 1;
+    while (n < sr * 0.25) n *= 2;
+    this.buf = new Float32Array(n);
+    this.mask = n - 1;
+    this.w = 0;
+    this.fade = 0; // samples left of the current cross-fade
+    this.fadeLength = 1;
+    this.delay = this.maxLag;
+    this.from = this.delay; // the tap being faded out
+    this.set({});
+  }
+  set({ semitones = 0 }) {
+    this.ratio = 2 ** (semitones / 12);
+  }
+  read(delay) {
+    const at = this.w - delay;
+    const i = Math.floor(at);
+    const f = at - i;
+    const a = this.buf[i & this.mask];
+    return a + f * (this.buf[(i + 1) & this.mask] - a);
+  }
+  // How alike the sound just before two points is (1 = the same).
+  likeness(a, b, step) {
+    let ab = 0;
+    let aa = 1e-9;
+    let bb = 1e-9;
+    for (let j = 0; j < this.compare; j += step) {
+      const x = this.buf[(a - j) & this.mask];
+      const y = this.buf[(b - j) & this.mask];
+      ab += x * y;
+      aa += x * x;
+      bb += y * y;
+    }
+    return ab / Math.sqrt(aa * bb);
+  }
+  // The jump that lands on the most similar spot. sign: +1 ahead, -1 back.
+  bestLag(sign) {
+    const at = Math.round(this.w - this.delay);
+    let best = this.minLag;
+    let score = -Infinity;
+    for (let lag = this.minLag; lag <= this.maxLag; lag += this.stride) {
+      const v = this.likeness(at, at + sign * lag, this.stride);
+      if (v > score) { score = v; best = lag; }
+    }
+    const centre = best;
+    for (let lag = centre - this.stride + 1; lag < centre + this.stride; lag++) {
+      const v = this.likeness(at, at + sign * lag, this.stride);
+      if (v > score) { score = v; best = lag; }
+    }
+    return best;
+  }
+  process(input, output) {
+    const drift = 1 - this.ratio; // how the delay changes per sample
+    const speed = Math.abs(drift);
+    for (let i = 0; i < input.length; i++) {
+      this.buf[this.w & this.mask] = input[i];
+      if (this.fade <= 0 && speed > 1e-6) {
+        const length = Math.round(Math.min(0.008 * this.sr, (0.5 * this.minLag) / speed));
+        const ahead = drift > 0 && this.delay >= this.maxLag + 2;
+        const back = drift < 0 && this.delay <= length * speed + 3;
+        if (ahead || back) {
+          const lag = this.bestLag(ahead ? 1 : -1);
+          this.from = this.delay;
+          this.delay += ahead ? -lag : lag;
+          this.fade = length;
+          this.fadeLength = length;
+        }
+      }
+      let y = this.read(this.delay);
+      if (this.fade > 0) {
+        const g = this.fade / this.fadeLength;
+        y += g * (this.read(this.from) - y);
+        this.from += drift;
+        this.fade--;
+      }
+      this.delay = Math.min(this.mask - this.compare - this.maxLag, Math.max(1, this.delay + drift));
+      output[i] = y;
+      this.w++;
+    }
+  }
+}
+
 // THE VIBE (#184), modelled on the Uni-Vibe after Darabundit, Wedelich and
 // Bischoff (DAFx 2019): four first-order all-pass stages with unequal
 // capacitors (15 nF, 220 nF, 470 pF, 4.7 nF), each with its own light-dependent
@@ -441,6 +536,7 @@ export class Compressor {
 export const DSP = {
   octave: OctaveDivider,
   vibe: Vibe,
+  shift: MonoShifter,
   gate: Gate,
   swell: Swell,
   synth: MonoSynth,

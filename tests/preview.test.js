@@ -161,6 +161,23 @@ test('reverb styles (#184): plates start dense and stay bright, rooms and halls 
   assert.equal(planFor(plateFx, startValues(plateFx)).style, 'plate');
 });
 
+test('pitch shifters (#186): each effect gets the right shifter, HARMONY intervals come from Zoom\'s table', () => {
+  const shifters = { PITCHSHIFT: 'poly', 'BASS POLYPHONIC PITCH SHIFTER': 'poly', 'BASS MONO PITCH SHIFTER': 'mono', 'HARMONY PITCH SHIFTER': 'mono' };
+  for (const [name, shifter] of Object.entries(shifters)) {
+    const p = planFor(find(b2, name), startValues(find(b2, name)));
+    assert.deepEqual([p.kind, p.shifter, p.voices.length], ['pitch', shifter, 1], name);
+  }
+  const detune = find(b2, 'BASS DETUNE');
+  assert.equal(planFor(detune, startValues(detune)).shifter, undefined);
+  const harmony = find(b2, 'HARMONY PITCH SHIFTER');
+  const semis = (SCALE) => planFor(harmony, { ...startValues(harmony), SCALE }).voices[0].semitones;
+  const scales = harmony.params.find((p) => p.name === 'SCALE').values;
+  assert.deepEqual(scales.map(semis), [-9, -7, -5, -4, -3, 3, 4, 5, 7, 9]);
+  const shift = find(b2, 'PITCHSHIFT');
+  const tone = (TONE) => planFor(shift, { ...startValues(shift), TONE }).toneHz;
+  assert.ok(tone(2) < tone(9));
+});
+
 test('chain plan: footswitch, shape and effects heard dry', () => {
   const byId = new Map(b2.map((e) => [e.id, e]));
   const comp = find(b2, 'DYNAMIC COMPRESSOR');

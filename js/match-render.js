@@ -43,6 +43,7 @@ async function render(slots, effectsById, guitar, loop) {
   const opts = { guitar };
   const planned = calibrateChain(planChain(slots, effectsById, opts), slots, effectsById, calibrationResults(guitar), opts);
   engine.setChain(planned, chainShape(planned));
+  await engine.ready();
   await pause(10);
   engine.setLevel(1);
   const buffer = ctx.createBuffer(1, Math.min(loop.length, length), SAMPLE_RATE);

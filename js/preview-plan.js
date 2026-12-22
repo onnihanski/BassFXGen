@@ -432,6 +432,7 @@ function modulationPlan(effect, k, { guitar }) {
       kind: 'pitch',
       voices: [{ semitones: cents / 100, level: 1 }],
       preDelayMs: k.value('PRE DLY', 10),
+      toneHz: k.has('TONE') ? toneHz(k, ['TONE'], 700, 14000) : 14000,
       ...mixOf(k),
       out: 1,
     };
@@ -498,9 +499,14 @@ function modulationPlan(effect, k, { guitar }) {
   };
 }
 
-// Major-scale steps for HARMONY PITCH SHIFTER's SCALE (-6..6): a GUESS that it counts scale degrees.
-const MAJOR = [0, 2, 4, 5, 7, 9, 11, 12];
-const scaleSemis = (s) => Math.sign(s) * MAJOR[Math.min(7, Math.abs(s))];
+// HARMONY PITCH SHIFTER's SCALE is an interval (Zoom's Effects List, table 1): "3" is
+// a third up in the major scale, "-m" a third down in the minor scale. The pedal picks
+// the exact third, sixth, ... for each note from KEY; here it is always the same size.
+const INTERVALS = { m: 3, 3: 4, 4: 5, 5: 7, 6: 9 };
+const scaleSemis = (scale) => {
+  const [, down, name] = /^(-?)(\w)$/.exec(String(scale)) ?? [];
+  return (down ? -1 : 1) * (INTERVALS[name] ?? 0);
+};
 
 function pitchPlan(effect, k, { guitar }) {
   const n = effect.name;
@@ -529,7 +535,7 @@ function pitchPlan(effect, k, { guitar }) {
   const voices = [];
   let mix;
   if (k.has('SCALE')) {
-    voices.push({ semitones: scaleSemis(k.value('SCALE', 3)), level: 1 });
+    voices.push({ semitones: scaleSemis(k.raw('SCALE', '3')), level: 1 });
     mix = mixOf(k, { defaultWet: 0.5, defaultDry: 1 });
   } else if (k.has('SHIFT', 'PITCH')) {
     voices.push({ semitones: k.value(['SHIFT', 'PITCH'], 0) + k.value('FINE', 0) / 100, level: 1 });
@@ -543,7 +549,19 @@ function pitchPlan(effect, k, { guitar }) {
   } else {
     return PASS(NOT_SIMULATED);
   }
-  return { kind: 'pitch', voices, preDelayMs: 0, ...mix, out: k.level() };
+  return {
+    kind: 'pitch',
+    voices,
+    preDelayMs: 0,
+    // Which shifter plays it (#186). 'mono': cycle by cycle, for the effects that follow
+    // one note at a time (Zoom: the mono one is "designed specifically for playing
+    // single notes"). 'poly': the Signalsmith Stretch library, which handles chords.
+    // 'delay': a doubler's few cents are fine as a plain moving delay.
+    shifter: /DOUBLER/.test(n) ? 'delay' : /MONO|HARMONY/.test(n) ? 'mono' : 'poly',
+    toneHz: k.has('TONE') ? toneHz(k, ['TONE'], 700, 14000) : 14000,
+    ...mix,
+    out: k.level(),
+  };
 }
 
 // Synths: a saw or square wave that follows the played note through a

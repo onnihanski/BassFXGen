@@ -38,3 +38,13 @@ test('practice hints use the pedal\'s rhythm patterns as the library lists them'
   assert.deepEqual(RHYTHM_PATTERNS, rhythms.patterns);
   assert.deepEqual([MIN_BPM, MAX_BPM], [rhythms.minBpm, rhythms.maxBpm]);
 });
+
+test('the vendored Signalsmith Stretch is the unedited npm release, with its licence (#186)', () => {
+  const dir = new URL('../vendor/signalsmith-stretch/', import.meta.url);
+  const info = JSON.parse(readFileSync(new URL('VERSION.json', dir), 'utf8'));
+  assert.equal(info.license, 'MIT');
+  assert.deepEqual(readdirSync(dir).filter((f) => f !== 'VERSION.json').sort(), Object.keys(info.files).sort());
+  for (const [file, sha256] of Object.entries(info.files)) {
+    assert.equal(createHash('sha256').update(readFileSync(new URL(file, dir))).digest('hex'), sha256, file);
+  }
+});

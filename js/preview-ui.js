@@ -517,6 +517,7 @@ export function initPreview({ getRecipe, getEffectsById, getPedal, getPractice =
     await new Promise((r) => setTimeout(r, 0));
     const chain = planned(recipe);
     offEngine.setChain(chain, chainShape(chain));
+    await offEngine.ready();
     await new Promise((r) => setTimeout(r, 10));
     offEngine.setLevel(levelOf(recipe));
     const buffer = off.createBuffer(1, samples.length, sr);

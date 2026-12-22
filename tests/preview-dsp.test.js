@@ -1,7 +1,7 @@
 // "Listen" (#94): the sample-by-sample effects in js/preview-dsp.js.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { PitchTracker, OctaveDivider, Vibe, Gate, Swell, MonoSynth, DSP } from '../js/preview-dsp.js';
+import { PitchTracker, OctaveDivider, Vibe, MonoShifter, Gate, Swell, MonoSynth, DSP } from '../js/preview-dsp.js';
 import { LOOPS, renderLoop } from '../js/preview-loops.js';
 
 const SR = 16000;
@@ -163,4 +163,32 @@ test('every processor takes plain settings and stays finite on silence and loud 
     const y = run(dsp, Float32Array.from({ length: 4000 }, (_, i) => (i < 2000 ? 0 : Math.sign(Math.sin(i / 5)))));
     for (const v of y) assert.ok(Number.isFinite(v) && Math.abs(v) < 10, `${name} ${v}`);
   }
+});
+
+test('single-note pitch shifter (#186): in tune from the low B up, and level', () => {
+  const rms = (a) => Math.sqrt(a.reduce((t, v) => t + v * v, 0) / a.length);
+  for (const hz of [30.87, 41.2, 98]) {
+    const x = Float32Array.from({ length: 3 * SR }, (_, i) => [1, 2, 3].reduce((s, h) => s + (0.25 / h) * Math.sin((2 * Math.PI * hz * h * i) / SR), 0));
+    for (const semitones of [-12, -5, 7, 12]) {
+      const shifter = new MonoShifter(SR);
+      shifter.set({ semitones });
+      const y = run(shifter, x).subarray(SR);
+      const want = hz * 2 ** (semitones / 12);
+      // 2 s of sound: 20 cents off would already lose most of the third harmonic.
+      const share = Math.SQRT2 * Math.hypot(at(y, want), at(y, 2 * want), at(y, 3 * want));
+      assert.ok(share > 0.95, `${hz} Hz ${semitones}: ${share}`);
+      assert.ok(Math.abs(rms(y) / rms(x) - 1) < 0.1, `${hz} Hz ${semitones}: level`);
+    }
+  }
+});
+
+test('single-note pitch shifter: no shift passes the sound on, noise and silence are safe', () => {
+  const still = new MonoShifter(SR);
+  const y = run(still, note(55));
+  assert.ok(y.every(Number.isFinite));
+  const up = new MonoShifter(SR);
+  up.set({ semitones: 24 });
+  let seed = 1;
+  const noise = Float32Array.from({ length: SR }, (_, i) => (i < SR / 2 ? ((seed = (seed * 16807) % 2147483647) / 2147483647) - 0.5 : 0));
+  assert.ok(run(up, noise).every((v) => Number.isFinite(v) && Math.abs(v) < 1));
 });
