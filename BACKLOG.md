@@ -6,7 +6,7 @@ The first 15 use cases are the original list; 15 more were added to reach 30.
 Every tone is UNTESTED until Onni has played it on the pedal.
 
 <!-- progress -->
-**Passed so far: 18 of 15 genres, 13 of 30 use cases.** Scores are accuracy/specificity/usefulness.
+**Passed so far: 18 of 15 genres, 15 of 30 use cases.** Scores are accuracy/specificity/usefulness.
 <!-- /progress -->
 
 ## Genres (26)
@@ -48,13 +48,13 @@ Every tone is UNTESTED until Onni has played it on the pedal.
 | 2 | two-guitars | Cut through two guitars | Galloping, clicky finger notes with a strong upper middle and a tight bottom, so every note is heard between two loud guitars instead of only felt under them. | passed, UNTESTED (8/8/8) |
 | 3 | headphone-practice | Quiet headphone practice | Sound like a bass in a room at low volume, without tiring the ears. | todo |
 | 4 | direct-recording | Direct recording | A direct recording that already sounds like part of a rock record: a clean, full DI with a thin layer of grit over it, evened out but not squashed, so you can still EQ it later. | passed, UNTESTED (8/8/8) |
-| 5 | solo | Solo boost | Step forward for a melodic solo: more mids and sustain, not only more volume. | todo |
+| 5 | solo | Solo boost | The bass steps out in front of the band: clear, bright and level, with extra upper middle and a clean lift in volume from the last knob, for strummed chords and fast lines up the neck. | passed, UNTESTED (8/8/8) |
 | 6 | fretless-style | Fretless-style on a fretted bass | The big, singing, chorused fretless of an early 1980s ballad, from a fretted bass: slides, swells and wobble loud enough to carry an intro alone. | passed, UNTESTED (8/8/8) |
 | 7 | synth-bass | Synth bass for a covers band | A fat analog-style synth line from bass strings: a buzzing filter that opens on each note, an added octave and a little fuzz, so a keyboard part can be covered without a keyboard. | passed, UNTESTED (8/8/8) |
 | 8 | small-speakers | Small speakers | Make the bass line audible on phones and laptops through its harmonics. | todo |
 | 9 | chords | Chords and double stops | Keep stacked notes clear: no low-end mud, gentle shimmer. | todo |
 | 10 | tapping | Two-hand tapping | Even level between hammered and tapped notes, with a clear top. | todo |
-| 11 | pick-tight | Tight pick playing | Control pick clank and low-string flub for fast picked parts. | todo |
+| 11 | pick-tight | Tight pick playing | Fast funk sixteenths with a pick where the low strings don't flub and the pick click is rounded off: short, even, mid-heavy notes that still sound picked. | BLOCKED: Failed four reviews. Holding the click down was rejected for dulling the pick attack, and leaving the attack alone was rejected for not taming the click. |
 | 12 | palm-mute-vintage | Palm-muted vintage thump | The short, round pick note of 1960s Los Angeles pop records, made with the side of your hand and a little help from the pedal instead of a strip of felt. | passed, UNTESTED (8/8/8) |
 | 13 | low-b-clarity | Clear low B | A direct, articulate five-string where notes on the low B speak with pitch and stop on time, as even as the strings above it, with a little extra middle to cut through a full band. | passed, UNTESTED (8/8/8) |
 | 14 | ambient-swells | Ambient swells | Notes that fade in like a bowed pad, repeat softly and hang in a big hall, for an intro or a quiet section without drums. | passed, UNTESTED (9/8/8) |
@@ -68,7 +68,7 @@ Every tone is UNTESTED until Onni has played it on the pedal.
 | 22 | envelope-funk | Envelope-filter funk | A wet, vocal filter that opens with how hard you hit the note, with some clean bass mixed underneath so the groove keeps its bottom. | passed, UNTESTED (8/8/8) |
 | 23 | wah-solo | Wah-like lead, no pedal | A snarling, vocal lead for a bass solo, where the filter opens and closes with your fingers because you have no wah pedal under your foot. | passed, UNTESTED (8/8/8) |
 | 24 | slapback | Slapback groove | One quick echo close behind each picked note, so a simple riff trips over itself and gains a second rhythm: a growling middle with a little metal edge. | passed, UNTESTED (8/8/8) |
-| 25 | loop-layering | Loop layering | A clean layer that leaves room for more parts on top in the looper. | todo |
+| 25 | loop-layering | Loop layering | A soft, spacious layer to stack on top of a bass loop: no real low end, a quiet wobbling echo and a large hall, so a third and a fourth part still fit. | passed, UNTESTED (8/8/8) |
 | 26 | dynamic-fingers | Even out uneven fingers | Level a player's own dynamics while keeping the feel of the attack. | todo |
 | 27 | ballad | Slow ballad sustain | The sound of old flatwounds played with a pick: a dark, round note with a small click in front, on a line that is plain under the verse and sings a slide or a high fill between vocal phrases. | BLOCKED: Failed four reviews. The remaining conflict is between dark flatwound notes and a clear pick click; each fix for one side weakened the other. |
 | 28 | clean-to-dirty | Clean-to-dirty by touch | One patch that is clean when soft and growls when hit hard. | todo |
