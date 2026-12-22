@@ -5,7 +5,7 @@
   "goal": "Long, ringing notes that pulse close to the tempo of the song, for a verse where nobody else plays chords: a gritty picked bass whose volume goes up and down by itself.",
   "status": "UNTESTED",
   "patchName": "Life Pulse",
-  "note": "UNTESTED. RATE 58 is only a starting point: Zoom gives no speed for it and no tempo sync. Set it by ear against the drums, and expect it to drift slowly.",
+  "note": "UNTESTED. RATE 58 is only a starting point: Zoom gives no speed for it and no tempo sync. Set it by ear against the drums, and expect it to drift slowly. It doesn't speed up as in Rising.",
   "references": [
     {"song": "Starship Trooper (Life Seeker)", "artist": "Yes", "year": 1971, "player": "Chris Squire"},
     {"song": "Rising (A Song of Ascent)", "artist": "Charlie Hall", "year": 2010, "player": "Quint Anderson"}
@@ -14,23 +14,24 @@
     {"n": 1, "type": "article", "title": "The Yes Album: Chris Squire's bass tones (Mike Brooks, Guitar World, 2023)", "url": "https://guitarworld.com/features/the-yes-album-chris-squire", "opened": "2026-12-21"},
     {"n": 2, "type": "interview", "title": "Chris Squire (Paul Gallotta, International Musician & Recording World, February 1985)", "url": "https://www.muzines.co.uk/articles/chris-squire/5048", "opened": "2026-12-21"},
     {"n": 3, "type": "interview", "title": "The Bassists of Worship: Quint Anderson, part 2 (Steve Gregory, Bass Musician Magazine, 2011)", "url": "https://bassmusicianmagazine.com/2011/02/the-bassists-of-worship-quint-anderson-part-2/?print=pdf", "opened": "2026-12-21"},
-    {"n": 4, "type": "interview", "title": "Juan Alderete of The Mars Volta on his pedals (Mark Davie, AudioTechnology, 2013)", "url": "https://www.audiotechnology.com/?p=63275", "opened": "2026-12-21"}
+    {"n": 4, "type": "interview", "title": "Juan Alderete of The Mars Volta on his pedals (Mark Davie, AudioTechnology, 2013)", "url": "https://www.audiotechnology.com/?p=63275", "opened": "2026-12-21"},
+    {"n": 5, "type": "reference", "title": "The Rising by Charlie Hall: release date and track list (Jesus Freak Hideout, 2010)", "url": "https://www.jesusfreakhideout.com/cdReviews/TheRising.asp", "opened": "2026-12-21"}
   ],
   "claims": [
     {"label": "CONFIRMED", "text": "There is a tremolo on Squire's bass all through Life Seeker, the first part of Starship Trooper.", "sources": [1]},
     {"label": "CONFIRMED", "text": "On that album he played a 1964 Rickenbacker with Rotosound roundwounds and a pick, through a 100-watt Marshall head.", "sources": [1]},
     {"label": "CONFIRMED", "text": "In 1985 his automated pedalboard had a custom tremolo in it, made in 1967.", "sources": [2]},
     {"label": "CONFIRMED", "text": "In 1985 he said he records with both the amp and a direct line. He dislikes a direct box straight from the bass, because the split signal makes the amp less satisfying. The amp was a 100-watt Marshall with four 12-inch speakers and a microphone.", "sources": [2]},
-    {"label": "CONFIRMED", "text": "In the intro of the song Rising, Quint Anderson uses a bass fuzz with a tremolo that speeds up until it matches the tempo of the song.", "sources": [3]},
-    {"label": "CONFIRMED", "text": "A note to the interview says his bandmate Kendall Combes is certain that Anderson plays the take on the record, though they remember the day differently.", "sources": [3]},
+    {"label": "CONFIRMED", "text": "In the intro of the song Rising, Quint Anderson uses a bass fuzz with a tremolo that speeds up until it matches the tempo of the song. The album came out in September 2010.", "sources": [3, 5]},
     {"label": "CONFIRMED", "text": "Juan Alderete says no tremolo sounds as good as his Boss TR-2. He hits it with a fuzz right before it, with his compressor on, and wants a lot of attack at the top so it sounds choppy.", "sources": [4]},
     {"label": "MY GUESS", "text": "Which tremolo is on the 1971 record. The 1967 unit fits the date, but no page says so.", "sources": []},
+    {"label": "MY GUESS", "text": "That Anderson plays the bass on the record of Rising. He speaks of what \"we\" used in the intro, and the pages opened list no players per song.", "sources": []},
     {"label": "MY GUESS", "text": "All settings, and that Zoom's Bassman stands in for a Marshall. Both are big valve heads of the 1960s.", "sources": []}
   ],
   "slots": [
     {"effect": "160-compressor", "why": "Alderete keeps his compressor on in front of the tremolo. Here it holds a long note up, so that the pulse doesn't fade out with the string. THRSHLD is well under its starting value of -22 for that. KNEE SOFT keeps the pick's front from being squashed flat (MY GUESS).", "values": {"THRSHLD": -30, "RATIO": 5, "KNEE": "SOFT", "VOL": 84}},
-    {"effect": "b-man100", "why": "A loud valve head, in place of Squire's Marshall. GAIN goes up from 55 and TREBLE from 63, for the string grind and the hard front that make the pulse easy to hear; it also does the job of the fuzz that the two others put before their tremolo. BLEND 88 keeps a little of the dry bass, to hold the low end solid (MY GUESS).", "values": {"BASS": 46, "MID-FREQ": "800 Hz", "MID": 64, "TREBLE": 78, "GAIN": 74, "DEEP": "OFF", "VOL": 52, "BLEND": 88}},
-    {"effect": "tremolo", "why": "The effect itself, after the drive as in Alderete's chain, so the grit stays the same while the volume moves. TUBE is the rounder, amp-style wave (MY GUESS from its name). DEPTH is under its starting value of 90, so the bottom of the pulse never drops out, and a pulse that slides off the beat disturbs less. VOL is up a little from 62, because a tremolo sounds quieter on average.", "values": {"WAVE": "TUBE", "DEPTH": 72, "RATE": 58, "VOL": 64}}
+    {"effect": "b-man100", "why": "A loud valve head, in place of Squire's Marshall. GAIN goes up from 55 and TREBLE from 63, for the string grind and the hard front that make the pulse easy to hear; it also does the job of the fuzz that Alderete puts right before his tremolo. BLEND 88 keeps a little of the dry bass, to hold the low end solid (MY GUESS).", "values": {"BASS": 46, "MID-FREQ": "800 Hz", "MID": 64, "TREBLE": 78, "GAIN": 74, "DEEP": "OFF", "VOL": 52, "BLEND": 88}},
+    {"effect": "tremolo", "why": "The effect itself, after the drive as in Alderete's chain, so the grit stays the same while the volume moves. No page says where Squire's tremolo sat, so that is MY GUESS for him. TUBE is the rounder, amp-style wave (MY GUESS from its name). DEPTH is a little under its starting value of 90: a clear pulse, but the bottom should not drop out completely (MY GUESS). VOL is up a little from 62, because a tremolo sounds quieter on average.", "values": {"WAVE": "TUBE", "DEPTH": 84, "RATE": 58, "VOL": 66}}
   ],
   "overflow": {"risk": "low", "note": "A compressor, one amp and a tremolo."},
   "play": [
@@ -38,9 +39,10 @@
     "Set RATE while one long note rings against the drums or a click. If the pulse gets ahead, turn RATE down a step or two; if it falls behind, turn it up. Muting the string does not correct the speed (MY GUESS).",
     "In a long verse, treat the pulse as a wash that is roughly in time, and mark the beat with your pick.",
     "Play roots with the fifth or the octave above them. Two strings that ring together sound most like a chord.",
-    "For a chopped, modern pulse set WAVE to SQUARE and DEPTH to 90. Then the drift is easier to hear too."
+    "For a chopped pulse, closer to what Alderete describes, set WAVE to SQUARE and DEPTH to 90. Then the drift is easier to hear too."
   ],
   "myBass": "Bridge pickup or both, tone knob open, new roundwounds. Play from the A string up: a slow low B and a pulse can blur into one wobble. The B is good for one long note under the last bar.",
   "tooMuddy": {"text": "Less bottom from the amp, so the dips are clear.", "slot": 2, "knob": "BASS", "value": 28},
-  "tooThin": {"text": "More body from the amp, under the pulse.", "slot": 2, "knob": "BASS", "value": 62}
+  "tooThin": {"text": "More body from the amp, under the pulse.", "slot": 2, "knob": "BASS", "value": 62},
+  "review": {"result": "PASS", "attempt": 4, "date": "2026-12-22", "scores": {"accuracy": 8, "specificity": 8, "usefulness": 8}, "objection": "The only first-hand account of how to make a bass tremolo work asks for a choppy pulse after a real fuzz, but the patch uses the rounder TUBE wave and an amp in place of the fuzz. The tremolo that speeds up in Rising can't be copied with a fixed RATE.", "weakest": "WAVE TUBE with DEPTH 84: the wave is chosen from its name alone, and SQUARE would be closer to the choppy sound; it is offered only as a tip.", "changedAfter": "Wording only: a guess marked, and a note that the patch doesn't speed up."}
 }

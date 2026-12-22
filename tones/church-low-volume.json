@@ -1,0 +1,54 @@
+{
+  "id": "church-low-volume",
+  "kind": "use-case",
+  "name": "Low-volume worship set",
+  "goal": "Full and warm when the room is quiet: long, even notes under pads and an acoustic guitar, with some of the bottom and the top that the ear loses at low volume put back.",
+  "status": "UNTESTED",
+  "patchName": "Quiet Sunday",
+  "note": "UNTESTED. For a quiet room with a direct line or a small amp. Slot 3 lifts what the ear loses at low volume. If the hall itself is loud, switch it off, because it reaches the desk too.",
+  "references": [
+    {"song": "Jesus I Come", "artist": "Elevation Worship", "year": 2014, "player": "David Curran"},
+    {"song": "Deeper in Love", "artist": "Charlie Hall", "year": 2010, "player": "Quint Anderson"}
+  ],
+  "sources": [
+    {"n": 1, "type": "interview", "title": "David Curran of Elevation Worship (Chris Bellamy, The Church Collective, 2015)", "url": "https://thechurchcollective.com/tutorial/bass-guitar-elevation-worship-david-curran/", "opened": "2026-12-21"},
+    {"n": 2, "type": "interview", "title": "The Bassists of Worship: Quint Anderson, part 2 (Steve Gregory, Bass Musician Magazine, 2011)", "url": "https://bassmusicianmagazine.com/2011/02/the-bassists-of-worship-quint-anderson-part-2/?print=pdf", "opened": "2026-12-21"},
+    {"n": 3, "type": "article", "title": "Worship bass pedalboards (Worship Online, 2023)", "url": "https://worshiponline.com/worship-bass-pedalboards", "opened": "2026-12-21"},
+    {"n": 4, "type": "reference", "title": "Loudness compensation (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Loudness_compensation", "opened": "2026-12-21"},
+    {"n": 5, "type": "engineer", "title": "Jeff Sandstrom and Matthew Gilder on worship sound (Sweetwater, 2016)", "url": "https://www.sweetwater.com/insync/?p=226671", "opened": "2026-12-21"},
+    {"n": 6, "type": "reference", "title": "The Rising by Charlie Hall: release date and track list (Jesus Freak Hideout, 2010)", "url": "https://www.jesusfreakhideout.com/cdReviews/TheRising.asp", "opened": "2026-12-21"}
+  ],
+  "claims": [
+    {"label": "CONFIRMED", "text": "Curran likes a vintage sounding tone with a hint of modern tone. His backup bass is a 1979 Fender Precision.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "He splits his signal: one clean line through a direct box, and one line with effects, among them a reverb, through a tube direct box.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "His amp was an Ampeg SVT Classic with an 8x10 cabinet, and he hears himself in in-ear monitors.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "Jesus I Come is his favourite song to play.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "Anderson sends the direct line first. The amp on stage is only for his own reference, and he also uses in-ears.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "Anderson plays a five-string Zon Mosaic with coated D'Addario strings through a Gallien-Krueger head.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "On Deeper in Love he counts in six, keeps it simple at the front, and tries to make each pass at the end a little different.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "Deeper in Love is on the album The Rising, released in September 2010.", "sources": [6]},
+    {"label": "CONFIRMED", "text": "Two of the five worship boards on one page have a Boss RV-5 reverb, and Mat Ogden has a Keeley compressor straight after his tuner.", "sources": [3]},
+    {"label": "CONFIRMED", "text": "At low volume the ear is less sensitive to very low and very high tones, so music can sound thin. Loudness compensation boosts both.", "sources": [4]},
+    {"label": "CONFIRMED", "text": "The engineer Jeff Sandstrom calls stage volume a big issue in a church of 200 to 300 people.", "sources": [5]},
+    {"label": "MY GUESS", "text": "That either player is on the record of these songs, or used these effects there. The interviews describe their rigs and how they play the songs, not the recordings. The year 2014 for Jesus I Come is from memory too.", "sources": []},
+    {"label": "MY GUESS", "text": "The compressor. Neither player names one, and neither says how he plucks.", "sources": []},
+    {"label": "MY GUESS", "text": "All settings. The B-15 model was chosen over an SVT because it is meant for quiet work.", "sources": []}
+  ],
+  "slots": [
+    {"effect": "black-optical-compressor", "why": "Long notes under a pad must stay level when nobody else covers the gaps. COMP goes up from 50 for that (MY GUESS). It comes first, as on Mat Ogden's board.", "values": {"COMP": 60, "LO": 50, "HI": 50, "VOL": 78}},
+    {"effect": "fliptop", "why": "The vintage half: a small Ampeg studio amp, with a little more clean direct signal beside it, after Curran's two lines. TREBLE stays at its starting value. MID goes up from 0, for a note that is heard under a pad. GAIN is under its starting value of 30 to stay clean. BASS is half its 12, because an amp's boost at that place turns boomy in a small room.", "values": {"BRIGHT": "OFF", "TREBLE": 4, "MID": 3, "BASS": 6, "GAIN": 24, "ULTRA": "OFF", "VOL": 70, "BLEND": 45}},
+    {"effect": "exciter", "why": "The slot that makes this a low-volume patch: a light lift of the lows and the highs, which the ear loses first when the volume is down. Zoom calls the knobs phase correction, so using them for this is MY GUESS. Both start at 0. LATCH means one press turns it on or off.", "values": {"BASS": 24, "TREBLE": 18, "VOL": 78, "ON/OFF": "LATCH"}},
+    {"effect": "hall-reverb", "why": "A hint of space for verses with only a voice and a pad. Curran has a reverb on his effects line. DECAY and MIX are far under their starting values of 10 and 46, so it is felt and not heard.", "values": {"PRE DLY": 30, "DECAY": 6, "MIX": 12, "TAIL": "ON"}}
+  ],
+  "overflow": {"risk": "medium", "note": "A compressor, an amp, an exciter and a reverb. If PROCESS OVERFLOW shows, take out the reverb first (MY GUESS)."},
+  "play": [
+    "Pluck softly over the neck pickup with the flesh of your finger, and hold every note for its full length (MY GUESS).",
+    "Keep the first verses simple, with whole notes. Towards the end, make each pass a little different, as Anderson does.",
+    "If the bass goes to the desk, ask for the lift in your ears only, and switch slot 3 off.",
+    "Set the level of the pads against your longest low note before the service, not against a busy line.",
+    "Leave the last note of a song to die by itself; the reverb covers the end."
+  ],
+  "myBass": "Neck pickup, tone knob about two thirds open. Use the low B for the last chorus only. In a small room a quiet low B can still set the walls ringing, so try it in the soundcheck.",
+  "tooMuddy": {"text": "Less of the added bottom.", "slot": 3, "knob": "BASS", "value": 8},
+  "tooThin": {"text": "More body from the amp half.", "slot": 2, "knob": "BASS", "value": 9}
+}
