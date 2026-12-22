@@ -1,0 +1,53 @@
+{
+  "id": "funk-rock",
+  "kind": "genre",
+  "name": "Funk rock, hit hard",
+  "goal": "A big, simple, clear rock bass that growls only when the hand does: half direct, half amp and speaker, evened out and with a little extra bottom. Loud strokes snarl and quiet ones stay clean.",
+  "status": "UNTESTED",
+  "patchName": "Hit It Hard",
+  "note": "UNTESTED. The growl should come from your hand. If soft notes are dirty, turn DIST down.",
+  "references": [
+    {"song": "Around the World", "artist": "Red Hot Chili Peppers", "year": 1999, "player": "Flea"},
+    {"song": "Parallel Universe", "artist": "Red Hot Chili Peppers", "year": 1999, "player": "Flea"}
+  ],
+  "sources": [
+    {"n": 1, "type": "engineer", "title": "Jim Scott: recording Red Hot Chili Peppers' Californication, by Paul Tingen (Sound On Sound, 1999)", "url": "https://www.soundonsound.com/people/jim-scott-recording-red-hot-chili-peppers-californications", "opened": "2026-12-21"},
+    {"n": 2, "type": "interview", "title": "Flea interview from Bass Player, August 2002, archived copy (The Chili Source)", "url": "https://thechilisource.com/bass-play-august-2002-flea/", "opened": "2026-12-21"},
+    {"n": 3, "type": "rig rundown", "title": "Rig Rundown: Red Hot Chili Peppers' Flea, by Rebecca Dirks (Premier Guitar, 2012)", "url": "https://www.premierguitar.com/gear/rig-rundown-red-hot-chili-peppers-flea", "opened": "2026-12-21"},
+    {"n": 4, "type": "article", "title": "Gear Rundown: Red Hot Chili Peppers' Californication (Mixdown, 2023)", "url": "https://mixdownmag.com.au/features/rig-rundown-red-hot-chili-peppers-californication/", "opened": "2026-12-21"},
+    {"n": 5, "type": "interview", "title": "Red Hot Chili Peppers discuss Californication, by J.D. Considine, from July 1999 (Guitar World)", "url": "https://www.guitarworld.com/gw-archive/archive-red-hot-chili-peppers-discuss-their-new-energy-and-californication", "opened": "2026-12-21"}
+  ],
+  "claims": [
+    {"label": "CONFIRMED", "text": "The bass went direct into the desk, and a Neumann U47 recorded his amp speakers. The engineer usually mixed the two half and half to one track.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "The distorted bass that opens the album comes simply from the way he hit the strings, the engineer says.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "The engineer says distortion on a bass sometimes comes from the pickup, and that it sounds much nicer once it has gone through an amp and a speaker.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "He compressed both the direct sound and the amp with LA2A tube compressors.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "He doesn't think he added much EQ, apart from maybe a little bottom end around 56 Hz, and no extra middle, because the bass already sounded clear.", "sources": [1]},
+    {"label": "DISPUTED", "text": "How many basses: the engineer says Flea used the same bass for the whole album except on Road Trippin', where he played an acoustic one. Mixdown adds a Fender Jazz Bass as an occasional swap.", "sources": [1, 4]},
+    {"label": "CONFIRMED", "text": "The main bass was a Modulus Flea Bass.", "sources": [4]},
+    {"label": "CONFIRMED", "text": "In 2002 he toured with Gallien-Krueger 2001RB heads and GHS Boomers strings.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "He carried a Boss bass overdrive on tour, for his intros and solos by one account.", "sources": [2, 4]},
+    {"label": "CONFIRMED", "text": "The engineer says Flea never went to his amp to change anything.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "In 2012 the bass knob on his Modulus was taped nearly full, with the treble rolled off.", "sources": [3]},
+    {"label": "CONFIRMED", "text": "He first tried a pick on Parallel Universe.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "He says he has become less interested in playing anything fancy.", "sources": [5]},
+    {"label": "MY GUESS", "text": "Which amp is on the album. The engineer doesn't name it. We take a solid-state amp because of the Gallien-Kruegers he used on tour, and SUN CB, Zoom's 1970s solid-state amp, stands in for them.", "sources": []},
+    {"label": "MY GUESS", "text": "Every knob value. No opened page mentions a pedal on the album's bass. A little DIST stands in for a pickup, an amp and a speaker pushed by a hard hand.", "sources": []},
+    {"label": "MY GUESS", "text": "That Around the World is the distorted bass that opens the album. The engineer doesn't name the song; it is the first track. For Parallel Universe the sources confirm the pick and the album's recording method, not this exact sound.", "sources": []}
+  ],
+  "slots": [
+    {"effect": "sun-cb", "why": "The amp half. BLEND 50 is the engineer's half and half. DIST comes down from 50 to 28, so that hard strokes break up and soft ones don't; for the opening of Around the World alone, try 40. BASS stays at its starting value of 64 and MID close to its 67, because no middle was added. TREBLE stays close to 35: the direct half carries the clear top, and he rolled the treble off on his own bass, at least live in 2012.", "values": {"INPUT": "NORMAL", "BASS": 64, "MID": 64, "TREBLE": 38, "DIST": 28, "HIBOOST": "OFF", "VOL": 49, "BLEND": 50}},
+    {"effect": "bass-parametric-eq", "why": "The engineer's little bottom end, at the step nearest to 56 Hz. +2 dB is little on purpose. It comes after the amp, so that it doesn't make the amp dirtier.", "values": {"FREQ": "50 Hz", "Q": 1, "GAIN": 2, "VOL": 80}},
+    {"effect": "optical-compressor", "why": "The LA2A's job, on the direct sound and the amp together. DRIVE is a step under the starting value of 7, so quiet notes come up but a hard stroke still stands out. LO and HI stay in the middle.", "values": {"DRIVE": 6, "LO": 50, "HI": 50, "VOL": 63}}
+  ],
+  "overflow": {"risk": "low", "note": "One amp model, an EQ and a compressor."},
+  "play": [
+    "Hit the strings hard for the opening of Around the World, and back off in the verse. The change of sound is in your hand.",
+    "Use a pick for Parallel Universe, with even strokes and the palm close to the bridge.",
+    "Play less. One short figure repeated exactly suits this sound better than fills."
+  ],
+  "myBass": "His Modulus has a stiff graphite neck and a preamp; yours has neither the preamp nor, perhaps, the ring. Fresh roundwounds and the bridge pickup, or both pickups, make up for some of it. Volume full, so that the amp gets enough level to growl. If your pickups are weak and even hard strokes stay clean, raise DIST in small steps.",
+  "tooMuddy": {"text": "Less low end in the direct sound and the amp together, after the distortion.", "slot": 3, "knob": "LO", "value": 38},
+  "tooThin": {"text": "More low end in both halves, without pushing the amp harder.", "slot": 3, "knob": "LO", "value": 62},
+  "review": {"result": "PASS", "attempt": 2, "date": "2026-12-22", "scores": {"accuracy": 8, "specificity": 8, "usefulness": 8}, "objection": "The recording chain is well sourced, but the growl is a guess: the engineer never names the amp and did nothing to get the distortion. With weak passive pickups the patch may just be a clean, lightly compressed bass.", "weakest": "The EQ: +2 dB at 50 Hz is faithful to the engineer, but many speakers will hardly show it."}
+}
