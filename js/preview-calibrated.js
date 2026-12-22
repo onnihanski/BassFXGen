@@ -171,6 +171,10 @@ export function calibratePlan(plan, effect, values, results, opts = {}) {
     const rate = look(['RATE', 'SPEED'], 'pitchRateHz') ?? look(['RATE', 'SPEED'], 'ampRateHz');
     if (rate) { next.rate = rate.v; used.push('rate'); }
   }
+  if (plan.kind === 'vibe') {
+    const rate = look(['SPEED', 'RATE'], 'pitchRateHz') ?? look(['SPEED', 'RATE'], 'ampRateHz');
+    if (rate) { next.speedHz = rate.v; used.push('rate'); }
+  }
   if (plan.kind === 'comp') {
     const ratio = look(['RATIO'], 'ratio');
     if (ratio) { next.ratio = clamp(ratio.v, 1, 20); used.push('ratio'); }

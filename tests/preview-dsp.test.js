@@ -1,7 +1,7 @@
 // "Listen" (#94): the sample-by-sample effects in js/preview-dsp.js.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { PitchTracker, OctaveDivider, Gate, Swell, MonoSynth, DSP } from '../js/preview-dsp.js';
+import { PitchTracker, OctaveDivider, Vibe, Gate, Swell, MonoSynth, DSP } from '../js/preview-dsp.js';
 import { LOOPS, renderLoop } from '../js/preview-loops.js';
 
 const SR = 16000;
@@ -49,6 +49,85 @@ test('octave divider plays one and two octaves down', () => {
   const two = new OctaveDivider(SR, { cutoffHz: 100 });
   two.set({ sub1: 0, sub2: 1, dry: 0 });
   assert.ok(cents(crossingsHz(run(two, x).subarray(3000, 14000)), 20.6) < 30);
+});
+
+// Energy of x at hz (Goertzel), relative to its RMS.
+function at(x, hz) {
+  const w = (2 * Math.PI * hz) / SR;
+  let re = 0, im = 0, sq = 0;
+  for (let i = 0; i < x.length; i++) { re += x[i] * Math.cos(w * i); im -= x[i] * Math.sin(w * i); sq += x[i] * x[i]; }
+  return Math.hypot(re, im) / x.length / Math.sqrt(sq / x.length);
+}
+
+test('analog octaver (#182): switching the input gives one and two octaves down', () => {
+  const x = note(82.4);
+  const one = new OctaveDivider(SR, { cutoffHz: 100 });
+  one.set({ sub1: 1, sub2: 0, dry: 0, style: 'analog', toneHz: 700 });
+  const y1 = run(one, x).subarray(3000, 12000);
+  assert.ok(at(y1, 41.2) > 2 * at(y1, 82.4), 'one octave down is the strongest');
+  const two = new OctaveDivider(SR, { cutoffHz: 100 });
+  two.set({ sub1: 0, sub2: 1, dry: 0, style: 'analog', toneHz: 700 });
+  const y2 = run(two, x).subarray(3000, 14000);
+  assert.ok(at(y2, 20.6) > at(y2, 82.4), 'two octaves down');
+});
+
+test('analog octaver: the sub follows how hard the note is played', () => {
+  const rms = (a) => Math.sqrt(a.reduce((s, v) => s + v * v, 0) / a.length);
+  const play = (level) => {
+    const o = new OctaveDivider(SR, { cutoffHz: 100 });
+    o.set({ sub1: 1, dry: 0, style: 'analog' });
+    return rms(run(o, note(82.4).map((v) => v * level)).subarray(3000, 12000));
+  };
+  const ratio = play(0.5) / play(0.1);
+  assert.ok(ratio > 3.5 && ratio < 6.5, `ratio ${ratio}`);
+});
+
+test('analog octaver drops the sub below minHz (the low B on a five-string)', () => {
+  const rms = (a) => Math.sqrt(a.reduce((s, v) => s + v * v, 0) / a.length);
+  const sub = (hz) => {
+    const o = new OctaveDivider(SR, { cutoffHz: 100 });
+    o.set({ sub1: 1, dry: 0, style: 'analog', minHz: 42 });
+    return rms(run(o, note(hz, 1.5)).subarray(8000, 20000));
+  };
+  assert.ok(sub(30.9) < 0.1 * sub(55), `${sub(30.9)} vs ${sub(55)}`);
+});
+
+test('MOD and LO/HI change the octaver sound but stay finite', () => {
+  const x = note(55);
+  const base = new OctaveDivider(SR, { cutoffHz: 100 });
+  base.set({ sub1: 1, dry: 0, style: 'analog' });
+  const modded = new OctaveDivider(SR, { cutoffHz: 100 });
+  modded.set({ sub1: 1, dry: 0, style: 'analog', mod: 1 });
+  const a = run(base, x), b = run(modded, x);
+  let diff = 0;
+  for (let i = 4000; i < 12000; i++) { assert.ok(Number.isFinite(b[i])); diff += Math.abs(a[i] - b[i]); }
+  assert.ok(diff > 1);
+  const tilt = new OctaveDivider(SR, { cutoffHz: 100 });
+  tilt.set({ sub1: 0, dry: 1, loDb: 12, hiDb: -12 });
+  const y = run(tilt, x);
+  for (const v of y) assert.ok(Number.isFinite(v));
+  const rms = (a) => Math.sqrt(a.reduce((t, v) => t + v * v, 0) / a.length);
+  assert.ok(rms(y.subarray(4000)) > 1.5 * rms(x.subarray(4000)), 'LO 10 lifts a 55 Hz note');
+});
+
+test('THE VIBE (#184): phase stages sweep with the lamp, chorus mixes dry, vibrato bends pitch', () => {
+  const x = note(110, 2);
+  const still = new Vibe(SR);
+  still.set({ speedHz: 0, depth: 0 });
+  const y0 = run(still, x);
+  for (const v of y0) assert.ok(Number.isFinite(v) && Math.abs(v) < 2);
+  // Chorus mode at a fixed lamp: an all-pass sum, same RMS order as the input.
+  const rms = (a) => Math.sqrt(a.reduce((t, v) => t + v * v, 0) / a.length);
+  assert.ok(rms(y0.subarray(4000)) > 0.2 * rms(x.subarray(4000)));
+  // Vibrato: all-pass only keeps the level, but the sweep moves the phase (pitch wobble).
+  const vib = new Vibe(SR);
+  vib.set({ speedHz: 5, depth: 1, chorus: false });
+  const y = run(vib, x);
+  const r = rms(y.subarray(4000)) / rms(x.subarray(4000));
+  assert.ok(r > 0.9 && r < 1.1, `vibrato level ${r}`);
+  let diff = 0;
+  for (let i = 4000; i < 20000; i++) diff += Math.abs(y[i] - x[i]);
+  assert.ok(diff / 16000 > 0.05, 'the sweep changes the waveform');
 });
 
 test('synth follows the played pitch', () => {
