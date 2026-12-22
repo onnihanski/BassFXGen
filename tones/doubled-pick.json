@@ -1,0 +1,44 @@
+{
+  "id": "doubled-pick",
+  "kind": "genre",
+  "name": "Doubled pick, new wave trio",
+  "goal": "A lean, very clear picked bass that seems to have a guitar playing the same line on top of it, so that three people can sound like more.",
+  "status": "UNTESTED",
+  "patchName": "Doubled Pick",
+  "note": "UNTESTED. Listen for a second player just behind you. If you hear a wobble instead, bring CENT in the third slot closer to 0.",
+  "references": [
+    {"song": "Message in a Bottle", "artist": "The Police", "year": 1979, "player": "Sting"},
+    {"song": "Can't Stand Losing You", "artist": "The Police", "year": 1978, "player": "Sting"}
+  ],
+  "sources": [
+    {"n": 1, "type": "interview", "title": "Sting talks Fender P-Basses, technique and jamming with Jaco Pastorius (Joel McIver, MusicRadar, 2016)", "url": "https://www.musicradar.com/news/guitars/sting-talks-fender-p-basses-technique-and-jamming-jaco-pastorius-644627", "opened": "2026-12-21"},
+    {"n": 2, "type": "article", "title": "The Police: Outlandos d'Amour production notes (Hi-Fi News)", "url": "https://www.hifinews.com/content/police-outlandos-damour-production-notes", "opened": "2026-12-21"},
+    {"n": 3, "type": "article", "title": "Isolated bass track of Message in a Bottle: fretless with a pick (Lars Lehmann, Bonedo, 2023, in German)", "url": "https://www.bonedo.de/artikel/isolated-bass-track-zu-message-in-a-bottle-fretless-mit-plektrum/", "opened": "2026-12-21"},
+    {"n": 4, "type": "interview", "title": "Why Sting is unstoppable on bass, with his 1992 Bass Player interview (Nick Wells, Guitar World, 2024)", "url": "https://guitarworld.com/features/why-sting-is-unstoppable-on-bass", "opened": "2026-12-21"}
+  ],
+  "claims": [
+    {"label": "CONFIRMED", "text": "Sting says that a pick, low near the bridge, helped the Police, because the bass line had to be very clear and not rumbling and vague.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "He says that on records he often doubled his bass part on guitar, so that it was very clear what they were doing.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "On Outlandos d'Amour, the album of Can't Stand Losing You, the bass was a direct line into the desk mixed with a microphone on his amp in another room.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "Message in a Bottle was played on a fretless with a pick.", "sources": [3]},
+    {"label": "CONFIRMED", "text": "By 1992 he usually plugged right into the board.", "sources": [4]},
+    {"label": "DISPUTED", "text": "Whether that fretless was a Precision or an Ibanez Musician. The sources of the article don't agree.", "sources": [3]},
+    {"label": "MY GUESS", "text": "That the bass is doubled on these two songs. He says it of the records in general.", "sources": []},
+    {"label": "MY GUESS", "text": "The pick on Can't Stand Losing You, the amp model (the make of his amp isn't given) and all settings.", "sources": []}
+  ],
+  "slots": [
+    {"effect": "1073-preamp", "why": "The direct line into the desk. BASS goes down for clear and not rumbling. MID at 1.6 kHz lifts the point of the pick. GAIN is down from 50 to stay clean, and VOL makes up for it.", "values": {"GAIN": 35, "BASS-F": "55 Hz", "BASS": -12, "MID-F": "1.6 kHz", "MID": 12, "TRBL-F": "10 kHz", "TREBLE": 0, "VOL": 76}},
+    {"effect": "b-man100", "why": "The amp in the other room, as the smaller part, so BLEND is low. It gives back some body that the first slot took out.", "values": {"BASS": 46, "MID-FREQ": "500 Hz", "MID": 54, "TREBLE": 50, "GAIN": 26, "DEEP": "OFF", "VOL": 70, "BLEND": 34}},
+    {"effect": "bass-detune", "why": "The second player. A copy that is a little sharp and 16 ms late stands in for the guitar that doubles the line (MY GUESS). TONE is full up, for the brighter instrument. CENT goes down from 20, because two people in tune don't wobble. MIX goes from 60 to 30, so that the bass stays in front.", "values": {"CENT": 6, "PRE DLY": 16, "TONE": 10, "MIX": 30}}
+  ],
+  "overflow": {"risk": "low", "note": "A preamp, one amp and a detune."},
+  "play": [
+    "A pick, close to the bridge, with every note even and none of them ringing into the next.",
+    "Can't Stand Losing You: leave the gaps empty. The line works because it stops.",
+    "If a guitarist really does double your line, switch the third slot off."
+  ],
+  "myBass": "Mostly the bridge pickup, with the tone knob full up. A fret buzzes a little where a fretless sings, so slide into some long notes on Message in a Bottle. Leave the low B alone: this sound is lean.",
+  "tooMuddy": {"text": "Less of the amp, more of the direct line.", "slot": 2, "knob": "BLEND", "value": 15},
+  "tooThin": {"text": "Gives the bottom of the direct line back.", "slot": 1, "knob": "BASS", "value": 0},
+  "review": {"result": "PASS", "attempt": 1, "date": "2026-12-22", "scores": {"accuracy": 9, "specificity": 8, "usefulness": 8}, "objection": "The detuned copy is full-range, so it can partly cancel some low notes and swell slowly on held ones, which works against a very clear line. It can read as a mild chorus instead of a guitar.", "weakest": "BASS DETUNE is only a loose stand-in for a guitar, and it has no low cut. CENT 5, PRE DLY 22 and MIX 24 would cancel less."}
+}
