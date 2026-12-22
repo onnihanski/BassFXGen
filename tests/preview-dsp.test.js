@@ -1,7 +1,7 @@
 // "Listen" (#94): the sample-by-sample effects in js/preview-dsp.js.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { PitchTracker, OctaveDivider, Vibe, Gate, Swell, MonoSynth, DSP } from '../js/preview-dsp.js';
+import { PitchTracker, OctaveDivider, Vibe, MonoShifter, SweepFilter, scaleShift, Gate, Swell, MonoSynth, DSP } from '../js/preview-dsp.js';
 import { LOOPS, renderLoop } from '../js/preview-loops.js';
 
 const SR = 16000;
@@ -162,5 +162,87 @@ test('every processor takes plain settings and stays finite on silence and loud 
     dsp.set({});
     const y = run(dsp, Float32Array.from({ length: 4000 }, (_, i) => (i < 2000 ? 0 : Math.sign(Math.sin(i / 5)))));
     for (const v of y) assert.ok(Number.isFinite(v) && Math.abs(v) < 10, `${name} ${v}`);
+  }
+});
+
+test('single-note pitch shifter (#186): in tune from the low B up, and level', () => {
+  const rms = (a) => Math.sqrt(a.reduce((t, v) => t + v * v, 0) / a.length);
+  for (const hz of [30.87, 41.2, 98]) {
+    const x = Float32Array.from({ length: 3 * SR }, (_, i) => [1, 2, 3].reduce((s, h) => s + (0.25 / h) * Math.sin((2 * Math.PI * hz * h * i) / SR), 0));
+    for (const semitones of [-12, -5, 7, 12]) {
+      const shifter = new MonoShifter(SR);
+      shifter.set({ semitones });
+      const y = run(shifter, x).subarray(SR);
+      const want = hz * 2 ** (semitones / 12);
+      // 2 s of sound: 20 cents off would already lose most of the third harmonic.
+      const share = Math.SQRT2 * Math.hypot(at(y, want), at(y, 2 * want), at(y, 3 * want));
+      assert.ok(share > 0.95, `${hz} Hz ${semitones}: ${share}`);
+      assert.ok(Math.abs(rms(y) / rms(x) - 1) < 0.1, `${hz} Hz ${semitones}: level`);
+    }
+  }
+});
+
+test('single-note pitch shifter: no shift passes the sound on, noise and silence are safe', () => {
+  const still = new MonoShifter(SR);
+  const y = run(still, note(55));
+  assert.ok(y.every(Number.isFinite));
+  const up = new MonoShifter(SR);
+  up.set({ semitones: 24 });
+  let seed = 1;
+  const noise = Float32Array.from({ length: SR }, (_, i) => (i < SR / 2 ? ((seed = (seed * 16807) % 2147483647) / 2147483647) - 0.5 : 0));
+  assert.ok(run(up, noise).every((v) => Number.isFinite(v) && Math.abs(v) < 1));
+});
+
+test('harmony steps stay in the scale (#188)', () => {
+  const third = (note) => scaleShift(note, { root: 0, steps: 2 });
+  assert.deepEqual([0, 2, 4, 5, 7, 9, 11].map(third), [4, 3, 3, 4, 4, 3, 3]);
+  // A third down in A minor: from C to A, from A to F.
+  assert.deepEqual([0, 9].map((n) => scaleShift(n, { root: 9, minor: true, steps: -2 })), [-3, -4]);
+  assert.equal(scaleShift(5, { root: 0, steps: 3 }), 6); // F up a fourth is B
+  assert.equal(scaleShift(1, { root: 0, steps: 2 }), 4); // C# is not in C major: as C
+});
+
+test('harmony shifter picks major or minor thirds by the note played (#188)', () => {
+  for (let midi = 23; midi <= 76; midi++) {
+    const shifter = new MonoShifter(SR);
+    shifter.set({ semitones: 4, harmony: { root: 0, minor: false, steps: 2 } });
+    run(shifter, note(440 * 2 ** ((midi - 69) / 12), 0.5));
+    assert.equal(shifter.note, midi % 12, `note ${midi}`);
+    assert.ok(Math.abs(12 * Math.log2(shifter.ratio) - scaleShift(midi % 12, { root: 0, steps: 2 })) < 1e-6);
+  }
+  // The built-in loops: every note it settles on is one the loop plays.
+  for (const id of ['bass-fingers', 'bass-pick', 'guitar-riff']) {
+    const played = new Set(LOOPS.find((l) => l.id === id).notes.map(([m]) => m % 12));
+    const x = renderLoop(id, SR);
+    const shifter = new MonoShifter(SR);
+    shifter.set({ semitones: 4, harmony: { root: 0, minor: false, steps: 2 } });
+    let wrong = 0;
+    for (let i = 0; i + 128 <= x.length; i += 128) {
+      run(shifter, x.subarray(i, i + 128));
+      if (shifter.note !== null && !played.has(shifter.note)) wrong++;
+    }
+    assert.ok(wrong < 0.01 * (x.length / 128), `${id}: wrong note for ${wrong} blocks`);
+  }
+});
+
+test('sweep filter: harder playing opens it, down closes it, steps move it (#188)', () => {
+  // Brightness: how much of the sound lies in sample-to-sample changes.
+  const bright = (y, from = 0, to = y.length) => {
+    let d = 0;
+    let e = 1e-12;
+    for (let i = from + 1; i < to; i++) { d += (y[i] - y[i - 1]) ** 2; e += y[i] ** 2; }
+    return d / e;
+  };
+  const saw = (level) => Float32Array.from({ length: SR }, (_, i) => level * (2 * ((i * 110 / SR) % 1) - 1));
+  const make = (params) => { const f = new SweepFilter(SR); f.set({ q: 2, ...params }); return f; };
+  assert.ok(bright(run(make({}), saw(0.5))) > 2 * bright(run(make({}), saw(0.05))));
+  assert.ok(bright(run(make({ down: true }), saw(0.5))) < bright(run(make({ down: true }), saw(0.05))));
+  const y = run(make({ source: 'lfo', wave: 'steps', steps: [0, 1], rate: 2 }), saw(0.5));
+  assert.ok(bright(y, SR / 2 + 800, SR) > 2 * bright(y, 800, SR / 2));
+  for (const type of ['lowpass', 'bandpass', 'highpass']) {
+    for (const wave of ['sine', 'tri', 'sawup', 'sawdown', 'random']) {
+      const out = run(make({ source: 'lfo', type, wave, rate: 9, q: 8, poles: 4, octaves: 6, formant: 2.6 }), saw(1));
+      assert.ok(out.every((v) => Number.isFinite(v) && Math.abs(v) < 20), `${type} ${wave}`);
+    }
   }
 });

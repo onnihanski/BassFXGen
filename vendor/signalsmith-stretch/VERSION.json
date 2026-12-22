@@ -1,0 +1,10 @@
+{
+  "library": "signalsmith-stretch",
+  "version": "1.3.2",
+  "license": "MIT",
+  "source": "https://registry.npmjs.org/signalsmith-stretch/-/signalsmith-stretch-1.3.2.tgz",
+  "files": {
+    "LICENSE.txt": "ee2ef82481ffb445ecdd4b3a4c1f82c0cddb2da8fe39d8e8dc384fffb3e7f06f",
+    "SignalsmithStretch.mjs": "97530b11d5bc01015af4cde40d6aa55ff10c40aa1294ca4c8c5762027d517a46"
+  }
+}

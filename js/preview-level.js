@@ -32,6 +32,7 @@ async function loudness(slot, effectsById, guitar, loop) {
   await pause(0);
   const planned = planChain(slot ? [slot] : [], effectsById, { guitar });
   engine.setChain(planned, chainShape(planned));
+  await engine.ready();
   await pause(10);
   engine.setLevel(1);
   const buffer = ctx.createBuffer(1, Math.min(loop.length, length), SAMPLE_RATE);
