@@ -9,7 +9,7 @@ Every tone is UNTESTED until Onni has played it on the pedal.
 **Passed so far: 64 of 15 genres, 32 of 30 use cases.** Scores are accuracy/specificity/usefulness.
 <!-- /progress -->
 
-## Genres (71)
+## Genres (72)
 
 | # | id | Tone | Goal | Status |
 | --- | --- | --- | --- | --- |
@@ -84,6 +84,7 @@ Every tone is UNTESTED until Onni has played it on the pedal.
 | 69 | pick-scrape | Pick scrape under heavy harmonies | A fat, low valve bass with the scrape of a hard pick on top, heavy and simple enough for dense detuned guitars and two voices in harmony to ride on it. | passed, UNTESTED (9/8/8) |
 | 70 | studio-groove | Los Angeles studio groove | A flatwound Precision straight into the desk and lightly squeezed: warm and full, just clear enough to follow double stops, slides and ghost notes through very rich chords. | passed, UNTESTED (9/8/8) |
 | 71 | slap-drummer | Two-handed thumb drumming | Very light strings struck like a snare, with the left hand slapping the gaps: a bright, tight slap with the clutter cut out of the middle but some wood left, so that running sixteenths stay readable. | passed, UNTESTED (8/8/8) |
+| 72 | memphis-soul | Memphis soul on a guitar amp | A flatwound Precision through a quiet guitar amp, with some direct sound under it: boxy, warm and dry, with every note exactly as long as it should be. | BLOCKED: Failed four reviews: accuracy stayed under 8. The famous one-speaker amp belongs to earlier sessions, and no source tells which amp was on the reference songs. |
 
 ## Use cases (41)
 

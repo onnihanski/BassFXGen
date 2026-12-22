@@ -1,0 +1,45 @@
+{
+  "id": "memphis-soul",
+  "kind": "genre",
+  "name": "Memphis soul on a guitar amp",
+  "goal": "A flatwound Precision through a quiet guitar amp, with some direct sound under it: boxy, warm and dry, with every note exactly as long as it should be.",
+  "status": "UNTESTED",
+  "patchName": "Memphis Soul",
+  "note": "UNTESTED. For the one-speaker amp of earlier sessions, set BLEND in slot 2 to 100 and FREQ in slot 3 to 100 Hz. It is then far smaller, and lost in a loud band.",
+  "references": [
+    {"song": "Son of a Preacher Man", "artist": "Dusty Springfield", "year": 1968, "player": "Tommy Cogbill"},
+    {"song": "Chain of Fools", "artist": "Aretha Franklin", "year": 1967, "player": "Tommy Cogbill"}
+  ],
+  "sources": [
+    {"n": 1, "type": "interview", "title": "Inside the recording of Son of a Preacher Man, with Michael Rhodes (Chris Jisi, Guitar World, 2023)", "url": "https://www.guitarworld.com/features/tommy-cogbill-was-a-take-charge-guy-in-the-studio", "opened": "2026-12-21"},
+    {"n": 2, "type": "interview", "title": "Forgotten Heroes: Reggie Young, guitarist of the same house band (Michael Ross, Premier Guitar, 2016)", "url": "https://www.premierguitar.com/forgotten-heroes-reggie-young", "opened": "2026-12-21"},
+    {"n": 3, "type": "article", "title": "Bass players to know: Tommy Cogbill (Ryan Madora, No Treble, 2016)", "url": "https://www.notreble.com/?p=46054", "opened": "2026-12-21"},
+    {"n": 4, "type": "article", "title": "Tommy Cogbill's Fender bass at auction (Nick Wells, Guitar World, 2023)", "url": "https://guitarworld.com/news/tommy-cogbill-fender-bass-auction", "opened": "2026-12-21"}
+  ],
+  "claims": [
+    {"label": "CONFIRMED", "text": "On Son of a Preacher Man he played the studio's 1959 Precision with flatwounds. A 1966 Precision of his own was offered at an auction in 2023.", "sources": [1, 4]},
+    {"label": "CONFIRMED", "text": "Michael Rhodes passes on what Mike Leech had told him about earlier sessions: a microphone, probably a Shure SM57, off to the side of one speaker, with the amp at a low volume. The amp was an old Fender Twin Reverb with one of its two speakers broken.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "On Son of a Preacher Man itself, a guitarist remembers a bass amp in the room. The writer thinks that there was probably a direct signal as well.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "Cogbill was one of the two bassists in the house band of American Sound Studio in Memphis, with Mike Leech.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "The writer of No Treble hears dead-on timing, close attention to how long a note lasts, and accurate muting and attack. He also hears a freedom to play in the higher register, and a liking for the seventh and the ninth of a chord.", "sources": [3]},
+    {"label": "DISPUTED", "text": "Which amp was his. One article pairs him with an Ampeg B-15, another with the broken Twin at the earlier sessions.", "sources": [1, 4]},
+    {"label": "CONFIRMED", "text": "Chain of Fools is listed as one of his.", "sources": [1]},
+    {"label": "MY GUESS", "text": "How Chain of Fools was recorded. No source here tells it, so the song is here for the line and not for the amp.", "sources": []},
+    {"label": "MY GUESS", "text": "That the amp in the room on Son of a Preacher Man was a guitar amp, and all settings.", "sources": []}
+  ],
+  "slots": [
+    {"effect": "high-eq", "why": "The flatwounds. It is first, so that the amp gets a dull string, as his did. GAIN does nothing in LPF mode.", "values": {"TYPE": "LPF", "FREQ": "3.4 kHz", "GAIN": 0, "VOL": 82}},
+    {"effect": "b-man100", "why": "A Fender valve amp, the nearest to a Twin that the pedal has. BLEND 64 gives amp and direct sound together, as that session probably had. GAIN is far down from 55, for the low volume. MID-FREQ moves from 250 to 800 Hz and MID goes up from 55, for the box of guitar speakers. TREBLE is well down from 63, because the microphone stood to the side.", "values": {"BASS": 50, "MID-FREQ": "800 Hz", "MID": 66, "TREBLE": 36, "GAIN": 20, "DEEP": "OFF", "VOL": 66, "BLEND": 64}},
+    {"effect": "low-eq", "why": "Takes off only the rumble under the notes, which a guitar speaker cannot make anyway (MY GUESS). The E at the seventh fret, about 82 Hz, stays whole. GAIN does nothing in HPF mode.", "values": {"TYPE": "HPF", "FREQ": "50 Hz", "GAIN": 0, "VOL": 82}}
+  ],
+  "overflow": {"risk": "low", "note": "One amp and two filters."},
+  "play": [
+    "Our advice: fingers near the neck pickup, with the left hand ending each note on purpose.",
+    "Son of a Preacher Man: leave the low part of the neck. Rhodes places the line around the seventh fret, with hammer-ons and slurs.",
+    "Chain of Fools: nearly one chord, so everything is in the note lengths. Play the same bar ten times, exactly the same (our advice)."
+  ],
+  "myBass": "Neck pickup, tone knob at half. With flatwounds, switch the first slot off. Leave the low B alone, since this amp could not have played it.",
+  "tooMuddy": {"text": "Less low end from the amp, so that the middle of each note stands out.", "slot": 2, "knob": "BASS", "value": 34},
+  "tooThin": {"text": "More low end from the amp.", "slot": 2, "knob": "BASS", "value": 64},
+  "review": {"result": "BLOCKED", "attempt": 4, "date": "2026-12-22", "scores": {"accuracy": 7, "specificity": 8, "usefulness": 8}, "objection": "A confirmed claim said that a bass of his was sold at an auction, but the article only says that it was offered. That line is corrected now, after the last review.", "weakest": "The patch is built on a guitar amp, while the evidence for Son of a Preacher Man points to a bass amp in the room.", "reason": "Failed four reviews: accuracy stayed under 8. The famous one-speaker amp belongs to earlier sessions, and no source tells which amp was on the reference songs."}
+}
