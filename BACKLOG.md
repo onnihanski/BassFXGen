@@ -6,10 +6,10 @@ The first 15 use cases are the original list; 15 more were added to reach 30.
 Every tone is UNTESTED until Onni has played it on the pedal.
 
 <!-- progress -->
-**Passed so far: 42 of 15 genres, 30 of 30 use cases.** Scores are accuracy/specificity/usefulness.
+**Passed so far: 43 of 15 genres, 31 of 30 use cases.** Scores are accuracy/specificity/usefulness.
 <!-- /progress -->
 
-## Genres (49)
+## Genres (50)
 
 | # | id | Tone | Goal | Status |
 | --- | --- | --- | --- | --- |
@@ -62,6 +62,7 @@ Every tone is UNTESTED until Onni has played it on the pedal.
 | 47 | township-fretless | Township fretless | The dancing fretless of South African township pop: a voice-like middle, hardly any boom, and a short reverb around slides and octaves. | passed, UNTESTED (8/8/8) |
 | 48 | quiet-loud | Quiet-loud alternative | The plain picked eighth notes that hold a quiet-loud alternative band together: a thin direct sound and a thick amp heard as one bass. | passed, UNTESTED (8/8/8) |
 | 49 | art-funk | Minimal art-funk | A small hollow bass that repeats a few deep notes under a crowd of guitars and drums: round, woody and direct, with a faint studio thickening and the middle left to the others. | passed, UNTESTED (9/8/8) |
+| 50 | pop-punk | Pop-punk downstrokes | The even, punchy pick bass of polished pop-punk around 2001: pushed middle, solid lows and a rounded top, so eighth-note downstrokes cut through without clank or sizzle. | passed, UNTESTED (9/8/8) |
 
 ## Use cases (40)
 
@@ -74,7 +75,7 @@ Every tone is UNTESTED until Onni has played it on the pedal.
 | 5 | solo | Solo boost | The bass steps out in front of the band: clear, bright and level, with extra upper middle and a clean lift in volume from the last knob, for strummed chords and fast lines up the neck. | passed, UNTESTED (8/8/8) |
 | 6 | fretless-style | Fretless ballad voice | The big, singing, chorused fretless of an early 1980s ballad, from a fretted bass: slides, swells and wobble loud enough to carry an intro alone. | passed, UNTESTED (8/8/8) |
 | 7 | synth-bass | Synth bass for a covers band | A fat analog-style synth line from bass strings: a buzzing filter that opens on each note, an added octave and a little fuzz, so a keyboard part can be covered without a keyboard. | passed, UNTESTED (8/8/8) |
-| 8 | small-speakers | Small speakers | Make the bass line audible on phones and laptops through its harmonics. | todo |
+| 8 | small-speakers | Bass for phone speakers | A take for a video or a demo that people hear on a phone: overtones added to every low note, then the deepest lows taken out, so the ear can follow a line the speaker can't really play. | passed, UNTESTED (8/8/8) |
 | 9 | chords | Chords and double stops | Two and three notes at once stay separate: trimmed low end, a clear, unscooped middle, and gentle control over how they ring. | passed, UNTESTED (8/8/8) |
 | 10 | tapping | Two-hand tapping | Tapped and hammered notes that come out as strong as plucked ones: clean and singing with a layer of bright distortion on top, so notes hold without the low end going fuzzy. | passed, UNTESTED (8/8/8) |
 | 11 | pick-tight | Tight pick playing | Fast funk sixteenths with a pick where the low strings don't flub and the pick click is rounded off: short, even, mid-heavy notes that still sound picked. | BLOCKED: Failed four reviews. Holding the click down was rejected for dulling the pick attack, and leaving the attack alone was rejected for not taming the click. |

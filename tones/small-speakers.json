@@ -1,0 +1,48 @@
+{
+  "id": "small-speakers",
+  "kind": "use-case",
+  "name": "Bass for phone speakers",
+  "goal": "A take for a video or a demo that people hear on a phone: overtones added to every low note, then the deepest lows taken out, so the ear can follow a line the speaker can't really play.",
+  "status": "UNTESTED",
+  "patchName": "Pocket Speaker",
+  "note": "UNTESTED. For recording and streaming, not for the stage. Check the take on your own phone at half volume; on big speakers it sounds lean and a bit rough.",
+  "references": [
+    {"song": "I've Given Up On You", "artist": "Real Friends", "year": 2013, "player": "Kyle Fasel"},
+    {"song": "Dionysus", "artist": "Patrizio Cavaliere", "year": 2014, "player": "Patrizio Cavaliere (synth bass)"}
+  ],
+  "sources": [
+    {"n": 1, "type": "engineer", "title": "Make Your Bass Pop: Doug Weier's Real Friends tone (Nail The Mix, 2025)", "url": "https://www.nailthemix.com/?p=9328", "opened": "2026-12-21"},
+    {"n": 2, "type": "engineer", "title": "Mix Rescue: Patrizio Cavaliere (Neil Rogers, Sound On Sound, 2014)", "url": "https://www.soundonsound.com/node/4909669", "opened": "2026-12-21"},
+    {"n": 3, "type": "engineer", "title": "Mixing For Mobile (Justin Sheriff, Sound On Sound, 2026)", "url": "https://www.soundonsound.com/techniques/mixing-mobile?amp", "opened": "2026-12-21"},
+    {"n": 4, "type": "interview", "title": "Bassist Kyle Fasel Talks Real Friends (Washburn Review)", "url": "https://washburnreview.org/?p=11131", "opened": "2026-12-21"}
+  ],
+  "claims": [
+    {"label": "CONFIRMED", "text": "On I've Given Up On You, Doug Weier compresses two low bands separately, one around 73 Hz and one around 163 Hz, for a consistent bottom.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "He then adds harmonics with two bass enhancers, set around 80 and 98 Hz. The aim is a bass that small speakers can play, without cluttering the lows. An exciter comes on top when the band asks for more bass presence.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "He tames the harshness that the added harmonics bring, and looks for mud between 100 and 200 Hz.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "On Dionysus, Neil Rogers splits the synth bass into two copies. The high one is thinned by a gradual filter that is back to normal at about 1 kHz, gets a lift there and a distorting compressor for growl; the low one is low-passed at 335 Hz and loses everything under 25 Hz.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "Small speakers can't play true sub-bass, so Justin Sheriff suggests distortion or saturation, for example in parallel, to add harmonics higher up.", "sources": [3]},
+    {"label": "CONFIRMED", "text": "On small speakers the middle effectively carries the mix. Roughly 500 Hz to 4 kHz dominates how we hear anyway, and added harmonics there can get in the way of electric guitars.", "sources": [3]},
+    {"label": "CONFIRMED", "text": "Kyle Fasel is the bassist of Real Friends.", "sources": [4]},
+    {"label": "MY GUESS", "text": "These are mix methods for two finished songs, moved into one pedal. Dionysus is a synth bass, so it is here for the method and not for the touch.", "sources": []},
+    {"label": "MY GUESS", "text": "This patch drives and lifts the whole signal instead of splitting it, so it keeps more low middle than the high copy of Dionysus. The high-pass at 100 Hz is my choice for phones.", "sources": []},
+    {"label": "MY GUESS", "text": "All settings. The article about Weier is written by the site's staff from his mix session, not by him. No opened page credits the player on the recording or gives his bass, strings and amp.", "sources": []}
+  ],
+  "slots": [
+    {"effect": "multiband-compressor", "why": "Holds the lows level apart from the rest. It has one low band, which stands in for Weier's two (MY GUESS). LOTHR is under its starting value of 50, so ordinary low notes are held, too. It comes before the drive, so every note gets about the same amount of overtones.", "values": {"COMP": 65, "LOTHR": 36, "HITHR": 52, "VOL": 30}},
+    {"effect": "bass-over-drive", "why": "Makes the overtones, while the full low note is still there to make them from. BALANCE 50 keeps the clean sound next to it, as in parallel saturation. GAIN goes up from 0, and TONE from 20 to 46, so the overtones reach the middle, where a small speaker is loud.", "values": {"GAIN": 40, "TONE": 46, "BALANCE": 50, "VOL": 80}},
+    {"effect": "low-eq", "why": "Only now the deepest lows go: a phone can't play them, and they eat up the level of the recording. The overtones made before it stay. GAIN does nothing in HPF mode.", "values": {"TYPE": "HPF", "FREQ": "100 Hz", "GAIN": 0, "VOL": 82}},
+    {"effect": "bass-parametric-eq", "why": "The lift at 1 kHz from Dionysus, wide and gentle, here on the whole signal. It raises the new overtones. VOL comes down from 80 to make room for them.", "values": {"FREQ": "1.0 kHz", "Q": 0.6, "GAIN": 4, "VOL": 74}},
+    {"effect": "high-eq", "why": "Weier's last step, taming the harshness that added overtones bring. It trims fizz and string noise above 5 kHz and leaves the range up to 4 kHz, which matters most here, alone. GAIN does nothing in LPF mode.", "values": {"TYPE": "LPF", "FREQ": "5.0 kHz", "GAIN": 0, "VOL": 80}}
+  ],
+  "overflow": {"risk": "medium", "note": "Five effects, though three of them are simple EQs. If PROCESS OVERFLOW shows, leave out HIGH EQ and turn the drive's TONE down to 36 (MY GUESS)."},
+  "play": [
+    "Move a line that sits on the low E string up an octave where the song allows it: the higher note needs less help (MY GUESS).",
+    "Play clearly from the front of the note. On a small speaker the attack carries much of the rhythm (MY GUESS).",
+    "If an electric guitar plays along, turn the EQ's GAIN down to 2, because both now live in the same middle."
+  ],
+  "myBass": "Use both pickups, for overtones from the bridge one without its edge (MY GUESS). Strings that aren't brand new are fine here. Stay off the low B: its lowest tone is about 31 Hz, far under anything a phone can play.",
+  "tooMuddy": {"text": "Reaches into the 100 to 200 Hz range where Weier looks for mud. For phones only: it sounds thin on big speakers.", "slot": 3, "knob": "FREQ", "value": "160 Hz"},
+  "tooThin": {"text": "Adds more of the driven sound, whose overtones a phone can play. It also gets rougher.", "slot": 2, "knob": "BALANCE", "value": 62},
+  "review": {"result": "PASS", "attempt": 4, "date": "2026-12-22", "scores": {"accuracy": 8, "specificity": 8, "usefulness": 8}, "objection": "The high-pass at 100 Hz is cautious for a patch meant only for phones: a lot of 100 to 200 Hz stays in and uses up level a phone can hardly turn into sound. One of the two references is a synth bass, so it supports the method and not the touch.", "weakest": "LOW EQ as a high-pass at 100 Hz; 120 Hz would free more level."}
+}
