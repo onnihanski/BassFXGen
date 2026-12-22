@@ -6,7 +6,7 @@ The first 15 use cases are the original list; 15 more were added to reach 30.
 Every tone is UNTESTED until Onni has played it on the pedal.
 
 <!-- progress -->
-**Passed so far: 24 of 15 genres, 26 of 30 use cases.** Scores are accuracy/specificity/usefulness.
+**Passed so far: 25 of 15 genres, 26 of 30 use cases.** Scores are accuracy/specificity/usefulness.
 <!-- /progress -->
 
 ## Genres (32)
@@ -43,7 +43,7 @@ Every tone is UNTESTED until Onni has played it on the pedal.
 | 28 | speed-rock | Loud and fast rock and roll | One bass that fills the space of a rhythm guitar: a big valve amp turned up until it growls, with only the middle left on, so chords and ringing open strings come through as one roar. | passed, UNTESTED (8/9/8) |
 | 29 | psych-funk | Laid-back psych-funk | Round, dead-string bass lines that lead a quiet trio: flatwound thump with a soft middle, every note at one level, clean, with the deep lows held back so there is space around it. | passed, UNTESTED (8/8/8) |
 | 30 | new-romantic | New Romantic pop | Quick, springy fingerstyle for early-80s dance pop: ghost notes you can hear, a direct line beside a clean amp, and a console-style push in the middle that puts the bass right at the front of the mix. | passed, UNTESTED (9/8/8) |
-| 31 | funk-metal | Funk metal | A riff close to a slapped line, but played hard with a pick: an overdriven solid-state amp and the hallway it stands in, with a hole cut for the guitars. | in progress |
+| 31 | funk-metal | Funk metal | A riff close to a slapped line, but played hard with a pick: an overdriven solid-state amp and the hallway it stands in, with a hole cut for the guitars. | passed, UNTESTED (8/9/8) |
 | 32 | rap-metal | Rap metal | One riff on the bass that a whole field can jump to: a clean, deep rig that is always on, and a dirty one on top of it that is raw but not fizzy. | passed, UNTESTED (8/8/8) |
 
 ## Use cases (34)

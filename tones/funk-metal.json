@@ -43,5 +43,6 @@
   ],
   "myBass": "Bridge pickup or both, tone knob open, nickel roundwounds. Keep the fast picked octaves on the upper four strings; a low B can't stop fast enough for them. For a slow, heavy last riff it is fine.",
   "tooMuddy": {"text": "Less bottom from the amp; the hallway stays.", "slot": 1, "knob": "BASS", "value": 44},
-  "tooThin": {"text": "More bottom from the amp.", "slot": 1, "knob": "BASS", "value": 72}
+  "tooThin": {"text": "More bottom from the amp.", "slot": 1, "knob": "BASS", "value": 72},
+  "review": {"result": "PASS", "attempt": 3, "date": "2026-12-22", "scores": {"accuracy": 8, "specificity": 9, "usefulness": 8}, "objection": "The producer describes taking frequencies away so that instruments do not clash, but the article never says the bass was cut, or where, so slot 4 leans on a guess.", "weakest": "The room reverb has no low cut, so the full low end of the overdriven amp goes into the room, and the too-muddy fix only turns down the amp."}
 }
