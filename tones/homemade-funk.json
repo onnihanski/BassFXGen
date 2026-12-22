@@ -1,0 +1,48 @@
+{
+  "id": "homemade-funk",
+  "kind": "genre",
+  "name": "Homemade modern funk",
+  "goal": "A barking, dry bridge-pickup bass that sings the melody of the song: straight in, with a midrange growl, a rounded top and a compressor you can hear working.",
+  "status": "UNTESTED",
+  "patchName": "Porch Funk",
+  "note": "UNTESTED. Works best with short notes and both hands muting. No amp on purpose.",
+  "references": [
+    {"song": "Dean Town", "artist": "Vulfpeck", "year": 2016, "player": "Joe Dart"},
+    {"song": "It Gets Funkier", "artist": "Vulfpeck", "year": 2011, "player": "Joe Dart"}
+  ],
+  "sources": [
+    {"n": 1, "type": "interview", "title": "Joe Dart: the one thing you can't skip on is great time (Joel McIver, MusicRadar, 2019)", "url": "https://www.musicradar.com/news/joe-dart-the-one-thing-you-absolutely-cant-skip-on-is-developing-great-time", "opened": "2026-12-21"},
+    {"n": 2, "type": "interview", "title": "Joe Dart: we keep things on edge (Jon D'Auria, Guitar World, 2020)", "url": "https://www.guitarworld.com/features/vulfpecks-joe-dart-we-intentionally-keep-things-on-edge-and-in-the-moment", "opened": "2026-12-21"},
+    {"n": 3, "type": "article", "title": "Bass workshop: Dean Town (Thomas Meinlschmidt, Bonedo, 2018, in German)", "url": "https://www.bonedo.de/artikel/bass-workshop-dean-town-vulfpeck", "opened": "2026-12-21"},
+    {"n": 4, "type": "interview", "title": "An interview with Jack Stratton (Josh Fischel, The Believer)", "url": "https://thebeliever.net/?p=147502", "opened": "2026-12-21"},
+    {"n": 5, "type": "reference", "title": "Vulf Compressor, its origin and features (Goodhertz)", "url": "https://goodhertz.com/vulf-comp/", "opened": "2026-12-21"}
+  ],
+  "claims": [
+    {"label": "CONFIRMED", "text": "Dart says that they record in the studio with a direct bass, straight in, and that he had no pedal rig at that time.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "He calls the bass on It Gets Funkier, a cheap Music Man copy owned by Jack Stratton, probably the best tone they ever got on a Vulfpeck track.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "He wants a bass to be punchy, with midrange growl and a bit of bite, in a sweet spot between deep and punchy.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "For Dean Town, Bonedo describes a Jazz Bass, mostly on the bridge pickup with the treble turned back slightly, the plucking hand right over that pickup, and mostly short notes damped by both hands.", "sources": [3]},
+    {"label": "DISPUTED", "text": "Direct or amp: Dart says direct in the studio, but Bonedo says that an Ampeg B-15 is seen in the band's studio videos. The patch follows Dart, although he said it about his signature bass and not about the Jazz Bass of Dean Town.", "sources": [1, 3]},
+    {"label": "CONFIRMED", "text": "Jack Stratton, the band's producer, says that he uses plug-ins to mimic older analog sounds, and that his Vulf Compressor is meant to have a specific, recognizable sound.", "sources": [4]},
+    {"label": "CONFIRMED", "text": "That plug-in grew out of the Vinyl Sim compression in an old Boss SP-303 sampler.", "sources": [5]},
+    {"label": "MY GUESS", "text": "That his compressor, or one like it, is on the bass of these two songs. No source here says so.", "sources": []},
+    {"label": "DISPUTED", "text": "Strings: Guitar World lists Rotosound roundwounds as well as Thomastik and La Bella flats, Dart wanted bright flatwounds for his signature bass, and Bonedo hears flats in newer live recordings. No source says which are on these songs.", "sources": [1, 2, 3]},
+    {"label": "MY GUESS", "text": "The place of the midrange push, 800 Hz, and all settings. They aim at Dean Town.", "sources": []}
+  ],
+  "slots": [
+    {"effect": "bass-parametric-eq", "why": "The growl. A wide push at 800 Hz moves the sound towards a bridge pickup, and it comes first, so that the compressor leans on the bark. VOL is a little under 80 to make up for it.", "values": {"FREQ": "800 Hz", "Q": 0.8, "GAIN": 5, "VOL": 77}},
+    {"effect": "1176-limiter", "why": "The compressor you can hear (MY GUESS; the pedal has no Vulf Compressor). INPUT is well over its starting value of 40 and RATIO far over 4:1, so every note hits a ceiling and the body of it is pressed flat behind the pluck. OUTPUT comes down from 38 to make up for the hotter input.", "values": {"INPUT": 48, "RATIO": "12:1", "RELEASE": 20, "OUTPUT": 33}},
+    {"effect": "solid-preamp", "why": "A little desk colour (MY GUESS), after a producer who mimics older analog sounds. HARMNIC goes up from 50 for some grain. LO gives a bump at 90 Hz, so that the bridge pickup isn't thin. HI is the treble knob turned back, after the limiter has raised the top.", "values": {"GAIN": 38, "HARMNIC": 62, "LOTYPE": "PEQ", "LO-FREQ": "90 Hz", "LO": 10, "HI-FREQ": "3.5 kHz", "HI": -14, "VOL": 85}}
+  ],
+  "overflow": {"risk": "low", "note": "An EQ, a compressor and a preamp, with no amp model."},
+  "play": [
+    "Pluck right over the bridge pickup, and keep almost every note short, with both hands damping.",
+    "Dean Town runs in sixteenth notes at about 108 bpm. Start it far slower, and keep the plucks equally strong before you speed up.",
+    "For It Gets Funkier, with its Music Man copy, turn the 800 Hz GAIN down to 3 and HI up to -6: a humbucker is fuller and has more bite (MY GUESS).",
+    "A compressor this firm lifts string noise too, so rest the thumb on the strings below the one you play (MY GUESS)."
+  ],
+  "myBass": "Bridge pickup nearly alone. With fairly new roundwounds, turn the tone knob a little down; with flats, leave it open. The low B isn't needed for these lines, so use it as a thumb rest.",
+  "tooMuddy": {"text": "Turns the bump at 90 Hz into a dip.", "slot": 3, "knob": "LO", "value": -12},
+  "tooThin": {"text": "More of the bump at 90 Hz, and the growl stays.", "slot": 3, "knob": "LO", "value": 20},
+  "review": {"result": "PASS", "attempt": 3, "date": "2026-12-22", "scores": {"accuracy": 8, "specificity": 8, "usefulness": 8}, "objection": "The compressor you can hear is the signature of the tone, but no source puts a compressor on the bass of these two songs. The tone says so and calls it MY GUESS.", "weakest": "1176 LIMITER at 12:1 may flatten the punch on constant short sixteenths; 8:1 with INPUT 46 would leave more of the pluck."}
+}
