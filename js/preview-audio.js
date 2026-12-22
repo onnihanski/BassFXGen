@@ -493,7 +493,7 @@ export function createEngine(ctx, { worklet = false } = {}) {
       let timer = null;
       const make = (q) => {
         // Re-make the impulse only when its sound changes (it takes a moment).
-        const key = `${q.decay.toFixed(2)}:${Math.round(q.toneHz)}:${q.gated}`;
+        const key = `${q.decay.toFixed(2)}:${Math.round(q.toneHz)}:${q.gated}:${q.style}`;
         if (key === made) return;
         made = key;
         const [l, r] = reverbImpulse(ctx.sampleRate, q);

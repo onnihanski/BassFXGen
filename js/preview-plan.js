@@ -592,6 +592,7 @@ function reverbPlan(effect, k) {
     preDelayMs: clamp(preRaw, 0, 1000),
     toneHz: k.has('TONE') ? toneHz(k, ['TONE'], 1500, 14000) : /BRGHT|BRIGHT|PLATE/.test(n) ? 12000 : /SPRING/.test(n) ? 5000 : 8000,
     gated: /GATE/.test(n),
+    style: /PLATE/.test(n) ? 'plate' : /SPRING/.test(n) ? 'spring' : /ROOM|EARLY|AMBIENCE/.test(n) ? 'room' : /HALL|CHURCH/.test(n) ? 'hall' : 'other',
     ...mixOf(k, { keepDry: true, defaultWet: 0.3, defaultDry: 1 }),
     out: 1,
   };
@@ -694,7 +695,12 @@ export function shaperCurve(type, n = 2048) {
 
 // Stereo reverb impulse: decaying noise that gets darker over time. Uses a
 // small seeded generator so the same settings give the same impulse.
-export function reverbImpulse(sampleRate, { decay, toneHz = 8000, gated = false, seed = 7 }) {
+// style (#184): 'plate' builds up at once and stays bright longer (a metal sheet
+// has no walls to reflect off); 'room' and 'hall' start with a few early
+// reflections before the dense tail; 'spring' is darker and repeats a faint
+// drip as the wave runs up and down the spring (a plain echo, not the patented
+// dispersive-delay method). Reflection times and spring delay are GUESSES.
+export function reverbImpulse(sampleRate, { decay, toneHz = 8000, gated = false, seed = 7, style = 'hall' }) {
   const seconds = gated ? Math.min(0.35, decay) : Math.min(decay * 1.2, 10);
   const length = Math.max(1, Math.round(seconds * sampleRate));
   let s = seed >>> 0;
@@ -706,17 +712,37 @@ export function reverbImpulse(sampleRate, { decay, toneHz = 8000, gated = false,
     return ((t ^ (t >>> 14)) >>> 0) / 4294967296 * 2 - 1;
   };
   const channels = [new Float32Array(length), new Float32Array(length)];
-  for (const ch of channels) {
+  const plate = style === 'plate';
+  // How far the tail darkens: plates keep their top end longest.
+  const darken = plate ? 0.35 : 0.66;
+  // The dense tail fades in over this time (rooms and halls), after the early reflections.
+  const buildUp = plate || gated ? 0 : style === 'room' ? 0.012 : style === 'hall' ? 0.03 : 0.005;
+  channels.forEach((ch, c) => {
     let lp = 0;
     for (let i = 0; i < length; i++) {
       const time = i / sampleRate;
-      // Cutoff falls from toneHz to a third of it over the tail.
-      const cutoff = toneHz * (1 - 0.66 * Math.min(1, time / decay));
+      // Cutoff falls from toneHz over the tail.
+      const cutoff = toneHz * (1 - darken * Math.min(1, time / decay));
       const a = Math.exp((-2 * Math.PI * cutoff) / sampleRate);
       lp = (1 - a) * rand() + a * lp;
       const env = gated ? 1 - 0.3 * (time / seconds) : Math.exp((-6.9 * time) / decay); // -60 dB at `decay`
-      ch[i] = lp * env;
+      const fade = buildUp ? Math.min(1, time / buildUp) : 1;
+      ch[i] = lp * env * fade;
     }
-  }
+    if (style === 'room' || style === 'hall') {
+      // A few early reflections, different on each side.
+      const span = style === 'room' ? 0.025 : 0.07;
+      for (let n = 1; n <= 6; n++) {
+        const t = span * (n / 6) ** 1.3 * (1 + 0.08 * (c ? 1 : -1) * (n % 2 ? 1 : -1));
+        const i = Math.round(t * sampleRate);
+        if (i < length) ch[i] += (n % 2 ? 0.5 : -0.45) * 0.85 ** n;
+      }
+    }
+    if (style === 'spring') {
+      // The drip: each pass along the spring returns a quieter, darker copy.
+      const d = Math.round(0.033 * sampleRate);
+      for (let i = d; i < length; i++) ch[i] += 0.35 * ch[i - d];
+    }
+  });
   return channels;
 }
