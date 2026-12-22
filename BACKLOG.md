@@ -6,10 +6,10 @@ The first 15 use cases are the original list; 15 more were added to reach 30.
 Every tone is UNTESTED until Onni has played it on the pedal.
 
 <!-- progress -->
-**Passed so far: 64 of 15 genres, 32 of 30 use cases.** Scores are accuracy/specificity/usefulness.
+**Passed so far: 66 of 15 genres, 32 of 30 use cases.** Scores are accuracy/specificity/usefulness.
 <!-- /progress -->
 
-## Genres (72)
+## Genres (74)
 
 | # | id | Tone | Goal | Status |
 | --- | --- | --- | --- | --- |
@@ -85,6 +85,8 @@ Every tone is UNTESTED until Onni has played it on the pedal.
 | 70 | studio-groove | Los Angeles studio groove | A flatwound Precision straight into the desk and lightly squeezed: warm and full, just clear enough to follow double stops, slides and ghost notes through very rich chords. | passed, UNTESTED (9/8/8) |
 | 71 | slap-drummer | Two-handed thumb drumming | Very light strings struck like a snare, with the left hand slapping the gaps: a bright, tight slap with the clutter cut out of the middle but some wood left, so that running sixteenths stay readable. | passed, UNTESTED (8/8/8) |
 | 72 | memphis-soul | Memphis soul on a guitar amp | A flatwound Precision through a quiet guitar amp, with some direct sound under it: boxy, warm and dry, with every note exactly as long as it should be. | BLOCKED: Failed four reviews: accuracy stayed under 8. The famous one-speaker amp belongs to earlier sessions, and no source tells which amp was on the reference songs. |
+| 73 | piano-rock | Piano rock with a singing bass | A forceful bass in the space that a piano leaves: amp and direct together, punchy enough to lead the mix, and levelled a little so that grace notes and high fills sit near the hard notes. | passed, UNTESTED (8/8/8) |
+| 74 | nail-metal | Nail and pad metal on a five-string | Modern metal on a five-string with fingers only: down with the pad for weight, back with the nail for scrape, through an Ampeg on the edge of growl that leaves the low B clear under two guitars. | passed, UNTESTED (8/8/8) |
 
 ## Use cases (41)
 
