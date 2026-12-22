@@ -167,7 +167,8 @@ export function calibratePlan(plan, effect, values, results, opts = {}) {
     const depth = look(['DEPTH'], 'ampDepthDb');
     if (depth) { next.depth = clamp(1 - 10 ** (-depth.v / 20), 0, 1); used.push('depth'); }
   }
-  if (['chorus', 'phaser', 'lfofilter'].includes(plan.kind)) {
+  // A sequence's rate counts steps, not turns, so only an LFO filter's can be measured this way.
+  if (['chorus', 'phaser'].includes(plan.kind) || (plan.source === 'lfo' && !['steps', 'random'].includes(plan.wave))) {
     const rate = look(['RATE', 'SPEED'], 'pitchRateHz') ?? look(['RATE', 'SPEED'], 'ampRateHz');
     if (rate) { next.rate = rate.v; used.push('rate'); }
   }

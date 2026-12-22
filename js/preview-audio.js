@@ -49,6 +49,10 @@ function dspParams(p) {
       makeupDb: p.makeupDb ?? 0,
     };
     case 'synth': return { wave: p.wave, octave: p.octave, baseHz: p.baseHz, rangeHz: p.rangeHz, reso: p.reso, wet: 1, dry: 0 };
+    case 'envfilter': return {
+      source: p.source, type: p.type, poles: p.poles, base: p.base, octaves: p.octaves, down: p.down, sense: p.sense,
+      attackMs: p.attackMs, releaseMs: p.releaseMs, wave: p.wave, steps: p.steps, rate: p.rate, glideMs: p.glideMs, q: p.q, formant: p.formant,
+    };
     default: return {};
   }
 }
@@ -213,41 +217,35 @@ export function createEngine(ctx, { worklet = false } = {}) {
       return { input: comp, output, update };
     },
 
+    // Moving filters without AudioWorklet: a plain filter pushed by the playing level or
+    // an oscillator, in Hz. With it, js/preview-dsp.js SweepFilter does them (#188).
     envfilter(p) {
-      const input = gain();
+      if (worklet) return dsp(p);
       const filter = biquad(p.type, p.base, p.q);
-      input.connect(filter);
-      // Envelope follower: rectify, smooth, scale, and push the filter's frequency.
-      const rect = ctx.createWaveShaper();
-      rect.curve = curveOf('abs');
-      const smooth = biquad('lowpass', p.smoothHz, 0.5);
       const amount = gain(0);
-      series([input, rect, smooth, amount]);
       amount.connect(filter.frequency);
-      // Played notes average about 0.2 after rectifying (loops peak at 0.5): a GUESS.
+      const input = gain();
+      input.connect(filter);
+      let osc = null;
+      if (p.source === 'lfo') {
+        osc = lfo(p.wave === 'sine' || p.wave === 'tri' ? 'sine' : 'square', p.rate);
+        osc.connect(amount);
+      } else {
+        const rect = ctx.createWaveShaper();
+        rect.curve = curveOf('abs');
+        series([input, rect, biquad('lowpass', 10, 0.5), amount]);
+      }
       const update = (q) => {
-        set(filter.frequency, Math.max(20, q.base));
+        const top = q.base * 2 ** q.octaves;
+        const range = (top - q.base) * (q.down ? -1 : 1);
         set(filter.Q, q.q);
-        set(smooth.frequency, q.smoothHz);
-        set(amount.gain, q.range * 5);
+        set(filter.frequency, osc ? (top + q.base) / 2 : q.down ? top : q.base);
+        // Played notes average about 0.2 after rectifying (loops peak at 0.5): a GUESS.
+        set(amount.gain, osc ? range / 2 : range * Math.min(4, q.sense));
+        if (osc) set(osc.frequency, q.wave === 'steps' || q.wave === 'random' ? q.rate / 2 : q.rate);
       };
       update(p);
-      return { input, output: filter, update };
-    },
-
-    lfofilter(p) {
-      const filter = biquad(p.type, p.base, p.q);
-      const osc = lfo(p.wave, p.rate);
-      const depth = gain(0);
-      osc.connect(depth).connect(filter.frequency);
-      const update = (q) => {
-        set(filter.frequency, q.base + q.range / 2);
-        set(depth.gain, q.range / 2);
-        set(filter.Q, q.q);
-        set(osc.frequency, q.rate);
-      };
-      update(p);
-      return { input: filter, output: filter, update, stop: () => osc.stop() };
+      return { input, output: filter, update, stop: () => osc?.stop() };
     },
 
     // Clipping stages in series (a voiced drive has its own, js/preview-voicing.js;
@@ -494,13 +492,13 @@ export function createEngine(ctx, { worklet = false } = {}) {
         outputChannelCount: [1],
         channelCount: 1,
         channelCountMode: 'explicit',
-        processorOptions: { kind: 'shift', params: { semitones: p.voices[0].semitones } },
+        processorOptions: { kind: 'shift', params: { semitones: p.voices[0].semitones, harmony: p.harmony } },
       });
       const tone = biquad('lowpass', p.toneHz, 0.7);
       const output = gain(p.voices[0].level);
       node.connect(tone).connect(output);
       const update = (q) => {
-        node.port.postMessage({ semitones: q.voices[0].semitones });
+        node.port.postMessage({ semitones: q.voices[0].semitones, harmony: q.harmony });
         set(tone.frequency, q.toneHz);
         set(output.gain, q.voices[0].level);
       };
