@@ -6,7 +6,7 @@ The first 15 use cases are the original list; 15 more were added to reach 30.
 Every tone is UNTESTED until Onni has played it on the pedal.
 
 <!-- progress -->
-**Passed so far: 18 of 15 genres, 18 of 30 use cases.** Scores are accuracy/specificity/usefulness.
+**Passed so far: 18 of 15 genres, 19 of 30 use cases.** Scores are accuracy/specificity/usefulness.
 <!-- /progress -->
 
 ## Genres (26)
@@ -71,6 +71,6 @@ Every tone is UNTESTED until Onni has played it on the pedal.
 | 25 | loop-layering | Loop layering | A soft, spacious layer to stack on top of a bass loop: no real low end, a quiet wobbling echo and a large hall, so a third and a fourth part still fit. | passed, UNTESTED (8/8/8) |
 | 26 | dynamic-fingers | Even out uneven fingers | Level a player's own dynamics while keeping the feel of the attack. | todo |
 | 27 | ballad | Slow ballad sustain | The sound of old flatwounds played with a pick: a dark, round note with a small click in front, on a line that is plain under the verse and sings a slide or a high fill between vocal phrases. | BLOCKED: Failed four reviews. The remaining conflict is between dark flatwound notes and a clear pick click; each fix for one side weakened the other. |
-| 28 | clean-to-dirty | Clean-to-dirty by touch | One sound that is nearly clean when you play softly and growls when you dig in: thick in the middle, short on top, with no compressor to even out your hands. | in progress |
+| 28 | clean-to-dirty | Clean-to-dirty by touch | One sound that is nearly clean when you play softly and growls when you dig in: thick in the middle, short on top, with no compressor to even out your hands. | passed, UNTESTED (8/8/8) |
 | 29 | tremolo-texture | Tremolo and vibe texture | A moving, rippling part for a verse without chords from the band. | todo |
 | 30 | church-low-volume | Low-volume worship set | Full and warm at low stage volume, with pads and in quiet verses. | todo |

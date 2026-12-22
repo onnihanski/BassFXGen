@@ -19,7 +19,7 @@
     {"label": "CONFIRMED", "text": "The way he plays, the distortion comes from the fingers anyway, he says.", "sources": [1]},
     {"label": "CONFIRMED", "text": "He chose the Gibson EB-3 for a particular kind of distorted sound, and to bend the strings like a guitarist.", "sources": [2]},
     {"label": "CONFIRMED", "text": "In his early days he always played with a loud, distorted tone, he says.", "sources": [3]},
-    {"label": "DISPUTED", "text": "Why his speakers blew. One time he blames playing too loud and too hard, another time his very physical attack and not the loudness.", "sources": [2, 3]},
+    {"label": "DISPUTED", "text": "Why his speakers blew. One time he blames playing too loud and too hard, another time his very physical attack more than the loudness.", "sources": [2, 3]},
     {"label": "DISPUTED", "text": "How dirty he wanted to be in Cream. He chose the EB-3 for its distorted sound, but also says that in Cream he wanted to narrow his sound down and play nicer tones.", "sources": [2, 3]},
     {"label": "CONFIRMED", "text": "In 2014 he says his amp settings typically look like a frown: middle up, highs and lows down.", "sources": [3]},
     {"label": "CONFIRMED", "text": "He likes really light strings, so he can bend them; the gear list beside the 2014 interview says medium roundwounds, .050 to .105.", "sources": [3]},
@@ -42,5 +42,6 @@
   ],
   "myBass": "Neck pickup for the woofy side of a Gibson, tone knob half open. The low B breaks up sooner than the other strings, so touch it lightly (MY GUESS).",
   "tooMuddy": {"text": "Less low end into the drive, so hard notes growl instead of flapping.", "slot": 1, "knob": "120Hz", "value": -4},
-  "tooThin": {"text": "More clean bass under the growl, at the price of a softer switch between the two.", "slot": 2, "knob": "BLEND", "value": 65}
+  "tooThin": {"text": "More clean bass under the growl, at the price of a softer switch between the two.", "slot": 2, "knob": "BLEND", "value": 65},
+  "review": {"result": "PASS", "attempt": 3, "date": "2026-12-22", "scores": {"accuracy": 8, "specificity": 8, "usefulness": 8}, "objection": "No source ties the bass, amp or signal path to either Cream song, and nothing shows that BLUEBERRY DRIVE really goes from clean to dirty with touch, so the core promise is a guess.", "weakest": "HIGH EQ at 3.2 kHz: the third cut in the highs in a row, so hard notes lose some of their growl.", "changedAfter": "Wording only: one claim softened."}
 }
