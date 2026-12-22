@@ -1,0 +1,53 @@
+{
+  "id": "goth",
+  "kind": "genre",
+  "name": "Cold gothic pulse",
+  "goal": "A steady picked eighth-note line that carries a sparse, dark song by itself: a clean valve amp made cold and hollow by a slow, clearly heard flanger, with a little bright distance around it.",
+  "status": "UNTESTED",
+  "patchName": "Cold Gothic",
+  "note": "UNTESTED. Best in stereo from both OUTPUT jacks: the chorus and the room lose their width in mono. Keep the picking even and let the modulation do the moving.",
+  "references": [
+    {"song": "A Forest", "artist": "The Cure", "year": 1980, "player": "Simon Gallup"},
+    {"song": "Play for Today", "artist": "The Cure", "year": 1980, "player": "Simon Gallup"}
+  ],
+  "sources": [
+    {"n": 1, "type": "engineer", "title": "Classic Tracks: The Cure 'A Forest', with producer Mike Hedges, by Richard Buskin (Sound On Sound, 2004)", "url": "https://www.soundonsound.com/techniques/classic-tracks-the-cure-a-forest", "opened": "2026-12-21"},
+    {"n": 2, "type": "article", "title": "A Is For 'A Forest', by Simon Price (The Quietus, 2023)", "url": "https://thequietus.com/culture/books/the-cure-a-forest-simon-price/", "opened": "2026-12-21"},
+    {"n": 3, "type": "reference", "title": "A Forest (Wikipedia)", "url": "https://en.wikipedia.org/wiki/A_Forest", "opened": "2026-12-21"},
+    {"n": 4, "type": "article", "title": "Recording Wild Mood Swings, by Nigel Humberstone (Sound On Sound, 1996)", "url": "https://www.soundonsound.com/people/cure-recording-wild-mood-swings", "opened": "2026-12-21"},
+    {"n": 5, "type": "reference", "title": "Simon Gallup (Wikipedia, citing Bass Player, October 2004)", "url": "https://en.wikipedia.org/wiki/Simon_Gallup", "opened": "2026-12-21"}
+  ],
+  "claims": [
+    {"label": "CONFIRMED", "text": "On the Seventeen Seconds sessions Gallup's bass went through an Ampeg SVT.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "Producer Mike Hedges says he collected every flanger and chorus he could find in the studio. He first used flangers to make choruses, and then started using the flangers as flangers.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "On A Forest he thinks as many as seven flangers were running on 'envelope'.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "He says the flanging on the album is on the bass and the guitars, and that you hear it most on the cymbal crashes.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "Hedges talks about reverbs and delays for shape and size when he describes the drum kit, not the bass.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "Gallup's line underpins A Forest: outside the bridge, the same chord progression goes on all through the song.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "Gallup has said the line was influenced by Jean-Jacques Burnel of The Stranglers.", "sources": [2, 3]},
+    {"label": "CONFIRMED", "text": "On the album version the instruments leave one by one and the bass guitar closes the song.", "sources": [3]},
+    {"label": "CONFIRMED", "text": "His gear list for the 1996 album has an Ampeg SVT 200T head and Boss pedals, with no pedal models named.", "sources": [4]},
+    {"label": "CONFIRMED", "text": "Wikipedia, citing a 2004 Bass Player interview, lists a Boss BF-2 flanger and CE-5 chorus among his pedals, and the Gibson Thunderbird as his favourite bass.", "sources": [5]},
+    {"label": "DISPUTED", "text": "How many flangers are on A Forest: Hedges says as many as seven in Sound On Sound, while Simon Price says he once estimated five. Neither says how many of them were on the bass.", "sources": [1, 2]},
+    {"label": "MY GUESS", "text": "Which bass and strings he used in 1980, and whether the amp was miked or also recorded direct: no opened source says.", "sources": []},
+    {"label": "MY GUESS", "text": "Playing with a pick is our choice for this patch. Almost nothing in the sources is about the bass on Play for Today: it is here because it comes from the same sessions, with the same amp and producer.", "sources": []},
+    {"label": "MY GUESS", "text": "One flanger stands in for a room full of them. BASS VINTAGE FLANGER is modelled on an MXR, not on a Boss, and has a fixed RATE, so it can't follow the notes as Hedges' envelope setting did.", "sources": []},
+    {"label": "MY GUESS", "text": "The chorus and the reverb on the bass are our choice. No source puts either on his bass in 1980; the chorus pedal on his list is from 2004. Every knob value is ours.", "sources": []}
+  ],
+  "slots": [
+    {"effect": "ampg-svt", "why": "His SVT, clean. GAIN is a little under the starting value of 30 so that nothing growls. TREBLE +5 and MID +4 at 800 Hz give the pick an edge, because the flanger needs overtones to work on. BASS -2 keeps the repeated notes lean.", "values": {"BASS": -2, "MID-FREQ": "800 Hz", "MID": 4, "TREBLE": 5, "GAIN": 24, "ULTRA": "OFF", "VOL": 72, "BLEND": 100}},
+    {"effect": "bass-vintage-flanger", "why": "The signature of the record, and the effect that leads here. DEPTH goes up from 47 so that the sweep is clearly heard. RATE is just under the starting value of 7, for a slow turn under a fast line. RESO is down from 8 to 6: still hollow, but the notes stay readable. LOCUT stays at 60 Hz, so nearly the whole note moves, unlike in the flanged riff patch.", "values": {"DEPTH": 66, "RATE": 6, "RESO": 6, "LOCUT": "60 Hz"}},
+    {"effect": "bass-stereo-chorus", "why": "Only for width: it spreads the top of the note to both sides (MY GUESS). DEPTH, MIX and RATE are all under the starting values of 75, 76 and 27, and LOCUT is up from 180 to 280 Hz, so that it doesn't hide the flanger or loosen the bottom.", "values": {"DEPTH": 40, "RATE": 22, "LOCUT": "280 Hz", "MIX": 30}},
+    {"effect": "brght-hall-reverb", "why": "A little cold distance (MY GUESS; no source puts reverb on this bass). TONE goes up from 5 to 7 for a hard, bright space. DECAY is close to the starting value of 10, long enough to be heard after the last note. MIX is less than half of the 46 it starts from, so that fast eighth notes stay apart.", "values": {"PRE DLY": 24, "DECAY": 9, "TONE": 7, "MIX": 20}}
+  ],
+  "overflow": {"risk": "medium", "note": "An amp model, two modulation effects and a hall reverb. If PROCESS OVERFLOW shows, take the reverb out first."},
+  "play": [
+    "Pick steady eighth notes near the bridge, all at the same strength. The line should feel like a machine, with the movement in the sound.",
+    "Hold each note for its full length, right up to the next one. The flanger needs something to work on.",
+    "Let the bass be the last thing heard, as on the album version of A Forest: stop, and let the room ring out."
+  ],
+  "myBass": "A Forest is in A minor. On your five-string, play it from the open A or the 5th fret of the E string. The B string's low notes blur sooner in the flanger and the reverb (MY GUESS). Use the bridge pickup or both, with the tone knob fully open and fresh roundwounds: a passive bass needs all its treble here.",
+  "tooMuddy": {"text": "Less bottom going into the flanger.", "slot": 1, "knob": "BASS", "value": -8},
+  "tooThin": {"text": "Keeps the low part of the note out of the flanger, so it stands still and sounds heavier.", "slot": 2, "knob": "LOCUT", "value": "280 Hz"},
+  "review": {"result": "PASS", "attempt": 2, "date": "2026-12-22", "scores": {"accuracy": 9, "specificity": 8, "usefulness": 8}, "objection": "Only the SVT and the flanging on the bass come from the sources. The chorus, the reverb, the pick and every knob value are guesses, and nothing opened describes the bass sound on Play for Today.", "weakest": "BASS STEREO CHORUS in slot 3: a second sweep that no source supports for 1980. At MIX 30 it adds little except width.", "changedAfter": "After the pass, only the wording of the goal changed (the space is distant, not small)."}
+}

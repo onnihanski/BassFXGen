@@ -6,10 +6,10 @@ The first 15 use cases are the original list; 15 more were added to reach 30.
 Every tone is UNTESTED until Onni has played it on the pedal.
 
 <!-- progress -->
-**Passed so far: 26 of 15 genres, 30 of 30 use cases.** Scores are accuracy/specificity/usefulness.
+**Passed so far: 27 of 15 genres, 30 of 30 use cases.** Scores are accuracy/specificity/usefulness.
 <!-- /progress -->
 
-## Genres (34)
+## Genres (35)
 
 | # | id | Tone | Goal | Status |
 | --- | --- | --- | --- | --- |
@@ -47,6 +47,7 @@ Every tone is UNTESTED until Onni has played it on the pedal.
 | 32 | rap-metal | Rap metal | One riff on the bass that a whole field can jump to: a clean, deep rig that is always on, and a dirty one on top of it that is raw but not fizzy. | passed, UNTESTED (8/8/8) |
 | 33 | dance-punk | Dance-punk stacks | Fast picked riffs that are the bass and the guitar at once: a pushed solid-state amp with a sharp attack, spread wide by a chorus, over a firm plain bottom you can dance to. | passed, UNTESTED (8/8/8) |
 | 34 | ambient-dub | Ambient dub depths | A huge, slow bottom for long pieces: the low half of the bass turned up far over the rest, with quiet harmonics on open strings drifting and echoing above it. | BLOCKED: Failed four reviews. The B2 Four has no filter that surely stands still like his, and each stand-in failed for another reason. The last reviewer proposes SPLITTER 125 Hz, LO 80, HI 44 with chorus LOCUT 120 Hz: a good place to start again. |
+| 35 | goth | Cold gothic pulse | A steady picked eighth-note line that carries a sparse, dark song by itself: a clean valve amp made cold and hollow by a slow, clearly heard flanger, with a little bright distance around it. | passed, UNTESTED (9/8/8) |
 
 ## Use cases (40)
 
