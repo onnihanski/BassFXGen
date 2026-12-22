@@ -6,7 +6,7 @@ The first 15 use cases are the original list; 15 more were added to reach 30.
 Every tone is UNTESTED until Onni has played it on the pedal.
 
 <!-- progress -->
-**Passed so far: 23 of 15 genres, 23 of 30 use cases.** Scores are accuracy/specificity/usefulness.
+**Passed so far: 23 of 15 genres, 24 of 30 use cases.** Scores are accuracy/specificity/usefulness.
 <!-- /progress -->
 
 ## Genres (30)
@@ -37,7 +37,7 @@ Every tone is UNTESTED until Onni has played it on the pedal.
 | 22 | stoner | Desert valve overdrive | The thick, creamy growl of a big valve amp with every tone knob turned up, tuned low, where one string drones while others move. No fuzz pedal. | passed, UNTESTED (8/8/8) |
 | 23 | djent | Djent split | A mostly clean, level low end with grind only on top of it, so a very low string keeps its pitch while the attack grinds along with the guitars. | passed, UNTESTED (8/8/8) |
 | 24 | psychedelic | Echo-driven space rock | One picked note turned into a galloping riff by a tape-style echo: bright and hypnotic, with repeats nearly as loud as the note itself. | passed, UNTESTED (8/9/8) |
-| 25 | dub | Dub | Round, dark bass straight into the desk, with an echo that you throw on a single note at the end of a phrase while the rest stays dry. | in progress |
+| 25 | dub | Dub | Round, dark bass straight into the desk, with an echo that you throw on a single note at the end of a phrase while the rest stays dry. | BLOCKED: Four reviews without a pass. The whole tone depends on HOLD DELAY letting its repeats fade after the footswitch is released, and Zoom only writes that the sound is held. A short test on the pedal would settle it. |
 | 26 | alt-rock | Alternative rock fuzz wall | A fuzz bass that leads the song: a clean low end, a thick fuzz on top of it and a nasal, biting edge, so fast sixteenth-note riffs stay readable. | passed, UNTESTED (9/8/8) |
 | 27 | hard-rock | Hard rock with chorus | A percussive pick tone with solid lows, a crisp top and a slow chorus, for a bass part that opens the song and then has to fit between two loud guitars. | passed, UNTESTED (9/8/8) |
 | 28 | speed-rock | Loud and fast rock and roll | One bass that fills the space of a rhythm guitar: a big valve amp turned up until it growls, with only the middle left on, so chords and ringing open strings come through as one roar. | passed, UNTESTED (8/9/8) |
@@ -80,4 +80,4 @@ Every tone is UNTESTED until Onni has played it on the pedal.
 | 30 | church-low-volume | Low-volume worship set | Full and warm at low stage volume, with pads and in quiet verses. | todo |
 | 31 | flanged-riff | Flanged riff over drums | A high, picked bass riff with room around it, over drums and little else, washed in a slow flanger sweep and its own repeats, while the bottom of each note stays put. | passed, UNTESTED (9/8/8) |
 | 32 | muted-sixteenths | Muted sixteenth notes | Fast finger sixteenths where the muted and ghosted notes stay audible beside the pitched ones: fat at the bottom, clear on top, light in the middle, and dry. | BLOCKED: Four reviews without a pass. Each compressor setting either flattened the accents or left the ghost notes too quiet. The last reviewer's version (LOCOMP 28, HICOMP 28, VOL 78, amp MID -1) is the place to start again. |
-| 33 | lead-bass | Lead bass in a trio | Fill the space of a second guitar with a busy, clear bass line: squeezed so it sustains, through a clean solid-state amp set flat, with a small lift in the middle and everything you don't play muted by hand. | in progress |
+| 33 | lead-bass | Lead bass in a trio | Fill the space of a second guitar with a busy, clear bass line: squeezed so it sustains, through a clean solid-state amp set flat, with a small lift in the middle and everything you don't play muted by hand. | passed, UNTESTED (8/8/8) |

@@ -18,7 +18,7 @@
     {"n": 5, "type": "reference", "title": "John Entwistle's strings, picks and action, with dated quotes (Whotabs)", "url": "https://thewho.net/whotabs/gear/bass/bassmisc.html", "opened": "2026-12-21"}
   ],
   "claims": [
-    {"label": "DISPUTED", "text": "Which bass is on Quadrophenia. In 1996 he says a Gibson Thunderbird (Total Guitar). In 1974, much closer to the record, he says he used a cross between a Thunderbird and a Precision from about Who's Next on (Guitarist). In 1994 he names both kinds (Guitar World).", "sources": [1]},
+    {"label": "DISPUTED", "text": "Which bass is on Quadrophenia. In 1996 he says a Gibson Thunderbird (Total Guitar). In 1974, much closer to the record, he says he used a cross between a Thunderbird and a Precision from about Who's Next on (Guitarist). In 1994 he says he changed to Thunderbirds around Quadrophenia (Guitar World).", "sources": [1]},
     {"label": "CONFIRMED", "text": "He calls the sound of those sessions a very straight bass sound in the studio, with Sunn amps. (Total Guitar, 1996)", "sources": [1]},
     {"label": "CONFIRMED", "text": "In 1994 he names Live at Leeds as the one album of that time that caught his bass sound. So the studio record is not how he sounded on stage.", "sources": [3]},
     {"label": "CONFIRMED", "text": "The gear page lists Sunn Coliseum heads for 1972 to 1974, and calls the Coliseum Bass solid-state. On stage from October 1973 a crossover sent low, middle and high ranges to different amps. One amp model can't copy that.", "sources": [1]},
@@ -48,5 +48,6 @@
   ],
   "myBass": "New roundwounds, both pickups or the neck pickup, tone knob open. Your passive pickups are close to his basses in that they have no preamp. Play the runs on the D and G strings and keep the low B for a last, long root.",
   "tooMuddy": {"text": "Less low end from the amp.", "slot": 3, "knob": "BASS", "value": 38},
-  "tooThin": {"text": "More weight from the amp.", "slot": 3, "knob": "BASS", "value": 66}
+  "tooThin": {"text": "More weight from the amp.", "slot": 3, "knob": "BASS", "value": 66},
+  "review": {"result": "PASS", "attempt": 4, "date": "2026-12-22", "scores": {"accuracy": 8, "specificity": 8, "usefulness": 8}, "objection": "The two pieces that make the bass 'lead', the lift at 800 Hz and the compressor, are not documented on the 1973 record, and no source describes the bass sound on 5:15. The file says so openly. All five sources are pages of one site, although they quote separate interviews.", "weakest": "The 800 Hz lift: the only effect with no source behind it, and 3 dB is timid for the job of filling a second guitar's space.", "changedAfter": "Wording only: one 1994 quote softened."}
 }

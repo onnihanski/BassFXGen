@@ -47,5 +47,6 @@
   ],
   "myBass": "Neck pickup alone, tone knob open at first, because the filter already takes the top off. With real flatwounds set HIGH EQ to 2.0 kHz. The low B is at home here, but don't throw an echo on it: the repeats pile up into rumble. Throw on the A string or higher.",
   "tooMuddy": {"text": "Opens the filter, so the dry note and its echoes both get their middle back. If only the echoes blur, take REPEAT in slot 4 down to 36 instead.", "slot": 2, "knob": "FREQ", "value": "1.8 kHz"},
-  "tooThin": {"text": "More weight under the whole sound, before the echo.", "slot": 3, "knob": "GAIN", "value": 6}
+  "tooThin": {"text": "More weight under the whole sound, before the echo.", "slot": 3, "knob": "GAIN", "value": 6},
+  "review": {"result": "BLOCKED", "attempt": 4, "date": "2026-12-22", "scores": {"accuracy": 8, "specificity": 8, "usefulness": 7}, "objection": "The one feature that makes this dub and not roots reggae is the thrown echo, and it rests on a guess about what HOLD DELAY does when you let go of the footswitch.", "weakest": "HOLD DELAY as the only way to throw the echo, with an incomplete fallback to DELAY.", "reason": "Four reviews without a pass. The whole tone depends on HOLD DELAY letting its repeats fade after the footswitch is released, and Zoom only writes that the sound is held. A short test on the pedal would settle it."}
 }
