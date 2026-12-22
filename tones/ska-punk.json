@@ -1,0 +1,54 @@
+{
+  "id": "ska-punk",
+  "kind": "genre",
+  "name": "Ska-punk runner",
+  "goal": "Fast picked walking lines that lead the band: a clean studio preamp, a light push from an overdrive and a valve Bassman that only roughens when you dig in, so every note of a run is heard.",
+  "status": "UNTESTED",
+  "patchName": "Ska Punk",
+  "note": "UNTESTED. The dirt follows your pick: light for the off-beat verses, hard for the runs. Dirty even when you play lightly? Lower VOL on RC DRIVE to 52, then GAIN on B-MAN100 to 36.",
+  "references": [
+    {"song": "Maxwell Murder", "artist": "Rancid", "year": 1995, "player": "Matt Freeman"},
+    {"song": "Time Bomb", "artist": "Rancid", "year": 1995, "player": "Matt Freeman"}
+  ],
+  "sources": [
+    {"n": 1, "type": "rig rundown", "title": "Rig Rundown: Rancid's Matt Freeman, by Chris Kies (Premier Guitar, 2024)", "url": "https://www.premierguitar.com/videos/rig-rundown/matt-freeman", "opened": "2026-12-21"},
+    {"n": 2, "type": "interview", "title": "How Matt Freeman became one of punk's most iconic bassists, by Brian Fox (Guitar World)", "url": "https://guitarworld.com/artists/bassists/matt-freeman-rancid", "opened": "2026-12-21"},
+    {"n": 3, "type": "interview", "title": "Just Another Fan on Stage: An Interview with Matt Freeman, by James Orme (SLUG, 2004)", "url": "https://www.slugmag.com/music/interviews/music-interviews/just-another-fan-on-stage-an-interview-with-matt-freeman/", "opened": "2026-12-21"},
+    {"n": 4, "type": "article", "title": "Rancid's Matt Freeman Is Opening a Reverb Shop (Reverb, 2022)", "url": "https://reverb.com/news/rancids-matt-freeman-is-opening-a-reverb-shop", "opened": "2026-12-21"},
+    {"n": 5, "type": "interview", "title": "Lockdown Check-In With Matt Freeman, by Jon D'Auria (Bass Magazine, 2020)", "url": "https://bassmagazine.com/bass-magazine-lockdown-check-in-with-matt-freeman/", "opened": "2026-12-21"},
+    {"n": 6, "type": "reference", "title": "...And Out Come the Wolves (Wikipedia)", "url": "https://en.wikipedia.org/wiki/...And_Out_Come_the_Wolves", "opened": "2026-12-21"}
+  ],
+  "claims": [
+    {"label": "CONFIRMED", "text": "In 2024 his bass went into an Avalon U5 preamp, then a Way Huge Pork Loin overdrive set to push the amp, then two Fender Bassman 800 heads with 8x10 cabinets.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "The strings in that rig are Fender nickel-plated steel, 45 to 105.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "His main basses are Fender Precisions; the studio one is a 1977 he bought in 1984.", "sources": [1, 2]},
+    {"label": "CONFIRMED", "text": "He picks near the neck, which he says helps with speed, and uses medium-thin Dunlop picks.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "Guitar World describes his live sound as a burnished tube tone, and points to the rolling ska grooves of Time Bomb.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "He says he plays the Maxwell Murder solo by throwing as hard as he can and letting it fly.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "He names Horace Panter of The Specials as a big influence.", "sources": [3]},
+    {"label": "CONFIRMED", "text": "On the tours for the album with both songs his main bass was a 1995 Ibanez TR.", "sources": [4]},
+    {"label": "CONFIRMED", "text": "In 2020 he usually practised through a 1964 Ampeg B-15N, which doesn't work well with pedals, so he also used a Fender Bassman 100T with a 1x15 cabinet.", "sources": [5]},
+    {"label": "CONFIRMED", "text": "Both songs are on ...And Out Come the Wolves, released in 1995.", "sources": [6]},
+    {"label": "DISPUTED", "text": "What was recorded in 1995: no opened source gives the amp or the bass on either song. The Ibanez is documented for the tours, not for the album. Here the order of preamp and overdrive follows his 2024 rig, and the amp is closer to the valve Bassman he had at home in 2020.", "sources": [1, 4, 5]},
+    {"label": "MY GUESS", "text": "DI-5 PREAMP is Zoom's model of the Avalon U5, so the first slot is his own preamp. B-MAN100 is Zoom's Bassman 100; that it is close to his 100T is a guess. Zoom has no Pork Loin: RC DRIVE, a booster that goes up to a light drive, does its job of pushing the amp.", "sources": []},
+    {"label": "MY GUESS", "text": "Time Bomb shows the light walking half of this tone, and Maxwell Murder the hard runs.", "sources": []},
+    {"label": "MY GUESS", "text": "Every knob value, and the EQ at the end. No opened source gives a setting.", "sources": []}
+  ],
+  "slots": [
+    {"effect": "di-5-preamp", "why": "His preamp, first as in his rig, and clean. GAIN is a little under the starting value of 60 so that hard strokes don't clip here: the dirt should come later, from the amp. TONE stays OFF because the drive and the amp shape the sound.", "values": {"GAIN": 54, "TONE": "OFF", "HICUT": "OFF", "VOL": 80}},
+    {"effect": "rc-drive", "why": "The push. GAIN is less than half of the starting value of 58, for a nearly clean boost, and VOL goes up from 48 to 64, because driving the amp is the whole point. BASS is down from 48 so that low notes don't turn to mud in the amp on fast runs; TREBLE is up a little for the pick.", "values": {"GAIN": 28, "BASS": 40, "TREBLE": 56, "VOL": 64}},
+    {"effect": "b-man100", "why": "The valve amp, on the edge. GAIN is under the starting value of 55, because the push comes from the pedal before it, so the amp cleans up when you play lighter. MID goes from 55 to 72 at 630 Hz, where a run is heard between two guitars. BLEND 88 keeps a little of the signal from before the amp, for the start of each note.", "values": {"BASS": 48, "MID-FREQ": "630 Hz", "MID": 72, "TREBLE": 60, "GAIN": 46, "DEEP": "OFF", "VOL": 54, "BLEND": 88}},
+    {"effect": "bass-parametric-eq", "why": "A small cut after the amp. Picking near the neck is round and heavy, and this clears the notes of a walking line without making the sound thin (MY GUESS).", "values": {"FREQ": "200 Hz", "Q": 1, "GAIN": -3, "VOL": 82}}
+  ],
+  "overflow": {"risk": "low", "note": "A preamp, a booster, one amp model and an EQ."},
+  "play": [
+    "Pick over the end of the neck, as he does, with a medium-thin pick and a loose wrist.",
+    "For a ska verse, walk in quarter notes and stop each one just before the next. Pick lightly, so the amp stays clean.",
+    "For the runs, change to strict alternate picking and hit harder. The amp then gives the burr by itself.",
+    "Aim for the first beat of each chord and fill the way there with scale notes and a chromatic step. That is what keeps a busy line useful to the band."
+  ],
+  "myBass": "Play Time Bomb and Maxwell Murder from the E string up: neither needs your B string, so rest your thumb on it to keep it quiet. Neck pickup alone or favoured, because he plays Precisions and picks near the neck. Passive pickups suit the preamp in front. If they are quiet and the amp never roughens, raise VOL on RC DRIVE to 76.",
+  "tooMuddy": {"text": "A deeper cut at 200 Hz, where fast low notes run together.", "slot": 4, "knob": "GAIN", "value": -7},
+  "tooThin": {"text": "More bottom from the amp, under the picking.", "slot": 3, "knob": "BASS", "value": 66},
+  "review": {"result": "PASS", "attempt": 2, "date": "2026-12-22", "scores": {"accuracy": 8, "specificity": 8, "usefulness": 8}, "objection": "The tone is built on a 2024 live rig with the amp swapped for a different Bassman. No source gives any amp, bass or setting for the two songs from 1995.", "weakest": "BASS PARAMETRIC EQ in slot 4: no researched rig has it, and it mostly repeats what the drive and the amp already do to the lows.", "changedAfter": "After the pass, only the note was reworded."}
+}
