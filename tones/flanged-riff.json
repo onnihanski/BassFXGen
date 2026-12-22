@@ -1,0 +1,47 @@
+{
+  "id": "flanged-riff",
+  "kind": "use-case",
+  "name": "Flanged intro riff",
+  "goal": "Open a long, heavy song alone: one high, picked bass figure soaked in a slow sweep and its own repeats, wet enough to be the whole arrangement until the drums come in.",
+  "status": "UNTESTED",
+  "patchName": "Slow Sweep",
+  "note": "UNTESTED. Set the delay to your song's tempo first. Let the note ring and wait for the sweep: at this RATE it should be slow (MY GUESS).",
+  "references": [
+    {"song": "Fear Inoculum", "artist": "Tool", "year": 2019, "player": "Justin Chancellor"},
+    {"song": "Invincible", "artist": "Tool", "year": 2019, "player": "Justin Chancellor"}
+  ],
+  "sources": [
+    {"n": 1, "type": "interview", "title": "Justin Chancellor: transcendence and time (Jon D'Auria, Bass Magazine, 2019)", "url": "https://bassmagazine.com/issues/issue-5/justin-chancellor-transcendence-and-time/", "opened": "2026-12-21"},
+    {"n": 2, "type": "interview", "title": "Tool's Justin Chancellor (Joel McIver, MusicRadar, 2019)", "url": "https://musicradar.com/news/tools-justin-chancellor-we-wouldnt-be-satisfied-with-something-that-wasnt-taken-as-far-as-we-could-take-it", "opened": "2026-12-21"},
+    {"n": 3, "type": "rig rundown", "title": "Rig rundown: Tool's Justin Chancellor (Chris Kies, Premier Guitar, 2024)", "url": "https://www.premierguitar.com/videos/rig-rundown/justin-chancellor", "opened": "2026-12-21"},
+    {"n": 4, "type": "article", "title": "The gear of Tool (Paul Kobylensky, Reverb, 2019)", "url": "https://reverb.com/news/the-gear-of-tool-adam-jones-justin-chancellor-danny-carey", "opened": "2026-12-21"},
+    {"n": 5, "type": "interview", "title": "Justin Chancellor on Ernie Ball's Striking a Chord podcast (transcript, 2019)", "url": "https://www.ernieball.com/strikingachord/justin-chancellor", "opened": "2026-12-21"}
+  ],
+  "claims": [
+    {"label": "CONFIRMED", "text": "For the beginning of Fear Inoculum he used a delay and a flange pedal. The interviewer hears it as soaked heavily in both.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "For the solo in Invincible he lists delay, flanger, chorus, distortion and an octave setting on a Whammy together. It is a lead part in the middle of the song, so it is a reference for the pairing and not for an intro.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "The flanger is a Boss BF-2, which another article says he uses heavily, and the delay in 2019 was a Boss DD-3.", "sources": [1, 4]},
+    {"label": "CONFIRMED", "text": "He plays with a pick and hits it pretty hard. The pick is a 1 mm Dunlop Tortex.", "sources": [3, 5]},
+    {"label": "CONFIRMED", "text": "His main bass is a Wal four-string.", "sources": [1, 2]},
+    {"label": "CONFIRMED", "text": "The Wal's pickups are credited with the cut and presence to get through the mix.", "sources": [4]},
+    {"label": "CONFIRMED", "text": "He runs a clean and a dirty Gallien-Krueger amp side by side.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "In the studio he also records a direct signal without effects, so there is always a clean bass to balance against.", "sources": [5]},
+    {"label": "CONFIRMED", "text": "His strings on the album were Ernie Ball, about .045 to .110.", "sources": [1, 5]},
+    {"label": "DISPUTED", "text": "Whether the flanger was still on his board in 2024. The rig rundown's text goes through his delays, wah, Whammy and tremolo without a flanger, but its list of his gear has the Boss BF-2. This tone follows the 2019 album.", "sources": [1, 3]},
+    {"label": "MY GUESS", "text": "The settings, the delay time and the order. He names the pedals but no knobs, and doesn't say which comes first.", "sources": []},
+    {"label": "MY GUESS", "text": "Which notes he plays and where on the neck. The playing tips are ours and are not his part.", "sources": []}
+  ],
+  "slots": [
+    {"effect": "bass-vintage-flanger", "why": "His flanger. The pedal has no Boss BF-2; this one is modelled on the MXR M-117R. DEPTH goes up from 47 and RATE down from 7, for one long, wide sweep instead of a wobble. RESO stays at its starting value of 8, which is already strong, because the intro is meant to sound soaked. LOCUT goes up from 60 to 180 Hz so that the bottom of each note stays put, the job his clean amp and direct signal do for him.", "values": {"DEPTH": 72, "RATE": 3, "RESO": 8, "LOCUT": "180 Hz"}},
+    {"effect": "delay", "why": "His digital delay, after the flanger, so each repeat carries on the sweep it was played in (MY GUESS). 440 ms is a dotted eighth note at about 102 beats per minute. REPEAT is well over its starting value of 30 for a trail that lasts to the next phrase. MIX stays at 70, for the soaked sound.", "values": {"TIME": 440, "MODE": "SHORT", "REPEAT": 42, "MIX": 70}}
+  ],
+  "overflow": {"risk": "low", "note": "A flanger and a delay, no drive."},
+  "play": [
+    "Pick a short figure on the two highest strings, let the notes ring, and leave gaps the delay can fill. If the repeats bury the pick, lower MIX towards 55.",
+    "Turn the flanger off when the full riff starts, and keep the delay for the breaks.",
+    "To set TIME for a dotted eighth, divide 45000 by the tempo. For 90 beats per minute that is 500. For 75 and slower it goes over 599, so set MODE to LONG, which moves in steps of 10."
+  ],
+  "myBass": "Bridge pickup, tone knob open: a flanger needs highs to work on (MY GUESS). Your G string is where the sweep is clearest. Low notes stay out of the sweep, but the delay repeats them in full, so use the low B for one long note at a time.",
+  "tooMuddy": {"text": "Fewer repeats, so the figure stays readable.", "slot": 2, "knob": "REPEAT", "value": 20},
+  "tooThin": {"text": "Leaves more of the note out of the sweep, for a fuller bottom.", "slot": 1, "knob": "LOCUT", "value": "400 Hz"}
+}

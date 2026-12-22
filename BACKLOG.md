@@ -6,7 +6,7 @@ The first 15 use cases are the original list; 15 more were added to reach 30.
 Every tone is UNTESTED until Onni has played it on the pedal.
 
 <!-- progress -->
-**Passed so far: 19 of 15 genres, 19 of 30 use cases.** Scores are accuracy/specificity/usefulness.
+**Passed so far: 19 of 15 genres, 20 of 30 use cases.** Scores are accuracy/specificity/usefulness.
 <!-- /progress -->
 
 ## Genres (26)
@@ -39,8 +39,9 @@ Every tone is UNTESTED until Onni has played it on the pedal.
 | 24 | psychedelic | Psychedelic rock | One picked note turned into a galloping riff by a tape-style echo: bright and hypnotic, with repeats nearly as loud as the note itself. | passed, UNTESTED (8/9/8) |
 | 25 | dub | Dub | Sub-heavy bass with echoes that can be thrown at the end of a phrase. | todo |
 | 26 | alt-rock | Alternative rock | A fuzz bass that leads the song: a clean low end, a thick fuzz on top of it and a nasal, biting edge, so fast sixteenth-note riffs stay readable. | passed, UNTESTED (9/8/8) |
+| 27 | hard-rock | Hard rock with chorus | A percussive pick tone with solid lows, a crisp top and a slow chorus, for a bass part that opens the song and then has to fit between two loud guitars. | in progress |
 
-## Use cases (30)
+## Use cases (31)
 
 | # | id | Tone | Goal | Status |
 | --- | --- | --- | --- | --- |
@@ -59,7 +60,7 @@ Every tone is UNTESTED until Onni has played it on the pedal.
 | 13 | low-b-clarity | Clear low B | A direct, articulate five-string where notes on the low B speak with pitch and stop on time, as even as the strings above it, with a little extra middle to cut through a full band. | passed, UNTESTED (8/8/8) |
 | 14 | ambient-swells | Ambient swells | Notes that fade in like a bowed pad, repeat softly and hang in a big hall, for an intro or a quiet section without drums. | passed, UNTESTED (9/8/8) |
 | 15 | drum-and-bass-duo | Bass and drums duo | One bass that fills a guitarist's space too: a low note that stays solid, with a fuzzed octave above it, for riffs with only a drummer. | passed, UNTESTED (8/8/8) |
-| 16 | boomy-room | Boomy stage or room | Keep a rock bass line readable when the room adds its own low end: less of what the room already gives, more of the front of the note. | in progress |
+| 16 | boomy-room | Boomy stage or room | Keep a rock bass line readable when the room adds its own low end: less of what the room already gives, more of the front of the note. | passed, UNTESTED (9/8/8) |
 | 17 | in-ear-monitors | In-ear monitors, no amp | A direct signal for a stage without a bass amp: the weight of a cabinet, some grit under your fingers, and a level that is steady enough to have right in your ears. | passed, UNTESTED (8/8/8) |
 | 18 | acoustic-duo | Acoustic duo or singer | A plain, clear, direct bass that leaves the voice and the acoustic guitar alone: gentle top, no mud where the guitar's body sits, and all of your own dynamics left in. | passed, UNTESTED (8/8/8) |
 | 19 | upright-sub | Upright stand-in | The dark, thumpy note of a miked upright from an electric bass in a quiet set: a soft front, a strong low middle, a quick fade and no string noise. | passed, UNTESTED (8/8/8) |
@@ -74,3 +75,4 @@ Every tone is UNTESTED until Onni has played it on the pedal.
 | 28 | clean-to-dirty | Clean-to-dirty by touch | One sound that is nearly clean when you play softly and growls when you dig in: thick in the middle, short on top, with no compressor to even out your hands. | passed, UNTESTED (8/8/8) |
 | 29 | tremolo-texture | Tremolo and vibe texture | A moving, rippling part for a verse without chords from the band. | todo |
 | 30 | church-low-volume | Low-volume worship set | Full and warm at low stage volume, with pads and in quiet verses. | todo |
+| 31 | flanged-riff | Flanged intro riff | Open a long, heavy song alone: one high, picked bass figure soaked in a slow sweep and its own repeats, wet enough to be the whole arrangement until the drums come in. | in progress |
