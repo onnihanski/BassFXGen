@@ -1,48 +1,56 @@
 {
   "id": "doom",
   "kind": "genre",
-  "name": "Doom crawl",
-  "goal": "Slow, huge and saturated, but from a small valve amp and wrecked speakers pushed too hard, not from a fuzz pedal: the pitch stays under the grit when the riff crawls.",
+  "name": "Funeral doom duo",
+  "goal": "One bass playing the part of a whole doom band: slow fuzzed low notes that stay solid, with a chorused, echoing top that a tapped melody can float in.",
   "status": "UNTESTED",
-  "patchName": "Doom Crawl",
-  "note": "UNTESTED. Fingers, hard. The overdrive is in the amp model; if it hides the pitch, lower BLEND before GAIN.",
+  "patchName": "Doom Duo",
+  "note": "UNTESTED. Made for tapping: left hand holds the low note, right hand taps a slow melody above it. If the pedal overflows, turn TAPE ECHO off first.",
   "references": [
-    {"song": "Black Sabbath", "artist": "Black Sabbath", "year": 1970, "player": "Geezer Butler"},
-    {"song": "N.I.B.", "artist": "Black Sabbath", "year": 1970, "player": "Geezer Butler"}
+    {"song": "The Bastard Wind", "artist": "Bell Witch and Aerial Ruin", "year": 2020, "player": "Dylan Desmond"},
+    {"song": "I Wait", "artist": "Bell Witch", "year": 2012, "player": "Dylan Desmond"}
   ],
   "sources": [
-    {"n": 1, "type": "interview", "title": "Geezer Butler names his favourite bass tone (Guitar World)", "url": "https://www.guitarworld.com/features/geezer-butler-names-his-favorite-bass-tone", "opened": "2026-12-21"},
-    {"n": 2, "type": "engineer", "title": "Tom Allom on engineering the first Black Sabbath albums (Louder)", "url": "https://loudersound.com/features/tom-allom-black-sabbath", "opened": "2026-12-21"},
-    {"n": 3, "type": "interview", "title": "Geezer Butler, 1992 interview (Tony Bacon, Reverb)", "url": "https://reverb.com/news/organized-chaos-geezer-butler-on-black-sabbath-and-the-birth-of-metal-bacons-archive", "opened": "2026-12-21"},
-    {"n": 4, "type": "interview", "title": "Geezer Butler on Black Sabbath, bass playing and The End (MusicRadar)", "url": "https://musicradar.com/news/geezer-butler-talks-black-sabbath-bass-playing-and-the-end", "opened": "2026-12-21"}
+    {"n": 1, "type": "interview", "title": "Dylan Desmond of Bell Witch, by Dan Bradley (Guitar World, 2025)", "url": "https://www.guitarworld.com/artists/bassists/dylan-desmond-bell-witch-stygian-bough-ii", "opened": "2026-12-21"},
+    {"n": 2, "type": "rig rundown", "title": "How Dylan Desmond gets his sound on Stygian Bough Vol. II (Bass Musician, 2025)", "url": "https://bassmusicianmagazine.com/2025/12/bass-setup-how-dylan-desmond-gets-his-sound-on-stygian-bough-vol-ii/amp/", "opened": "2026-12-21"},
+    {"n": 3, "type": "interview", "title": "Bell Witch interview with Dylan Desmond, by JJ Koczan (The Obelisk, 2012)", "url": "https://theobelisk.net/obelisk/?p=28258", "opened": "2026-12-21"},
+    {"n": 4, "type": "article", "title": "Stygian Bough Volume I review, by Jay H. Gorania (Blabbermouth, 2020)", "url": "https://blabbermouth.net/reviews/stygian-bough-volume-i", "opened": "2026-12-21"},
+    {"n": 5, "type": "interview", "title": "Bell Witch interview, by Emily Cole (Boolin Tunes, 2024)", "url": "https://boolintunes.com/?p=19095", "opened": "2026-12-21"}
   ],
   "claims": [
-    {"label": "CONFIRMED", "text": "For the first album Butler had a 70-watt Laney guitar amp and a Park 4x12 with only three speakers in it, two of them wrecked, and he says that is how he got the really distorted sound.", "sources": [1]},
-    {"label": "CONFIRMED", "text": "The amp was so loud and distorted that producer Rodger Bain suggested putting the bass straight into the desk instead of miking the amp; engineer Tom Allom says Butler then heard his notes properly for the first time.", "sources": [2]},
-    {"label": "CONFIRMED", "text": "Butler likes a slight distortion in the bass because it makes the sound really thick.", "sources": [3]},
-    {"label": "CONFIRMED", "text": "Bass: a Fender Precision. The strings were not flatwounds and had been on for about ten months.", "sources": [3]},
-    {"label": "CONFIRMED", "text": "He couldn't afford new strings and changed them only when they broke, which he says gave the record a dull, flat sound.", "sources": [4]},
-    {"label": "CONFIRMED", "text": "He plays mostly with his fingers, really hard.", "sources": [4]},
-    {"label": "CONFIRMED", "text": "The bass solo that opens N.I.B. uses a wah borrowed from Tony Iommi. This patch is the riff after it, without the wah.", "sources": [4]},
-    {"label": "DISPUTED", "text": "Where the distortion came from: Butler credits the wrecked speakers, but Allom's account has the bass going direct because that amp was unusable. The page doesn't say whether a microphone was also used. This tone keeps both: a dirty amp and a strong direct part.", "sources": [1, 2]},
-    {"label": "DISPUTED", "text": "The amp's power: in the Reverb interview Butler calls his early Laney a battered 50-watt amp; Guitar World and MusicRadar say 70 watts.", "sources": [1, 3, 4]},
-    {"label": "DISPUTED", "text": "How good it was: Butler says he was never happy with this early sound, and names Master of Reality as his favourite. No opened source gives that album's rig, so this tone follows the debut, which is documented.", "sources": [1, 4]},
-    {"label": "MY GUESS", "text": "B-MAN100, a Fender Bassman 100, stands in for the Laney. The pedal has no Laney model; this is a valve amp of that period.", "sources": []},
-    {"label": "MY GUESS", "text": "The LPF at 4.4 kHz stands in for wrecked guitar speakers and worn strings. No source gives a frequency, an EQ setting or a drive amount.", "sources": []},
-    {"label": "MY GUESS", "text": "BLEND 62: more amp than direct, for the distortion Butler wants, with enough of Allom's direct line to hear the pitch. No source gives a balance. GAIN 78 goes beyond Butler's 'slight' distortion, because modern doom is more saturated than the 1970 record.", "sources": []}
+    {"label": "CONFIRMED", "text": "In 2025 Desmond split his bass three ways: the lows went to an Ampeg SVT II, the mids to a 1970s Ampeg V4 and the upper mids and highs to a Verellen Loucks.", "sources": [1, 2]},
+    {"label": "CONFIRMED", "text": "The low channel was a Skreddy Perestroika fuzz into the SVT II and an 8x10 cabinet, with minimal effects.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "The two upper channels each had a distortion, a modulation effect (a Deco tape pedal on one, a Warped Vinyl chorus on the other), an El Capistan tape-style delay and a Bluesky reverb, in that order, before the amp.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "He plays bass lines with his left hand and taps melodies with his right.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "He says solid-state amps don't grip the note or work with his tapping, and that he started with a single SVT.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "In Bell Witch he tries to fill the whole spectrum, even the shrill highs.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "On the band's 2012 recordings the rhythm track was doubled, he says, so in places it sounds like about six basses.", "sources": [3]},
+    {"label": "CONFIRMED", "text": "He had a high string for notes a guitar would play, and says it often sounds like a guitar.", "sources": [3]},
+    {"label": "CONFIRMED", "text": "The Blabbermouth review describes thunderous bass and drum-driven doom, especially on The Bastard Wind.", "sources": [4]},
+    {"label": "CONFIRMED", "text": "Basses: a seven-string Ibanez BTB747 in 2025, after years mostly on six-strings; one early six-string was a used Ibanez SR506.", "sources": [2, 5]},
+    {"label": "DISPUTED", "text": "What was on these two songs: Desmond says he used his seven-string on Stygian Bough for harmonies with Erik Moggridge, but no opened source gives the amps or pedals for The Bastard Wind or I Wait. The rig above is the 2025 one, so this tone follows his later rig and not either recording exactly.", "sources": [1, 2, 5]},
+    {"label": "MY GUESS", "text": "His rig starts with a volume pedal and a Pettyjohn compressor [2]. The compressor is left out here because all five slots are used.", "sources": []},
+    {"label": "MY GUESS", "text": "One pedal chain can't split into three amps. The chorus's low cut keeps the modulation off the bottom, and BALANCE under 100 keeps clean signal beside the fuzz. The echo and reverb have no low cut, so their MIX stays low.", "sources": []},
+    {"label": "MY GUESS", "text": "The Perestroika is one of Skreddy's Big Muff style fuzzes, so NEW YORK MUFF stands in for it. AMPG SVT stands in for the SVT II.", "sources": []},
+    {"label": "MY GUESS", "text": "The effects come after the amp here, not before it as in his rig, so the amp model doesn't distort the echoes.", "sources": []},
+    {"label": "MY GUESS", "text": "Every knob value, echo time and reverb length. No opened source gives a setting, a tuning or a string gauge.", "sources": []}
   ],
   "slots": [
-    {"effect": "b-man100", "why": "The overloaded amp. GAIN 78 is far above the starting value of 55, so slow notes stay thick while they ring. MID at 250 Hz adds the body, and BASS stays near the middle so low notes don't turn to mush. BLEND 62 leaves over a third of the signal clean to carry the pitch.", "values": {"BASS": 55, "MID-FREQ": "250 Hz", "MID": 70, "TREBLE": 45, "GAIN": 78, "DEEP": "OFF", "VOL": 48, "BLEND": 62}},
-    {"effect": "high-eq", "why": "After the amp, so it takes the fizz off the distortion as worn guitar speakers would. GAIN does nothing in LPF mode.", "values": {"TYPE": "LPF", "FREQ": "4.4 kHz", "GAIN": 0, "VOL": 82}}
+    {"effect": "new-york-muff-fuzz", "why": "The low channel's fuzz. SUSTAIN is a little under the starting value of 70, because a tapped note over a held one turns to noise with more. TONE goes down from 55 for a dark bottom. BALANCE 62 leaves over a third clean, so the low note keeps its pitch.", "values": {"SUSTAIN": 60, "TONE": 42, "BALANCE": 62, "VOL": 58}},
+    {"effect": "ampg-svt", "why": "The SVT. GAIN is up from 30 for some valve grip on top of the fuzz. MID +6 at 800 Hz puts back the middle a Muff takes out, where the tapped notes are. BASS +3 is only a small lift, since long low notes fill the room already.", "values": {"BASS": 3, "MID-FREQ": "800 Hz", "MID": 6, "TREBLE": 0, "GAIN": 42, "ULTRA": "OFF", "VOL": 66, "BLEND": 100}},
+    {"effect": "bass-stereo-chorus", "why": "The modulation of his two upper channels. LOCUT 280 Hz leaves the low notes steady and moves only what is above them. RATE goes down from 27 to 8 for a slow drift, and DEPTH and MIX are lower than the starting values so held notes don't sound out of tune.", "values": {"DEPTH": 55, "RATE": 8, "LOCUT": "280 Hz", "MIX": 45}},
+    {"effect": "tape-echo", "why": "The El Capistan's job: the repeats of a tapped note fill the gap before the next one. MIX goes down from 56 because the low note is repeated too.", "values": {"TIME": 700, "MODE": "LONG", "REPEAT": 35, "MIX": 24}},
+    {"effect": "hd-hall-reverb", "why": "The Bluesky's job, last in the chain. DECAY is up from 45 for a long tail at a very slow tempo. MIX is half the starting value of 62, so the low end stays in front.", "values": {"PRE DLY": 60, "DECAY": 62, "MIX": 30, "TAIL": "OFF"}}
   ],
-  "overflow": {"risk": "low", "note": "One amp model and one EQ."},
+  "overflow": {"risk": "high", "note": "Five effects at once: a fuzz, an amp model, a chorus, a tape echo and a dense hall reverb. If PROCESS OVERFLOW shows, take TAPE ECHO out first and the chorus second. The core is the fuzz, the amp and the reverb."},
   "play": [
-    "Dig in hard with two fingers around the neck pickup, and let every note ring into the next.",
-    "Follow the guitar riff's notes, then fill the gaps at the end of the bar.",
-    "Leave the bass's tone knob up: the low-pass already does the darkening.",
-    "Mute the strings you aren't playing. Distortion brings up every rattle."
+    "Hammer the low note with the left hand and hold it. Tap one melody note at a time high on the G string with the right hand.",
+    "Start with a melody of three or four notes. Leave each one ringing until the echo has faded.",
+    "Mute the strings you don't play with a hair band or a cloth at the nut. The fuzz brings up every rattle, and Desmond says that with so few instruments the smallest thing makes the biggest noise.",
+    "For a plain riff without tapping, pluck hard and let the note ring to the next one."
   ],
-  "myBass": "Both songs work on the E string, so you can play them where Butler did, or move them to the B string from the 5th fret up for a rounder note. For riffs tuned lower than E, use the B string instead of retuning. Passive pickups with the volume full up drive the amp model well (MY GUESS). Old roundwounds suit this better than new ones.",
-  "tooMuddy": {"text": "Take low end out of the amp; go down to BLEND 50 if the pitch still hides.", "slot": 1, "knob": "BASS", "value": 35},
-  "tooThin": {"text": "More low end in the overdriven part.", "slot": 1, "knob": "BASS", "value": 72}
+  "myBass": "Hold the root on your B string and tap on the G string: that spreads the two parts as far apart as five strings allow. You don't have his high strings, so keep the melody above the 12th fret. Volume and tone fully up, because the tapped notes need the top end. With passive pickups, use the one that gives the clearest tap, often the bridge pickup (MY GUESS).",
+  "tooMuddy": {"text": "Less fuzz and more clean low note. The echo and reverb clear up with it, because they repeat what the fuzz gives them.", "slot": 1, "knob": "BALANCE", "value": 45},
+  "tooThin": {"text": "More weight from the amp under both hands.", "slot": 2, "knob": "BASS", "value": 9},
+  "review": {"result": "BLOCKED", "attempt": 4, "date": "2026-12-22", "scores": {"accuracy": 7, "specificity": 9, "usefulness": 8}, "objection": "Two sourced claims said more than their pages, and the clean share kept for the held low note goes through a second driven stage together with the tapped melody.", "weakest": "AMPG SVT GAIN 42 at full BLEND straight after the Muff: the low note and the melody are likely to blur, where his real rig distorts them separately.", "reason": "Failed four reviews. The pedal has one chain, and his sound depends on splitting the bass to three amps. The sourcing errors are corrected in the file; a pedal test of the cleaner amp setting (GAIN 28, BALANCE 55) would show if the idea works."}
 }
