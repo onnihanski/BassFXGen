@@ -1,0 +1,45 @@
+{
+  "id": "slapback",
+  "kind": "use-case",
+  "name": "Short echo groove",
+  "goal": "One quick echo close behind each picked note, so a simple riff trips over itself and gains a second rhythm: a growling middle with a little metal edge.",
+  "status": "UNTESTED",
+  "patchName": "Trip Echo",
+  "note": "UNTESTED. Play the riff dry first, then switch on the echo. Leave gaps, or the echo has nowhere to land.",
+  "references": [
+    {"song": "Pneuma", "artist": "Tool", "year": 2019, "player": "Justin Chancellor"},
+    {"song": "The Grudge", "artist": "Tool", "year": 2001, "player": "Justin Chancellor"}
+  ],
+  "sources": [
+    {"n": 1, "type": "rig rundown", "title": "Rig Rundown: Tool's Justin Chancellor (Chris Kies, Premier Guitar, 2024)", "url": "https://www.premierguitar.com/videos/rig-rundown/justin-chancellor", "opened": "2026-12-21"},
+    {"n": 2, "type": "interview", "title": "Justin Chancellor: Transcendence and Time (Jon D'Auria, Bass Magazine, 2019)", "url": "https://bassmagazine.com/issues/issue-5/justin-chancellor-transcendence-and-time/", "opened": "2026-12-21"},
+    {"n": 3, "type": "article", "title": "The bass of Tool (Chris Lambert, SAE, 2025)", "url": "https://sae.edu.au/insights/the-bass-of-tool/", "opened": "2026-12-21"}
+  ],
+  "claims": [
+    {"label": "CONFIRMED", "text": "For Pneuma he sets a Providence Chrono Delay to the song's tempo: 113 ms, rising to 115 ms.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "He has two Boss DD-3 digital delays set to different speeds, and the one marked faster is for The Grudge. The page gives no time for it.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "He likes to use a delay and a flanger pedal together, he says.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "His fundamental tone comes from his Wal bass; the rig rundown adds that it fitted the band and covered the right area of sound. He plays with a 1 mm Tortex pick.", "sources": [1, 2]},
+    {"label": "CONFIRMED", "text": "Live he runs two Gallien-Krueger amps, one clean into an 8x10 and one dirty into a 4x12; the pedals go to the dirty one. A ProCo Turbo Rat is among them.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "On 10,000 Days engineer Joe Barresi often combined a direct signal with a clean and a distorted amp, says the SAE article. It advises putting delay and modulation on a path of their own, off both the direct and the dirty signal.", "sources": [3]},
+    {"label": "CONFIRMED", "text": "His strings are Ernie Ball; the rig rundown lists a .110 for drop D and a .135 for drop C.", "sources": [1, 2]},
+    {"label": "MY GUESS", "text": "That the RAT was used on these two songs, and whether the 113 ms is also what the record has. The rig rundown describes the stage setup.", "sources": []},
+    {"label": "MY GUESS", "text": "One chain can't do that: here the echo repeats the clean lows as well as the dirt, so MIX stays moderate.", "sources": []},
+    {"label": "MY GUESS", "text": "No page ties the flanger to these two songs, so it isn't in the patch. Every setting except TIME is a guess too.", "sources": []}
+  ],
+  "slots": [
+    {"effect": "bass-parametric-eq", "why": "Pushes a passive bass towards the mid-heavy Wal before the distortion.", "values": {"FREQ": "800 Hz", "Q": 1, "GAIN": 5, "VOL": 76}},
+    {"effect": "squeak-distortion", "why": "The RAT as the dirty half of his rig. GAIN 26 is well under its starting value of 47 for an edge, not a wall. DRY 68 passes undistorted bass around it, like his second amp.", "values": {"GAIN": 26, "FILTER": 48, "VOL": 66, "DRY": 68}},
+    {"effect": "delay", "why": "The Pneuma time. REPEAT is about half its starting value of 30, so you hear one clear echo and a faint second one. MIX is well under its starting 70 to keep the dry note in front and the lows from doubling.", "values": {"TIME": 113, "MODE": "SHORT", "REPEAT": 16, "MIX": 46}}
+  ],
+  "overflow": {"risk": "low", "note": "One equaliser, one distortion and one delay."},
+  "play": [
+    "Pick firmly near the bridge and mute with the left hand, so every echo is a separate click.",
+    "To fit another song, use a sixteenth note: TIME = 15000 divided by the tempo. At 132 BPM that is about 113.",
+    "Try the riff in seven, or leave out every fourth note: the echo fills the hole. For his delay and flanger pair, add BASS VINTAGE FLANGER last, slow and shallow (MY GUESS)."
+  ],
+  "myBass": "Bridge pickup, or both, tone knob open. For drop tunings your low B string saves you retuning. Keep long low B notes short here, because the echo doubles their weight.",
+  "tooMuddy": {"text": "A quieter echo leaves more space between notes and doubles less of the low end.", "slot": 3, "knob": "MIX", "value": 30},
+  "tooThin": {"text": "More clean bass under the distortion.", "slot": 2, "knob": "DRY", "value": 84},
+  "review": {"result": "PASS", "attempt": 2, "date": "2026-12-22", "scores": {"accuracy": 8, "specificity": 8, "usefulness": 8}, "objection": "Only the delay time of Pneuma is documented. The Grudge has no published time, and the echo repeats the low end too, which one of the sources advises against.", "weakest": "DELAY MIX 46 on the whole signal: low notes, above all on the B string, can smear.", "changedAfter": "Wording only: the strings claim follows the rig rundown."}
+}

@@ -1,0 +1,42 @@
+{
+  "id": "two-guitars",
+  "kind": "use-case",
+  "name": "Cut through two guitars",
+  "goal": "Galloping, clicky finger notes with a strong upper middle and a tight bottom, so every note is heard between two loud guitars instead of only felt under them.",
+  "status": "UNTESTED",
+  "patchName": "Edge Of Nail",
+  "note": "UNTESTED. The click comes from the edge of your fingernail as much as from the pedal. Play fast parts lightly.",
+  "references": [
+    {"song": "The Trooper", "artist": "Iron Maiden", "year": 1983, "player": "Steve Harris"},
+    {"song": "The Number of the Beast", "artist": "Iron Maiden", "year": 1982, "player": "Steve Harris"}
+  ],
+  "sources": [
+    {"n": 1, "type": "rig rundown", "title": "Rig Rundown: Iron Maiden (Perry Bean, Premier Guitar, 2026)", "url": "https://www.premierguitar.com/videos/rig-rundown/rig-rundown-iron-maiden", "opened": "2026-12-21"},
+    {"n": 2, "type": "interview", "title": "Steve Harris talks British Lion, songwriting and his SansAmp (Joel McIver, Guitar World, 2020)", "url": "https://www.guitarworld.com/features/iron-maidens-steve-harris-talks-british-lion-songwriting-and-why-his-sansamp-is-a-carry-on-essential-when-touring", "opened": "2026-12-21"},
+    {"n": 3, "type": "interview", "title": "Talking tone with Iron Maiden's Steve Harris (Seymour Duncan, 2016)", "url": "https://www.seymourduncan.com/?p=41601", "opened": "2026-12-21"}
+  ],
+  "claims": [
+    {"label": "CONFIRMED", "text": "He plays a Precision from about 1971, with Rotosound signature flatwounds, .050 to .110, and the tone knob taken out of the circuit.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "His amps today are Hiwatts, a model he settled on around 1981 (for about 40 years he used copies of it), into Marshall 4x12 cabinets with EVM guitar speakers.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "A signature Tech 21 SansAmp goes straight to front of house; Tech 21 tuned it to copy his EV speaker sound, and he couldn't believe how close it came.", "sources": [1, 2]},
+    {"label": "CONFIRMED", "text": "He confirms that he uses the edge of his fingernail to get top end, and tries not to hit the strings too hard.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "He says his sound is mostly the way he plays, though pickups, strings, amp and speakers matter.", "sources": [3]},
+    {"label": "CONFIRMED", "text": "The band uses three guitars live, which he says makes it bigger and better.", "sources": [3]},
+    {"label": "MY GUESS", "text": "That his 1982 and 1983 records were made with this rig. The bass and amp model fit those years, but no opened page describes the recordings.", "sources": []},
+    {"label": "MY GUESS", "text": "BASS DRIVER as the signature SansAmp, which is a different model from the Bass Driver that Zoom copies, and every setting.", "sources": []}
+  ],
+  "slots": [
+    {"effect": "bass-driver-preamp", "why": "The SansAmp that goes straight to the desk. TREBLE and PRESENC are about double and one and a half times their starting values, for the click a tone knob taken out of the circuit gives. MID 68 at 1.0 kHz sits above the thick part of the guitars. GAIN is half its starting value of 60, because this tone is clean.", "values": {"BASS": 40, "TREBLE": 62, "PRESENC": 60, "BLEND": 90, "GAIN": 30, "VOL": 72, "MID-FREQ": "1.0 kHz", "MID": 68}},
+    {"effect": "bass-graphic-eq", "why": "The speaker half. Most guitar speakers have little below 50 Hz or above 5 kHz (MY GUESS for his), so those come down, and the click at 4.5 kHz comes up. The 400 Hz cut leaves the guitars their body.", "values": {"50Hz": -2, "120Hz": 2, "400Hz": -3, "500Hz": 0, "800Hz": 2, "4.5kHz": 3, "10kHz": -4, "VOL": 80}}
+  ],
+  "overflow": {"risk": "low", "note": "One preamp and one equaliser."},
+  "play": [
+    "For the gallop, play one long and two short notes per beat with two or three fingers, close to the neck pickup, and let the nail touch the string (MY GUESS, apart from the nail).",
+    "Play lighter than the music feels. A hard pluck chokes the note and costs you the speed.",
+    "When the two guitars play harmonies, hold the root still under them; when they play one riff, double it."
+  ],
+  "myBass": "Tone knob fully open, both pickups on or the neck pickup alone. With roundwounds, turn TREBLE down to about 48: he gets this brightness from flatwounds. Leave the low B alone; he says a bass player doesn't need five strings, and the gallop sits on the E string (MY GUESS).",
+  "tooMuddy": {"text": "A tighter bottom under the guitars.", "slot": 1, "knob": "BASS", "value": 28},
+  "tooThin": {"text": "More body without touching the click.", "slot": 2, "knob": "120Hz", "value": 5},
+  "review": {"result": "PASS", "attempt": 1, "date": "2026-12-22", "scores": {"accuracy": 8, "specificity": 8, "usefulness": 8}, "objection": "The SansAmp in the chain is not Harris's own signature model, and no source gives any EQ or knob setting for him, so the whole tonal shape is inference.", "weakest": "The 10kHz -4 cut in slot 2, after a preamp that already copies an amp and speaker.", "changedAfter": "Wording only: unsourced statements softened or marked as guesses."}
+}

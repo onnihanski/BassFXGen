@@ -1,0 +1,45 @@
+{
+  "id": "low-b-clarity",
+  "kind": "use-case",
+  "name": "Clear low B",
+  "goal": "A direct, articulate five-string where notes on the low B speak with pitch and stop on time, as even as the strings above it, with a little extra middle to cut through a full band.",
+  "status": "UNTESTED",
+  "patchName": "Fifth String",
+  "note": "UNTESTED. Listen on headphones or big speakers: the open low B is about 31 Hz, and small speakers only play its overtones.",
+  "references": [
+    {"song": "Funnels", "artist": "Allan Holdsworth", "year": 1986, "player": "Jimmy Johnson"},
+    {"song": "Shed a Little Light (live)", "artist": "James Taylor", "year": 1993, "player": "Jimmy Johnson"}
+  ],
+  "sources": [
+    {"n": 1, "type": "interview", "title": "Holding it down for Holdsworth: Jimmy Johnson's bass concept (Matt Resnicoff, Guitar World, May 1989; archived)", "url": "https://allanholdsworth.info/ahwiki/index.php/Jimmy_Johnson’s_Bass_Concept_(Guitar_World_1989)", "opened": "2026-12-21"},
+    {"n": 2, "type": "article", "title": "Bass Players to Know: Jimmy Johnson (Ryan Madora, No Treble, 2019)", "url": "https://www.notreble.com/?p=62531", "opened": "2026-12-21"},
+    {"n": 3, "type": "engineer", "title": "Taming the 5-string bass (Bob Ross, Recording Magazine)", "url": "https://www.recordingmag.com/resources/recording-info/mics-miking/taming-the-5-string-bass/", "opened": "2026-12-21"},
+    {"n": 4, "type": "reference", "title": "Jimmy Johnson (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Jimmy_Johnson_(bassist)", "opened": "2026-12-21"}
+  ],
+  "claims": [
+    {"label": "CONFIRMED", "text": "He has played Alembic five-strings since 1976, among the first with a low B. His father, an orchestra bassist, suggested it, because upright basses often reach down to a low C.", "sources": [1, 4]},
+    {"label": "CONFIRMED", "text": "He likes the sound of a direct bass, because that is what he hears in the studio.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "His fretted bass had GHS Boomers and was stock apart from a master volume control.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "He plays in single lines, one note at a time, and says his clarinet training shaped his melodies.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "No Treble describes a punchy, articulate, modern tone that cuts through with heightened midrange, and a low B in use.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "The low B's fundamental is weak against its overtones, which can sound hollow; its notes start more slowly, bloom, and generally seem louder.", "sources": [3]},
+    {"label": "CONFIRMED", "text": "The engineer's cure is two bands: normal compression above a crossover, and firmer, slower compression below it, so the B string matches the others. An unused B string rings along and adds rumble, and a thumb resting on it can add noises.", "sources": [3]},
+    {"label": "MY GUESS", "text": "That both songs use the low B in the lines you would copy. No Treble names the songs and the string, not the bars.", "sources": []},
+    {"label": "MY GUESS", "text": "DUAL COMPRESSOR as that cure. Its lowest crossover is 300 Hz, far above the 40 to 65 Hz the engineer uses, so it treats the low end of all five strings. It has no attack control either, so his slower attack can't be copied.", "sources": []},
+    {"label": "MY GUESS", "text": "Compression on his records, and every setting in the patch.", "sources": []}
+  ],
+  "slots": [
+    {"effect": "dual-compressor", "why": "The two-band idea: the lows are held much more firmly than the starting value of 15, because low B notes tend to seem louder than the rest, while the band with the finger attack is squeezed less than its starting 24 to stay lively.", "values": {"FREQ": "300 Hz", "LOCOMP": 26, "HICOMP": 16, "VOL": 76}},
+    {"effect": "bass-graphic-eq", "why": "Builds pitch from overtones: 120 Hz is close to the fourth harmonic of the open B, 800 Hz is for the articulate, heightened midrange No Treble describes, and 4.5 kHz for a little finger attack. 50 Hz comes down only a little, because it also thins the E and A strings. The bands and amounts are MY GUESS; the engineer gives none.", "values": {"50Hz": -1.5, "120Hz": 3, "400Hz": -2, "500Hz": 0, "800Hz": 4, "4.5kHz": 2, "10kHz": 0, "VOL": 78}}
+  ],
+  "overflow": {"risk": "low", "note": "One compressor and one equaliser."},
+  "play": [
+    "Pluck the low B closer to the bridge than the other strings, and a little lighter than you want to: a hard pluck pulls the pitch sharp (MY GUESS).",
+    "Let your thumb lie lightly across the low B while you play the higher strings, so it can't ring along. Don't push or knock it, or you'll hear the thumb (MY GUESS).",
+    "Stop each low note on purpose. A clear low B is as much about the end of the note as the start."
+  ],
+  "myBass": "This tone is for your fifth string. A headless bass has no headstock mass, and how that affects its low B is something only you can hear; if one note is much weaker than its neighbours, it is a dead spot and not the patch (MY GUESS). Both pickups on, tone knob open.",
+  "tooMuddy": {"text": "Less rumble under the pitch.", "slot": 2, "knob": "50Hz", "value": -4},
+  "tooThin": {"text": "More of the overtones that carry the low notes.", "slot": 2, "knob": "120Hz", "value": 6},
+  "review": {"result": "PASS", "attempt": 2, "date": "2026-12-22", "scores": {"accuracy": 8, "specificity": 8, "usefulness": 8}, "objection": "It only loosely copies the engineer's cure: he isolates the lowest notes at 40 to 65 Hz with a slow attack, while this effect splits at 300 Hz at the lowest and has no attack control.", "weakest": "LOCOMP 26: it squeezes the low end of all five strings and may dull the start of the low B.", "changedAfter": "Wording only: two statements were softened to match the sources."}
+}

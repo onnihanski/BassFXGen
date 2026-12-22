@@ -1,0 +1,44 @@
+{
+  "id": "synth-bass",
+  "kind": "use-case",
+  "name": "Synth bass for a covers band",
+  "goal": "A fat analog-style synth line from bass strings: a buzzing filter that opens on each note, an added octave and a little fuzz, so a keyboard part can be covered without a keyboard.",
+  "status": "UNTESTED",
+  "patchName": "Not A Synth",
+  "note": "UNTESTED. Clean, separate, even notes only. Two strings ringing together will confuse the synth.",
+  "references": [
+    {"song": "I Belong to You", "artist": "Muse", "year": 2009, "player": "Chris Wolstenholme"},
+    {"song": "Uprising", "artist": "Muse", "year": 2009, "player": "Chris Wolstenholme"}
+  ],
+  "sources": [
+    {"n": 1, "type": "interview", "title": "Too much is never enough: Chris Wolstenholme (Bryan Beller, Guitar World)", "url": "https://www.guitarworld.com/features/too-much-is-never-enough-muses-chris-wolstenholme-reinvents-art-rock-bass-for-the-21st-century", "opened": "2026-12-21"},
+    {"n": 2, "type": "interview", "title": "Chris Wolstenholme's 10 greatest Muse basslines (Nick Wells, Guitar World, 2022)", "url": "https://www.guitarworld.com/features/chris-wolstenholmes-10-greatest-muse-basslines", "opened": "2026-12-21"},
+    {"n": 3, "type": "article", "title": "Akai's Deep Impact is reborn as the Panda Audio Future Impact I (Michael Astley-Brown, MusicRadar, 2016)", "url": "https://musicradar.com/news/guitars/akais-legendary-deep-impact-bass-guitar-synth-pedal-is-reborn-as-the-panda-audio-future-impact-i-643789", "opened": "2026-12-21"},
+    {"n": 4, "type": "rig rundown", "title": "Rig Rundown: Muse (John Bohlinger, Premier Guitar, 2026)", "url": "https://www.premierguitar.com/videos/rig-rundown/muse", "opened": "2026-12-21"}
+  ],
+  "claims": [
+    {"label": "CONFIRMED", "text": "The wah and synth sound on I Belong to You is an acoustic-electric bass through an Akai Deep Impact bass synth pedal.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "On Uprising the band wanted the bass to sound almost like a synth without using one.", "sources": [1, 2]},
+    {"label": "CONFIRMED", "text": "Uprising was influenced by Goldfrapp.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "The Deep Impact is a bass synth pedal from the 1990s; its successor is built from oscillators, filters and envelopes. Wolstenholme says the new one is as good as the original.", "sources": [3]},
+    {"label": "CONFIRMED", "text": "Live, the Deep Impact sat in a loop feeding all three of his amps, together with an octave pedal and a Big Muff. Mostly, though, the Big Muff stays on the second amp and the first one stays clean.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "On the 2026 tour his rig sends a clean direct signal straight to front of house, beside a clean amp sound and two distortions.", "sources": [4]},
+    {"label": "CONFIRMED", "text": "He mostly plays with his fingers, because a pick costs him bottom end and fatness.", "sources": [1]},
+    {"label": "MY GUESS", "text": "That BASS SYNTHESIZER comes close to a Deep Impact preset. Zoom names no model for it.", "sources": []},
+    {"label": "MY GUESS", "text": "Which effects made the synth-like sound of Uprising. The pages only say it wasn't a synth. This patch is modelled on I Belong to You, so for Uprising it is only a loose match.", "sources": []},
+    {"label": "MY GUESS", "text": "The strings on both songs, whether his live loops match the record, and every setting in the patch.", "sources": []}
+  ],
+  "slots": [
+    {"effect": "bass-synthesizer", "why": "The Deep Impact's job, first in the chain so it hears the plain bass. The filter opens upwards on each note. RANGE sets how far it moves, so it is over its starting value of 58 to make the opening easy to hear. RESO is a little under its 60, for a fat buzz more than a whistle. SENSE is over its 64 because passive pickups are quieter, and ATTACK is over its 50 to shape a clearer opening. OCT is under its 80 so the added octave doesn't boom, and BALANCE 80 instead of 100 lets some real bass through so the pitch stays firm. How it all sounds is our guess.", "values": {"MODE": "UP", "SENSE": 70, "ATTACK": 66, "RANGE": 66, "RESO": 54, "OCT": 55, "BALANCE": 80, "VOL": 80}},
+    {"effect": "new-york-muff-fuzz", "why": "The Big Muff from the same loop, about a third of the mix, so notes hang on longer like a held key. The other two thirds stay unfuzzed, close to his habit of keeping one amp clean. SUSTAIN is under its starting value of 70, because more fuzz would flatten the filter movement.", "values": {"SUSTAIN": 50, "TONE": 50, "BALANCE": 34, "VOL": 58}}
+  ],
+  "overflow": {"risk": "medium", "note": "A synth and a fuzz together may be heavy. If PROCESS OVERFLOW shows, remove the fuzz: the synth is the part that matters (MY GUESS)."},
+  "play": [
+    "Pluck evenly and stop every note with the left hand before the next one starts, like lifting a key.",
+    "For I Belong to You, let the filter answer how hard you pluck. For Uprising, play steady triplets with no accents, and turn the synth's BALANCE down to about 45 and the fuzz's BALANCE up to about 60, since that sound wasn't a synth (MY GUESS).",
+    "If the filter doesn't open on soft notes, raise SENSE; if it is always open, lower it (MY GUESS)."
+  ],
+  "myBass": "Neck pickup with the tone knob about half down gives the synth a simpler wave to follow (MY GUESS). Play from the E string up; notes on the low B may be too low for the synth and its octave.",
+  "tooMuddy": {"text": "Less of the added octave.", "slot": 1, "knob": "OCT", "value": 40},
+  "tooThin": {"text": "More real bass next to the synth, for body and pitch.", "slot": 1, "knob": "BALANCE", "value": 60}
+}

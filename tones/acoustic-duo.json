@@ -1,0 +1,45 @@
+{
+  "id": "acoustic-duo",
+  "kind": "use-case",
+  "name": "Singer and acoustic guitar",
+  "goal": "A plain, clear, direct bass that leaves the voice and the acoustic guitar alone: gentle top, no mud where the guitar's body sits, and all of your own dynamics left in.",
+  "status": "UNTESTED",
+  "patchName": "Lift And Land",
+  "note": "UNTESTED. This patch does little on purpose. Your touch does the rest: soft under the verse, a little more in the chorus.",
+  "references": [
+    {"song": "You've Got a Friend", "artist": "James Taylor", "year": 1971, "player": "Leland Sklar"},
+    {"song": "Jamaica Say You Will", "artist": "Jackson Browne", "year": 1972, "player": "Leland Sklar"}
+  ],
+  "sources": [
+    {"n": 1, "type": "interview", "title": "Lee Sklar shares his studio secrets (Jim Roberts, Guitar World)", "url": "https://www.guitarworld.com/artists/bassists/lee-sklar-shares-his-studio-secrets", "opened": "2026-12-21"},
+    {"n": 2, "type": "interview", "title": "Bass legend Leland Sklar on sessions and gear (Joe Bosso, MusicRadar, 2012)", "url": "https://musicradar.com/news/bass/interview-bass-legend-leland-sklar-on-sessions-gear-and-getting-hired-543514", "opened": "2026-12-21"},
+    {"n": 3, "type": "interview", "title": "Lee Sklar: everything I do is etched in mud (Freddy Villano, Premier Guitar, 2018)", "url": "https://www.premierguitar.com/articles/26798-lee-sklar-everything-i-do-is-etched-in-mud", "opened": "2026-12-21"},
+    {"n": 4, "type": "interview", "title": "Lee Sklar on Jackson Browne's Jamaica Say You Will (Brian Fox, Guitar World)", "url": "https://www.guitarworld.com/artists/bassists/lee-sklar-jackson-browne-jamaica-say-you-will", "opened": "2026-12-21"},
+    {"n": 5, "type": "article", "title": "Blending bass with acoustic guitar (Dan Berkowitz, Premier Guitar, 2010)", "url": "https://www.premierguitar.com/articles/Blending_Bass_With_Acoustic_Guitar", "opened": "2026-12-21"}
+  ],
+  "claims": [
+    {"label": "CONFIRMED", "text": "About nine times out of ten he records straight into the board, he says, though he likes an amp for rock. He asks engineers not to compress or limit him to death, because he wants to manage his own dynamics.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "Most people like the purity of a bass, and sessions want a nice clean sound, he says; he loves an old Boss OC-2 octave pedal himself.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "In his first couple of years his setup was a 1962 Fender Jazz Bass and a small Univox amp with one 15-inch speaker, and he is sure he used that bass on the Browne session.", "sources": [2, 4]},
+    {"label": "CONFIRMED", "text": "On James Taylor's early records nobody dictated the bass parts. Taylor's own moving thumb bass was a challenge, and he worked at weaving parts around it.", "sources": [1, 3]},
+    {"label": "CONFIRMED", "text": "He follows the singer's breathing: when they lift their breath, he lifts off too. On the Browne session the singer sang live with the band.", "sources": [4]},
+    {"label": "CONFIRMED", "text": "He is happy to play a whole note if the song asks for it.", "sources": [3]},
+    {"label": "CONFIRMED", "text": "For an acoustic setting another writer suggests flatwounds, plucking nearer the neck, the neck pickup and a gentle attack.", "sources": [5]},
+    {"label": "MY GUESS", "text": "That these two songs were recorded direct. His habit is from later; no opened page gives the signal path, the strings or the bass sound of either song.", "sources": []},
+    {"label": "MY GUESS", "text": "Turning it into a duo sound. Both are band recordings with drums, chosen for how the bass leaves room for the voice and the acoustic guitar.", "sources": []},
+    {"label": "MY GUESS", "text": "Every setting, and which frequencies clash with the guitar.", "sources": []}
+  ],
+  "slots": [
+    {"effect": "di-5-preamp", "why": "The board he plugs into. GAIN is well under its starting value of 60 to stay clean, HICUT softens finger noise next to an acoustic guitar, and VOL makes up the level.", "values": {"GAIN": 34, "TONE": "OFF", "HICUT": "ON", "VOL": 86}},
+    {"effect": "bass-graphic-eq", "why": "Small moves only. 400 and 500 Hz come down where a strummed guitar's body is, 800 Hz comes up a little so quiet notes keep their pitch, and 4.5 kHz leaves the pick strokes to the guitar. 120 Hz stays, because in a duo the bass is the only low end. Leaving out a compressor is our choice, inspired by his wish to manage his own dynamics.", "values": {"50Hz": 0, "120Hz": 0, "400Hz": -3.5, "500Hz": -1.5, "800Hz": 2, "4.5kHz": -2, "10kHz": 0, "VOL": 82}}
+  ],
+  "overflow": {"risk": "low", "note": "One preamp and one equaliser."},
+  "play": [
+    "Listen for the breath: end your note when the singer breathes in, and start the next phrase with the voice.",
+    "When the guitarist's thumb plays a moving bass line, play longer notes under it or move the other way.",
+    "Pluck near the end of the neck, softly, and keep your loudest note for the last chorus."
+  ],
+  "myBass": "Neck pickup, tone knob between half and full. Roundwounds are fine; flatwounds or a bit of foam at the bridge get you closer to an acoustic feel. Save the low B for one or two long last notes (MY GUESS).",
+  "tooMuddy": {"text": "More room for the guitar's low strings.", "slot": 2, "knob": "120Hz", "value": -4},
+  "tooThin": {"text": "Fuller, for a small-bodied guitar or a ukulele.", "slot": 2, "knob": "120Hz", "value": 3}
+}
