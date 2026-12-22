@@ -1,0 +1,52 @@
+{
+  "id": "noise-rock",
+  "kind": "genre",
+  "name": "Noise rock engine",
+  "goal": "One hard repeated bass figure that drives the whole band while the guitar goes elsewhere: a scooped solid-state amp with bite at both ends, a lightly evened bottom and only a rough edge of overdrive.",
+  "status": "UNTESTED",
+  "patchName": "Noise Engine",
+  "note": "UNTESTED. Use fresh roundwounds. If the top is dull, turn VINTAGE up to 88: Zoom doesn't say which way it works, and the app's own help says high is brighter.",
+  "references": [
+    {"song": "Mouth Breather (on Goat)", "artist": "The Jesus Lizard", "year": 1991, "player": "David Wm. Sims"},
+    {"song": "Hide & Seek", "artist": "The Jesus Lizard", "year": 2024, "player": "David Wm. Sims"}
+  ],
+  "sources": [
+    {"n": 1, "type": "rig rundown", "title": "Rig Rundown: The Jesus Lizard, by Chris Kies (Premier Guitar, 2025)", "url": "https://www.premierguitar.com/videos/rig-rundown/the-jesus-lizard-2025", "opened": "2026-12-21"},
+    {"n": 2, "type": "engineer", "title": "Steve Albini, by Paul Tingen (Sound On Sound, 2005)", "url": "https://www.soundonsound.com/people/steve-albini", "opened": "2026-12-21"},
+    {"n": 3, "type": "article", "title": "The Jesus Lizard's Goat captured a powerful, prolific band at the height of their powers, by Jeff Terich (Treble, 2018)", "url": "https://www.treblezine.com/the-jesus-lizard-goat-powerful-height-powers-blueprint/", "opened": "2026-12-21"},
+    {"n": 4, "type": "article", "title": "Goat, by Andrew Spiess (PopMatters, 2021)", "url": "https://popmatters.com/jesus-lizard-goat", "opened": "2026-12-21"},
+    {"n": 5, "type": "interview", "title": "The Jesus Lizard's Duane Denison, by Nick Millevoi (Premier Guitar, 2024)", "url": "https://www.premierguitar.com/features/artist-features/the-jesus-lizards-duane-denison?rebelltitem=6", "opened": "2026-12-21"}
+  ],
+  "claims": [
+    {"label": "CONFIRMED", "text": "In 2025 Sims played through a Gallien-Krueger 800RB, set for a classic midrange scoop with plenty of bite and bottom end.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "He prefers Ampeg 8x10 or 2x15 cabinets.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "Strings: Rotosound RS66LDs, changed every three or four shows, or sooner once the attack softens.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "His pedals are a Boss ODB-3, an MXR Bass Chorus Deluxe and an MXR Phase 90, all used sparingly.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "His main bass is a Memphis-brand copy of a Jazz Bass that he bought in 1981 for $250.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "Steve Albini recorded the band from Pure (1989) to Down (1994), and Goat is almost free of overdubs.", "sources": [3]},
+    {"label": "CONFIRMED", "text": "Albini's usual way with a bass amp in 2005: a dark microphone and a bright one on the cabinet, with a soft compressor, usually 3:1 or 4:1, on the low one only, and usually not working more than 3 to 4 dB.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "One reviewer describes Sims's lines on stage in 1991 as rattling, and on Goat as ominous.", "sources": [4]},
+    {"label": "CONFIRMED", "text": "Guitarist Duane Denison calls the band a machine-like thing. Rack, the 2024 album with Hide & Seek, was produced by Paul Allen.", "sources": [5]},
+    {"label": "DISPUTED", "text": "How scooped the records are: the scoop is documented for his stage amp in 2025. No opened source describes the amp or its settings on Goat or Rack, so this tone joins his later rig to Albini's method.", "sources": [1, 2]},
+    {"label": "MY GUESS", "text": "Whether Albini recorded this bass in the way he described in 2005 isn't stated anywhere we opened.", "sources": []},
+    {"label": "MY GUESS", "text": "The pedal has no Gallien-Krueger. MINI MARK-B is the stand-in because of its SHAPE knob, which Zoom says boosts lows and highs while it cuts the middle. The amp it models is a Markbass.", "sources": []},
+    {"label": "MY GUESS", "text": "Whether he plays with fingers or a pick isn't said on any page we opened. The playing tips below are ours, not his.", "sources": []},
+    {"label": "MY GUESS", "text": "Every knob value. No opened source gives a setting.", "sources": []}
+  ],
+  "slots": [
+    {"effect": "bass-over-drive", "why": "Zoom's model of the Boss ODB-3, his own overdrive. He uses his sparingly, so keeping it on at a low mix is our choice (MY GUESS). BALANCE 34 leaves the sound mostly clean, for a rough edge and not a fuzz. GAIN goes up from 0 to 16 for the same reason. TONE is up from 20 so that the edge is up where the strings rattle. VOL is a little under the starting value of 88.", "values": {"GAIN": 16, "TONE": 44, "BALANCE": 34, "VOL": 80}},
+    {"effect": "mini-mark-b", "why": "The scooped amp. SHAPE goes up from 40 to 62 for the scoop with bite and bottom. VINTAGE comes down from 50 to 12, because we expect it to darken the sound as it goes up, like the similar knob on the real amp (MY GUESS; the app's help says the opposite), and his strings should stay bright. GAIN is under the starting value of 62 so that the amp itself stays clean.", "values": {"GAIN": 52, "VINTAGE": 12, "SHAPE": 62, "VOL": 54, "BLEND": 100}},
+    {"effect": "dual-compressor", "why": "Albini's two microphones: a soft squeeze on the low half, a few dB only, and almost none on the bright half. FREQ is at its lowest value, so that only the bottom is touched. LOCOMP is only a step over the starting value of 15, and HICOMP comes down from 24 to 4, so that every hard stroke still jumps out.", "values": {"FREQ": "300 Hz", "LOCOMP": 18, "HICOMP": 4, "VOL": 75}}
+  ],
+  "overflow": {"risk": "low", "note": "One overdrive, one amp model and one compressor."},
+  "play": [
+    "Use a pick, or two fingers near the bridge if that is more natural. Hit hard and evenly, and repeat the figure exactly: it works because it doesn't change when everything around it does.",
+    "Let the strings rattle a little against the frets. A slightly low action helps.",
+    "Leave the gaps empty: mute with both hands, so the drums sit in them.",
+    "Don't thicken the sound when the guitar plays single notes high up. The hole in the middle is part of it."
+  ],
+  "myBass": "He plays a four-string Jazz-style bass, so use both of your pickups evenly, or a little more of the bridge one, with the tone knob fully open. Fresh bright roundwounds count most. Play the figure on the E string or higher, and use your B string only to drop a last note an octave down.",
+  "tooMuddy": {"text": "A smaller boost in the lows from the amp, so the figure tightens.", "slot": 2, "knob": "SHAPE", "value": 46},
+  "tooThin": {"text": "Less squeeze on the low half, so each stroke lands with its full weight. If it is the middle that's missing, set SHAPE to 40 instead: that also takes a little off the bottom.", "slot": 3, "knob": "LOCOMP", "value": 8},
+  "review": {"result": "PASS", "attempt": 2, "date": "2026-12-22", "scores": {"accuracy": 8, "specificity": 8, "usefulness": 8}, "objection": "The scoop is documented only for his 2025 stage amp, and he uses the ODB-3 sparingly, yet the patch keeps a model of it on all the time.", "weakest": "The too-thin tweak: less compression on the lows may add little weight; the likelier fix is SHAPE 40, which the text gives second.", "changedAfter": "After the pass, only the wording of slot 1 was softened."}
+}

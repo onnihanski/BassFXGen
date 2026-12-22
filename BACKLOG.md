@@ -6,10 +6,10 @@ The first 15 use cases are the original list; 15 more were added to reach 30.
 Every tone is UNTESTED until Onni has played it on the pedal.
 
 <!-- progress -->
-**Passed so far: 28 of 15 genres, 30 of 30 use cases.** Scores are accuracy/specificity/usefulness.
+**Passed so far: 29 of 15 genres, 30 of 30 use cases.** Scores are accuracy/specificity/usefulness.
 <!-- /progress -->
 
-## Genres (36)
+## Genres (37)
 
 | # | id | Tone | Goal | Status |
 | --- | --- | --- | --- | --- |
@@ -49,6 +49,7 @@ Every tone is UNTESTED until Onni has played it on the pedal.
 | 34 | ambient-dub | Ambient dub depths | A huge, slow bottom for long pieces: the low half of the bass turned up far over the rest, with quiet harmonics on open strings drifting and echoing above it. | BLOCKED: Failed four reviews. The B2 Four has no filter that surely stands still like his, and each stand-in failed for another reason. The last reviewer proposes SPLITTER 125 Hz, LO 80, HI 44 with chorus LOCUT 120 Hz: a good place to start again. |
 | 35 | goth | Cold gothic pulse | A steady picked eighth-note line that carries a sparse, dark song by itself: a clean valve amp made cold and hollow by a slow, clearly heard flanger, with a little bright distance around it. | passed, UNTESTED (9/8/8) |
 | 36 | ska-punk | Ska-punk runner | Fast picked walking lines that lead the band: a clean studio preamp, a light push from an overdrive and a valve Bassman that only roughens when you dig in, so every note of a run is heard. | passed, UNTESTED (8/8/8) |
+| 37 | noise-rock | Noise rock engine | One hard repeated bass figure that drives the whole band while the guitar goes elsewhere: a scooped solid-state amp with bite at both ends, a lightly evened bottom and only a rough edge of overdrive. | passed, UNTESTED (8/8/8) |
 
 ## Use cases (40)
 
