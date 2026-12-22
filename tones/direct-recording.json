@@ -1,0 +1,47 @@
+{
+  "id": "direct-recording",
+  "kind": "use-case",
+  "name": "Finished direct track",
+  "goal": "A direct recording that already sounds like part of a rock record: a clean, full DI with a thin layer of grit over it, evened out but not squashed, so you can still EQ it later.",
+  "status": "UNTESTED",
+  "patchName": "Direct Finish",
+  "note": "UNTESTED. Record this with DI MODEL off, and record a plain take too if your interface has a second input.",
+  "references": [
+    {"song": "Vapor Trail", "artist": "Rush", "year": 2002, "player": "Geddy Lee"},
+    {"song": "Caravan", "artist": "Rush", "year": 2010, "player": "Geddy Lee"}
+  ],
+  "sources": [
+    {"n": 1, "type": "interview", "title": "Geddy Lee's guide to Vapor Trails (Guitar World)", "url": "https://www.guitarworld.com/features/geddy-lee-rush-guide-to-vapor-trails", "opened": "2026-12-21"},
+    {"n": 2, "type": "engineer", "title": "How I Got That Sound: Richard Chycki on Rush's Caravan (Joe Matera, Sound On Sound, 2022)", "url": "https://www.soundonsound.com/techniques/how-got-sound-richard-chycki", "opened": "2026-12-21"},
+    {"n": 3, "type": "interview", "title": "Rush: Creating Vapor Trails (Bryan Reesman, Mix, 2002; Lee and Paul Northfield)", "url": "https://2112.net/powerwindows/transcripts/20020901mixonline.htm", "opened": "2026-12-21"}
+  ],
+  "claims": [
+    {"label": "CONFIRMED", "text": "On Vapor Trails Lee recorded each performance as three direct tracks, and no miked amp is mentioned: an Avalon U5 DI, a Palmer speaker simulator for low-end distortion and a Tech 21 SansAmp.", "sources": [1, 3]},
+    {"label": "CONFIRMED", "text": "Each of the three then went through a vintage Neve preamp and EQ and a UREI 1176 on the way in.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "In the mix of the song Vapor Trail less of the SansAmp was used, because he wanted a deeper, less twangy sound.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "For the later song Caravan, engineer Richard Chycki split the bass four ways: a clean Avalon U5 into a Neve 1073, a second U5 through a Palmer, a SansAmp into another Palmer, and a cranked Orange amp with a microphone.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "Chycki calls the SansAmp track gritty: not fuzz, but an edgy, brighter tone. The four tracks went through two Fairchild 670 compressors there.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "He changes the sound during the song by riding the balance of the tracks, not the EQ.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "Lee says he played many chordal parts on Vapor Trails, so the bass often acts as a rhythm guitar.", "sources": [3]},
+    {"label": "MY GUESS", "text": "The split of clean and SansAmp here follows Vapor Trails, and the idea of a gritty, brighter layer follows Chycki's later description. The Palmers and the Orange amp are missing, so this won't match the finished Caravan, where the amp tracks stand out in the bass break.", "sources": []},
+    {"label": "MY GUESS", "text": "The Palmer track, which gave low-end weight and distortion, is left out: the pedal has no model of it, and a third layer in one chain would blur the clean one.", "sources": []},
+    {"label": "MY GUESS", "text": "The bass, strings and pickup setting. No opened page names them for this record, so none is assumed. Lee describes strummed and finger-picked chords there, and the Ghost Rider verses keep his chordal jam parts with a lower line added later.", "sources": [1]},
+    {"label": "MY GUESS", "text": "Every setting, and the balance of clean and grit. No source gives numbers.", "sources": []},
+    {"label": "MY GUESS", "text": "The pedal runs its effects one after another, so BLEND on the SansAmp model does the work of two tracks. After recording you can't change that balance.", "sources": []}
+  ],
+  "slots": [
+    {"effect": "di-5-preamp", "why": "The Avalon U5 model: the clean, full direct sound under everything. GAIN and VOL stay at their starting values, to send a normal level on; lower GAIN if your bass is loud enough to distort it. TONE is off, because a fixed EQ curve in the recording can't be undone.", "values": {"GAIN": 60, "TONE": "OFF", "HICUT": "OFF", "VOL": 80}},
+    {"effect": "bass-driver-preamp", "why": "The SansAmp model as the gritty layer. BLEND 26 keeps the clean DI clearly in front, as in the mix of Vapor Trail, where Lee wanted less of the SansAmp. BASS, MID and TREBLE stay at or next to their starting values, because they may colour the clean part too. PRESENC 44 is close to its starting value of 40; GAIN 54 is under its starting value of 60, for grit and not fuzz (MY GUESS).", "values": {"BASS": 40, "TREBLE": 32, "PRESENC": 44, "BLEND": 26, "GAIN": 54, "VOL": 66, "MID-FREQ": "1.0 kHz", "MID": 50}},
+    {"effect": "1176-limiter", "why": "On Vapor Trails a UREI 1176 worked on each of the three tracks; here one works on the blend. INPUT 36 is under its starting value of 40, to leave room for compression in the mix (MY GUESS). RELEASE 40 is the middle of the range; Zoom doesn't say which way is faster, so try both if it pumps.", "values": {"INPUT": 36, "RATIO": "4:1", "RELEASE": 40, "OUTPUT": 40}}
+  ],
+  "overflow": {"risk": "medium", "note": "Two preamp models and a limiter. If PROCESS OVERFLOW shows, remove DI-5 first; BLEND on BASS DRIVER still leaves a clean signal (MY GUESS)."},
+  "play": [
+    "Play the loudest part of the song first, and set the recording level from that.",
+    "Dig in a little near the bridge for more grit, and lighten up for a cleaner tone (MY GUESS).",
+    "For chordal parts, play roots on the low strings and the upper notes on the D and G strings, and let them ring (MY GUESS). For the edgier, brighter layer Chycki describes on Caravan, set BASS DRIVER to BLEND 38 and PRESENC 58."
+  ],
+  "myBass": "Passive pickups go straight in, with volume and tone full up. Old strings can't be fixed later, so change them before the session if you want this edge. The low B carries a lot of level: check that it doesn't hit the limiter much harder than the E string.",
+  "tooMuddy": {"text": "Less low end; it may act on the clean part as well as the grit.", "slot": 2, "knob": "BASS", "value": 28},
+  "tooThin": {"text": "More low end; it may act on the clean part as well as the grit.", "slot": 2, "knob": "BASS", "value": 54},
+  "review": {"result": "PASS", "attempt": 4, "date": "2026-12-22", "scores": {"accuracy": 8, "specificity": 8, "usefulness": 8}, "objection": "Most of the patch is the pedal at its own starting values, and the Palmer track, a third of the documented sound, is missing. The file says both openly.", "weakest": "1176 LIMITER RELEASE 40: no source supports it and the direction of the knob is unknown."}
+}

@@ -50,7 +50,9 @@ test('a match in the name comes before one elsewhere', () => {
 
 test('filters by kind, player, effect and played', () => {
   assert.ok(filterTones(tones, { kind: 'genre' }, effectsById).every((t) => t.kind === 'genre'));
-  assert.deepEqual(find({ player: 'James Jamerson' }), ['motown']);
+  const jamerson = ids(tones.filter((t) => t.references.some((r) => r.player === 'James Jamerson')));
+  assert.ok(jamerson.includes('motown') && jamerson.length < tones.length);
+  assert.deepEqual(find({ player: 'James Jamerson' }), jamerson);
   assert.ok(filterTones(tones, { effect: '1073-preamp' }, effectsById).every((t) => t.slots.some((s) => s.effect === '1073-preamp')));
   const isPlayed = (t) => t.id === 'motown';
   assert.deepEqual(find({ played: 'yes' }, isPlayed), ['motown']);

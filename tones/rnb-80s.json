@@ -1,0 +1,44 @@
+{
+  "id": "rnb-80s",
+  "kind": "genre",
+  "name": "80s R&B",
+  "goal": "Glossy, firm fingerstyle for a smooth 80s groove: strong low notes with a clear, hi-fi top, held level by a studio compressor, and a faint doubled shimmer from the years of synth and bass together.",
+  "status": "UNTESTED",
+  "patchName": "Quiet Storm",
+  "note": "UNTESTED. Play it dry and simple first. The groove sits in short, even low notes, and the shimmer should be something you miss when it's gone.",
+  "references": [
+    {"song": "Never Too Much", "artist": "Luther Vandross", "year": 1981, "player": "Marcus Miller"},
+    {"song": "Power of Love / Love Power", "artist": "Luther Vandross", "year": 1991, "player": "Marcus Miller"}
+  ],
+  "sources": [
+    {"n": 1, "type": "interview", "title": "Marcus Miller on the stories behind 5 of his iconic recordings (Nick Wells, Guitar World, 2022)", "url": "https://www.guitarworld.com/features/marcus-miller-on-the-stories-behind-5-of-his-iconic-recordings", "opened": "2026-12-21"},
+    {"n": 2, "type": "interview", "title": "Interview: Marcus Miller (James Volpe Rotondi, Premier Guitar, 2012), page 2", "url": "https://www.premierguitar.com/artists/interview-marcus-miller?page=2", "opened": "2026-12-21"},
+    {"n": 3, "type": "interview", "title": "Marcus Miller: camel island jazz legend (Paul Tingen, Sound On Sound, 1999)", "url": "https://www.soundonsound.com/node/4924688", "opened": "2026-12-21"}
+  ],
+  "claims": [
+    {"label": "CONFIRMED", "text": "He played on Vandross's demo of Never Too Much, and that demo became the record. They never cut it again.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "His main bass is a 1977 Fender Jazz with a Bartolini preamp built in, which he says extends the highs and the lows.", "sources": [3]},
+    {"label": "CONFIRMED", "text": "In 1999 he usually recorded the bass through a Tube Direct box straight into a dbx 160X compressor.", "sources": [3]},
+    {"label": "CONFIRMED", "text": "Many of the old Vandross records were in drop C. He tunes the E string of a four-string down for them.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "He plays fingerstyle really close to the neck with a heavy attack, and rather moves his fingers than his tone knobs.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "He used to double bass and synth but stopped, because it sounds like 1983, he says. He still likes a synth for low support.", "sources": [3]},
+    {"label": "MY GUESS", "text": "That the recording chain of 1999 was used in 1981 or 1991. No opened page gives the bass, strings or signal path of either song.", "sources": []},
+    {"label": "MY GUESS", "text": "SB PREAMP 1 in place of the Bartolini. Zoom names no model for it; it was picked for its simple bass, middle and treble knobs.", "sources": []},
+    {"label": "MY GUESS", "text": "The chorus. He doesn't mention one; it hints at the doubled bass and synth he describes. Every setting is a guess.", "sources": []}
+  ],
+  "slots": [
+    {"effect": "sb-preamp-1", "why": "The preamp in his bass, for highs and lows a passive Jazz Bass doesn't have. BASS and TREBLE go up from 3 to 5, and MID down from 4 to 1, so the middle steps back a little while both ends open up (MY GUESS). VOL is a little under its 64 to make room for the lift.", "values": {"BASS": 5, "MID": 1, "TREBLE": 5, "VOL": 62}},
+    {"effect": "160-compressor", "why": "His dbx, straight after the bass as he records. THRSHLD is under its starting value of -22, so ordinary notes should be held, too, and not only the loud ones, for a polished, even line. RATIO and KNEE stay as they are, for the firm grip this compressor is known for (MY GUESS).", "values": {"THRSHLD": -26, "RATIO": 4, "KNEE": "HARD", "VOL": 82}},
+    {"effect": "bass-stereo-chorus", "why": "The shimmer. LOCUT is over its starting value of 180 Hz, so the low notes stay still and in the middle. DEPTH, RATE and MIX are all about half or less of their 75, 27 and 76, so it reads as a second instrument close behind the bass and not as an effect.", "values": {"DEPTH": 40, "RATE": 14, "LOCUT": "280 Hz", "MIX": 22}}
+  ],
+  "overflow": {"risk": "low", "note": "A preamp, a compressor and a chorus."},
+  "play": [
+    "Pluck close to the end of the neck and don't be shy. He uses a heavy attack there. The big, round note is what we are after (MY GUESS).",
+    "Keep the low notes short and even, and save one quick fill for the end of the phrase (MY GUESS).",
+    "For drop C songs, play the low C on your B string, one fret up, instead of tuning down."
+  ],
+  "myBass": "Both pickups on, tone knob open, roundwounds. Your low B already covers the drop C register.",
+  "tooMuddy": {"text": "Takes the extra low end back out.", "slot": 1, "knob": "BASS", "value": 3},
+  "tooThin": {"text": "More body between the glossy ends.", "slot": 1, "knob": "MID", "value": 4},
+  "review": {"result": "PASS", "attempt": 1, "date": "2026-12-22", "scores": {"accuracy": 8, "specificity": 8, "usefulness": 8}, "objection": "The two things that make it sound like the 80s, the glossy preamp curve and the chorus, are both guesses, and the sourced signal chain is from 1999. It is closer to a Marcus Miller tone than to a documented 80s R&B chain.", "weakest": "MID 1 on SB PREAMP 1: with both ends up it makes a mild scoop that can thin out the fingerstyle body.", "changedAfter": "Wording only: three reasons softened or marked as guesses."}
+}

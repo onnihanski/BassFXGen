@@ -1,0 +1,48 @@
+{
+  "id": "classic-rock",
+  "kind": "genre",
+  "name": "Early 70s hard rock growl",
+  "goal": "A Rickenbacker picked hard into a valve stack that breaks up more than its owner liked: clank and midrange growl under a fast riff, loud enough to stand next to a guitar and an organ.",
+  "status": "UNTESTED",
+  "patchName": "Lake Smoke",
+  "note": "UNTESTED. Use a pick for the fast songs and dig in. Digging in less should clean it up a little, not completely.",
+  "references": [
+    {"song": "Highway Star", "artist": "Deep Purple", "year": 1972, "player": "Roger Glover"},
+    {"song": "Smoke on the Water", "artist": "Deep Purple", "year": 1972, "player": "Roger Glover"}
+  ],
+  "sources": [
+    {"n": 1, "type": "interview", "title": "Roger Glover on his Machine Head tone (Chris Jisi, Guitar World)", "url": "https://guitarworld.com/artists/bassists/roger-glover-deep-purple-machine-head", "opened": "2026-12-21"},
+    {"n": 2, "type": "interview", "title": "Bass players' question time: equipment (Roger Glover's own site)", "url": "https://rogerglover.com/bass-players-question-time/equipment/", "opened": "2026-12-21"},
+    {"n": 3, "type": "interview", "title": "Roger Glover talks Ritchie Blackmore and playing with a pick (Joe Lalaina, Guitar World, 2018)", "url": "https://guitarworld.com/artists/deep-purple-bassist-roger-glover-talks-ritchie-blackmore-playing-with-a-pick-and-producing-judas-priest", "opened": "2026-12-21"},
+    {"n": 4, "type": "interview", "title": "Roger Glover: I'm a simple bassist (Joel McIver, Guitar World, 2020)", "url": "https://www.guitarworld.com/features/roger-glover-im-a-simple-bassist-im-not-the-virtuoso-bass-player-that-some-people-expect", "opened": "2026-12-21"}
+  ],
+  "claims": [
+    {"label": "CONFIRMED", "text": "A Rickenbacker was the only bass he used on Machine Head, with Rotosound strings as far as he remembers.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "He used to feel that the Rickenbacker and Marshall combination was too distorted, and wanted something cleaner to sit under the guitar and organ.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "His complaint in 2013: too much clank and not enough thump, too distorted and short of bottom end. Peter Denenberg, who remixed the album for its 25th anniversary, told him that people would kill for that sound.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "He says he plays better with a pick, and that he can't play Highway Star properly with his fingers.", "sources": [3]},
+    {"label": "CONFIRMED", "text": "He calls the Smoke on the Water part a skeletal structure he can vary every night.", "sources": [3]},
+    {"label": "CONFIRMED", "text": "He calls himself a simple player, and tucks in with drummer Ian Paice, who leads the rhythm section.", "sources": [4]},
+    {"label": "CONFIRMED", "text": "He used strings in the 70s, it seems flatwounds, that he says lacked the attack of roundwounds.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "In the studio he usually mixes a direct signal with the amp.", "sources": [2]},
+    {"label": "MY GUESS", "text": "That the amp on Machine Head was a Marshall. He speaks of the Rickenbacker and Marshall combination without naming an album, and names a Marshall stack for the album before it. How much direct signal is on the record isn't stated either.", "sources": []},
+    {"label": "MY GUESS", "text": "The pick on Smoke on the Water. He says he has always played better with one, and uses his fingers when he plays casually, but no opened page names this song.", "sources": []},
+    {"label": "MY GUESS", "text": "Roundwounds on Machine Head: he remembers the brand, not the type. The Marshall model and its settings aren't given either.", "sources": []},
+    {"label": "MY GUESS", "text": "B-MAN100 for the Marshall. The pedal has no Marshall bass amp; a Fender Bassman-type valve amp pushed hard is the nearest relative.", "sources": []},
+    {"label": "MY GUESS", "text": "Every setting in the patch.", "sources": []}
+  ],
+  "slots": [
+    {"effect": "bass-graphic-eq", "why": "Turns a warm passive bass towards a Rickenbacker before the amp: the 800 Hz lift makes the amp growl in the middle, the 4.5 kHz lift is the clank he complained about, and less 50 Hz keeps the distortion from turning to mush.", "values": {"50Hz": -3, "120Hz": 0, "400Hz": 0, "500Hz": 2, "800Hz": 5, "4.5kHz": 4, "10kHz": 0, "VOL": 84}},
+    {"effect": "b-man100", "why": "The overdriven valve stack. GAIN 72 is well above its starting value of 55, because the point of this sound is an amp that distorts too much. BLEND 74 keeps about a quarter of clean bass under it, for his habit of mixing direct signal with the amp and for the thump he missed (the amount is MY GUESS).", "values": {"BASS": 54, "MID-FREQ": "630 Hz", "MID": 68, "TREBLE": 66, "GAIN": 72, "DEEP": "OFF", "VOL": 50, "BLEND": 74}}
+  ],
+  "overflow": {"risk": "low", "note": "One EQ and one amp model."},
+  "play": [
+    "For Highway Star, pick strict down-up eighths near the bridge and keep the pick shallow, so it doesn't slow you down (MY GUESS).",
+    "For Smoke on the Water, start with plain eighths on the root under the riff, then vary the part, as he says he does (the eighths are MY GUESS).",
+    "Set the growl with your hand: dig in for the riff and lighten up under the vocal (how much it cleans up is MY GUESS)."
+  ],
+  "myBass": "Use the bridge pickup, or both with the bridge louder, tone knob fully open, and fresh roundwounds if you have them (MY GUESS). Keep the low B out of it; its rumble pushes the amp into mush.",
+  "tooMuddy": {"text": "Less low middle into the amp, where an overdriven stack gets thick.", "slot": 1, "knob": "120Hz", "value": -5},
+  "tooThin": {"text": "More of the thump he missed on the record.", "slot": 2, "knob": "BASS", "value": 72},
+  "review": {"result": "PASS", "attempt": 3, "date": "2026-12-22", "scores": {"accuracy": 9, "specificity": 8, "usefulness": 8}, "objection": "It is the fifth tone built on the Bassman-type amp and sits between the progressive rock and doom tones. The push at 500 and 800 Hz into the amp keeps it separate, but only just.", "weakest": "The 50 Hz cut before the amp also thins the clean part of the blend that is there for the thump.", "changedAfter": "Wording only: one playing tip was softened."}
+}

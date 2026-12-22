@@ -1,0 +1,47 @@
+{
+  "id": "alt-rock",
+  "kind": "genre",
+  "name": "Alternative rock fuzz wall",
+  "goal": "A fuzz bass that leads the song: a clean low end, a thick fuzz on top of it and a nasal, biting edge, so fast sixteenth-note riffs stay readable.",
+  "status": "UNTESTED",
+  "patchName": "Fuzz Wall",
+  "note": "UNTESTED. Fingers, strict sixteenths. Alone it sounds nasal; that bite is what you hear with the band.",
+  "references": [
+    {"song": "Hysteria", "artist": "Muse", "year": 2003, "player": "Chris Wolstenholme"},
+    {"song": "Stockholm Syndrome", "artist": "Muse", "year": 2003, "player": "Chris Wolstenholme"}
+  ],
+  "sources": [
+    {"n": 1, "type": "engineer", "title": "Rich Costey: producer (Richard Buskin, Sound On Sound, 2003)", "url": "https://www.soundonsound.com/people/rich-costey-producer", "opened": "2026-12-21"},
+    {"n": 2, "type": "interview", "title": "Too much is never enough: Muse's Chris Wolstenholme (Bryan Beller, Guitar World)", "url": "https://www.guitarworld.com/features/too-much-is-never-enough-muses-chris-wolstenholme-reinvents-art-rock-bass-for-the-21st-century", "opened": "2026-12-21"},
+    {"n": 3, "type": "article", "title": "Gear rundown: Muse, Absolution (Eli Duxson, Mixdown, 2024)", "url": "https://mixdownmag.com.au/features/columns/gear-rundown-muses-absolution/", "opened": "2026-12-21"},
+    {"n": 4, "type": "interview", "title": "Chris Wolstenholme's 10 greatest Muse basslines (Nick Wells, Guitar World, 2022)", "url": "https://www.guitarworld.com/features/chris-wolstenholmes-10-greatest-muse-basslines", "opened": "2026-12-21"}
+  ],
+  "claims": [
+    {"label": "CONFIRMED", "text": "On Absolution he used three Marshall bass heads at once: one cleaner, one mostly through an Electro-Harmonix Big Muff and one, the most distorted, through an obscure Japanese distortion pedal.", "sources": [1, 3]},
+    {"label": "CONFIRMED", "text": "Producer Rich Costey says the third sound is nasal and makes little sense alone, but is critical in the whole.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "For his later live rig, Wolstenholme says amp 1 stays clean to keep the bottom end. The Big Muff usually goes to amp 2 and the Animato to amp 3.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "He plays Stockholm Syndrome with his fingers, and doesn't often like the sound of a pick.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "Hysteria is all sixteenth notes with chromatic approach notes, hammer-ons and a fat, distorted sound.", "sources": [4]},
+    {"label": "CONFIRMED", "text": "On Absolution he favoured Pedulla basses with soapbar pickups.", "sources": [3]},
+    {"label": "CONFIRMED", "text": "His strings, in the later interview, are stainless steel DR Hi-Beams, .045 to .105, new for every show.", "sources": [2]},
+    {"label": "MY GUESS", "text": "That Hysteria uses all three amps. The sources describe the album's bass rig, not single songs.", "sources": []},
+    {"label": "MY GUESS", "text": "Every setting. The Marshall and the Japanese pedal have no model here, so a peak at 1.2 kHz stands in for the nasal third amp and the SVT model for the amps.", "sources": []},
+    {"label": "MY GUESS", "text": "The pedal's fuzz is modelled on a Big Muff Pi; Mixdown calls his a Russian one, which may be darker.", "sources": []},
+    {"label": "MY GUESS", "text": "The pedal has one chain, so BALANCE on the fuzz does the job of the clean amp.", "sources": []}
+  ],
+  "slots": [
+    {"effect": "new-york-muff-fuzz", "why": "The Big Muff of the second amp. BALANCE 62, far under its starting value of 100, keeps a good share of the plain bass, as the clean amp did (MY GUESS). SUSTAIN 64 is a little under its starting value of 70, which may help sixteenths stay apart (MY GUESS).", "values": {"SUSTAIN": 64, "TONE": 60, "BALANCE": 62, "VOL": 60}},
+    {"effect": "bass-parametric-eq", "why": "The nasal third voice: a clear peak after the fuzz. It sounds odd alone, as Costey says of the real one. Unlike his separate third amp it also lifts the plain bass, so finger noise rises a little.", "values": {"FREQ": "1.2 kHz", "Q": 1.5, "GAIN": 5, "VOL": 78}},
+    {"effect": "ampg-svt", "why": "A clean amp for body: GAIN 20 is under its starting value of 30, and BASS 4 holds the bottom that a fuzz takes away. BLEND 60 lets the peak before it through.", "values": {"BASS": 4, "MID-FREQ": "250 Hz", "MID": 0, "TREBLE": 0, "GAIN": 20, "ULTRA": "OFF", "VOL": 68, "BLEND": 60}}
+  ],
+  "overflow": {"risk": "medium", "note": "A fuzz, an EQ and an amp model. If PROCESS OVERFLOW shows, remove AMPG SVT and raise the fuzz's VOL (MY GUESS)."},
+  "play": [
+    "Two or three fingers, light and very even: the fuzz partly evens out the volume, so timing is everything.",
+    "Use hammer-ons for the fast turns in Hysteria, and keep the fretting hand close to the strings.",
+    "Mute the unused strings with both hands; the fuzz fills every gap with noise."
+  ],
+  "myBass": "New stainless roundwounds help the notes stay readable. Passive pickups with the volume full up drive the fuzz well; use the bridge pickup for the fastest parts (MY GUESS). Rest your thumb on the low B to keep it quiet.",
+  "tooMuddy": {"text": "Tighten the bottom of the amp.", "slot": 3, "knob": "BASS", "value": -2},
+  "tooThin": {"text": "More of the plain bass under the fuzz.", "slot": 1, "knob": "BALANCE", "value": 48},
+  "review": {"result": "PASS", "attempt": 2, "date": "2026-12-22", "scores": {"accuracy": 9, "specificity": 8, "usefulness": 8}, "objection": "The producer's third sound is the most distorted amp, but here it is only an EQ peak on one fuzz, so the nasal colour is copied and the second layer of dirt is not.", "weakest": "BASS PARAMETRIC EQ +5 dB at 1.2 kHz: it may only refill the middle a Big Muff scoops out.", "changedAfter": "Wording only: two reasons were softened."}
+}

@@ -1,0 +1,47 @@
+{
+  "id": "grunge",
+  "kind": "genre",
+  "name": "Grunge ripper",
+  "goal": "Warm, fuzzy, thumpy pick bass that fills out a clean guitar in the verse and still punches through the wall of guitars in the chorus, without changing the patch.",
+  "status": "UNTESTED",
+  "patchName": "Grunge Rip",
+  "note": "UNTESTED. Pick, medium-hard and even. The fuzz should be warm, not fizzy. If the guitars bury you, raise MID on the amp.",
+  "references": [
+    {"song": "Lithium", "artist": "Nirvana", "year": 1991, "player": "Krist Novoselic"},
+    {"song": "On a Plain", "artist": "Nirvana", "year": 1991, "player": "Krist Novoselic"}
+  ],
+  "sources": [
+    {"n": 1, "type": "engineer", "title": "Butch Vig: Nevermind the Garbage (Richard Buskin, Sound On Sound, 1997)", "url": "https://www.soundonsound.com/people/butcvig-nevermind-garbage", "opened": "2026-12-21"},
+    {"n": 2, "type": "article", "title": "Krist Novoselic and Lithium (Bryan Beller, Guitar World, 2025)", "url": "https://www.guitarworld.com/artists/bassists/krist-novoselic-nirvana-lithium", "opened": "2026-12-21"},
+    {"n": 3, "type": "reference", "title": "Krist's Equipment (Novoselic's own website)", "url": "https://www.novoselic.com/?p=743", "opened": "2026-12-21"},
+    {"n": 4, "type": "interview", "title": "Krist Novoselic, classic interview (Joel McIver, Guitar World; from 2011)", "url": "https://www.guitarworld.com/features/krist-novoselic-nirvana-classic-interview", "opened": "2026-12-21"}
+  ],
+  "claims": [
+    {"label": "CONFIRMED", "text": "On Nevermind, producer Butch Vig miked Novoselic's Ampeg SVT. Two microphones were set up, but only the FET 47 was used, for its thumpy midrange.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "Vig says he doesn't like normal DIs and uses a customised Tech 21 SansAmp, because it gives more of an amp sound. He says it as his general habit.", "sources": [1]},
+    {"label": "MY GUESS", "text": "That the direct line on Nevermind was that SansAmp. It is likely, since the article says a direct line was mixed with the microphone.", "sources": []},
+    {"label": "CONFIRMED", "text": "Sound On Sound calls the bass extremely warm and fuzzy, and says that came from combining the direct line with the microphone.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "Guitar World describes Lithium as pick on a Gibson Ripper through an Ampeg SVT-400T, in drop D: a meaty punch with just enough edge and attack for the clean and the dirty parts.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "He played a blonde Ripper on Nevermind.", "sources": [3, 4]},
+    {"label": "DISPUTED", "text": "The amp model: Vig just says SVT. Novoselic's site says the SVT 400T was probably the one; Guitar World gives it as fact.", "sources": [1, 2, 3]},
+    {"label": "CONFIRMED", "text": "His site names a ProCo Rat 2 as his pedal of choice after the Bleach period, but no opened page puts a distortion pedal on Nevermind, so the patch has none.", "sources": [3]},
+    {"label": "CONFIRMED", "text": "His site lists Rotosound RS66 strings through the Nirvana years.", "sources": [3]},
+    {"label": "CONFIRMED", "text": "On a Plain has the E string tuned down to D.", "sources": [4]},
+    {"label": "MY GUESS", "text": "All settings. No source gives any.", "sources": []},
+    {"label": "MY GUESS", "text": "BLEND 70 on the SansAmp model and 80 on the amp stand in for the real balance of direct line and microphone, which isn't documented. The pedal puts them one after the other, not side by side.", "sources": []}
+  ],
+  "slots": [
+    {"effect": "bass-driver-preamp", "why": "The SansAmp model for the direct line, and the source of the fuzz. GAIN stays at its starting value of 60 and BLEND goes up from 50 to 70, for the warm, fuzzy sound the article describes. TREBLE and PRESENC stay low so that the pick doesn't turn to fizz.", "values": {"BASS": 45, "TREBLE": 32, "PRESENC": 32, "BLEND": 70, "GAIN": 60, "VOL": 62, "MID-FREQ": "1.0 kHz", "MID": 55}},
+    {"effect": "ampg-svt", "why": "The SVT model after it. MID 4 at 500 Hz stands in for the thumpy midrange of the microphone in front of the amp; the frequency is MY GUESS. GAIN 38 is a little above its starting value of 30, because the slot before it already brings the fuzz. BASS 3 gives the meaty bottom.", "values": {"BASS": 3, "MID-FREQ": "500 Hz", "MID": 4, "TREBLE": -2, "GAIN": 38, "ULTRA": "OFF", "VOL": 68, "BLEND": 80}}
+  ],
+  "overflow": {"risk": "medium", "note": "A preamp with drive into an amp model. If PROCESS OVERFLOW shows, turn off the amp and set BASS DRIVER's BLEND to 80 (MY GUESS)."},
+  "play": [
+    "Use a pick, a little staccato. Downstrokes near the bridge pickup keep it even (MY GUESS).",
+    "Keep the pick strength the same in verse and chorus; let the guitars make the contrast.",
+    "In the Lithium chorus, follow the kick and snare under the guitar chords. Guitar World also points out two chord changes (from 00:45) where he plays the fifth instead of the root."
+  ],
+  "myBass": "Your low B gives you the low D of both songs without retuning: 3rd fret of the B string. Play the riffs there to keep the fingering of standard tuning, but watch that the B string isn't louder than the rest. Passive pickups are right for this; use the bridge pickup with the neck one if you have two (MY GUESS).",
+  "tooMuddy": {"text": "Take the bottom of the amp down under the kick drum.", "slot": 2, "knob": "BASS", "value": -2},
+  "tooThin": {"text": "Fatten the direct line.", "slot": 1, "knob": "BASS", "value": 60},
+  "review": {"result": "PASS", "attempt": 2, "date": "2026-12-22", "scores": {"accuracy": 8, "specificity": 8, "usefulness": 8}, "objection": "The highs are held down twice, on the preamp and again on the amp, which works against the edge and attack Guitar World describes.", "weakest": "TREBLE -2 on AMPG SVT: no source suggests a darker amp and the preamp is already dark."}
+}

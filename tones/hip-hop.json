@@ -40,5 +40,6 @@
   ],
   "myBass": "Your low B gives you the D and C sharp that Palladino had to tune down for: use the 3rd and 2nd frets of the B string. The low B may feel looser than a heavy flatwound tuned down, so use a light touch to stop it flapping (MY GUESS). Use the neck pickup if you have two. Start with the tone knob full up, because the low-pass at 2.2 kHz already darkens the sound; roll it down only if you want less finger noise still.",
   "tooMuddy": {"text": "Bring the amp's low end down so the kick drum has room.", "slot": 2, "knob": "BASS", "value": 2},
-  "tooThin": {"text": "Fill the lower middle of the amp.", "slot": 2, "knob": "MID", "value": 5}
+  "tooThin": {"text": "Fill the lower middle of the amp.", "slot": 2, "knob": "MID", "value": 5},
+  "review": {"result": "PASS", "attempt": 2, "date": "2026-12-21", "scores": {"accuracy": 8, "specificity": 8, "usefulness": 8}, "objection": "Two of the three effects are the same as in the blues tone. The full amp blend, lower gain, darker low-pass and compressor separate them, and those follow from the sources.", "weakest": "OPTICAL COMPRESSOR: Zoom names no model for it, so its link to the LA-2A is only the word optical, and HI 46 is a barely audible trim."}
 }

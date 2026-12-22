@@ -1,0 +1,51 @@
+{
+  "id": "jazz-walking",
+  "kind": "genre",
+  "name": "Jazz walking",
+  "goal": "Warm walking lines in Steve Swallow's way, on an electric that borrows an upright's warmth without imitating one: picked, clear in pitch, soft at the front, with a natural fade and nothing you would notice as an effect.",
+  "status": "UNTESTED",
+  "patchName": "Quiet Walk",
+  "note": "UNTESTED. Leave room: play long quarter notes and let each one fade into the next. No compression on purpose.",
+  "references": [
+    {"song": "Radio", "artist": "John Scofield", "year": 2020, "player": "Steve Swallow"},
+    {"song": "Falling Grace", "artist": "John Scofield", "year": 2020, "player": "Steve Swallow"}
+  ],
+  "sources": [
+    {"n": 1, "type": "interview", "title": "Steve Swallow in Flight (Nick Millevoi, Premier Guitar, 2020)", "url": "https://www.premierguitar.com/steve-swallow-in-flight", "opened": "2026-12-21"},
+    {"n": 2, "type": "interview", "title": "Steve Swallow on the lifelong search for his electric bass tone (Kevin Johnson, No Treble, 2026)", "url": "https://www.notreble.com/?p=116438", "opened": "2026-12-21"},
+    {"n": 3, "type": "interview", "title": "Steve Swallow's Brilliant Dynamics (J.D. Considine, DownBeat, 2020)", "url": "https://downbeat.com/news/detail/steve-swallows-brilliant-dynamics", "opened": "2026-12-21"},
+    {"n": 4, "type": "article", "title": "Swallow Tales review (Ian Patterson, All About Jazz, 2020)", "url": "https://www.allaboutjazz.com/swallow-tales-john-scofield-ecm-records", "opened": "2026-12-21"},
+    {"n": 5, "type": "article", "title": "Swallow Tales review (Filipe Freitas, JazzTrail, 2020)", "url": "https://jazztrail.net/blog/john-scofield-swallow-tales-album-review", "opened": "2026-12-21"}
+  ],
+  "claims": [
+    {"label": "CONFIRMED", "text": "On Radio a reviewer hears a deceptive walking bass line; on Falling Grace, with straight eighths in the drums, another hears him pad across the swing.", "sources": [4, 5]},
+    {"label": "CONFIRMED", "text": "Swallow plays an electric with a pick, and unlike most players his main stroke is the upstroke, because an acoustic bass has no downstroke.", "sources": [3]},
+    {"label": "CONFIRMED", "text": "He wanted to keep the acoustic bass's thump when he changed over, and also values the electric's legato and its dynamic range. He thinks electric bass is often too loud.", "sources": [3]},
+    {"label": "CONFIRMED", "text": "He now aims to pick at about a right angle to the string, because that brings out more of the fundamental. A change of pick cost some brightness and clarity and gave more warmth and depth.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "His amp is a Gallien-Krueger Fusion 800S, which has a valve preamp stage.", "sources": [1, 2]},
+    {"label": "CONFIRMED", "text": "His 2020 gear list says he uses no effects.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "He left his earlier Walter Woods amp because he wanted one that coloured the sound less.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "His basses are hollow five-strings by Harvey Citron, with a high C instead of a low B. In 2020 one had piezo pickups and another EMGs, with an equaliser on the bass.", "sources": [1, 3]},
+    {"label": "CONFIRMED", "text": "His 2020 list has La Bella nickel roundwounds and custom strings by Pyramid (acoustic) and Gerold Genssler; his newest bass in 2026 has Genssler strings.", "sources": [1, 2]},
+    {"label": "CONFIRMED", "text": "Swallow Tales was recorded in about four hours, almost all first takes. He practises shaping the envelope of each note, and walking blues lines.", "sources": [1]},
+    {"label": "MY GUESS", "text": "Which bass and strings are on the album. No opened page says.", "sources": []},
+    {"label": "MY GUESS", "text": "This is one unusual player's way of walking on electric, not the standard one. Most jazz electric players use their fingers or thumb.", "sources": []},
+    {"label": "MY GUESS", "text": "Every setting. He uses no effects, so everything here only tries to bring a solid passive bass a little closer to a hollow one.", "sources": []},
+    {"label": "MY GUESS", "text": "The jazz combo model instead of a Gallien-Krueger, which the pedal doesn't have, and the trace of room for the hollow body.", "sources": []}
+  ],
+  "slots": [
+    {"effect": "high-eq", "why": "Softens the pick click without removing it, so each note still has a front (MY GUESS). It is the only treble cut in the patch.", "values": {"TYPE": "SHELF", "FREQ": "3.2 kHz", "GAIN": -3, "VOL": 80}},
+    {"effect": "monotone", "why": "A small jazz combo. Swallow wants an amp that colours little, so BLEND 50 keeps half the plain bass, and MID 70 and TREBLE 35 stay at or next to their starting values. BASS 56 is a little above its starting value of 50, for the acoustic thump he wants to keep.", "values": {"BASS": 56, "MID": 70, "TREBLE": 35, "PRESENC": 0, "MODE": "NORMAL", "VOL": 48, "BLEND": 50}},
+    {"effect": "air-reverb", "why": "Far less than its starting values, as a hint of the air around a hollow body. If you can hear it as reverb, turn MIX down.", "values": {"SIZE": 12, "REFLECT": 3, "MIX": 14, "TAIL": "OFF"}}
+  ],
+  "overflow": {"risk": "low", "note": "One EQ, one amp model and a small reverb."},
+  "play": [
+    "Pick at a right angle to the string and try upstrokes for the main beats, as he does. Over the neck pickup with a thick, rounded pick is a good start (MY GUESS).",
+    "On Radio, connect long quarter notes and lean slightly on beats two and four (MY GUESS). On Falling Grace play lighter, with even eighths between them.",
+    "Use volume as the expression: start softer than you think, and leave the peaks for the end of a chorus."
+  ],
+  "myBass": "Use the neck pickup with the tone knob open, and roll it back only if the pick is still too hard. For a walking line, stay between the low E and the 9th fret of the G string, and use the low B only for a rare low D or C at an ending. Worn strings suit this better than new ones (MY GUESS).",
+  "tooMuddy": {"text": "Less boom from the combo.", "slot": 2, "knob": "BASS", "value": 42},
+  "tooThin": {"text": "A bigger combo sound.", "slot": 2, "knob": "BASS", "value": 70},
+  "review": {"result": "PASS", "attempt": 3, "date": "2026-12-22", "scores": {"accuracy": 8, "specificity": 8, "usefulness": 8}, "objection": "The player it models uses no effects and left an amp because he wanted less colouring, yet the patch adds a half-blended jazz combo and a reverb. The settings are mild and labelled as guesses.", "weakest": "AIR REVERB: no source mentions room sound, and at MIX 14 it is either inaudible or blurs low notes."}
+}

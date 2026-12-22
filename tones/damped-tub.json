@@ -1,0 +1,53 @@
+{
+  "id": "damped-tub",
+  "kind": "use-case",
+  "name": "Damped notes with a huge bottom",
+  "goal": "The \"super wonder nappy sound\": short, tubby notes with as much bottom as possible and no ring after them, for the bassy last part of a slow song.",
+  "status": "UNTESTED",
+  "patchName": "Nappy Thump",
+  "note": "UNTESTED. Damp with your hand or a folded cloth in front of the bridge; the gate in slot 1 only cleans up the tail. With a cloth, turn DEPTH in slot 1 to 0.",
+  "references": [
+    {"song": "Don't Give Up", "artist": "Peter Gabriel and Kate Bush", "year": 1986, "player": "Tony Levin"},
+    {"song": "What's Going On", "artist": "Marvin Gaye", "year": 1971, "player": "James Jamerson"}
+  ],
+  "sources": [
+    {"n": 1, "type": "article", "title": "The story behind Tony Levin's bass on Don't Give Up (Nick Wells with Bill Leigh, Guitar World, 2023)", "url": "https://www.guitarworld.com/features/tony-levin-peter-gabriel-dont-give-up", "opened": "2026-12-21"},
+    {"n": 2, "type": "interview", "title": "Tony Levin on his own best albums (Bass Player, Guitar World, 2021)", "url": "https://www.guitarworld.com/features/tony-levin-best-albums", "opened": "2026-12-21"},
+    {"n": 3, "type": "interview", "title": "Tony Levin in Making Music (Mo Foster, May 1996)", "url": "https://www.elephant-talk.com/wiki/Interview_with_Tony_Levin_in_Making_Music", "opened": "2026-12-21"},
+    {"n": 4, "type": "article", "title": "Bass Bench: A Staccato Blast from the Past (Heiko Hoepfinger, Premier Guitar, 2016)", "url": "https://www.premierguitar.com/bass-bench-a-staccato-blast-from-the-past", "opened": "2026-12-21"},
+    {"n": 5, "type": "interview", "title": "The sound and style of Motown master James Jamerson (Chris Jisi, Guitar World)", "url": "https://www.guitarworld.com/features/the-sound-and-style-of-motown-master-james-jamerson", "opened": "2026-12-21"}
+  ],
+  "claims": [
+    {"label": "CONFIRMED", "text": "On Don't Give Up he wanted a tubby sound, with as much bottom as possible, with short, dampened notes. He pushed one of his baby daughter's diapers under the strings near the bridge.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "It is a four-string Music Man StingRay, played with the fingers.", "sources": [1]},
+    {"label": "DISPUTED", "text": "Who found the name super wonder nappy sound. In one article Levin says Peter and he called it that; in another it became known so between Gabriel and the producer Daniel Lanois.", "sources": [1, 2]},
+    {"label": "CONFIRMED", "text": "The sound belongs to the end of the song: the bassy second half in one interview, the coda in the other, which needed a similar bass sound with no sustain.", "sources": [2, 3]},
+    {"label": "CONFIRMED", "text": "In the chorus he plays low, simple, dotted half-notes to leave room for the singer. Between the lines he adds a little syncopation and high slides, a volume pedal makes swells, and low notes are left to fade. That is a different part from the damped one.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "Live, before he had a five-string, he tuned the E string down for the low E flat.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "Talking about Robert Fripp's album Exposure, he also says he would put something like foam rubber under the strings, for a different kind of sound with less midrange and less sustain.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "Foam under the strings kills sustain and the upper harmonics. It works best very close to the bridge, with more pressure on the thick strings. Too much gives a thud with no note in it. The article links such mutes to 1960s players like Jamerson.", "sources": [4]},
+    {"label": "CONFIRMED", "text": "Jamerson's Precision had foam under the bridge cover.", "sources": [5]},
+    {"label": "MY GUESS", "text": "How much of the short note on What's Going On comes from the foam. It is here as a second damped bass to listen to, not as the same sound: it is rounder and has less bottom.", "sources": []},
+    {"label": "MY GUESS", "text": "That a noise gate can do a part of the cloth's work. It cuts the end of a note; your hand has to make the note itself short.", "sources": []},
+    {"label": "MY GUESS", "text": "All settings. No page names an amp or an effect for the bass on Don't Give Up, apart from the volume pedal.", "sources": []}
+  ],
+  "slots": [
+    {"effect": "zoom-noise-reduction", "why": "Helps the damping: when the string has lost its first force, this lets the rest go. It is first, and listens to the bare string. THRSHLD is twice its starting value of 30, so that it closes early (MY GUESS). DECAY goes up a little from 0, so that the end is quick but not chopped. DEPTH is under its 100, so a soft note is quieter and not gone.", "values": {"DETECT": "GTRIN", "DEPTH": 85, "THRSHLD": 60, "DECAY": 8}},
+    {"effect": "super-low-preamp", "why": "As much bottom as possible, from the string's own low notes. ENHANCE goes up from 50 and LO from 80. SUB, the octave below, is down from 64: under a low E flat it is too deep to hear, and it would blur the short notes. MID comes down from 65 and HI from 22, because damping takes away midrange. GAIN is under its 50 to stay clean. BALANCE keeps a quarter of the plain string, for the pitch.", "values": {"GAIN": 36, "ENHANCE": 64, "SUB": 18, "LO": 92, "MID": 42, "HI": 8, "BALANCE": 74, "VOL": 38}},
+    {"effect": "high-eq", "why": "Foam also takes the upper harmonics, which the gate can't do. This removes them from both the plain and the deep part. GAIN does nothing in LPF mode.", "values": {"TYPE": "LPF", "FREQ": "1.8 kHz", "GAIN": 0, "VOL": 80}},
+    {"effect": "low-eq", "why": "The last push of bottom, on the plain and the deep part together. It sits where the lowest notes are, so the thump gets bigger. It lifts the tail as well, so it relies on your damping (MY GUESS).", "values": {"TYPE": "SHELF", "FREQ": "90 Hz", "GAIN": 3, "VOL": 76}}
+  ],
+  "overflow": {"risk": "low", "note": "A gate, a preamp and two EQs."},
+  "play": [
+    "Rest the side of your plucking hand on the strings right at the saddles and pluck with the thumb. This is our stand-in for the cloth, not how Levin did it: he used his fingers. Lift the fretting finger early as well. That makes the short note; the gate cleans up behind it.",
+    "Set the gate by ear. If notes still ring, turn THRSHLD up a little at a time. If soft notes vanish, turn it back down.",
+    "If the pitch gets lost on small speakers, open slot 3 to about 2.5 kHz.",
+    "Keep it for one part of the song, as the last part here, and play the rest with your normal sound. The change is what people notice.",
+    "Play a short figure low on the neck and repeat it with little change. The gaps between the notes are the groove (our idea; no page describes the line).",
+    "For the real thing, fold a thin cloth under the strings right in front of the bridge. Push it in until the notes are short but you can still hear which note it is. Then set DEPTH in slot 1 to 0."
+  ],
+  "myBass": "Neck pickup, tone knob at a third. Your low B gives the low E flat at the fourth fret, with no retuning. On a headless bass the tuners sit behind the bridge, so keep the cloth on the neck side of the saddles.",
+  "tooMuddy": {"text": "Less low end, same short notes.", "slot": 2, "knob": "LO", "value": 72},
+  "tooThin": {"text": "More weight in each thump.", "slot": 2, "knob": "ENHANCE", "value": 78},
+  "review": {"result": "PASS", "attempt": 3, "date": "2026-12-22", "scores": {"accuracy": 9, "specificity": 8, "usefulness": 8}, "objection": "The bottom is stacked three times, and slots 3 and 4 nearly repeat the EQ pair of the dub tone, so the gate, the deep preamp and the hand damping are what make this tone its own.", "weakest": "The low shelf in slot 4: it repeats what slot 2 already does and also lifts any ring that the gate lets through.", "changedAfter": "After the pass only the wording of one tip and one reason was softened."}
+}

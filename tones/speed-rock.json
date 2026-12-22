@@ -1,0 +1,46 @@
+{
+  "id": "speed-rock",
+  "kind": "genre",
+  "name": "Loud and fast rock and roll",
+  "goal": "One bass that fills the space of a rhythm guitar: a big valve amp turned up until it growls, with only the middle left on, so chords and ringing open strings come through as one roar.",
+  "status": "UNTESTED",
+  "patchName": "Middle Only",
+  "note": "UNTESTED. Start with the output level low. This is louder than it looks, and the player it follows used two full stacks.",
+  "references": [
+    {"song": "Ace of Spades", "artist": "Motörhead", "year": 1980, "player": "Lemmy Kilmister"},
+    {"song": "Overkill", "artist": "Motörhead", "year": 1979, "player": "Lemmy Kilmister"}
+  ],
+  "sources": [
+    {"n": 1, "type": "interview", "title": "Lemmy's Ace of Spades tone (Nick Wells, Guitar World, 2023)", "url": "https://guitarworld.com/features/lemmys-ace-of-spades-tone", "opened": "2026-12-21"},
+    {"n": 2, "type": "interview", "title": "How to get Lemmy's overdriven bass tone (Nick Wells, Guitar World, 2024)", "url": "https://www.guitarworld.com/features/how-to-get-lemmys-overdriven-bass-tone", "opened": "2026-12-21"},
+    {"n": 3, "type": "interview", "title": "How Lemmy Kilmister found his bass tones (Jamie Blaine and Joel McIver, Guitar World, 2022)", "url": "https://guitarworld.com/features/lemmy-bass-tones", "opened": "2026-12-21"},
+    {"n": 4, "type": "interview", "title": "Lemmy talks gear (Blabbermouth, 2010, from Peter Hodgson's I Heart Guitar interview)", "url": "https://blabbermouth.net/news/mot-rhead-s-lemmy-talks-gear-in-new-interview", "opened": "2026-12-21"}
+  ],
+  "claims": [
+    {"label": "CONFIRMED", "text": "Two Marshall stacks with no effects. In interviews he says that on the amps bass and treble are off, the middle is full on and presence is at about three o'clock. He doesn't tie this to one record.", "sources": [1, 2]},
+    {"label": "CONFIRMED", "text": "The heads were Marshall Super Bass models, each driving a 4x15 and a 4x12 cabinet. He says he has never really used any pedals.", "sources": [2, 3]},
+    {"label": "CONFIRMED", "text": "He played a Rickenbacker, but not always, with a pick, which he calls essential for this kind of music, and he says he doesn't use light strings.", "sources": [1, 2, 3]},
+    {"label": "CONFIRMED", "text": "His playing is based on guitar: lots of chords, and drone strings, where the open A or D rings while the melody is on the G string.", "sources": [1, 3]},
+    {"label": "CONFIRMED", "text": "He picked near the neck, for a textured, less distinct note. His tech says the style is loosely based on banging it really hard.", "sources": [2, 3]},
+    {"label": "CONFIRMED", "text": "Guitarist Eddie Clarke says producer Vic Maile insisted on a bottom end for Ace of Spades.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "Lemmy describes his Marshall signature amp as a bit more toppy than his own old ones.", "sources": [4]},
+    {"label": "DISPUTED", "text": "How loud: one article has his volume knobs at about two o'clock, another at three o'clock. Both mean an amp pushed well into distortion.", "sources": [1, 2]},
+    {"label": "MY GUESS", "text": "How much low end was added for the record, and by whom. This patch leaves the amp's bass knob at minimum, as he did, and puts a little back afterwards. That follows Ace of Spades; Overkill is here as a reference for the playing.", "sources": []},
+    {"label": "MY GUESS", "text": "That a Fender Bassman model can stand in for a Marshall Super Bass. The pedal has no Marshall bass amp. From general knowledge, Marshall's first amp was built after a Bassman. GAIN and all other numbers are guesses.", "sources": []}
+  ],
+  "slots": [
+    {"effect": "b-man100", "why": "The knobs the way he set his: BASS and TREBLE at their minimum, MID at full and GAIN well up from 55 so the amp model growls by itself, with no pedal in front. MID-FREQ moves up from 250 to 800 Hz, where the bark is and chords stay readable. VOL is under its 55, because of the gain.", "values": {"BASS": 10, "MID-FREQ": "800 Hz", "MID": 100, "TREBLE": 10, "GAIN": 88, "DEEP": "OFF", "VOL": 46, "BLEND": 100}},
+    {"effect": "high-eq", "why": "The presence knob at three o'clock, which this amp model doesn't have. It comes after the amp, so it adds edge to the growl and not more distortion.", "values": {"TYPE": "SHELF", "FREQ": "3.2 kHz", "GAIN": 5, "VOL": 80}},
+    {"effect": "low-eq", "why": "Vic Maile's bottom end, put back after the distortion so the low notes don't blur the chords.", "values": {"TYPE": "SHELF", "FREQ": "100 Hz", "GAIN": 4, "VOL": 76}}
+  ],
+  "overflow": {"risk": "low", "note": "An amp and two EQs."},
+  "play": [
+    "Pick hard with a stiff pick near the neck, and use your whole forearm.",
+    "Play the root and fifth together, or let the open A or D ring while you play the tune on the G string.",
+    "Turn your bass's volume down to about half to clean it up for a verse (MY GUESS)."
+  ],
+  "myBass": "Both pickups up, tone knob open. Keep the chords on the A, D and G strings, and rest the edge of your hand on the low B, which would turn everything to mud at this gain (MY GUESS).",
+  "tooMuddy": {"text": "Takes the added bottom out, so only his amp settings are left.", "slot": 3, "knob": "GAIN", "value": 0},
+  "tooThin": {"text": "More bottom, for a band without a second guitar.", "slot": 3, "knob": "GAIN", "value": 7},
+  "review": {"result": "PASS", "attempt": 1, "date": "2026-12-22", "scores": {"accuracy": 8, "specificity": 9, "usefulness": 8}, "objection": "The knob positions are well sourced, but none is tied to a recording. The added low shelf follows Ace of Spades and goes against the 1979 reference, where Clarke says there was no bottom end.", "weakest": "LOW EQ: a shelf at 100 Hz also lifts the low B, which turns to mud at this gain, so it works against readable chords on a five-string.", "changedAfter": "Wording only: which claims are tied to which record, and string gauge softened."}
+}

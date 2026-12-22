@@ -2,7 +2,7 @@
   "id": "envelope-funk",
   "kind": "use-case",
   "name": "Envelope funk",
-  "goal": "A wet, vocal filter that opens with how hard you hit the note, with a clean direct low end underneath so the groove keeps its bottom.",
+  "goal": "A wet, vocal filter that opens with how hard you hit the note, with some clean bass mixed underneath so the groove keeps its bottom.",
   "status": "UNTESTED",
   "patchName": "Gooey Funk",
   "note": "UNTESTED. The filter follows your hand: soft notes stay dark, hard ones quack. Set your level first, then SENSE.",
@@ -13,30 +13,36 @@
   "sources": [
     {"n": 1, "type": "interview", "title": "Bootsy Collins: bass from outer space (Premier Guitar)", "url": "https://www.premierguitar.com/artists/bootsy-collins-bass-from-outer-space?page=2", "opened": "2026-12-21"},
     {"n": 2, "type": "interview", "title": "Bootsy Collins on Parliament's P-Funk (Guitar World; quotes Bass Player, 1998)", "url": "https://guitarworld.com/features/bootsy-collins-on-parliaments-pfunk", "opened": "2026-12-21"},
-    {"n": 3, "type": "article", "title": "The Mu-Tron III: without it there ain't no Bootsy (Guitar World)", "url": "https://www.guitarworld.com/features/the-mu-tron-iii-without-it-there-aint-no-bootsy", "opened": "2026-12-21"}
+    {"n": 3, "type": "article", "title": "The Mu-Tron III: without it there ain't no Bootsy (Guitar World)", "url": "https://www.guitarworld.com/features/the-mu-tron-iii-without-it-there-aint-no-bootsy", "opened": "2026-12-21"},
+    {"n": 4, "type": "article", "title": "Gear rundown: Bootsy Collins (Mixdown Magazine staff, 2018)", "url": "https://mixdownmag.com.au/features/columns/gear-rundown-bootsy-collins/", "opened": "2026-12-21"}
   ],
   "claims": [
     {"label": "CONFIRMED", "text": "Bootsy's filter sound came from the Mu-Tron III. He said nothing else had made the bass sound totally wacko.", "sources": [2]},
-    {"label": "CONFIRMED", "text": "He says that how you hit the note tells the filter what to do; it opens more the harder he plays.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "He says that how you hit the note tells the gadget what to do. The Guitar World writer adds that the filter kicks in more the harder he plays.", "sources": [2]},
     {"label": "CONFIRMED", "text": "On P-Funk the verse tone is clean with clipped notes, and the wet filter sound comes in the chorus.", "sources": [2]},
-    {"label": "CONFIRMED", "text": "In his big stage rig the low end goes direct to the subwoofers, and only the mids and highs go through the effects. He describes this for his later rig, not for the 1970s records.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "In the rig he describes to Premier Guitar the low end goes direct to the subwoofers, while the highs and mids each get several pedals. He doesn't say whether that applies to the 1970s records.", "sources": [1]},
     {"label": "CONFIRMED", "text": "Guitar World's advice for a Mu-Tron III: gain low and peak on full for a thick, dirty filter.", "sources": [3]},
-    {"label": "CONFIRMED", "text": "His present strings are DR .050-.110.", "sources": [1]},
-    {"label": "MY GUESS", "text": "The clean low end was split off on the 1970s recordings too. No opened source says so; here DRY does the job because it keeps the bottom on any system.", "sources": []},
-    {"label": "MY GUESS", "text": "That Bootzilla uses the Mu-Tron. The opened pages name the song but not its effects.", "sources": []},
+    {"label": "CONFIRMED", "text": "His strings in a 2017 gear list are DR .050-.110.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "Mixdown says he has used a Mu-Tron III since the 1970s, and that he alternated between a Fender Jazz and a 1975 Precision with an added Jazz pickup at the bridge. It names Larry Pless as the builder of his Star Bass.", "sources": [4]},
+    {"label": "CONFIRMED", "text": "He says his first Parliament-Funkadelic recordings were with a Precision. The first Space Bass came in 1975. He started with his thumb and later moved to fingers.", "sources": [1]},
+    {"label": "MY GUESS", "text": "Which bass, amp and strings are on these two exact recordings, and whether he used thumb or fingers on them. The amp is left out for that reason.", "sources": []},
+    {"label": "MY GUESS", "text": "DRY only roughly imitates that stage split: it mixes in the whole clean bass, with its attack and mids, not just the lows. That is why it stays at 30, so the filter leads.", "sources": []},
+    {"label": "MY GUESS", "text": "That Bootzilla uses the Mu-Tron. The opened pages don't tie the pedal to that song; it is here as the most filter-led song of his own band.", "sources": []},
     {"label": "MY GUESS", "text": "All knob amounts, and that SENSE behaves like the Mu-Tron's gain and RESO like its peak.", "sources": []}
   ],
   "slots": [
-    {"effect": "z-tron-filter", "why": "The pedal's model of a Q-Tron in low-pass mode, the closest to a Mu-Tron III on the B2 Four (MY GUESS). RESO 9 is near the top, as advised for the peak. SENSE 5 is under its starting value of 7, so only firm notes open it fully. DRY 45, up from 25, is the direct low end.", "values": {"SENSE": 5, "RESO": 9, "DRY": 45, "VOL": 80}},
-    {"effect": "low-eq", "why": "Puts back some of the bottom that the closed filter hides on soft notes.", "values": {"TYPE": "SHELF", "FREQ": "90 Hz", "GAIN": 3, "VOL": 78}}
+    {"effect": "z-tron-filter", "why": "The pedal's model of a Q-Tron in low-pass mode, the closest to a Mu-Tron III on the B2 Four (MY GUESS). RESO 9 is near the top, as advised for the peak. SENSE stays at its starting value of 7, because passive pickups give the filter less to react to; that knowingly leaves out the low-gain half of Guitar World's Mu-Tron advice, which is for an instrument straight into the original. DRY 30, just above its starting value of 25, keeps the note readable without covering the filter.", "values": {"SENSE": 7, "RESO": 9, "DRY": 30, "VOL": 80}},
+    {"effect": "low-eq", "why": "A small lift only: when an accent opens the filter, its strong peak can make the lows seem thin beside it (MY GUESS). It is also the knob to turn for more or less weight.", "values": {"TYPE": "SHELF", "FREQ": "90 Hz", "GAIN": 1, "VOL": 80}}
   ],
   "overflow": {"risk": "low", "note": "One filter and one EQ."},
   "play": [
+    "Start with two fingers near the bridge pickup, where the tone is bright enough to feed the filter; try the thumb for a rounder quack (MY GUESS).",
     "Land hard on the one, and play the notes in between softer: the filter then speaks on the accents.",
     "Clip the notes short in the verse with the effect off, and turn it on for the chorus, as on P-Funk.",
     "Swing the sixteenths, and add slides at the ends of phrases."
   ],
-  "myBass": "Passive pickups put out less than active ones, so the filter may open too little: raise SENSE one step at a time until your normal accents quack. Keep the bass's volume full up, since the filter reads your level. Tone full up gives the filter more to work with.",
-  "tooMuddy": {"text": "Take the low lift away.", "slot": 2, "knob": "GAIN", "value": 0},
-  "tooThin": {"text": "More of the clean bass under the filter.", "slot": 1, "knob": "DRY", "value": 65}
+  "myBass": "Passive pickups put out less than active ones, so the filter may open too little: raise SENSE one step at a time until your normal accents quack, or lower it to 5 if every note opens fully. Keep the bass's volume full up, since the filter reads your level. Tone full up gives the filter more to work with.",
+  "tooMuddy": {"text": "Trim the lows under the filter.", "slot": 2, "knob": "GAIN", "value": -2},
+  "tooThin": {"text": "More weight under the filter.", "slot": 2, "knob": "GAIN", "value": 4},
+  "review": {"result": "PASS", "attempt": 3, "date": "2026-12-21", "scores": {"accuracy": 8, "specificity": 8, "usefulness": 8}, "objection": "Close to the stock Z TRON FILTER: SENSE 7 is the default, DRY and RESO are a little above it, and the EQ adds only 1 dB. The clean blend, the verse and chorus use and the openly stated guesses keep it distinct.", "weakest": "LOW EQ at GAIN 1: a 1 dB shelf at 90 Hz is barely audible until the player turns it."}
 }

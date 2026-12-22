@@ -1,0 +1,46 @@
+{
+  "id": "chords",
+  "kind": "use-case",
+  "name": "Chords and double stops",
+  "goal": "Two and three notes at once stay separate: trimmed low end, a clear, unscooped middle, and gentle control over how they ring.",
+  "status": "UNTESTED",
+  "patchName": "Root And Third",
+  "note": "UNTESTED. Keep the shapes high on the neck. No pedal can untangle a chord played on the lowest strings.",
+  "references": [
+    {"song": "The Seven", "artist": "Primus", "year": 2017, "player": "Les Claypool"},
+    {"song": "Eleven", "artist": "Primus", "year": 1991, "player": "Les Claypool"}
+  ],
+  "sources": [
+    {"n": 1, "type": "interview", "title": "Les Claypool: thumpin' and pluckin' (Stuart Clayton, MusicRadar, 2018)", "url": "https://www.musicradar.com/news/les-claypool-i-always-squirm-when-people-say-slap-bass-its-thumpin-and-pluckin", "opened": "2026-12-21"},
+    {"n": 2, "type": "interview", "title": "Les Claypool on changing his gear (Karl Coryat, Guitar World, 2020)", "url": "https://guitarworld.com/features/les-claypool-ill-go-20-years-without-changing-my-gear-and-then-ill-say-this-sucks-ive-got-to-change-everything", "opened": "2026-12-21"},
+    {"n": 3, "type": "article", "title": "How to play bass like Les Claypool (Nick Wells, Guitar World, 2023)", "url": "https://guitarworld.com/features/play-bass-like-les-claypool", "opened": "2026-12-21"}
+  ],
+  "claims": [
+    {"label": "CONFIRMED", "text": "On The Seven he thinks he plays just the root and the third, with the third on the G string, and he plucks the two notes instead of strumming them.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "Playing chords came from necessity, he says: the guitarist plays textures, so he adds chords to stand in for a rhythm guitar.", "sources": [3]},
+    {"label": "CONFIRMED", "text": "The article on Eleven describes strums, strong on the beats, with hammered notes in between.", "sources": [3]},
+    {"label": "CONFIRMED", "text": "For the album with The Seven his chain was an old MXR ten-band graphic equaliser and an MXR M80 Bass D.I.+, which also gave him distortion. He uses Mercury compressors, copies of old Fairchilds, on bass and vocals.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "Asked about the slaps in another song, he says he mutes with his thumb, for more power.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "On Eleven's album he first recorded with a fretless six-string by Carl Thompson. The page doesn't say which bass is on Eleven.", "sources": [3]},
+    {"label": "MY GUESS", "text": "That the strums on Eleven are chords or double stops; the page doesn't name them.", "sources": []},
+    {"label": "MY GUESS", "text": "The clean channel. He got distortion from the M80 on that album; we leave it out, because distortion makes the notes of a chord fight each other.", "sources": []},
+    {"label": "MY GUESS", "text": "D.I PLUS as the M80: the names and knobs match. OPTICAL COMPRESSOR in place of a Mercury is a different kind of compressor.", "sources": []},
+    {"label": "MY GUESS", "text": "Every setting. No opened page gives any.", "sources": []},
+    {"label": "MY GUESS", "text": "No chorus. It would add shimmer, but it also bends each note a little, and a third needs to be in tune.", "sources": []}
+  ],
+  "slots": [
+    {"effect": "bass-graphic-eq", "why": "The equaliser from his chain, first as in the real one. 50 and 120 Hz come down so the root doesn't cover the third; this thins the root a little on purpose. 400 Hz comes down where the overtones of both notes pile up. 800 Hz and 4.5 kHz come up so you can hear whether the chord is major or minor (all MY GUESS).", "values": {"50Hz": -3, "120Hz": -3, "400Hz": -3, "500Hz": 0, "800Hz": 3, "4.5kHz": 2, "10kHz": 0, "VOL": 82}},
+    {"effect": "di-plus-preamp", "why": "The M80, kept clean. CHANNEL goes from DIST to CLEAN so the notes don't blur, and COLOR from ON to OFF, because on the original it is a scooped setting, and a chord needs its middle (MY GUESS). MID is over its starting value of 50 for the same reason. GAIN and BLEND belong to the original's distortion channel, so they probably do nothing here (MY GUESS). GAIN waits at half its 70 in case you try DIST with BLEND at about 15.", "values": {"BASS": 50, "MID": 62, "TREBLE": 54, "COLOR": "OFF", "CHANNEL": "CLEAN", "BLEND": 70, "GAIN": 35, "VOL": 75}},
+    {"effect": "optical-compressor", "why": "Last, as a studio compressor would be: it holds two plucked strings at one level and lets them ring. DRIVE is well under its starting value of 7 so a strum keeps its accent, and LO is under its 50 to keep the root from taking over.", "values": {"DRIVE": 4, "LO": 42, "HI": 54, "VOL": 64}}
+  ],
+  "overflow": {"risk": "medium", "note": "An equaliser, a preamp and a compressor. If PROCESS OVERFLOW shows, remove the compressor (MY GUESS)."},
+  "play": [
+    "Start with two notes: the root on the E string and the third on the G string, one fret higher for a major sound or on the same fret for a minor one. Pluck them together with index and ring finger, thumb resting on the low B.",
+    "For a strum, brush with the nails and damp the strings you don't want with the spare fingers of your fretting hand (MY GUESS).",
+    "Tune before the song. A third that is slightly out sounds worse than any setting."
+  ],
+  "myBass": "Both pickups on, tone knob three quarters open. Leave the low B out of chords. Your plucking thumb can rest on it, or for a strum, damp it with the tip of a fretting finger (MY GUESS).",
+  "tooMuddy": {"text": "Clears chords below the 7th fret.", "slot": 1, "knob": "400Hz", "value": -6},
+  "tooThin": {"text": "Gives the root its weight back when there is no other low instrument.", "slot": 1, "knob": "50Hz", "value": 1},
+  "review": {"result": "PASS", "attempt": 3, "date": "2026-12-22", "scores": {"accuracy": 8, "specificity": 8, "usefulness": 8}, "objection": "Only the order of the chain is sourced. No source gives a setting, and the one thing Claypool says about the M80, that it gave him distortion, is deliberately left out.", "weakest": "The muddy tweak at 400 Hz: chords below the 7th fret crowd lower than that, around 100 to 160 Hz.", "changedAfter": "Wording only: two claims softened."}
+}
