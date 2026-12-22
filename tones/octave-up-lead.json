@@ -13,35 +13,38 @@
   "sources": [
     {"n": 1, "type": "interview", "title": "Lightning Bolt's Brian Gibson (Tzvi Gluckin, Premier Guitar, 2019)", "url": "https://www.premierguitar.com/artists/lightning-bolts-brian-gibson-blows-sh-t-up?page=2", "opened": "2026-12-21"},
     {"n": 2, "type": "interview", "title": "Citadel of noise: inside Lightning Bolt (Greg Hyde, Clash, 2019)", "url": "https://www.clashmusic.com/features/citadel-of-noise-inside-lightning-bolt", "opened": "2026-12-21"},
-    {"n": 3, "type": "interview", "title": "Royal Blood's Mike Kerr on his gear (Amit Sharma, Guitar World, 2021)", "url": "https://www.guitarworld.com/features/royal-blood-mike-kerr-gear", "opened": "2026-12-21"}
+    {"n": 3, "type": "interview", "title": "The Brian Gibson interview: Lightning Bolt's low end (Mike Emiliani, Smart Bass Guitar, 2020)", "url": "https://smartbassguitar.com/the-brian-gibson-interview-lightning-bolts-low-end/", "opened": "2026-12-21"}
   ],
   "claims": [
     {"label": "CONFIRMED", "text": "Gibson goes an octave up with a DigiTech Whammy and then back down an octave with an octave pedal. He calls the result a thick, tight sound.", "sources": [1]},
     {"label": "CONFIRMED", "text": "He names Dracula Mountain and Assassins as songs with this sound.", "sources": [1]},
     {"label": "CONFIRMED", "text": "With only the octave pedal on, everything is too muddy and low; the Whammy alone is too high and weak.", "sources": [1]},
-    {"label": "CONFIRMED", "text": "In 2019 he describes his aggressive sound as a bass overdrive followed by a super overdrive into a solid-state preamp. His gear list has a Boss ODB-3, a Boss SD-1 and a Boss OC-2.", "sources": [1, 2]},
+    {"label": "CONFIRMED", "text": "In 2020 he gives the pedal order as Whammy, octave, bass overdrive, super overdrive, wah and delay. The bass overdrive alone is too bassy for him and the super overdrive alone too high; together he likes them.", "sources": [3]},
+    {"label": "CONFIRMED", "text": "In 2019 he credits his aggressive sound to a bass overdrive followed by a super overdrive into a solid-state preamp.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "His 2019 gear list has a Boss ODB-3, a Boss SD-1 and a Boss OC-2.", "sources": [1]},
     {"label": "CONFIRMED", "text": "On the 2019 album he runs through the same pedals on all the songs, but uses less pitch shifting.", "sources": [2]},
     {"label": "CONFIRMED", "text": "The album Fantasy Empire was recorded without an amp, just the pedals into the desk. For the 2019 album he also used an amp.", "sources": [1]},
-    {"label": "CONFIRMED", "text": "He tunes in fifths, with thin banjo strings on the two high positions of a five-string Music Man.", "sources": [1]},
-    {"label": "CONFIRMED", "text": "Mike Kerr of Royal Blood, who also plays riffs in guitar range on a bass, says his octave-up sounds are so distorted that you can't tell what the source is.", "sources": [3]},
-    {"label": "MY GUESS", "text": "Pick or fingers. No page here says how he plucks. The pick in the tips is our choice, because the shifter needs a clear front.", "sources": []},
-    {"label": "MY GUESS", "text": "That the pitch effects come before the overdrives. Gibson gives the order inside each pair but not between them. Pitch tracking works best on a clean signal.", "sources": []},
-    {"label": "MY GUESS", "text": "The exact pedals on the 2003 record. The overdrive order is from 2019, and he plays with his own tuning and strings, which this patch can't copy.", "sources": []},
+    {"label": "CONFIRMED", "text": "In 2019 he tunes in fifths, with thin banjo strings on the two high positions of a five-string Music Man. The early records had a four-string with one banjo string.", "sources": [1, 3]},
+    {"label": "CONFIRMED", "text": "He plays with all four fingers of his plucking hand.", "sources": [3]},
+    {"label": "MY GUESS", "text": "That his order from 2019 and 2020 is also the order on the 2003 record. No page says so, and he plays with his own tuning and strings, which this patch can't copy.", "sources": []},
+    {"label": "MY GUESS", "text": "Leaving out the solid-state preamp, the wah and the delay. Four slots are already heavy, and no page says how his preamp, listed as an Ashly BP41, is set.", "sources": []},
     {"label": "MY GUESS", "text": "All settings. He gives none.", "sources": []}
   ],
   "slots": [
     {"effect": "bass-mono-pitch-shifter", "why": "The Whammy's octave up. SHIFT goes from -12 to 12, and BALANCE from 50 to 100, so only the high note leaves this slot, as when a Whammy pedal is pushed all the way. TONE is up from 7 to keep the front of the note.", "values": {"SHIFT": 12, "FINE": 0, "TONE": 8, "BALANCE": 100}},
     {"effect": "bass-octaver", "why": "The octave pedal. One octave under the shifted note is the pitch you played, so OCT up from 52 puts the body back. DRY up from 80 keeps the high voice on top. HI is down from 9 so the lower voice stays round and the two don't blur.", "values": {"OCT": 68, "LO": 5, "HI": 6, "DRY": 88}},
-    {"effect": "bass-over-drive", "why": "His bass overdrive, a Boss ODB-3, here as Zoom's model of it. GAIN goes up from 0 and TONE from 20, for a sound that is clearly distorted. BALANCE at 78, up from 50, lets the drive lead and still leaves some clean pitch in.", "values": {"GAIN": 34, "TONE": 34, "BALANCE": 78, "VOL": 84}},
-    {"effect": "bass-ts-drive", "why": "The second overdrive in the row. The pedal has no Super OverDrive, so a Tube Screamer stands in, a close relative. GAIN is half its starting value of 74, because it gets a signal that is already distorted. This kind of drive thins the lows, so BALANCE stays under 100: about a quarter of slot 3 passes around it, with the low voice whole. TONE down from 57 softens the fizz.", "values": {"GAIN": 36, "TONE": 46, "BALANCE": 76, "VOL": 76}}
+    {"effect": "bass-over-drive", "why": "His bass overdrive, a Boss ODB-3, here as Zoom's model of it. This is the bassy half of the pair and the main drive. GAIN goes up from 0 to the middle and TONE from 20, for a sound that is clearly distorted. BALANCE at 82, up from 50, lets the drive lead and still leaves a little undistorted signal in.", "values": {"GAIN": 50, "TONE": 34, "BALANCE": 82, "VOL": 78}},
+    {"effect": "bass-ts-drive", "why": "The second overdrive, which adds the top that the first one lacks. The pedal has no Super OverDrive, so a Tube Screamer stands in, a close relative. TONE goes up from 57 for that job. GAIN is half its starting value of 74, because it gets a signal that is already distorted. This kind of drive thins the lows, so BALANCE stays under 100: about a quarter of slot 3 passes around it, with the low voice whole (MY GUESS).", "values": {"GAIN": 36, "TONE": 62, "BALANCE": 76, "VOL": 76}}
   ],
-  "overflow": {"risk": "high", "note": "A pitch shifter, an octaver and two drives. If PROCESS OVERFLOW shows, take out the last slot and raise GAIN on slot 3 to 50."},
+  "overflow": {"risk": "high", "note": "A pitch shifter, an octaver and two drives. If PROCESS OVERFLOW shows, take out the last slot, then set slot 3 to GAIN 60 and TONE 50, because the last slot also gave the top."},
   "play": [
-    "Pick hard, one note at a time, and mute every string you don't play.",
+    "Pluck hard with even finger strokes, one note at a time, and mute every string you don't play. He uses four fingers; two are enough. A pick is an option if the front of the note gets lost.",
     "Play the riff from the A string up. The shifter follows higher notes more quickly than low ones (MY GUESS).",
+    "Two pitch effects in a row glitch more easily than one, because the octaver follows an already shifted note (MY GUESS). Let each note settle.",
     "Save a copy of the patch without slots 1 and 2 right next to this one, for the verses. The jump up from plain bass is half of the effect."
   ],
   "myBass": "Bridge pickup and fresh strings give the tracking a clear note. Stay off the low B, where both pitch effects have the hardest job; your high G string, an octave up, reaches real guitar range (MY GUESS).",
   "tooMuddy": {"text": "Less of the low voice.", "slot": 2, "knob": "OCT", "value": 48},
-  "tooThin": {"text": "More of your own pitch under the high one.", "slot": 2, "knob": "OCT", "value": 84}
+  "tooThin": {"text": "More of your own pitch under the high one.", "slot": 2, "knob": "OCT", "value": 84},
+  "review": {"result": "PASS", "attempt": 4, "date": "2026-12-22", "scores": {"accuracy": 9, "specificity": 9, "usefulness": 8}, "objection": "It stacks two pitch effects in series, so the octaver has to follow the shifter's artificial output, and two drives then magnify any glitch. With a high overflow risk as well, the patch may glitch or not load whole.", "weakest": "BASS OCTAVER after a fully wet shifter: the original pitch comes back only as a second-generation voice. The order is Gibson's own, so this is a practical risk and not a research error.", "changedAfter": "Wording only: two effects of a knob marked as a guess, the preamp named, and a tip that warns about glitches."}
 }
