@@ -6,10 +6,10 @@ The first 15 use cases are the original list; 15 more were added to reach 30.
 Every tone is UNTESTED until Onni has played it on the pedal.
 
 <!-- progress -->
-**Passed so far: 49 of 15 genres, 31 of 30 use cases.** Scores are accuracy/specificity/usefulness.
+**Passed so far: 50 of 15 genres, 31 of 30 use cases.** Scores are accuracy/specificity/usefulness.
 <!-- /progress -->
 
-## Genres (56)
+## Genres (58)
 
 | # | id | Tone | Goal | Status |
 | --- | --- | --- | --- | --- |
@@ -69,6 +69,8 @@ Every tone is UNTESTED until Onni has played it on the pedal.
 | 54 | homemade-funk | Homemade modern funk | A barking, dry bridge-pickup bass that sings the melody of the song: straight in, with a midrange growl, a rounded top and a compressor you can hear working. | passed, UNTESTED (8/8/8) |
 | 55 | death-metal | Death metal finger engine | Fast three-finger lines on a very low tuning that stay notes, not a rumble: a clean, cranked, bright bass with only a little grit, for riffs where guitars and kick drum already fill everything. | passed, UNTESTED (8/8/8) |
 | 56 | reggae-pop | Reggae-pop thumb hook | A simple bass hook played with the soft side of the thumb: full and warm at the bottom, calm on top, but with more attack than pure reggae, so it still carries a pop song on the radio. | passed, UNTESTED (9/8/8) |
+| 57 | econo-punk | Storyteller alt-punk | A bass that carries a whole song while guests come and go around it: scooped in the low mids, with enough middle to follow every note, and no rumble or string noise. | passed, UNTESTED (8/8/8) |
+| 58 | robot-rock | Robotic desert dance-rock | A deep fuzz that talks: thick, buzzing bass pushed into an envelope filter and cut off hard by a gate, so that every picked note opens like a mouth over a stiff dance beat. | BLOCKED: Failed the fourth review 7/9/8: slot 3 stated as fact that the pedal's MXR envelope filter is the MXR Bass Envelope Filter that Shuman uses. That wording is corrected now, but the attempts are used up. |
 
 ## Use cases (40)
 

@@ -1,0 +1,49 @@
+{
+  "id": "robot-rock",
+  "kind": "genre",
+  "name": "Robotic desert dance-rock",
+  "goal": "A deep fuzz that talks: thick, buzzing bass pushed into an envelope filter and cut off hard by a gate, so that every picked note opens like a mouth over a stiff dance beat.",
+  "status": "UNTESTED",
+  "patchName": "Desert Robot",
+  "note": "UNTESTED. Fuzz first, filter second: that order is the sound. Pick evenly and leave gaps.",
+  "references": [
+    {"song": "Carnavoyeur", "artist": "Queens of the Stone Age", "year": 2023, "player": "Michael Shuman"},
+    {"song": "The Evil Has Landed", "artist": "Queens of the Stone Age", "year": 2017, "player": "Michael Shuman"}
+  ],
+  "sources": [
+    {"n": 1, "type": "interview", "title": "Michael Shuman: king of Queens (Jon D'Auria, Bass Magazine, 2023)", "url": "https://bassmagazine.com/artists/michael-shuman-king-of-queens", "opened": "2026-12-21"},
+    {"n": 2, "type": "article", "title": "Board to death: Michael Schuman (Aaron Rogers, EarthQuaker Devices, 2017)", "url": "https://earthquakerdevices.com/blog-posts/board-to-death-michael-schuman-queens-of-the-stone-age-mini-mansions", "opened": "2026-12-21"},
+    {"n": 3, "type": "rig rundown", "title": "Queens of the Stone Age (Shawn Hammond, Premier Guitar, 2013)", "url": "https://www.premierguitar.com/videos/rig-rundown/queens-of-the-stone-age", "opened": "2026-12-21"},
+    {"n": 4, "type": "interview", "title": "Troy Van Leeuwen and Mikey Shuman on returning from the brink (Rich Chamberlain, MusicRadar, 2013)", "url": "https://www.musicradar.com/news/guitars/queens-of-the-stone-ages-troy-van-leeuwen-and-mikey-shuman-on-returning-from-the-brink-580667", "opened": "2026-12-21"},
+    {"n": 5, "type": "reference", "title": "Way Huge Conquistador review (Charles Saufley, Premier Guitar, 2017)", "url": "https://www.premierguitar.com/gear/way-huge-conquistador-review", "opened": "2026-12-21"}
+  ],
+  "claims": [
+    {"label": "CONFIRMED", "text": "Shuman says that his tone on Carnavoyeur came from two pedals, a Way Huge Conquistador before an MXR Bass Envelope Filter, on an old Yamaha bass, and that they worked well in that order.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "The Evil Has Landed is one of three songs of 2017 named as examples of his use of an MXR graphic EQ and the Bass Envelope Filter, to find the right frequencies.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "Triangle picks of .73 mm and nickel strings are in his gear list, not tied to a song.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "Live he has Fender Super Bassman heads, and later also small Guild Maverick combos.", "sources": [1, 3]},
+    {"label": "CONFIRMED", "text": "In the studio he likes small amps, such as a little Peavey that he finds always very present, with an Ampeg SVT when a big sound was needed. There is no single chain for a whole album.", "sources": [1, 4]},
+    {"label": "CONFIRMED", "text": "A Smart Gate from MXR is in his 2023 gear list, not tied to a song.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "A fuzz, the Dirt Transmitter, is a regular part of his rig with the band in 2017.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "The Conquistador is a gated fuzz, with a fixed gate that is there all through its range.", "sources": [5]},
+    {"label": "MY GUESS", "text": "The B2 Four has no Conquistador. A Fuzz Face model and a separate gate stand in for it. Calling the result talking and robotic is our own description.", "sources": []},
+    {"label": "MY GUESS", "text": "That there is fuzz on The Evil Has Landed. For that song, the source ties only the EQ and the filter to him.", "sources": []},
+    {"label": "MY GUESS", "text": "All settings. There is no amp model, because no source names the amp of these songs.", "sources": []}
+  ],
+  "slots": [
+    {"effect": "bass-fuzz-smile", "why": "The fuzz, first as on Carnavoyeur. GAIN goes up a little from 43 for a thick, steady buzz that gives the filter a lot to work on. TONE comes down from 70, because the filter should make the shape and not the fizz. BALANCE 84 lets some plain bass through, so the low end holds.", "values": {"GAIN": 48, "TONE": 54, "BALANCE": 84, "VOL": 74}},
+    {"effect": "zoom-noise-reduction", "why": "The gate that is built into his fuzz. Between the fuzz and the filter it stops each note hard, so that the filter gets silence and can close before the next note (MY GUESS). DETECT on GTRIN makes it listen to the plain bass at the input, which falls silent far sooner than the fuzz does. DECAY goes up from 0 to 3, so that it closes fast but doesn't click.", "values": {"DETECT": "GTRIN", "DEPTH": 100, "THRSHLD": 30, "DECAY": 3}},
+    {"effect": "envelope-filter", "why": "Zoom lists this as the MXR envelope filter; his is the MXR Bass Envelope Filter, and that the two sound alike is MY GUESS. A fuzz sends it a loud, steady signal, so THRSHLD goes well up from 8, for a filter that doesn't hang open. ATTACK comes down a little from 66 for a rounder, more vocal opening that is still quick enough for short notes (both directions are MY GUESS).", "values": {"THRSHLD": 22, "ATTACK": 56, "MODE": "UP", "VOL": 74}},
+    {"effect": "bass-graphic-eq", "why": "His other tool on The Evil Has Landed. 50 and 120 Hz put weight under the fuzz for the deep side of the tone, 800 Hz makes the vowel speak on a small speaker, and 10 kHz takes off hiss from the fuzz (MY GUESS).", "values": {"50Hz": 1, "120Hz": 4, "400Hz": 0, "500Hz": 0, "800Hz": 3, "4.5kHz": 0, "10kHz": -6, "VOL": 77}}
+  ],
+  "overflow": {"risk": "medium", "note": "A fuzz, a filter, an EQ and a gate, but no amp model."},
+  "play": [
+    "Use a pick of about .73 mm and strike every note with the same force: the filter should react like a machine.",
+    "Stop each note before the next one. The filter and the gate need the gap to close, and the gap makes the beat dance.",
+    "If the filter stays open, turn its THRSHLD first, and try both directions. If quiet notes disappear, turn the THRSHLD of the gate down."
+  ],
+  "myBass": "Both pickups up, tone fully open, with nickel roundwounds: the fuzz and the filter need the overtones. On the low B, play sparsely, because fuzz turns it to mud fast.",
+  "tooMuddy": {"text": "Takes out the lift in the lows.", "slot": 4, "knob": "120Hz", "value": 0},
+  "tooThin": {"text": "More plain bass under the fuzz.", "slot": 1, "knob": "BALANCE", "value": 66},
+  "review": {"result": "BLOCKED", "attempt": 4, "date": "2026-12-22", "scores": {"accuracy": 7, "specificity": 9, "usefulness": 8}, "objection": "The match between the pedal's MXR envelope filter and Shuman's MXR Bass Envelope Filter was stated as fact, though it is a guess.", "weakest": "ENVELOPE FILTER as the only voice: it has no dry or resonance knob, so the whole tone rests on an untested THRSHLD.", "reason": "Failed the fourth review 7/9/8: slot 3 stated as fact that the pedal's MXR envelope filter is the MXR Bass Envelope Filter that Shuman uses. That wording is corrected now, but the attempts are used up."}
+}
