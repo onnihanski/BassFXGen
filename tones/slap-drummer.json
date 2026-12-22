@@ -1,0 +1,45 @@
+{
+  "id": "slap-drummer",
+  "kind": "genre",
+  "name": "Two-handed thumb drumming",
+  "goal": "Very light strings struck like a snare, with the left hand slapping the gaps: a bright, tight slap with the clutter cut out of the middle but some wood left, so that running sixteenths stay readable.",
+  "status": "UNTESTED",
+  "patchName": "Thumb Drums",
+  "note": "UNTESTED. The left hand makes half of the notes. With heavy strings it will sound slower and thicker than the records.",
+  "references": [
+    {"song": "Love Games", "artist": "Level 42", "year": 1981, "player": "Mark King"},
+    {"song": "Heathrow", "artist": "Level 42", "year": 1981, "player": "Mark King"}
+  ],
+  "sources": [
+    {"n": 1, "type": "interview", "title": "Level 42 (One Two Testing, January 1983, at muzines)", "url": "https://www.muzines.co.uk/articles/level-42/4725", "opened": "2026-12-21"},
+    {"n": 2, "type": "interview", "title": "Four-String Kings, with Mark King (Chris Maillard, International Musician, December 1985, at muzines)", "url": "https://www.muzines.co.uk/articles/four-string-kings/12707", "opened": "2026-12-21"},
+    {"n": 3, "type": "article", "title": "Level 42's debut album (Mike Brooks, Guitar World, 2023)", "url": "https://guitarworld.com/features/level-42-album-the-lowlist", "opened": "2026-12-21"},
+    {"n": 4, "type": "interview", "title": "The man with the 3 million dollar thumb (Nick Wells, Guitar World, 2022)", "url": "https://guitarworld.com/features/level-42s-mark-king-the-man-with-the-3-million-dollar-thumb", "opened": "2026-12-21"}
+  ],
+  "claims": [
+    {"label": "CONFIRMED", "text": "On the first album he played a JayDee Supernatural, strung very light: 30, 50, 70 and 90. The article hears a thickness in the bass in spite of those strings.", "sources": [3]},
+    {"label": "CONFIRMED", "text": "In 1983 he used a 500-watt Trace Elliot head with ten-inch speakers, and rolled off many of the middle frequencies on the amp and the bass, for a sound that is tight and fat.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "He uses the graphic equalizer to cut or lift single frequencies by ear, not to draw a curve.", "sources": [1, 2]},
+    {"label": "CONFIRMED", "text": "He mostly uses the bridge pickup, or both. The neck pickup alone is too leathery for him.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "He describes his right and left hand as drumming between them, which looks much faster than it is.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "He relaxes the hand to play fast, and hits with the edge of the thumb. He wraps the thumb in gaffer tape, because he once split it.", "sources": [2, 4]},
+    {"label": "CONFIRMED", "text": "The Yamaha analogue delay that he used on stage was used sparingly on the first album. This patch has no delay.", "sources": [3]},
+    {"label": "CONFIRMED", "text": "Love Games was a single in March 1981, and the bass line is called a trademark of the band. Heathrow has a slapped line in triplets.", "sources": [3]},
+    {"label": "MY GUESS", "text": "That the Trace Elliot of 1983 sounds like what was recorded in 1981, that a compressor was used at all, and all settings.", "sources": []}
+  ],
+  "slots": [
+    {"effect": "1176-limiter", "why": "No source names a compressor, so this is my own addition. It holds the thumb down, so that the quieter left-hand slaps sit closer to it. It is first, so that it does not react to the boosts after it. INPUT is up from 40 to reach a passive bass. Zoom does not say which way RELEASE runs: if the sound pumps, try it both ways.", "values": {"INPUT": 46, "RATIO": "4:1", "RELEASE": 20, "OUTPUT": 36}},
+    {"effect": "bass-graphic-eq", "why": "The active electronics of the JayDee and his cuts, before the amp. He says that a sound which clicks and is still fat comes from the top and the bottom only. My cut is milder than that, and nearly spares 800 Hz, to keep the thickness heard on the record (MY GUESS). 10 kHz gives a passive bass the air of light new strings.", "values": {"50Hz": 0, "120Hz": 1.5, "400Hz": -4, "500Hz": -2.5, "800Hz": -1, "4.5kHz": 1.5, "10kHz": 3.5, "VOL": 80}},
+    {"effect": "te400smx", "why": "The Trace Elliot, his amp in the 1983 interview. STYLE at SLAP is the obvious choice. MID goes down from 1.5, for the middle that he rolled off on the amp as well, and BASS a little up from 0.5 for the fat side. TREBLE is down from 5.5, because the EQ before it already lifts the top. If it gets clacky, lower TREBLE first. SHAPE stays off, since he cut by ear.", "values": {"STYLE": "SLAP", "BASS": 2, "MID": -3, "TREBLE": 4, "GAIN": 20, "SHAPE": "OFF", "VOL": 60, "BLEND": 100}}
+  ],
+  "overflow": {"risk": "medium", "note": "A limiter, a graphic EQ and an amp."},
+  "play": [
+    "Strike at the very end of the neck with the edge of the thumb, and let the hand hang loose.",
+    "Fill the gaps by slapping the strings against the fretboard with the left hand, right and left in turn, as on a pair of drums.",
+    "Heathrow: count the triplets slowly first. Even volume between the hands matters more than speed."
+  ],
+  "myBass": "Both pickups, or the bridge one alone, tone knob fully open. Light, new roundwounds matter more than any slot here. The left hand is busy, so let its slaps land flat across all five strings, and damp the low B with the side of the thumb hand (MY GUESS).",
+  "tooMuddy": {"text": "Takes the thickness out under the slap.", "slot": 2, "knob": "120Hz", "value": -1.5},
+  "tooThin": {"text": "More low end from the amp, but not so much that it gets slow.", "slot": 3, "knob": "BASS", "value": 4.5},
+  "review": {"result": "PASS", "attempt": 2, "date": "2026-12-22", "scores": {"accuracy": 8, "specificity": 8, "usefulness": 8}, "objection": "King rejects a drawn curve on a graphic equalizer, yet slot 2 is a gentle version of one. The middle is then cut again on the amp, although the only source that describes the record hears a definite thickness.", "weakest": "The stacked cut of the middle: 400 and 500 Hz in slot 2, and MID -3 on the amp with an undocumented SLAP voicing. MID -1 would keep more wood.", "changedAfter": "Wording only: how much the left hand plays, the split thumb, and the sweep of the EQ are worded closer to the interviews."}
+}

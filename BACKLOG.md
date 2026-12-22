@@ -6,10 +6,10 @@ The first 15 use cases are the original list; 15 more were added to reach 30.
 Every tone is UNTESTED until Onni has played it on the pedal.
 
 <!-- progress -->
-**Passed so far: 63 of 15 genres, 32 of 30 use cases.** Scores are accuracy/specificity/usefulness.
+**Passed so far: 64 of 15 genres, 32 of 30 use cases.** Scores are accuracy/specificity/usefulness.
 <!-- /progress -->
 
-## Genres (70)
+## Genres (71)
 
 | # | id | Tone | Goal | Status |
 | --- | --- | --- | --- | --- |
@@ -83,6 +83,7 @@ Every tone is UNTESTED until Onni has played it on the pedal.
 | 68 | rocksteady | Muted thumb rocksteady | The slowed-down Jamaican bass of 1966 to 1968: a Precision plucked with a muted thumb, warm at the bottom, short enough to leave the kick drum its place, and melodic enough to be the tune. | passed, UNTESTED (9/8/8) |
 | 69 | pick-scrape | Pick scrape under heavy harmonies | A fat, low valve bass with the scrape of a hard pick on top, heavy and simple enough for dense detuned guitars and two voices in harmony to ride on it. | passed, UNTESTED (9/8/8) |
 | 70 | studio-groove | Los Angeles studio groove | A flatwound Precision straight into the desk and lightly squeezed: warm and full, just clear enough to follow double stops, slides and ghost notes through very rich chords. | passed, UNTESTED (9/8/8) |
+| 71 | slap-drummer | Two-handed thumb drumming | Very light strings struck like a snare, with the left hand slapping the gaps: a bright, tight slap with the clutter cut out of the middle but some wood left, so that running sixteenths stay readable. | passed, UNTESTED (8/8/8) |
 
 ## Use cases (41)
 
