@@ -1,0 +1,47 @@
+{
+  "id": "latin",
+  "kind": "genre",
+  "name": "Latin tumbao thump",
+  "goal": "The plastic knock of a salsa band's Baby Bass from an ordinary electric bass: a midrange thump with a very short tail that sits on the clave and leaves the deep rumble to the drums.",
+  "status": "UNTESTED",
+  "patchName": "Baby Tumbao",
+  "note": "UNTESTED. The palm on the strings makes this sound; the pedal only shapes it. Practise the mute with the pedal off first.",
+  "references": [
+    {"song": "Mambo Influenciado", "artist": "Lincoln Goines", "year": 2022, "player": "Lincoln Goines"},
+    {"song": "Spin the Floor", "artist": "Lincoln Goines", "year": 2022, "player": "Lincoln Goines and Matthew Garrison"}
+  ],
+  "sources": [
+    {"n": 1, "type": "interview", "title": "Lincoln Goines: resonant rumble (Chris Jisi, Bass Magazine, 2023)", "url": "https://bassmagazine.com/artists/lincoln-goines-resonant-rumble", "opened": "2026-12-21"},
+    {"n": 2, "type": "interview", "title": "Bass rules: Israel \"Cachao\" Lopez and Andy Gonzalez (Alan Lockwood, The Brooklyn Rail, 2008)", "url": "https://brooklynrail.org/2008/03/music/bass-rules-israel-cachao-lopez-and-andy-gonzalez/", "opened": "2026-12-21"},
+    {"n": 3, "type": "article", "title": "Electric bass, upright sound (Dan Berkowitz, Premier Guitar, 2009)", "url": "https://www.premierguitar.com/electric-bass-upright-sound", "opened": "2026-12-21"},
+    {"n": 4, "type": "article", "title": "The experimental adventures of the Ampeg bass guitar (Dan Shaw, Happy Mag, 2020)", "url": "https://happymag.tv/not-just-amps-the-experimental-adventures-of-the-ampeg-bass-guitar", "opened": "2026-12-21"},
+    {"n": 5, "type": "reference", "title": "Lincoln Goines releases The Art of the Bass Choir, with credits (Bass Magazine, 2022)", "url": "https://bassmagazine.com/lincoln-goines-releases-new-album-the-art-of-the-bass-choir/", "opened": "2026-12-21"}
+  ],
+  "claims": [
+    {"label": "CONFIRMED", "text": "On Mambo Influenciado, a minor blues in 2-3 clave, Goines mutes with thumb and palm to get a sound like an Ampeg Baby Bass.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "On that album the electric basses were recorded direct. He avoided boosting bass frequencies, because that turns muddy, and used little compression and reverb.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "He plays basses with a single pickup, which he finds clearer than two together, and stainless steel roundwounds from .045 to .125.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "The Baby Bass is a small upright with a plastic or fiberglass body. Travelling salsa bands liked it because it was easy to carry and for its mid-range thump.", "sources": [2, 4]},
+    {"label": "CONFIRMED", "text": "To mute with the palm, rest its heel lightly near the bridge and pluck with the fat part of the thumb. The note gets a round attack, a darker tone and a quick decay. For a general upright sound, the same article raises about 100 Hz, cuts about 1 kHz and the highs, and adds a fairly heavy compressor against a hard attack.", "sources": [3]},
+    {"label": "CONFIRMED", "text": "He calls Spin the Floor, in a 9/8 clave, more of a songo than a tumbao. It is here as a contrast in feel from the same record; no source links it to the Baby Bass sound.", "sources": [1]},
+    {"label": "DISPUTED", "text": "Short or long: gut strings made the Baby Bass of Andy González sound thumpy. He speaks of other strings on his upright electric, apparently a different instrument, for a low note that stays. This patch is the short, thumpy side.", "sources": [2]},
+    {"label": "MY GUESS", "text": "That the thump of a Baby Bass sits higher than that 100 Hz, at about 250 Hz: it is called mid-range, and Goines keeps away from bass boosts. How dark the top should be, the touch of room, and all settings are guesses, too. There is no compressor, because the album used little and the palm already rounds the attack.", "sources": []}
+  ],
+  "slots": [
+    {"effect": "low-eq", "why": "Takes out the rumble that the low B and the palm push into the speakers, so that the congas and the kick drum have the floor (MY GUESS; the album only avoids bass boosts). GAIN does nothing in HPF mode.", "values": {"TYPE": "HPF", "FREQ": "50 Hz", "GAIN": 0, "VOL": 80}},
+    {"effect": "bass-parametric-eq", "why": "The mid-range thump: a fairly narrow push at 250 Hz that gives the muted note a body of its own, above the bass region. VOL is a little under 80 to make up for it.", "values": {"FREQ": "250 Hz", "Q": 2, "GAIN": 6, "VOL": 77}},
+    {"effect": "high-eq", "why": "Takes the zing of the steel strings away, which the palm alone may not do (MY GUESS), and leaves the knock of the thumb. It follows the advice to cut the highs. GAIN does nothing in LPF mode.", "values": {"TYPE": "LPF", "FREQ": "2.4 kHz", "GAIN": 0, "VOL": 80}},
+    {"effect": "di-5-preamp", "why": "The direct box, in place of an amp. GAIN is a little under its starting value of 60, so the hard pluck stays clean. HICUT is OFF, because the EQ before it has done that job.", "values": {"GAIN": 56, "TONE": "OFF", "HICUT": "OFF", "VOL": 82}},
+    {"effect": "room-reverb", "why": "A little air around the note (MY GUESS), and no hall: DECAY goes far down from 10 and MIX from 60. You should miss it when it is off, and not hear it when it is on.", "values": {"PRE DLY": 3, "DECAY": 3, "MIX": 16, "TAIL": "OFF"}}
+  ],
+  "overflow": {"risk": "medium", "note": "Five slots, but three of them are simple EQs and there is no amp model. If it overflows, switch the room off."},
+  "play": [
+    "Rest the heel of the hand on the strings by the bridge and pluck with the fat part of the thumb. Move the heel a few millimetres until you hear a pitch and a knock together.",
+    "For a tumbao, play the and of 2 and beat 4, and hold beat 4 over the bar line instead of playing beat 1 (MY GUESS as the pattern to start with).",
+    "Spin the Floor: play it with a more open hand, so that the line runs on (MY GUESS)."
+  ],
+  "myBass": "One pickup alone, with the tone knob about half down. Leave your roundwounds on (MY GUESS that the palm does enough of the work of gut strings). Play the low notes higher up on a thicker string, where they are fatter: the upright article advises this and the tone knob, too.",
+  "tooMuddy": {"text": "Halves the push at 250 Hz when the room already adds low mids. If the stage booms as well, raise FREQ in the first slot to 80 Hz.", "slot": 2, "knob": "GAIN", "value": 3},
+  "tooThin": {"text": "Moves the thump down, towards the body of an upright.", "slot": 2, "knob": "FREQ", "value": "160 Hz"},
+  "review": {"result": "PASS", "attempt": 4, "date": "2026-12-22", "scores": {"accuracy": 8, "specificity": 8, "usefulness": 8}, "objection": "Only one of the two songs shows this tone: the interview calls Spin the Floor more of a songo than a tumbao and links no Baby Bass sound to it. The tone says so.", "weakest": "DI-5 PREAMP is close to its starting values and adds almost nothing; without it the patch would be lighter.", "changedAfter": "Wording only: the strings of Andy González are described more carefully, and one reason is marked MY GUESS."}
+}

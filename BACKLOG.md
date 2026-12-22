@@ -6,7 +6,7 @@ The first 15 use cases are the original list; 15 more were added to reach 30.
 Every tone is UNTESTED until Onni has played it on the pedal.
 
 <!-- progress -->
-**Passed so far: 50 of 15 genres, 31 of 30 use cases.** Scores are accuracy/specificity/usefulness.
+**Passed so far: 51 of 15 genres, 31 of 30 use cases.** Scores are accuracy/specificity/usefulness.
 <!-- /progress -->
 
 ## Genres (58)
@@ -30,7 +30,7 @@ Every tone is UNTESTED until Onni has played it on the pedal.
 | 15 | grunge | Grunge ripper | Warm, fuzzy, thumpy pick bass that fills out a clean guitar in the verse and still punches through the wall of guitars in the chorus, without changing the patch. | passed, UNTESTED (8/8/8) |
 | 16 | blues | Soul-blues combo | Soft-edged but clear valve-combo thump for late-60s electric blues, slow or funky: mostly the direct sound of a flatwound Jazz Bass, with a little small valve amp behind it, dry enough to groove. | BLOCKED: Failed four reviews. The sources disagree on how much amp is on the record, so more amp and less amp were each rejected in turn. |
 | 17 | country | Modern country | Our reading of the big, plain bass of 2000s arena country: a five-string through a good direct box with the tone controls flat, and a little amp warmth behind it. | BLOCKED: Four reviews without a pass. The player's documented sound is a direct box run flat, which leaves nothing specific to build; each added character moved away from the sources. |
-| 18 | latin | Latin / tumbao | Percussive, short-sustain baby-bass thump that speaks on the and-of-two. | todo |
+| 18 | latin | Latin tumbao thump | The plastic knock of a salsa band's Baby Bass from an ordinary electric bass: a midrange thump with a very short tail that sits on the clave and leaves the deep rumble to the drums. | passed, UNTESTED (8/8/8) |
 | 19 | fusion | Fusion fretless | A singing, vowel-like fretless line from a fretted bass: a near-direct sound with a quarter of amp, a touch of limiting and very little EQ. | passed, UNTESTED (8/9/8) |
 | 20 | rnb-80s | 80s R&B | Glossy, firm fingerstyle for a smooth 80s groove: strong low notes with a clear, hi-fi top, held level by a studio compressor, and a faint doubled shimmer from the years of synth and bass together. | passed, UNTESTED (8/8/8) |
 | 21 | new-wave | New wave melody | A clear, slightly whiny Precision with a lot of upper middle, playing busy, spiky riffs built from the chords, with every note standing out and a compressor to hold them level. | passed, UNTESTED (9/8/8) |
