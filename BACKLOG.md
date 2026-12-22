@@ -6,10 +6,10 @@ The first 15 use cases are the original list; 15 more were added to reach 30.
 Every tone is UNTESTED until Onni has played it on the pedal.
 
 <!-- progress -->
-**Passed so far: 33 of 15 genres, 30 of 30 use cases.** Scores are accuracy/specificity/usefulness.
+**Passed so far: 34 of 15 genres, 30 of 30 use cases.** Scores are accuracy/specificity/usefulness.
 <!-- /progress -->
 
-## Genres (41)
+## Genres (42)
 
 | # | id | Tone | Goal | Status |
 | --- | --- | --- | --- | --- |
@@ -54,6 +54,7 @@ Every tone is UNTESTED until Onni has played it on the pedal.
 | 39 | baggy | Baggy dance groove | A round but picked bass that makes a guitar band danceable: a Rickenbacker's attack heard twice, direct and through a big valve amp, the way Fools Gold was recorded. | passed, UNTESTED (9/8/8) |
 | 40 | groove-metal | Groove metal wall | Downstroked riffs under a saw-like guitar: a big tube amp with punch in the middle, and a pick attack placed around where the guitar bites, so that the riff hits as one and the bass still stands out. | passed, UNTESTED (9/8/8) |
 | 41 | jam-band | Jam band bubble | The bass as a lead voice in a long jam: firm notes open a filter and soft ones stay dark, with a quiet octave below to hold the bottom and a slow flanger that thickens it all. | passed, UNTESTED (8/8/8) |
+| 42 | heavy-metal | Birth of heavy metal | A dark, thick bass that riffs along with the guitar and bends like one: a small valve amp turned right up into a guitar cabinet with torn speakers, old strings, and fingers that hit hard near the neck. | passed, UNTESTED (8/8/8) |
 
 ## Use cases (40)
 

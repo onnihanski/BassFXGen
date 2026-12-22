@@ -1,0 +1,50 @@
+{
+  "id": "heavy-metal",
+  "kind": "genre",
+  "name": "Birth of heavy metal",
+  "goal": "A dark, thick bass that riffs along with the guitar and bends like one: a small valve amp turned right up into a guitar cabinet with torn speakers, old strings, and fingers that hit hard near the neck.",
+  "status": "UNTESTED",
+  "patchName": "Torn Speaker",
+  "note": "UNTESTED. Play hard over the end of the neck first, then set GAIN on B-MAN100. The hand makes half of the dirt.",
+  "references": [
+    {"song": "Black Sabbath", "artist": "Black Sabbath", "year": 1970, "player": "Geezer Butler"},
+    {"song": "N.I.B.", "artist": "Black Sabbath", "year": 1970, "player": "Geezer Butler"}
+  ],
+  "sources": [
+    {"n": 1, "type": "interview", "title": "Geezer Butler names his favorite bass tone, by Nick Wells, with a 2004 interview (Guitar World, 2024)", "url": "https://www.guitarworld.com/features/geezer-butler-names-his-favorite-bass-tone", "opened": "2026-12-21"},
+    {"n": 2, "type": "interview", "title": "Organized Chaos: Geezer Butler on Black Sabbath and the birth of metal, by Tony Bacon, interview from about 1992 (Reverb, 2018)", "url": "https://reverb.com/news/organized-chaos-geezer-butler-on-black-sabbath-and-the-birth-of-metal-bacons-archive", "opened": "2026-12-21"},
+    {"n": 3, "type": "interview", "title": "Geezer Butler on Black Sabbath's early days, by Rob Blasko (Guitar World, 2020)", "url": "https://www.guitarworld.com/features/geezer-butler-on-black-sabbaths-early-days-the-making-of-13-and-which-album-has-the-worst-bass-sound", "opened": "2026-12-21"},
+    {"n": 4, "type": "article", "title": "How Geezer Butler helped define the sound of heavy metal, by Brian Fox (Guitar World)", "url": "https://guitarworld.com/artists/bassists/how-geezer-butler-helped-define-the-sound-of-heavy-metal", "opened": "2026-12-21"}
+  ],
+  "claims": [
+    {"label": "CONFIRMED", "text": "On the first album he had a 70-watt Laney and a Park 4x12 cabinet with only three speakers in it, two of them wrecked. He couldn't afford new ones, and the distortion came from them.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "He says the sound of that album was an accident. His own favourite is Master of Reality.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "The bass was a Fender Precision.", "sources": [1, 2]},
+    {"label": "CONFIRMED", "text": "The strings on it were probably about ten months old, which he says explains the deep sound. He says they weren't flatwounds.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "The album was recorded in two days, playing the live set.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "With Sabbath, he says, the bass has to have a slightly distorted sound to make it really thick, and engineers kept making it thin and clean.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "He plucks near the neck, sometimes over the fingerboard, and hits hard, mostly with two fingers.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "He picked up bending the strings from Jack Bruce.", "sources": [4]},
+    {"label": "CONFIRMED", "text": "N.I.B. uses a wah on the bass.", "sources": [2, 3]},
+    {"label": "CONFIRMED", "text": "Early on he had a battered old 50-watt amp with three speakers in it. It gave a really distorted sound, and he came to like that.", "sources": [2]},
+    {"label": "MY GUESS", "text": "Every knob value, and how a torn speaker sounds. No model on the pedal has a damaged speaker: a little fuzz mixed under the plain bass stands in for its rasp.", "sources": []},
+    {"label": "MY GUESS", "text": "Whether the 50-watt amp and the 70-watt Laney are the same rig told twice or two amps from different years. The Laney and the Park cabinet are the ones he ties to the first album, so we follow those.", "sources": []},
+    {"label": "MY GUESS", "text": "The amp model. There is no Laney here. B-MAN100, a Fender Bassman 100, is another valve head of about that size and time, as far as we know.", "sources": []},
+    {"label": "MY GUESS", "text": "The wah is left out. It belongs to the bass solo before N.I.B. and needs a pedal under your foot.", "sources": []}
+  ],
+  "slots": [
+    {"effect": "bass-fuzz-smile", "why": "The torn speakers: a rasp that sits under the note. BALANCE goes down from 100 to 36, so nearly two thirds stay plain, and GAIN from 43 to 22. TONE comes down from 70 to 44, because a broken 12-inch speaker rattles but doesn't sizzle. In the real rig the speakers come after the amp. We put the fuzz before it, so that the amp rounds the rasp off (MY GUESS).", "values": {"GAIN": 22, "TONE": 44, "BALANCE": 36, "VOL": 78}},
+    {"effect": "b-man100", "why": "The small head turned right up. GAIN goes from 55 to 68, so that hard notes break up and soft ones don't. MID goes from 55 to 66 at 350 Hz for the thickness. TREBLE comes down only from 63 to 50, so that the knock of the string against the frets gets through; the slot after it does the darkening. BLEND stays at 100: there is only this amp.", "values": {"BASS": 50, "MID-FREQ": "350 Hz", "MID": 66, "TREBLE": 50, "GAIN": 68, "DEEP": "OFF", "VOL": 52, "BLEND": 100}},
+    {"effect": "high-eq", "why": "Ten-month-old strings and a guitar cabinet: nothing much above 3 kHz. It is last, so that it also darkens the fuzz. GAIN does nothing in LPF mode.", "values": {"TYPE": "LPF", "FREQ": "3.0 kHz", "GAIN": 0, "VOL": 84}}
+  ],
+  "overflow": {"risk": "medium", "note": "A fuzz and an amp model together. If PROCESS OVERFLOW shows, remove HIGH EQ first and turn TREBLE on the amp down to 35."},
+  "play": [
+    "Pluck with two fingers right at the end of the neck, or over it, and hit hard. The string slapping the frets is part of the sound.",
+    "Double the guitar riff, then leave it: slides, blues licks and bends of a half or whole step between the riffs. There is only one guitar, so there is room.",
+    "Leave the slow riffs long and let them ring into the next note. Don't tidy them up."
+  ],
+  "myBass": "Use the neck pickup alone with the tone open or nearly so: the nearest your bass gets to a Precision (MY GUESS). The patch does the darkening. Old roundwounds are right for this one, so don't change them. Bends are easiest on the D and G strings above the 5th fret. Leave the low B for the lowest root under a slow riff, because it blurs fastest through the fuzz.",
+  "tooMuddy": {"text": "Less low end in the amp, so the riff notes separate and the knock of the strings comes forward.", "slot": 2, "knob": "BASS", "value": 34},
+  "tooThin": {"text": "More of the thick low middle at 350 Hz.", "slot": 2, "knob": "MID", "value": 80},
+  "review": {"result": "PASS", "attempt": 2, "date": "2026-12-22", "scores": {"accuracy": 8, "specificity": 8, "usefulness": 8}, "objection": "The torn speakers are only imitated by a little fuzz in front of the amp, and the amp's own breakup may hide it.", "weakest": "The place of BASS FUZZ SMILE: real speaker damage comes after the amp, so trying the fuzz in slot 2 is worthwhile."}
+}
