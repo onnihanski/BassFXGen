@@ -1,0 +1,50 @@
+{
+  "id": "rap-metal",
+  "kind": "genre",
+  "name": "Rap metal",
+  "goal": "One riff on the bass that a whole field can jump to: a clean, deep rig that is always on, and a dirty one on top of it that is raw but not fizzy.",
+  "status": "UNTESTED",
+  "patchName": "Riff Machine",
+  "note": "UNTESTED. Slot 1 is the dirt: off for the verse, on for the riff. The clean part of its BLEND goes through the same amp, unlike a real two-amp rig. Fingers, not a pick.",
+  "references": [
+    {"song": "Bulls on Parade", "artist": "Rage Against the Machine", "year": 1996, "player": "Tim Commerford"},
+    {"song": "Take Me Higher", "artist": "Prophets of Rage", "year": 2017, "player": "Tim Commerford"}
+  ],
+  "sources": [
+    {"n": 1, "type": "interview", "title": "Tim Commerford on his bass tone (Nick Wells, Guitar World, 2025)", "url": "https://www.guitarworld.com/artists/bassists/tim-commerford-rage-against-the-machine-bass-tone", "opened": "2026-12-21"},
+    {"n": 2, "type": "article", "title": "Why Tim Commerford will never give up his Ampeg SVTs (Ampeg, 2017; also printed in Mix)", "url": "https://ampeg.com/news/Why-Tim-Commerford-Will-Never-Give-Up-His-Ampeg-SVTs.html", "opened": "2026-12-21"},
+    {"n": 3, "type": "interview", "title": "Tim Commerford: the stage is my laboratory (Jon D'Auria, Guitar World, 2020)", "url": "https://guitarworld.com/artists/tim-commerford-my-tone-is-always-a-work-in-progress-and-the-stage-is-my-laboratory", "opened": "2026-12-21"},
+    {"n": 4, "type": "article", "title": "The isolated bass on Killing in the Name (Nick Wells, Guitar World, 2023)", "url": "https://www.guitarworld.com/features/tim-commerford-isolated-bassline-on-killing-in-the-name", "opened": "2026-12-21"}
+  ],
+  "claims": [
+    {"label": "CONFIRMED", "text": "On Evil Empire, the album with Bulls on Parade, he used two Ampeg SVT heads and two 8x10 cabinets, with microphones and direct. It is his favourite of his recorded sounds with the band.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "One amp is on all the time, and he turns on another when he wants a different sound. He also describes three rigs: clean, medium overdrive and full distortion, with the clean one always on. This patch takes the songs of 1996 and 2017 and the idea of that rig.", "sources": [1, 2]},
+    {"label": "CONFIRMED", "text": "He wants a distortion like a saw blade without a lot of teeth. He began with a Marshall Guv'nor, and has built his own box from parts of an old wah pedal, first in the chain.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "He says he doesn't look for the cleanest sound, and likes an edgy, dirty tone.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "He plays only with his fingers, often one or two of them.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "For the Prophets of Rage album he blended two overdriven amps with one clean amp. Switching from clean to dirty makes the heavy parts feel so much bigger.", "sources": [3]},
+    {"label": "CONFIRMED", "text": "On tour with that band he used SVTs from about 1970, which he calls raw and naturally distorted.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "On Take Me Higher he plays against the guitar's rhythm to make the riff funkier.", "sources": [3]},
+    {"label": "CONFIRMED", "text": "Players he admires have a pulse of sixteenth or even thirty-second notes in their playing, and he is trying to harness it.", "sources": [3]},
+    {"label": "CONFIRMED", "text": "He recorded the first album, before these two songs, with a Music Man StingRay.", "sources": [4]},
+    {"label": "CONFIRMED", "text": "For a time his main bass was a Fender Jazz tuned B, E, A, D. The page doesn't say that either reference song uses that tuning.", "sources": [1]},
+    {"label": "MY GUESS", "text": "The circuit of the box he built. No page describes it. The Roger Mayer Voodoo-Bass model stands in, because it can be mixed with the clean sound.", "sources": []},
+    {"label": "MY GUESS", "text": "All settings. He gives none.", "sources": []}
+  ],
+  "slots": [
+    {"effect": "voodoo-b-distortion", "why": "All the dirt, first in the chain like his own box. BLEND 50, half its starting value of 100, keeps the clean string in the sound at all times. GAIN goes up from 41 for a raw sound, since the amp adds nothing. TONE goes down from 46: a saw blade without a lot of teeth.", "values": {"GAIN": 58, "TONE": 36, "BLEND": 50, "VOL": 80}},
+    {"effect": "ampg-svt", "why": "An SVT, the kind of amp he has used for years, as the clean rig that is always on. GAIN is under its starting value of 30, so the verse stays clean and the riff is a real step up. MID up at 800 Hz lets the riff be heard next to the guitar (MY GUESS).", "values": {"BASS": 4, "MID-FREQ": "800 Hz", "MID": 5, "TREBLE": -2, "GAIN": 26, "ULTRA": "OFF", "VOL": 71, "BLEND": 100}}
+  ],
+  "overflow": {"risk": "medium", "note": "A distortion and a large amp model."},
+  "play": [
+    "Pluck with one or two fingers, hard, a little in front of the bridge pickup (the place is MY GUESS).",
+    "Keep a silent sixteenth-note pulse going in your hand, and let the riff fall out of it.",
+    "Set VOL in slot 1 by ear, so that the dirt never drops the level when it comes on.",
+    "Verse with slot 1 off, riff with slot 1 on. The step up is half of the effect.",
+    "In a riff that you share with the guitar, move one or two notes off the guitar's rhythm."
+  ],
+  "myBass": "Both pickups or the bridge pickup, tone knob open. Your low B reaches the notes of his B, E, A, D tuning without retuning. Keep the B riffs slow and mute the strings above.",
+  "tooMuddy": {"text": "Less bottom from the amp.", "slot": 2, "knob": "BASS", "value": -3},
+  "tooThin": {"text": "More of the clean rig under the dirt.", "slot": 1, "knob": "BLEND", "value": 34},
+  "review": {"result": "PASS", "attempt": 2, "date": "2026-12-22", "scores": {"accuracy": 8, "specificity": 8, "usefulness": 8}, "objection": "All the dirt comes from a stand-in pedal model (MY GUESS) while the SVT runs under its starting GAIN, although one source says his early-1970s SVTs are raw and distort by themselves.", "weakest": "AMPG SVT GAIN 26: it leaves the step from clean to dirty entirely to the guessed settings of the distortion in slot 1."}
+}

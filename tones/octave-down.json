@@ -1,0 +1,44 @@
+{
+  "id": "octave-down",
+  "kind": "use-case",
+  "name": "Octave-down weight",
+  "goal": "A second voice one octave down under a clean direct bass, for the hook of a song: heavy under a riff played up the neck, while the note you play still leads.",
+  "status": "UNTESTED",
+  "patchName": "One Below",
+  "note": "UNTESTED. Single notes only, from the 7th fret of the A string upwards. If a note wobbles, play it higher up or turn OCT1 down.",
+  "references": [
+    {"song": "Sledgehammer", "artist": "Peter Gabriel", "year": 1986, "player": "Tony Levin"},
+    {"song": "I'm Gonna Tear Your Playhouse Down", "artist": "Paul Young", "year": 1984, "player": "Pino Palladino"}
+  ],
+  "sources": [
+    {"n": 1, "type": "engineer", "title": "Classic Tracks: Peter Gabriel's Sledgehammer (Sound On Sound)", "url": "https://www.soundonsound.com/node/4908881", "opened": "2026-12-21"},
+    {"n": 2, "type": "interview", "title": "Bass legend Tony Levin (Ted Drozdowski, Premier Guitar, 2024)", "url": "https://www.premierguitar.com/features/artist-features/tony-levin-interview", "opened": "2026-12-21"},
+    {"n": 3, "type": "interview", "title": "Pino Palladino on his signature StingRay (Andrew Daly, Guitar World, 2025)", "url": "https://www.guitarworld.com/artists/bassists/pino-palladino-ernie-ball-music-man-signature-stingray", "opened": "2026-12-21"},
+    {"n": 4, "type": "article", "title": "I'm Gonna Tear This Playhouse Down: Exploring Pino Palladino's Classic Bass Line (and the Pedal That Made It Happen) (Paul Thompson, No Treble, 2024)", "url": "https://www.notreble.com/?p=100112", "opened": "2026-12-21"}
+  ],
+  "claims": [
+    {"label": "CONFIRMED", "text": "On Sledgehammer Levin's bass went through a Boss octave pedal and was recorded direct.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "Levin played a Music Man Sabre on Sledgehammer, and has used it for the song on Gabriel's tours since.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "Palladino used a Boss OC-2 octave pedal on the Paul Young song.", "sources": [4]},
+    {"label": "CONFIRMED", "text": "His main bass from the early 1980s to 1995 was a fretless 1979 StingRay. He had doubled a line an octave higher, then bought the OC-2 to get that live.", "sources": [3]},
+    {"label": "MY GUESS", "text": "That the OC-2 adds its voice below, so he had to move the played line up; that is why this patch is meant for high positions. That the Paul Young line was played on the fretless StingRay.", "sources": []},
+    {"label": "MY GUESS", "text": "That BASS ANALOG OCTAVER is close to the Boss pedal. Zoom only calls it an analog octaver.", "sources": []},
+    {"label": "MY GUESS", "text": "How the pedals were set, and the strings and playing technique on either song. No opened page says.", "sources": []},
+    {"label": "MY GUESS", "text": "Every setting in the patch.", "sources": []}
+  ],
+  "slots": [
+    {"effect": "bass-analog-octaver", "why": "The Boss-style octave. OCT1 is a little above its starting value of 65 and stays below DRY, so the note you play leads and the low voice is felt under it. OCT2 is off, because two octaves down turns to rumble. MOD 0 keeps the low voice steady. It comes first so it hears the plain bass.", "values": {"OCT1": 70, "OCT2": 0, "MOD": 0, "DRY": 84}},
+    {"effect": "160-compressor", "why": "Holds the note and its octave together as one sound, so the low voice doesn't jump out on some notes. A little firmer than its starting point of -22 dB and 4:1.", "values": {"THRSHLD": -26, "RATIO": 5, "KNEE": "HARD", "VOL": 80}},
+    {"effect": "di-5-preamp", "why": "A clean direct box instead of an amp model, because Sledgehammer was recorded direct. GAIN is under its starting value of 60 to stay clean.", "values": {"GAIN": 45, "TONE": "OFF", "HICUT": "OFF", "VOL": 80}}
+  ],
+  "overflow": {"risk": "medium", "note": "A pitch effect, a compressor and a preamp. If PROCESS OVERFLOW shows, remove DI-5 first (MY GUESS)."},
+  "play": [
+    "Move the riff up: from the 7th fret on the A string upwards, the octave has a clear note to follow (MY GUESS).",
+    "Play one note at a time and mute the others. Two notes together confuse an analog-style octaver.",
+    "Cut each note off cleanly, because the low voice makes every loose ending twice as audible (MY GUESS)."
+  ],
+  "myBass": "Start with the neck pickup and the tone knob half down, so the octaver hears a strong fundamental (MY GUESS). You already have a low B, so use this for its sound, not its depth, and keep off the B string while it is on.",
+  "tooMuddy": {"text": "Less of the low voice.", "slot": 1, "knob": "OCT1", "value": 55},
+  "tooThin": {"text": "More of the low voice, still just under the dry note.", "slot": 1, "knob": "OCT1", "value": 80},
+  "review": {"result": "PASS", "attempt": 2, "date": "2026-12-22", "scores": {"accuracy": 8, "specificity": 8, "usefulness": 8}, "objection": "Only the octaver gives the patch its character, and it sits close to the pedal's starting values. The evidence for the OC-2 on the Paul Young song is a short article introduction.", "weakest": "DI-5 PREAMP: the pedal is already a direct signal, so this is mostly a neutral stage."}
+}

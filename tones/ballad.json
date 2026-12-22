@@ -1,0 +1,47 @@
+{
+  "id": "ballad",
+  "kind": "use-case",
+  "name": "Slow ballad melody",
+  "goal": "The sound of old flatwounds played with a pick: a dark, round note with a small click in front, on a line that is plain under the verse and sings a slide or a high fill between vocal phrases.",
+  "status": "UNTESTED",
+  "patchName": "Vocal Shadow",
+  "note": "UNTESTED. Use a pick, held lightly. Choose every note's length: his lines are about exact lengths, not about holding everything.",
+  "references": [
+    {"song": "(They Long to Be) Close to You", "artist": "Carpenters", "year": 1970, "player": "Joe Osborn"},
+    {"song": "For All We Know", "artist": "Carpenters", "year": 1971, "player": "Joe Osborn"}
+  ],
+  "sources": [
+    {"n": 1, "type": "interview", "title": "Joe Osborn (Vintage Guitar, October 1998)", "url": "https://vintageguitar.com/2925/joe-osborn", "opened": "2026-12-21"},
+    {"n": 2, "type": "interview", "title": "Joe Osborn: the Wrecking Crew's iron-fingered bass player (Paul Freeman, Pop Culture Classics, 2015)", "url": "https://popcultureclassics.com/joe_osborn.html", "opened": "2026-12-21"},
+    {"n": 3, "type": "interview", "title": "Stories Behind the Songs: Joe Osborn (Kevin Johnson, No Treble, 2012)", "url": "https://www.notreble.com/buzz/2012/07/19/stories-behind-the-songs-joe-osborn/", "opened": "2026-12-21"},
+    {"n": 4, "type": "article", "title": "Bass Players to Know: Joe Osborn (Ryan Madora, No Treble, 2017)", "url": "https://www.notreble.com/?p=49384", "opened": "2026-12-21"}
+  ],
+  "claims": [
+    {"label": "CONFIRMED", "text": "He used one Fender Jazz Bass for nearly all his records, and never used its treble pickup because it had too much midrange for him.", "sources": [1, 3]},
+    {"label": "DISPUTED", "text": "When he got it: in 1960, he told Vintage Guitar; in 1961, he told No Treble, adding that it was made in September 1960. No Treble's portrait calls it a 1961.", "sources": [1, 3, 4]},
+    {"label": "CONFIRMED", "text": "He put on a set of La Bella strings in 1962 and left them on for about fifteen years or more. No Treble says his strings were flatwounds.", "sources": [1, 3, 4]},
+    {"label": "CONFIRMED", "text": "He always played with a pick, a habit from the guitar.", "sources": [1, 2]},
+    {"label": "CONFIRMED", "text": "He first recorded from the amp, then with amp and direct box together, and in the end went direct for everything.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "No Treble describes the mix as brilliance from the Jazz Bass and pick against the darker, mellow sound of flatwounds.", "sources": [4]},
+    {"label": "CONFIRMED", "text": "In his first days on bass, playing live with a Fender Precision, he turned all the treble up on the amp so the notes could be heard.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "Close to You is a minimal line, mostly root and fifth, with short melodic phrases and staccato arpeggios at the end.", "sources": [4]},
+    {"label": "CONFIRMED", "text": "On For All We Know Richard Carpenter brought a written line, but Karen's vocal inspired the slides and fills he added.", "sources": [3]},
+    {"label": "MY GUESS", "text": "Whether these two songs were direct or through an amp. The patch has no amp model.", "sources": []},
+    {"label": "MY GUESS", "text": "Compression on these records. No opened page mentions it.", "sources": []},
+    {"label": "MY GUESS", "text": "How dark to go: the patch follows the flatwounds and the neck pickup, not that early amp. Every setting is a guess, and Zoom prints no dB values for these knobs.", "sources": []}
+  ],
+  "slots": [
+    {"effect": "solid-preamp", "why": "A console channel for a direct bass, set dark. HI -26 at 3.0 kHz is the main move: about half of the knob's cut, to take roundwounds towards dead flatwounds while the pick click just below that point stays (MY GUESS). LO 8 rounds the body of the note. HARMNIC is half its starting value for a smoother tone.", "values": {"GAIN": 30, "HARMNIC": 25, "LOTYPE": "SHELF", "LO-FREQ": "120 Hz", "LO": 8, "HI-FREQ": "3.0 kHz", "HI": -26, "VOL": 88}},
+    {"effect": "160-compressor", "why": "Evens out plain long notes and the louder fills. The threshold is lower and the ratio gentler than the starting values of -22 dB and 4:1, so it should work softly all the time instead of grabbing the pick (MY GUESS).", "values": {"THRSHLD": -30, "RATIO": 3, "KNEE": "SOFT", "VOL": 80}}
+  ],
+  "overflow": {"risk": "low", "note": "One preamp and one compressor."},
+  "play": [
+    "Pick near the end of the neck with a loose wrist (MY GUESS). If the click is too loud, turn HI down on SOLID PRE to -34; if it is gone, turn it up to -18.",
+    "Fill between vocal lines with a slide or a short phrase high on the G string, then land on the next root on time.",
+    "Decide where each note ends. Long under the verse, short and separated for arpeggios like the ones that end Close to You."
+  ],
+  "myBass": "Neck pickup only, as he did, with the tone knob a little down. Your headless five-string probably sustains more than his old strings did, so stop notes with the left hand. A low D or C on the B string can replace the root under a last chorus (MY GUESS).",
+  "tooMuddy": {"text": "Turns the low shelf from a lift into a cut.", "slot": 1, "knob": "LO", "value": -10},
+  "tooThin": {"text": "More weight around 120 Hz, which a small speaker can still play.", "slot": 1, "knob": "LO", "value": 18},
+  "review": {"result": "BLOCKED", "attempt": 4, "date": "2026-12-22", "scores": {"accuracy": 8, "specificity": 8, "usefulness": 7}, "objection": "It darkens the sound two or three times over (a deep treble cut, less harmonics, tone knob down) while the goal needs a small pick click in front.", "weakest": "SOLID PREAMP HI -26 at 3 kHz: a shelf also pulls down the pick click just below its frequency.", "reason": "Failed four reviews. The remaining conflict is between dark flatwound notes and a clear pick click; each fix for one side weakened the other."}
+}

@@ -1,0 +1,53 @@
+{
+  "id": "lead-bass",
+  "kind": "use-case",
+  "name": "Lead bass in a trio",
+  "goal": "Fill the space of a second guitar with a busy, clear bass line: squeezed so it sustains, through a clean solid-state amp set flat, with a small lift in the middle and everything you don't play muted by hand.",
+  "status": "UNTESTED",
+  "patchName": "Second Guitar",
+  "note": "UNTESTED. Follows a straight 1973 studio sound. The compressor is an idea from his 1975 stage rig, not documented on the record. The clarity comes from muting with both hands.",
+  "references": [
+    {"song": "The Real Me", "artist": "The Who", "year": 1973, "player": "John Entwistle"},
+    {"song": "5:15", "artist": "The Who", "year": 1973, "player": "John Entwistle"}
+  ],
+  "sources": [
+    {"n": 1, "type": "reference", "title": "John Entwistle's gear 1971-1974, with dated quotes from Guitar Player, Total Guitar and Guitarist (Whotabs)", "url": "https://thewho.net/whotabs/gear/bass/bass7174.html", "opened": "2026-12-21"},
+    {"n": 2, "type": "interview", "title": "John Entwistle on his style (Bassist, April 1995, quoted by Whotabs)", "url": "https://www.thewho.net/whotabs/resources/jae-style.html", "opened": "2026-12-21"},
+    {"n": 3, "type": "interview", "title": "John Entwistle (Alan McKendree, September 1994)", "url": "https://thewho.net/whotabs/articles/1994jaeinterview.html", "opened": "2026-12-21"},
+    {"n": 4, "type": "interview", "title": "John Entwistle (Musician, December 1981)", "url": "https://www.thewho.net/whotabs/articles/1981_musician-jae.html", "opened": "2026-12-21"},
+    {"n": 5, "type": "reference", "title": "John Entwistle's strings, picks and action, with dated quotes (Whotabs)", "url": "https://thewho.net/whotabs/gear/bass/bassmisc.html", "opened": "2026-12-21"}
+  ],
+  "claims": [
+    {"label": "DISPUTED", "text": "Which bass is on Quadrophenia. In 1996 he says a Gibson Thunderbird (Total Guitar). In 1974, much closer to the record, he says he used a cross between a Thunderbird and a Precision from about Who's Next on (Guitarist). In 1994 he says he changed to Thunderbirds around Quadrophenia (Guitar World).", "sources": [1]},
+    {"label": "CONFIRMED", "text": "He calls the sound of those sessions a very straight bass sound in the studio, with Sunn amps. (Total Guitar, 1996)", "sources": [1]},
+    {"label": "CONFIRMED", "text": "In 1994 he names Live at Leeds as the one album of that time that caught his bass sound. So the studio record is not how he sounded on stage.", "sources": [3]},
+    {"label": "CONFIRMED", "text": "The gear page lists Sunn Coliseum heads for 1972 to 1974, and calls the Coliseum Bass solid-state. On stage from October 1973 a crossover sent low, middle and high ranges to different amps. One amp model can't copy that.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "He says he basically set the Sunn amps completely flat. (Total Guitar, 1996)", "sources": [1]},
+    {"label": "CONFIRMED", "text": "He says the Thunderbird was much bassier, with in fact no treble at all. (Total Guitar, 1996)", "sources": [1]},
+    {"label": "CONFIRMED", "text": "In 1975, talking about his loud stage setup, he said he used a little red MXR box to get more treble. It sustains the sound and doubles the volume. (Guitar Player)", "sources": [1]},
+    {"label": "CONFIRMED", "text": "He describes a clamped-down style, with lots of damping from both hands, which kept a trebly sound from blurring.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "He found more harmonics by playing up near the neck, and disliked the burpy sound near the bridge.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "The bass on The Real Me came from a take where he was playing about, all over the song.", "sources": [3]},
+    {"label": "CONFIRMED", "text": "He used Rotosound roundwounds from 1966 into the 1980s, and had them changed before every concert.", "sources": [4, 5]},
+    {"label": "MY GUESS", "text": "That the red MXR box is the Dyna Comp, as a link on the gear page says, and that it was on the 1973 record. The quote names no song. This patch puts a stage tool into a studio sound.", "sources": []},
+    {"label": "MY GUESS", "text": "Which bass plays on each song. No page describes the bass sound on 5:15; it is here because it comes from the same album.", "sources": []},
+    {"label": "MY GUESS", "text": "All settings. Flat is taken as 50 on the amp model's knobs.", "sources": []},
+    {"label": "CONFIRMED", "text": "On later tours he used more treble and got raunchier. (Total Guitar, 1996)", "sources": [1]}
+  ],
+  "slots": [
+    {"effect": "bass-parametric-eq", "why": "A small lift where a rhythm guitar would sit, so the runs can be followed without extra treble, which he says the Thunderbird didn't have. No page mentions an EQ; this is MY GUESS. It comes first, so the compressor sustains that part too.", "values": {"FREQ": "800 Hz", "Q": 1, "GAIN": 3, "VOL": 78}},
+    {"effect": "dynamic-compressor", "why": "The heart of the patch: Zoom's Dyna Comp model, for the red MXR box. VOL goes up from 50, because he says the box doubles the volume. TONE is only a step over its 50, to stay near the straight studio sound; on stage he used the box for more treble. SENSE stays at its starting value: enough to sustain a note without flattening the accents. ATTACK SLOW lets the front of the note through (MY GUESS).", "values": {"SENSE": 6, "ATTACK": "SLOW", "TONE": 54, "VOL": 62}},
+    {"effect": "sun-cb", "why": "Zoom calls it a vintage solid-state amp from the 70s; that it resembles his Sunn is MY GUESS. All three tone knobs in the middle, as he set his flat. The amp carries the low end. DIST is OFF for the straight studio sound.", "values": {"INPUT": "NORMAL", "BASS": 50, "MID": 50, "TREBLE": 50, "DIST": "OFF", "HIBOOST": "OFF", "VOL": 56, "BLEND": 100}}
+  ],
+  "overflow": {"risk": "low", "note": "An EQ, a compressor and one amp."},
+  "play": [
+    "Pluck up near the end of the neck, where he found more harmonics. Start with one finger and add a second for the runs. Move away from the bridge if it starts to sound nasal.",
+    "Mute with both hands. Lift the fretting finger as soon as a note is done, and rest the plucking fingers on the strings that should be silent.",
+    "For his brighter stage sound, turn TONE in slot 2 up to 70.",
+    "Put the root on the strong beats and answer the singer with runs higher up (our advice). Take chances: he says that if it doesn't work, it doesn't. (Musician, 1981)"
+  ],
+  "myBass": "New roundwounds, both pickups or the neck pickup, tone knob open. Your passive pickups are close to his basses in that they have no preamp. Play the runs on the D and G strings and keep the low B for a last, long root.",
+  "tooMuddy": {"text": "Less low end from the amp.", "slot": 3, "knob": "BASS", "value": 38},
+  "tooThin": {"text": "More weight from the amp.", "slot": 3, "knob": "BASS", "value": 66},
+  "review": {"result": "PASS", "attempt": 4, "date": "2026-12-22", "scores": {"accuracy": 8, "specificity": 8, "usefulness": 8}, "objection": "The two pieces that make the bass 'lead', the lift at 800 Hz and the compressor, are not documented on the 1973 record, and no source describes the bass sound on 5:15. The file says so openly. All five sources are pages of one site, although they quote separate interviews.", "weakest": "The 800 Hz lift: the only effect with no source behind it, and 3 dB is timid for the job of filling a second guitar's space.", "changedAfter": "Wording only: one 1994 quote softened."}
+}

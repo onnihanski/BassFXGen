@@ -1,0 +1,51 @@
+{
+  "id": "boomy-room",
+  "kind": "use-case",
+  "name": "Boomy stage or room",
+  "goal": "Keep a rock bass line readable when the room adds its own low end: less of what the room already gives, more of the front of the note.",
+  "status": "UNTESTED",
+  "patchName": "Less Room",
+  "note": "UNTESTED. This will sound thin at home. Set it up in the room, with the band, and walk out front to check it.",
+  "references": [
+    {"song": "Best of You", "artist": "Foo Fighters", "year": 2005, "player": "Nate Mendel"},
+    {"song": "The Pretender", "artist": "Foo Fighters", "year": 2007, "player": "Nate Mendel"}
+  ],
+  "sources": [
+    {"n": 1, "type": "interview", "title": "Foo Fighters bassist Nate Mendel (Brian Fox, Guitar World, 2024; interview from 2011)", "url": "https://guitarworld.com/features/foo-fighters-bassist-nate-mendel", "opened": "2026-12-21"},
+    {"n": 2, "type": "article", "title": "How to make your live bass sound better than ever (Ed Friedland, Guitar World, 2020)", "url": "https://guitarworld.com/lessons/how-to-make-your-live-bass-sound-better-than-ever", "opened": "2026-12-21"},
+    {"n": 3, "type": "article", "title": "Phil Jones on bass and room acoustics (Bass Magazine, issue 5)", "url": "https://issuu.com/bassmagazine/docs/bass_issue5_ph2_issuu/s/161839", "opened": "2026-12-21"},
+    {"n": 4, "type": "article", "title": "The space of the bass (Victor Brodén, Premier Guitar, 2012)", "url": "https://www.premierguitar.com/articles/The_Space_of_the_Bass", "opened": "2026-12-21"},
+    {"n": 5, "type": "interview", "title": "Nate Mendel on his signature Fender P-Bass (Matthew Parker, MusicRadar, 2013)", "url": "https://musicradar.com/news/guitars/foo-fighters-nate-mendel-on-his-signature-fender-p-bass-571441", "opened": "2026-12-21"}
+  ],
+  "claims": [
+    {"label": "CONFIRMED", "text": "With three guitarists there is a lot of distortion already, so Mendel keeps his bass clean and in line with the kick drum. He wants it to come across with bite and precision even in a big, echoey venue.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "He plays with a pick, and says he only started using downstrokes on the fifth Foo Fighters record.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "His first choice is a 1970s natural Precision with a maple neck, which he says cuts through perfectly. He puts Seymour Duncan Quarter Pound pickups in his basses.", "sources": [1, 5]},
+    {"label": "CONFIRMED", "text": "His touring rig in 2013 was an all-valve Ashdown head and a Fulltone distortion pedal.", "sources": [5]},
+    {"label": "CONFIRMED", "text": "Friedland: most bass rigs can't reproduce the very lowest frequencies, and they muddy the room. A high-pass filter can make the bass seem fuller and clearer.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "Friedland sometimes adds a small peak at 1.2 kHz on a passive Precision, for the attack of his fingers. He warns against copying the number to another bass.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "Phil Jones: when the room's echo muddies the low end, try cutting somewhere from 160 to 300 Hz.", "sources": [3]},
+    {"label": "CONFIRMED", "text": "With a big, slow and warm kick drum, Brodén goes the other way: low-mid attack, crisp top and less of the lowest lows.", "sources": [4]},
+    {"label": "DISPUTED", "text": "Whether to cut the low middle. Friedland says 120 to 250 Hz gives a live bass its impact. Jones says a cut somewhere from 160 to 300 Hz helps in an echoey room, and that less from 200 to 500 Hz can bring clarity but can also take out the body. So this tone leans on the high-pass filter, which only Friedland recommends but nobody here disputes, and keeps the cut at 160 Hz small. With Q at 1 it also reaches into the area Jones is careful about.", "sources": [2, 3]},
+    {"label": "CONFIRMED", "text": "The 1971 Precision he found in the early 1990s is on about ten years of records. He doesn't name songs.", "sources": [5]},
+    {"label": "MY GUESS", "text": "That the two songs were recorded anything like this. They are examples of a picked, even line that has to stay readable, and the recording chain is not in these pages.", "sources": []},
+    {"label": "MY GUESS", "text": "That Friedland's peak also suits a pick, which has more attack to begin with. He uses it for fingers, so this patch starts lower than it would for fingers.", "sources": []},
+    {"label": "MY GUESS", "text": "How clean Mendel was in 2013, with a distortion pedal in the rig. This tone follows what he said in 2011.", "sources": []},
+    {"label": "MY GUESS", "text": "Every amount, and the filter at 60 Hz. The sources give frequency areas; your room decides the rest. Mendel's strings are not in these pages.", "sources": []}
+  ],
+  "slots": [
+    {"effect": "low-eq", "why": "Friedland's high-pass filter, and the biggest change in the patch. At 60 Hz it takes away part of the lowest tone of every note on the E string, and of the open A, which is what a boomy room gives back. GAIN does nothing in this mode.", "values": {"TYPE": "HPF", "FREQ": "60 Hz", "GAIN": 0, "VOL": 80}},
+    {"effect": "bass-parametric-eq", "why": "Jones's cut, at the low end of his range and small, because the low middle is also where the impact is. It thins the thickness above the notes, and the filter does the rest. Set it to the room: see the second playing tip.", "values": {"FREQ": "160 Hz", "Q": 1, "GAIN": -3, "VOL": 80}},
+    {"effect": "bass-parametric-eq", "why": "Friedland's small attack peak for a passive bass, so the front of each note arrives before the room's echo covers it. GAIN 2 is for a pick, as Mendel plays. With fingers, use 4. VOL is a little over its starting value of 80 to make up for the two cuts.", "values": {"FREQ": "1.2 kHz", "Q": 1, "GAIN": 2, "VOL": 84}}
+  ],
+  "overflow": {"risk": "low", "note": "Three EQs, no drive, amp or reverb."},
+  "play": [
+    "Play notes a little shorter than at home. The room fills the gaps, and a gap is what lets the next note be heard.",
+    "To find the worst note, play slowly over all the strings at one volume. If one note booms much more than the others, set FREQ on the second slot at that note and Q at 3: 50 or 63 Hz for the open A, 70 Hz for the open D, 100 Hz for the open G. Then try GAIN -6. You give up the wide 160 Hz cut, but it is the better fix for a single bad note (MY GUESS).",
+    "Use a pick and downstrokes, as Mendel does, or fingers close to the bridge."
+  ],
+  "myBass": "Your passive pickups are like Friedland's case, a passive bass that needs a little help around 1.2 kHz, but the right spot can differ: try 800 Hz too. Keep the tone knob open. Leave the low B for the notes you need, because this filter and the room both make it less clear (MY GUESS).",
+  "tooMuddy": {"text": "Lets the filter take more, for a really bad room.", "slot": 1, "knob": "FREQ", "value": "80 Hz"},
+  "tooThin": {"text": "Gives back the low middle and its impact.", "slot": 2, "knob": "GAIN", "value": 0},
+  "review": {"result": "PASS", "attempt": 3, "date": "2026-12-22", "scores": {"accuracy": 9, "specificity": 8, "usefulness": 8}, "objection": "Three corrective EQs with no amp, drive or compression. Its only link to rock or to Nate Mendel is the pick advice and a 2 dB peak, so it comes close to a room fix that would suit any genre.", "weakest": "Slot 3: 2 dB at 1.2 kHz will be hard to hear in a loud, echoey room, so most of the change comes from the two cuts."}
+}

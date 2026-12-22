@@ -1,0 +1,49 @@
+{
+  "id": "loop-layering",
+  "kind": "use-case",
+  "name": "Loop layering",
+  "goal": "A soft, spacious layer to stack on top of a bass loop: no real low end, a quiet wobbling echo and a large hall, so a third and a fourth part still fit.",
+  "status": "UNTESTED",
+  "patchName": "Layered Magic",
+  "note": "UNTESTED. This is for the parts on top. Record the first loop with slots 1 to 3 off, so the low end is there once, clean.",
+  "references": [
+    {"song": "Grace and Gratitude", "artist": "Steve Lawson", "year": 2004, "player": "Steve Lawson"},
+    {"song": "Drifting", "artist": "Steve Lawson", "year": 2000, "player": "Steve Lawson"}
+  ],
+  "sources": [
+    {"n": 1, "type": "reference", "title": "Expanding the possibilities of solo bass performing (Steve Lawson, his own site, 2006)", "url": "https://www.stevelawson.net/2006/02/expanding_the_p/", "opened": "2026-12-21"},
+    {"n": 2, "type": "interview", "title": "Beauty and Desolation: an interview with Steve Lawson (Kevin Johnson, No Treble, 2018)", "url": "https://www.notreble.com/?p=55818", "opened": "2026-12-21"},
+    {"n": 3, "type": "interview", "title": "Steve Lawson: Even Steven (Joel McIver, MusicRadar, 2013)", "url": "https://www.musicradar.com/news/bass/steve-lawson-even-steven-643183", "opened": "2026-12-21"},
+    {"n": 4, "type": "interview", "title": "New School: Steve Lawson (Kevin Johnson, No Treble, 2011)", "url": "https://www.notreble.com/buzz/2011/12/03/new-school-steve-lawson/", "opened": "2026-12-21"},
+    {"n": 5, "type": "reference", "title": "B2 FOUR Operation Manual (Zoom), pages 62 to 73", "url": "https://zoomcorp.com/media/documents/E_B2FOUR.pdf", "opened": "2026-12-21"}
+  ],
+  "claims": [
+    {"label": "CONFIRMED", "text": "The string-pad sound on Grace and Gratitude is a bass loop sent through a large reverb and two delays after the looper.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "Drifting comes from his first album, made with one looper and one effects processor. He fades the loop out under ambient sounds, then lets those go silent for a moment and starts looping again.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "His early chain was fingers, bass, processor, looper, amp, so a loop couldn't be treated again after it was recorded.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "He starts from a single loop and builds layers on it. The song itself is simple; the layered complexity is where the magic happens, he says.", "sources": [1, 3]},
+    {"label": "CONFIRMED", "text": "He turned to looping because tapping two parts at once sounded like two mediocre bassists duetting.", "sources": [3]},
+    {"label": "CONFIRMED", "text": "In 2011 his main bass was a six-string fretless with custom flatwounds, into two powered speakers.", "sources": [4]},
+    {"label": "CONFIRMED", "text": "By 2018 his path had a volume pedal, fuzz, wah, drives, delay, filter and reverb before the looper.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "The B2 FOUR's own looper is an effect that takes a slot, one per patch. It records up to 60 seconds in mono, or 30 with UNDO on. Changing patch erases the loop.", "sources": [5]},
+    {"label": "MY GUESS", "text": "Putting the effects before the looper, so every layer can sound different. The Grace and Gratitude pad was made the other way round, with the effects after the looper.", "sources": []},
+    {"label": "MY GUESS", "text": "Cutting the lows of every layer after the first. It is common practice, but no opened page says that he does it.", "sources": []},
+    {"label": "MY GUESS", "text": "The echo times, the reverb's length and all other settings. The pages give no numbers, and don't say which bass is on either song.", "sources": []}
+  ],
+  "slots": [
+    {"effect": "low-eq", "why": "Takes the low end out of this layer, so four parts don't add up to mud. VOL makes up a little of what is lost.", "values": {"TYPE": "HPF", "FREQ": "130 Hz", "GAIN": 0, "VOL": 84}},
+    {"effect": "modulation-delay", "why": "One of his two delays, with a slow wobble in the repeats, which is our addition. REPEAT and MIX are well under their starting values of 50 and 62, so the layer stays in the background. The time runs free. Over a loop with a clear beat, set it to a dotted eighth note: 45,000 divided by the tempo (under 76 beats per minute, MODE has to be LONG).", "values": {"TIME": 430, "MODE": "SHORT", "REPEAT": 30, "MIX": 34}},
+    {"effect": "hall-reverb", "why": "The large reverb. DECAY is twice its starting value of 10 for size, and MIX is a little under its 46 so the note still has a front. TAIL is ON so the hall rings on when you switch the reverb off.", "values": {"PRE DLY": 40, "DECAY": 20, "MIX": 40, "TAIL": "ON"}}
+  ],
+  "overflow": {"risk": "medium", "note": "A delay, a hall and then the looper. If PROCESS OVERFLOW shows, swap HALL REVERB for ROOM REVERB (MY GUESS)."},
+  "play": [
+    "Play layers up the neck, on the D and G strings, in two- or three-note shapes, and leave a gap in every bar.",
+    "Record each new layer a little softer than the last one.",
+    "Put the pedal's MONO LOOPER in slot 4, last, so each layer is recorded with its echoes. The screen shows three effects at a time: let the first loop play, scroll left, switch slots 1 to 3 on, and scroll back to the looper before you record on top.",
+    "For his string-pad trick, put the looper first and turn LOW EQ off. Add DELAY (TIME 690, MODE LONG, REPEAT 40, MIX 45) and turn both the other delay's and the hall's MIX up to about 60: one plain loop turns into a pad (MY GUESS)."
+  ],
+  "myBass": "Neck pickup, tone knob half down, played softly. Use the low B once only, in the first loop.",
+  "tooMuddy": {"text": "Less body in each layer when the stack gets thick.", "slot": 1, "knob": "FREQ", "value": "180 Hz"},
+  "tooThin": {"text": "More body when there are only two layers.", "slot": 1, "knob": "FREQ", "value": "80 Hz"},
+  "review": {"result": "PASS", "attempt": 3, "date": "2026-12-22", "scores": {"accuracy": 8, "specificity": 8, "usefulness": 8}, "objection": "The delay and hall sit before the looper, while the only sourced pad sound was made with them after it, so the main routing choice is a guess. It also shares a delay-into-hall core with Ambient swells.", "weakest": "HALL REVERB: the hall is recorded into every layer, so it builds up.", "changedAfter": "Wording only: two details softened."}
+}

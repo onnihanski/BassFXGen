@@ -1,0 +1,47 @@
+{
+  "id": "ambient-swells",
+  "kind": "use-case",
+  "name": "Ambient swells",
+  "goal": "Notes that fade in like a bowed pad, repeat softly and hang in a big hall, for an intro or a quiet section without drums.",
+  "status": "UNTESTED",
+  "patchName": "Slow Bloom",
+  "note": "UNTESTED. Play slower than feels natural and leave a gap between notes: SLOW ATTACK needs the gap to fade in again.",
+  "references": [
+    {"song": "Chance", "artist": "Steve Lawson", "year": 2000, "player": "Steve Lawson"},
+    {"song": "Drifting", "artist": "Steve Lawson", "year": 2000, "player": "Steve Lawson"}
+  ],
+  "sources": [
+    {"n": 1, "type": "interview", "title": "More Beauty and Desolation: Steve Lawson, part 2 (Kevin Johnson, No Treble, 2018)", "url": "https://www.notreble.com/?p=56497", "opened": "2026-12-21"},
+    {"n": 2, "type": "interview", "title": "Beauty and Desolation: Steve Lawson (No Treble, 2018)", "url": "https://www.notreble.com/?p=55818", "opened": "2026-12-21"},
+    {"n": 3, "type": "interview", "title": "In conversation: Steve Lawson and Michael Manring (Bass Guitar Magazine, 2002)", "url": "https://www.stevelawson.net/?p=1620", "opened": "2026-12-21"},
+    {"n": 4, "type": "article", "title": "Review of And Nothing But The Bass (No Warning e-zine, republished on stevelawson.net)", "url": "https://www.stevelawson.net/?p=1610", "opened": "2026-12-21"},
+    {"n": 5, "type": "article", "title": "Review of And Nothing But the Bass, Live at the Troubadour (Dann Chinn, Misfit City, September 2000)", "url": "https://misfitcity.org/2000/09/", "opened": "2026-12-21"}
+  ],
+  "claims": [
+    {"label": "CONFIRMED", "text": "He forgot his EBow at his first solo gig, so he couldn't play the ambient section he had planned, and made Chance with volume swells instead.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "Both songs are on his first album, recorded live, mostly in London in December 1999, and released in August 2000.", "sources": [4, 5]},
+    {"label": "CONFIRMED", "text": "He says volume is a parameter to be altered like any other, and that he thinks in layers and textures as much as in harmony and melody.", "sources": [3]},
+    {"label": "CONFIRMED", "text": "Drifting is an arpeggio under tricks with volume and delay; another review hears bubbling echoes in it.", "sources": [4, 5]},
+    {"label": "CONFIRMED", "text": "One review calls Chance sweet soundscaping that keeps the melody in front. Another hears a sharp, varied fretless playing around a cold bass figure, with little else.", "sources": [4, 5]},
+    {"label": "MY GUESS", "text": "The patch copies only the swelled layer of Chance, not its plucked, sharper fretless notes. For those, switch SLOW ATTACK off.", "sources": []},
+    {"label": "CONFIRMED", "text": "By 2018 a Dunlop volume pedal came first in his chain, with a TC Flashback delay and an MXR reverb among the effects, into two Aguilar amps in stereo.", "sources": [2]},
+    {"label": "MY GUESS", "text": "Whether the swells were made with a volume knob or a pedal, and which bass and strings he used on the two songs. No opened page says.", "sources": []},
+    {"label": "MY GUESS", "text": "The hall. The echo is described on Drifting, but no page names a reverb on these two songs; it follows his 2018 gear list.", "sources": []},
+    {"label": "MY GUESS", "text": "SLOW ATTACK in place of a volume pedal, and every setting in the patch.", "sources": []}
+  ],
+  "slots": [
+    {"effect": "slow-attack", "why": "The volume swell without a pedal, first in the chain like his volume pedal. TIME 30 is longer than its starting value of 21 and should hide most of the pluck. CURVE 6 instead of 10 is meant to open more evenly (MY GUESS). TONE 70 takes off some string noise. VOL makes up for the missing attack.", "values": {"TIME": 30, "CURVE": 6, "TONE": 70, "VOL": 88}},
+    {"effect": "delay", "why": "The echo half of his volume-and-delay trick: each swell is answered by softer copies. TIME 750 is a dotted eighth at 60 BPM, so the copies fall in fixed places between slow notes. REPEAT is above its starting value of 30 for a longer trail, and MIX is under its 70 so the note itself stays in front.", "values": {"TIME": 750, "MODE": "LONG", "REPEAT": 44, "MIX": 50}},
+    {"effect": "hd-hall-reverb", "why": "The space the notes hang in. DECAY is longer than its starting value of 45. PRE DLY is shorter than its 81, because a swell has no sharp start to keep apart from the hall. MIX is a little under its 62 so the pitch stays clear. TAIL ON should let the last note ring out when you switch the reverb off.", "values": {"PRE DLY": 60, "DECAY": 62, "MIX": 54, "TAIL": "ON"}}
+  ],
+  "overflow": {"risk": "medium", "note": "Only three effects, but a delay and an HD reverb together may be heavy. If PROCESS OVERFLOW shows, change HD HALL to HALL REVERB (MY GUESS)."},
+  "play": [
+    "Fade each note by letting the last one stop first, then pluck softly. Two notes a bar at 60 BPM is plenty.",
+    "Stay above the 7th fret. For Drifting, pick out a slow arpeggio, stopping each note just before the next so it can fade in, and let the echo join them into a chord.",
+    "If you have an EBow, play it through the same patch with a light touch: it holds the note for as long as you like."
+  ],
+  "myBass": "Use the neck pickup with the tone knob about half down for a rounder pad (MY GUESS). Save the low B for one long note under everything, because low notes pile up fast in the hall.",
+  "tooMuddy": {"text": "Less hall, so the notes don't smear into each other.", "slot": 3, "knob": "MIX", "value": 36},
+  "tooThin": {"text": "Opens the top of the swell again.", "slot": 1, "knob": "TONE", "value": 100},
+  "review": {"result": "PASS", "attempt": 3, "date": "2026-12-22", "scores": {"accuracy": 9, "specificity": 8, "usefulness": 8}, "objection": "Slow attack into delay into hall is the usual ambient recipe. The hall and every value are guesses, and both reference songs are by one player on one album.", "weakest": "SLOW ATTACK: TIME and CURVE both move away from their starting values, so if the pluck still shows you can't tell which one to blame."}
+}

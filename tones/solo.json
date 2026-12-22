@@ -1,0 +1,47 @@
+{
+  "id": "solo",
+  "kind": "use-case",
+  "name": "Solo boost",
+  "goal": "The bass steps out in front of the band: clear, bright and level, with extra upper middle and a clean lift in volume from the last knob, for strummed chords and fast lines up the neck.",
+  "status": "UNTESTED",
+  "patchName": "Never Too Loud",
+  "note": "UNTESTED. Save it next to your main patch. Set the last VOL so both are equally loud, then raise it until the solo is clearly in front.",
+  "references": [
+    {"song": "School Days", "artist": "Stanley Clarke", "year": 1976, "player": "Stanley Clarke"},
+    {"song": "Lopsy Lu", "artist": "Stanley Clarke", "year": 1974, "player": "Stanley Clarke"}
+  ],
+  "sources": [
+    {"n": 1, "type": "interview", "title": "Stanley Clarke: School Days revisited (Guitar.com, 2014)", "url": "https://www.theguitarmagazine.com/features/stanley-clarke-interview-school-days-revisited-for-bass-legend/", "opened": "2026-12-21"},
+    {"n": 2, "type": "interview", "title": "Bass legend Stanley Clarke on his early solo albums (Joe Bosso, MusicRadar, 2012)", "url": "https://www.musicradar.com/news/bass/interview-bass-legend-stanley-clarke-on-his-early-solo-albums-536628", "opened": "2026-12-21"},
+    {"n": 3, "type": "interview", "title": "Stanley Clarke: bass in your face (Brian Tarquin, Premier Guitar, 2007)", "url": "https://www.premierguitar.com/stanley-clarke-bass-in-your-face", "opened": "2026-12-21"},
+    {"n": 4, "type": "article", "title": "Why School Days remains an iconic moment in bass playing history (Nick Wells, Guitar World, 2022)", "url": "https://guitarworld.com/features/why-stanley-clarkes-school-days-remains-an-iconic-moment-in-bass-playing-history", "opened": "2026-12-21"},
+    {"n": 5, "type": "interview", "title": "How Stanley Clarke made Up (Chris Roberts, Louder, first printed 2014)", "url": "https://loudersound.com/features/stanley-clarke-cut-to-the-bass", "opened": "2026-12-21"}
+  ],
+  "claims": [
+    {"label": "CONFIRMED", "text": "He played his old Alembic on the 1974 album and calls School Days (1976) raw, with most songs done in one or two takes.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "He says the Alembic made the sound of the bass clear.", "sources": [4]},
+    {"label": "CONFIRMED", "text": "The chords that open School Days are strummed with the fingernails on the downstroke.", "sources": [4]},
+    {"label": "CONFIRMED", "text": "People in the studio worried that the School Days solo was mixed too loud. Co-producer Ken Scott answered that when it's played like that, it's never too loud.", "sources": [5]},
+    {"label": "CONFIRMED", "text": "He used a Fairchild limiter on his first four solo albums, because an Alembic's wide dynamic range needs a good limiter when recording.", "sources": [3]},
+    {"label": "CONFIRMED", "text": "For his cover of Larry Graham's Hair, on a guitar compilation of the 2000s, he played Alembic basses and an Alembic F2 preamp into two SWR amps, one cabinet with two 15-inch speakers and one with four 10-inch, and took a direct signal out of the amps as well, to blend in the mix. No SWR model is named.", "sources": [3]},
+    {"label": "CONFIRMED", "text": "He calls a clean boost of about 15 dB probably the best pedal he has. In 2014 he used round-wound DR strings only, Ampeg speakers and Alembic preamps.", "sources": [1]},
+    {"label": "MY GUESS", "text": "That boost, those strings and the SWR amps are from decades after the two songs. No opened page names the amp or the strings on either record, or describes the bass on Lopsy Lu; he only calls the 1974 album's sound rich, full and vibrant. That his basses are active is also our note.", "sources": []},
+    {"label": "MY GUESS", "text": "1176 LIMITER in place of a Fairchild, SMR400 as the SWR, and an equaliser's volume in place of his boost pedal: none is confirmed as the unit he uses.", "sources": []},
+    {"label": "MY GUESS", "text": "The lift at 1 kHz, and using the boost for solos, have no source. They are there to help a solo stand out. Every setting is a guess.", "sources": []}
+  ],
+  "slots": [
+    {"effect": "1176-limiter", "why": "The limiter's job from his first four albums: strums, hard plucks and soft high notes come out at one level, so the lift after it is safe. INPUT is a little over its starting value of 40 because passive pickups are quieter. RELEASE stays at its 20, on the fast side, so the end of a held note comes back up.", "values": {"INPUT": 44, "RATIO": "4:1", "RELEASE": 20, "OUTPUT": 38}},
+    {"effect": "smr400", "why": "The SWR from his recording of Hair. BLEND 60 keeps some of the sound from before the amp, much as he mixed in a direct signal. BASS is under its starting value of 7.5 so chords stay clear. TREBLE 5 replaces some of the top his active Alembics and their preamp have and passive pickups don't. GAIN is under its 50 to keep it clean. The middle is left to the next slot.", "values": {"BASS": 2, "MID-FREQ": "160 Hz", "MID": 0, "TREBLE": 5, "GAIN": 30, "ENHANCE": 0, "VOL": 68, "BLEND": 60}},
+    {"effect": "bass-parametric-eq", "why": "The clean boost, last, so it lifts the direct and the amp signal together and adds no dirt. The wide lift around 1 kHz is where high notes on a bass step past a guitar. VOL is over its starting value of 80 and is the one knob for how far the solo steps out. It reaches only a small part of his 15 dB, so if 100 isn't enough, turn your main patch down instead (MY GUESS).", "values": {"FREQ": "1.0 kHz", "Q": 0.5, "GAIN": 4, "VOL": 90}}
+  ],
+  "overflow": {"risk": "medium", "note": "A limiter, an amp and an equaliser together. If PROCESS OVERFLOW shows, remove the limiter and pluck more evenly (MY GUESS)."},
+  "play": [
+    "For the chords, brush down across the strings with your fingernails. Two- and three-note shapes high on the A, D and G strings stay clear (MY GUESS); mute the lower strings with your left hand.",
+    "For fast lines, pluck closer to the bridge than usual and lightly; the limiter does the levelling (MY GUESS).",
+    "Ask the band to thin out behind you: a solo is heard because others leave room, too (MY GUESS)."
+  ],
+  "myBass": "Both pickups on or the bridge pickup alone, tone knob fully open, fresh roundwounds. A headless five-string has plenty of room above the 12th fret; put the solo there and leave the low B out.",
+  "tooMuddy": {"text": "Chords clear up, and the solo sits further from the kick drum.", "slot": 2, "knob": "BASS", "value": -4},
+  "tooThin": {"text": "More body for single notes high up the neck.", "slot": 2, "knob": "BASS", "value": 6},
+  "review": {"result": "PASS", "attempt": 4, "date": "2026-12-22", "scores": {"accuracy": 8, "specificity": 8, "usefulness": 8}, "objection": "The patch exists to lift the volume, yet its one lift control already sits at 90 of 100, so little boost is left. The SWR amp and the clean boost also come from decades after the two songs.", "weakest": "BASS PARAMETRIC EQ with VOL 90 and Q 0.5: little headroom, and a lift so wide it is partly just more volume.", "changedAfter": "Wording only: claims softened to match the sources."}
+}

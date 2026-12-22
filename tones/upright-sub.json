@@ -1,0 +1,46 @@
+{
+  "id": "upright-sub",
+  "kind": "use-case",
+  "name": "Upright stand-in",
+  "goal": "The dark, thumpy note of a miked upright from an electric bass in a quiet set: a soft front, a strong low middle, a quick fade and no string noise.",
+  "status": "UNTESTED",
+  "patchName": "Not An Upright",
+  "note": "UNTESTED. The heel of your hand does most of the work. Without palm muting this is only a dark electric bass.",
+  "references": [
+    {"song": "Africa", "artist": "D'Angelo", "year": 2000, "player": "Pino Palladino"},
+    {"song": "Vultures", "artist": "John Mayer", "year": 2006, "player": "Pino Palladino"}
+  ],
+  "sources": [
+    {"n": 1, "type": "article", "title": "Palm-mute like Pino (Chelsea Gwizdala, Premier Guitar, 2020)", "url": "https://www.premierguitar.com/palm-mute-like-pino", "opened": "2026-12-21"},
+    {"n": 2, "type": "interview", "title": "Pino Palladino on D'Angelo's Voodoo (Nick Wells, Guitar World, 2025)", "url": "https://www.guitarworld.com/artists/bassists/pino-palladino-dangelo-voodoo", "opened": "2026-12-21"},
+    {"n": 3, "type": "article", "title": "Electric bass, upright sound (Dan Berkowitz, Premier Guitar, 2009)", "url": "https://www.premierguitar.com/articles/Electric_Bass_Upright_Sound", "opened": "2026-12-21"},
+    {"n": 4, "type": "article", "title": "Palm muting, or \"Wait, that's not an upright bass?!\" (Jon Moody, Seymour Duncan, 2013)", "url": "https://www.seymourduncan.com/?p=18942", "opened": "2026-12-21"}
+  ],
+  "claims": [
+    {"label": "CONFIRMED", "text": "A lesson on Palladino's palm muting traces it to the foam mute of early Fender basses, from a time when the music wanted the thumpy, dark sound of a miked upright. The edge of his palm rests about an inch from the bridge, with one finger for each string.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "The lesson has exercises after Africa, for its space and how it locks with the kick drum, and after Vultures, for its palm muting.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "On Voodoo, the album with Africa, he used a 1963 Precision tuned down to D or a Moon bass tuned to C sharp, with heavy La Bella flatwounds, and thinks a miked Ampeg B-15 was the only signal.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "For an upright sound a pit player suggests a palm near the bridge and the fat of the thumb, or plucking nearer the neck for a rounder note. The tone knob goes at least half down, with more around 100 Hz and less around 1 kHz and in the highs.", "sources": [3]},
+    {"label": "CONFIRMED", "text": "He also suggests a fairly heavy limiter or compressor, to soften the attack and let the note swell as it releases.", "sources": [3]},
+    {"label": "CONFIRMED", "text": "Playing a note higher up on a thicker string gives more fundamental and fewer upper harmonics.", "sources": [3]},
+    {"label": "CONFIRMED", "text": "Another writer also plucks with the thumb over a muting palm, and says you will never fully copy an upright, but can come close enough that an audience won't notice.", "sources": [4]},
+    {"label": "MY GUESS", "text": "That Palladino wanted to pass for an upright on these songs. No page says so, and the bass and amp on Vultures aren't given.", "sources": []},
+    {"label": "MY GUESS", "text": "Compressing less than the advice says. A swell after the note works against the quick fade we want.", "sources": []},
+    {"label": "MY GUESS", "text": "Every setting. The advice gives directions and rough frequencies, not amounts.", "sources": []}
+  ],
+  "slots": [
+    {"effect": "dynamic-compressor", "why": "A light version of the advised compressor. ATTACK is changed from SLOW to FAST so the front of the note is softened, not let through. SENSE is under its starting value of 6, because more of it means more sustain, and here your palm should decide the fade. TONE is under its 50 for a darker top.", "values": {"SENSE": 4, "ATTACK": "FAST", "TONE": 30, "VOL": 52}},
+    {"effect": "bass-graphic-eq", "why": "The advised curve: up near 100 Hz, down near 1 kHz and down in the highs, where strings and frets give an electric bass away. 50 Hz comes down a little, since the thump should be a body and not a sub, and 400 Hz comes up a touch for wood.", "values": {"50Hz": -2, "120Hz": 4, "400Hz": 1, "500Hz": 0, "800Hz": -4, "4.5kHz": -8, "10kHz": -12, "VOL": 82}},
+    {"effect": "air-reverb", "why": "The air between an upright and its microphone. All three knobs are under their starting values of 20, 5 and 60, so it's a sense of space and not a reverb.", "values": {"SIZE": 12, "REFLECT": 4, "MIX": 16, "TAIL": "OFF"}}
+  ],
+  "overflow": {"risk": "low", "note": "A compressor, an equaliser and a small room."},
+  "play": [
+    "Rest the edge of your palm on the strings about an inch from the bridge and pluck with the fat of your thumb, away from the bridge. Move the palm until the note still has a pitch but no ring.",
+    "Play with fewer notes, and higher up on the thicker strings: B flat at the 6th fret of the E string instead of the 1st fret of the A string.",
+    "Lift your fretting finger soon after each note, and slide into a long one now and then (the slide is MY GUESS)."
+  ],
+  "myBass": "Neck pickup only, tone knob half down or lower. Flatwounds like Palladino's should help. With roundwounds, try a strip of foam under the strings at the bridge, like the old Fender mute (MY GUESS). An upright's lowest string is usually an E, so stay off the low B (MY GUESS).",
+  "tooMuddy": {"text": "Less boom in a small, live room.", "slot": 2, "knob": "120Hz", "value": 1},
+  "tooThin": {"text": "More wood and body, without more boom.", "slot": 2, "knob": "400Hz", "value": 4},
+  "review": {"result": "PASS", "attempt": 2, "date": "2026-12-22", "scores": {"accuracy": 8, "specificity": 8, "usefulness": 8}, "objection": "Neither reference song is a recording that imitates an upright, and Palladino's same album is already behind the hip-hop tone, so you get no true listening target.", "weakest": "DYNAMIC COMPRESSOR at SENSE 4: the source asks for more compression than this.", "changedAfter": "Wording only: one phrase softened."}
+}

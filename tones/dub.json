@@ -1,0 +1,52 @@
+{
+  "id": "dub",
+  "kind": "genre",
+  "name": "Dub",
+  "goal": "Round, dark bass straight into the desk, with an echo that you throw on a single note at the end of a phrase while the rest stays dry.",
+  "status": "UNTESTED",
+  "patchName": "Dub Throw",
+  "note": "UNTESTED. Open the EFFECT Screen and show slot 4 first: on the MEMORY Screen the footswitches change patches. Hold slot 4's switch on the note you want repeated, then let go.",
+  "references": [
+    {"song": "Kunta Kinte Dub", "artist": "The Revolutionaries", "year": 1976, "player": "Robbie Shakespeare"},
+    {"song": "Guess Who's Coming to Dinner", "artist": "Black Uhuru", "year": 1979, "player": "Robbie Shakespeare"}
+  ],
+  "sources": [
+    {"n": 1, "type": "interview", "title": "The Rhythm Section: Sly Dunbar and Robbie Shakespeare (Ralph Denyer, Sound International, March 1979)", "url": "https://www.muzines.co.uk/articles/the-rhythm-section/12997", "opened": "2026-12-21"},
+    {"n": 2, "type": "interview", "title": "Sly & Robbie: Twins Peak (Red Bull Music Academy lecture, 2008)", "url": "https://www.redbullmusicacademy.com/lectures/sly-and-robbie-twins-peak", "opened": "2026-12-21"},
+    {"n": 3, "type": "engineer", "title": "Dub mixing (Andrea Terrano, Sound On Sound, July 2007)", "url": "https://www.soundonsound.com/techniques/dub-mixing", "opened": "2026-12-21"},
+    {"n": 4, "type": "article", "title": "A Robbie Shakespeare listening guide (Reshma B, TIDAL Magazine, 2021)", "url": "https://tidal.com/magazine/article/robbie-shakespeare-listening-guide/1-82349", "opened": "2026-12-21"}
+  ],
+  "claims": [
+    {"label": "CONFIRMED", "text": "In 1979 Shakespeare said he uses Fender flatwound strings.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "He recorded by direct injection, with a Fender amp in the studio as his monitor. He says the tone comes from the bass, not from the amp.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "He played a Hofner on stage and at Channel One, and a Fender Jazz Bass at Treasure Isle, Harry J's and Dynamic.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "He says the angle and the pressure of the finger give the tone. He is talking about his Hofner.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "In 2008 he recalled that the amp used to be an Ampeg, and then he went straight to the board, so that you heard his natural bass.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "Kunta Kinte Dub is a dub instrumental recorded at Channel One. Guess Who's Coming to Dinner has heavy slides on the bass, and turns into a dub mix about three minutes in.", "sources": [4]},
+    {"label": "CONFIRMED", "text": "The guide describes his lines as fluid and pulsating, sometimes with slides and pops.", "sources": [4]},
+    {"label": "CONFIRMED", "text": "On stage with Tosh, when the songs ran out, the band had to play dub.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "A how-to article on dub mixing sets the delay to about 0.7 seconds, turns the feedback up until each repeat is heard four or five times, and filters some high frequencies out of the echo.", "sources": [3]},
+    {"label": "CONFIRMED", "text": "In the same article the echoes should fall in triplets with the song.", "sources": [3]},
+    {"label": "MY GUESS", "text": "That the echo belongs on the bass at all. In a dub mix the engineer throws it on any instrument from the desk. No page says Shakespeare used an echo himself, or that one is on the bass in these two songs; this patch lets one player do both jobs.", "sources": []},
+    {"label": "MY GUESS", "text": "That the Hofner is on Kunta Kinte Dub. It fits, since he used one at Channel One, but no page says so.", "sources": []},
+    {"label": "MY GUESS", "text": "All settings, also how many repeats REPEAT 58 gives. Zoom's Effects List only says that pressing the footswitch turns this echo on, and that releasing it holds the effect sound. We read that as repeats that ring on (MY GUESS).", "sources": []}
+  ],
+  "slots": [
+    {"effect": "di-5-preamp", "why": "A clean direct box instead of an amp, because he recorded straight into the desk. GAIN is under its starting value of 60 to stay clean, and VOL is up a little to make up the level. HICUT stays OFF: the filter in the next slot does all the darkening.", "values": {"GAIN": 44, "TONE": "OFF", "HICUT": "OFF", "VOL": 82}},
+    {"effect": "high-eq", "why": "Turns roundwounds towards old flatwounds and a hollow bass (MY GUESS). It sits before the echo, so the repeats are dark too, as in the mixing article. GAIN does nothing in LPF mode.", "values": {"TYPE": "LPF", "FREQ": "1.2 kHz", "GAIN": 0, "VOL": 82}},
+    {"effect": "low-eq", "why": "The weight. The direct line has no speaker cabinet to add it, and the filter before it only takes away. A small lift under 90 Hz (MY GUESS).", "values": {"TYPE": "SHELF", "FREQ": "90 Hz", "GAIN": 3, "VOL": 78}},
+    {"effect": "hold-delay", "why": "The throw. In Zoom's words, pressing the footswitch turns the effect on and releasing it holds the effect sound. TIME 620 falls in triplets at 65 beats a minute, close to the article's 0.7 seconds. REPEAT goes up from 30 to aim for four or five audible repeats; set it by ear. HI-DMP comes down from 10, because the filter in slot 2 already darkens the note, and clear repeats need some middle left. TONE is a little under its 100. TAIL is on, so the repeats are not cut off.", "values": {"TIME": 620, "MODE": "LONG", "REPEAT": 58, "HI-DMP": 6, "TONE": 70, "MIX": 72, "P-P": "MONO", "TAIL": "ON"}}
+  ],
+  "overflow": {"risk": "low", "note": "A preamp model, two filters and one echo."},
+  "play": [
+    "On the EFFECT Screen, with slot 4 showing and its light off, hold its footswitch just before the last note of a phrase and let go right after it. Then leave a hole, so the repeats can be heard.",
+    "If letting go freezes the echo or keeps it going for ever, put DELAY in slot 4 with the same TIME, MODE, REPEAT and MIX. Switch it on before the note and off afterwards.",
+    "Match the echo to the song: divide 40000 by the tempo for a triplet echo. That is 615 ms at 65 beats a minute, so TIME 620 fits; at 70 it is 571, with MODE on SHORT.",
+    "Pluck with the flesh of the finger or thumb over the end of the neck (MY GUESS). Play few notes and repeat them exactly, and slide into the long ones.",
+    "Mute with both hands. A dry note that rings on blurs the echoes."
+  ],
+  "myBass": "Neck pickup alone, tone knob open at first, because the filter already takes the top off. With real flatwounds set HIGH EQ to 2.0 kHz. The low B is at home here, but don't throw an echo on it: the repeats pile up into rumble. Throw on the A string or higher.",
+  "tooMuddy": {"text": "Opens the filter, so the dry note and its echoes both get their middle back. If only the echoes blur, take REPEAT in slot 4 down to 36 instead.", "slot": 2, "knob": "FREQ", "value": "1.8 kHz"},
+  "tooThin": {"text": "More weight under the whole sound, before the echo.", "slot": 3, "knob": "GAIN", "value": 6},
+  "review": {"result": "BLOCKED", "attempt": 4, "date": "2026-12-22", "scores": {"accuracy": 8, "specificity": 8, "usefulness": 7}, "objection": "The one feature that makes this dub and not roots reggae is the thrown echo, and it rests on a guess about what HOLD DELAY does when you let go of the footswitch.", "weakest": "HOLD DELAY as the only way to throw the echo, with an incomplete fallback to DELAY.", "reason": "Four reviews without a pass. The whole tone depends on HOLD DELAY letting its repeats fade after the footswitch is released, and Zoom only writes that the sound is held. A short test on the pedal would settle it."}
+}

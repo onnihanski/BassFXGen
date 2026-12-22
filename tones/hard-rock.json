@@ -1,0 +1,49 @@
+{
+  "id": "hard-rock",
+  "kind": "genre",
+  "name": "Hard rock with chorus",
+  "goal": "A percussive pick tone with solid lows, a crisp top and a slow chorus, for a bass part that opens the song and then has to fit between two loud guitars.",
+  "status": "UNTESTED",
+  "patchName": "Sweet Intro",
+  "note": "UNTESTED. Use the chorus for the intro, then switch slot 1 off when the band comes in if the line gets blurry.",
+  "references": [
+    {"song": "Sweet Child O' Mine", "artist": "Guns N' Roses", "year": 1987, "player": "Duff McKagan"},
+    {"song": "Rocket Queen", "artist": "Guns N' Roses", "year": 1987, "player": "Duff McKagan"}
+  ],
+  "sources": [
+    {"n": 1, "type": "interview", "title": "Duff McKagan on Dunlop's Bass Freq's podcast (transcript, 2021)", "url": "https://a-4-d.com/t6339-2021-09-15-dunlop-presents-bass-freq-s-podcast-interview-with-duff", "opened": "2026-12-21"},
+    {"n": 2, "type": "interview", "title": "Duff McKagan, Total Guitar Bass Special (transcript, 2004)", "url": "https://www.a-4-d.com/t5066-2004-04-dd-total-guitar-bass-special-duff-mckagan", "opened": "2026-12-21"},
+    {"n": 3, "type": "interview", "title": "How Duff McKagan recorded Sweet Child O' Mine (Joel McIver, Guitar World, 2022)", "url": "https://www.guitarworld.com/features/duff-mckagan-guns-n-roses-sweet-child-o-mine", "opened": "2026-12-21"},
+    {"n": 4, "type": "interview", "title": "Duff McKagan: there and back again (Freddy Villano, Bass Magazine, 2019)", "url": "https://bassmagazine.com/issues/issue-2/duff-mckagan-there-and-back-again/", "opened": "2026-12-21"},
+    {"n": 5, "type": "interview", "title": "Duff McKagan: appetite for construction (Adam Perlmutter, Premier Guitar, 2011)", "url": "https://www.premierguitar.com/articles/Duff_McKagan_Appetite_For_Construction", "opened": "2026-12-21"}
+  ],
+  "claims": [
+    {"label": "CONFIRMED", "text": "He heard the chorus on Magazine's Real Life and bought an old Ibanez guitar chorus pedal for about 30 dollars. He put it at certain points: the beginning of Sweet Child O' Mine, the beginning of My Michelle and most of Rocket Queen.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "The bass on Appetite for Destruction is a Japanese-made Fender Jazz Special from 1986.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "He found his tone with the Fender he bought in 1986, Rotosound strings and a Gallien-Krueger rig.", "sources": [3]},
+    {"label": "CONFIRMED", "text": "His Gallien-Kruegers were first a 400RB, then an 800RB, and by 2004 a 2001RB.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "In 2004, in an interview about a Velvet Revolver album, he says his tone cuts through: nice low end, a top, the attack, and almost percussive.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "He didn't want a big fuzz tone where you can't hear the notes. He fits between one thin, sparse guitar and one big one.", "sources": [3]},
+    {"label": "CONFIRMED", "text": "He started out with downstrokes and now also uses up and down strokes. His picks are Dunlop Tortex, .73 mm.", "sources": [4]},
+    {"label": "CONFIRMED", "text": "His gear list from 2019 has an Ibanez CS9 Stereo Chorus and Rotosound roundwounds, .045 to .105.", "sources": [4]},
+    {"label": "CONFIRMED", "text": "His later signature Fender is basically a copy of that bass: a Precision body with a Jazz neck.", "sources": [5]},
+    {"label": "MY GUESS", "text": "Picked or not on these two songs. He began with downstrokes, now also uses fingers for about a third of the Guns N' Roses set, and no page here says how these two were played. This patch is for a pick.", "sources": [1, 4]},
+    {"label": "MY GUESS", "text": "That SUN CB is a fair stand-in. The pedal has no Gallien-Krueger. Both are solid-state amps, and that is the only link.", "sources": []},
+    {"label": "MY GUESS", "text": "That the chorus should leave the low notes alone. His Ibanez is a guitar pedal, and no page says what it does to the lows.", "sources": []},
+    {"label": "MY GUESS", "text": "All settings. No page gives knob positions for the amp or the pedal. The 400RB or 800RB, and how the amp was recorded in 1987, are not settled here either.", "sources": []}
+  ],
+  "slots": [
+    {"effect": "bass-stereo-chorus", "why": "For the Ibanez pedal in front of the amp. The pedal has no Ibanez model, so this is Zoom's own bass chorus, chosen for LOCUT: left at its 180 Hz, the lows stay solid and only the upper part of the note moves. RATE is under half its starting value of 27, because a slow sweep suits a line that rings. DEPTH comes down from 75 and MIX from 76, so it is a colour and not a wobble.", "values": {"DEPTH": 48, "RATE": 12, "LOCUT": "180 Hz", "MIX": 60}},
+    {"effect": "sun-cb", "why": "A solid-state amp, clean. DIST is OFF because he wants to hear the notes. TREBLE goes up from 35 for the attack and top he talks about. MID stays at its starting value, because the bass needs its own place between a thin guitar and a big one. BASS is about where it starts. VOL is over its 46, because DIST is off (MY GUESS).", "values": {"INPUT": "NORMAL", "BASS": 62, "MID": 67, "TREBLE": 56, "DIST": "OFF", "HIBOOST": "OFF", "VOL": 52, "BLEND": 100}}
+  ],
+  "overflow": {"risk": "low", "note": "A chorus and an amp."},
+  "play": [
+    "For the intro, play high on the neck and let the notes ring into each other. That is where the chorus is heard.",
+    "When the band comes in, move to downstrokes with a medium pick near the bridge pickup, and keep the notes shorter.",
+    "Hit every note equally hard. There is no compressor in this patch."
+  ],
+  "myBass": "Both pickups on, tone knob open. He prefers passive basses, so your pickups are the right kind. Fresh roundwounds matter more than any knob here (MY GUESS).",
+  "tooMuddy": {"text": "Less low end under the pick, for a room with a loud kick drum.", "slot": 2, "knob": "BASS", "value": 50},
+  "tooThin": {"text": "More middle, for playing without a second guitar.", "slot": 2, "knob": "MID", "value": 77},
+  "review": {"result": "PASS", "attempt": 2, "date": "2026-12-22", "scores": {"accuracy": 9, "specificity": 8, "usefulness": 8}, "objection": "The amp is linked to his Gallien-Krueger only by being solid-state, and the attack and top he describes rest almost entirely on one knob, TREBLE 56.", "weakest": "SUN CB with INPUT NORMAL and TREBLE only moderately raised, for a goal that promises a percussive pick tone with a crisp top.", "changedAfter": "Wording only: one quote's date and the low cut's reason made more exact."}
+}

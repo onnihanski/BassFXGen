@@ -1,0 +1,47 @@
+{
+  "id": "clean-to-dirty",
+  "kind": "use-case",
+  "name": "Clean to dirty by touch",
+  "goal": "One sound that is nearly clean when you play softly and growls when you dig in: thick in the middle, short on top, with no compressor to even out your hands.",
+  "status": "UNTESTED",
+  "patchName": "From The Hand",
+  "note": "UNTESTED. Set GAIN with your own hands: soft notes just clean, your hardest notes clearly dirty. Don't add a compressor before it.",
+  "references": [
+    {"song": "Politician", "artist": "Cream", "year": 1968, "player": "Jack Bruce"},
+    {"song": "Sunshine of Your Love", "artist": "Cream", "year": 1967, "player": "Jack Bruce"}
+  ],
+  "sources": [
+    {"n": 1, "type": "interview", "title": "Jack Bruce, the classic interview (Joel McIver, Guitar World, 2003 interview)", "url": "https://www.guitarworld.com/features/jack-bruce-classic-interview", "opened": "2026-12-21"},
+    {"n": 2, "type": "interview", "title": "Jack Bruce talks beloved basses, Baker and blowing speakers (Matt Parker, MusicRadar, 2014)", "url": "https://www.musicradar.com/news/bass/jack-bruce-talks-beloved-basses-baker-and-blowing-speakers-596528", "opened": "2026-12-21"},
+    {"n": 3, "type": "interview", "title": "Jack Bruce: the silver lining (Jon D'Auria, Premier Guitar, 2014)", "url": "https://www.premierguitar.com/articles/20775-jack-bruce-the-silver-lining", "opened": "2026-12-21"}
+  ],
+  "claims": [
+    {"label": "CONFIRMED", "text": "The way he plays, the distortion comes from the fingers anyway, he says.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "He chose the Gibson EB-3 for a particular kind of distorted sound, and to bend the strings like a guitarist.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "In his early days he always played with a loud, distorted tone, he says.", "sources": [3]},
+    {"label": "DISPUTED", "text": "Why his speakers blew. One time he blames playing too loud and too hard, another time his very physical attack more than the loudness.", "sources": [2, 3]},
+    {"label": "DISPUTED", "text": "How dirty he wanted to be in Cream. He chose the EB-3 for its distorted sound, but also says that in Cream he wanted to narrow his sound down and play nicer tones.", "sources": [2, 3]},
+    {"label": "CONFIRMED", "text": "In 2014 he says his amp settings typically look like a frown: middle up, highs and lows down.", "sources": [3]},
+    {"label": "CONFIRMED", "text": "He likes really light strings, so he can bend them; the gear list beside the 2014 interview says medium roundwounds, .050 to .105.", "sources": [3]},
+    {"label": "CONFIRMED", "text": "He likes a volume set around the middle, so he can change it while he plays. The page doesn't say if he means the bass or the amp.", "sources": [3]},
+    {"label": "CONFIRMED", "text": "In 2003 he liked his amps clean and recorded straight in without one. In 2014 he recorded through a direct box and a couple of amps.", "sources": [1, 3]},
+    {"label": "DISPUTED", "text": "Pedals. In 2003 he used none, and said pedals for bass get in the way of the sound; in 2014 his gear list has a Japanese-made distortion pedal that he loves.", "sources": [1, 3]},
+    {"label": "MY GUESS", "text": "The bass, the strings, the amp, the settings and the signal path on the two Cream songs. The pages tie the EB-3 to his time in Cream, but not to these recordings. Using his 2014 way of setting an amp on a 1960s sound is our choice, too.", "sources": []},
+    {"label": "MY GUESS", "text": "Using a drive pedal in place of an amp and speakers at their limit. Zoom doesn't describe how BLUEBERRY reacts to touch, so that is a guess, too.", "sources": []}
+  ],
+  "slots": [
+    {"effect": "bass-graphic-eq", "why": "The middle of his frown-shaped setting, before the drive, so the middle is what breaks up first and the low end doesn't turn to fuzz.", "values": {"50Hz": -3, "120Hz": 0, "400Hz": 3, "500Hz": 3, "800Hz": 2, "4.5kHz": 0, "10kHz": 0, "VOL": 80}},
+    {"effect": "blueberry-drive", "why": "The amp and speakers at the edge. GAIN is well under its starting value of 50, so soft notes should stay below the point where it breaks up (MY GUESS). Raise it until only your hardest notes growl. TONE is a little under its 50 so the grit stays thick. BLEND is down from 100, so a little clean string keeps the pitch of the low notes, and VOL is over its 50 to match the lower GAIN.", "values": {"GAIN": 34, "TONE": 40, "BLEND": 88, "VOL": 58}},
+    {"effect": "high-eq", "why": "The other side of the frown, after the drive, because that is where new highs are made. It rounds off hard notes the way a tired guitar speaker would (MY GUESS).", "values": {"TYPE": "LPF", "FREQ": "3.2 kHz", "GAIN": 0, "VOL": 80}}
+  ],
+  "overflow": {"risk": "low", "note": "Two equalisers and one drive."},
+  "play": [
+    "Keep your plucking hand in one spot between the pickups and change only the force: soft for clean, hard for dirt. Moving towards the bridge is a separate change, to a thinner tone.",
+    "Use the bass's volume knob as a second control: around the middle for a verse, full for the riff. He says he likes room to change his volume while he plays.",
+    "Bend the long notes a little, like a guitarist. It is part of how his lines sing."
+  ],
+  "myBass": "Neck pickup for the woofy side of a Gibson, tone knob half open. The low B breaks up sooner than the other strings, so touch it lightly (MY GUESS).",
+  "tooMuddy": {"text": "Less low end into the drive, so hard notes growl instead of flapping.", "slot": 1, "knob": "120Hz", "value": -4},
+  "tooThin": {"text": "More clean bass under the growl, at the price of a softer switch between the two.", "slot": 2, "knob": "BLEND", "value": 65},
+  "review": {"result": "PASS", "attempt": 3, "date": "2026-12-22", "scores": {"accuracy": 8, "specificity": 8, "usefulness": 8}, "objection": "No source ties the bass, amp or signal path to either Cream song, and nothing shows that BLUEBERRY DRIVE really goes from clean to dirty with touch, so the core promise is a guess.", "weakest": "HIGH EQ at 3.2 kHz: the third cut in the highs in a row, so hard notes lose some of their growl.", "changedAfter": "Wording only: one claim softened."}
+}

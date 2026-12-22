@@ -1,0 +1,51 @@
+{
+  "id": "drum-and-bass-duo",
+  "kind": "use-case",
+  "name": "Bass and drums duo",
+  "goal": "One bass that fills a guitarist's space too: a low note that stays solid, with a fuzzed octave above it, for riffs with only a drummer.",
+  "status": "UNTESTED",
+  "patchName": "Two Is Enough",
+  "note": "UNTESTED. Play single-note riffs with a pick, from the low D up. Let the riff stop completely between phrases.",
+  "references": [
+    {"song": "Figure It Out", "artist": "Royal Blood", "year": 2014, "player": "Mike Kerr"},
+    {"song": "Ten Tonne Skeleton", "artist": "Royal Blood", "year": 2014, "player": "Mike Kerr"}
+  ],
+  "sources": [
+    {"n": 1, "type": "interview", "title": "Mike Kerr talks Royal Blood's rise and his bass rig (MusicRadar)", "url": "https://www.musicradar.com/news/mike-kerr-talks-royal-bloods-meteoric-rise-his-elusive-bass-rig-and-how-did-we-get-so-dark", "opened": "2026-12-21"},
+    {"n": 2, "type": "article", "title": "Royal Blood: Mike Kerr's gear (Guitar World)", "url": "https://www.guitarworld.com/features/royal-blood-mike-kerr-gear", "opened": "2026-12-21"},
+    {"n": 3, "type": "interview", "title": "Mike Kerr: I don't talk about my pedals, ever (Joe Bosso, Guitar World, 2020)", "url": "https://www.guitarworld.com/features/royal-bloods-mike-kerr-i-dont-talk-about-my-pedals-ever", "opened": "2026-12-21"}
+  ],
+  "claims": [
+    {"label": "CONFIRMED", "text": "Kerr emulates the top end of a guitar, fuzzes it and puts it through guitar amps.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "The octave comes from an Electro-Harmonix POG2.", "sources": [1, 2]},
+    {"label": "CONFIRMED", "text": "He doesn't like the POG on its own; on a guitar, he says, it always sounded eggy. He says he uses only two of its settings.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "The article says he splits the signal to different amps. Kerr names Fender Super-Sonics and Bassmans in 2020; in 2021 he says all his guitar parts went through one cheap amp that he won't name.", "sources": [2, 3]},
+    {"label": "CONFIRMED", "text": "The Z.Vex Mastotron fuzz is on Loose Change, and he doesn't think he has used it anywhere else, to keep that song's sound special. This patch doesn't aim at that song.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "He wrote Ten Tonne Skeleton with a Boss Harmonist, which makes its upward screeches. This patch covers the riff, not the screeches.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "He wrote Figure It Out after learning hammer-ons and calls it all left-hand.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "He plays with a pick, and says he doesn't think he could play with his fingers.", "sources": [3]},
+    {"label": "CONFIRMED", "text": "He wanted a higher edge to the bass and says he guesses he wanted to be a guitarist on it.", "sources": [3]},
+    {"label": "DISPUTED", "text": "How open he is: in 2020 he said he never talks about his pedals; the 2021 article has him name several. No opened page gives full settings.", "sources": [2, 3]},
+    {"label": "CONFIRMED", "text": "His tunings run from B to F.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "He plays short-scale basses.", "sources": [3]},
+    {"label": "MY GUESS", "text": "Which fuzz is on the two songs. It isn't the Mastotron if his memory is right. The tone aims at his general sound: an octave up, hidden inside a distortion.", "sources": []},
+    {"label": "MY GUESS", "text": "Every setting, and the choice of fuzz. The pedal has no model of a Mastotron.", "sources": []},
+    {"label": "MY GUESS", "text": "The pedal has one chain, so his separate bass and guitar amps can't be copied. One chain can't fuzz only the octave: the low note goes through the fuzz too, and BALANCE lets a plain copy of both past it. BLEND on the amp only passes the fuzz's sound without the amp.", "sources": []}
+  ],
+  "slots": [
+    {"effect": "bass-polyphonic-pitch-shifter", "why": "The POG2's job: a clean octave up. WET 68, above its starting value of 60, sends a strong upper voice into the fuzz, and DRY stays at its starting value of 80 so the low note leads. TONE 55, down from 90, softens the clean octave that slips past the fuzz.", "values": {"SHIFT": 12, "TONE": 55, "WET": 68, "DRY": 80}},
+    {"effect": "bass-fuzz-smile", "why": "The fuzz comes after the octave, as Kerr describes: make the top, then fuzz it. GAIN 66 is far above its starting value of 43. BALANCE 78 lets about a fifth of the unfuzzed sound past: the plain low note with a somewhat quieter, softened clean octave.", "values": {"GAIN": 66, "TONE": 66, "BALANCE": 78, "VOL": 72}},
+    {"effect": "b-man100", "why": "A Fender Bassman model, of the same family as an amp he names. MID 68 at 1 kHz puts the fuzzed octave where a guitar sits. GAIN 34 is far under its starting value of 55, because the fuzz already does the dirtying.", "values": {"BASS": 55, "MID-FREQ": "1.0 kHz", "MID": 68, "TREBLE": 56, "GAIN": 34, "DEEP": "OFF", "VOL": 52, "BLEND": 70}}
+  ],
+  "overflow": {"risk": "high", "note": "A polyphonic pitch shifter, a fuzz and an amp model together are a heavy load. If PROCESS OVERFLOW shows, remove B-MAN100 first; then use DRY on the pitch shifter, 70 for less mud and 90 for more weight (MY GUESS)."},
+  "play": [
+    "Use a pick and play riffs, not bass lines: gaps matter as much as notes.",
+    "Mute every string you aren't playing, since the fuzz turns noise into sound between the notes.",
+    "Figure It Out is all left hand: hammer the riff with the fretting hand alone, and use the free picking hand to mute the other strings.",
+    "Big riffs come from playing high on the neck against open strings, he says; that is his open riffing. For a clean verse switch off the pitch shifter and the fuzz together, or use a second patch: with only the fuzz off, the bare octave is left."
+  ],
+  "myBass": "Turn the volume full up and use the bridge pickup, or the bridge side of two, for a clear signal to track. Your low B covers his low tunings, but the octave may wobble on the lowest notes, so keep riffs at the 3rd fret of the B string (D) or higher (MY GUESS).",
+  "tooMuddy": {"text": "Tighten the bottom of the amp.", "slot": 3, "knob": "BASS", "value": 38},
+  "tooThin": {"text": "More low end from the amp, without pushing the octave back.", "slot": 3, "knob": "BASS", "value": 68},
+  "review": {"result": "PASS", "attempt": 4, "date": "2026-12-22", "scores": {"accuracy": 8, "specificity": 8, "usefulness": 8}, "objection": "The fuzz hits the low note as well as the octave; only about a fifth of plain signal protects the low note, and it carries the bare octave Kerr dislikes.", "weakest": "BASS FUZZ SMILE at GAIN 66 and BALANCE 78 on the full-range signal: no source ties a Fuzz Face to Kerr."}
+}

@@ -1,0 +1,51 @@
+{
+  "id": "country",
+  "kind": "genre",
+  "name": "Modern country",
+  "goal": "Our reading of the big, plain bass of 2000s arena country: a five-string through a good direct box with the tone controls flat, and a little amp warmth behind it.",
+  "status": "UNTESTED",
+  "patchName": "Hear the Wood",
+  "note": "UNTESTED. It is meant to sound like almost nothing. Judge it with a drummer, not alone.",
+  "references": [
+    {"song": "She's Country", "artist": "Jason Aldean", "year": 2009, "player": "Tully Kennedy"},
+    {"song": "Big Green Tractor", "artist": "Jason Aldean", "year": 2009, "player": "Tully Kennedy"}
+  ],
+  "sources": [
+    {"n": 1, "type": "interview", "title": "Jason Aldean bassist Tully Kennedy (Alison Richter, MusicRadar, 2018)", "url": "https://musicradar.com/news/jason-aldean-bassist-tully-kennedy-being-a-studio-musician-in-nashville-is-challenging-you-dont-spend-two-days-on-a-song-youve-got-a-half-hour", "opened": "2026-12-21"},
+    {"n": 2, "type": "rig rundown", "title": "Rig rundown: Jason Aldean band (Tessa Jeffers, Premier Guitar, 2014)", "url": "https://www.premierguitar.com/rig-rundown-jason-aldean-band", "opened": "2026-12-21"},
+    {"n": 3, "type": "interview", "title": "Rachel Loy: Nashville's finest (Jon D'Auria, Bass Magazine, 2021)", "url": "https://bassmagazine.com/issues/issue-9/rachel-loy-nashvilles-finest/", "opened": "2026-12-21"},
+    {"n": 4, "type": "interview", "title": "Jason Aldean on his album and band (Jessica Nicholson, MusicRow, 2019)", "url": "https://musicrow.com/2019/11/jason-aldean-talks-crafting-his-latest-album-ken-burns-country-music-and-returning-to-vegas-interview/", "opened": "2026-12-21"}
+  ],
+  "claims": [
+    {"label": "CONFIRMED", "text": "Kennedy says his Sadowsky five-strings, with a P and a J pickup, are the sound on every Jason Aldean record.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "In the studio he records without an amp, through an Aguilar 680, and runs it flat. He calls it clean and direct with tons of punch, and says he likes to hear the wood of the bass.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "On stage in 2014 the sound engineer got an Avalon preamp, split to an Aguilar valve preamp that Kennedy calls his secret weapon. His amp on stage was an Aguilar DB 750 with two 1x12 cabinets.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "He has used an Aguilar 900 direct box since about 2002, and says he uses the same gear in the studio.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "On stage he also has a wah for three songs, a Boss bass chorus, and a Fulltone drive for Johnny Cash.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "He uses nickel-plated Dean Markley Blue Steel strings, and a lot of the songs are in low tunings.", "sources": [1, 2]},
+    {"label": "CONFIRMED", "text": "Aldean records with his touring band, Kennedy included. The article's writer describes the sound as a country framework in hard rock rhythms.", "sources": [4]},
+    {"label": "CONFIRMED", "text": "Rachel Loy, another Nashville session player, arrived with a scooped sound and learned that it was neither rock nor country; it needed more punch.", "sources": [3]},
+    {"label": "CONFIRMED", "text": "Her favourite studio chain is a direct box, a preamp and a valve compressor, and she learned to even out her playing by hand.", "sources": [3]},
+    {"label": "DISPUTED", "text": "String gauge: the 2014 page says medium. In 2018 Kennedy says the D and G of the medium set were too heavy for him.", "sources": [1, 2]},
+    {"label": "MY GUESS", "text": "What he used on these 2009 songs. The 900 direct box is as likely as the 680. He says he no longer records with an amp, but not since when. Fingers or a pick isn't said either; the tips here are for fingers.", "sources": []},
+    {"label": "MY GUESS", "text": "The album is from 2009. The year of each single wasn't checked.", "sources": []},
+    {"label": "MY GUESS", "text": "All settings, and the models. Zoom's direct box is an Avalon U5, while the page says only Avalon, and gives no settings for it. He says flat about the Aguilar 680; running the Avalon flat, too, is our step. The DB 750 stands in for the Aguilar valve preamp.", "sources": []},
+    {"label": "MY GUESS", "text": "That his wah, chorus and drive are not on these two songs. They are left out because he calls the studio sound clean and direct.", "sources": []},
+    {"label": "MY GUESS", "text": "The compressor and the small lift in the middle are not Kennedy's. He mentions neither. They follow Loy, who plays a Precision, often with a pick.", "sources": []}
+  ],
+  "slots": [
+    {"effect": "di-5-preamp", "why": "The Avalon that feeds the sound engineer, and most of what you hear. TONE and HICUT are OFF, to follow the flat, direct way he runs his Aguilar 680 (MY GUESS). GAIN is well under its starting value of 60, so a hard-plucked low B stays clean.", "values": {"GAIN": 46, "TONE": "OFF", "HICUT": "OFF", "VOL": 82}},
+    {"effect": "ag-750", "why": "The Aguilar behind it. BLEND goes down from 100 to 38, so it is a layer and not the sound. It runs flat except for a small lift in MID, which is Loy's lesson and not Kennedy's, and helps passive pickups. GAIN is a little under its 50.", "values": {"BASS": 50, "MID": 56, "TREBLE": 50, "GAIN": 44, "BRIGHT": "OFF", "DEEP": "OFF", "VOL": 60, "BLEND": 38}},
+    {"effect": "optical-compressor", "why": "A slow, soft compressor at the end, for the compressor in Loy's chain; Kennedy doesn't mention one. DRIVE is under its starting value of 7, so it only rounds the loudest notes. Its LO knob is also the quickest way to fit the patch to a room.", "values": {"DRIVE": 5, "LO": 50, "HI": 50, "VOL": 64}}
+  ],
+  "overflow": {"risk": "medium", "note": "A preamp, an amp and a compressor. If PROCESS OVERFLOW shows, leave out the compressor and use BASS on the amp slot, in bigger steps, for the two tweaks."},
+  "play": [
+    "Root and fifth, right with the kick drum, and end the note when the snare hits.",
+    "Pluck with firm, even fingers over the front pickup or just behind it, and let the hands do most of the levelling.",
+    "For songs in drop D, play the low notes on your B string instead of retuning. A song that Kennedy plays on a five-string tuned down a half step, such as This Nothin' Town, needs you to tune down, too."
+  ],
+  "myBass": "This one fits your five-string directly. Both pickups up, tone knob about three quarters open. Nickel-plated roundwounds that are a few weeks old suit it best (MY GUESS).",
+  "tooMuddy": {"text": "Less low end in the whole sound, so the kick drum and low B don't fight.", "slot": 3, "knob": "LO", "value": 38},
+  "tooThin": {"text": "More low end in the whole sound, without more amp.", "slot": 3, "knob": "LO", "value": 62},
+  "review": {"result": "BLOCKED", "attempt": 4, "date": "2026-12-22", "scores": {"accuracy": 8, "specificity": 7, "usefulness": 7}, "objection": "The patch is almost a flat signal: the one move meant to add country punch is probably too small to hear, so what is left is a clean direct sound that would suit most genres.", "weakest": "AG 750 with MID 56 at BLEND 38: too small a lift in a minority layer, and an amp behind a tone whose records have none.", "reason": "Four reviews without a pass. The player's documented sound is a direct box run flat, which leaves nothing specific to build; each added character moved away from the sources."}
+}

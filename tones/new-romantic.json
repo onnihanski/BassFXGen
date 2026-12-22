@@ -1,0 +1,48 @@
+{
+  "id": "new-romantic",
+  "kind": "genre",
+  "name": "New Romantic pop",
+  "goal": "Quick, springy fingerstyle for early-80s dance pop: ghost notes you can hear, a direct line beside a clean amp, and a console-style push in the middle that puts the bass right at the front of the mix.",
+  "status": "UNTESTED",
+  "patchName": "Planet Pop",
+  "note": "UNTESTED. Two fingers, and new roundwounds if you can (MY GUESS). The ghost notes are part of the line, so leave them in and play them on purpose.",
+  "references": [
+    {"song": "Girls on Film", "artist": "Duran Duran", "year": 1981, "player": "John Taylor"},
+    {"song": "Rio", "artist": "Duran Duran", "year": 1982, "player": "John Taylor"}
+  ],
+  "sources": [
+    {"n": 1, "type": "article", "title": "John Taylor's bass on Girls on Film (Chris Jisi, Guitar World, 2025)", "url": "https://www.guitarworld.com/artists/bassists/john-taylor-duran-duran-girls-on-film", "opened": "2026-12-21"},
+    {"n": 2, "type": "engineer", "title": "Colin Thurston, producer and engineer (Janet Angus, Home & Studio Recording, February 1985)", "url": "https://www.muzines.co.uk/articles/colin-thurston/6306", "opened": "2026-12-21"},
+    {"n": 3, "type": "interview", "title": "John Taylor in Bass Player (Marco Passarelli, December 2007)", "url": "https://duranduran.com/2008/john-taylor-bass-player-magazine-interview/", "opened": "2026-12-21"},
+    {"n": 4, "type": "article", "title": "John Taylor on the Rio Dream Bass (Nick Wells, Guitar World, 2024)", "url": "https://www.guitarworld.com/artists/bassists/john-taylor-dingwall-rio-dream-bass", "opened": "2026-12-21"}
+  ],
+  "claims": [
+    {"label": "CONFIRMED", "text": "On Girls on Film he played a single-pickup Aria SB 700 with Rotosound strings and two plucking fingers. The page gives no string type.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "The bass was recorded both direct and through a miked amp. Nearly every ghost note can be heard.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "The ghost notes in beats one and two come from damping the open A string with the left hand. At the end of bar 2 he pops the notes with his index finger.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "Producer Colin Thurston says he likes an E-V RE20 microphone on bass, to pick up the bottom and emphasise the top, and normally takes a direct line as well.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "Taylor says that on the first records his bass playing was quite up-front.", "sources": [4]},
+    {"label": "CONFIRMED", "text": "He had played the Rio line for eight months before they recorded it.", "sources": [3]},
+    {"label": "CONFIRMED", "text": "Bass Player's writer describes the line of the song Rio as syncopated, with ghost notes and climbs in semitones.", "sources": [3]},
+    {"label": "CONFIRMED", "text": "Bass maker Sheldon Dingwall says the album Rio was recorded on a Neve console. This doesn't cover Girls on Film.", "sources": [4]},
+    {"label": "CONFIRMED", "text": "In 2007, talking about the stage, he says a Gibson with Ampeg heads always ends up too big and round, and that he has a very narrow, deep place to fill. He credits his Peavey bass with doing that.", "sources": [3]},
+    {"label": "MY GUESS", "text": "Which amp was miked in 1981 and 1982. No page names it. The EBS model is simply a clean, neutral amp.", "sources": []},
+    {"label": "MY GUESS", "text": "All settings, new roundwounds, and the compressor. No page mentions compression on these songs. The dbx model was chosen because Thurston's own home studio had a dbx 160X in 1985.", "sources": [2]}
+  ],
+  "slots": [
+    {"effect": "160-compressor", "why": "First, to bring the ghost notes and the popped notes closer together. THRSHLD is under its starting value of -22, so ordinary notes are held down too and the quiet ones come forward. RATIO 3 and the SOFT knee, gentler than the starting 4 and HARD, keep the bounce.", "values": {"THRSHLD": -26, "RATIO": 3, "KNEE": "SOFT", "VOL": 80}},
+    {"effect": "ebh360", "why": "The miked amp beside the direct line, since both were recorded. How much of each is not known, so half and half is MY GUESS. DRIVE is well under its starting value of 20, so it stays clean, and BASS is under its 2.5 so it stays tight.", "values": {"BASS": 1, "MID": 1.5, "TREBLE": 2, "BRIGHT": 36, "DRIVE": 8, "VOL": 54, "CHARA": "OFF", "BLEND": 50}},
+    {"effect": "1073-preamp", "why": "The console, last, on the amp and the direct line together. Zoom calls it a vintage mic preamp; that it stands for a Neve is MY GUESS from its name. MID up at 700 Hz is the main move: it lets the ghost notes tick through and brings the line forward, as Taylor describes those records. GAIN is under its starting value of 50 to stay clean. All amounts are MY GUESS.", "values": {"GAIN": 40, "BASS-F": "55 Hz", "BASS": -4, "MID-F": "700 Hz", "MID": 16, "TRBL-F": "10 kHz", "TREBLE": 8, "VOL": 60}}
+  ],
+  "overflow": {"risk": "medium", "note": "A compressor, an amp and a preamp model."},
+  "play": [
+    "Pluck with two fingers near the bridge pickup, light and even (the place is MY GUESS). Short notes: lift the fretting finger as soon as the note has spoken.",
+    "For the ghost notes, lay the fretting hand flat on the open A string and pluck it. They should tick, not ring.",
+    "Pop the last notes of a two-bar phrase with your index finger, but not harder than the rest.",
+    "Learn the line until it is automatic before you record it. He had played Rio for eight months by then."
+  ],
+  "myBass": "Both pickups or the bridge pickup, tone knob open, new roundwounds. Play it on the four upper strings and mute the low B with your thumb resting on it.",
+  "tooMuddy": {"text": "Less of the deep bottom on the amp and the direct line together.", "slot": 3, "knob": "BASS", "value": -14},
+  "tooThin": {"text": "More of the deep bottom on both.", "slot": 3, "knob": "BASS", "value": 8},
+  "review": {"result": "PASS", "attempt": 3, "date": "2026-12-22", "scores": {"accuracy": 9, "specificity": 8, "usefulness": 8}, "objection": "Compressor, half-blended clean amp and a push at 700 Hz is a fairly plain chain. What ties it to the style is mostly the recording method, the ghost notes and the playing tips, because no source names an amp, a compressor or any EQ for these songs.", "weakest": "1073 PREAMP with BASS at 55 Hz, used for both tweaks: it mostly moves the very deep bottom, while mud on a passive five-string usually sits around 150 to 250 Hz."}
+}

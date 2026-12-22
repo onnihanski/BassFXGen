@@ -1,0 +1,47 @@
+{
+  "id": "pick-tight",
+  "kind": "use-case",
+  "name": "Tight pick playing",
+  "goal": "Fast funk sixteenths with a pick where the low strings don't flub and the pick click is rounded off: short, even, mid-heavy notes that still sound picked.",
+  "status": "UNTESTED",
+  "patchName": "First Take",
+  "note": "UNTESTED. Loosen your grip before you touch a knob. The pedal can soften a hard click, but not a heavy hand.",
+  "references": [
+    {"song": "I Get High on You", "artist": "Sly Stone", "year": 1975, "player": "Bobby Vega"},
+    {"song": "For the Love of Money", "artist": "The O'Jays", "year": 1973, "player": "Anthony Jackson"}
+  ],
+  "sources": [
+    {"n": 1, "type": "interview", "title": "Bobby Vega on pick playing (Guitar World, 2020)", "url": "https://www.guitarworld.com/features/bobby-vega-i-wasnt-that-consistent-with-my-fingers-so-i-got-dexterity-and-stamina-from-the-pick", "opened": "2026-12-21"},
+    {"n": 2, "type": "interview", "title": "Bobby Vega: I'm totally blessed (Mike Brooks, MusicRadar, 2019)", "url": "https://musicradar.com/news/bobby-vega-sly-and-the-family-stonesantana-im-totally-blessed", "opened": "2026-12-21"},
+    {"n": 3, "type": "interview", "title": "Anthony Jackson on For the Love of Money (Chris Jisi, Guitar World, 2024)", "url": "https://www.guitarworld.com/features/anthony-jackson-on-for-the-love-of-money", "opened": "2026-12-21"},
+    {"n": 4, "type": "engineer", "title": "Classic Tracks: For the Love of Money, with engineer Joe Tarsia (Blair Jackson, Mix, 1999, excerpt)", "url": "https://musicandculture.blogspot.com/2011/01/story-of-ojays-for-love-of-money.html", "opened": "2026-12-21"}
+  ],
+  "claims": [
+    {"label": "CONFIRMED", "text": "Vega played I Get High on You with a pick, in one take, on a 1965 Jazz Bass with Guild chrome flatwounds, through a Countryman direct box and a Fender Twin Reverb.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "He says a light pick held tightly gives a thwack, and a heavy pick held too tightly hurts the wrist. For speed he uses a heavy pick and a looser grip, and he plays with the fat side of it.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "He says Tortex picks have more midrange, celluloid and Ultem more top end, and nylon is the darkest. His main one is a .73 mm Tortex.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "Holding the pick lightly and muting with his skin gives him a pillowy sound. In the studio he leaves compression and EQ to the engineer.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "Jackson says a pick isn't something you learn over a weekend, and asks for economy of motion: no flailing around. James Brown's guitarists inspired the idea. He picks just ahead of the Precision's split pickup, towards the neck, the article says.", "sources": [3]},
+    {"label": "CONFIRMED", "text": "Engineer Joe Tarsia recalls a wah pedal on Jackson's bass when he came to Philadelphia, and echo thrown on the bass in the mix of For the Love of Money.", "sources": [4]},
+    {"label": "DISPUTED", "text": "Who brought the phaser. One page has Jackson getting out his own pick and phaser; engineer Joe Tarsia remembers plugging in his new phaser himself.", "sources": [3, 4]},
+    {"label": "MY GUESS", "text": "Leaving out that wah, phaser and echo. We use the song for its picking, not for its effects.", "sources": []},
+    {"label": "MY GUESS", "text": "The strings differ: flatwounds on Vega's take, while Jackson had begun experimenting with roundwounds in 1972 and the article counts them as part of his sound, without naming the strings on this recording. The patch is set for roundwounds, with a filter to hold the top down.", "sources": []},
+    {"label": "MY GUESS", "text": "Splitting the compression into lows and highs. No opened page describes the compression on either record, and every setting is a guess.", "sources": []}
+  ],
+  "slots": [
+    {"effect": "low-eq", "why": "Removes the flap under the note before it can trigger the compressor. It sits above the lowest tone of an open E (about 41 Hz) and of a low B (about 31 Hz), so it also thins those notes a little. That is the price for short, tight sixteenths.", "values": {"TYPE": "HPF", "FREQ": "50 Hz", "GAIN": 0, "VOL": 80}},
+    {"effect": "multiband-compressor", "why": "Holds the low part of each note and mostly leaves the high part alone. LOTHR is well under its starting value of 50, so the loose low strings are held even at normal loudness. HITHR is over its 50, so only the hardest hits are held there and the pick keeps its accent. COMP is under its 70, because more compression would bring up the tail of each note and make it longer. VOL is up a little from 25 because less compression gives less level.", "values": {"COMP": 50, "LOTHR": 34, "HITHR": 62, "VOL": 28}},
+    {"effect": "bass-parametric-eq", "why": "The midrange of a Tortex pick and of a guitar amp, so the pitch of very short notes carries. A low B patch lifts this area, too, but here it replaces the click as the thing you hear first.", "values": {"FREQ": "800 Hz", "Q": 1, "GAIN": 4.5, "VOL": 78}},
+    {"effect": "high-eq", "why": "Rounds off the click, as Vega's flatwounds and guitar amp would. The compressor barely touches the click (MY GUESS), so this is the knob for it: lower is softer. It stays over the 4.4 kHz of the palm-muted thump, so the notes still sound picked.", "values": {"TYPE": "LPF", "FREQ": "5.0 kHz", "GAIN": 0, "VOL": 80}}
+  ],
+  "overflow": {"risk": "medium", "note": "Three equalisers and a two-band compressor. If PROCESS OVERFLOW shows, remove HIGH EQ and turn your tone knob down instead (MY GUESS)."},
+  "play": [
+    "Hold a fairly stiff pick loosely, turn its round side to the string, and keep the movement small. Vega's own .73 mm pick is only medium.",
+    "Mute lightly with the side of your hand: that, not the pedal, makes the notes short (MY GUESS).",
+    "Record a line with your fingers, then the same line with the pick, and compare. Vega tells his students to do this."
+  ],
+  "myBass": "Both pickups on, tone knob about two thirds open. Start by picking just in front of the neck pickup, as Jackson does; move the hand towards the bridge for the low B, because it flaps less there (MY GUESS).",
+  "tooMuddy": {"text": "Tighter low strings beside a loud kick drum. It takes real weight from the open E (about 41 Hz) and the low B (about 31 Hz), so go back when you play alone.", "slot": 1, "knob": "FREQ", "value": "70 Hz"},
+  "tooThin": {"text": "Gives the E and B strings their lowest tones back, with a little more flap.", "slot": 1, "knob": "FREQ", "value": "30 Hz"},
+  "review": {"result": "BLOCKED", "attempt": 4, "date": "2026-12-22", "scores": {"accuracy": 8, "specificity": 8, "usefulness": 7}, "objection": "The goal promises a rounded-off pick click, but the settings hardly touch it, so half of the use case is left to the hand and the tone knob.", "weakest": "HIGH EQ LPF at 5.0 kHz, set where most of the click passes.", "reason": "Failed four reviews. Holding the click down was rejected for dulling the pick attack, and leaving the attack alone was rejected for not taming the click."}
+}
