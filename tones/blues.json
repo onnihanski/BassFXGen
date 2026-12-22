@@ -2,7 +2,7 @@
   "id": "blues",
   "kind": "genre",
   "name": "Soul-blues combo",
-  "goal": "Soft-edged but clear valve-combo thump for late-60s electric blues, slow or funky: half small amp, half direct line, warm enough to sit under the guitar and dry enough to groove.",
+  "goal": "Soft-edged but clear valve-combo thump for late-60s electric blues, slow or funky: mostly the direct sound of a flatwound Jazz Bass, with a little small valve amp behind it, dry enough to groove.",
   "status": "UNTESTED",
   "patchName": "Soul Blues",
   "note": "UNTESTED. Fingers, medium touch, dry and steady. The room and the guitar fill the space, not the bass.",
@@ -13,32 +13,38 @@
   "sources": [
     {"n": 1, "type": "engineer", "title": "Classic Tracks: B.B. King's The Thrill Is Gone (Mix; Bill Szymczyk)", "url": "https://www.mixonline.com/recording/classic-tracks-bb-kings-thrill-gone-365491", "opened": "2026-12-21"},
     {"n": 2, "type": "interview", "title": "Jerry Jemmott on playing with B.B. King (Guitar World)", "url": "https://www.guitarworld.com/artists/bassists/jerry-jemmott-on-playing-with-bb-king", "opened": "2026-12-21"},
-    {"n": 3, "type": "interview", "title": "Jerry Jemmott interview (For Bass Players Only)", "url": "https://forbassplayersonly.com/interview-jerry-jemmott/", "opened": "2026-12-21"}
+    {"n": 3, "type": "interview", "title": "Jerry Jemmott interview (For Bass Players Only)", "url": "https://forbassplayersonly.com/interview-jerry-jemmott/", "opened": "2026-12-21"},
+    {"n": 4, "type": "interview", "title": "Jerry Jemmott on The Thrill Is Gone (Chris Jisi, Guitar World, 2025)", "url": "https://www.guitarworld.com/artists/bassists/jerry-jemmott-bb-king-the-thrill-has-gone", "opened": "2026-12-21"}
   ],
   "claims": [
-    {"label": "CONFIRMED", "text": "On The Thrill Is Gone the bass was a mix of a direct line and an Ampeg B-15 in the room. Bass and drums were recorded together.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "On The Thrill Is Gone Jemmott played his 1964 Jazz Bass with La Bella flatwounds, direct and through an Ampeg B-15 in the room.", "sources": [4]},
+    {"label": "DISPUTED", "text": "What was recorded: Mix says the bass was a mix of the direct line and the B-15; Guitar World says he asked for only the direct signal to be recorded. This tone lets the direct line lead and keeps some amp.", "sources": [1, 4]},
+    {"label": "CONFIRMED", "text": "Bass and drums were recorded together.", "sources": [1]},
     {"label": "CONFIRMED", "text": "Jemmott describes the 1969 sessions as normally live, with charts. The strings on The Thrill Is Gone were added later.", "sources": [1, 2]},
-    {"label": "DISPUTED", "text": "Dates: Jemmott places the sessions in summer 1969; Mix puts the basic track of The Thrill Is Gone on a September evening and the album with Why I Sing the Blues earlier that year.", "sources": [1, 2]},
-    {"label": "CONFIRMED", "text": "Jemmott's main bass, a 1964 Fender Jazz, is on most of his recordings. No page says outright that it is on these two songs.", "sources": [3]},
+    {"label": "DISPUTED", "text": "Dates: Mix and the 2025 Guitar World article put The Thrill Is Gone in September 1969; Jemmott elsewhere places both songs in summer 1969. Mix has the album with Why I Sing the Blues out earlier that year.", "sources": [1, 2, 4]},
+    {"label": "DISPUTED", "text": "The bass: Guitar World says the 1964 Jazz Bass on The Thrill Is Gone was stolen soon afterwards. In a 2009 interview he still plays a '64 Jazz, used on most of his recordings. No page says whether it is the same one, or names the bass on Why I Sing the Blues.", "sources": [3, 4]},
     {"label": "CONFIRMED", "text": "In the passage about The Thrill Is Gone he calls his part a relentless samba groove.", "sources": [2]},
     {"label": "MY GUESS", "text": "Why I Sing the Blues is a faster, funkier song. It is here for the same player and period, as the second way to use the patch.", "sources": []},
-    {"label": "MY GUESS", "text": "How he plucked and stopped the notes. None of the opened pages describes it, so the playing tips are general advice for this feel.", "sources": []},
-    {"label": "CONFIRMED", "text": "In a later interview he says he uses Ken Smith Medium Slick Rounds on all his basses. His 1969 strings aren't named on any opened page.", "sources": [3]},
+    {"label": "CONFIRMED", "text": "His line on The Thrill Is Gone: a slide into the tonic, a pickup note that defines the part, and a two feel with an extra eighth note after one and three. He drops to a quarter note on beat two under the second solo.", "sources": [4]},
+    {"label": "CONFIRMED", "text": "He feels his sound comes from his fingers and the instrument.", "sources": [4]},
+    {"label": "MY GUESS", "text": "Where he plucked and whether he muted. No opened page says.", "sources": []},
+    {"label": "CONFIRMED", "text": "Later he changed to Ken Smith Medium Slick Rounds, by a 2009 interview; that says nothing about 1969.", "sources": [3]},
     {"label": "MY GUESS", "text": "That Why I Sing the Blues had the same amp and direct mix as The Thrill Is Gone. The recording details are only given for the latter.", "sources": []},
-    {"label": "MY GUESS", "text": "BLEND 50 for an even split, and every EQ and gain setting. Mix names the two signals but not the balance.", "sources": []},
-    {"label": "MY GUESS", "text": "The amp half is darkened to stand in for a 15-inch speaker without a tweeter. The direct half is left nearly as it is, so the note stays clear.", "sources": []}
+    {"label": "MY GUESS", "text": "BLEND 25 and every EQ and gain setting. No source gives the balance.", "sources": []},
+    {"label": "MY GUESS", "text": "The low-pass at 3.2 kHz stands in for old flatwounds on a bass with roundwounds.", "sources": []}
   ],
   "slots": [
-    {"effect": "high-eq", "why": "A light touch: takes a little new-string sizzle off both halves of the signal, and leaves the direct half clear.", "values": {"TYPE": "SHELF", "FREQ": "4.0 kHz", "GAIN": -2, "VOL": 80}},
-    {"effect": "fliptop", "why": "The Ampeg B-15 model. GAIN 42 is above the starting value of 30, so firm notes round off a little. BASS 6 is half its starting value of 12, because the direct half already carries lows. TREBLE -3, well under its starting value of 4, makes the amp the soft half. BLEND 50 is the direct line.", "values": {"BRIGHT": "OFF", "TREBLE": -3, "MID": 3, "BASS": 6, "GAIN": 42, "ULTRA": "OFF", "VOL": 68, "BLEND": 50}}
+    {"effect": "high-eq", "why": "First, so it darkens both the direct line and the amp: it takes the ring off roundwounds and leaves the finger front of a Jazz Bass with flatwounds. GAIN does nothing in LPF mode.", "values": {"TYPE": "LPF", "FREQ": "3.2 kHz", "GAIN": 0, "VOL": 80}},
+    {"effect": "fliptop", "why": "The Ampeg B-15 model, kept in the background: Jemmott asked for the direct signal only, while Mix heard some B-15 in the recording, so a quarter of amp sits between the two accounts. GAIN 32 is just above the starting value of 30, so it stays nearly clean. BASS 6 is half its starting value of 12. MID 3, up from 0, helps the moving eighth notes speak under the guitar. TREBLE 0 is flat, down from its starting value of 4.", "values": {"BRIGHT": "OFF", "TREBLE": 0, "MID": 3, "BASS": 6, "GAIN": 32, "ULTRA": "OFF", "VOL": 68, "BLEND": 25}},
+    {"effect": "low-eq", "why": "A small lift of the bottom on the whole signal, for the round weight that old flatwounds have over roundwounds (MY GUESS). It is the knob for the room: turn it down on a boomy stage.", "values": {"TYPE": "SHELF", "FREQ": "90 Hz", "GAIN": 2, "VOL": 80}}
   ],
-  "overflow": {"risk": "low", "note": "One EQ and one amp model."},
+  "overflow": {"risk": "low", "note": "Two EQs and one amp model."},
   "play": [
-    "Two fingers around the neck pickup, with a steady medium touch.",
-    "Stop each note just before the next beat; the groove is in the gaps.",
-    "Keep the same pattern going under the solo and let small sixteenth-note pushes do the moving."
+    "Two fingers around the neck pickup, with a steady medium touch (MY GUESS).",
+    "On The Thrill Is Gone, slide into the root and give the pickup note before it as much care as the root itself.",
+    "Think in two: long notes on one and three, each with a short eighth note after it. Under the second solo, drop to a single quarter note on beat two to give it room."
   ],
-  "myBass": "If your bass has two pickups, use both for a Jazz Bass kind of sound (MY GUESS); with one, roll the tone knob back a quarter. Both songs fit on the E string and up. The low B is best kept as a thumb rest.",
-  "tooMuddy": {"text": "Take low end out of the amp half.", "slot": 2, "knob": "BASS", "value": 1},
-  "tooThin": {"text": "More of the combo's low end.", "slot": 2, "knob": "BASS", "value": 10}
+  "myBass": "If your bass has two pickups, use both for a Jazz Bass kind of sound (MY GUESS); with one, roll the tone knob back a quarter. Both songs fit on the E string and up. The low B is best kept as a thumb rest. If you already use flatwounds, open the low-pass to 6.0 kHz.",
+  "tooMuddy": {"text": "Turn the lift into a small cut on the whole signal.", "slot": 3, "knob": "GAIN", "value": -2},
+  "tooThin": {"text": "More low end on the whole signal.", "slot": 3, "knob": "GAIN", "value": 5}
 }
