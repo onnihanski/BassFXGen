@@ -1,0 +1,47 @@
+{
+  "id": "cosmic-country",
+  "kind": "genre",
+  "name": "Alt-country with pick and sponge",
+  "goal": "Mid-tempo songs with acoustic guitars and six people playing live in one room: a boomy old bass with a pick and a sponge, short, woody and full, with a little space left for the others.",
+  "status": "UNTESTED",
+  "patchName": "Pick & Sponge",
+  "note": "UNTESTED. Half of this tone is a strip of sponge under the strings at the bridge. Without it, rest the side of your picking hand on the strings there.",
+  "references": [
+    {"song": "Many Worlds", "artist": "Wilco", "year": 2022, "player": "John Stirratt"},
+    {"song": "Country Song Upside-Down", "artist": "Wilco", "year": 2022, "player": "John Stirratt"}
+  ],
+  "sources": [
+    {"n": 1, "type": "article", "title": "John Stirratt on Wilco's Cruel Country (Ryan Madora, Guitar World, 2022)", "url": "https://guitarworld.com/features/john-stirrat-wilco-cruel-country", "opened": "2026-12-21"},
+    {"n": 2, "type": "engineer", "title": "In the studio with Wilco for Cruel Country: Tom Schick (Barbara Schultz, Mix, 2022)", "url": "https://www.mixonline.com/recording/music-production/in-the-studio-with-wilco-for-cruel-country", "opened": "2026-12-21"},
+    {"n": 3, "type": "article", "title": "Recording of August 2022: Cruel Country (Mike Mettler, Stereophile, 2022)", "url": "https://stereophile.com/content/recording-august-2022-cruel-country", "opened": "2026-12-21"},
+    {"n": 4, "type": "article", "title": "Wilco Live (Yellow) (Kevin Johnson, No Treble, 2026)", "url": "https://www.notreble.com/?p=115154", "opened": "2026-12-21"}
+  ],
+  "claims": [
+    {"label": "CONFIRMED", "text": "For mid-tempo, acoustic songs on this album he plays a Guild Starfire. With a pick and a sponge it has the full-range sound that suits a large ensemble. An Epiphone Embassy and a Rickenbacker of the 1980s are used too.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "With the fingers the Starfire has a strong bottom end, and with a pick a woody sustain. He says the second about the pick alone, not about the sponge.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "He looked for the boomiest basses he could find, because Jeff Tweedy played a lot of acoustic guitar and six people recorded at once. He left his Precisions out, because he found a lot of competing frequencies with them.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "He played a B-15 amp through the whole record. The engineer Tom Schick had an RE20 microphone on it, and a direct box that is made to sound like Motown.", "sources": [1, 2]},
+    {"label": "CONFIRMED", "text": "The album was recorded live at the band's own studio, with few overdubs.", "sources": [3]},
+    {"label": "CONFIRMED", "text": "Guitar World writes that on Many Worlds and Country Song Upside-Down he starts on the fifth or the third and works down to the root.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "No Treble calls his tone warm, in a piece about a later live album.", "sources": [4]},
+    {"label": "MY GUESS", "text": "That the Starfire, the pick and the sponge are on these two songs. No source gives a list by song.", "sources": []},
+    {"label": "MY GUESS", "text": "That it was the guitars and pianos that a Precision competed with, and where. He doesn't say.", "sources": []},
+    {"label": "MY GUESS", "text": "The strings. No opened page names them. We would take flatwounds or old roundwounds.", "sources": []},
+    {"label": "MY GUESS", "text": "All settings, and how much of the amp and the direct box is in the mix.", "sources": []}
+  ],
+  "slots": [
+    {"effect": "bass-parametric-eq", "why": "A small space for the acoustic guitars and pianos (MY GUESS for the place). It sits above the boom that he was looking for, so the bottom of your bass stays whole.", "values": {"FREQ": "500 Hz", "Q": 1, "GAIN": -3, "VOL": 82}},
+    {"effect": "solid-preamp", "why": "The direct box with the Motown colour (MY GUESS as a stand-in). HARMNIC goes from 50 to 64 and GAIN from 35 to 46 for warmth without dirt. LO at 120 Hz adds the boom of a hollow bass to a solid one, and a little HI at 2.4 kHz keeps the wood of the pick.", "values": {"GAIN": 46, "HARMNIC": 64, "LOTYPE": "SHELF", "LO-FREQ": "120 Hz", "LO": 10, "HI-FREQ": "2.4 kHz", "HI": 8, "VOL": 78}},
+    {"effect": "fliptop", "why": "The B-15 with its microphone. BLEND goes from 100 to 55, so that amp and direct box share the sound. BASS stays near its high starting value of 12 for the boom. TREBLE stays at its 4: the sponge takes enough of the top.", "values": {"BRIGHT": "OFF", "TREBLE": 4, "MID": 2, "BASS": 11, "GAIN": 28, "ULTRA": "OFF", "VOL": 70, "BLEND": 55}}
+  ],
+  "overflow": {"risk": "medium", "note": "An EQ, a preamp and an amp. If PROCESS OVERFLOW shows, take out the EQ first."},
+  "play": [
+    "Many Worlds: start the bar on the fifth and walk to the root, and let the others come to you.",
+    "Country Song Upside-Down: try the third as the first note, and keep the line simple enough to sing (our advice).",
+    "Use a medium pick and play lightly over the end of the neck. The sponge shortens the note, so you don't have to (our advice)."
+  ],
+  "myBass": "Neck pickup, tone knob at two thirds. Put a strip of soft sponge under the strings at the bridge, touching them lightly, the low B too. Take it out again with this patch off: the other tones need the open string.",
+  "tooMuddy": {"text": "Less boom from the amp, for a room that has its own.", "slot": 3, "knob": "BASS", "value": 5},
+  "tooThin": {"text": "More of the hollow boom, on the amp and the direct sound together.", "slot": 2, "knob": "LO", "value": 20},
+  "review": {"result": "PASS", "attempt": 3, "date": "2026-12-22", "scores": {"accuracy": 8, "specificity": 8, "usefulness": 8}, "objection": "The cut at 500 Hz is not tied to any source: he wanted a broad, full-range part and names no frequency, so a dip in the woody low middle of a damped, picked note partly works against the goal.", "weakest": "BASS PARAMETRIC EQ at 500 Hz, Q 1, GAIN -3: the only guessed effect in a chain whose other two have a documented counterpart. 400 Hz with -2 would be gentler.", "changedAfter": "Wording only: the approach on the two songs is given as the words of the Guitar World writer."}
+}
