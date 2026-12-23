@@ -1,0 +1,48 @@
+{
+  "id": "sunny-rock",
+  "kind": "genre",
+  "name": "Sunny soft rock, very old strings",
+  "goal": "A dark, warm and round fingerstyle bass on very old strings, straight into the desk, with a soft layer of distortion that thickens every note, and as many holes as notes.",
+  "status": "UNTESTED",
+  "patchName": "Blondie",
+  "note": "UNTESTED. Made to disappear into a song and to be missed when it stops. Add a wah only for an effect song.",
+  "references": [
+    {"song": "I've Been Down", "artist": "Haim", "year": 2020, "player": "Este Haim"},
+    {"song": "Lost Track", "artist": "Haim", "year": 2022, "player": "Este Haim"}
+  ],
+  "sources": [
+    {"n": 1, "type": "interview", "title": "Este Haim: It's funkier to concentrate on the notes you're not playing (Amit Sharma, Guitar World, 2020)", "url": "https://www.guitarworld.com/features/este-haim-its-funkier-to-concentrate-on-the-notes-youre-not-playing-rather-than-the-notes-you-are", "opened": "2026-12-21"},
+    {"n": 2, "type": "engineer", "title": "Inside Track: Haim, I've Been Down, with Ariel Rechtshaid and Rostam Batmanglij (Paul Tingen, Sound On Sound, 2020)", "url": "https://www.soundonsound.com/node/4922182?page=2", "opened": "2026-12-21"},
+    {"n": 3, "type": "interview", "title": "Este Haim: Back In The Spotlight (Jon D'Auria, Bass Magazine, 2022)", "url": "https://bassmagazine.com/artists/este-haim-back-in-the-spotlight", "opened": "2026-12-21"}
+  ],
+  "claims": [
+    {"label": "CONFIRMED", "text": "Her main bass is a Fender Precision from the 1970s that she calls Blondie. When she got it, its strings were about ten years old, and she refused to change them, to keep the dead sound. She doesn't play with a pick.", "sources": [1, 3]},
+    {"label": "CONFIRMED", "text": "Most of what she recorded in 2020 has no effects, apart from a wah on 3am. She plays a clean take first, and then they try the knobs of the amp and the bass together.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "On I've Been Down the bridge has a Fender Jazz and the rest a Höfner, both through a Tonecraft direct box. The bass has a compressor and a studio distortion plug-in, in a very simple chain.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "With Haim she leans towards clean and warm. On Lost Track the part is simple, about the main groove, with a round tone.", "sources": [3]},
+    {"label": "CONFIRMED", "text": "Her gear list of 2022 has an Ampeg SVT-type head and nickel roundwounds.", "sources": [3]},
+    {"label": "CONFIRMED", "text": "She likes space more than notes, and asks whether a part of a song needs a bass at all.", "sources": [1]},
+    {"label": "DISPUTED", "text": "The year of Blondie: 1975 in one interview and 1973 in another.", "sources": [1, 3]},
+    {"label": "DISPUTED", "text": "Which bass? She uses the Precision for everything, by her own account, but the session story of I've Been Down names a Höfner and a Jazz. We aim between them.", "sources": [2, 3]},
+    {"label": "MY GUESS", "text": "That she plays the bass on I've Been Down. The session story names the instruments and not the player.", "sources": []},
+    {"label": "MY GUESS", "text": "The chain of I've Been Down used for Lost Track too. Of that song we know only the solid Precision and the round tone.", "sources": []},
+    {"label": "MY GUESS", "text": "How strong the distortion is. The article only names the plug-in. The drive that is always on follows this song; most of the album has no effects by her account.", "sources": []},
+    {"label": "MY GUESS", "text": "All settings. No source gives any.", "sources": []}
+  ],
+  "slots": [
+    {"effect": "high-eq", "why": "The dead strings: nothing rings, and only the soft front of the finger is left. GAIN does nothing in LPF mode.", "values": {"TYPE": "LPF", "FREQ": "2.2 kHz", "GAIN": 0, "VOL": 83}},
+    {"effect": "di-5-preamp", "why": "The direct box, and no amp, as on I've Been Down. GAIN is under its 60 to stay clean, so that the colour comes from the next slot.", "values": {"GAIN": 48, "TONE": "OFF", "HICUT": "OFF", "VOL": 82}},
+    {"effect": "dual-compressor", "why": "The compressor of the session, in a gentle form. FREQ comes down from 1.5 kHz to 300 Hz, so that it holds the low notes and leaves the finger above them free (MY GUESS). HICOMP is far under its 24 for that reason.", "values": {"FREQ": "300 Hz", "LOCOMP": 16, "HICOMP": 8, "VOL": 76}},
+    {"effect": "rc-drive", "why": "The studio distortion, and what sets this tone apart from a plain old soul bass. It sits after the compressor so that every note gets the same amount (MY GUESS). GAIN is under its 58: single notes only get thicker, and two notes together growl. TREBLE is down from 52, so that no fizz comes back.", "values": {"GAIN": 42, "BASS": 54, "TREBLE": 36, "VOL": 53}}
+  ],
+  "overflow": {"risk": "low", "note": "A filter, a preamp, a compressor and a light drive."},
+  "play": [
+    "Fingers over the neck pickup, and lift the left hand to end each note on purpose (our advice).",
+    "I've Been Down: be the melody that pushes the song on, but only between the lines of the voice (the first half is how Bass Magazine hears her line, the second is our advice).",
+    "Lost Track: keep to the main groove, and don't add a fill before the last chorus (our advice)."
+  ],
+  "myBass": "Neck pickup or both, tone knob about half. With new strings a piece of foam at the bridge brings you closer than any knob.",
+  "tooMuddy": {"text": "Less low end in the drive.", "slot": 4, "knob": "BASS", "value": 40},
+  "tooThin": {"text": "More low end in the drive, where the thickness is made.", "slot": 4, "knob": "BASS", "value": 70},
+  "review": {"result": "PASS", "attempt": 2, "date": "2026-12-22", "scores": {"accuracy": 8, "specificity": 8, "usefulness": 8}, "objection": "The drive that is always on rests on one song, where the article names the plug-in but gives no amount. Her own words about the album are clean and warm, with no bells and whistles.", "weakest": "The low-pass sits before the drive, so the new overtones of the drive are held back only by its TREBLE knob.", "changedAfter": "Wording only: the word light was taken out of a claim, and the reach of the drive explained."}
+}
