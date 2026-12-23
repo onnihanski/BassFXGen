@@ -6,10 +6,10 @@ The first 15 use cases are the original list; 15 more were added to reach 30.
 Every tone is UNTESTED until Onni has played it on the pedal.
 
 <!-- progress -->
-**Passed so far: 72 of 15 genres, 32 of 30 use cases.** Scores are accuracy/specificity/usefulness.
+**Passed so far: 73 of 15 genres, 32 of 30 use cases.** Scores are accuracy/specificity/usefulness.
 <!-- /progress -->
 
-## Genres (83)
+## Genres (84)
 
 | # | id | Tone | Goal | Status |
 | --- | --- | --- | --- | --- |
@@ -96,6 +96,7 @@ Every tone is UNTESTED until Onni has played it on the pedal.
 | 81 | octave-finale | Gospel pop octave finale | Busy pop fills that grow to the end of a song: a bright, hi-fi bass with an octave pedal under it and a synth line stuck to it, as if a keyboard doubled the part. | passed, UNTESTED (8/8/8) |
 | 82 | two-head-punk | Bass amp plus guitar amp punk | Fast melodic punk with a pick: a guitar head, dirty in this version, laid over a cleaner bass stack and a direct line, so that each note has a hard, piano-like front between two walls of guitar. | passed, UNTESTED (9/8/8) |
 | 83 | sharp-prog | Angry 70s prog trio | Loud, sharp and dirty bass that fills half of a heavy trio: a Precision through a fuzz-wah that keeps its low end, with a hard, ringing top. | passed, UNTESTED (8/8/8) |
+| 84 | metalcore | Metalcore scoop with a pick | Breakdowns that hit from below but stay in front: an attacking, gritty preamp that keeps its low end, into a valve head with bass and treble up and the middle down, played with a pick on heavy strings. | passed, UNTESTED (9/8/8) |
 
 ## Use cases (41)
 

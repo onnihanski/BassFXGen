@@ -1,0 +1,48 @@
+{
+  "id": "metalcore",
+  "kind": "genre",
+  "name": "Metalcore scoop with a pick",
+  "goal": "Breakdowns that hit from below but stay in front: an attacking, gritty preamp that keeps its low end, into a valve head with bass and treble up and the middle down, played with a pick on heavy strings.",
+  "status": "UNTESTED",
+  "patchName": "Breakdown",
+  "note": "UNTESTED. The low middle is cut on purpose, so turn up until you feel it in the band. If the guitars swallow you, use the \"too thin\" tweak first.",
+  "references": [
+    {"song": "All That We Have", "artist": "Killswitch Engage", "year": 2013, "player": "Mike D'Antonio"},
+    {"song": "In Due Time", "artist": "Killswitch Engage", "year": 2013, "player": "Mike D'Antonio"}
+  ],
+  "sources": [
+    {"n": 1, "type": "interview", "title": "Killswitch Engage: Ironhearts & Redemption (Shawn Hammond, Premier Guitar, 2013)", "url": "https://www.premierguitar.com/artists/killswitch-engage-ironhearts-redemption-and-big-digits", "opened": "2026-12-21"},
+    {"n": 2, "type": "interview", "title": "Killswitch Engage's Mike D'Antonio (Hywel Davies, Guitar World, 2020)", "url": "https://guitarworld.com/features/killswitch-engages-mike-dantonio-i-use-less-midrange-these-days-so-i-can-get-that-really-sick-empty-low-funk-sound", "opened": "2026-12-21"},
+    {"n": 3, "type": "interview", "title": "Metal bass head to head: Trivium and Killswitch Engage (Charlie Griffiths, MusicRadar, 2014)", "url": "https://musicradar.com/news/bass/metal-bass-head-to-head-trivium-and-killswitch-engage-594806", "opened": "2026-12-21"},
+    {"n": 4, "type": "rig rundown", "title": "Killswitch Engage tour gallery (Evan Fortune, Mix, 2010)", "url": "https://www.mixonline.com/?p=64189", "opened": "2026-12-21"},
+    {"n": 5, "type": "interview", "title": "Mike D'Antonio (Mikolaj Sluzewski, TopGuitar.eu, 2013)", "url": "https://topguitar.eu/?p=501", "opened": "2026-12-21"}
+  ],
+  "claims": [
+    {"label": "CONFIRMED", "text": "In 2013 he plays an Ampeg SVT-VR valve head with bass and treble high and the middle low.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "He also uses a SansAmp RBI, a Tronographic Rusty Box preamp and an EBS MultiComp compressor. He likes that the Rusty Box doesn't lose the low end, and says that it acts like a compressor and an overdrive.", "sources": [1, 5]},
+    {"label": "CONFIRMED", "text": "In 2013 he plays with a 1.14 mm pick on strings of .055 to .120. In 2014 he says that he has moved to lighter picks.", "sources": [1, 3]},
+    {"label": "CONFIRMED", "text": "The bass is far more up front on the album of 2013 than before, and he says that it is because they loved the tone of the Rusty Box.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "In 2014 the hall gets two sounds from him: a clean one from the head and a distorted one.", "sources": [3]},
+    {"label": "CONFIRMED", "text": "On the tour of 2010 no microphone stood at his cabinet. Three direct lines were used instead: an Avalon box, a SansAmp and the output of the head.", "sources": [4]},
+    {"label": "CONFIRMED", "text": "Some Ampeg cabinets have a murk that he does not want.", "sources": [5]},
+    {"label": "CONFIRMED", "text": "In 2020 he wants punch, lots of treble and a lot less middle, for a sick, empty, low funk sound.", "sources": [2]},
+    {"label": "DISPUTED", "text": "How much middle. In 2013 he keeps it low on the amp but calls the sound of his bass a mid-range drilling one. In 2014 he uses more middle, less bass and more attack, and in 2020 a lot less middle again. This patch follows 2013, the year of the songs: a preamp with middle, and an amp without.", "sources": [1, 2, 3, 5]},
+    {"label": "MY GUESS", "text": "That his amp settings of the stage are also on the two songs. Of the recording we only know that the Rusty Box is behind the sound.", "sources": []},
+    {"label": "MY GUESS", "text": "All settings, and the order of his pedals.", "sources": []}
+  ],
+  "slots": [
+    {"effect": "multiband-compressor", "why": "Zoom's EBS MultiComp, the one he owns. It comes first and holds the low notes of the heavy strings even before the grit.", "values": {"COMP": 42, "LOTHR": 40, "HITHR": 58, "VOL": 34}},
+    {"effect": "bass-driver-preamp", "why": "The Rusty Box, and the heart of the patch: a SansAmp model stands in for it (MY GUESS). MID goes from 50 to 62 at 1.0 kHz and PRESENC from 40 to 58, for the drilling attack of the pick. GAIN 70 is over its 60 for an overdrive that also squeezes. BLEND 64 puts it in front of the clean note, and the clean third keeps the low end.", "values": {"BASS": 46, "TREBLE": 46, "PRESENC": 58, "BLEND": 64, "GAIN": 70, "VOL": 55, "MID-FREQ": "1.0 kHz", "MID": 62}},
+    {"effect": "ampg-svt", "why": "His head the way he sets it: bass and treble high, middle low. The cut sits at 500 Hz, under the attack of the preamp, where the murk of the cabinets may live (MY GUESS). GAIN is low, because the head is his clean sound.", "values": {"BASS": 5, "MID-FREQ": "500 Hz", "MID": -4, "TREBLE": 6, "GAIN": 24, "ULTRA": "OFF", "VOL": 64, "BLEND": 100}}
+  ],
+  "overflow": {"risk": "high", "note": "A compressor, a preamp and an SVT. If PROCESS OVERFLOW shows, take out the compressor first."},
+  "play": [
+    "All That We Have: hit every string hard with a stiff pick, straight down on the slow parts, and stop the notes together with the guitars (our advice).",
+    "In Due Time: alternate strokes for the fast parts, and let the low notes of the chorus ring to the end (our advice).",
+    "Rest the side of your hand on the bridge for the breakdowns, so that each stroke is a thud with a click on it (our advice)."
+  ],
+  "myBass": "Both pickups, or the neck one alone for more punch, tone knob fully open. Your low B gives the low tunings of this style without detuning. Use a pick of 1 mm or more, and strings that are not dead.",
+  "tooMuddy": {"text": "Less bass from the amp, so that the kick drum gets through.", "slot": 3, "knob": "BASS", "value": 1},
+  "tooThin": {"text": "Takes the cut away, and with it the hole between two guitars.", "slot": 3, "knob": "MID", "value": 0},
+  "review": {"result": "PASS", "attempt": 2, "date": "2026-12-22", "scores": {"accuracy": 9, "specificity": 8, "usefulness": 8}, "objection": "The name promises a scoop, but the settings only half deliver it: the preamp pushes the middle up at 1.0 kHz while the amp cuts 4 dB at 500 Hz, so it is a dip in the low middle and not a really low middle.", "weakest": "AMPG SVT MID -4 at 500 Hz: timid for a player who leaves the middle low with bass and treble high. MID -7 would make the hole audible and the too-thin tweak stronger.", "changedAfter": "Wording only: the note says low middle, and a paraphrase got back the word funk."}
+}
