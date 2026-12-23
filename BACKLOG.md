@@ -6,10 +6,10 @@ The first 15 use cases are the original list; 15 more were added to reach 30.
 Every tone is UNTESTED until Onni has played it on the pedal.
 
 <!-- progress -->
-**Passed so far: 96 of 15 genres, 35 of 30 use cases.** Scores are accuracy/specificity/usefulness.
+**Passed so far: 97 of 15 genres, 35 of 30 use cases.** Scores are accuracy/specificity/usefulness.
 <!-- /progress -->
 
-## Genres (106)
+## Genres (107)
 
 | # | id | Tone | Goal | Status |
 | --- | --- | --- | --- | --- |
@@ -119,6 +119,7 @@ Every tone is UNTESTED until Onni has played it on the pedal.
 | 104 | heavy-post-punk | Heavy post-punk, one clean and one hot | A battering, dirty bass that is as loud as the guitars and still hits like a drum: a hot, broken-up preamp into a Fender amp that is giving way, and some clean signal kept beside both. | passed, UNTESTED (9/8/8) |
 | 105 | dream-pop | Hypnotic dream-pop chorus bass | A bright, clear bass that carries a hazy song by repeating itself: a chorus that is always on and slowly moving, a trace of overdrive so that the notes have a dirty edge, and no reverb to hide in. | passed, UNTESTED (8/8/8) |
 | 106 | art-jazz-rock | Art jazz-rock, sticky fretless | A thick, buoyant fretless sound that sticks to the notes like caramel but keeps every pitch clear, for busy lines that a singer can sing over: a fretless, darker strings and a big Ampeg. | passed, UNTESTED (9/8/8) |
+| 107 | new-orleans-funk | New Orleans funk, dull strings | A fat, dead-stringed bass that leaves holes on purpose: half of it straight into the desk, half through a Fender Bassman on the edge, with a hollow knock in the middle of each note. | passed, UNTESTED (9/8/8) |
 
 ## Use cases (44)
 

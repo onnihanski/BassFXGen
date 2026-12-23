@@ -1,0 +1,52 @@
+{
+  "id": "new-orleans-funk",
+  "kind": "genre",
+  "name": "New Orleans funk, dull strings",
+  "goal": "A fat, dead-stringed bass that leaves holes on purpose: half of it straight into the desk, half through a Fender Bassman on the edge, with a hollow knock in the middle of each note.",
+  "status": "UNTESTED",
+  "patchName": "Leave Holes",
+  "note": "UNTESTED. The sound is half strings, half silence. If yours are new, turn the tone knob down to a third, or take 4.5kHz in slot 1 to -7 and 10kHz to -10, but not both.",
+  "references": [
+    {"song": "Africa", "artist": "The Meters", "year": 1974, "player": "George Porter Jr."},
+    {"song": "Cissy Strut", "artist": "The Meters", "year": 1969, "player": "George Porter Jr."}
+  ],
+  "sources": [
+    {"n": 1, "type": "interview", "title": "George Porter Jr. on his favorite Meters bassline (Chris Jisi, Guitar World, 2026)", "url": "https://www.guitarworld.com/artists/bassists/george-porter-jr-favorite-meters-bassline", "opened": "2026-12-21"},
+    {"n": 2, "type": "interview", "title": "The Meters: George Porter Jr. bass history (Nick Wells, Guitar World, 2024)", "url": "https://www.guitarworld.com/features/the-meters-george-porter-jr-bass-history", "opened": "2026-12-21"},
+    {"n": 3, "type": "interview", "title": "I would never play a bass that has brand new strings (Nick Wells, Guitar World, on inkl)", "url": "https://inkl.com/news/i-would-never-play-a-bass-that-has-brand-new-strings-my-strings-only-leave-the-bass-when-they-break-how-george-porter-jr-helped-put-funk-on-the-musical-map-with-the-meters", "opened": "2026-12-21"},
+    {"n": 4, "type": "interview", "title": "George Porter Jr., Top Dog of New Orleans Funk Bass (Joe Charupakorn, Premier Guitar, 2021)", "url": "https://www.premierguitar.com/artists/bassists/george-porter-jr", "opened": "2026-12-21"},
+    {"n": 5, "type": "interview", "title": "The Art of Open Space: George Porter Jr. in Conversation (Tom Moon, Tidal, 2021)", "url": "https://tidal.com/magazine/article/george-porter-jr-in-conversation/1-79714", "opened": "2026-12-21"}
+  ],
+  "claims": [
+    {"label": "CONFIRMED", "text": "Africa was cut live at Sea-Saint in 1974. The bass was recorded direct and through a Fender Bassman 50 head with a 2x15 cabinet, which stood in an alcove between the studio and an outside door.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "On Africa he plays a Precision put together from two, a 1970s body and a 1963 neck, with Fender half-round strings.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "Cissy Strut was recorded on another bass, a Gibson EB-2.", "sources": [3]},
+    {"label": "CONFIRMED", "text": "He changes a string only when it breaks. He likes strings that are old and dull, and would never play a bass with a brand new set.", "sources": [3]},
+    {"label": "CONFIRMED", "text": "He plays with the thumb for a fatter sound and moves towards the neck for the real fat bottom end. Behind the pickup he gets a gonk that is still fat. His fingers are faster but have less bottom.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "He says he can't slap because of weak wrists, and snaps the string for accents.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "The space matters as much as the notes to him. What you don't play makes the pocket.", "sources": [1, 5]},
+    {"label": "CONFIRMED", "text": "On Africa he stays out of the way of the backbeat, leans forward a little, and slides up to the octave and the seventh in the first verse, to spice up the repetition.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "On Funkify Your Life, from the late years of the band, the article hears an envelope filter and his snaps.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "His strings of 2021 are D'Addarios from .055 to .105. By then his amps are Aguilar Tone Hammers.", "sources": [4]},
+    {"label": "MY GUESS", "text": "That thumb and gonk are on these two songs. He describes them as his ways to change the tone, not for a certain track.", "sources": []},
+    {"label": "MY GUESS", "text": "Zoom's Bassman 100 for his Bassman 50, and the frequency of the gonk.", "sources": []},
+    {"label": "MY GUESS", "text": "One patch for two recordings with different basses. The settings follow Africa. Cissy Strut has a darker, rounder bass: close the tone knob to about a third for it.", "sources": []},
+    {"label": "MY GUESS", "text": "Whether this is his main Precision of 2021. That one is listed with a neck of 1973, so either the year or the bass differs.", "sources": []},
+    {"label": "MY GUESS", "text": "All settings. No source gives any.", "sources": []}
+  ],
+  "slots": [
+    {"effect": "bass-graphic-eq", "why": "Half-rounds, probably old, and the gonk in one. 4.5 and 10 kHz go down moderately, because your own old strings and tone knob do the other part. The push at 500 Hz gives the hollow knock that he gets behind the pickup, so that a dull bass can still be heard. It is before the amp, so that the amp gets a dull string and barks at the knock first.", "values": {"50Hz": 0, "120Hz": 1, "400Hz": 1, "500Hz": 4.5, "800Hz": 1, "4.5kHz": -3, "10kHz": -6, "VOL": 80}},
+    {"effect": "b-man100", "why": "The Bassman and the direct line, half and half. BASS goes up from 50 for the 2x15 cabinet. GAIN comes down from 55, so that only the hard notes push it. TREBLE comes down from 63, as his strings give the amp little to make bright. MID goes down a little from 55, to leave the knock alone in the middle.", "values": {"BASS": 60, "MID-FREQ": "250 Hz", "MID": 50, "TREBLE": 52, "GAIN": 46, "DEEP": "OFF", "VOL": 62, "BLEND": 50}}
+  ],
+  "overflow": {"risk": "low", "note": "One EQ and an amp (MY GUESS). Slots 3 to 5 are free for an envelope filter, which he used later."},
+  "play": [
+    "Thumb near the end of the neck for the fat notes, thumb behind the pickup for the gonk. Change between them inside one groove (the mix is our advice). Fingers are for speed and have less bottom.",
+    "Stop each note with the left hand on purpose. Count the rests as loudly as the notes (our advice).",
+    "Africa: keep the figure simple, lean a little forward, and add a slide up to the octave only now and then.",
+    "Cissy Strut: play the riff together with the guitar as one instrument, and tightly."
+  ],
+  "myBass": "Neck pickup or both, the oldest strings you have, tone knob about two thirds. The low B isn't part of this sound; use that string as a thumb rest.",
+  "tooMuddy": {"text": "Less of the big cabinet.", "slot": 2, "knob": "BASS", "value": 44},
+  "tooThin": {"text": "More body around the knock. The big cabinet is already full, so don't add more BASS there.", "slot": 1, "knob": "400Hz", "value": 4},
+  "review": {"result": "PASS", "attempt": 2, "date": "2026-12-22", "scores": {"accuracy": 9, "specificity": 8, "usefulness": 8}, "objection": "The gonk push at 500 Hz is the character of the patch, yet its frequency and its presence on either song are guesses. Porter describes it as a playing position, so a player who already plucks with the thumb behind the pickup gets it twice. The file labels these guesses.", "weakest": "The too-thin tweak: 400Hz at 4 beside 500Hz at 4.5 makes one broad hump, which may sound boxy and not fuller.", "changedAfter": "Only wording was softened after the pass, and one guess about his main bass was added."}
+}
