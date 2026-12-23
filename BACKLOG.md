@@ -6,10 +6,10 @@ The first 15 use cases are the original list; 15 more were added to reach 30.
 Every tone is UNTESTED until Onni has played it on the pedal.
 
 <!-- progress -->
-**Passed so far: 86 of 15 genres, 32 of 30 use cases.** Scores are accuracy/specificity/usefulness.
+**Passed so far: 87 of 15 genres, 32 of 30 use cases.** Scores are accuracy/specificity/usefulness.
 <!-- /progress -->
 
-## Genres (96)
+## Genres (97)
 
 | # | id | Tone | Goal | Status |
 | --- | --- | --- | --- | --- |
@@ -109,6 +109,7 @@ Every tone is UNTESTED until Onni has played it on the pedal.
 | 94 | afro-jazz | Balafon mute, Afro-jazz | A quick, muted finger tone that knocks like a wooden balafon: round but not deep, dry at the end of each note, and clear enough for fast lines on five strings. | passed, UNTESTED (8/8/8) |
 | 95 | filter-soul | Neo-soul with flats and a loud filter | A round flatwound Precision line for neo-soul, with an envelope filter that sits heavily in the mix: it says a round wow and not a sharp quack, and you still hear the note under it. | passed, UNTESTED (9/8/8) |
 | 96 | sunny-rock | Sunny soft rock, very old strings | A dark, warm and round fingerstyle bass on very old strings, straight into the desk, with a soft layer of distortion that thickens every note, and as many holes as notes. | passed, UNTESTED (8/8/8) |
+| 97 | post-metal | Post-metal, pitch-shifter chorus | A melodic bass high above heavy guitars: a cold doubled shimmer that comes from two slightly different pitches and not from a chorus, with a long echo behind it and the low end kept out of the blur. | passed, UNTESTED (8/8/8) |
 
 ## Use cases (41)
 
