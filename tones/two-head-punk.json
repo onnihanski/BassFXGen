@@ -1,0 +1,46 @@
+{
+  "id": "two-head-punk",
+  "kind": "genre",
+  "name": "Bass amp plus guitar amp punk",
+  "goal": "Fast melodic punk with a pick: a guitar head, dirty in this version, laid over a cleaner bass stack and a direct line, so that each note has a hard, piano-like front between two walls of guitar.",
+  "status": "UNTESTED",
+  "patchName": "Two Heads",
+  "note": "UNTESTED. For fast eighth notes with a pick. BLEND on CLEAR DRIVER trades the clean bass for the guitar head: more head is also less low end.",
+  "references": [
+    {"song": "Los Angeles Is Burning", "artist": "Bad Religion", "year": 2004, "player": "Jay Bentley"},
+    {"song": "Sinister Rouge", "artist": "Bad Religion", "year": 2004, "player": "Jay Bentley"}
+  ],
+  "sources": [
+    {"n": 1, "type": "interview", "title": "Jay Bentley of Bad Religion (Jonathan Herrera, Guitar World, from Bass Player, July 2004)", "url": "https://guitarworld.com/features/bad-religion-jay-bentley", "opened": "2026-12-21"},
+    {"n": 2, "type": "rig rundown", "title": "Rig Rundown: Bad Religion (Perry Bean, Premier Guitar, 2019)", "url": "https://www.premierguitar.com/gear/rig-rundown-bad-religion", "opened": "2026-12-21"},
+    {"n": 3, "type": "engineer", "title": "Joe Barresi on recording Bad Religion (Guitar Edge, 2010, copy on The Bad Religion Page)", "url": "https://www.thebrpage.net/media/item.asp?itemID=479", "opened": "2026-12-21"},
+    {"n": 4, "type": "interview", "title": "Interview with Jay Bentley (Don Mitchell, epiphone.com, 2009, copy on The Bad Religion Page)", "url": "https://www.thebrpage.net/media/item.asp?itemID=349", "opened": "2026-12-21"}
+  ],
+  "claims": [
+    {"label": "CONFIRMED", "text": "In the studio he used an Ampeg SVT, an old Orange guitar head and a direct signal. He says that a bass amp together with a guitar amp gets a piano-like quality that makes the bass clearer.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "He says that clarity is crucial, because the guitars of the band are heavily distorted.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "Attack is the most important thing to him, and at that speed he says a pick is the way to go. He never liked playing with his fingers in this band.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "Up to 2004 he recorded every record since 1988 with one Fender Precision. He calls it a 1978, and the 2019 rig page has a 1977 with a DiMarzio pickup, a Badass bridge and no knobs.", "sources": [1, 2]},
+    {"label": "CONFIRMED", "text": "In 2019 he was on an Orange bass head. His tone had got lost in the mix, after the guitarists had moved toward P-90 pickups, and he had long used Ampegs. The band uses no pedals.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "In 2009 he said that there is no room for a natural sounding bass on stage with this band.", "sources": [4]},
+    {"label": "CONFIRMED", "text": "For the record of 2010 the producer Joe Barresi had him bring his stage rig, because that was the sound he wanted to try to keep.", "sources": [3]},
+    {"label": "CONFIRMED", "text": "The blend is his studio method. On stage in 2004 he used just an SVT and an old Schecter, and in 2009 a modified Epiphone Jack Casady.", "sources": [1, 4]},
+    {"label": "MY GUESS", "text": "That all three signals are on these two songs. He describes his studio method while the album of these songs was new, and names no song for it.", "sources": []},
+    {"label": "MY GUESS", "text": "All settings, how loud the guitar head was against the SVT, and that the Orange was the dirty one and the SVT the cleaner one. He says neither.", "sources": []},
+    {"label": "MY GUESS", "text": "That a chain can stand for his blend. He runs two amps and a direct line side by side, and the pedal runs effects one after the other. Here the direct bass and the SVT come first and the dirty head is laid over both.", "sources": []}
+  ],
+  "slots": [
+    {"effect": "ampg-svt", "why": "The SVT, with the direct bass as the other 30 percent. It is first, so that this direct line is really clean. GAIN is low, since the grit comes from the other head here (MY GUESS). BASS is only a little up, so that fast eighths stay apart, and MID 4 at 1.6 kHz with TREBLE 3 gives the front of the note.", "values": {"BASS": 2, "MID-FREQ": "1.6 kHz", "MID": 4, "TREBLE": 3, "GAIN": 26, "ULTRA": "OFF", "VOL": 68, "BLEND": 70}},
+    {"effect": "clear-driver-preamp", "why": "The Orange guitar head (MY GUESS as a stand-in: the B2 FOUR has no guitar amps). Zoom says that this preamp, mixed with the original sound, gives a clear distortion without phase interference, which suits a blend like his. Its 58 percent of dry sound is the SVT and the direct bass before it. BASS goes far down from 53, because a guitar head has little low end. MID goes from 350 Hz to 900 Hz and up to 70, where the pick knocks. TREBLE and PRESENC stay just under their starting values, to hold back fizz. BLEND 42 keeps more than half of the sound clean.", "values": {"BASS": 22, "MID-FREQ": "900 Hz", "MID": 70, "TREBLE": 54, "PRESENC": 30, "BLEND": 42, "GAIN": 66, "VOL": 52}}
+  ],
+  "overflow": {"risk": "medium", "note": "A preamp with its own EQ and an SVT. If PROCESS OVERFLOW shows, take out the SVT and keep the preamp (MY GUESS)."},
+  "play": [
+    "Down and up strokes with a stiff pick, close to the bridge pickup, all equally hard. The attack is the sound, so do not brush the string (our advice on the pick and the place).",
+    "Los Angeles Is Burning: stay on steady eighths and move only where the voice leaves room. He wants to complement the song without stepping on anyone's toes, and listens to the voice above all.",
+    "Sinister Rouge: play it at half speed first, and speed up only when every note still has the same front (our advice)."
+  ],
+  "myBass": "Both pickups, or the neck one alone if it is nearer to a Precision. Volume and tone fully open: his own Precision has no knobs at all. Fresh roundwounds (our advice). Keep the low B damped with the palm.",
+  "tooMuddy": {"text": "Less low end from the SVT, which feeds both the clean and the dirty sound.", "slot": 1, "knob": "BASS", "value": -3},
+  "tooThin": {"text": "More bottom from the SVT, before the dirty head.", "slot": 1, "knob": "BASS", "value": 6},
+  "review": {"result": "PASS", "attempt": 3, "date": "2026-12-22", "scores": {"accuracy": 9, "specificity": 8, "usefulness": 8}, "objection": "The heart of the patch, a dirty Orange guitar head over a cleaner SVT, is a guess: he says only that he blended an SVT, an old Orange guitar head and a direct signal, and calls neither amp dirty.", "weakest": "The top of CLEAR DRIVER PREAMP: the dirty head should bring the hard front of the pick, yet TREBLE and PRESENC are just under their starting values. PRESENC 42 with GAIN 58 would be clearer.", "changedAfter": "Wording only: two paraphrases moved closer to the sources, and the reason for TREBLE and PRESENC added."}
+}
