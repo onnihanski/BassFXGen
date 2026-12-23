@@ -6,10 +6,10 @@ The first 15 use cases are the original list; 15 more were added to reach 30.
 Every tone is UNTESTED until Onni has played it on the pedal.
 
 <!-- progress -->
-**Passed so far: 66 of 15 genres, 32 of 30 use cases.** Scores are accuracy/specificity/usefulness.
+**Passed so far: 68 of 15 genres, 32 of 30 use cases.** Scores are accuracy/specificity/usefulness.
 <!-- /progress -->
 
-## Genres (74)
+## Genres (76)
 
 | # | id | Tone | Goal | Status |
 | --- | --- | --- | --- | --- |
@@ -87,6 +87,8 @@ Every tone is UNTESTED until Onni has played it on the pedal.
 | 72 | memphis-soul | Memphis soul on a guitar amp | A flatwound Precision through a quiet guitar amp, with some direct sound under it: boxy, warm and dry, with every note exactly as long as it should be. | BLOCKED: Failed four reviews: accuracy stayed under 8. The famous one-speaker amp belongs to earlier sessions, and no source tells which amp was on the reference songs. |
 | 73 | piano-rock | Piano rock with a singing bass | A forceful bass in the space that a piano leaves: amp and direct together, punchy enough to lead the mix, and levelled a little so that grace notes and high fills sit near the hard notes. | passed, UNTESTED (8/8/8) |
 | 74 | nail-metal | Nail and pad metal on a five-string | Modern metal on a five-string with fingers only: down with the pad for weight, back with the nail for scrape, through an Ampeg on the edge of growl that leaves the low B clear under two guitars. | passed, UNTESTED (8/8/8) |
+| 75 | feather-pick | Feather-light pick funk | Fast sixteenths with a loosely held pick on flatwounds: a small, exact point on each note with a pillow behind it, dry and even, and never hit hard. | passed, UNTESTED (8/8/8) |
+| 76 | retro-crunch | Flatwound crunch for retro rock | Flatwounds with the tone knob wide open, through a tube direct box and an old 50-watt Fender amp: mellow at the bottom, a little growl on top when you dig in, and a hard squeeze tucked under the finished sound. | passed, UNTESTED (8/8/8) |
 
 ## Use cases (41)
 

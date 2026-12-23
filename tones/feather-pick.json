@@ -1,0 +1,48 @@
+{
+  "id": "feather-pick",
+  "kind": "genre",
+  "name": "Feather-light pick funk",
+  "goal": "Fast sixteenths with a loosely held pick on flatwounds: a small, exact point on each note with a pillow behind it, dry and even, and never hit hard.",
+  "status": "UNTESTED",
+  "patchName": "Feather Pick",
+  "note": "UNTESTED. The touch is the tone. If the pick clacks, hold it looser before you turn any knob.",
+  "references": [
+    {"song": "I Get High on You", "artist": "Sly Stone", "year": 1975, "player": "Bobby Vega"},
+    {"song": "All of My Life", "artist": "Joe Satriani", "year": 2015, "player": "Bobby Vega"}
+  ],
+  "sources": [
+    {"n": 1, "type": "interview", "title": "Bobby Vega: I'm totally blessed (Mike Brooks, MusicRadar, 2019)", "url": "https://musicradar.com/news/bobby-vega-sly-and-the-family-stonesantana-im-totally-blessed", "opened": "2026-12-21"},
+    {"n": 2, "type": "interview", "title": "Bobby Vega on the pick (Bass Player staff, Guitar World, 2020)", "url": "https://www.guitarworld.com/features/bobby-vega-i-wasnt-that-consistent-with-my-fingers-so-i-got-dexterity-and-stamina-from-the-pick", "opened": "2026-12-21"},
+    {"n": 3, "type": "interview", "title": "Sketches of Bob: an interview with Bobby Vega (Kevin Johnson, No Treble, 2013)", "url": "https://www.notreble.com/?p=30989", "opened": "2026-12-21"},
+    {"n": 4, "type": "interview", "title": "Bobby Vega on pick playing, tone and strings (Kevin Johnson, No Treble, 2026)", "url": "https://www.notreble.com/?p=112816", "opened": "2026-12-21"}
+  ],
+  "claims": [
+    {"label": "CONFIRMED", "text": "On I Get High on You he played a 1965 Jazz bass with Guild flatwounds and a pick, through a Countryman direct box and a Fender Twin Reverb. It was the first take, and he was imitating Rocco Prestia.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "For a softer sound he holds the pick lightly, and gets a pillowy sound with his skin and muting. A lighter touch makes the articulation better.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "To go faster he takes a heavy pick and lightens the grip.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "The article names All of My Life as proof that his pick reaches the warmest corners of tone.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "He strikes with the fat side of the pick, so that he can choose how much of the pick is heard. His main pick is a medium one, a 0.73 Dunlop Tortex, which gives him the most sounds.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "He never hits as hard as he can in the studio, and lets the engineers set the rest.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "The pick, the fingers and the thumb each make the note land at a different time. A note with a pick is a little faster, with a direct point.", "sources": [3, 4]},
+    {"label": "CONFIRMED", "text": "He says that he cannot get What Is Hip to sound right with his fingers, and tells it as part of why he took up the pick.", "sources": [3]},
+    {"label": "CONFIRMED", "text": "On his own amps he uses only the volume knobs. He sets his main bass flat, but adds a little bass on some thinner Jazz basses.", "sources": [3]},
+    {"label": "CONFIRMED", "text": "Later he plays D'Addario nickel strings, and phosphor bronze on his Ribbecke. The flatwounds are documented for the track of 1975.", "sources": [1, 2, 3]},
+    {"label": "MY GUESS", "text": "How the direct box and the amp were balanced on the record, that a compressor was used, and all settings.", "sources": []}
+  ],
+  "slots": [
+    {"effect": "high-eq", "why": "Turns roundwounds towards flatwounds. A shelf and not a low-pass, because the point of the pick must stay, only smaller.", "values": {"TYPE": "SHELF", "FREQ": "3.0 kHz", "GAIN": -4, "VOL": 82}},
+    {"effect": "low-eq", "why": "The pillow: 150 Hz is where a muted note has its body (MY GUESS). It is before the amp, so it lifts the direct sound and the amp alike.", "values": {"TYPE": "SHELF", "FREQ": "150 Hz", "GAIN": 3, "VOL": 78}},
+    {"effect": "b-man100", "why": "The Fender Twin, by the nearest Fender amp on the pedal, with the direct box beside it. BLEND 46 is close to half and half (MY GUESS). GAIN is far down from 55, because a light touch should stay clean. BASS and TREBLE stay where Zoom starts them, as the closest thing to an amp with its tone knobs left alone (MY GUESS). MID is a small lift at 1.6 kHz, where a pick on dull strings has its point (MY GUESS).", "values": {"BASS": 50, "MID-FREQ": "1.6 kHz", "MID": 60, "TREBLE": 63, "GAIN": 28, "DEEP": "OFF", "VOL": 62, "BLEND": 46}},
+    {"effect": "160-compressor", "why": "Not from a source (MY GUESS). Muted sixteenths with a light hand are quiet, so THRSHLD goes down from -22 to reach them, and RATIO is mild.", "values": {"THRSHLD": -26, "RATIO": 3, "KNEE": "SOFT", "VOL": 84}}
+  ],
+  "overflow": {"risk": "medium", "note": "Two EQs, an amp and a compressor. If PROCESS OVERFLOW shows, take out the compressor."},
+  "play": [
+    "Hold the pick so loosely that it could almost fall, and strike with its rounded shoulder and not the tip. Start with a medium pick. For real speed, take a heavier one and hold it lighter still.",
+    "Rest the skin of the palm on the strings near the bridge. Lift it a little when a note should speak (our advice).",
+    "Play sixteenths with strict down and up strokes at half your loudest level. Speed comes from less tension (our advice)."
+  ],
+  "myBass": "Both pickups, tone knob fully open or nearly so. With real flatwounds, switch the first slot off. The low B is welcome: the article praises his pick tone down to the B string. Play it with the loosest grip and a light palm, and mute it when you are not on it.",
+  "tooMuddy": {"text": "Less bottom under the mute, on both halves of the sound.", "slot": 2, "knob": "GAIN", "value": -2},
+  "tooThin": {"text": "More pillow under the point.", "slot": 2, "knob": "GAIN", "value": 5},
+  "review": {"result": "PASS", "attempt": 3, "date": "2026-12-22", "scores": {"accuracy": 8, "specificity": 8, "usefulness": 8}, "objection": "It overlaps with the blocked tight pick tone: the same player, the same main song and nearly the same job. It survives because the chain and the voicing differ, with body at 150 Hz and a clean Fender-type amp beside the direct sound.", "weakest": "The compressor has no source. It comes after a low boost, so the pillow may drive it and pull down the small point of the pick. THRSHLD -20 with RATIO 2.5 would be lighter.", "changedAfter": "Wording only: What Is Hip, the 1.6 kHz lift and the resting palm are marked more carefully."}
+}
