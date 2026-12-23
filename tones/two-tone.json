@@ -1,0 +1,55 @@
+{
+  "id": "two-tone",
+  "kind": "genre",
+  "name": "2-Tone, straight into the desk",
+  "goal": "A deep, tense ska bass that stands alone when everything else is muted: straight into a small mixing desk, a touch of compression, no amp, aimed at a Sly and Robbie bottom.",
+  "status": "UNTESTED",
+  "patchName": "Town Is Empty",
+  "note": "UNTESTED. Dry on purpose, so that others can have the echo (that the bass on the record is dry is MY GUESS). For Why?, tune the E string down to D, or use your low B string.",
+  "references": [
+    {"song": "Ghost Town", "artist": "The Specials", "year": 1981, "player": "Horace Panter"},
+    {"song": "Why?", "artist": "The Specials", "year": 1981, "player": "Horace Panter"}
+  ],
+  "sources": [
+    {"n": 1, "type": "engineer", "title": "John Collins, A Producer's Story (2-tone.info)", "url": "https://2-tone.info/?p=3004", "opened": "2026-12-21"},
+    {"n": 2, "type": "engineer", "title": "Classic Tracks: The Specials 'Ghost Town' (Richard Buskin, Sound On Sound, 2011)", "url": "https://www.soundonsound.com/techniques/classic-tracks-specials-ghost-town", "opened": "2026-12-21"},
+    {"n": 3, "type": "interview", "title": "The Specials' Horace Panter (Simon Price, MusicRadar, 2019)", "url": "https://www.musicradar.com/news/the-specials-horace-panter-people-used-to-go-you-and-brad-are-a-great-rhythm-section-but-everybodys-the-rhythm-section", "opened": "2026-12-21"},
+    {"n": 4, "type": "interview", "title": "The Specials' Horace Panter (Neil Kulkarni, Guitar World, 2022)", "url": "https://www.guitarworld.com/features/the-specials-horace-panter", "opened": "2026-12-21"},
+    {"n": 5, "type": "article", "title": "Bass Transcription: Horace Panter's Bass Line on Ghost Town (Tim Fletcher, No Treble, 2018)", "url": "https://www.notreble.com/?p=53201", "opened": "2026-12-21"}
+  ],
+  "claims": [
+    {"label": "CONFIRMED", "text": "The producer of Ghost Town, John Collins, had Panter plug straight into the mixer. He was after a Sly and Robbie sound.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "Bass and drums each went on their own mono track of an eight-track machine, so that the bass could be muted without the drums.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "The studio had a Soundcraft Series II desk, whose sweet sound its engineer praises, and only a pair of ADR compressors as outboard gear.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "At the end of Ghost Town, Collins muted everything but bass, drums and backing vocals, as in dub.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "Why? is from the same sessions. Collins asked for a line that goes down at the end of each phrase, and Panter tuned his E string down a tone for the low D.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "Collins mixed at home with an equaliser and a compressor that he had built himself.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "He had a borrowed dbx 165 compressor for the mix as well.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "Asked which bass is heard on the early Specials records, Panter names a 1972 Precision.", "sources": [3]},
+    {"label": "CONFIRMED", "text": "In 2019, asked about amps and not about records, he says that he likes a sound with a lot of middle, which cuts through without much volume. With the Specials he mostly used Ampeg.", "sources": [3]},
+    {"label": "CONFIRMED", "text": "In 2022 he is after just one sound for the bass and doesn't change basses for every song.", "sources": [4]},
+    {"label": "CONFIRMED", "text": "In the verses of Ghost Town he often avoids the root of the chord, and the line leaves space.", "sources": [5]},
+    {"label": "CONFIRMED", "text": "Jerry Dammers wrote the bass line of Ghost Town.", "sources": [3]},
+    {"label": "MY GUESS", "text": "That the 1972 Precision, which he names for the early Specials records, is also the bass on these two songs of 1981, and that he played them with his fingers. The sources we opened don't say.", "sources": []},
+    {"label": "MY GUESS", "text": "Which compressor the bass went through: the ADR, the home-made one or the dbx 165. Zoom models a relative of the last, a dbx 160A, so we chose that one.", "sources": []},
+    {"label": "MY GUESS", "text": "Zoom's model of an old Neve preamp for the Soundcraft desk. Both have transformers at the input; the pedal has no Soundcraft.", "sources": []},
+    {"label": "MY GUESS", "text": "That some of the middle he likes in 2019 suits a record of 1981. The record's own documented aim is the Sly and Robbie sound, so the low end comes first here and the middle second.", "sources": []},
+    {"label": "MY GUESS", "text": "That the bass itself is dry in the mix. The sources tell of echo and reverb in the mix, but not of any on the bass.", "sources": []},
+    {"label": "MY GUESS", "text": "All settings. No source gives any.", "sources": []}
+  ],
+  "slots": [
+    {"effect": "1073-preamp", "why": "The desk that he plugged into. BASS goes up from 0 at 55 Hz for the deep reggae bottom that the producer was after. MID goes up less than half way at 700 Hz, down from 1.6 kHz, so that you still hear the notes at low volume when the bass is alone with the drums. TREBLE at 10 kHz only takes off hiss and string noise; the round front comes from the tone knob and older strings. GAIN comes down from 50 to stay clean.", "values": {"GAIN": 35, "BASS-F": "55 Hz", "BASS": 10, "MID-F": "700 Hz", "MID": 14, "TRBL-F": "10 kHz", "TREBLE": -16, "VOL": 72}},
+    {"effect": "160-compressor", "why": "The compressor of a small studio (which one is a guess). The threshold goes down from -22 and the knee to SOFT, so that every note is held a little and the line walks at one height when it is alone.", "values": {"THRSHLD": -28, "RATIO": 4, "KNEE": "SOFT", "VOL": 84}}
+  ],
+  "overflow": {"risk": "low", "note": "A preamp and a compressor (MY GUESS). There is room for a delay in slot 3 when you want to play the dub part of the song."},
+  "play": [
+    "Fingers over the pickup, medium force, and stop each note before the offbeat of the guitar and the organ (our advice).",
+    "Ghost Town: learn the climbing intro slowly. It moves through the notes of each chord and not from root to root.",
+    "Why?: let the line go down at the end of the phrase, and hold the low D right up to the next one (our advice).",
+    "Play with a drummer only and mute the rest. If the song still works, the sound is right (our advice)."
+  ],
+  "myBass": "Neck pickup or both, tone knob about half, strings that are not new. With your low B you don't need to retune for the low D: third fret on the B string.",
+  "tooMuddy": {"text": "Less of the lowest notes, where a room booms. The middle keeps the line clear.", "slot": 1, "knob": "BASS", "value": -6},
+  "tooThin": {"text": "More body in the low middle, where small speakers still play the bass.", "slot": 1, "knob": "MID", "value": 24},
+  "review": {"result": "BLOCKED", "attempt": 4, "date": "2026-12-22", "scores": {"accuracy": 8, "specificity": 7, "usefulness": 7}, "objection": "A near-flat clean preamp plus a mild 4:1 compressor would suit almost any genre, and it reuses both shaping blocks of new-romantic without that tone's amp.", "weakest": "Slot 1, TREBLE -16 at 10 kHz as the only darkening: the round front is left to the player's tone knob and old strings.", "reason": "The record is documented as a bass plugged straight into the desk, so there is little for the pedal to add: four versions were judged too close to other tones or too generic."}
+}

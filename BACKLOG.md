@@ -9,7 +9,7 @@ Every tone is UNTESTED until Onni has played it on the pedal.
 **Passed so far: 99 of 15 genres, 35 of 30 use cases.** Scores are accuracy/specificity/usefulness.
 <!-- /progress -->
 
-## Genres (109)
+## Genres (110)
 
 | # | id | Tone | Goal | Status |
 | --- | --- | --- | --- | --- |
@@ -122,6 +122,7 @@ Every tone is UNTESTED until Onni has played it on the pedal.
 | 107 | new-orleans-funk | New Orleans funk, dull strings | A fat, dead-stringed bass that leaves holes on purpose: half of it straight into the desk, half through a Fender Bassman on the edge, with a hollow knock in the middle of each note. | passed, UNTESTED (9/8/8) |
 | 108 | spacious-prog-metal | Spacious prog metal, double thumb | Low-tuned slap and riffs that growl and still have a clean bottom: a light optical compressor meant to keep most of the first hit, clean lows and distorted highs side by side, and no amp. | passed, UNTESTED (8/8/8) |
 | 109 | electro-rap-rock | Rap-rock under samples | A bass that glues loud guitars, a DJ and samples together from underneath: clean, valve amp and dirt at the same time, held to a narrow place so that everything else has space. | passed, UNTESTED (8/8/8) |
+| 110 | two-tone | 2-Tone, straight into the desk | A deep, tense ska bass that stands alone when everything else is muted: straight into a small mixing desk, a touch of compression, no amp, aimed at a Sly and Robbie bottom. | BLOCKED: The record is documented as a bass plugged straight into the desk, so there is little for the pedal to add: four versions were judged too close to other tones or too generic. |
 
 ## Use cases (44)
 
