@@ -1,0 +1,55 @@
+{
+  "id": "alt-metal",
+  "kind": "genre",
+  "name": "Alternative metal, two chains that comb",
+  "goal": "A very thick, angry distorted bass whose middle keeps moving: the sound of one bass split into two distorted chains, a deep one and one through a wah, that rub against each other.",
+  "status": "UNTESTED",
+  "patchName": "Two Chains",
+  "note": "UNTESTED. Slot 3 moves the comb by itself, slowly. If it sounds like a flanger effect and not like a moving wall, turn its DEPTH down.",
+  "references": [
+    {"song": "Starve", "artist": "Rollins Band", "year": 1997, "player": "Melvin Gibbs"},
+    {"song": "The End of Something", "artist": "Rollins Band", "year": 1997, "player": "Melvin Gibbs"}
+  ],
+  "sources": [
+    {"n": 1, "type": "interview", "title": "Melvin Gibbs (Tape Op, issue 54, July/August 2006, the free excerpt)", "url": "https://tapeop.com/interviews/54/melvin-gibbs", "opened": "2026-12-21"},
+    {"n": 2, "type": "rig rundown", "title": "Love and Sockets: Mesa/Boogie Big Block 750, Melvin Gibbs's amp (Ted Drozdowski, Premier Guitar, 2021)", "url": "https://www.premierguitar.com/pro-advice/love-and-sockets/mesa-boogie-big-block-750-bass-head", "opened": "2026-12-21"},
+    {"n": 3, "type": "interview", "title": "Heavy Metal Be-Bop #4: Interview with Melvin Gibbs (Invisible Oranges)", "url": "https://www.invisibleoranges.com/?p=39900", "opened": "2026-12-21"},
+    {"n": 4, "type": "reference", "title": "Come In and Burn (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Come_In_and_Burn", "opened": "2026-12-21"},
+    {"n": 5, "type": "article", "title": "Come In and Burn, album review (DeBaser)", "url": "https://en.debaser.it/rollins-band/come-in-and-burn/review", "opened": "2026-12-21"},
+    {"n": 6, "type": "interview", "title": "The 10 best Rollins Band songs, chosen by Chris Haskett (Louder)", "url": "https://www.loudersound.com/features/the-10-best-rollins-band-songs-chosen-by-chris-haskett", "opened": "2026-12-21"}
+  ],
+  "claims": [
+    {"label": "CONFIRMED", "text": "On Come In and Burn he had two amps and a sub, and two chains. One always went to the sub through two distortions. The other went through a wah to the high side, and was distorted too.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "The two chains together made a combing effect, which he says sounds like panning in headphones. The producer and the engineer doubted it at first.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "He says that on the records that people think sound good, there was much more of the low end of the bass and much less of the mid. He likes that. But he also likes the bass to cut, almost like a heavy metal guitar.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "Of his amps he says that he wanted a thick Brooklyn tone and something that sounds angry at the same time.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "He used a Basis M-2000 amp first and the Mesa/Boogie Big Block 750 after it. He doesn't use the overdrive of the Big Block, but pedals: a Big Muff, a Bogner Burnley or a Protone.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "He changed to a Yamaha wah, because the first one lost low end. On the tour of the album before, Weight, he had a 2x18, a 2x15 and a 4x10 cabinet at once, with the 18s for the low end.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "His main bass in 2021 is an active five-string from Michael Tobias.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "He says that he likes super-thick bass, and that Larry Graham's distortion influenced him more than Chris Squire's.", "sources": [3]},
+    {"label": "CONFIRMED", "text": "Starve and The End of Something were the singles of Come In and Burn, 1997, with Gibbs on bass. For Starve the producer asked for a hardcore song in dropped D.", "sources": [4]},
+    {"label": "CONFIRMED", "text": "A reviewer describes Starve as a wall of sound from bass and drums, a descent into hell. In The End of Something Rollins whispers over a funky bass.", "sources": [5]},
+    {"label": "CONFIRMED", "text": "The guitarist, Chris Haskett, says that Gibbs brought a different kind of depth, and that his playing brought a lot of space to the songs.", "sources": [6]},
+    {"label": "MY GUESS", "text": "That both chains are on these two songs. He tells of the album, not of single songs.", "sources": []},
+    {"label": "MY GUESS", "text": "The slow flanger in place of the wah chain. The pedal can't run two chains side by side. A comb is a row of notches, and a flanger makes a real one. His notches moved with his foot; ours move alone.", "sources": []},
+    {"label": "MY GUESS", "text": "Which distortions, bass and amps he used on the album. The Big Muff is from his later list. We found no source for his strings, or for pick or fingers on these songs.", "sources": []},
+    {"label": "MY GUESS", "text": "All settings. No source gives any.", "sources": []}
+  ],
+  "slots": [
+    {"effect": "rc-drive", "why": "The first of the two distortions. It is low, down from 58, because its job is to push the fuzz and not to add its own fizz. BASS goes up from 48 and TREBLE down from 52, so that the low end gets into the fuzz first, as in his chain for the sub.", "values": {"GAIN": 34, "BASS": 58, "TREBLE": 40, "VOL": 56}},
+    {"effect": "new-york-muff-fuzz", "why": "The second distortion, and the one that he names: a Big Muff. SUSTAIN comes down from 70, because slot 1 already pushes it. BALANCE 78 keeps some of the first drive beside it, so that the note keeps its bottom and its front.", "values": {"SUSTAIN": 58, "TONE": 46, "BALANCE": 78, "VOL": 62}},
+    {"effect": "bass-vintage-flanger", "why": "The combing. LOCUT goes from 60 to 280 Hz, so that the low end stays still, as his chain to the sub did, and only the upper part moves. It must be after the distortions, because a comb is only heard in a sound that is full of overtones. RESO comes down from 8 and RATE from 7: you should hear the middle turn over slowly, not a jet plane.", "values": {"DEPTH": 40, "RATE": 3, "RESO": 3, "LOCUT": "280 Hz"}},
+    {"effect": "bass-graphic-eq", "why": "The balance that he likes: 120 Hz comes up for the thick part, and the low middle goes down at 400 and 500 Hz. 800 Hz stays where it is, because the comb is heard there. 4.5 kHz goes up a little for the cut that he also wants, and 10 kHz goes down against fizz.", "values": {"50Hz": 2, "120Hz": 4, "400Hz": -4, "500Hz": -2, "800Hz": 0, "4.5kHz": 3, "10kHz": -4, "VOL": 80}}
+  ],
+  "overflow": {"risk": "medium", "note": "Two drives, a flanger and an EQ (MY GUESS). If the pedal shows PROCESS OVERFLOW, drop slot 1 and set SUSTAIN of slot 2 to 70."},
+  "play": [
+    "Leave space. The sound is so thick that few notes are enough (our advice).",
+    "Starve: hard, simple hits together with the drums. Stop the strings with your palm between the hits, so that the wall has edges (our advice).",
+    "The End of Something: play it softly and with groove under the quiet voice. A softer hand gives less fuzz, and the slow comb is easier to hear (our advice).",
+    "In headphones the movement is clearest. Set slot 3 there, and then check it with a band."
+  ],
+  "myBass": "Bridge and neck pickups together, or a P-type pickup, tone knob open. For the low D of dropped D, use fret 3 of your B string and leave the E string in tune.",
+  "tooMuddy": {"text": "Less of the thick low part, so that kick and bass stay apart.", "slot": 4, "knob": "120Hz", "value": 0},
+  "tooThin": {"text": "Gives the low middle back, for a small speaker or a loud guitar.", "slot": 4, "knob": "400Hz", "value": 1},
+  "review": {"result": "PASS", "attempt": 2, "date": "2026-12-22", "scores": {"accuracy": 8, "specificity": 8, "usefulness": 8}, "objection": "The moving comb is the whole identity of the patch, yet the flanger is set timidly: DEPTH, RATE and RESO are all below the starting values. The EQ also cuts 400 and 500 Hz, where the comb should be heard, so it may come across as a dark fuzz with little movement.", "weakest": "The flanger at DEPTH 40, RATE 3, RESO 3 with the -4 dB at 400 Hz after it. DEPTH 55 and RESO 5 with 400 Hz at -2 would make the notches easier to hear.", "changedAfter": "Only wording was softened after the review: the dates of his gear, and what is not known about strings and technique."}
+}

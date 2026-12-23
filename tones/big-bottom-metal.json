@@ -1,0 +1,43 @@
+{
+  "id": "big-bottom-metal",
+  "kind": "genre",
+  "name": "Four-rig big-bottom metal",
+  "goal": "A picked metal bass that you hear under two walls of guitar: deep weight, a valve rumble in the middle, a rough edge from guitar cabinets, and the click of a pick.",
+  "status": "UNTESTED",
+  "patchName": "Big Bottom",
+  "note": "UNTESTED. Listen to it with a loud guitar. Alone it may sound too full in the middle, which is the part that the guitars would otherwise cover.",
+  "references": [
+    {"song": "Holier Than Thou", "artist": "Metallica", "year": 1991, "player": "Jason Newsted"},
+    {"song": "Sad But True", "artist": "Metallica", "year": 1991, "player": "Jason Newsted"}
+  ],
+  "sources": [
+    {"n": 1, "type": "interview", "title": "Jason Newsted, 1991 (Karl Coryat, Bass Player, republished by Guitar World)", "url": "https://www.guitarworld.com/features/jason-newsted-metallica-black-album-interview-1991", "opened": "2026-12-21"},
+    {"n": 2, "type": "engineer", "title": "Classic Tracks: Metallica's Enter Sandman, with Bob Rock and Randy Staub (Sarah Benzuly, Mix)", "url": "https://www.mixonline.com/?p=61235", "opened": "2026-12-21"},
+    {"n": 3, "type": "interview", "title": "Jason Newsted: the way that I played and lived my life finally took its toll (Stephen Hill, Metal Hammer, 2022, republished by Louder)", "url": "https://www.loudersound.com/features/jason-newsted-the-way-that-i-played-and-lived-my-life-finally-took-its-toll", "opened": "2026-12-21"}
+  ],
+  "claims": [
+    {"label": "CONFIRMED", "text": "He played a 1981 four-string Spector on every song but The Unforgiven, with a pick, right over the pickup.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "His sound was a mix: a Trace Elliot GP11 preamp taken direct, SWR SM-400s for the lows, SVT heads with 8x10 cabinets for the middle rumble, and old Marshall guitar cabinets for the upper mids.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "Angrier songs such as Holier Than Thou had an equal mix of everything, plus extra direct sound. Slow ones had more SWR and SVT.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "On the album before, the guitars swallowed the bass. Here he filled in the middle instead of cutting it.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "Bob Rock put an SSL compressor across the drums and bass, and left the guitars out of it. He says that this gives the record its weight.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "On Sad But True he doubled the guitar riffs, because the song needed it. [1] The song was his highlight of the album, for its weight.", "sources": [3]},
+    {"label": "MY GUESS", "text": "The mix for Sad But True, which effect stands in for which rig, and all settings.", "sources": []}
+  ],
+  "slots": [
+    {"effect": "dark-overdrive", "why": "The guitar cabinets, for a rough edge in the upper mids. The pedal has only one amp slot, so an overdrive takes that part. BLEND 45 is near the equal mix of Holier Than Thou. GAIN goes down from 60, and ATTACK FLAT keeps the click of the pick from getting too sharp.", "values": {"GAIN": 36, "ATTACK": "FLAT", "BLEND": 45, "VOL": 78}},
+    {"effect": "ampg-svt", "why": "The SVT heads. MID at 450 Hz is the rumble that he gives to them. GAIN is a bit over 30, for a valve edge. BLEND 52 is about half and half. What passes beside the amp has the overdrive in it, so it is his direct sound only in part.", "values": {"BASS": 2, "MID-FREQ": "450 Hz", "MID": 6, "TREBLE": 2, "GAIN": 40, "ULTRA": "OFF", "VOL": 66, "BLEND": 52}},
+    {"effect": "low-eq", "why": "The SWR heads for the lows: clean weight that doesn't push the SVT, because it comes after it.", "values": {"TYPE": "SHELF", "FREQ": "80 Hz", "GAIN": 4, "VOL": 74}},
+    {"effect": "160-compressor", "why": "Stands in for the SSL compressor. It can only hold the bass and not the drums with it (MY GUESS).", "values": {"THRSHLD": -24, "RATIO": 4, "KNEE": "SOFT", "VOL": 84}}
+  ],
+  "overflow": {"risk": "medium", "note": "A drive, an amp, an EQ and a compressor. If the pedal refuses, leave out the EQ and set the BASS of the amp to 6."},
+  "play": [
+    "A pick, over the pickup, and always in the same spot. That exact spot is what he aimed for.",
+    "On most songs, lock to the drums and not to the guitar. He says that bass and drums should be a rhythm section.",
+    "For Holier Than Thou, try short, hard downstrokes. Sad But True: follow the guitar riff note for note, and turn the BLEND of the first slot down to 30 for more weight."
+  ],
+  "myBass": "Both pickups up, tone knob full. For notes below E he put on the lower strings of a five-string set, so your low B does that job without retuning: Sad But True goes down to D (MY GUESS).",
+  "tooMuddy": {"text": "Takes the added weight out from under the kick drum.", "slot": 3, "knob": "GAIN", "value": 0},
+  "tooThin": {"text": "More of the valve rumble in the middle, where he filled the gap.", "slot": 2, "knob": "MID", "value": 10},
+  "review": {"result": "PASS", "attempt": 2, "date": "2026-12-22", "scores": {"accuracy": 8, "specificity": 9, "usefulness": 8}, "objection": "Half of the overdriven signal passes beside the amp, so the patch may give raw pedal fizz where the record has the middle of guitar cabinets. There is no separate clean path for the extra direct sound.", "weakest": "BLEND 52 on the amp lets much of the overdrive skip it. BLEND 70 with the overdrive at 40 might sound more like cabinets.", "changedAfter": "Wording only: drums instead of kick drum, and the low D is marked as a guess."}
+}

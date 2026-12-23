@@ -1,0 +1,50 @@
+{
+  "id": "epic-prog",
+  "kind": "genre",
+  "name": "Epic prog metal, round until you dig in",
+  "goal": "A resonant six-string prog bass that is round when you play softly and gets a fiery overtone when you play hard, clear enough for fast lines in unison with a guitar and for a bass break alone.",
+  "status": "UNTESTED",
+  "patchName": "Fire Overtone",
+  "note": "UNTESTED. The change must come from your hand. If soft notes are dirty already, turn GAIN of slot 2 down.",
+  "references": [
+    {"song": "Enigma Machine", "artist": "Dream Theater", "year": 2013, "player": "John Myung"},
+    {"song": "Behind the Veil", "artist": "Dream Theater", "year": 2013, "player": "John Myung"}
+  ],
+  "sources": [
+    {"n": 1, "type": "interview", "title": "John Myung talks touring, technique and tone (Stuart Clayton, MusicRadar, 2014)", "url": "https://musicradar.com/news/bass/john-myung-talks-touring-technique-and-tone-594846", "opened": "2026-12-21"},
+    {"n": 2, "type": "rig rundown", "title": "Rig Rundown: Dream Theater's John Myung (Premier Guitar, 2011)", "url": "https://www.premierguitar.com/gear/rig-rundown-dream-theaters-john-myung", "opened": "2026-12-21"},
+    {"n": 3, "type": "rig rundown", "title": "Rig Rundown: John Petrucci and John Myung (Ted Drozdowski, Premier Guitar, 2019)", "url": "https://www.premierguitar.com/gear/rig-rundown-dream-theaters-john-petrucci-and-john-myung-2019?rebelltitem=2", "opened": "2026-12-21"},
+    {"n": 4, "type": "interview", "title": "John Myung: Balancing Act (Freddy Villano, Bass Magazine, 2019)", "url": "https://bassmagazine.com/issues/issue-4/john-myung-balancing-act/", "opened": "2026-12-21"}
+  ],
+  "claims": [
+    {"label": "CONFIRMED", "text": "On the album of 2013 he had an MXR compressor, a Mesa Boogie Grid Slammer drive, a valve preamp, a direct box and a Demeter cabinet. When he played louder, the bass broke up into a fiery overtone; when he laid back, it was a nice round tone. He names the compressor and the Grid Slammer together as where the fire came from; that it is mostly the Grid Slammer is our reading.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "He names the bass breaks in Enigma Machine, Illumination Theory and Behind the Veil.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "He says that with a really resonant tone you don't have to play much to feel satisfied, and that the tone led him to the lines. He calls his valve preamp resonant and warm.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "He plays with his fingers, mostly three. Different fingers hit the string differently, and he uses that.", "sources": [1, 4]},
+    {"label": "CONFIRMED", "text": "He leaves the tone knobs of the bass alone. In 2011 only the volume knob works, and both pickups are mixed equally. For the album of 2013 he had two basses with different pickups, and in 2014 he tells of a switch with four wirings. In 2019 he says that this switch, or another tuning, changes the tone most.", "sources": [1, 2, 4]},
+    {"label": "CONFIRMED", "text": "The basses are six-string Music Man Bongos. The strings are .032 to .130, Ernie Ball Slinkys in 2019.", "sources": [2, 4]},
+    {"label": "CONFIRMED", "text": "In 2011 his amp path had an optical compressor and a valve preamp from Demeter.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "In 2019 the Grid Slammer is always on, the MXR compressor takes off some of the first hit, and a Little Labs Voice of God, a resonance box, sets the low end.", "sources": [3]},
+    {"label": "MY GUESS", "text": "That the rig of these two songs works like the one of 2019. The Voice of God is named for 2019 only.", "sources": []},
+    {"label": "MY GUESS", "text": "Zoom's 1176 and Tube Screamer models in place of his MXR compressor and the Grid Slammer. The pedal has neither.", "sources": []},
+    {"label": "MY GUESS", "text": "Zoom's Neve-type preamp in place of his Demeter valve preamp, which it doesn't have either.", "sources": []},
+    {"label": "MY GUESS", "text": "Where the resonance sits, 100 Hz, and all other settings. No source gives any.", "sources": []}
+  ],
+  "slots": [
+    {"effect": "1176-limiter", "why": "It stands in for the MXR compressor, which takes off some of the first hit. This is a fast type, so it can catch that hit. INPUT is a little under its 40, because a hard squeeze would take away the difference between soft and loud that this tone lives on.", "values": {"INPUT": 36, "RATIO": "4:1", "RELEASE": 20, "OUTPUT": 40}},
+    {"effect": "bass-ts-drive", "why": "The Grid Slammer, always on. GAIN comes down from 74 to 38, to the point where a soft note stays round and a hard one catches fire. BALANCE 62, down from 80, keeps the clean low notes of a six-string under it. TONE is a little up, for the overtone.", "values": {"GAIN": 38, "TONE": 60, "BALANCE": 62, "VOL": 80}},
+    {"effect": "bass-parametric-eq", "why": "The resonance. It is after the drive, so that the low end rings and doesn't distort. The lift at 100 Hz is broad, so that it helps many notes and not only one. It lets a single line stand by itself in a bass break.", "values": {"FREQ": "100 Hz", "Q": 1, "GAIN": 3.5, "VOL": 78}},
+    {"effect": "1073-preamp", "why": "It stands in for the valve preamp that he calls warm and the glue of the sound (MY GUESS). The lift at 700 Hz is the warm, round middle that you hear when you lay back, and it makes fast lines readable beside a guitar. TREBLE comes down a little, so that the fire of slot 2 stays an overtone and not a fizz.", "values": {"GAIN": 35, "BASS-F": "55 Hz", "BASS": 0, "MID-F": "700 Hz", "MID": 14, "TRBL-F": "10 kHz", "TREBLE": -8, "VOL": 74}}
+  ],
+  "overflow": {"risk": "medium", "note": "A compressor, a drive, an EQ and a preamp (MY GUESS). If the pedal shows PROCESS OVERFLOW, drop slot 4."},
+  "play": [
+    "Find the point first: play one note softly and then hard, and set GAIN of slot 2 so that only the hard one burns.",
+    "Three fingers in strict order for the fast lines, as lightly as you can. The compressor and the drive make a light touch loud enough (our advice).",
+    "Enigma Machine: light hand while you double the guitar, hard hand in the bass break (our advice).",
+    "Behind the Veil: let the notes ring in the break, and leave space. That is what the resonance is for (our advice)."
+  ],
+  "myBass": "Both pickups at the same level, as in his rig of 2011, tone knob open, and leave the knobs alone. Your low B reaches as deep as you need here. He has a sixth, thinner string above; play those highest parts further up on your G string.",
+  "tooMuddy": {"text": "Takes the resonance away, for a room that rings by itself.", "slot": 3, "knob": "GAIN", "value": 0},
+  "tooThin": {"text": "More of the clean low note under the overtone.", "slot": 2, "knob": "BALANCE", "value": 45},
+  "review": {"result": "PASS", "attempt": 2, "date": "2026-12-22", "scores": {"accuracy": 8, "specificity": 8, "usefulness": 8}, "objection": "The whole idea is that the hand controls the break-up, yet a limiter sits before the drive at almost its default INPUT (36 against 40), so it may flatten the difference between soft and hard that should light slot 2.", "weakest": "Slot 1 at INPUT 36. INPUT 28 with OUTPUT 48 would only touch the hardest hits and leave slot 2 a clearer difference.", "changedAfter": "Only wording was made more exact after the review."}
+}

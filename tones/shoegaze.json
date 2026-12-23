@@ -1,0 +1,45 @@
+{
+  "id": "shoegaze",
+  "kind": "genre",
+  "name": "Shoegaze drive under a wall",
+  "goal": "An angry overdrive that never lets go of the low end, with a crisp top, so that a moving bass line holds up a wall of blurred guitars.",
+  "status": "UNTESTED",
+  "patchName": "Under Walls",
+  "note": "UNTESTED. Dry on purpose: the guitars bring the echo and the reverb. Judge the drive with the whole band playing, because alone it sounds too rough.",
+  "references": [
+    {"song": "Charm Assault", "artist": "Ride", "year": 2017, "player": "Steve Queralt"},
+    {"song": "Lannoy Point", "artist": "Ride", "year": 2017, "player": "Steve Queralt"}
+  ],
+  "sources": [
+    {"n": 1, "type": "interview", "title": "Steve Queralt talks Ride's Weather Diaries (Bass Guitar Magazine, MusicRadar, 2017)", "url": "https://www.musicradar.com/news/steve-queralt-talks-rides-weather-diaries-i-used-a-four-string-steinberger-bass-for-a-lot-of-the-recording", "opened": "2026-12-21"},
+    {"n": 2, "type": "interview", "title": "Reverb Soundcheck: Ride (Jess Mayhew, Reverb News, 2015)", "url": "https://reverb.com/news/reverb-soundcheck-ride", "opened": "2026-12-21"},
+    {"n": 3, "type": "interview", "title": "The making of Weather Diaries, by the drummer Loz Colbert (The Line of Best Fit, 2017)", "url": "https://thelineofbestfit.com/features/reference-points/ride-making-of-weather-diaries", "opened": "2026-12-21"},
+    {"n": 4, "type": "reference", "title": "Weather Diaries (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Weather_Diaries", "opened": "2026-12-21"}
+  ],
+  "claims": [
+    {"label": "CONFIRMED", "text": "Much of the bass on Weather Diaries has overdrive or distortion on it, for character.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "His first choice of overdrive is a Boss ODB-3, with loads of bottom end and a nice crisp top. In 2015 he already praises how much of the sub bass it keeps.", "sources": [1, 2]},
+    {"label": "CONFIRMED", "text": "He also uses a Wampler Low Blow, for recording too.", "sources": [1, 2]},
+    {"label": "CONFIRMED", "text": "He owns a Malekko B:Assmaster with an angry, buzzing tone.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "On the album the bass went through a small Ampeg Portaflex and a direct box.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "Much of it is played on a four-string Steinberger, which he says has a cool, angry sound and no dead spots. On stage he plays a Music Man StingRay from 1990 through Ampeg SVTs.", "sources": [1, 2]},
+    {"label": "CONFIRMED", "text": "One of the biggest tips he ever got was to stroke the strings and not pluck them. He plays roundwounds and loves them nearly new. He always tries to add something to the root notes.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "Charm Assault is the first song that the band made for this album with the producer Erol Alkan. Alan Moulder mixed the album.", "sources": [3, 4]},
+    {"label": "MY GUESS", "text": "That the ODB-3 is the drive on these two songs. He says that much of the album is driven, and does not name a pedal or a song.", "sources": []},
+    {"label": "MY GUESS", "text": "All settings. No source gives any.", "sources": []}
+  ],
+  "slots": [
+    {"effect": "bass-over-drive", "why": "Zoom's model of his Boss ODB-3, and the voice of the patch. GAIN goes from 0 to 40 for an angry drive that still follows a melody. TONE goes from 20 to 54 for the crisp top. BALANCE 60 leaves the rest clean, which helps to keep the bottom end he praises.", "values": {"GAIN": 40, "TONE": 54, "BALANCE": 60, "VOL": 80}},
+    {"effect": "fliptop", "why": "The small Portaflex with the direct sound beside it, as on the album. BRIGHT is ON for the hard, even front of a Steinberger, which a wooden bass lacks (MY GUESS), with TREBLE down from 4 to make up for it. GAIN is under its 30, because the pedal makes the dirt. BASS comes down from 12 to 9, as the pedal already keeps a lot of bottom. MID 3 lets the line be followed under the guitars.", "values": {"BRIGHT": "ON", "TREBLE": 3, "MID": 3, "BASS": 9, "GAIN": 24, "ULTRA": "OFF", "VOL": 70, "BLEND": 60}}
+  ],
+  "overflow": {"risk": "low", "note": "A drive and an amp."},
+  "play": [
+    "Stroke the strings with the soft part of the fingertips, close together and even, and let the drive make the noise.",
+    "Charm Assault: keep the song moving with steady notes, and move only where the chord turns (our advice).",
+    "Lannoy Point: hold the long line under the guitars, and add a passing note where the voice rests (our advice)."
+  ],
+  "myBass": "Both pickups, tone knob fully open. Nearly new roundwounds. A headless bass like yours is close to his Steinberger in shape, but not in material: his is not made of wood (MY GUESS).",
+  "tooMuddy": {"text": "Less low end from the amp. The pedal keeps enough of its own.", "slot": 2, "knob": "BASS", "value": 5},
+  "tooThin": {"text": "More of the clean bass, and with it more weight. The drive gets quieter too.", "slot": 1, "knob": "BALANCE", "value": 44},
+  "review": {"result": "PASS", "attempt": 1, "date": "2026-12-22", "scores": {"accuracy": 8, "specificity": 8, "usefulness": 8}, "objection": "The whole genre tone rests on the reunion album of one player, and no source describes the bass on these two songs, so the link from the ODB-3 to them is a guess.", "weakest": "FLIPTOP BRIGHT ON with TREBLE 3: it adds sparkle after a drive that is already bright, for a guessed reason. BRIGHT OFF with TREBLE 5 would leave the crisp top to the drive.", "changedAfter": "Wording only: two claims softened or split by source, and the reasons for BALANCE and BASS made exact."}
+}

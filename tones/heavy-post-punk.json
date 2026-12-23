@@ -1,0 +1,49 @@
+{
+  "id": "heavy-post-punk",
+  "kind": "genre",
+  "name": "Heavy post-punk, one clean and one hot",
+  "goal": "A battering, dirty bass that is as loud as the guitars and still hits like a drum: a hot, broken-up preamp into a Fender amp that is giving way, and some clean signal kept beside both.",
+  "status": "UNTESTED",
+  "patchName": "Hot And Clean",
+  "note": "UNTESTED. It is meant to be loud and dirty. If you can't hear a clean bass inside the dirt, turn BLEND in slot 1 down before you touch the gains.",
+  "references": [
+    {"song": "Meds", "artist": "IDLES", "year": 2021, "player": "Adam Devonshire"},
+    {"song": "Gift Horse", "artist": "IDLES", "year": 2024, "player": "Adam Devonshire"}
+  ],
+  "sources": [
+    {"n": 1, "type": "engineer", "title": "Idles: Recording Crawler (Tom Doyle, Sound On Sound, 2022)", "url": "https://www.soundonsound.com/techniques/idles", "opened": "2026-12-21"},
+    {"n": 2, "type": "rig rundown", "title": "Rig Rundown: IDLES (Chris Kies, Premier Guitar, 2024)", "url": "https://www.premierguitar.com/videos/rig-rundown/idles-2024?rebelltitem=1", "opened": "2026-12-21"},
+    {"n": 3, "type": "interview", "title": "IDLES tell whynow about the basslines that made the band (Tom Curtis-Horsfall, whynow, 2024)", "url": "https://whynow.co.uk/read/idles-tell-whynow-about-the-basslines-that-made-the-band", "opened": "2026-12-21"},
+    {"n": 4, "type": "interview", "title": "IDLES Break Down New Album CRAWLER Track by Track (Consequence, on Yahoo, 2021)", "url": "https://www.yahoo.com/entertainment/idles-break-down-album-crawler-023442727.html", "opened": "2026-12-21"}
+  ],
+  "claims": [
+    {"label": "CONFIRMED", "text": "On Crawler, the album with Meds, the bass went into two amps. One was dirty and one clean, or both were dirty. They changed between a 1970s Hiwatt 100, a second Hiwatt and his own Fender Super Bassman.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "There were two direct signals too: one was run hot into preamps, the other was kept really clean. The guitarist, who produced the album with Kenny Beats, says that they worked in the room and tried as far as they could not to carve everything with EQ. That is about the whole recording, not the bass alone.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "On the album before, Ultra Mono, the low end of the bass had to be cleaned up, and Kenny Beats processed it.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "His rig in 2024 has a Hiwatt DR201 and a Fender Super Bassman. On the board are a SansAmp, a B7K Ultra, a Fuzz War, a Pico POG, a Rusty Box and more. The basses are a Fender American Ultra Jazz and a Serek Lincoln, with Rotosound strings.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "He says that the bass tone of Peaches by The Stranglers was a big influence on the early band, and he describes their early sound as a battle with your instrument.", "sources": [3]},
+    {"label": "CONFIRMED", "text": "Gift Horse grew from a groove that he and the drummer found.", "sources": [3]},
+    {"label": "CONFIRMED", "text": "The guitarist describes Meds as a bass groove over a motorik beat, a straight and steady drum pattern.", "sources": [4]},
+    {"label": "MY GUESS", "text": "Which of these signals you hear on Meds. The article doesn't go through the songs one by one, and it says nothing of the bass on Gift Horse, a later album.", "sources": []},
+    {"label": "MY GUESS", "text": "Zoom's Darkglass B7K for the hot direct signal. A B7K Ultra is on his board of 2024; which preamps the studio used isn't told. His SansAmp has a model here too. Zoom's old Bassman 100 for the Super Bassman. There is no Hiwatt on this pedal.", "sources": []},
+    {"label": "MY GUESS", "text": "How the clean signal gets past two effects in a row: each has a BLEND, and the clean share of both together is about a fifth by our sum, if BLEND works as a plain mix.", "sources": []},
+    {"label": "MY GUESS", "text": "Pick or fingers. The sources we opened don't say.", "sources": []},
+    {"label": "MY GUESS", "text": "The high-pass at the end. The article says only that the low end needed cleaning, on the album before.", "sources": []},
+    {"label": "MY GUESS", "text": "All settings. No source gives any.", "sources": []}
+  ],
+  "slots": [
+    {"effect": "dark-preamp", "why": "The direct signal run hot. GAIN goes up from 50 to 70, so that it is clearly broken up. BLEND 52 lets about half pass clean beside it. LO-MID and HI-MID go up a little and BASS comes down, so that the dirt growls and doesn't boom.", "values": {"BASS": 44, "LO-MID": 58, "HI-MID": 62, "TREBLE": 46, "BLEND": 52, "GAIN": 70, "VOL": 60, "BOOST": "OFF"}},
+    {"effect": "b-man100", "why": "His Fender amp, the second dirty voice. GAIN goes up from 55 to 68, so that it gives way when you hit hard. MID goes up from 55 to 70, and its frequency moves from 250 Hz to 500 Hz, for the growl of the bass tone he names as an influence (the frequency is MY GUESS). BLEND 56 passes the clean and hot mix of slot 1 beside it.", "values": {"BASS": 46, "MID-FREQ": "500 Hz", "MID": 70, "TREBLE": 58, "GAIN": 68, "DEEP": "OFF", "VOL": 50, "BLEND": 56}},
+    {"effect": "low-eq", "why": "It takes away the rumble under the notes, last, so that it also catches what the amp adds. Your low B gets a little lighter.", "values": {"TYPE": "HPF", "FREQ": "40 Hz", "GAIN": 0, "VOL": 82}}
+  ],
+  "overflow": {"risk": "medium", "note": "A preamp, an amp and an EQ (MY GUESS)."},
+  "play": [
+    "Use a stiff pick close to the bridge and hit hard, but on the drummer's time (the pick is our advice). The dirt evens out how loud you are, so the accents have to come from how short the notes are (our advice).",
+    "Gift Horse: it is a groove first. Find it with the drums alone, and repeat it without a change (our advice).",
+    "Meds: the drums go straight on like a machine. Ride on them with the same force on each note, and let the guitars make the noise (our advice)."
+  ],
+  "myBass": "Bridge pickup, or both for more weight, tone knob fully open, fresh steel strings. With passive pickups raise GAIN in slot 1 a little if it sounds polite.",
+  "tooMuddy": {"text": "Moves the filter up, so that the clean and the dirty lows are both trimmed.", "slot": 3, "knob": "FREQ", "value": "70 Hz"},
+  "tooThin": {"text": "More of the clean bass at the start, which has the real weight.", "slot": 1, "knob": "BLEND", "value": 34},
+  "review": {"result": "PASS", "attempt": 4, "date": "2026-12-22", "scores": {"accuracy": 9, "specificity": 8, "usefulness": 8}, "objection": "The name and goal promise a clean signal beside both dirty voices, but by the tone's own sum only about a fifth stays clean, and the amp is fed the already distorted preamp. This is stacked dirt with some clean leaking through, not the separate, really clean direct signal of the studio.", "weakest": "B-MAN100 BLEND 56 on top of DARK PREAMP BLEND 52, with GAIN 68 and 70: two similar dirt stages in series can blur the attack and bury the clean part.", "changedAfter": "Only wording was softened after the pass: the goal now says some clean signal, and two sentences are more exact."}
+}

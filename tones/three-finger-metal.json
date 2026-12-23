@@ -1,0 +1,49 @@
+{
+  "id": "three-finger-metal",
+  "kind": "genre",
+  "name": "Three-finger melodic metal",
+  "goal": "Fast triplets with three fingers that cut like a pick: a compressed bass with punch in the mids and highs, into an EBS amp with a little growl, clear between drums and guitars.",
+  "status": "UNTESTED",
+  "patchName": "Triplets",
+  "note": "UNTESTED. The mids and highs do the job that a pick would do. If you do use a pick, turn 4.5kHz on slot 2 down to 1 and 800Hz to 1.",
+  "references": [
+    {"song": "The Revanchist", "artist": "Trivium", "year": 2017, "player": "Paolo Gregoletto"},
+    {"song": "What the Dead Men Say", "artist": "Trivium", "year": 2020, "player": "Paolo Gregoletto"}
+  ],
+  "sources": [
+    {"n": 1, "type": "interview", "title": "Paolo Gregoletto (Jon Liebman, For Bass Players Only, 2020)", "url": "https://forbassplayersonly.com/paolo-gregoletto-2/", "opened": "2026-12-21"},
+    {"n": 2, "type": "interview", "title": "Trivium's Paolo Gregoletto: Playing fast is great (Hywel Davies, MusicRadar, 2018)", "url": "https://musicradar.com/news/triviums-paolo-gregoletto-playing-fast-is-great-but-the-details-got-to-be-worked-out", "opened": "2026-12-21"},
+    {"n": 3, "type": "interview", "title": "Trivium's Paolo Gregoletto: I haven't used a cab live in years (Guitar World, 2020)", "url": "https://guitarworld.com/features/triviums-paolo-gregoletto-i-havent-used-a-cab-live-in-years-bass-was-ahead-of-the-curve-when-it-came-to-di", "opened": "2026-12-21"},
+    {"n": 4, "type": "interview", "title": "Metal bass head to head: Trivium and Killswitch Engage (Charlie Griffiths, MusicRadar, 2014)", "url": "https://musicradar.com/news/bass/metal-bass-head-to-head-trivium-and-killswitch-engage-594806", "opened": "2026-12-21"}
+  ],
+  "claims": [
+    {"label": "CONFIRMED", "text": "He played with a pick on one album, Ascendancy, because of the triplets. He then learned to play them with three fingers and went back.", "sources": [1, 2]},
+    {"label": "CONFIRMED", "text": "He wanted his sound with a pick and his sound with the fingers to match, and added a lot more mids and highs for punch.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "How he hits the notes makes up a lot of his tone, and he wants the bass clearly between the guitars and the drums, not muddy.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "He uses an EBS compressor in front of a Kemper amp, with no cabinet on stage. The Kemper was also on the album of 2020.", "sources": [1, 3]},
+    {"label": "CONFIRMED", "text": "On the record before the one of 2020 the Kemper was blended with a second recording of the bass through an EBS Fafner amp, and he loved the way it sounded.", "sources": [3]},
+    {"label": "CONFIRMED", "text": "In 2014 his main sound in the Kemper was a profile of an Ampeg SVT-450 with little gain. He wants some growl from the bass.", "sources": [4]},
+    {"label": "CONFIRMED", "text": "For key parts he adds a Darkglass Duality fuzz, which keeps the low end by mixing in the clean bass.", "sources": [1, 3]},
+    {"label": "CONFIRMED", "text": "He plays a five-string Warwick Corvette.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "His strings are Dunlop Super Bright, .045 to .130.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "The Revanchist was built around the bass part.", "sources": [2]},
+    {"label": "MY GUESS", "text": "That the record with the EBS amp is the one of 2017, with The Revanchist: he says only the last record. For 2020 we know that it was his live Kemper, but not which amp was in it.", "sources": []},
+    {"label": "MY GUESS", "text": "That it was the finger sound that got the mids and highs. His words can also mean the sound with the pick.", "sources": []},
+    {"label": "MY GUESS", "text": "All settings, and where his mids and highs are. No source gives numbers.", "sources": []}
+  ],
+  "slots": [
+    {"effect": "multiband-compressor", "why": "Zoom's EBS MultiComp, first in the chain like his EBS pedal. It evens out the three fingers, which never hit equally hard. LOTHR goes from 50 to 42, so that the low part of the fast notes is held first. HITHR goes up to 56, so that only the hardest clicks are held and the front of each note stays.", "values": {"COMP": 58, "LOTHR": 42, "HITHR": 56, "VOL": 29}},
+    {"effect": "bass-graphic-eq", "why": "The mids and highs that he added: 800 Hz and 4.5 kHz go up for the punch and the front of each note. 400 Hz goes down, where fast low notes turn to mud, and 10 kHz too, so that the strings don't hiss.", "values": {"50Hz": 0, "120Hz": 1, "400Hz": -3, "500Hz": 0, "800Hz": 3, "4.5kHz": 3, "10kHz": -2, "VOL": 79}},
+    {"effect": "ebh360", "why": "The EBS side of the record. The pedal has an EBS HD360 and no Fafner, so it is a stand-in (MY GUESS). On that record it was mixed with the Kemper, and on What the Dead Men Say he used his live Kemper without it. DRIVE goes from 20 to 32, so that only hard notes growl. MID and TREBLE go up a little from 0 and BRIGHT from 30, in line with the punch he looks for. CHARA stays OFF, as it would change the voicing on top of the EQ.", "values": {"BASS": 2, "MID": 3, "TREBLE": 2, "BRIGHT": 35, "DRIVE": 32, "VOL": 50, "CHARA": "OFF", "BLEND": 100}}
+  ],
+  "overflow": {"risk": "medium", "note": "A compressor, an EQ and an EBS amp. If PROCESS OVERFLOW shows, take out the EQ and set MID on the amp to 5 and TREBLE to 4."},
+  "play": [
+    "Triplets: ring, middle, index, always in that order, at half speed first. Every note must be equally loud before you speed up (our advice on the order).",
+    "The Revanchist: the bass leads here, so play over the bridge pickup and let each note speak.",
+    "What the Dead Men Say: play exactly with the kick drum, and lift the fretting hand between the bursts (our advice)."
+  ],
+  "myBass": "Both pickups with a little more of the bridge one, tone knob fully open. Your five strings fit this music as they are. Fresh roundwounds help more than any knob here.",
+  "tooMuddy": {"text": "Thinner where fast low notes run into the kick drum.", "slot": 2, "knob": "120Hz", "value": -3},
+  "tooThin": {"text": "More low end from the amp.", "slot": 3, "knob": "BASS", "value": 5},
+  "review": {"result": "PASS", "attempt": 3, "date": "2026-12-22", "scores": {"accuracy": 8, "specificity": 8, "usefulness": 8}, "objection": "The amp that defines the patch stands in for an EBS Fafner that was only blended with the Kemper on \"the last record\", while the only profile he names is an Ampeg SVT-450 and the record of 2020 was made with his live Kemper.", "weakest": "The amp and the EQ partly work against each other: BRIGHT 35 adds top while the EQ cuts 10 kHz, and MID +3 may refill some of the cut at 400 Hz."}
+}

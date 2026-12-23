@@ -1,0 +1,51 @@
+{
+  "id": "jangle-pop",
+  "kind": "genre",
+  "name": "Jangle pop counterline",
+  "goal": "A picked bass that plays a tune against a ringing guitar: plenty of middle, a little buzz, and the air of an amp heard by a distant microphone in a small corridor.",
+  "status": "UNTESTED",
+  "patchName": "Corridor Amp",
+  "note": "UNTESTED. The corridor is MIX on AIR REVERB. Turn it down for a loud, echoing stage.",
+  "references": [
+    {"song": "Radio Free Europe", "artist": "R.E.M.", "year": 1983, "player": "Mike Mills"},
+    {"song": "Sitting Still", "artist": "R.E.M.", "year": 1983, "player": "Mike Mills"}
+  ],
+  "sources": [
+    {"n": 1, "type": "engineer", "title": "Classic Tracks: R.E.M. 'Radio Free Europe', with producer Mitch Easter, by Richard Buskin (Sound On Sound, 2009)", "url": "https://www.soundonsound.com/techniques/classic-tracks-rem-radio-free-europe", "opened": "2026-12-21"},
+    {"n": 2, "type": "interview", "title": "Mike Mills talks life post-R.E.M., bass beginnings and essential gear, by Bill Kopp (MusicRadar, 2017)", "url": "https://www.musicradar.com/news/mike-mills-talks-life-post-rem-bass-beginnings-and-essential-gear", "opened": "2026-12-21"},
+    {"n": 3, "type": "engineer", "title": "Mitch Easter on R.E.M. and jangle pop, by Joe Bosso (Guitar Player, 2022)", "url": "https://guitarplayer.com/players/a-lot-of-bands-simply-wanted-to-fit-in-but-rem-always-wanted-to-be-themselves-producer-mitch-easter-reveals-the-genius-behind-the-jangle-pop", "opened": "2026-12-21"},
+    {"n": 4, "type": "interview", "title": "Mike Mills on finding the perfect bass part, by Karl Coryat, from a 1999 interview (Guitar World, 2023)", "url": "https://www.guitarworld.com/features/mike-mills-on-finding-the-perfect-bass-part", "opened": "2026-12-21"}
+  ],
+  "claims": [
+    {"label": "CONFIRMED", "text": "For the 1983 version of Radio Free Europe, Mills played his Rickenbacker through the studio's Ampeg B-15.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "The amp was recorded with a distant microphone in a small corridor. The producer had probably just read that Paul McCartney's amp was once miked from about eight feet away.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "Mills says he likes a lot of midrange, a lot more than most bass players, and a little buzz in there.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "On recording in general, he says he runs the bass through the amp, records one track direct, and blends the two. The amp usually sounded so good that he didn't mind if the producer blended in a little of the direct signal. The amps he names there are later ones, a Mesa/Boogie and an Ampeg SVT.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "In interviews from 1999 and 2017 he plays roundwound strings.", "sources": [2, 4]},
+    {"label": "CONFIRMED", "text": "He usually uses a pick, but it depends on the song.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "In 1999 his picks were large, triangular extra heavy ones.", "sources": [4]},
+    {"label": "CONFIRMED", "text": "The producer loved that he played with a pick, for the band's kind of aggression.", "sources": [3]},
+    {"label": "CONFIRMED", "text": "He and the guitar always had a counterpoint going, and he didn't stick to root notes.", "sources": [3]},
+    {"label": "CONFIRMED", "text": "On Sitting Still the guitar plays two chords in each line of the verse, but the changes in the bass make it sound like three.", "sources": [4]},
+    {"label": "CONFIRMED", "text": "He hardly ever used pedals with the band, apart from a Big Muff on the 1995 tour.", "sources": [2]},
+    {"label": "MY GUESS", "text": "Whether Sitting Still has the same bass sound. As we remember it, the song is on the same album, but the band had already recorded it in the 1981 session for their first single, before the B-15 and the corridor. We didn't find out which recording the album uses, so take that song as a reference for the line and not for the amp. The 1981 session is from the Sound On Sound article.", "sources": []},
+    {"label": "MY GUESS", "text": "Whether a direct track was used on the 1983 recording. The blend here follows how he says he likes to record in general.", "sources": []},
+    {"label": "MY GUESS", "text": "Every knob value, the pick frequency and the size of the corridor.", "sources": []}
+  ],
+  "slots": [
+    {"effect": "bass-parametric-eq", "why": "Moves a passive bass towards the pick clank of a Rickenbacker (MY GUESS). It comes first, so that the amp buzzes a little on the front of each note.", "values": {"FREQ": "1.6 kHz", "Q": 0.9, "GAIN": 4, "VOL": 76}},
+    {"effect": "fliptop", "why": "The B-15 of the record. MID +9 is the lot of midrange he likes in general; the amp's settings in 1983 aren't documented. BASS comes down from 12 to 2, so that the line stays light enough to hear as a tune. GAIN goes up from 30 to 46 for the little buzz. BLEND 86 lets the amp lead with a little direct sound behind it, which he says he doesn't mind; the amount is MY GUESS.", "values": {"BRIGHT": "OFF", "TREBLE": 2, "MID": 9, "BASS": 2, "GAIN": 46, "ULTRA": "OFF", "VOL": 66, "BLEND": 86}},
+    {"effect": "air-reverb", "why": "The distant microphone in the corridor. SIZE goes down from 20 to 10 for a small space, and REFLECT up from 5 to 7, because hard walls close by should throw back clear early reflections (MY GUESS). MIX comes far down from 60, so that the notes stay clear. It is last, because the microphone hears the finished amp sound.", "values": {"SIZE": 10, "REFLECT": 7, "MIX": 20, "TAIL": "OFF"}}
+  ],
+  "overflow": {"risk": "low", "note": "An EQ, one amp model and a small reverb."},
+  "play": [
+    "Use a large, heavy pick and strike firmly, mostly with downstrokes (the downstrokes are MY GUESS). The clank belongs here.",
+    "Don't copy the guitarist's root. Find the note that changes the chord, as in the verse of Sitting Still.",
+    "Climb up to the chorus: a rising line into the first chord is a catchy part of Radio Free Europe.",
+    "Leave space at the ends of the lines so that the open guitar strings can ring."
+  ],
+  "myBass": "Use the bridge pickup with a little of the neck pickup, tone open: that is the way to a Rickenbacker's middle on your bass (MY GUESS). Fresh or half-worn roundwounds. Play the line on the E, A, D and G strings as on a four-string, and rest the heel or side of your picking hand lightly on the low B to keep it quiet (MY GUESS).",
+  "tooMuddy": {"text": "Less corridor. The room is usually what blurs a moving line.", "slot": 3, "knob": "MIX", "value": 8},
+  "tooThin": {"text": "More body in the amp under the same middle.", "slot": 2, "knob": "BASS", "value": 8},
+  "review": {"result": "PASS", "attempt": 3, "date": "2026-12-22", "scores": {"accuracy": 8, "specificity": 8, "usefulness": 8}, "objection": "Only Radio Free Europe documents this rig; Sitting Still is a reference for the line. The midrange, buzz and blend come from a 2017 interview about his general taste.", "weakest": "BASS +2 with MID +9 after another boost: it may sound thin and honky on passive pickups."}
+}

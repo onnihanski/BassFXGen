@@ -1,0 +1,45 @@
+{
+  "id": "death-metal",
+  "kind": "genre",
+  "name": "Death metal finger engine",
+  "goal": "Fast three-finger lines on a very low tuning that stay notes, not a rumble: a clean, cranked, bright bass with only a little grit, for riffs where guitars and kick drum already fill everything.",
+  "status": "UNTESTED",
+  "patchName": "Finger Mill",
+  "note": "UNTESTED. Clean on purpose: the grind comes from steel strings, a low action and hard fingers. Set up the bass first.",
+  "references": [
+    {"song": "Scourge of Iron", "artist": "Cannibal Corpse", "year": 2012, "player": "Alex Webster"},
+    {"song": "Demented Aggression", "artist": "Cannibal Corpse", "year": 2012, "player": "Alex Webster"}
+  ],
+  "sources": [
+    {"n": 1, "type": "rig rundown", "title": "Alex Webster: to the extreme (Bryan Beller, Guitar World, 2020)", "url": "https://www.guitarworld.com/features/alex-webster-to-the-extreme", "opened": "2026-12-21"},
+    {"n": 2, "type": "rig rundown", "title": "Profiles in tone: Alex Webster (Kevin Johnson, No Treble, 2014)", "url": "https://www.notreble.com/?p=32370", "opened": "2026-12-21"},
+    {"n": 3, "type": "interview", "title": "Extreme metal bassist: an interview with Alex Webster (Kevin Johnson, No Treble, 2011)", "url": "https://www.notreble.com/?p=21620", "opened": "2026-12-21"}
+  ],
+  "claims": [
+    {"label": "CONFIRMED", "text": "The album Torture was recorded with Spector Euro 5 LX basses, an SWR 750x into an 8x10 cabinet with a microphone, a Boss ODB-3, a Teletronix compressor and an Avalon U5 direct box.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "On Torture the drive of his Boss bass overdrive was off, and the pedal still added attack.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "He used an almost completely clean tone on most Cannibal Corpse albums. The attack comes from his playing position, and a low action adds some grind.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "In 2011 he said that he wanted just a little grit in his live sound, like a clean bass that is being cranked, and not much distortion at all. He was about to add a Darkglass B3K for cut and attack.", "sources": [3]},
+    {"label": "CONFIRMED", "text": "He uses steel roundwounds and active EMG pickups, which he says compress a little by themselves. He has no compressor in his own chain; producers and live engineers often add one. With a passive bass he would probably need it.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "He plays with three fingers, ring, middle, index, over and over, for an even stream of sixteenths.", "sources": [3]},
+    {"label": "CONFIRMED", "text": "His part on Scourge of Iron sits on an E string tuned down a minor third to C#, at about 172 bpm.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "He rests his thumb on the neck pickup while his fingers pluck, for the spongy feel there.", "sources": [2]},
+    {"label": "DISPUTED", "text": "Clean or dirty: his favourite recipe is a clean channel for the low end and a dirty one for the growl, and he uses a Darkglass B3K live. On Torture the only overdrive that the sources name had its drive off, so reading that album as nearly clean is MY GUESS. This patch follows the album and not the live rig.", "sources": [1, 2, 3]},
+    {"label": "MY GUESS", "text": "How loud each part of that chain is in the mix, and all settings. The three sources all rest on Webster's own words, two of them by the same writer; no page by the album's producer about the bass was found. They don't discuss Demented Aggression; it is here as the fast song of the same album.", "sources": []}
+  ],
+  "slots": [
+    {"effect": "optical-compressor", "why": "Stands in for the Teletronix (MY GUESS at the match), a studio addition to his own chain. It is first here because you play a passive bass: it does the levelling that his active pickups do. DRIVE goes a step up from 7. LO comes down from 50, so that a very low note doesn't swell, and HI goes up for the edge of the fingers.", "values": {"DRIVE": 8, "LO": 40, "HI": 58, "VOL": 59}},
+    {"effect": "bass-over-drive", "why": "The Boss ODB-3 with its drive off, as on the album: it is there for attack and not for dirt. GAIN stays at its starting value of 0. TONE goes up from 20 for the click, and BALANCE 40 keeps the clean low end in front.", "values": {"GAIN": 0, "TONE": 48, "BALANCE": 40, "VOL": 86}},
+    {"effect": "smr400", "why": "An SWR head, a smaller relative of his. GAIN goes over its starting value of 50 for the little grit that he describes in his live sound; how much of it is on the album is not known. BASS comes down from 7.5, because the kick drum owns the bottom, and MID takes some mud out at 250 Hz. TREBLE brings the steel strings forward. BLEND 60 leaves room for the direct sound of the Avalon.", "values": {"BASS": -2, "MID-FREQ": "250 Hz", "MID": -4, "TREBLE": 5.5, "GAIN": 57, "ENHANCE": 0, "VOL": 62, "BLEND": 60}}
+  ],
+  "overflow": {"risk": "medium", "note": "An amp, an overdrive and a compressor. If it overflows, switch the compressor off and play evenly."},
+  "play": [
+    "Rest the thumb on the neck pickup, as he does, and pluck hard from there: the attack is made by the hand. Pluck in the order ring, middle, index, with small movements, and make all three sound the same before you speed up.",
+    "Scourge of Iron: start at half of its 172 bpm. When one finger falls behind, stop and slow down.",
+    "Leave the bass clean when you practise. If the notes blur, it is the hand and not the pedal."
+  ],
+  "myBass": "Fresh steel roundwounds matter more than any knob. Turn the bridge pickup up a little over the neck one for clarity, with the tone fully open (MY GUESS); the plucking hand stays at the neck pickup. The low C# of Scourge of Iron is at the second fret of your low B, so you don't need to retune for it. Set the action low enough for the strings to clack when you dig in.",
+  "tooMuddy": {"text": "Takes the bottom out of the amp.", "slot": 3, "knob": "BASS", "value": -6},
+  "tooThin": {"text": "Gives back the low mids that the amp takes away.", "slot": 3, "knob": "MID", "value": 1},
+  "review": {"result": "PASS", "attempt": 3, "date": "2026-12-22", "scores": {"accuracy": 8, "specificity": 8, "usefulness": 8}, "objection": "The research is one player's own account of one album, and he has since moved on to a clean and a dirty channel together. The tone says both.", "weakest": "BASS OVER DRIVE is there only for attack, yet BALANCE 40 leans towards the dry sound; 55 would give more of what it is there for.", "changedAfter": "Wording only: one citation was narrowed, and a note says that the sources don't discuss Demented Aggression."}
+}

@@ -1,0 +1,53 @@
+{
+  "id": "spacious-prog-metal",
+  "kind": "genre",
+  "name": "Spacious prog metal, double thumb",
+  "goal": "Low-tuned slap and riffs that growl and still have a clean bottom: a light optical compressor meant to keep most of the first hit, clean lows and distorted highs side by side, and no amp.",
+  "status": "UNTESTED",
+  "patchName": "Clean Below",
+  "note": "UNTESTED. Slot 2 is made to keep the lows clean while the top distorts, so trust the low notes and play them short. Slot 1 off gives you more snap and less evenness.",
+  "references": [
+    {"song": "Sacrifice", "artist": "TesseracT", "year": 2023, "player": "Amos Williams"},
+    {"song": "Burden", "artist": "TesseracT", "year": 2023, "player": "Amos Williams"}
+  ],
+  "sources": [
+    {"n": 1, "type": "interview", "title": "How Amos Williams found his sound with TesseracT (Nick Wells, Guitar World, 2023)", "url": "https://www.guitarworld.com/features/how-amos-williams-found-his-sound-with-tesseract", "opened": "2026-12-21"},
+    {"n": 2, "type": "interview", "title": "Interview with Amos Williams of TesseracT (Ray McClelland, guitarguitar, 2021)", "url": "https://guitarguitar.co.uk/news/141419", "opened": "2026-12-21"},
+    {"n": 3, "type": "interview", "title": "Show & Tell: Amos Williams from TesseracT (Mixdown, 2018)", "url": "https://mixdownmag.com.au/features/interviews/show-tell-amos-williams-from-tesseract/", "opened": "2026-12-21"},
+    {"n": 4, "type": "article", "title": "Gear Rundown: TesseracT (Mixdown, 2018)", "url": "https://mixdownmag.com.au/features/gear-rundown-tesseract/", "opened": "2026-12-21"}
+  ],
+  "claims": [
+    {"label": "CONFIRMED", "text": "On War of Being, the album with both songs, Sacrifice has slap sections and Burden a slap part over several strings.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "For that album he liked a Sadowsky DI preamp, and then went through a Manley ELOP+ compressor.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "The band's distortion runs in parallel, a way of the guitarist Acle Kahney: they split the signal, take out the lows somewhere between 400 and 600 Hz and the top somewhere between 5 and 2 kHz, and then distort it.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "The basses on it are an Ibanez with a piezo pickup, an old Warwick and, for the heavy sections, a Dingwall.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "On stage he has a noise gate, EQ and compression, parallel overdrive and an amp and cabinet simulation in one unit. The band gave up amps long ago.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "In 2018 he describes his pedal compressor: he likes to leave the attack clean, so he sets the attack time quite slow.", "sources": [3]},
+    {"label": "CONFIRMED", "text": "In 2018 he plays straight into the PA through an Avalon DI. His pedals are two Darkglass drives, the compressor, a ten-band EQ and a noise gate.", "sources": [4]},
+    {"label": "CONFIRMED", "text": "He doesn't pop much; it is mainly double thumb. The band's low and unusual tunings need custom string gauges.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "In 2021 he drives the preamp harder instead of adding gain. He likes the big, noisy, open sound of Music Man type basses.", "sources": [2]},
+    {"label": "MY GUESS", "text": "That the way he set his pedal in 2018 is also how the studio compressor was set in 2023.", "sources": []},
+    {"label": "MY GUESS", "text": "Zoom's optical compressor for the Manley, an optical one too. It has no knob for the attack time, so how much of the first hit gets through is the pedal's choice.", "sources": []},
+    {"label": "MY GUESS", "text": "Zoom's own djent preamp for the split. Zoom says that it has a distortion-free low end and an extremely distorted high end, but not where the two meet.", "sources": []},
+    {"label": "MY GUESS", "text": "The filter at the end. Theirs seems to be on the distorted side only. The one on the pedal catches the clean side too, so it takes a little of the click with it.", "sources": []},
+    {"label": "MY GUESS", "text": "That double thumb is what he plays on these two songs. The source says slap for them, and double thumb for him in general.", "sources": []},
+    {"label": "MY GUESS", "text": "Leaving out the noise gate. Add one after slot 2 if your bass hums.", "sources": []},
+    {"label": "MY GUESS", "text": "All settings. No source gives any.", "sources": []}
+  ],
+  "slots": [
+    {"effect": "optical-compressor", "why": "The optical compressor after the DI. DRIVE comes down from 7, so that the thumb keeps most of its hit. HI goes up a little from 50 for the click, because slot 3 takes some of it away again.", "values": {"DRIVE": 5, "LO": 50, "HI": 54, "VOL": 62}},
+    {"effect": "djent-preamp", "why": "The split in one slot. GAIN comes down from 50, because his is a growl beside a clear note and not a wall. LO-MID goes up from 35 and HI-MID from 40, for an open sound that isn't scooped. HIBOOST goes OFF and LOCUT down from 50 Hz, because the lows of a five-string are the clean part.", "values": {"BASS": 56, "LO-MID": 50, "HI-MID": 52, "TREBLE": 46, "HIBOOST": "OFF", "LOCUT": "30 Hz", "GAIN": 36, "VOL": 46}},
+    {"effect": "high-eq", "why": "Their top cut on the distortion, at the high end of the range they use, because here the clean click of the thumb goes through it too. GAIN does nothing in LPF mode.", "values": {"TYPE": "LPF", "FREQ": "5.0 kHz", "GAIN": 0, "VOL": 82}}
+  ],
+  "overflow": {"risk": "medium", "note": "A compressor, a preamp with a split and an EQ (MY GUESS)."},
+  "play": [
+    "Double thumb: down through the string to the next one, and up again. Keep pops for accents.",
+    "Sacrifice and Burden: mute with both hands, so that the silence between hits is really silent. The space is what makes it big (our advice).",
+    "For the heavy riffs take a pick or your fingers and play evenly; slot 1 does less when you do (our advice).",
+    "He says that he will play bass with a drumstick if it works for the song, so try things."
+  ],
+  "myBass": "Bridge pickup or both, tone knob fully open, fresh steel strings. In the studio he bypassed the preamps in his basses, so your passive pickups are no drawback. Your low B is at home here. If you tune it lower, put a heavier string on.",
+  "tooMuddy": {"text": "Less of the low middle, where the clean and the distorted side overlap.", "slot": 2, "knob": "LO-MID", "value": 34},
+  "tooThin": {"text": "More of the clean bottom.", "slot": 2, "knob": "BASS", "value": 72},
+  "review": {"result": "PASS", "attempt": 2, "date": "2026-12-22", "scores": {"accuracy": 8, "specificity": 8, "usefulness": 8}, "objection": "The parallel split is only approximated: the 5 kHz low-pass sits after the whole DJENT PREAMP, so it dulls the clean slap click as well as the distortion, and the point where the split lies cannot be set or checked. The file admits both.", "weakest": "Slot 3, the low-pass at 5 kHz over the full signal: in a slap tone it works against the thumb click that slot 1 is raised to bring out.", "changedAfter": "Only wording was softened after the pass, in the goal and in the claim about the split."}
+}

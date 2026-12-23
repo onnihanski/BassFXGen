@@ -1,0 +1,43 @@
+{
+  "id": "twelve-string",
+  "kind": "use-case",
+  "name": "Twelve strings from one bass",
+  "goal": "For a ringing riff with space around it: each note comes with a pair of octave strings that are not quite in tune with each other, like a twelve-string bass.",
+  "status": "UNTESTED",
+  "patchName": "Twelve String",
+  "note": "UNTESTED. Play one string at a time. The octave should sound like another player locked to the bass, with a slow shimmer in it.",
+  "references": [
+    {"song": "Jeremy", "artist": "Pearl Jam", "year": 1991, "player": "Jeff Ament"},
+    {"song": "Don't Be Cruel", "artist": "Cheap Trick", "year": 1988, "player": "Tom Petersson"}
+  ],
+  "sources": [
+    {"n": 1, "type": "interview", "title": "Tom Petersson on pioneering the 12-string bass (Nick Wells, Guitar World, 2024; interview from 2006)", "url": "https://guitarworld.com/features/tom-petersson-on-pioneering-12-string-bass-with-cheap-trick", "opened": "2026-12-21"},
+    {"n": 2, "type": "interview", "title": "Tom Petersson: I love string noise within the tone (Jon D'Auria, Guitar World, 2020)", "url": "https://www.guitarworld.com/features/cheap-tricks-tom-petersson-i-love-string-noise-within-the-tone-and-i-love-using-both-guitar-amps-and-bass-amps", "opened": "2026-12-21"},
+    {"n": 3, "type": "interview", "title": "Tom Petersson (Vintage Guitar, April 2007)", "url": "https://vintageguitar.com/35452/tom-petersson", "opened": "2026-12-21"},
+    {"n": 4, "type": "interview", "title": "Jeff Ament on the fretless and the 12-string (Joe Daly, Guitar World, 2020)", "url": "https://guitarworld.com/features/jeff-ament-stone-was-always-writing-from-a-zeppelin-angle-so-seeing-if-fretless-bass-could-work-in-that-realm-was-exciting", "opened": "2026-12-21"},
+    {"n": 5, "type": "article", "title": "Pearl Jam albums with 12-string bass (12stringbass.net)", "url": "https://www.12stringbass.net/pearl-jam-albums", "opened": "2026-12-21"}
+  ],
+  "claims": [
+    {"label": "CONFIRMED", "text": "Petersson wanted it to sound as if there were a couple of people playing. When he records, he tunes one of the octave strings slightly sharper than the other.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "He uses a pick, bass amps and guitar amps together, and likes the natural distortion of the guitar amps, and string noise in the tone.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "He names Don't Be Cruel as the perfect song for a 12-string bass, because of all the space, and tunes the E strings down to D for it. With many overdubs, the 12-string gets lost.", "sources": [1, 3]},
+    {"label": "DISPUTED", "text": "How many songs of Ten have a 12-string. Ament says three and doesn't name them here. A site about the instrument names four, with Jeremy among them, and adds the piece that opens and closes the album.", "sources": [4, 5]},
+    {"label": "CONFIRMED", "text": "Before the 12-string bass he tried an octave divider under an electric 12-string guitar. It didn't work, because it followed the notes badly unless he played really slowly.", "sources": [1, 3]},
+    {"label": "MY GUESS", "text": "That an octave effect and a detuned copy can stand in for the thin strings, how well this shifter follows fast notes, and all settings.", "sources": []}
+  ],
+  "slots": [
+    {"effect": "bass-polyphonic-pitch-shifter", "why": "The octave strings. WET is a little over 60 and DRY goes down from 80, so that the octave is clearly heard and the bass still leads. By its name, this shifter should follow two strings that ring together (MY GUESS).", "values": {"SHIFT": 12, "TONE": 84, "WET": 62, "DRY": 72}},
+    {"effect": "bass-detune", "why": "The second octave string, tuned a little sharp as he does it. CENT goes down from 20, for a slow shimmer rather than a wobble. MIX is down from 60, because it also moves a copy of the low note, which should stay firm.", "values": {"CENT": 8, "PRE DLY": 0, "TONE": 10, "MIX": 38}},
+    {"effect": "blueberry-drive", "why": "An overdrive in the place of his guitar amps, which distort by themselves (MY GUESS). GAIN goes down from 50, because the strong octave drives it harder, and TONE up from 50 for string noise. BLEND goes from 100 to 46, so that half of the sound stays clean, as with a bass amp beside it.", "values": {"GAIN": 36, "TONE": 62, "BLEND": 46, "VOL": 54}}
+  ],
+  "overflow": {"risk": "medium", "note": "The octave shifter is probably the heaviest effect here. If the pedal refuses, leave out the drive."},
+  "play": [
+    "A pick and downstrokes, mostly. Palm-mute the riff and let the last note of it ring.",
+    "Let the notes speak and avoid fast runs. His octave divider failed on those, and this one may too (MY GUESS).",
+    "Leave space. When the guitars get busy, switch the first two slots off."
+  ],
+  "myBass": "New roundwounds, tone knob full up, more bridge pickup than neck. The low D of Don't Be Cruel is on your B string. If the octave stumbles that low, play it an octave up.",
+  "tooMuddy": {"text": "Less of the plain low note, so the octave pair stands out more.", "slot": 1, "knob": "DRY", "value": 56},
+  "tooThin": {"text": "More of the plain bass note under the octave.", "slot": 1, "knob": "DRY", "value": 86},
+  "review": {"result": "PASS", "attempt": 2, "date": "2026-12-22", "scores": {"accuracy": 8, "specificity": 8, "usefulness": 8}, "objection": "The detune comes after the octave, so it moves the low note as well. On a real 12-string bass only the thin strings disagree, so the low note may waver.", "weakest": "BASS DETUNE copies the whole signal and has no low cut. A slow stereo chorus with a low cut would protect the low note, but it moves instead of staying a little sharp.", "changedAfter": "Wording only: the overdrive and the way the shifter follows two strings are marked as guesses."}
+}

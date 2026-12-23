@@ -1,0 +1,47 @@
+{
+  "id": "retro-crunch",
+  "kind": "genre",
+  "name": "Flatwound crunch for retro rock",
+  "goal": "Flatwounds with the tone knob wide open, through a tube direct box and an old 50-watt Fender amp: mellow at the bottom, a little growl on top when you dig in, and a hard squeeze tucked under the finished sound.",
+  "status": "UNTESTED",
+  "patchName": "Retro Crunch",
+  "note": "UNTESTED. The amp should growl when you dig in, and clean up when you don't. If it always growls, take GAIN down in slot 2.",
+  "references": [
+    {"song": "When the Curtain Falls", "artist": "Greta Van Fleet", "year": 2018, "player": "Sam Kiszka"},
+    {"song": "Lover, Leaver", "artist": "Greta Van Fleet", "year": 2018, "player": "Sam Kiszka"}
+  ],
+  "sources": [
+    {"n": 1, "type": "engineer", "title": "Inside Track: Greta Van Fleet, When the Curtain Falls, with Al Sutton and Marlon Young (Paul Tingen, Sound On Sound, 2019)", "url": "https://www.soundonsound.com/techniques/inside-track-greta-van-fleet-when-curtain-falls?page=2", "opened": "2026-12-21"},
+    {"n": 2, "type": "engineer", "title": "The same article, the mix (Paul Tingen, Sound On Sound, 2019)", "url": "https://www.soundonsound.com/techniques/inside-track-greta-van-fleet-when-curtain-falls?page=3", "opened": "2026-12-21"},
+    {"n": 3, "type": "interview", "title": "Sam Kiszka on his influences (Freddy Villano, Guitar World, 2020)", "url": "https://www.guitarworld.com/features/sam-kiszka-of-greta-van-fleet-on-his-bass-influences-and-those-led-zeppelin-comparisons", "opened": "2026-12-21"},
+    {"n": 4, "type": "interview", "title": "Sam Kiszka and The Battle at Garden's Gate (Joel McIver, Guitar World, 2021)", "url": "https://www.guitarworld.com/features/sam-kiszka-the-battle-at-gardens-gate", "opened": "2026-12-21"},
+    {"n": 5, "type": "rig rundown", "title": "Greta Van Fleet (John Bohlinger, Premier Guitar, 2021)", "url": "https://www.premierguitar.com/videos/rig-rundown/greta-van-fleet-2021", "opened": "2026-12-21"}
+  ],
+  "claims": [
+    {"label": "CONFIRMED", "text": "The engineer recorded the bass direct and with a Neumann FET 47 on the cabinet. The bass went through a tube preamp and direct box by Acme Audio.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "Sam Kiszka says that this Motown-style direct box, made by the producer, is his main sound. It feeds a 1964 Fender Bassman of 50 watts, for a little more growl, and it needs no cranking.", "sources": [3]},
+    {"label": "CONFIRMED", "text": "He prefers flatwounds, and says that he cranks his tone all the way up. His main bass is a Precision with a Jazz neck. For the album of that time he used several basses, one of them without flatwounds.", "sources": [3]},
+    {"label": "CONFIRMED", "text": "In the mix an Opticom compressor runs in parallel on the bass. It is driven really dirty and blended back in.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "The other producer likes the bass louder than the kick drum on most records.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "He looks for the spot where the crunch does not stick out. He praises the overdrive of his Fender Bassman 500 and the crunch of a Sunn 2000.", "sources": [4]},
+    {"label": "CONFIRMED", "text": "On stage in 2021 he had flatwounds, a Super Bassman and an old Sunn 2000S.", "sources": [5]},
+    {"label": "CONFIRMED", "text": "Playing only the root is boring to him, and he is moving towards a more melodic style. He still values a riff in unison with the guitar.", "sources": [3, 4]},
+    {"label": "MY GUESS", "text": "That Lover, Leaver was recorded the same way. It is on the same album. No source says which bass was on either song.", "sources": []},
+    {"label": "MY GUESS", "text": "All settings, and that GLAM COMPRESSOR can stand in for an Opticom in parallel. We read his cranked tone as the tone knob of the bass.", "sources": []}
+  ],
+  "slots": [
+    {"effect": "high-eq", "why": "The flatwounds, but with his tone knob wide open: it takes off the ring and leaves the growl. GAIN does nothing in LPF mode.", "values": {"TYPE": "LPF", "FREQ": "4.4 kHz", "GAIN": 0, "VOL": 82}},
+    {"effect": "b-man100", "why": "His Fender Bassman, by Zoom's larger one. GAIN is about at its starting value, since the amp is only there for a little more growl and is not cranked. MID goes up from 55 at 1.0 kHz, where the growl of flatwounds is (MY GUESS). BLEND 58 keeps a good part direct, like the DI beside the cabinet.", "values": {"BASS": 48, "MID-FREQ": "1.0 kHz", "MID": 66, "TREBLE": 56, "GAIN": 57, "DEEP": "OFF", "VOL": 56, "BLEND": 58}},
+    {"effect": "glam-compressor", "why": "The parallel compression, last, since it belongs to the mix. That it works on the direct sound and the amp together is MY GUESS. The DRY knob keeps the untouched sound beside a hard squeeze. COMP is near its high starting value of 91. SHAPE comes down from 8, because it lifts lows and highs, and flatwounds should stay mellow. The dirt of the Opticom is not in this effect as far as Zoom says.", "values": {"COMP": 88, "SHAPE": 4, "VOL": 70, "DRY": 58}}
+  ],
+  "overflow": {"risk": "medium", "note": "A filter, an amp and a compressor."},
+  "play": [
+    "Fingers, and dig in enough that the amp answers. The growl should come and go with your hand (our advice).",
+    "Leave the root after the first beat: walk up, answer the voice, and come back in time for the next chord.",
+    "When the Curtain Falls: play the riff exactly with the guitar, then break out of it between the vocal lines (our advice)."
+  ],
+  "myBass": "Neck pickup, tone knob fully open. With flatwounds, switch the first slot off. Let the low B rest: the growl is in the middle strings.",
+  "tooMuddy": {"text": "Less low end from the amp half.", "slot": 2, "knob": "BASS", "value": 30},
+  "tooThin": {"text": "More bottom from the amp half.", "slot": 2, "knob": "BASS", "value": 66},
+  "review": {"result": "PASS", "attempt": 3, "date": "2026-12-22", "scores": {"accuracy": 8, "specificity": 8, "usefulness": 8}, "objection": "The most distinctive thing in the mix is a parallel compressor that is run really dirty and blended back in. GLAM COMPRESSOR only squeezes, so that grit is missing.", "weakest": "The tweak against mud turns down the BASS of the amp, but a large direct share goes past that knob. SHAPE 1 on the compressor would act on everything.", "changedAfter": "Wording only: the size of the amp, and what the compressor works on, are marked more carefully."}
+}

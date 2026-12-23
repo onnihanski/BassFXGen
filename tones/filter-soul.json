@@ -1,0 +1,47 @@
+{
+  "id": "filter-soul",
+  "kind": "genre",
+  "name": "Neo-soul with flats and a loud filter",
+  "goal": "A round flatwound Precision line for neo-soul, with an envelope filter that sits heavily in the mix: it says a round wow and not a sharp quack, and you still hear the note under it.",
+  "status": "UNTESTED",
+  "patchName": "Low Glow",
+  "note": "UNTESTED. The filter follows your fingers and the level of the bass, so keep the bass volume full up. If it stays closed, turn SENSE in slot 1 up one step. If it always stands open, turn it down.",
+  "references": [
+    {"song": "Multiply", "artist": "Adi Oasis", "year": 2023, "player": "Adeline Michèle (Adi Oasis)"},
+    {"song": "Naked", "artist": "Adi Oasis", "year": 2023, "player": "Adeline Michèle (Adi Oasis)"}
+  ],
+  "sources": [
+    {"n": 1, "type": "interview", "title": "Adi Oasis: Low Glow (Jon D'Auria, Bass Magazine, 2023)", "url": "https://bassmagazine.com/issues/issue-12/adi-oasis-low-glow/", "opened": "2026-12-21"},
+    {"n": 2, "type": "interview", "title": "Adeline interview (Bass Player staff, Guitar World, 2021)", "url": "https://guitarworld.com/features/adeline-interview", "opened": "2026-12-21"},
+    {"n": 3, "type": "interview", "title": "Adeline: Finding Her Inner Voice (Bill Leigh, Bass Magazine, 2019)", "url": "https://bassmagazine.com/issues/issue-1/adeline-finding-her-inner-voice/", "opened": "2026-12-21"}
+  ],
+  "claims": [
+    {"label": "CONFIRMED", "text": "Multiply, Naked and U Make Me Want It have a reissued Mu-Tron envelope filter on the bass. She produced them, and set the filter heavily in the mix with a lot of body.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "For the album she tried six of her own basses, but the studio's Fender Precision with flatwounds always sounded better, and it is on almost all of the songs.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "In 2021 she already likes flats for recording, on an old Precision, and finds them not ideal for slapping.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "In 2021 most of her recording goes through Neve preamps in the studio of her production partner, Morgan Wiley. Sometimes she records the bass dry and plays it back through a pedal, and sometimes she plays through the pedal.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "Her amps are Aguilar: a Tone Hammer 500 that she calls warm, with small or large cabinets.", "sources": [1, 2]},
+    {"label": "CONFIRMED", "text": "In 2019 she wants her bass to be a second voice beside her singing. In 2023 she says that her bass should serve the song.", "sources": [1, 3]},
+    {"label": "CONFIRMED", "text": "Her gear list also has an Aguilar Filter Twin, and in 2021 she says that she likes a good envelope filter like an MXR. This tone follows the Mu-Tron of the album.", "sources": [1, 2]},
+    {"label": "MY GUESS", "text": "That these two songs are among those with that Precision. She answers as the player of these songs, but we found no credits song by song.", "sources": []},
+    {"label": "MY GUESS", "text": "That a Neve preamp was used on these two songs. The interview about it is two years older than the album.", "sources": []},
+    {"label": "MY GUESS", "text": "That the filter should say a round wow. She asks for weight and body.", "sources": []},
+    {"label": "MY GUESS", "text": "All settings. No source gives any.", "sources": []}
+  ],
+  "slots": [
+    {"effect": "z-tron-filter", "why": "The pedal's Q-Tron model for her Mu-Tron, its older relative (MY GUESS). It is first, one of the two ways she records it, so it gets the full touch of the strings. SENSE goes a step up from 7, because passive pickups are quiet. RESO comes down from 7 to 4, for a round wow and no whistle. DRY goes from 25 to 48 for the body that she wants.", "values": {"SENSE": 8, "RESO": 4, "DRY": 48, "VOL": 80}},
+    {"effect": "high-eq", "why": "The flatwounds. It takes the ring of roundwounds away, but only after the filter has used it. GAIN does nothing in LPF mode.", "values": {"TYPE": "LPF", "FREQ": "3.4 kHz", "GAIN": 0, "VOL": 82}},
+    {"effect": "1073-preamp", "why": "Zoom's model of a vintage microphone preamp, for the Neve (MY GUESS for this album). MID at 700 Hz is the bark of a Precision, and gives the filtered note a chest. GAIN comes down from 50 to stay clean, and VOL goes up from 60 to make up for it.", "values": {"GAIN": 40, "BASS-F": "55 Hz", "BASS": 6, "MID-F": "700 Hz", "MID": 14, "TRBL-F": "10 kHz", "TREBLE": 0, "VOL": 70}},
+    {"effect": "optical-compressor", "why": "Evens out the notes after the filter, whose peaks jump out (MY GUESS). It comes last, so that the filter still feels the real strength of your fingers.", "values": {"DRIVE": 4, "LO": 54, "HI": 48, "VOL": 63}}
+  ],
+  "overflow": {"risk": "low", "note": "Two filters, a preamp and a compressor."},
+  "play": [
+    "Fingers over the neck pickup, relaxed and a little late. Press harder on the note that should say wow (our advice).",
+    "Multiply: let the filter close on a long note before you play the next one (our advice).",
+    "Naked: leave space for the voice. The filter makes every note longer to the ear than it is (our advice)."
+  ],
+  "myBass": "Neck pickup alone, tone knob fully open and volume full up, so that the filter has something to work with. With real flatwounds switch slot 2 off.",
+  "tooMuddy": {"text": "Less weight at 55 Hz.", "slot": 3, "knob": "BASS", "value": -4},
+  "tooThin": {"text": "More of the plain note under the filter.", "slot": 1, "knob": "DRY", "value": 64},
+  "review": {"result": "PASS", "attempt": 4, "date": "2026-12-22", "scores": {"accuracy": 9, "specificity": 8, "usefulness": 8}, "objection": "The filter should sit heavily in the mix, but a lower RESO and twice the DRY make its sweep less obvious. The other three slots are close to the Motown tone, so the filter carries the whole identity.", "weakest": "The too-muddy tweak is a small move below the real mud. Turning DRY down to 30 on the filter would do more.", "changedAfter": "Wording only: one credit softened."}
+}

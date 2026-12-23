@@ -1,0 +1,48 @@
+{
+  "id": "nail-metal",
+  "kind": "genre",
+  "name": "Nail and pad metal on a five-string",
+  "goal": "Modern metal on a five-string with fingers only: down with the pad for weight, back with the nail for scrape, through an Ampeg on the edge of growl that leaves the low B clear under two guitars.",
+  "status": "UNTESTED",
+  "patchName": "Nail Metal",
+  "note": "UNTESTED. The scrape comes from your nails. With short nails, use the TREBLE knob a little more.",
+  "references": [
+    {"song": "Sleepwalk My Life Away", "artist": "Metallica", "year": 2023, "player": "Robert Trujillo"},
+    {"song": "Hardwired", "artist": "Metallica", "year": 2016, "player": "Robert Trujillo"}
+  ],
+  "sources": [
+    {"n": 1, "type": "interview", "title": "Robert Trujillo on 72 Seasons (Amit Sharma, Guitar World, 2023)", "url": "https://www.guitarworld.com/features/metallica-robert-trujillo-72-seasons", "opened": "2026-12-21"},
+    {"n": 2, "type": "interview", "title": "Robert Trujillo on the art of simplicity (Freddy Villano, Guitar World, 2020)", "url": "https://www.guitarworld.com/features/metallicas-robert-trujillo-on-the-art-of-simplicity", "opened": "2026-12-21"},
+    {"n": 3, "type": "interview", "title": "Robert Trujillo on Jaco Pastorius, film-making and fingers (Stuart Williams, MusicRadar, 2015)", "url": "https://musicradar.com/news/guitars/robert-trujillo-talks-jaco-pastorius-film-making-and-fingers-630297", "opened": "2026-12-21"},
+    {"n": 4, "type": "interview", "title": "Robert Trujillo on his bass journey with Metallica (Amit Sharma, MusicRadar, 2017)", "url": "https://www.musicradar.com/news/robert-trujillo-on-his-bass-journey-with-metallica-ive-always-felt-challenged", "opened": "2026-12-21"}
+  ],
+  "claims": [
+    {"label": "CONFIRMED", "text": "He likes to have a little bit of nail, for extra grit in the fingers, and says that a lot of punch comes from how you hit the string.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "He strikes with the pad of the finger and comes back with the nail, like a pick, and changes finger to save energy. The two together give a combined sound. For ballads he prefers the pad alone, which is rounder. He plays hard.", "sources": [2, 3]},
+    {"label": "CONFIRMED", "text": "He describes the bass that opens Sleepwalk My Life Away as scratchy, abrasive and angry.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "Basses are chosen in blind tests. A Warwick five-string won for the album Hardwired, and he hears the subtleties of its low B. In the interview on 72 Seasons he calls a five-string his secret weapon.", "sources": [1, 2, 4]},
+    {"label": "CONFIRMED", "text": "For the studio he praises an Ampeg SVT-2 Pro and vintage heads for their warmth and punch.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "For the tempos of the band he works with three fingers, or four.", "sources": [2, 4]},
+    {"label": "CONFIRMED", "text": "On the song Hardwired he plays a slightly different rhythm from the guitar, to make the riff stronger.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "With passive pickups on a Precision, a hard right hand makes the string hit the pickup, with a click or a clank.", "sources": [2]},
+    {"label": "DISPUTED", "text": "Which bass suits best. He often reaches for an old Precision first, and then the five-string often wins the test.", "sources": [1]},
+    {"label": "MY GUESS", "text": "That Sleepwalk My Life Away was played with the nail, on the five-string or through an Ampeg. He only describes its sound.", "sources": []},
+    {"label": "MY GUESS", "text": "That the amp should growl, that a compressor was used, and all settings.", "sources": []}
+  ],
+  "slots": [
+    {"effect": "ampg-svt", "why": "Stands in for the SVT-2 Pro and the vintage heads that he names. GAIN is up from 30, so that a hard stroke growls and a soft one stays clean (MY GUESS). MID sits at 1.6 kHz, higher than usual for metal, because the grit of a nail starts about there (MY GUESS). BASS stays low, so that the low B does not make the amp loose.", "values": {"BASS": 2, "MID-FREQ": "1.6 kHz", "MID": 6, "TREBLE": 4, "GAIN": 44, "ULTRA": "OFF", "VOL": 64, "BLEND": 100}},
+    {"effect": "bass-graphic-eq", "why": "Opens the picture for the low B: less at 400 and 500 Hz, where two guitars are thick, and a lift at 50 Hz, which lies between its lowest tone and its first overtone. It is after the amp, so that the added low end stays firm. 4.5 kHz is the scrape. 10 kHz goes down, so that it does not turn to hiss.", "values": {"50Hz": 2, "120Hz": 0, "400Hz": -4, "500Hz": -3, "800Hz": 0, "4.5kHz": 4, "10kHz": -3, "VOL": 80}},
+    {"effect": "160-compressor", "why": "Not from a source (MY GUESS). It is mild, and only holds three or four fingers at one level when the tempo rises. A harder setting would hide the difference between pad and nail.", "values": {"THRSHLD": -22, "RATIO": 3, "KNEE": "SOFT", "VOL": 82}}
+  ],
+  "overflow": {"risk": "medium", "note": "A driven amp, a graphic EQ and a compressor."},
+  "play": [
+    "Use two strokes: down with the pad, back with the nail. For a softer part, use the pad alone.",
+    "Sleepwalk My Life Away: more nail than you think, for the scratchy opening (MY GUESS).",
+    "Hardwired: do not copy the guitar note for note. A small difference in rhythm makes the riff heavier.",
+    "For fast parts, add the ring finger, as he does with three or four fingers. Keep the volume even before you raise the tempo."
+  ],
+  "myBass": "Bridge pickup with a little of the neck one, tone knob nearly open, as his five-string was probably active and brighter than passive pickups (MY GUESS). The low B is the point here. Keep clear of the pickups when you dig in, unless you want the click.",
+  "tooMuddy": {"text": "Less low end into the amp.", "slot": 1, "knob": "BASS", "value": -2},
+  "tooThin": {"text": "More of the low B, after the amp.", "slot": 2, "knob": "50Hz", "value": 4.5},
+  "review": {"result": "PASS", "attempt": 2, "date": "2026-12-22", "scores": {"accuracy": 8, "specificity": 8, "usefulness": 8}, "objection": "He chooses active or passive basses by the song, and prefers a passive Precision for older material, so advice that takes his basses as active was too simple. The chain is also close in type to the slide tone.", "weakest": "The compressor has no source, and after a growling amp it may even out the contrast between pad and nail. THRSHLD -16 with RATIO 2.5 would catch only the peaks.", "changedAfter": "Wording only: the active five-string is marked as a guess, and the five-string often wins the test."}
+}

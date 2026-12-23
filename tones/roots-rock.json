@@ -1,0 +1,55 @@
+{
+  "id": "roots-rock",
+  "kind": "genre",
+  "name": "Roots rock, picked and muted fretless",
+  "goal": "A woody fretless note with a pick knock in front and a slide into it, through a big Ampeg turned low, for songs where the bass fills the gaps between the singers.",
+  "status": "UNTESTED",
+  "patchName": "Slide And Mute",
+  "note": "UNTESTED. The right hand makes most of this tone: pick, slide in, and cut the note off. With long open notes it is only a soft, clean bass sound.",
+  "references": [
+    {"song": "The Weight (live, Rock of Ages)", "artist": "The Band", "year": 1972, "player": "Rick Danko"},
+    {"song": "Don't Do It (live, Rock of Ages)", "artist": "The Band", "year": 1972, "player": "Rick Danko"}
+  ],
+  "sources": [
+    {"n": 1, "type": "interview", "title": "Robbie Robertson and Rick Danko, December 1976 (Steve Caraway, Guitar Player)", "url": "https://www.guitarplayer.com/features/robertson-danko-hawks-theband-1976", "opened": "2026-12-21"},
+    {"n": 2, "type": "interview", "title": "Rick Danko: The Next Waltz (Chris Jisi, Bass Player, 1994)", "url": "https://theband.hiof.no/articles/rd_bass_player_94_mb.html", "opened": "2026-12-21"},
+    {"n": 3, "type": "interview", "title": "Rick Danko (Bill Flanagan, Musician, December 1993)", "url": "https://theband.hiof.no/articles/musician_rd_dec_1993.html", "opened": "2026-12-21"},
+    {"n": 4, "type": "article", "title": "Rick Danko and the Ampeg fretless (Brian Fox, Guitar World, 2026)", "url": "https://www.guitarworld.com/artists/bassists/rick-danko-the-band-fretless-bass", "opened": "2026-12-21"},
+    {"n": 5, "type": "article", "title": "Ampeg Horizontal Basses (Vintage Guitar, March 1997)", "url": "https://vintageguitar.com/1867/ampeg-horizontal-basses", "opened": "2026-12-21"},
+    {"n": 6, "type": "engineer", "title": "Classic Tracks: The Band 'The Night They Drove Old Dixie Down' (Richard Buskin, Sound On Sound, 2006)", "url": "https://www.soundonsound.com/techniques/classic-tracks-band-night-they-drove-old-dixie-down", "opened": "2026-12-21"}
+  ],
+  "claims": [
+    {"label": "CONFIRMED", "text": "Rock of Ages is named as some of his best bass work. The article puts him on the Ampeg AUB-1 fretless in The Weight of 30 December 1971, with sharp intonation and groove. It doesn't say that this take is the one on the album.", "sources": [4]},
+    {"label": "CONFIRMED", "text": "He describes the move: slide up to the note, and then mute at the bridge.", "sources": [4]},
+    {"label": "CONFIRMED", "text": "In 1976 he has fretless and fretted basses from both Ampeg and Fender. He takes a fretless when a song wants a little warped slide sound, and a fretted bass when it needs punch.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "In 1976 his strings are flatwound steel. On stage he plays with a heavy Fender pick, for clarity, punch and definition, and mutes with the back of his hand when a note needs it. In the studio he uses his fingers.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "The Ampeg fretless was different: on it he had to use fingerpicks and a flatpick together, and that wore his hand out. He also broke his right hand on the tour with Bob Dylan. After that came the Fender fretless and one pick, so later than Rock of Ages.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "In 1994 he still mostly uses the heavy pick and often mutes with his right palm for more punch. His strings are now nickel roundwounds.", "sources": [2]},
+    {"label": "DISPUTED", "text": "The pickup of the Ampeg fretless. Vintage Guitar says that he had a P-bass pickup put in, in place of its own strange one. An interview of 1993 gives it Jazz pickups. No source says what was in it in 1971.", "sources": [3, 5]},
+    {"label": "CONFIRMED", "text": "He used Traynor amps until Ampeg gave the band equipment. In 1976 he has had the Ampegs for a long time: two amps and eight 10-inch speakers, with the volume on stage never past nine o'clock.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "He has an Ampeg SVT in 1993, and in 1994 he is described as a long-time SVT user. In 1993 he also has a Fender Bassman of 1959.", "sources": [2, 3]},
+    {"label": "CONFIRMED", "text": "His idea of the job: he covers space, and what you leave out counts most.", "sources": [1, 2]},
+    {"label": "CONFIRMED", "text": "Most of the 1969 album was recorded in a pool house, and there the bass was recorded direct.", "sources": [6]},
+    {"label": "MY GUESS", "text": "That the fretless is also on Don't Do It, and that he already had the flatwounds in 1971.", "sources": []},
+    {"label": "MY GUESS", "text": "One heavy pick for both songs. In 1971 he probably had fingerpicks and a flatpick together, as he tells of the Ampeg. The single pick is what he changed to later, and it is much easier for you.", "sources": []},
+    {"label": "MY GUESS", "text": "That most notes should be muted. He says only that he mutes when it is needed.", "sources": []},
+    {"label": "MY GUESS", "text": "Which amp was on stage in 1971, Traynor or Ampeg. We took the Ampeg SVT, because it is the amp that three interviews name.", "sources": []},
+    {"label": "MY GUESS", "text": "All settings. No source gives any.", "sources": []}
+  ],
+  "slots": [
+    {"effect": "high-eq", "why": "The flatwounds. It takes only the wire and the finger noise of roundwounds away before anything else hears them. 4.4 kHz is high enough to leave the knock of the heavy pick, because he picked for clarity and definition. It is the only treble cut in the patch. GAIN does nothing in LPF mode.", "values": {"TYPE": "LPF", "FREQ": "4.4 kHz", "GAIN": 0, "VOL": 82}},
+    {"effect": "fretless-simulator", "why": "The fretless neck, only a trace of it. COLOR comes far down from 8, because a singing vowel would cover the pick; you should hear a softer front on the slides and no more. TONE goes up a little from 37 for the same reason. SENSE is a little over its 11, so that it also works on notes that the palm holds down.", "values": {"SENSE": 14, "COLOR": 2, "TONE": 40, "VOL": 80}},
+    {"effect": "ampg-svt", "why": "The big Ampeg, turned low. GAIN comes well down from 30, because he kept his amps under nine o'clock: the amp should round the note and never growl. MID goes up at 300 Hz, moved from 220 Hz, for the wood in a short note (MY GUESS). BASS and TREBLE stay at 0. VOL is a little up to make good the low GAIN.", "values": {"BASS": 0, "MID-FREQ": "300 Hz", "MID": 4, "TREBLE": 0, "GAIN": 18, "ULTRA": "OFF", "VOL": 74, "BLEND": 100}}
+  ],
+  "overflow": {"risk": "low", "note": "A filter, a small special effect and one amp (MY GUESS)."},
+  "play": [
+    "Heavy pick near the bridge. Slide up into the long notes from a fret or two below. Rest the edge of your hand on the strings when a note should be short.",
+    "The Weight: play little. Wait for the end of the singer's line and answer it there (our advice).",
+    "Don't Do It: keep the notes short and springy, and slide into the first note of the phrase (our advice).",
+    "For the studio sound, use your fingers in place of the pick."
+  ],
+  "myBass": "Neck or P-type pickup, tone knob open, because slot 1 does the darkening. If you have flatwounds on, switch slot 1 off. The songs don't need your low B; keep your thumb or palm on it.",
+  "tooMuddy": {"text": "Less bottom under the woody middle, so that the short notes stay apart.", "slot": 3, "knob": "BASS", "value": -4},
+  "tooThin": {"text": "More of the round bottom that the muting takes away.", "slot": 3, "knob": "BASS", "value": 4},
+  "review": {"result": "PASS", "attempt": 3, "date": "2026-12-22", "scores": {"accuracy": 8, "specificity": 8, "usefulness": 8}, "objection": "The patch is very mild (COLOR 2, low gain, +4 mid), so without the pick, slides and palm mute it is close to a clean, slightly dark Ampeg. It also has the same skeleton as art-jazz-rock, but the settings and the technique clearly differ.", "weakest": "FRETLESS SIMULATOR at COLOR 2 may be almost inaudible on a fretted bass. COLOR 4 and TONE 42, with the SVT at 450 Hz, would make the slide easier to hear."}
+}

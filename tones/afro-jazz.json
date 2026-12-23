@@ -1,0 +1,47 @@
+{
+  "id": "afro-jazz",
+  "kind": "genre",
+  "name": "Balafon mute, Afro-jazz",
+  "goal": "A quick, muted finger tone that knocks like a wooden balafon: round but not deep, dry at the end of each note, and clear enough for fast lines on five strings.",
+  "status": "UNTESTED",
+  "patchName": "Balafon Hand",
+  "note": "UNTESTED. The sound is mostly in your right hand: lay the palm on the strings. For a deep upright-like thump take the Latin tone instead. This one is for quick lines that should speak in the middle.",
+  "references": [
+    {"song": "Tumba La Nyama", "artist": "Richard Bona", "year": 2013, "player": "Richard Bona"},
+    {"song": "Please Don't Stop", "artist": "Richard Bona with John Legend", "year": 2006, "player": "Richard Bona"}
+  ],
+  "sources": [
+    {"n": 1, "type": "interview", "title": "How Richard Bona developed his percussive right hand technique (Nick Wells, Guitar World, 2023)", "url": "https://www.guitarworld.com/features/how-richard-bona-developed-his-percussive-right-hand-technique", "opened": "2026-12-21"},
+    {"n": 2, "type": "interview", "title": "Richard Bona: One Man, Many Sounds (Bass Magazine, 2024)", "url": "https://bassmagazine.com/richard-bona-one-man-many-sounds/", "opened": "2026-12-21"},
+    {"n": 3, "type": "article", "title": "Bass Players to Know: Richard Bona (Ryan Madora, No Treble, 2015)", "url": "https://www.notreble.com/?p=37725", "opened": "2026-12-21"},
+    {"n": 4, "type": "interview", "title": "Ace of V-Bass (Greg Rule, Roland Users Group)", "url": "https://www.roland.com/us/community/roland_users_group/74/", "opened": "2026-12-21"}
+  ],
+  "claims": [
+    {"label": "CONFIRMED", "text": "His muted right hand comes from the balafon that he played as a child in Cameroon. He uses muted notes a lot and taps the strings with his fingers.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "He shapes the tone with his fingers. He takes the neck pickup for ballads, and the bridge pickup with shorter notes for fast and energetic songs.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "Since 2012 he uses Markbass amps. What he likes is that the sound is neither too bright nor too low, and cuts through just how it should. His own model is made to sound close to a passive bass.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "In an older interview about Roland's bass synth system he says that his bass is passive and that he loves its Flat setting. He comes from a very plain sound and used to play with no effects, but there he also likes the sounds of the synth system.", "sources": [4]},
+    {"label": "CONFIRMED", "text": "His signature basses of today have onboard electronics that are meant to bring out the wood. He uses Markbass strings, and says that their tone lasts for months.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "No Treble hears dead notes, hiccups, slides, palm muting and thumb with two fingers in his playing. It calls Please Don't Stop a funky, hard-hitting groove with quick right-hand rhythms, slaps, pops and finger fills.", "sources": [3]},
+    {"label": "MY GUESS", "text": "That either song has this exact mute. He explains the balafon hand in general, in an interview that also speaks of Tumba La Nyama.", "sources": []},
+    {"label": "MY GUESS", "text": "Please Don't Stop is older than his Markbass amps, so the amp in this patch belongs to his later sound.", "sources": []},
+    {"label": "MY GUESS", "text": "Leaving most effects out, because he prefers it plain, is our reading.", "sources": []},
+    {"label": "MY GUESS", "text": "All settings. No source gives any.", "sources": []}
+  ],
+  "slots": [
+    {"effect": "low-eq", "why": "A balafon bar has a knock and a pitch but no boom (MY GUESS). This takes the weight off a muted low string before the amp, so fast notes stay apart.", "values": {"TYPE": "SHELF", "FREQ": "100 Hz", "GAIN": -3, "VOL": 82}},
+    {"effect": "bass-parametric-eq", "why": "The wood. A muted note has lost its top end, so its pitch must be heard in the middle (MY GUESS for the place).", "values": {"FREQ": "630 Hz", "Q": 1.2, "GAIN": 5, "VOL": 77}},
+    {"effect": "mini-mark-b", "why": "Zoom's Markbass model. GAIN goes from 62 to 48, so that taps and slaps stay clean. SHAPE goes from 40 to 14, because it scoops the middle that we need. VINTAGE stays where it starts, because we don't know for sure which way it darkens. BLEND 80 lets a little of the sound of slots 1 and 2 past the amp.", "values": {"GAIN": 48, "VINTAGE": 50, "SHAPE": 14, "VOL": 58, "BLEND": 80}},
+    {"effect": "brght-room-reverb", "why": "The hollow gourds under a balafon, as a very short box around the note (MY GUESS). All values are far under where they start, so it should not be heard as a room.", "values": {"PRE DLY": 2, "DECAY": 3, "TONE": 4, "MIX": 14}}
+  ],
+  "overflow": {"risk": "low", "note": "Two filters, an amp and a small reverb."},
+  "play": [
+    "Lay the side of the palm on the strings at the bridge, and pluck with the thumb, index and middle finger. Let each note stop by itself (our advice; he explains the mute without saying how the hand lies). If the muted notes are dull, try VINTAGE at 30 and at 70, and keep the brighter one.",
+    "Tumba La Nyama: sing the line while you play it, as he tells all bass players to do.",
+    "Please Don't Stop: lift the palm for slaps and pops, and put it back for the fills between them (our advice)."
+  ],
+  "myBass": "Bridge pickup, or both, tone knob fully open, because the mute takes the top end away already. The fifth string suits this style: jump from the low B to the octave and back.",
+  "tooMuddy": {"text": "Less of the bottom under the muted notes.", "slot": 1, "knob": "GAIN", "value": -6},
+  "tooThin": {"text": "Moves the wood down, for a rounder and larger bar.", "slot": 2, "knob": "FREQ", "value": "400 Hz"},
+  "review": {"result": "PASS", "attempt": 2, "date": "2026-12-22", "scores": {"accuracy": 8, "specificity": 8, "usefulness": 8}, "objection": "Neither song is documented with this mute, and that the palm does the muting is our own reading. The tone says so.", "weakest": "The bright room reverb in slot 4: it is set so low that it hardly does anything. The patch would work with three slots.", "changedAfter": "Wording and one year only: Please Don't Stop is on the 2006 edition, and three claims were softened."}
+}

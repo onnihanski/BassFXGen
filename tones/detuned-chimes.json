@@ -1,0 +1,45 @@
+{
+  "id": "detuned-chimes",
+  "kind": "genre",
+  "name": "Detuned chimes for drone jazz",
+  "goal": "Ringing harmonics on strings moved a quarter tone out of tune, grungy and ambient in equal parts: a bass that sounds like bells over a held cloud.",
+  "status": "UNTESTED",
+  "patchName": "Detune Chime",
+  "note": "UNTESTED. Retune first. As it stands, this aims at the distorted drone of What's Really Important. For cleaner chimes, set slot 2 to GAIN 35 and BLEND 28 (MY GUESS).",
+  "references": [
+    {"song": "Often They Came to Visit, Even Just to See How She Was (M1)", "artist": "Ruth Goller", "year": 2021, "player": "Ruth Goller"},
+    {"song": "What's Really Important She Wanted to Know, part 1", "artist": "Ruth Goller", "year": 2021, "player": "Ruth Goller"}
+  ],
+  "sources": [
+    {"n": 1, "type": "interview", "title": "Ruth Goller on her Mustang and her pedals (Bass Player staff, Guitar World, 2020)", "url": "https://guitarworld.com/features/ruth-goller-my-regular-mustang-bass-is-still-my-favorite-i-know-exactly-what-to-do-with-it", "opened": "2026-12-21"},
+    {"n": 2, "type": "interview", "title": "Ruth Goller (Charlie Anderson, Sussex Jazz Magazine, 2021)", "url": "https://www.sussexjazzmag.com/?p=5147", "opened": "2026-12-21"},
+    {"n": 3, "type": "article", "title": "Skylla, a review (Daryl Worthington, The Quietus)", "url": "https://stage1.thequietus.com/?p=30203", "opened": "2026-12-21"},
+    {"n": 4, "type": "article", "title": "Skylla, a review (Selwyn Harris, Jazzwise, 2021)", "url": "https://www.jazzwise.com/review/ruth-goller-skylla", "opened": "2026-12-21"}
+  ],
+  "claims": [
+    {"label": "CONFIRMED", "text": "Her bass had gone out of tune in its case, and she began to play around with harmonics on the detuned strings. That is how the music of Skylla started.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "She moves strings a quarter tone flat or sharp, and says that the ear stops hearing it as out of tune after a while. Each piece has its own tuning.", "sources": [1, 3, 4]},
+    {"label": "CONFIRMED", "text": "She uses a Fender Mustang, and a SansAmp as a direct box so that she sounds like herself through any amp.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "Her pedals are an Electro-Harmonix Freeze, a Malekko B:Assmaster for distortion and a Boss reverb and delay. For the project of these two songs she adds a Boss harmonizer, for high intervals.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "One reviewer hears chiming overtone harmonics and arpeggiated chords, equal parts grungy and ambient.", "sources": [4]},
+    {"label": "CONFIRMED", "text": "Another hears harmonics that move through the air on the opening track, and a cloud of distortion that pushes What's Really Important towards a drone.", "sources": [3]},
+    {"label": "MY GUESS", "text": "Which of the pedals are on which track, and all settings. A long delay and a hall stand in for the held sound of the Freeze. HOLD DELAY is nearer on paper, but we could not find out how its footswitch behaves, so it is left out.", "sources": []}
+  ],
+  "slots": [
+    {"effect": "bass-polyphonic-pitch-shifter", "why": "Her harmonizer, which adds high intervals. The octave is MY GUESS, since she does not name the intervals. It follows chords, and WET is low, so that it only puts a bell on top of the string.", "values": {"SHIFT": 12, "TONE": 66, "WET": 32, "DRY": 82}},
+    {"effect": "bass-driver-preamp", "why": "Zoom's SansAmp bass box, her constant core. It also has to make the dirt of the B:Assmaster, which it does not model (MY GUESS). So GAIN and BLEND go well up from 60 and 50. TREBLE, PRESENC and MID go up a little, because harmonics live there. BASS goes down from 40, so that open strings do not cover them.", "values": {"BASS": 34, "TREBLE": 38, "PRESENC": 44, "BLEND": 68, "GAIN": 82, "VOL": 54, "MID-FREQ": "1.0 kHz", "MID": 58}},
+    {"effect": "modulation-delay", "why": "Together with the hall, the cloud that her Freeze would hold (MY GUESS). A Freeze holds one chosen moment, and this repeats everything, so wrong notes stay too. In return you need no foot. TIME is over a second, so that the repeats are not heard as a rhythm. REPEAT is up from 50. The slow wobble blurs the tuning. MIX is under its starting value of 62, to keep the new note in front.", "values": {"TIME": 1100, "MODE": "LONG", "REPEAT": 58, "MIX": 36}},
+    {"effect": "hd-hall-reverb", "why": "Melts the repeats into one held sound. DECAY is far up from 45. PRE DLY is short, down from 81, so that there is no gap before the cloud. TAIL is ON, so that the sound does not break off when you switch the patch.", "values": {"PRE DLY": 20, "DECAY": 70, "MIX": 44, "TAIL": "ON"}}
+  ],
+  "overflow": {"risk": "high", "note": "A pitch shifter, a preamp, a delay and a long hall. If PROCESS OVERFLOW shows, take out the pitch shifter first."},
+  "play": [
+    "Turn one or two strings a quarter tone (50 cents on a tuner) flat or sharp. Then find what rings, by ear.",
+    "Touch the strings lightly over the 5th, 7th and 12th frets, and pluck near the bridge. Let every harmonic ring into the next one.",
+    "Play slow arpeggios, and wait for the cloud to answer. A wrong note stays for several seconds: wait it out, or build on it. For the drone, let two harmonics rub against each other and stay there.",
+    "She sings over it. Hum a long note and look for the harmonic that beats against it (our advice)."
+  ],
+  "myBass": "Bridge pickup and an open tone knob give the clearest harmonics. Your fifth string makes a good drone: leave it in tune, and detune the others around it (MY GUESS).",
+  "tooMuddy": {"text": "A shorter hall, so that the cloud does not pile up.", "slot": 4, "knob": "DECAY", "value": 48},
+  "tooThin": {"text": "More ground under the bells.", "slot": 2, "knob": "BASS", "value": 48},
+  "review": {"result": "BLOCKED", "attempt": 4, "date": "2026-12-22", "scores": {"accuracy": 9, "specificity": 9, "usefulness": 7}, "objection": "The name, the goal and the first reference promise chimes, but the saved patch is the distorted version. As loaded it works against its own goal.", "weakest": "BASS DRIVER PREAMP at GAIN 82 and BLEND 68. No source ties heavy dirt to the chiming part, and quarter-tone harmonics through it may turn to mush.", "reason": "Failed four reviews: usefulness stayed at 7. One patch could not be both the chime of the first song and the drone of the second."}
+}

@@ -1,0 +1,47 @@
+{
+  "id": "sub-grunge",
+  "kind": "genre",
+  "name": "Detuned grunge with a low layer",
+  "goal": "Detuned riffs with thunder under them: a big valve amp that starts to break up, and a second, darker low layer beside it, with a little of the octave below, that you feel more than hear.",
+  "status": "UNTESTED",
+  "patchName": "Thunder Sub",
+  "note": "UNTESTED. Made for drop D riffs. On small speakers turn slot 2 off. To play along with the record you may have to tune a quarter tone down.",
+  "references": [
+    {"song": "Spoonman", "artist": "Soundgarden", "year": 1994, "player": "Ben Shepherd"},
+    {"song": "Let Me Drown", "artist": "Soundgarden", "year": 1994, "player": "Ben Shepherd"}
+  ],
+  "sources": [
+    {"n": 1, "type": "engineer", "title": "Michael Beinhorn's low end alchemy: the bass on Spoonman (Warren Huart, Produce Like A Pro, 2025)", "url": "https://producelikeapro.com/blog/michael-beinhorns-low-end-alchemy-recording-the-bass-on-soundgardens-spoonman/", "opened": "2026-12-21"},
+    {"n": 2, "type": "interview", "title": "Soundgarden bassist Ben Shepherd on his stolen Jazz Bass (Brian Fox, Guitar World, 2026)", "url": "https://www.guitarworld.com/artists/bassists/soundgarden-bassist-ben-shepherd-stolen-fender-jazz-bass", "opened": "2026-12-21"},
+    {"n": 3, "type": "interview", "title": "Get Yourself Control: the oral history of Soundgarden's Superunknown (Stacey Anderson, SPIN, 2014)", "url": "https://www.spinmagazine.com/2014/06/oral-history-soundgarden-superunknown-anniversary-reissue/", "opened": "2026-12-21"},
+    {"n": 4, "type": "rig rundown", "title": "Ben Shepherd's rig of 2011 (Mesa/Boogie blog, 2011)", "url": "https://legacy.mesaboogie.com/amplitudes/2011/September/video-soundgarden-ben-shepard-mesa-carbine-bass-rig.html", "opened": "2026-12-21"},
+    {"n": 5, "type": "reference", "title": "Spoonman (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Spoonman", "opened": "2026-12-21"},
+    {"n": 6, "type": "reference", "title": "Superunknown (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Superunknown", "opened": "2026-12-21"}
+  ],
+  "claims": [
+    {"label": "CONFIRMED", "text": "On Spoonman the producer Michael Beinhorn ran the bass through a dbx 120X-DS, which makes an octave below the note. A subwoofer from the drum recording was patched in as well, so that this low part could be felt. He says that the box just adds extra weight.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "The base of the sound may have been an Ampeg SVT. Beinhorn is not certain.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "Shepherd played one heavy 1972 Fender Jazz Bass on every Soundgarden record and every tour, until it was stolen in 2008. He plays with his fingers.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "Guitar World calls his tone detuned and thunderous.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "In 2011 his signal was split on stage: a clean Mesa/Boogie rig, and a dirty one with a Mesa V-Twin pedal into an Ampeg SVT. The maker of the Mesa amp tells this, with the chain from his bass tech.", "sources": [4]},
+    {"label": "CONFIRMED", "text": "Spoonman and Let Me Drown are in drop D tuning. The band also tuned the guitars a quarter step down on this album, but the page does not say on which songs.", "sources": [5, 6]},
+    {"label": "CONFIRMED", "text": "Shepherd says that he brought weird tunings into the band.", "sources": [3]},
+    {"label": "MY GUESS", "text": "That the low layer is on Let Me Drown too. Beinhorn speaks only of Spoonman.", "sources": []},
+    {"label": "MY GUESS", "text": "That SUPER LOW PREAMP can stand for the dbx. Its SUB knob makes an octave below too. Under the open low D that octave is about 18 Hz, which no bass cabinet plays, so there the LO knob does the work. From the octave D upwards the SUB can be heard and felt.", "sources": []},
+    {"label": "MY GUESS", "text": "All settings. No source gives any.", "sources": []}
+  ],
+  "slots": [
+    {"effect": "ampg-svt", "why": "The SVT that was probably the base of the sound. GAIN goes from 30 to 50, so that strong fingers make it growl and softer ones don't. MID 5 at 450 Hz keeps the pitch of a riff readable in a low tuning. BASS stays at 0, because the weight comes after it.", "values": {"BASS": 0, "MID-FREQ": "450 Hz", "MID": 5, "TREBLE": 2, "GAIN": 50, "ULTRA": "OFF", "VOL": 63, "BLEND": 100}},
+    {"effect": "super-low-preamp", "why": "The dbx and its subwoofer. BALANCE 38 lets the amp lead, so that the layer only adds weight, as Beinhorn says. LO goes from 80 to 88 and ENHANCE from 50 to 60 for weight in the note itself. SUB comes down from 64 to 48, so that the octave supports the riff. MID 26 and HI 0 leave little but the bottom in this layer.", "values": {"GAIN": 45, "ENHANCE": 60, "SUB": 48, "LO": 88, "MID": 26, "HI": 0, "BALANCE": 38, "VOL": 40}}
+  ],
+  "overflow": {"risk": "medium", "note": "An SVT and a second preamp. If PROCESS OVERFLOW shows, use the SVT alone with BASS at 8."},
+  "play": [
+    "Spoonman: hit the riff with two strong fingers near the neck pickup, and leave the rests really empty. The low layer makes every gap count (our advice).",
+    "Let Me Drown: keep the fast riff short and even, and let the long notes swell under it (our advice).",
+    "Turn slot 2 off for anything faster than that, which it would blur (our advice)."
+  ],
+  "myBass": "Both pickups, tone knob open, fingers. Your low B gives the low D without detuning: play it at the 3rd fret. Riffs on the open B need less of slot 2, so start with BALANCE at 26 there.",
+  "tooMuddy": {"text": "Less of the low layer, which is the first thing to blur in a small room.", "slot": 2, "knob": "BALANCE", "value": 22},
+  "tooThin": {"text": "More of the low middle, which smaller speakers can play too.", "slot": 1, "knob": "MID", "value": 9},
+  "review": {"result": "PASS", "attempt": 4, "date": "2026-12-22", "scores": {"accuracy": 8, "specificity": 8, "usefulness": 8}, "objection": "The octave below does little on the note that these riffs sit on: under the open low D it is about 18 Hz, which no bass cabinet plays, so SUB can cost headroom while LO does the audible work.", "weakest": "SUB 48 in SUPER LOW PREAMP: SUB 30 with ENHANCE 66 would put more of the weight in the note itself.", "changedAfter": "Wording only: the quarter step down is no longer tied to these two songs."}
+}

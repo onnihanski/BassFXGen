@@ -1,0 +1,53 @@
+{
+  "id": "post-rock",
+  "kind": "genre",
+  "name": "Post-rock, the lonesome six-string bass",
+  "goal": "The bass plays the theme like a very low guitar: twangy and thin at the bottom, picked high up the neck, through a clean guitar amp with a slow tremolo and a spring reverb.",
+  "status": "UNTESTED",
+  "patchName": "Lonesome Six",
+  "note": "UNTESTED. This patch takes the place of a melody guitar. For the bass line of the same song, switch it off.",
+  "references": [
+    {"song": "Vexations", "artist": "Tortoise", "year": 2025, "player": "Douglas McCombs"},
+    {"song": "The Wilson Ave. Bridge at the Chicago River, 1953", "artist": "Brokeback", "year": 1999, "player": "Douglas McCombs"}
+  ],
+  "sources": [
+    {"n": 1, "type": "interview", "title": "Tortoise's Jeff Parker and Doug McCombs: Slow 'n' Steady (Adam Perlmutter, Premier Guitar, 2016)", "url": "https://www.premierguitar.com/artists/tortoises-jeff-parker-and-doug-mccombs-slow-n-steady", "opened": "2026-12-21"},
+    {"n": 2, "type": "article", "title": "The Guitar-Bass Hybrid That Gives Tortoise Its Lonesome Sound (Andy Cush, Hearing Things, 2025)", "url": "https://www.hearingthings.co/the-guitar-bass-hybrid-that-gives-tortoise-its-lonesome-sound/", "opened": "2026-12-21"},
+    {"n": 3, "type": "interview", "title": "Interview: Douglas McCombs (Jonny Abrams, Rocksucker, 2013)", "url": "https://rocksucker.co.uk/2013/01/interview-douglas-mccombs-tortoise.html", "opened": "2026-12-21"},
+    {"n": 4, "type": "interview", "title": "The human subwoofer (Ryan Dombal, The Daily Northwestern, 2003)", "url": "https://dailynorthwestern.com/2003/02/19/archive-manual/the-human-subwoofer/", "opened": "2026-12-21"},
+    {"n": 5, "type": "article", "title": "Brokeback in Denver (Westword)", "url": "https://www.westword.com/?p=40657840", "opened": "2026-12-21"},
+    {"n": 6, "type": "interview", "title": "Black Duck Casts a Cinematic Spell (Bradley Bambarger, Premier Guitar, 2023)", "url": "https://www.premierguitar.com/artists/guitarists/black-duck-casts-cinematic-spell", "opened": "2026-12-21"}
+  ],
+  "claims": [
+    {"label": "CONFIRMED", "text": "The main theme of Vexations is McCombs on his Bass VI, a six-string bass tuned an octave under a guitar. The writer says that he has made the instrument a signature of Tortoise's sound.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "The same writer describes the instrument as resonant and twangy, with less low-end power than a bass.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "McCombs says that a Bass VI is just a low-sounding guitar.", "sources": [3]},
+    {"label": "CONFIRMED", "text": "He says that the six-string bass lets him play more in the way that one uses a guitar.", "sources": [4]},
+    {"label": "CONFIRMED", "text": "Brokeback began in 1999 as his one-man exploration of melody on the Fender six-string bass.", "sources": [5]},
+    {"label": "CONFIRMED", "text": "In 2016 his instruments include a Bass VI of 1963 with strings of .024 to .084, a Telecaster Bass of 1968 and a .60 mm pick. The amps include reissues of two Fender guitar combos, the Twin Reverb and the Vibroverb, and an Ampeg B-18.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "Jeff Parker, the guitarist, says that in the mix the guitars and basses of Tortoise are changed with reverbs, delays and tremolos.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "In 2023 he calls the Bass VI his way from the bass to the guitar, and says that he played it a lot in Tortoise and Brokeback.", "sources": [6]},
+    {"label": "DISPUTED", "text": "How twangy he is. One writer calls the instrument twangy; another calls his playing in Brokeback a \"twangless thunderbroom\". The patch follows the first, because its player has a normal bass that has enough thunder.", "sources": [2, 5]},
+    {"label": "MY GUESS", "text": "Which amp and which effects are on the two songs, and that the Brokeback song is on the six-string bass, too. The sources name his amps and speak of effects in general, not song by song. His own pedals of 2016 have two analog delays but no tremolo or reverb.", "sources": []},
+    {"label": "MY GUESS", "text": "Zoom's Bassman model for his Fender combos. It is the only Fender amp among the bass amps of the pedal.", "sources": []},
+    {"label": "MY GUESS", "text": "That the tremolo is slow and the reverb a spring, as in the Fender combos of the 1960s that his reissues copy.", "sources": []},
+    {"label": "MY GUESS", "text": "All settings. No source gives any.", "sources": []}
+  ],
+  "slots": [
+    {"effect": "low-eq", "why": "It turns the bass into the thinner instrument. The six-string has less low-end power, so everything below 150 Hz goes down by 5 dB before the amp. VOL goes up a little to make up for it.", "values": {"TYPE": "SHELF", "FREQ": "150 Hz", "GAIN": -5, "VOL": 84}},
+    {"effect": "b-man100", "why": "The clean Fender combo. TREBLE goes far up from 63, for the twang of thin strings and a pick. GAIN comes down from 55 to stay clean, and VOL goes up to make up for it. MID comes down a little at 800 Hz, because a dip in the middle is what makes a clean Fender sound open (MY GUESS).", "values": {"BASS": 36, "MID-FREQ": "800 Hz", "MID": 48, "TREBLE": 82, "GAIN": 30, "DEEP": "OFF", "VOL": 66, "BLEND": 100}},
+    {"effect": "tremolo", "why": "The slow pulse of the old combo. DEPTH is about half of its 90, so that a held note breathes and doesn't stutter. RATE comes down from 50.", "values": {"WAVE": "TUBE", "DEPTH": 44, "RATE": 30, "VOL": 60}},
+    {"effect": "spring-reverb", "why": "The spring in the same combo, which puts the melody far away. MIX is a little under its 50, so that the pick stays near. TAIL is ON, so that the last note dies out when you switch the patch off.", "values": {"PRE DLY": 1, "DECAY": 22, "MIX": 42, "TAIL": "ON"}}
+  ],
+  "overflow": {"risk": "medium", "note": "An amp and a reverb are the two heavy ones (MY GUESS). If the pedal shows PROCESS OVERFLOW, drop slot 3."},
+  "play": [
+    "Thin pick (.60 mm), softly, near the end of the neck for a round note or near the bridge for more twang (our advice).",
+    "Play the theme above the seventh fret on your three highest strings, and let one note ring into the next. That is where a Bass VI and your bass meet (our advice).",
+    "Vexations: play the theme and not the root notes. Leave the bass line to somebody else, or record it first (our advice).",
+    "The Wilson Ave. Bridge: play it alone and slowly, and wait for the reverb between the phrases (our advice)."
+  ],
+  "myBass": "Bridge pickup or both, tone knob open, roundwound strings with some life left. Stay off the low B here; the patch thins it on purpose. A five-string with a high C string would come even nearer.",
+  "tooMuddy": {"text": "Less reverb, so that the notes of the theme don't run together.", "slot": 4, "knob": "MIX", "value": 28},
+  "tooThin": {"text": "Gives back most of the bass's own low end under the twang.", "slot": 1, "knob": "GAIN", "value": -1},
+  "review": {"result": "PASS", "attempt": 1, "date": "2026-12-22", "scores": {"accuracy": 8, "specificity": 9, "usefulness": 8}, "objection": "The tremolo, one of the defining effects, is only a guess: no source ties it to his Bass VI on either song, and his own pedals of 2016 have two delays but no tremolo or reverb.", "weakest": "Slot 3, the tremolo, the least documented slot.", "changedAfter": "Wording only: who said it, and which parts are guesses."}
+}

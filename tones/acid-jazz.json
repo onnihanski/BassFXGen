@@ -1,0 +1,50 @@
+{
+  "id": "acid-jazz",
+  "kind": "genre",
+  "name": "Acid jazz, fingers in the verse and slap in the chorus",
+  "goal": "One woody, thick, low-middle sound for both halves of a song: busy fingers sit deep in the verse, and the slap of the chorus stays just as thick, with a soft wide shimmer on the pops.",
+  "status": "UNTESTED",
+  "patchName": "Woody Two Way",
+  "note": "UNTESTED. One setting for fingers and slap is a compromise. If the slap still loses its punch, switch slot 1 off for the chorus. That trades thickness for attack.",
+  "references": [
+    {"song": "Virtual Insanity", "artist": "Jamiroquai", "year": 1996, "player": "Stuart Zender"},
+    {"song": "Cosmic Girl", "artist": "Jamiroquai", "year": 1996, "player": "Stuart Zender"}
+  ],
+  "sources": [
+    {"n": 1, "type": "interview", "title": "Stuart Zender's isolated bassline on Jamiroquai's Virtual Insanity (Chris Jisi, Guitar World, 2024)", "url": "https://guitarworld.com/features/stuart-zenders-bassline-on-virtual-insanity", "opened": "2026-12-21"},
+    {"n": 2, "type": "interview", "title": "Two Stuart Zender interviews, kept on a fan page: Bass Player, May 1997 (S. L. Duff), and Bassist, February 1998 (Gibson Keddie)", "url": "https://www.oocities.org/synkronizedpt/intzender.htm", "opened": "2026-12-21"},
+    {"n": 3, "type": "article", "title": "Stuart Zender: Biografie, Equipment & Style (Thomas Meinlschmidt, Bonedo, 2025, in German)", "url": "https://www.bonedo.de/artikel/play-alike-jamiroquai-teil-1-stuart-zender/", "opened": "2026-12-21"}
+  ],
+  "claims": [
+    {"label": "CONFIRMED", "text": "On Virtual Insanity he played the verse with his fingers and slapped the chorus, with many damped triplets and slides for fills.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "The bass was a five-string Warwick Streamer Stage I. It went in direct, and a Mesa/Boogie 4x10 had several microphones on it.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "The writer calls his tone thick and very woody, with fingers and with thumb. Another says that he seldom played the classic Fender models, and mostly a punchy Warwick with strong mids.", "sources": [1, 3]},
+    {"label": "CONFIRMED", "text": "In 1997 he used a chorus to make some of the slaps pop, apparently the one in his Boss ME-8B.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "He found that a bass loses some punch when you start slapping, and wished for an EQ with four or five presets.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "His amp in 1997 was a valve Trace Elliot V-Type with two 4x10 cabinets.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "He says that the octaves of Cosmic Girl follow Bernard Edwards of Chic. He calls the song a good disco pop hit.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "He also mutes with the palm and plays with the thumb, for a sound like a double bass. He compares it to what the players of Studio One, the reggae label, used to do.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "Short, detached disco octaves and dead notes are listed among the marks of his style.", "sources": [3]},
+    {"label": "CONFIRMED", "text": "A compressor, an octaver and an envelope filter are on a later list of his effects.", "sources": [3]},
+    {"label": "MY GUESS", "text": "The chorus on these two recordings. He mentions it when he lists his effects, not for these songs.", "sources": []},
+    {"label": "MY GUESS", "text": "Zoom's Trace Elliot for both his V-Type and the Mesa/Boogie. It models another Trace Elliot, one without the V-Type's valves in the power stage.", "sources": []},
+    {"label": "MY GUESS", "text": "All settings. No source gives any.", "sources": []}
+  ],
+  "slots": [
+    {"effect": "bass-parametric-eq", "why": "The wood. A Warwick has its weight in the low middle, and a passive headless bass has less there (MY GUESS). It comes first, like a part of the bass. Only +2, because more of it makes a slap boxy.", "values": {"FREQ": "300 Hz", "Q": 0.8, "GAIN": 2, "VOL": 78}},
+    {"effect": "te400smx", "why": "The Trace Elliot. SHAPE stays OFF and STYLE stays on FINGER, because the usual slap scoop would take away the mids that make both halves of the song one sound. MID goes up a little from 1.5. TREBLE stays at its 5.5, because the slap needs its attack. BLEND 70 keeps some of the direct sound that the record had too.", "values": {"STYLE": "FINGER", "BASS": 3, "MID": 3, "TREBLE": 5.5, "GAIN": 24, "SHAPE": "OFF", "VOL": 62, "BLEND": 70}},
+    {"effect": "dual-compressor", "why": "It keeps the slaps level with the fingers. FREQ comes down from 1.5 kHz, so that the thumb's thump and the upper part of a pop are held apart. LOCOMP goes up from 15 for the thump. HICOMP comes down from 24, so that the pops keep their punch.", "values": {"FREQ": "300 Hz", "LOCOMP": 20, "HICOMP": 14, "VOL": 76}},
+    {"effect": "bass-stereo-chorus", "why": "His trick for the slap. LOCUT goes up from 180 to 800 Hz, far over the wood of slot 1, so the pops should get more of the shimmer than the fingers (MY GUESS). DEPTH and MIX are about half their starting values. For a dry verse, switch it on only for the slap.", "values": {"DEPTH": 36, "RATE": 20, "LOCUT": "800 Hz", "MIX": 40}}
+  ],
+  "overflow": {"risk": "medium", "note": "An EQ, an amp, a compressor and a chorus (MY GUESS). If the pedal says PROCESS OVERFLOW, leave the chorus out."},
+  "play": [
+    "Virtual Insanity: leave the beginning empty, as he did: stay out of the first verse, and come in with a fill just before the first chorus. In the later verse, stop slapping and play with fingers, tight with the bass drum.",
+    "Virtual Insanity, chorus: slap, and fill with damped triplets and slides. Slap lightly, because the sound is already big (our advice).",
+    "Cosmic Girl: play the octaves short with fingers and mute each one at once. Think of Chic.",
+    "For a third colour, rest your palm on the ends of the strings and play with the thumb, as he did on Drifting Along."
+  ],
+  "myBass": "Both pickups full on, tone knob three quarters open. A five-string suits this music, as he had one too. Thumb the E and A string and keep the low B quiet unless a line goes below E (our advice).",
+  "tooMuddy": {"text": "A small cut where the added low middle was, so the bass drum gets its room back.", "slot": 1, "knob": "GAIN", "value": -2},
+  "tooThin": {"text": "More low end from the amp, under the slap as well.", "slot": 2, "knob": "BASS", "value": 7},
+  "review": {"result": "PASS", "attempt": 4, "date": "2026-12-22", "scores": {"accuracy": 8, "specificity": 8, "usefulness": 8}, "objection": "The chorus effect is on all the time, but he only says that he used it to make some of the slaps pop. So the fingers in the verse get a little shimmer that nothing documents.", "weakest": "The chorus as an always-on effect in a patch whose verse should be plain, woody fingers.", "changedAfter": "Wording only: where he mentions the chorus, and what is lost when slot 1 is off."}
+}

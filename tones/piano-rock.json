@@ -1,0 +1,44 @@
+{
+  "id": "piano-rock",
+  "kind": "genre",
+  "name": "Piano rock with a singing bass",
+  "goal": "A forceful bass in the space that a piano leaves: amp and direct together, punchy enough to lead the mix, and levelled a little so that grace notes and high fills sit near the hard notes.",
+  "status": "UNTESTED",
+  "patchName": "Piano Rock",
+  "note": "UNTESTED. The articles do not name the player's bass. Judge the patch with a piano, which covers the same notes.",
+  "references": [
+    {"song": "Goodbye Yellow Brick Road", "artist": "Elton John", "year": 1973, "player": "Dee Murray"},
+    {"song": "Grey Seal", "artist": "Elton John", "year": 1973, "player": "Dee Murray"}
+  ],
+  "sources": [
+    {"n": 1, "type": "engineer", "title": "Classic Tracks: Goodbye Yellow Brick Road, with the engineer David Hentschel (Richard Buskin, Sound On Sound, 2011)", "url": "https://www.soundonsound.com/techniques/classic-tracks-elton-john-goodbye-yellow-brick-road", "opened": "2026-12-21"},
+    {"n": 2, "type": "article", "title": "Bass players to know: Dee Murray (Ryan Madora, No Treble, 2015)", "url": "https://www.notreble.com/?p=37099", "opened": "2026-12-21"},
+    {"n": 3, "type": "article", "title": "Dee Murray and Bennie and the Jets (Brian Fox, Guitar World, 2024)", "url": "https://www.guitarworld.com/artists/bassists/dee-murray-elton-john-bennie-and-the-jets", "opened": "2026-12-21"}
+  ],
+  "claims": [
+    {"label": "CONFIRMED", "text": "The engineer says that he would have had a DI as well as a Neumann U67 on Dee's Ampeg cabinet.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "The band played the backing tracks together. The amps were screened off, in a carpeted room that was not very live.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "The writer of No Treble hears a punchy bass tone that dominates the mix on Grey Seal, with triplets and root, fifth and octave figures.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "He describes a forceful right hand, a time feel on the beat or on top of it, and fills that jump between registers.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "On Goodbye Yellow Brick Road the line walks in steady quarter notes with the chords, with grace notes and fills between the parts.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "Ghost notes and grace notes are a hallmark of his, and on Bennie and the Jets the length of each note is crucial. The band was free to play what it wanted.", "sources": [3]},
+    {"label": "MY GUESS", "text": "That he played with his fingers. The article on Bennie and the Jets teaches the grace note with one plucking finger raked across the strings, but that is a lesson for the reader.", "sources": []},
+    {"label": "MY GUESS", "text": "That the head was an SVT, that the bass was compressed, and all settings. The studio owned LA2A compressors, but nobody says that the bass went through one.", "sources": [1]}
+  ],
+  "slots": [
+    {"effect": "ampg-svt", "why": "The Ampeg cabinet and the DI together, in one slot. BLEND 60 puts the amp slightly in front. BASS goes down a little, because the left hand of the piano is there already. MID goes up at 800 Hz for the punch. The model of his amp is not known, so an SVT is MY GUESS.", "values": {"BASS": -3, "MID-FREQ": "800 Hz", "MID": 5, "TREBLE": 2, "GAIN": 32, "ULTRA": "OFF", "VOL": 68, "BLEND": 60}},
+    {"effect": "bass-parametric-eq", "why": "The front of each note. It is narrow and more than an octave above the push of the amp, so that the two do not add up to a honk where the right hand of the piano plays (MY GUESS).", "values": {"FREQ": "2.0 kHz", "Q": 1.2, "GAIN": 3, "VOL": 78}},
+    {"effect": "optical-compressor", "why": "Brings quiet grace notes and high fills closer to the hard notes (MY GUESS). DRIVE is under its starting value of 7, so that the forceful hand can still be heard.", "values": {"DRIVE": 5, "LO": 50, "HI": 50, "VOL": 63}}
+  ],
+  "overflow": {"risk": "low", "note": "One amp, one EQ and one compressor."},
+  "play": [
+    "Quarter notes on Goodbye Yellow Brick Road: play each one to its full length, and choose the note that leads to the next chord, not always the root (our advice).",
+    "For a grace note, rake one plucking finger across two strings: the short note on the first, the target on the next (our advice).",
+    "Grey Seal: lean on the front of the beat, but do not speed up.",
+    "Pluck hard with the fingers, halfway between the pickups (our advice)."
+  ],
+  "myBass": "Both pickups, tone knob at three quarters. The low B is not needed: stay above low E, and take the fills up to the twelfth fret and over.",
+  "tooMuddy": {"text": "Clears the space for the left hand of the piano.", "slot": 1, "knob": "BASS", "value": -8},
+  "tooThin": {"text": "Puts the low end back, for example in a band with no piano.", "slot": 1, "knob": "BASS", "value": 3},
+  "review": {"result": "PASS", "attempt": 2, "date": "2026-12-22", "scores": {"accuracy": 8, "specificity": 8, "usefulness": 8}, "objection": "The only description of the recorded sound is one writer's punchy tone that dominates the mix, on Grey Seal. The voicing is the builder's own reading, although it is labelled as a guess.", "weakest": "The compressor is last, and it works against the forceful right hand and the front of the note that the EQ just raised. In front of the amp and lighter, it would level only the playing.", "changedAfter": "Wording only: the way to rake a grace note and the note lengths are marked as our advice."}
+}

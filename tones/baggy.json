@@ -1,0 +1,49 @@
+{
+  "id": "baggy",
+  "kind": "genre",
+  "name": "Baggy dance groove",
+  "goal": "A round but picked bass that makes a guitar band danceable: a Rickenbacker's attack heard twice, direct and through a big valve amp, the way Fools Gold was recorded.",
+  "status": "UNTESTED",
+  "patchName": "Baggy Groove",
+  "note": "UNTESTED. If the two halves don't sound like one bass, move BLEND on AMPG SVT first.",
+  "references": [
+    {"song": "I Am the Resurrection", "artist": "The Stone Roses", "year": 1989, "player": "Gary \"Mani\" Mounfield"},
+    {"song": "Fools Gold", "artist": "The Stone Roses", "year": 1989, "player": "Gary \"Mani\" Mounfield"}
+  ],
+  "sources": [
+    {"n": 1, "type": "engineer", "title": "Classic Tracks: The Stone Roses 'Fools Gold', with producer John Leckie, by Richard Buskin (Sound On Sound, 2005)", "url": "https://www.soundonsound.com/techniques/classic-tracks-stone-roses-fools-gold", "opened": "2026-12-21"},
+    {"n": 2, "type": "engineer", "title": "John Leckie on I Am the Resurrection, by Matt Frost (MusicRadar, 2022)", "url": "https://musicradar.com/news/the-stone-roses-i-am-the-resurrection-john-leckie-interview", "opened": "2026-12-21"},
+    {"n": 3, "type": "interview", "title": "The Stone Roses, Primal Scream and bass playing: a rare interview with Mani, by Scott Rowley (Guitar World, from a 2000 interview)", "url": "https://guitarworld.com/features/stone-roses-primal-scream-mani", "opened": "2026-12-21"},
+    {"n": 4, "type": "article", "title": "Mani and Waterfall, by Nick Wells (Guitar World, 2025)", "url": "https://www.guitarworld.com/artists/bassists/mani-the-stone-roses-waterfall", "opened": "2026-12-21"}
+  ],
+  "claims": [
+    {"label": "CONFIRMED", "text": "On Fools Gold Mani's painted Rickenbacker was recorded direct and also through an Ampeg SVT, miked with an AKG D12, with the amp closed off in a separate space.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "Producer John Leckie says the Rickenbacker always went through an SVT cabinet, miked with a Neumann U47 or an AKG D12.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "Most of the backing track of I Am the Resurrection was played live in one take.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "Mani spent two days on the bass sound for Fools Gold.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "He likes Rickenbackers for the tone and the attack.", "sources": [3]},
+    {"label": "CONFIRMED", "text": "He used medium-gauge roundwound Rotosounds.", "sources": [3]},
+    {"label": "CONFIRMED", "text": "On the first album he mostly used a plectrum, with fingers perhaps on Waterfall; by 2000 he played with his fingers.", "sources": [3]},
+    {"label": "CONFIRMED", "text": "He began with Ampeg SVTs and later moved to Mesa/Boogie 400 Plus amps.", "sources": [3]},
+    {"label": "DISPUTED", "text": "The amp on the records: a 2025 Guitar World article says a Mesa/Boogie rig on the 1989 album, but the producer says an SVT. We follow the producer, who was there; Mani's own order, SVT first and Mesa later, fits that.", "sources": [2, 3, 4]},
+    {"label": "DISPUTED", "text": "Which Rickenbacker it was: Leckie only says painted or spray-painted. In 2000 Mani talks about a small three-quarter-scale one, and separately about a paint-splashed 4005 semi-acoustic. The 2025 article quotes him guessing at a 3000 or an El Dorado.", "sources": [1, 2, 3, 4]},
+    {"label": "DISPUTED", "text": "What plays the main line of Fools Gold: Mani says in 2000 that he was trying to put down a keyboard bass over a looped drum sample when the song began. Leckie describes the Rickenbacker being recorded, and says an Ashbory bass was tried but didn't make the final cut. This tone is the Rickenbacker.", "sources": [1, 3]},
+    {"label": "MY GUESS", "text": "No page says how the amp half or the direct half sounded, so the tone of each is our reading. The fuller low end of the amp half stands in for the AKG D12, a microphone often used on bass drums.", "sources": []},
+    {"label": "MY GUESS", "text": "The direct signal is documented only for Fools Gold; for I Am the Resurrection Leckie mentions only the SVT and its microphones. The even balance, the light evening-out, the pick on Fools Gold and every knob value are ours. No opened source mentions a compressor.", "sources": []}
+  ],
+  "slots": [
+    {"effect": "optical-compressor", "why": "A light hand on the pick, first (MY GUESS). DRIVE 4 is under the starting value of 7, so it only brings the loudest notes closer to the rest and a repeated line sits still. LO and HI stay in the middle, so the direct half is not coloured.", "values": {"DRIVE": 4, "LO": 50, "HI": 50, "VOL": 64}},
+    {"effect": "ampg-svt", "why": "The heart of it: the direct line and the SVT side by side. BLEND comes down from 100 to 54, about half of each. MID +4 at 800 Hz puts forward the knock of the pick, for the attack Mani likes in a Rickenbacker, which your bass has less of (MY GUESS). BASS +5 fills out the amp half under it, and TREBLE -2 takes a little fizz off, because the direct half already carries the top. GAIN is a step over the starting value of 30, so the amp half is thick but not dirty.", "values": {"BASS": 5, "MID-FREQ": "800 Hz", "MID": 4, "TREBLE": -2, "GAIN": 34, "ULTRA": "OFF", "VOL": 70, "BLEND": 54}}
+  ],
+  "overflow": {"risk": "low", "note": "A compressor and one amp model."},
+  "play": [
+    "Use a pick for the album's sound, or fingers for the feel he had later. Stay relaxed and a little behind the beat.",
+    "Lock to the bass drum and leave the same gap in every bar. The repeat is what people dance to.",
+    "Our advice: pick firmly, between the pickups, so that each note has a clear front. Guitar World places the Waterfall riff in the ninth position, where notes are rounder: a good place for the more melodic lines.",
+    "On long jams change one thing at a time: an octave, a slide, or a missing note."
+  ],
+  "myBass": "Use both pickups, with the tone control open: the neck pickup for the round part and the bridge pickup for the attack (MY GUESS). For songs in D, play the low D on the 3rd fret of your B string; in the 2000 interview Mani says he tunes his E string down to D for a couple of songs. He used medium roundwounds, and yours don't need to be new.",
+  "tooMuddy": {"text": "Less low end in the amp half; the knock of the pick stays.", "slot": 2, "knob": "BASS", "value": 1},
+  "tooThin": {"text": "A fuller amp half under the same attack.", "slot": 2, "knob": "BASS", "value": 8},
+  "review": {"result": "PASS", "attempt": 4, "date": "2026-12-22", "scores": {"accuracy": 9, "specificity": 8, "usefulness": 8}, "objection": "The attack is meant to be heard twice, but only the amp half is shaped for it, so your passive bass goes straight through the direct half unchanged. The sources give the signal path and not the sound, so the voicing is mostly our reading.", "weakest": "The compressor: no source mentions one, and at DRIVE 4 it probably does little."}
+}

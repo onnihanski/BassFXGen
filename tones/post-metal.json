@@ -1,0 +1,50 @@
+{
+  "id": "post-metal",
+  "kind": "genre",
+  "name": "Post-metal, pitch-shifter chorus",
+  "goal": "A melodic bass high above heavy guitars: a cold doubled shimmer that comes from two slightly different pitches and not from a chorus, with a long echo behind it and the low end kept out of the blur.",
+  "status": "UNTESTED",
+  "patchName": "Heavy Weight",
+  "note": "UNTESTED. This is the sound for the quiet, wide parts. For the heavy parts switch slots 1, 3 and 4 off.",
+  "references": [
+    {"song": "Weight", "artist": "ISIS", "year": 2002, "player": "Jeff Caxide"},
+    {"song": "Tropics", "artist": "Palms", "year": 2013, "player": "Jeff Caxide"}
+  ],
+  "sources": [
+    {"n": 1, "type": "interview", "title": "In Search Of Tone: Jeff Caxide Of ISIS, Red Sparowes & Palms (Josh Schneider, The Sleeping Shaman, 2021)", "url": "https://thesleepingshaman.com/interviews/search-tone-jeff-caxide/", "opened": "2026-12-21"},
+    {"n": 2, "type": "interview", "title": "Big Bottoms: Jeff Caxide of Palms (MetalSucks, 2013)", "url": "https://metalsucks.net/?p=123269", "opened": "2026-12-21"},
+    {"n": 3, "type": "article", "title": "Oceanic Turns 20 (Phil Freeman, Stereogum, 2022)", "url": "https://stereogum.com/2199453/isis-oceanic-turns-20/reviews/the-anniversary/", "opened": "2026-12-21"},
+    {"n": 4, "type": "article", "title": "Palms: S/T, a review (Tom McKibbin, The Sleeping Shaman, 2013)", "url": "https://thesleepingshaman.com/reviews/p/palms-st-cd-lp-dd-2013/", "opened": "2026-12-21"}
+  ],
+  "claims": [
+    {"label": "CONFIRMED", "text": "His chorus sound comes from a pitch shifter. He found it by accident, by messing around with the pedals, and heard The Cure in it.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "He wanted a mix of Robert Smith's guitar and Simon Gallup's bass. The Cure's Disintegration shaped how he plays.", "sources": [1, 2]},
+    {"label": "CONFIRMED", "text": "He has played one Music Man bass since Oceanic, the album with Weight. He puts new strings on before every show, and changes between pick and fingers.", "sources": [1, 2]},
+    {"label": "CONFIRMED", "text": "When he uses delay or reverb, he cuts all the lows on the bass, so that it is not as muddy.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "His pedals: an EQ, the pitch shifter, two delays, one or two reverbs, two distortions, a booster, a tremolo and a flanger. A producer made him drop the flanger once.", "sources": [1, 2]},
+    {"label": "CONFIRMED", "text": "His amps were an Ampeg valve head first, and then a solid-state Aguilar, both into 8x10 cabinets. He is not sure of the Aguilar's model and thinks of a DB 750.", "sources": [1, 2]},
+    {"label": "CONFIRMED", "text": "Weight is one of his favourite moments of his own playing, and Tropics a favourite bass line.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "A writer hears his bass on Oceanic as a deep rumble that rises up at certain moments. At a concert in 2010 it made every song sound like a cover of the Cure's Fascination Street to him. A review of Palms notes bass parts drenched in delay and reverb.", "sources": [3, 4]},
+    {"label": "MY GUESS", "text": "That the pitch shifter is on both songs. He speaks of it as his chorus sound in general. Weight is the less certain one, because he came to know Gallup's playing better on the next album.", "sources": []},
+    {"label": "MY GUESS", "text": "One echo without a reverb. He uses both, but the shimmer needs the room more (our choice).", "sources": []},
+    {"label": "MY GUESS", "text": "One amp for both songs. The Aguilar fits Tropics. Weight is from 2002, and there he most likely had the Ampeg valve head.", "sources": []},
+    {"label": "MY GUESS", "text": "The pick on these two songs. He says only that he changes between pick and fingers.", "sources": []},
+    {"label": "MY GUESS", "text": "All settings. No source gives any.", "sources": []}
+  ],
+  "slots": [
+    {"effect": "low-eq", "why": "He cuts all the lows on the bass before delay and reverb. A deep cut in front does the same here, and it keeps the shifted copy from swelling on low notes. It is first, like the knob on his bass.", "values": {"TYPE": "SHELF", "FREQ": "100 Hz", "GAIN": -9, "VOL": 86}},
+    {"effect": "ag-750", "why": "Zoom's Aguilar DB 750, the model he thinks he had. GAIN is under 50 to stay clean. MID, TREBLE and BRIGHT go up for the hard front of a Music Man with new strings (MY GUESS).", "values": {"BASS": 50, "MID": 60, "TREBLE": 62, "GAIN": 40, "BRIGHT": "ON", "DEEP": "OFF", "VOL": 60, "BLEND": 100}},
+    {"effect": "bass-detune", "why": "The pitch shifter as a chorus: a copy that is always a little sharp. So the shimmer beats at a steady pace and doesn't swing as a chorus does. CENT comes down from 20 so that high melodies stay in tune, and PRE DLY pulls the copy apart from the note. MIX is under the starting value of 60, so that the note itself stays in front.", "values": {"CENT": 16, "PRE DLY": 8, "TONE": 8, "MIX": 45}},
+    {"effect": "analog-delay", "why": "One of his delays. Dark repeats stay behind the line. TIME is a dotted eighth at about 94 beats a minute (MY GUESS), so set it to your song.", "values": {"TIME": 480, "MODE": "SHORT", "REPEAT": 34, "MIX": 34}}
+  ],
+  "overflow": {"risk": "medium", "note": "An amp, a detune and a delay after an EQ."},
+  "play": [
+    "Pick near the bridge, on the upper two strings, and let the notes ring over the open lower ones.",
+    "Weight: repeat the figure for minutes with the same force. The band changes around it, and you don't (our advice).",
+    "Tropics: keep it brisk and light, and stop the last note of each phrase, so that its echo fills the gap (our advice)."
+  ],
+  "myBass": "Bridge pickup or both, tone knob fully open, new roundwounds. Passive pickups are softer than a Music Man, so pick harder instead of turning GAIN up.",
+  "tooMuddy": {"text": "A still stronger cut of the lows, which is his own cure for mud.", "slot": 1, "knob": "GAIN", "value": -12},
+  "tooThin": {"text": "Gives the lows back. The copy will swell more on low notes.", "slot": 1, "knob": "GAIN", "value": -4},
+  "review": {"result": "PASS", "attempt": 2, "date": "2026-12-22", "scores": {"accuracy": 8, "specificity": 8, "usefulness": 8}, "objection": "That the pitch shifter is on Weight is only a guess, and his own story hints against it: he found out how much he likes Simon Gallup only on the album after it.", "weakest": "The low cut is a shelf, so some low end still reaches the shifted copy, and low notes can beat slowly.", "changedAfter": "Wording only: the doubt about Weight added, and the note for heavy parts now switches slot 1 off too."}
+}

@@ -1,0 +1,46 @@
+{
+  "id": "power-pop",
+  "kind": "genre",
+  "name": "Nylon-and-pick power pop",
+  "goal": "The bass as the lead voice of a skinny-tie band: plump nylon-wound strings hit fast with a pick, through a clean valve amp with the treble turned nearly all the way up. It should be trebly but round, with a click and little metallic hiss.",
+  "status": "UNTESTED",
+  "patchName": "Sharp Shoes",
+  "note": "UNTESTED. Bright amp, dull strings: that contradiction is the sound. Keep it clean and loud in the band.",
+  "references": [
+    {"song": "Got the Time", "artist": "Joe Jackson", "year": 1979, "player": "Graham Maby"},
+    {"song": "Is She Really Going Out with Him?", "artist": "Joe Jackson", "year": 1978, "player": "Graham Maby"}
+  ],
+  "sources": [
+    {"n": 1, "type": "interview", "title": "Graham Maby looks back at four decades with Joe Jackson (Chris Jisi, Guitar World, 2020)", "url": "https://www.guitarworld.com/features/joe-jackson-bassist-graham-maby-looks-back-at-four-decades-of-bass-playing-with-the-songwriting-great", "opened": "2026-12-21"},
+    {"n": 2, "type": "article", "title": "Low-end revolution: how UK new wave and post-punk changed bass playing (uDiscover Music)", "url": "https://www.udiscovermusic.com/?p=2684297", "opened": "2026-12-21"},
+    {"n": 3, "type": "article", "title": "Joe Jackson, Look Sharp! review (Mark Leviton, Best Classic Bands, 2024)", "url": "https://bestclassicbands.com/joe-jackson-look-sharp-review-6-7-222/", "opened": "2026-12-21"},
+    {"n": 4, "type": "article", "title": "How Joe Jackson's Look Sharp! defined 1979 (Kara Tucker, Rock and Roll Globe, 2024)", "url": "https://rockandrollglobe.com/new-wave/how-joe-jacksons-look-sharp-defined-1979/", "opened": "2026-12-21"},
+    {"n": 5, "type": "article", "title": "Transcription: Is She Really Going Out with Him? (Tim Fletcher, No Treble, 2017)", "url": "https://www.notreble.com/?p=50797", "opened": "2026-12-21"}
+  ],
+  "claims": [
+    {"label": "CONFIRMED", "text": "Maby bought a 1977 Ibanez Silver Series copy of a Jazz Bass just before the demos of Look Sharp!. He played it with a pick, on Rotosound black nylon tape-wound strings, through a Fender Bassman 135 with the treble cranked. That was his tone up to the album I'm the Man.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "He uses a pick because he is faster with it, mostly in downstrokes.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "uDiscover Music calls his tone on Look Sharp! trebly and in your face, and names both of these songs.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "Many tracks were first takes of the band playing live in August 1978, with few overdubs or none. The bass is prominent in the mix all through the album.", "sources": [3, 4]},
+    {"label": "CONFIRMED", "text": "Got the Time has a bass solo in the middle. On Is She Really Going Out with Him? the intro slides into each new root, and the verses are mostly root notes with a step or a fourth at the end of each bar.", "sources": [3, 5]},
+    {"label": "CONFIRMED", "text": "Another writer calls the bass that opens Happy Loving Couples, on the same album, fat.", "sources": [3]},
+    {"label": "MY GUESS", "text": "That both words fit one sound: a bright pick on thick nylon strings.", "sources": []},
+    {"label": "MY GUESS", "text": "How the studio recorded the bass: the sources describe his amp, but not a microphone or a direct box.", "sources": []},
+    {"label": "MY GUESS", "text": "All settings, and the filter that imitates nylon strings.", "sources": []}
+  ],
+  "slots": [
+    {"effect": "high-eq", "why": "Turns steel strings towards nylon ones: it dulls the whole range where roundwounds ring, before the amp, without cutting it off (MY GUESS). The click of the pick gets through.", "values": {"TYPE": "SHELF", "FREQ": "3.2 kHz", "GAIN": -5, "VOL": 82}},
+    {"effect": "b-man100", "why": "A Fender Bassman 100, a close relative of his 135. TREBLE at 92 is the cranked treble, far over its starting value of 63. MID-FREQ goes up from 250 Hz to 2 kHz and MID from 55 to 70, so that the click of the pick stands out and not the ring of the string. GAIN comes far down from 55, for a clean sound (MY GUESS; the interview doesn't say how hard the amp was driven).", "values": {"BASS": 50, "MID-FREQ": "2.0 kHz", "MID": 70, "TREBLE": 92, "GAIN": 30, "DEEP": "OFF", "VOL": 55, "BLEND": 100}},
+    {"effect": "bass-parametric-eq", "why": "The plump side: thick nylon strings give a full low middle that a bright amp hides. It comes after the amp, so it adds body and no dirt.", "values": {"FREQ": "160 Hz", "Q": 0.8, "GAIN": 3, "VOL": 78}}
+  ],
+  "overflow": {"risk": "low", "note": "One amp and two simple EQs."},
+  "play": [
+    "Pick mostly downstrokes, firmly and with a loose wrist. For Got the Time, start at half speed: the line runs without a stop.",
+    "On Is She Really Going Out with Him?, slide into each new root in the intro. In the verses, keep the root notes even and precise, and save the step or fourth for the end of the bar.",
+    "Play fills where the singer breathes. In this band the bass answers the voice."
+  ],
+  "myBass": "Both pickups up. With nylon tape-wound strings, switch the first slot off. With roundwounds, leave it on and close the tone knob by about a quarter. Tape-wounds for a low B are thick, so check that they fit the headless bridge before you buy any (MY GUESS).",
+  "tooMuddy": {"text": "Turns the lift in the low middle into a slight dip.", "slot": 3, "knob": "GAIN", "value": -1},
+  "tooThin": {"text": "Twice the lift in the low middle.", "slot": 3, "knob": "GAIN", "value": 6},
+  "review": {"result": "PASS", "attempt": 2, "date": "2026-12-22", "scores": {"accuracy": 9, "specificity": 8, "usefulness": 8}, "objection": "The character rests on two opposing moves, a treble cut before the amp and a cranked treble in it. If they cancel, roundwounds come out as an ordinary bright picked bass.", "weakest": "HIGH EQ as a mild shelf before the amp; a low-pass after the amp would set a firm ceiling over the string hiss.", "changedAfter": "Wording only: the clean amp is marked MY GUESS and the promise about hiss is softer."}
+}

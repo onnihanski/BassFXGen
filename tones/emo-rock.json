@@ -1,0 +1,51 @@
+{
+  "id": "emo-rock",
+  "kind": "genre",
+  "name": "Emo anthem behind a wall of guitars",
+  "goal": "An even, big, picked bass that never jumps out and never disappears: a light drive in front of a big Fender amp, a studio compressor holding every note at the same height, and extra top that sounds too bright alone and right behind loud guitars.",
+  "status": "UNTESTED",
+  "patchName": "Even And Big",
+  "note": "UNTESTED. Judge it with loud guitars, because it is too bright alone. With only one guitar, turn slot 4 GAIN to 3.",
+  "references": [
+    {"song": "Welcome to the Black Parade", "artist": "My Chemical Romance", "year": 2006, "player": "Mikey Way"},
+    {"song": "Planetary (GO!)", "artist": "My Chemical Romance", "year": 2010, "player": "Mikey Way"}
+  ],
+  "sources": [
+    {"n": 1, "type": "engineer", "title": "Secrets Of The Mix Engineers: Chris Lord-Alge (Paul Tingen, Sound On Sound, 2007)", "url": "https://www.soundonsound.com/techniques/secrets-mix-engineers-chris-lord-alge", "opened": "2026-12-21"},
+    {"n": 2, "type": "interview", "title": "MCR's Mikey Way: \"I hope that we're the band that get to pass the torch\" (Guitar.com)", "url": "https://www.theguitarmagazine.com/features/interviews/mcrs-mikey-way-i-hope-that-were-the-band-that-get-to-pass-the-torch/", "opened": "2026-12-21"},
+    {"n": 3, "type": "rig rundown", "title": "Rig Rundown: My Chemical Romance (Chris Kies, Premier Guitar, 2025)", "url": "https://www.premierguitar.com/videos/rig-rundown/my-chemical-romance?rebelltitem=1", "opened": "2026-12-21"},
+    {"n": 4, "type": "interview", "title": "Mikey Way on his Fender Jazz Bass (Gregory Adams, Guitar World, 2023)", "url": "https://www.guitarworld.com/features/my-chemical-romance-mikey-way-fender-jazz-bass", "opened": "2026-12-21"},
+    {"n": 5, "type": "interview", "title": "Mikey Way talks bass heroes, 'Bowie moments' and his signature Squier (Matthew Parker, MusicRadar, 2013)", "url": "https://musicradar.com/news/bass/mikey-way-talks-bass-heroes-bowie-moments-and-his-signature-squier-571416", "opened": "2026-12-21"}
+  ],
+  "claims": [
+    {"label": "CONFIRMED", "text": "On Welcome to the Black Parade the bass was a DI and an amp. The mixer put it through a black 1176 at 4:1, with 7 dB of gain reduction.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "The mixer also added plenty of top end. He warns that a bass can seem bright alone and still be dull once the heavy guitars come in.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "He says the band's sound has to be even, and it has to be big.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "A producer gave him the idea of a Klon Centaur overdrive while they recorded Danger Days, the album with Planetary (GO!). He says it gives a nice basis for a tone, and likes a similar Bowman pedal too.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "His amp is a Fender Super Bassman. He praised it in 2013, and still had it with Fender 8x10 cabinets in 2025.", "sources": [3, 5]},
+    {"label": "CONFIRMED", "text": "In 2025 he used triangle picks, strings of 45 to 105, and an Origin Cali76 compressor that pushes the amp. The list also has a second Origin pedal, two Aguilar Agros, an MXR Sub Octave Bass Fuzz and a Malekko B:assmaster.", "sources": [3]},
+    {"label": "CONFIRMED", "text": "Planetary (GO!) has a disco bass line in octaves all the way through. He says it takes a great deal of dexterity to play live.", "sources": [4, 5]},
+    {"label": "CONFIRMED", "text": "The band's sound engineer rarely has to touch his level, because his attack is so steady. He speaks of playing a fill only once when he tells about The Foundations of Decay.", "sources": [4]},
+    {"label": "MY GUESS", "text": "Zoom's Xotic Bass BB Preamp for the Centaur. Both are light drives, but they are different circuits. Keeping it on for everything but the 2006 song is our choice.", "sources": []},
+    {"label": "MY GUESS", "text": "Zoom's old Bassman 100 for the modern Super Bassman. Only the family is the same.", "sources": []},
+    {"label": "MY GUESS", "text": "That he used a pick on these two songs. The picks are from the rig of 2025.", "sources": []},
+    {"label": "MY GUESS", "text": "The Centaur is from the Danger Days sessions, so it isn't on the 2006 song. No source names the amp on either recording; the Super Bassman is his stage amp from later years.", "sources": []},
+    {"label": "MY GUESS", "text": "All settings except the ratio of 4:1.", "sources": []}
+  ],
+  "slots": [
+    {"effect": "bbb-preamp", "why": "The light drive that he found with the producer. GAIN comes far down from 84, so that single notes stay almost clean and only hard ones get an edge. BASS and TREBLE come down from 3 and 6, because the low end comes from the amp and the top is added at the end. VOL goes up from 35 to make up for the lower GAIN.", "values": {"GAIN": 42, "BASS": 0, "TREBLE": 2, "VOL": 48}},
+    {"effect": "b-man100", "why": "The Fender amp. GAIN comes down from 55, so that it stays big and doesn't distort. The mids at 800 Hz help the note through the guitars. BLEND 80 keeps some of the direct sound, as the record had a DI too.", "values": {"BASS": 55, "MID-FREQ": "800 Hz", "MID": 62, "TREBLE": 62, "GAIN": 34, "DEEP": "OFF", "VOL": 60, "BLEND": 80}},
+    {"effect": "1176-limiter", "why": "The mixer's compressor at his ratio. INPUT goes up from 40, because 7 dB is a firm squeeze. Its meter isn't on this pedal, so listen for notes that all come out at the same height.", "values": {"INPUT": 52, "RATIO": "4:1", "RELEASE": 26, "OUTPUT": 34}},
+    {"effect": "high-eq", "why": "The plenty of top end, after everything else as in a mix. The boost is a big one on purpose.", "values": {"TYPE": "SHELF", "FREQ": "3.0 kHz", "GAIN": 7, "VOL": 74}}
+  ],
+  "overflow": {"risk": "medium", "note": "A drive, an amp, a compressor and an EQ (MY GUESS). If the pedal says PROCESS OVERFLOW, leave slot 1 out."},
+  "play": [
+    "Give every note the same force, with the pick near the middle of the pickups (our advice). The even attack is half of this sound.",
+    "Welcome to the Black Parade: turn slot 1 off, because the drive came with the next album. The amp and the compressor then get another level, so match it by ear with INPUT in slot 3 until the squeeze is back. Pick the straight eighths downwards (our advice).",
+    "Planetary (GO!): leave slot 1 on. Play the octaves short, with a downstroke on the low note and an upstroke on the high one (our advice). Start slowly, because he finds it demanding too."
+  ],
+  "myBass": "Both pickups, tone knob fully open, a stiff pick. His set is a four-string one, 45 to 105, so rest your palm on the low B and play on the E string where he does. If you do use the B, turn BASS in slot 2 down to 44, or it sets off the compressor alone.",
+  "tooMuddy": {"text": "Less low end from the amp. The guitars already fill that space.", "slot": 2, "knob": "BASS", "value": 44},
+  "tooThin": {"text": "More low end from the amp, with the added top left as it is.", "slot": 2, "knob": "BASS", "value": 72},
+  "review": {"result": "PASS", "attempt": 4, "date": "2026-12-22", "scores": {"accuracy": 9, "specificity": 8, "usefulness": 8}, "objection": "For the main song, slot 1 has to be switched off and the compressor set again by ear, without a starting number. The amp settings are also close to the econo-punk tone, so the drive, the 4:1 squeeze and the bright shelf carry the identity.", "weakest": "The too-thin tweak puts a big low boost in front of the compressor, which will press part of it down again."}
+}

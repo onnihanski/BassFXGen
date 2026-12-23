@@ -1,0 +1,49 @@
+{
+  "id": "downtempo",
+  "kind": "genre",
+  "name": "French downtempo, bass on a guitar amp",
+  "goal": "A muted hollow-body bass through a guitar amp: mostly middle, a dry click in front, and only a little deep bass, for slow lounge grooves.",
+  "status": "UNTESTED",
+  "patchName": "Lounge Combo",
+  "note": "UNTESTED. It sounds lean and full of middle when you play alone. We left the deep bass to a kick drum and keyboards (our choice).",
+  "references": [
+    {"song": "La Femme d'Argent", "artist": "Air", "year": 1998, "player": "Nicolas Godin"},
+    {"song": "Talisman", "artist": "Air", "year": 1998, "player": "Nicolas Godin"}
+  ],
+  "sources": [
+    {"n": 1, "type": "interview", "title": "Nicolas Godin from AIR on the Gear Used in \"Moon Safari\" (Antoine Bourgougnon, Reverb News, 2018)", "url": "https://reverb.com/news/nicolas-godin-from-air-on-the-gear-used-in-moon-safari", "opened": "2026-12-21"},
+    {"n": 2, "type": "interview", "title": "Nicolas Godin lecture (Red Bull Music Academy, Paris, 2015)", "url": "https://www.redbullmusicacademy.com/lectures/nicolas-godin-lecture", "opened": "2026-12-21"},
+    {"n": 3, "type": "article", "title": "How to sound like Air's Moon Safari (Stefan Wyeth, Gearnews, 2023)", "url": "https://www.gearnews.com/how-to-sound-like-airs-moon-safari", "opened": "2026-12-21"},
+    {"n": 4, "type": "interview", "title": "Nicolas Godin on Sexy Boy (Daniel Griffiths, MusicRadar, 2025)", "url": "https://www.musicradar.com/artists/bands/each-time-i-pressed-enter-on-the-akai-s1000-i-saw-my-life-changing-airs-nicolas-godin-reveals-the-secrets-of-their-sexy-boy", "opened": "2026-12-21"},
+    {"n": 5, "type": "article", "title": "Building Atlas Studio (Franck Ernould, Sound On Sound, 2011)", "url": "https://www.soundonsound.com/node/4905040", "opened": "2026-12-21"}
+  ],
+  "claims": [
+    {"label": "CONFIRMED", "text": "Godin says that the bass of La Femme d'Argent and Talisman is a Höfner.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "For the 60s sounds on the album he used a 60s Höfner violin bass with flatwound strings in black plastic. He played it with a heavy pick and held the strings down with his palm.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "He played it through a Peavey Classic 50 guitar amp, and gives that as the reason for its typical medium sound.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "He recorded everything with one AKG C414 microphone.", "sources": [1]},
+    {"label": "DISPUTED", "text": "About Sexy Boy he says that they never recorded direct and always went to the amp, although the bass of that song is a Minimoog. But he also says that the Precision went straight into the recorder or the sampler. For the Höfner he names only the guitar amp.", "sources": [1, 4]},
+    {"label": "CONFIRMED", "text": "A writer who studied the album puts the Höfner, the Peavey and the C414 on La Femme d'Argent. He calls its bass cleaner than the Precision of All I Need, and almost clicky.", "sources": [3]},
+    {"label": "DISPUTED", "text": "Sound On Sound describes the album's bass as a picked electric Fender. Godin names a Fender Precision too, but for the heavy bass of songs like All I Need. We follow his own words.", "sources": [1, 5]},
+    {"label": "DISPUTED", "text": "A pick or a finger on La Femme d'Argent? For the Höfner's 60s sounds he names a heavy pick and a palm mute. In his lecture he explains the bass line of La Femme d'Argent by the way his finger hit the strings, and doesn't mention a pick. We set the patch so that both work.", "sources": [1, 2]},
+    {"label": "MY GUESS", "text": "That Talisman used the Peavey and the palm mute. He names no song for them.", "sources": []},
+    {"label": "MY GUESS", "text": "All settings. No source gives any.", "sources": []}
+  ],
+  "slots": [
+    {"effect": "fliptop", "why": "Stands in for the Peavey guitar amp, which the pedal doesn't have (MY GUESS). MID goes from 0 to 6 for his medium sound. BASS goes from 12 to 0, because a guitar amp has little to give there. TREBLE comes down from 4 to 0, as flatwounds are dark (MY GUESS). GAIN is a little under 30 to stay clean. BLEND stays at 100, as he used the amp and names no direct line for this bass.", "values": {"BRIGHT": "OFF", "TREBLE": 0, "MID": 6, "BASS": 0, "GAIN": 26, "ULTRA": "OFF", "VOL": 72, "BLEND": 100}},
+    {"effect": "low-eq", "why": "The lower end of the guitar speakers, after the amp (MY GUESS). It thins the lowest notes on the E string and leaves the rest. GAIN does nothing in HPF mode.", "values": {"TYPE": "HPF", "FREQ": "60 Hz", "GAIN": 0, "VOL": 82}},
+    {"effect": "bass-parametric-eq", "why": "The almost clicky front, like a microphone close to a guitar speaker, which hears a lot around here (MY GUESS).", "values": {"FREQ": "2.0 kHz", "Q": 1.5, "GAIN": 5, "VOL": 76}},
+    {"effect": "high-eq", "why": "The upper end of the same speakers, which stop near 5 kHz (MY GUESS). It takes the ring off roundwounds too, for the black plastic flatwounds. GAIN does nothing in LPF mode.", "values": {"TYPE": "LPF", "FREQ": "5.0 kHz", "GAIN": 0, "VOL": 82}}
+  ],
+  "overflow": {"risk": "low", "note": "An amp and three filters."},
+  "play": [
+    "Heavy pick, close to the bridge, with the side of your palm lying on the strings. Press until the note is a short thump with a pitch.",
+    "Or a finger or thumb with the same palm mute, which may be closer to La Femme d'Argent. Hit the string firmly, so that slot 3 has a front to lift (our advice).",
+    "La Femme d'Argent: repeat the riff without hurry and place it a hair late. Every repeat should be equally loud (our advice).",
+    "Talisman: let the notes be a little longer, by lifting the palm slightly, and leave the space to the strings (our advice)."
+  ],
+  "myBass": "Neck pickup alone, tone knob nearly open, so the click of the pick gets through. A Höfner violin bass has its main pickup near the neck and a hollow body (MY GUESS). Yours has a solid body and rings longer, so press the palm harder. Stay off the low B, because this sound has nothing down there.",
+  "tooMuddy": {"text": "Less of the thick middle, so the click gets more room.", "slot": 1, "knob": "MID", "value": 2},
+  "tooThin": {"text": "Lets the low end back in, more like a bass speaker than a guitar speaker.", "slot": 2, "knob": "FREQ", "value": "30 Hz"},
+  "review": {"result": "PASS", "attempt": 3, "date": "2026-12-22", "scores": {"accuracy": 9, "specificity": 8, "usefulness": 8}, "objection": "The low end is cut twice, by the amp and by the high-pass, although no source calls this bass lean: Godin only speaks of a medium sound. The tone says that this is our choice.", "weakest": "The too-thin tweak: moving the high-pass from 60 to 30 Hz changes only the lowest notes. BASS 6 on the amp would be heard more.", "changedAfter": "Wording only: a reason for TREBLE was added."}
+}

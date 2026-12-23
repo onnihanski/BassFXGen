@@ -1,0 +1,46 @@
+{
+  "id": "pop-punk",
+  "kind": "genre",
+  "name": "Pop-punk downstrokes",
+  "goal": "The even, punchy pick bass of polished pop-punk around 2001: pushed middle, solid lows and a rounded top, so eighth-note downstrokes cut through without clank or sizzle.",
+  "status": "UNTESTED",
+  "patchName": "Pinky Punch",
+  "note": "UNTESTED. Every string should speak equally loud. If the low strings win, raise LOCOMP; if the pick clanks, the wrist is doing it, not the patch.",
+  "references": [
+    {"song": "The Rock Show", "artist": "Blink-182", "year": 2001, "player": "Mark Hoppus"},
+    {"song": "First Date", "artist": "Blink-182", "year": 2001, "player": "Mark Hoppus"}
+  ],
+  "sources": [
+    {"n": 1, "type": "interview", "title": "Mark Hoppus on his Fender Jaguar Bass (Michael Astley-Brown, Guitar World, 16 October 2024)", "url": "https://www.guitarworld.com/features/mark-hoppus-fender-jaguar-bass-interview", "opened": "2026-12-21"},
+    {"n": 2, "type": "rig rundown", "title": "Gear Rundown: Mark Hoppus of Blink-182 (Mixdown, 2023)", "url": "https://mixdownmag.com.au/features/gear-rundown-mark-hoppus-of-blink-182/", "opened": "2026-12-21"},
+    {"n": 3, "type": "interview", "title": "Mark Hoppus on his signature Fender Jaguar and more (Daryl Robertson, MusicRadar, 2024)", "url": "https://www.musicradar.com/news/mark-hoppus-on-his-signature-fender-jaguar-and-more", "opened": "2026-12-21"},
+    {"n": 4, "type": "interview", "title": "Mark Hoppus on Blink-182's third act (Michael Astley-Brown, Guitar World, 2026)", "url": "https://www.guitarworld.com/artists/bassists/mark-hoppus-blink-182-fender-stoned-fruit-jaguar-bass-interview", "opened": "2026-12-21"}
+  ],
+  "claims": [
+    {"label": "CONFIRMED", "text": "He says his tone was refined while making Take Off Your Pants and Jacket: boosted mids, punchy bass, a bit of the treble rolled off.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "In his own words it cuts through without being clanky, has a great low end and isn't brash or sizzly.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "An Ampeg SVT-CL is on the entire Take Off Your Pants and Jacket album.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "His split-coil pickup is reversed, which gives the E and A strings more punch and the D and G strings more body.", "sources": [3]},
+    {"label": "CONFIRMED", "text": "He says that makes a more even tone across the four strings.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "Much of his early playing was eighth-note downstrokes.", "sources": [3]},
+    {"label": "CONFIRMED", "text": "He is always searching for midrange punch that separates the bass from the sub frequencies.", "sources": [4]},
+    {"label": "MY GUESS", "text": "That he plays these songs with a pick and in downstrokes throughout, which bass he used on them, and his strings. No opened page gives them.", "sources": []},
+    {"label": "MY GUESS", "text": "Any compression. DUAL COMPRESSOR stands in for the evenness of the reversed pickup, not for a compressor of his.", "sources": []},
+    {"label": "MY GUESS", "text": "All settings, and the frequency of the boosted mids.", "sources": []}
+  ],
+  "slots": [
+    {"effect": "dual-compressor", "why": "Stands in for the reversed pickup, by frequency and not by string (MY GUESS): it should make the strings more even. LOCOMP goes up from 15, so that the E and A strings are tight and punchy instead of loud. HICOMP comes down from 24, so the pick keeps its front. FREQ is at its lowest, down from 1.5 kHz, so only the bottom is held firmly (MY GUESS).", "values": {"FREQ": "300 Hz", "LOCOMP": 22, "HICOMP": 14, "VOL": 76}},
+    {"effect": "ampg-svt", "why": "The SVT of the album, with his recipe on its knobs: MID 8 is the boost, BASS 6 the punch and TREBLE -6 the roll-off. 500 Hz lies between the body of the note and the clank of the pick (MY GUESS). GAIN stays at its starting value: firm, without obvious dirt. BLEND 100, because no page mentions a direct signal.", "values": {"BASS": 6, "MID-FREQ": "500 Hz", "MID": 8, "TREBLE": -6, "GAIN": 30, "ULTRA": "OFF", "VOL": 66, "BLEND": 100}},
+    {"effect": "high-eq", "why": "Not brash and not sizzly: takes the last pick noise and the ring of new strings off the top after the amp, and leaves the middle as it is (MY GUESS). GAIN does nothing in LPF mode.", "values": {"TYPE": "LPF", "FREQ": "4.0 kHz", "GAIN": 0, "VOL": 82}}
+  ],
+  "overflow": {"risk": "medium", "note": "A two-band compressor, an amp and an EQ. If PROCESS OVERFLOW shows, leave out HIGH EQ and turn the amp's TREBLE down a little more (MY GUESS)."},
+  "play": [
+    "Try downstrokes only on the eighth notes, from the wrist and close to the string, so that they stay even at speed.",
+    "Follow the bass drum, and let the guitar have the tune. Move to the next chord a hair early rather than late (MY GUESS).",
+    "Pick over the bridge half of the space between the pickups, and rest the side of the hand lightly near the bridge for tighter verses (MY GUESS)."
+  ],
+  "myBass": "Use both pickups. If your low strings boom and your high ones are thin, lower the pickup a little on the low side: the same idea as his reversed split coil (MY GUESS). The part lives on the E and A strings; leave the low B muted under the heel of your hand.",
+  "tooMuddy": {"text": "Less low end from the amp; the middle keeps the punch.", "slot": 2, "knob": "BASS", "value": 2},
+  "tooThin": {"text": "Moves the boost down into the body of the note.", "slot": 2, "knob": "MID-FREQ", "value": "250 Hz"},
+  "review": {"result": "PASS", "attempt": 1, "date": "2026-12-22", "scores": {"accuracy": 9, "specificity": 8, "usefulness": 8}, "objection": "The top is cut twice, on the amp and with a 4 kHz low-pass, while Hoppus only says to roll off a bit of the treble. On passive pickups or old strings it could sound duller than he describes.", "weakest": "HIGH EQ as a low-pass at 4.0 kHz after an amp with TREBLE -6; TREBLE -3 and 5.0 kHz would be closer to his words.", "changedAfter": "Wording only: the compressor stands in for the reversed pickup, and the pick and the downstrokes on these two songs are marked MY GUESS."}
+}

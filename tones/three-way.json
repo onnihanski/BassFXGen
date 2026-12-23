@@ -1,0 +1,45 @@
+{
+  "id": "three-way",
+  "kind": "genre",
+  "name": "Three-way rock blend",
+  "goal": "An active, Precision-driven rock bass after a blend of three tracks: a growl with a focused middle, a round old valve amp, and bass that passes beside them for the punch.",
+  "status": "UNTESTED",
+  "patchName": "Three Way",
+  "note": "UNTESTED. With the first two slots off you should hear a round, clean amp. Switched on, they should add a growl in the middle (MY GUESS). If the bottom gets thin, use the tweak.",
+  "references": [
+    {"song": "Middle of Nowhere", "artist": "Stone Temple Pilots", "year": 2018, "player": "Robert DeLeo"},
+    {"song": "Roll Me Under", "artist": "Stone Temple Pilots", "year": 2018, "player": "Robert DeLeo"}
+  ],
+  "sources": [
+    {"n": 1, "type": "interview", "title": "Robert DeLeo: it's important to listen to as many kinds of music as you can (Greg Prato, Guitar World, 2021)", "url": "https://guitarworld.com/features/stone-temple-pilots-robert-deleo", "opened": "2026-12-21"},
+    {"n": 2, "type": "interview", "title": "Robert DeLeo: I love the personality that amps and basses give (Joel McIver, MusicRadar, 2018)", "url": "https://www.musicradar.com/news/stone-temple-pilots-robert-deleo-i-love-the-personality-that-amps-and-basses-give-each-part-of-the-song-its-like-painting", "opened": "2026-12-21"},
+    {"n": 3, "type": "rig rundown", "title": "Stone Temple Pilots' Dean and Robert DeLeo, with the gear of the 2018 album (Freddy Villano, Premier Guitar, 2018)", "url": "https://www.premierguitar.com/artists/stone-temple-pilots-dean-and-robert-deleo", "opened": "2026-12-21"},
+    {"n": 4, "type": "article", "title": "Music: Stone Temple Pilots, on the 2010 album (Sarah Benzuly, Mix, 2010)", "url": "https://www.mixonline.com/recording/music-stone-temple-pilots-366208", "opened": "2026-12-21"}
+  ],
+  "claims": [
+    {"label": "CONFIRMED", "text": "On the 2018 album, which has both songs, the bass was three tracks: a 1967 Ampeg B-15, an Ampeg VT-22 into a 1970 Marshall 8x10 cabinet, and a direct box.", "sources": [2, 3]},
+    {"label": "CONFIRMED", "text": "The VT-22 and the Marshall give him a growly, gritty sound. He guesses that it always comes down to midrange, and to getting it to stick out.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "The midrange switches of the VT-22 give a notched quality, and this does now what a cocked wah did on older records. How the switches are set isn't given.", "sources": [3]},
+    {"label": "CONFIRMED", "text": "A 1965 Precision played both songs. The strings listed for him are D'Addario nickel-wound, .050 to .105.", "sources": [3]},
+    {"label": "CONFIRMED", "text": "On the 2010 album a Bassman was in place of the B-15. The Marshall was for distortion, the Bassman for roundness and the direct sound for punch.", "sources": [4]},
+    {"label": "CONFIRMED", "text": "Depending on the song, the Marshall or the B-15 is pushed more.", "sources": [2]},
+    {"label": "DISPUTED", "text": "How old the setup is. In Guitar World he puts the 1967 B-15 in it on Tiny Music, from 1996. In MusicRadar he describes the VT-22, the direct sound and the B-15, and calls it the same setup as then. In Premier Guitar the B-15 only replaced a Bassman after 2013. This tone follows the 2018 version.", "sources": [1, 2, 3]},
+    {"label": "MY GUESS", "text": "That these two songs were played with the fingers. The sources don't say it. He says that he is not really a pick player, but he said it about another song, and he has used a pick with another band.", "sources": []},
+    {"label": "MY GUESS", "text": "How much of each channel is heard in either song, and all settings. The slots are in line and not side by side, so this is only near his three separate tracks.", "sources": []}
+  ],
+  "slots": [
+    {"effect": "bass-ts-drive", "why": "The growl of the VT-22 and the Marshall cabinet. The pedal can run only one amp, so a drive takes that channel. This type because it pushes the middle, which is what he wants to stick out (MY GUESS). GAIN is down from 74, for grit rather than fuzz. BALANCE goes from 80 to 45, so that the growl and the plain bass are about level.", "values": {"GAIN": 52, "TONE": 54, "BALANCE": 45, "VOL": 80}},
+    {"effect": "bass-parametric-eq", "why": "The middle of the VT-22, which took over from a cocked wah: one part of the midrange stands out (MY GUESS, also the frequency). It is small, because it colours the plain bass too.", "values": {"FREQ": "800 Hz", "Q": 1.2, "GAIN": 4, "VOL": 76}},
+    {"effect": "fliptop", "why": "The B-15, for roundness. BASS is down from 12, because the bass that passes beside the amp has its own bottom. GAIN stays at 30, so that the grit comes from the first slot. BLEND 58 lets the sound of the first two slots pass beside the amp, for punch. It has some growl in it, so there is no fully clean path like his direct track.", "values": {"BRIGHT": "OFF", "TREBLE": 3, "MID": 3, "BASS": 7, "GAIN": 30, "ULTRA": "OFF", "VOL": 70, "BLEND": 58}}
+  ],
+  "overflow": {"risk": "low", "note": "One drive, one EQ and one amp."},
+  "play": [
+    "Let the line breathe. Of Finest Hour, on the same album, he tells Premier Guitar that it is the breath in between the notes and not what you are playing. End notes on purpose and leave small gaps.",
+    "Fingers, over the front edge of the bridge pickup (MY GUESS). Dig in for the growl, and play lighter when you want the round amp to lead.",
+    "He pushes one channel more, depending on the song. For more growl, turn the BALANCE of the first slot up to 65. For more of the round amp, turn it down to 30 and the BLEND of the amp up to 75."
+  ],
+  "myBass": "Try both pickups up first, with the tone knob near full. If the middle sounds hollow, turn the bridge pickup down a little, or use the neck one alone (MY GUESS). Play the low B only as a long note, since the growl is in the middle and will not help it.",
+  "tooMuddy": {"text": "Less of the round amp's bottom.", "slot": 3, "knob": "BASS", "value": 2},
+  "tooThin": {"text": "More of the round amp's bottom, under the growl.", "slot": 3, "knob": "BASS", "value": 11},
+  "review": {"result": "PASS", "attempt": 4, "date": "2026-12-22", "scores": {"accuracy": 8, "specificity": 8, "usefulness": 8}, "objection": "Three parallel tracks can't be built on this pedal. The driven signal also feeds the amp, so the punch of the direct track is only approximated, and the middle is pushed three times, which could get honky.", "weakest": "The +4 dB at 800 Hz sits close to the drive's own hump and is a guess. GAIN 2.5 and the amp's MID at 0 would be safer.", "changedAfter": "Wording only: cocked wah, the pickup tip is marked as a guess, and the quote names its source."}
+}

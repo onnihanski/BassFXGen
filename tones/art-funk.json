@@ -1,0 +1,50 @@
+{
+  "id": "art-funk",
+  "kind": "genre",
+  "name": "Minimal art-funk",
+  "goal": "A small hollow bass that repeats a few deep notes under a crowd of guitars and drums: round, woody and direct, with a faint studio thickening and the middle left to the others.",
+  "status": "UNTESTED",
+  "patchName": "Same As Ever",
+  "note": "UNTESTED. The space is the part: play less than you want to. The chorus should be felt, so turn MIX down if you hear it as an effect.",
+  "references": [
+    {"song": "Once in a Lifetime", "artist": "Talking Heads", "year": 1980, "player": "Tina Weymouth"},
+    {"song": "Road to Nowhere", "artist": "Talking Heads", "year": 1985, "player": "Tina Weymouth"}
+  ],
+  "sources": [
+    {"n": 1, "type": "interview", "title": "How Tina Weymouth came up with her bass riff on Once in a Lifetime (Joel McIver, Guitar World, 2023)", "url": "https://guitarworld.com/features/how-tina-weymouth-came-up-with-her-bass-riff-on-once-in-a-lifetime", "opened": "2026-12-21"},
+    {"n": 2, "type": "engineer", "title": "Classic Tracks: Road to Nowhere, with engineer Eric Thorngren (Richard Buskin, Sound On Sound, 2010)", "url": "https://www.soundonsound.com/techniques/classic-tracks-talking-heads-road-nowhere", "opened": "2026-12-21"},
+    {"n": 3, "type": "engineer", "title": "Classic Tracks: Road to Nowhere (Blair Jackson, Mix, 2009)", "url": "https://www.mixonline.com/?p=68541", "opened": "2026-12-21"},
+    {"n": 4, "type": "article", "title": "A celebration of Remain in Light (Scott Rowley, Guitar World, 2022)", "url": "https://www.guitarworld.com/features/tina-weymouth-talking-heads-remain-in-light", "opened": "2026-12-21"},
+    {"n": 5, "type": "interview", "title": "Tina Weymouth in 1988 (Tony Bacon, Reverb, 2018)", "url": "https://reverb.com/news/you-just-do-it-talking-heads-tina-weymouth-on-the-secret-of-great-basslines-bacons-archive", "opened": "2026-12-21"}
+  ],
+  "claims": [
+    {"label": "CONFIRMED", "text": "She says the sparser the music is, the bigger it sounds. About her gear in general she says she used a cherry red Hofner Contemporary, liked how light it was, and doesn't play funky pops.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "As the band grew to many players she went for the deeper tones of reggae and got out of the middle frequencies, to leave room for more layers. A 1980 photo shows her with a Hofner Club bass.", "sources": [4]},
+    {"label": "CONFIRMED", "text": "For Road to Nowhere's album she played a direct signal in the control room.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "Its engineer says he would usually put a microphone on her bass amp and take a direct out as well.", "sources": [3]},
+    {"label": "CONFIRMED", "text": "In his list of effects he names a Roland Dimension D for the bass.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "She started the line of Road to Nowhere with the drummer, and the others played along.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "By 1988 she switched between fingers and pick depending on the song, liked her stage amp because it was very clean, and called the open low B of her five-string Steinberger a little woolly. She also had a custom Veillette-Citron from around 1979 that she kept for the studio.", "sources": [5]},
+    {"label": "MY GUESS", "text": "That the Dimension D is on Road to Nowhere itself; he describes how he usually worked. No opened page names an effect for the bass on Once in a Lifetime.", "sources": []},
+    {"label": "MY GUESS", "text": "The hollow, Hofner-like sound is my choice for this patch, not a documented fact about Once in a Lifetime. No opened page says which bass was recorded, and it may have been the Veillette-Citron.", "sources": []},
+    {"label": "MY GUESS", "text": "That the empty middle fits Once in a Lifetime: the page links the change to the big band, whose extra players it says joined after Remain in Light.", "sources": []},
+    {"label": "MY GUESS", "text": "This patch joins the two songs: a hollow-sounding bass for the first and the thickening from the second one's engineer.", "sources": []},
+    {"label": "MY GUESS", "text": "Her strings, EQ and compression, and the amp in the studio.", "sources": []},
+    {"label": "MY GUESS", "text": "All settings, and BASS STEREO CHORUS as the stand-in for a Dimension D, a chorus-type box known for width without much audible wobble.", "sources": []}
+  ],
+  "slots": [
+    {"effect": "bass-graphic-eq", "why": "Bends a solid headless bass towards a small hollow one: 120 Hz up for the round thump, and a dip around 500 Hz to leave the middle to the guitars, as she describes. 800 Hz stays, so the note keeps its woody front, and the top comes down, because a short-scale bass with a hollow body has less of it (all MY GUESS).", "values": {"50Hz": -2, "120Hz": 4, "400Hz": -1, "500Hz": -3, "800Hz": 0, "4.5kHz": -2, "10kHz": -6, "VOL": 80}},
+    {"effect": "di-5-preamp", "why": "The direct signal from the control room. GAIN is under its starting value of 60, so it stays clean. There is no amp model: the direct sound is what both the engineer's accounts share.", "values": {"GAIN": 50, "TONE": "OFF", "HICUT": "OFF", "VOL": 82}},
+    {"effect": "bass-stereo-chorus", "why": "For the Dimension D. DEPTH, RATE and MIX come far down from 75, 27 and 76, so it widens the note and hardly sways. LOCUT goes up a step from 180 to 200 Hz to leave the few deep notes alone and steady (MY GUESS).", "values": {"DEPTH": 20, "RATE": 8, "LOCUT": "200 Hz", "MIX": 25}}
+  ],
+  "overflow": {"risk": "low", "note": "An EQ, a preamp and one light chorus."},
+  "play": [
+    "Find two or three notes and repeat them exactly. Leave the same gap in the same place every time round.",
+    "Pluck with the flesh of the finger over the end of the neck, and let the notes stop short with the fretting hand.",
+    "Lock with the bass drum first. If a fill comes to mind, leave it out twice before you play it once (MY GUESS)."
+  ],
+  "myBass": "Neck pickup alone. For a shorter, woodier note, put foam under the strings at the bridge or roll the tone control half down, but not both, or the line gets lost (MY GUESS). In 1988 she called an open low B a little woolly, so play from the E string up.",
+  "tooMuddy": {"text": "Takes the thump back to a lighter one.", "slot": 1, "knob": "120Hz", "value": 1},
+  "tooThin": {"text": "Gives some middle back, for a song with fewer guitars.", "slot": 1, "knob": "500Hz", "value": 1},
+  "review": {"result": "PASS", "attempt": 3, "date": "2026-12-22", "scores": {"accuracy": 9, "specificity": 8, "usefulness": 8}, "objection": "The patch joins two songs recorded five years apart. The hollow sound isn't documented for Once in a Lifetime, and the chorus is only documented as part of the engineer's general setup; both are labelled MY GUESS.", "weakest": "BASS STEREO CHORUS at DEPTH 20 and MIX 25 may be too faint to notice in a band; DEPTH 24, RATE 6, MIX 34 would thicken more."}
+}

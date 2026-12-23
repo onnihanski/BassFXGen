@@ -1,0 +1,45 @@
+{
+  "id": "horn-rock",
+  "kind": "genre",
+  "name": "Fingernail attack in a horn band",
+  "goal": "An old-stringed Precision through a miked valve head, played with the back of a fingernail: round and thick, with a hard front, so that it gets through a guitar and three horns.",
+  "status": "UNTESTED",
+  "patchName": "Horn Rock",
+  "note": "UNTESTED. The nail follows the raw recording; a bandmate remembers a pick. Without either it is just a round, warm bass, because the front of the note comes from your hand.",
+  "references": [
+    {"song": "25 or 6 to 4", "artist": "Chicago", "year": 1970, "player": "Peter Cetera"},
+    {"song": "I'm a Man", "artist": "Chicago Transit Authority", "year": 1969, "player": "Peter Cetera"}
+  ],
+  "sources": [
+    {"n": 1, "type": "article", "title": "Classic Tracks: Chicago's 25 or 6 to 4, with the producer James Guercio (Matt Hurwitz, Mix, 2019)", "url": "https://www.mixonline.com/recording/chicago-25-or-6-to-4", "opened": "2026-12-21"},
+    {"n": 2, "type": "interview", "title": "Peter Cetera on opening for Jimi Hendrix (Chris Jisi, Guitar World, 2026)", "url": "https://guitarworld.com/artists/bassists/peter-cetera-opening-for-jimi-hendrix", "opened": "2026-12-21"},
+    {"n": 3, "type": "interview", "title": "When Peter Cetera met Jaco Pastorius (Chris Jisi, Guitar World, 2026)", "url": "https://www.guitarworld.com/artists/bassists/when-peter-cetera-met-jaco-pastorius", "opened": "2026-12-21"},
+    {"n": 4, "type": "interview", "title": "Peter Cetera gets real (David Sands, from an interview by Jon Liebman, For Bass Players Only, 2015)", "url": "https://forbassplayersonly.com/?p=11283", "opened": "2026-12-21"}
+  ],
+  "claims": [
+    {"label": "CONFIRMED", "text": "On 25 or 6 to 4 he played the producer's Precision, bought in 1963 or 1964 and still with its first strings.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "The amp was a Fender, a Bassman or a Showman, with a Neumann U67 or U87 in front of it. The head stood on the floor, because its valves rattled.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "Early on he had a Precision with an Ampeg B-15, then a Hofner. For Chicago he got a 1963 Precision, because the Hofner wasn't ballsy enough.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "He learned finger playing from James Jamerson's parts, and wanted to be melodic with a strong groove.", "sources": [2, 3]},
+    {"label": "CONFIRMED", "text": "His later band gets a thrill out of playing the riff of I'm a Man with him.", "sources": [4]},
+    {"label": "DISPUTED", "text": "How he plucked 25 or 6 to 4. His bandmate Robert Lamm says that Cetera always played with his finger, and that the producer made him use a pick for the attack, which he wasn't happy about. The producer says that he asked for definition, and that Cetera answered that he doesn't play with a pick. The article says that the raw recording has the back of his fingernail, after Tim Jessup, the band's engineer today, studied the multitrack.", "sources": [1]},
+    {"label": "DISPUTED", "text": "Pick or fingers in general. One article says that he came to prefer a pick, another that he switched between both.", "sources": [2, 4]},
+    {"label": "MY GUESS", "text": "That I'm a Man had a sound like this one.", "sources": []},
+    {"label": "MY GUESS", "text": "The sound itself, since the sources describe the gear and the plucking but not how it sounded. Also Bassman rather than Showman, the size of the filter for the old strings, and all settings.", "sources": []}
+  ],
+  "slots": [
+    {"effect": "b-man100", "why": "The miked amp, a Fender Bassman model, though a later one than his. BLEND 100, because no source gives him a direct line on this song. GAIN goes up from 55, so that a hard nail gets a valve edge. How loud his amp was isn't given (MY GUESS). MID at 500 Hz makes the note thick, and TREBLE stays where it starts, to keep the nail.", "values": {"BASS": 52, "MID-FREQ": "500 Hz", "MID": 62, "TREBLE": 63, "GAIN": 66, "DEEP": "OFF", "VOL": 49, "BLEND": 100}},
+    {"effect": "bass-parametric-eq", "why": "The attack and definition that the producer asked for. After the amp, a wide push here brings out the knock of the nail and not the hiss above it.", "values": {"FREQ": "1.6 kHz", "Q": 0.8, "GAIN": 4.5, "VOL": 75}},
+    {"effect": "high-eq", "why": "The strings, five or six years old, and the only slot that darkens. It is last, so that it takes off the ring of your strings and the fizz of the amp, and leaves the knock of the nail. GAIN does nothing in LPF mode.", "values": {"TYPE": "LPF", "FREQ": "5.0 kHz", "GAIN": 0, "VOL": 82}}
+  ],
+  "overflow": {"risk": "low", "note": "One amp and two EQs."},
+  "play": [
+    "Strike down through the string with the back of your index fingernail. A pick is the second choice.",
+    "25 or 6 to 4: the line walks down again and again. Keep it even, and change something small each time.",
+    "I'm a Man: let the riff be plain and heavy, with the drums."
+  ],
+  "myBass": "Neck pickup a little ahead of the bridge one, tone knob fully open, because the nail needs its top. With flatwounds or old strings, switch the last slot off. The low B isn't in this sound.",
+  "tooMuddy": {"text": "Less of the amp's bottom.", "slot": 1, "knob": "BASS", "value": 40},
+  "tooThin": {"text": "More of the round low middle of the amp.", "slot": 1, "knob": "MID", "value": 72},
+  "review": {"result": "PASS", "attempt": 4, "date": "2026-12-22", "scores": {"accuracy": 8, "specificity": 8, "usefulness": 8}, "objection": "No source describes how this bass sounded, only the bass, the strings, the amp and how it was plucked. That it was round and thick with a hard front is a reading of those facts.", "weakest": "GAIN 66 on the amp. No source mentions breakup, and more drive can blur the front of the nail. GAIN 55 with VOL 53 is the cleaner choice.", "changedAfter": "Wording only: the sound itself is listed as a guess."}
+}

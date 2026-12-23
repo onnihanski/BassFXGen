@@ -1,0 +1,43 @@
+{
+  "id": "twang-jangle",
+  "kind": "genre",
+  "name": "Twang under a jangle",
+  "goal": "A trebly, wiry bass that fills a band of one guitar: bright strings, no fretless smoothness, and a line as busy as a second guitar.",
+  "status": "UNTESTED",
+  "patchName": "Twang",
+  "note": "UNTESTED. On its own it should sound almost too bright. It needs a clean, jangling guitar and a drummer around it.",
+  "references": [
+    {"song": "The Queen Is Dead", "artist": "The Smiths", "year": 1986, "player": "Andy Rourke"},
+    {"song": "Bigmouth Strikes Again", "artist": "The Smiths", "year": 1986, "player": "Andy Rourke"}
+  ],
+  "sources": [
+    {"n": 1, "type": "interview", "title": "Andy Rourke: if I wasn't eating or in the bath, I had a bass in my hand (Joel McIver, Guitar World, 2023; interview from 2016)", "url": "https://guitarworld.com/features/andy-rourke-bass-cover-interview", "opened": "2026-12-21"},
+    {"n": 2, "type": "rig rundown", "title": "Gear Rundown: The Smiths (Mixdown Magazine, 2025)", "url": "https://mixdownmag.com.au/features/rig-rundown-the-smiths-morrisey-johnny-marr/", "opened": "2026-12-21"},
+    {"n": 3, "type": "article", "title": "Classic Tracks: The Smiths, The Queen Is Dead, with the engineer Stephen Street (Richard Buskin, Sound On Sound, 2005)", "url": "https://www.soundonsound.com/techniques/classic-tracks-the-smiths-the-queen-is-dead", "opened": "2026-12-21"},
+    {"n": 4, "type": "article", "title": "What are the Smiths' best bass lines? (Bill Leigh, Premier Guitar, 2024)", "url": "https://www.premierguitar.com/pro-advice/the-lowdown/the-smiths-best-bass-lines", "opened": "2026-12-21"}
+  ],
+  "claims": [
+    {"label": "CONFIRMED", "text": "Rourke says that the trebly sound came from overcompensating, because at first there was only him and one guitar. A fretless would have been too smooth, and he needed the twang. The writer of the interview describes his sound as staccato picking with the high mids turned up to the maximum.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "His main bass was a 1964 Precision, bought at the end of 1983. He used Rotosound roundwounds, because he needed the twang.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "On the sessions for The Queen Is Dead the bass was recorded direct.", "sources": [3]},
+    {"label": "CONFIRMED", "text": "He used Trace Elliot with the Smiths, and early on a chorus and a flanger. Another source adds a Peavey before the Trace Elliot, Ampeg after it, and a Boss GE-10 graphic EQ. The patch leaves the chorus out, because no source puts it on these songs.", "sources": [1, 2]},
+    {"label": "CONFIRMED", "text": "One bass was tuned up a tone, to F sharp. A bassist who knows the songs says that this adds to the twangy top.", "sources": [1, 4]},
+    {"label": "MY GUESS", "text": "Which bass and tuning were used on each of the two songs.", "sources": []},
+    {"label": "MY GUESS", "text": "The frequencies of the high mids, the curve of his graphic EQ, the small amount of amp, and all settings.", "sources": []}
+  ],
+  "slots": [
+    {"effect": "bass-graphic-eq", "why": "Stands in for his GE-10. The curve is mine: less at the very bottom and in the low mids, which makes a string sound wiry, and a little more of the rattle of a roundwound at 4.5 kHz.", "values": {"50Hz": -4, "120Hz": 0, "400Hz": -3, "500Hz": -2, "800Hz": 2, "4.5kHz": 3, "10kHz": 1, "VOL": 80}},
+    {"effect": "bass-parametric-eq", "why": "The high mids, turned well up, as the interview describes his sound. The graphic EQ has no band between 800 Hz and 4.5 kHz, so they get a slot of their own. Q 0.8 keeps the push wide, so that it is twang and not a whistle.", "values": {"FREQ": "1.6 kHz", "Q": 0.8, "GAIN": 5, "VOL": 76}},
+    {"effect": "te400smx", "why": "His Trace Elliot. BLEND is down from 100 to 40, because the sessions were direct. TREBLE goes from 5.5 to 7 for the twang, and STYLE PICK suits a hard attack. BASS stays flat, so that the amp doesn't put back what the EQ took out.", "values": {"STYLE": "PICK", "BASS": 0, "MID": 1.5, "TREBLE": 7, "GAIN": 20, "SHAPE": "OFF", "VOL": 60, "BLEND": 40}}
+  ],
+  "overflow": {"risk": "low", "note": "Two EQs and a clean amp."},
+  "play": [
+    "Use a pick, near the bridge, with short, separate notes. Fingers give the rounder sound that he says he has gone back to.",
+    "Our advice: listen to the guitar and fill the holes in it with passing notes.",
+    "To play along with the songs in F sharp, a capo on the second fret gives you the pitch, but not the tighter strings behind some of his twang. He says that the raised strings hurt to play."
+  ],
+  "myBass": "New roundwounds, tone knob full up and both pickups on. A tighter set of strings comes nearer to his raised tuning than anything on the pedal does. Leave the low B alone.",
+  "tooMuddy": {"text": "Thins the thick part of the note, under the twang.", "slot": 1, "knob": "400Hz", "value": -6},
+  "tooThin": {"text": "Puts the bottom of the note back.", "slot": 1, "knob": "50Hz", "value": 0},
+  "review": {"result": "PASS", "attempt": 3, "date": "2026-12-22", "scores": {"accuracy": 9, "specificity": 8, "usefulness": 8}, "objection": "The push at 1.6 kHz is close to the first slot of the jangle-pop tone, and +5 dB is modest for a sound that is described as high mids turned up to the maximum.", "weakest": "The Trace Elliot slot. TREBLE 7 is only a little above its starting value, and at BLEND 40 it will barely be heard."}
+}

@@ -1,0 +1,59 @@
+{
+  "id": "jam-band",
+  "kind": "genre",
+  "name": "Jam band bubble",
+  "goal": "The bass as a lead voice in a long jam: firm notes open a filter and soft ones stay dark, with a quiet octave below to hold the bottom and a slow flanger that thickens it all.",
+  "status": "UNTESTED",
+  "patchName": "Jam Bubble",
+  "note": "UNTESTED. Set THRSHLD on ENVELOPE FILTER first: play your softest solo note and raise it until that note stays dark.",
+  "references": [
+    {"song": "Down with Disease", "artist": "Phish", "year": 1994, "player": "Mike Gordon"},
+    {"song": "Sughn Never Sets", "artist": "Mike Gordon", "year": 2023, "player": "Mike Gordon"}
+  ],
+  "sources": [
+    {"n": 1, "type": "interview", "title": "Mike Gordon: Creative Experimentation, by Chris Jisi (Bass Magazine, 2023)", "url": "https://bassmagazine.com/issues/issue-12/mike-gordon-creative-experimentation/", "opened": "2026-12-21"},
+    {"n": 2, "type": "interview", "title": "Bass 2 Bass with Freekbass: Mike Gordon (Bass Musician Magazine, 2018)", "url": "https://bassmusicianmagazine.com/2018/10/bass-2-bass-with-freekbass-mike-gordon/amp", "opened": "2026-12-21"},
+    {"n": 3, "type": "interview", "title": "Mike Gordon Hooks Bass Lines and Thinkers, by Freddy Villano (Premier Guitar, 2018)", "url": "https://www.premierguitar.com/artists/mike-gordon-hooks-bass-lines-and-thinkers", "opened": "2026-12-21"},
+    {"n": 4, "type": "article", "title": "Mike Gordon Tone and Sound: Bass Gear Guide, by Matt Wakeling (jam.buzz, 2019)", "url": "https://jam.buzz/extra/mike-gordon-bass-gear-guide/", "opened": "2026-12-21"},
+    {"n": 5, "type": "article", "title": "Isolated Phish bass tracks for Mike Gordon's birthday, by Nate Todd (JamBase)", "url": "https://www.jambase.com/article/mike-gordon-phish-isolated-bass-tracks", "opened": "2026-12-21"},
+    {"n": 6, "type": "article", "title": "Open Mike: Mike Gordon answers questions about his Phish bass rig, by Scott Bernstein (JamBase, 2023)", "url": "https://www.jambase.com/article/mike-gordon-phish-bass-rig-rundown-video", "opened": "2026-12-21"}
+  ],
+  "claims": [
+    {"label": "CONFIRMED", "text": "The gear guide links Down with Disease to a Lovetone Meatball envelope filter and an Ibanez FL9 flanger.", "sources": [4]},
+    {"label": "CONFIRMED", "text": "JamBase says Down with Disease is often easy to recognise, because you can hear him switch on a flanger and an envelope filter in the bass intro.", "sources": [5]},
+    {"label": "CONFIRMED", "text": "About a 1995 concert recording of the song, the same page describes slapping, bubbly melodic runs and plain bass thumping.", "sources": [5]},
+    {"label": "CONFIRMED", "text": "On tour with his own band, a small, dark MXR envelope filter replaced the Meatball.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "On Sughn Never Sets his bass goes into an MXR Bass Octave and then an MXR Bass Envelope Filter.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "He says his Ibanez flanger evens out and thickens the low end in a soothing way.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "He has had the FL9 since high school and still used it in 2023.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "He plays with a firm triangular pick, listed as 1.5 mm, and likes the different groove that muting with the palm gives.", "sources": [3]},
+    {"label": "CONFIRMED", "text": "In 2018 he used Ken Smith semi-flat strings, to get away from the grungy sound of roundwounds.", "sources": [3]},
+    {"label": "CONFIRMED", "text": "By 2023 he had moved to GHS Brite Flat half-rounds.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "He thinks compression is overused, and wants the bass dynamic with a bit of attack.", "sources": [3]},
+    {"label": "CONFIRMED", "text": "He fills in single soft notes with EQ, for example at 73 or 88 Hz, so that the notes along the neck sound even.", "sources": [3]},
+    {"label": "CONFIRMED", "text": "He can go for an hour in a deep jam without any effects.", "sources": [6]},
+    {"label": "CONFIRMED", "text": "In 2023 his main solo five-strings had passive pickups, Nordstrand Zen Blades, though he had recently added one with a preamp.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "The 2019 gear guide says he usually stays on the neck pickup of his Modulus, which has active pickups, with its EQ flat.", "sources": [4]},
+    {"label": "CONFIRMED", "text": "He plays five-string, and takes an F sharp on the 7th fret of the B string so that the hand can stay in one place.", "sources": [3]},
+    {"label": "MY GUESS", "text": "The three effects together are a mix of two documented sounds, not one known chain. Sughn Never Sets has the octave and then the filter, with no flanger mentioned. Down with Disease has the filter and the flanger, with no octave mentioned and no order given. Putting the flanger last is ours, so that it thickens a sound that already moves.", "sources": []},
+    {"label": "MY GUESS", "text": "Every knob value. The pedal's flanger is modelled on an MXR and not on the Ibanez. Its filter is an MXR model, not the Meatball.", "sources": []},
+    {"label": "MY GUESS", "text": "The pages on Down with Disease describe his playing in general and live. We found nothing on the studio recording's bass effects.", "sources": []},
+    {"label": "MY GUESS", "text": "There is no amp model. His Eden amp isn't among the pedal's models.", "sources": []}
+  ],
+  "slots": [
+    {"effect": "bass-octaver", "why": "The octave comes first, as in his chain for Sughn Never Sets. OCT is well under the starting value of 52, so it is felt more than heard: it gives the filter more bottom to let through (MY GUESS). HI comes down from 9 to 5, so that the octave adds weight and no buzz of its own. DRY goes up to 100 so that your own note leads. For Down with Disease set OCT to 0; for Sughn Never Sets switch the flanger off.", "values": {"OCT": 30, "LO": 5, "HI": 5, "DRY": 100}},
+    {"effect": "envelope-filter", "why": "The voice. Zoom lists it as the MXR envelope filter; his is called the MXR Bass Envelope Filter, and that the two sound alike is MY GUESS. MODE UP opens the filter on each note. THRSHLD goes up from 8 to 25 so that soft notes stay dark and only firm ones open it. ATTACK comes down a little from 66 for a rounder bubble than a sharp quack (MY GUESS).", "values": {"THRSHLD": 25, "ATTACK": 58, "MODE": "UP", "VOL": 74}},
+    {"effect": "bass-vintage-flanger", "why": "The flanger that thickens the low end. LOCUT is OFF, against a starting value of 60 Hz, so the effect reaches the lowest notes, which is what he likes it for. RATE is under the starting value of 7 and RESO comes far down from 8, so it moves slowly and doesn't whistle over the filter.", "values": {"DEPTH": 54, "RATE": 5, "RESO": 3, "LOCUT": "OFF"}}
+  ],
+  "overflow": {"risk": "low", "note": "An octave, a filter and a flanger."},
+  "play": [
+    "Vary how hard you play: soft notes stay dark, firm ones open up. That contrast is the solo. A pick makes it clearest, but slapped and thumped notes belong in Down with Disease too, and will open the filter fully.",
+    "Mute lightly with the palm for the bubbling parts, and lift it when the line should sing.",
+    "Start in the middle of the neck and use all five strings before you move the hand, as he does with the F sharp on the B string. The octave follows single notes only, and gets unsure on the lowest ones: stay above the open E for the solos.",
+    "Turn the filter off for long stretches and on when the jam opens up. He can go for an hour in a deep jam without any effects."
+  ],
+  "myBass": "Your bass is close to one of his: in 2023 his main five-strings had passive pickups too. Start with the neck pickup alone (MY GUESS, from how he used an older bass). Half-round strings suit it better than new roundwounds. THRSHLD depends on how strong your pickups are. Play your softest solo note and raise THRSHLD until it stays dark, then check that a firm pick stroke still opens the filter.",
+  "tooMuddy": {"text": "Less of the added octave, which is the likeliest cause; the flanger keeps thickening your own notes.", "slot": 1, "knob": "OCT", "value": 10},
+  "tooThin": {"text": "More of the octave below to fill in what the filter takes away.", "slot": 1, "knob": "OCT", "value": 45},
+  "review": {"result": "PASS", "attempt": 4, "date": "2026-12-22", "scores": {"accuracy": 8, "specificity": 8, "usefulness": 8}, "objection": "No source documents these three effects together: one song has octave and filter, the other filter and flanger. The tone says so and tells you what to switch off for each.", "weakest": "The flanger with LOCUT OFF: it sweeps the same lowest range that the octave is there to hold steady."}
+}

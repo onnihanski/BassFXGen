@@ -1,0 +1,46 @@
+{
+  "id": "alt-prog-metal",
+  "kind": "genre",
+  "name": "Alternative prog metal, own space",
+  "goal": "A thick, growling bass in low B that carries the song by itself: full clean lows, distortion you can shape by band, and a hard click with its shrill spot cut.",
+  "status": "UNTESTED",
+  "patchName": "Own Space",
+  "note": "UNTESTED. Made for low B tuning. The bass fills its own band and leaves the others alone, so it may sound a little scooped and hard when you play by yourself.",
+  "references": [
+    {"song": "Simple Boy", "artist": "Karnivool", "year": 2009, "player": "Jon Stockman"},
+    {"song": "Deadman", "artist": "Karnivool", "year": 2009, "player": "Jon Stockman"}
+  ],
+  "sources": [
+    {"n": 1, "type": "interview", "title": "How Jon Stockman crafted the bass sound behind Karnivool's Sound Awake (Nick Wells, Guitar World, 2026)", "url": "https://www.guitarworld.com/artists/bassists/how-jon-stockman-crafted-the-bass-sound-behind-karnivools-sound-awake", "opened": "2026-12-21"},
+    {"n": 2, "type": "engineer", "title": "Mixing Bass with Outboard Gear and Automation, a session by the producer Forrester Savell on Deadman (Nail The Mix, 2025)", "url": "https://nailthemix.com/karnivool-bass-savell-outboard-tone", "opened": "2026-12-21"},
+    {"n": 3, "type": "engineer", "title": "Layering Amp Sims for a Huge Metal Bass Tone, a session by Savell on Simple Boy (Nail The Mix, 2025)", "url": "https://nailthemix.com/karnivool-bass-savell-amp-sim-tips", "opened": "2026-12-21"},
+    {"n": 4, "type": "rig rundown", "title": "Backstage Tour: on the road with Karnivool (Alex Wilson, Guitar World, 2019)", "url": "https://guitarworld.com/features/backstage-tour-on-the-road-with-karnivool", "opened": "2026-12-21"}
+  ],
+  "claims": [
+    {"label": "CONFIRMED", "text": "Savell, the producer of Sound Awake, told him that his bass tone was terrible. What he learned is that the bass must have its own space and not compete with everything else.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "He uses the Darkglass B7K heavily, because he can isolate different parts of the distortion. About eight sounds from it bring the songs to the stage.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "In 2019 he got a new pedalboard with a Darkglass X7 beside his Alpha Omega amps. He says that its distortion is closer to the sound of the albums.", "sources": [4]},
+    {"label": "CONFIRMED", "text": "Most of the band's songs are in B. He plays a six-string tuned with an F sharp over the low B, on Warwick basses, mainly with fingers and sometimes with a pick.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "In a mix session on Simple Boy, Savell splits one direct bass into three layers: an Ampeg model with no heavy distortion for clean lows, a modern high-gain amp for the grit on top, and a third for punch in the mids.", "sources": [3]},
+    {"label": "CONFIRMED", "text": "In a session on Deadman he boosts the low end broadly and lifts about 5 kHz for definition. He holds the clack of the pick with a compressor that has a slow attack and a ratio of about 2:1 or 3:1.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "There he also cuts low mids gently. With automation, only where it is needed, he notches a shrill spot near 3.3 kHz and some wool near 150 Hz.", "sources": [2]},
+    {"label": "MY GUESS", "text": "Using the B7K here is our choice. No source shows that it was on the 2009 record: the interview ties it to playing the songs live. The two sessions are later demonstrations of the mix, written up by the site's staff.", "sources": []},
+    {"label": "MY GUESS", "text": "All settings on the pedal. No source gives any.", "sources": []}
+  ],
+  "slots": [
+    {"effect": "160-compressor", "why": "Only the mild ratio is borrowed from the Deadman session, down from 4 to 2.5. His compressor sits after the distortion and listens to the click. This one sits before it, so that the low B and the high strings drive the preamp equally (MY GUESS).", "values": {"THRSHLD": -26, "RATIO": 2.5, "KNEE": "SOFT", "VOL": 83}},
+    {"effect": "dark-preamp", "why": "Zoom's model of his B7K, with the clean and the dirty layer in one pedal. BLEND under half keeps the clean lows that the session gives a track of their own. BASS is the broad low boost and TREBLE the lift for definition. LO-MID goes down for the gentle cut. HI-MID and GAIN go up for the punch and the grit.", "values": {"BASS": 58, "LO-MID": 40, "HI-MID": 62, "TREBLE": 60, "BLEND": 46, "GAIN": 64, "VOL": 62, "BOOST": "OFF"}},
+    {"effect": "bass-parametric-eq", "why": "The notch on the shrill spot near 3.3 kHz, at one of the pedal's two nearest steps and wide enough to reach it. It comes after the drive, because the drive makes the shrillness. Savell cuts only when it is needed, but a pedal can't, so this cut is small.", "values": {"FREQ": "3.0 kHz", "Q": 2.5, "GAIN": -4, "VOL": 80}},
+    {"effect": "bass-parametric-eq", "why": "The wool near 150 Hz, small for the same reason. It clears a gap between the clean lows and the growl.", "values": {"FREQ": "150 Hz", "Q": 2, "GAIN": -3, "VOL": 82}}
+  ],
+  "overflow": {"risk": "medium", "note": "A compressor, a preamp model and two filters."},
+  "play": [
+    "Fingers close to the bridge, or a pick when the riff needs a harder front. Strike evenly: the compressor is mild and won't hide a weak note.",
+    "Simple Boy: let the bass carry the riff alone, and play the high notes as firmly as the low B (our advice).",
+    "Deadman: start softer than you think, and leave room to grow over the long song (our advice)."
+  ],
+  "myBass": "Low B in standard tuning, with fresh roundwounds and both pickups. He plays the fifth over the low B on an open F sharp string; you can fret it on the E string at the second fret.",
+  "tooMuddy": {"text": "A deeper cut where Savell finds the wool.", "slot": 4, "knob": "GAIN", "value": -6},
+  "tooThin": {"text": "More of the clean low layer, and less grit.", "slot": 2, "knob": "BLEND", "value": 36},
+  "review": {"result": "PASS", "attempt": 2, "date": "2026-12-22", "scores": {"accuracy": 8, "specificity": 8, "usefulness": 8}, "objection": "Nothing tames the fizz above about 5 kHz: TREBLE goes up after a high GAIN and only 3 kHz is cut, although one of the sessions rolls off the extreme top of the grit layer.", "weakest": "The fixed cut at 150 Hz: the producer makes it only where it is needed, and it works against the raised BASS. A low-pass at 8 kHz would use the slot better.", "changedAfter": "Wording only: goal softened, the B7K named as our choice, and three claims made more exact."}
+}

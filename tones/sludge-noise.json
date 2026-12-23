@@ -1,0 +1,58 @@
+{
+  "id": "sludge-noise",
+  "kind": "genre",
+  "name": "Sludge noise, hot and clangy",
+  "goal": "A tuned-down bass that is huge at the bottom and clangs like scrap metal at the top: hot solid-state grit with a lot of high end, for slow, groovy riffs under a harsh guitar.",
+  "status": "UNTESTED",
+  "patchName": "Rusty Clang",
+  "note": "UNTESTED. A bright, gritty patch on purpose: if your room or amp is shrill, start with HIBOOST in slot 1 at OFF.",
+  "references": [
+    {"song": "Slaughterhouse", "artist": "Chat Pile", "year": 2022, "player": "Stin"},
+    {"song": "Masc", "artist": "Chat Pile", "year": 2024, "player": "Stin"}
+  ],
+  "sources": [
+    {"n": 1, "type": "rig rundown", "title": "Chat Pile's Luther Manhole and Stin Rig Rundown (Chris Kies, Premier Guitar, 2025)", "url": "https://www.premierguitar.com/videos/rig-rundown/chat-pile", "opened": "2026-12-21"},
+    {"n": 2, "type": "interview", "title": "In the Studio with Chat Pile (Megan Perry Moore, Music Connection, 2026)", "url": "https://www.musicconnection.com/?p=162642", "opened": "2026-12-21"},
+    {"n": 3, "type": "interview", "title": "Chat Pile's Cool World: The Nightmare Soundtrack (Luke Ottenhof, Premier Guitar, 2024)", "url": "https://www.premierguitar.com/features/artist-features/chat-piles-cool-world", "opened": "2026-12-21"},
+    {"n": 4, "type": "interview", "title": "Chat Pile's bassist on Korn, with the video for \"The Mask\" (Revolver)", "url": "https://www.revolvermag.com/node/38308", "opened": "2026-12-21"},
+    {"n": 5, "type": "interview", "title": "Chat Pile on Cool World (Dan Bradley, Guitar World, 2024)", "url": "https://guitarworld.com/artists/bands/chat-pile-cool-world", "opened": "2026-12-21"},
+    {"n": 6, "type": "article", "title": "Tronographic Boxidizer Review (Charles Saufley, Premier Guitar, 2015)", "url": "https://www.premierguitar.com/gear/tronographic-boxidizer-review", "opened": "2026-12-21"},
+    {"n": 7, "type": "reference", "title": "TS-50 Bass Preamp documentation (Aion FX)", "url": "https://aionfx.com/app/files/docs/ts50_bass_preamp_documentation.pdf", "opened": "2026-12-21"}
+  ],
+  "claims": [
+    {"label": "CONFIRMED", "text": "Stin describes the bass sound of their records as a Peavey T-40 through a Rusty Box preamp, recorded through a cabinet with four 10-inch speakers.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "The rundown calls his T-40 \"hot and clangy\", and says that it is his tool for the band's \"elephantine, bottom-heavy sound\". So this tone needs both ends.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "The cabinet is a Trace Elliot 4x10 with horns, and it is on every Chat Pile recording up to the rundown.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "On his board are only a tuner and the Rusty Box.", "sources": [1, 5]},
+    {"label": "CONFIRMED", "text": "The gear list names a solid-state power amp from Sunn, the Coliseum Slave, for the studio, and a Quilter for the stage.", "sources": [3]},
+    {"label": "CONFIRMED", "text": "He says that he uses a lot of high end in his bass tone, and that the band plays in Korn tuning. The rundown has the guitar of Luther Manhole in drop A. No source gives the bass's own notes.", "sources": [1, 4]},
+    {"label": "CONFIRMED", "text": "He mixed the band's records himself up to and including God's Country, the album of Slaughterhouse, and says that simple compression and EQ are the only effects he uses. Ben Greenberg mixed Cool World, the album of Masc.", "sources": [2, 3]},
+    {"label": "CONFIRMED", "text": "He says that he uses very few effects. Of the recording he says that the aim is to make it sound as natural as you can.", "sources": [3]},
+    {"label": "CONFIRMED", "text": "The writer of the feature hears a gristly, percussive bass on Masc.", "sources": [3]},
+    {"label": "CONFIRMED", "text": "The band plays the basic tracks live and never to a click.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "His strings are Ernie Ball Slinky Cobalts from a five-string set, .060 to .125, without the thinnest one. His pick is .73 mm.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "The Rusty Box is adapted from the Traynor TS-50B, a solid-state bass amp of 1979. That circuit splits the bass into lows, mids and highs and distorts each on its own before they meet again.", "sources": [7]},
+    {"label": "CONFIRMED", "text": "The Boxidizer, a guitar preamp made from the Rusty Box, is not based on a Sunn amp, but the reviewer hears something Sunn-like in it: a solid-state distortion that some will find brittle.", "sources": [6]},
+    {"label": "MY GUESS", "text": "Zoom's SUN CB for the Rusty Box. The real circuit is a Traynor and the pedal has none. SUN CB is the pedal's nearest solid-state amp: Zoom calls it a vintage solid-state amp from the 70s. Our metalcore tone has a SansAmp model for the same box, because there a separate amp follows it; here the box is the whole sound.", "sources": []},
+    {"label": "MY GUESS", "text": "Where he strikes the string, and which frequencies he lifts. He only says a lot of high end.", "sources": []},
+    {"label": "MY GUESS", "text": "The bass tuning. We read Korn tuning as every string a whole tone down, which is A, D, G, C and F on a five-string. Going by the guitar's drop A, it could also be that only the B string goes down to A.", "sources": []},
+    {"label": "MY GUESS", "text": "Which compressor he used and how much. No source says.", "sources": []},
+    {"label": "MY GUESS", "text": "All settings. No source gives any.", "sources": []}
+  ],
+  "slots": [
+    {"effect": "sun-cb", "why": "The Rusty Box and the solid-state amp in one. BASS goes up from 64 for the huge bottom. MID comes down from 67 to 50, so that the sound stands on its two ends and leaves the middle to the guitar (this cut and the dip in slot 2 are MY GUESS). INPUT goes to BRIGHT and HIBOOST to ON for the lot of high end that he talks about; that is why TREBLE goes up only from 35 to 46. DIST is a little over its starting value of 50, for passive pickups that are quieter than his. BLEND 80 keeps some of the plain string, so that the lows stay firm under the grit; the Traynor circuit that the real box comes from does that by distorting the lows on their own.", "values": {"INPUT": "BRIGHT", "BASS": 74, "MID": 50, "TREBLE": 46, "DIST": 54, "HIBOOST": "ON", "VOL": 40, "BLEND": 80}},
+    {"effect": "bass-graphic-eq", "why": "His cabinet, roughly (MY GUESS). It lifts both ends: 50 and 120 Hz, where the first overtones of a low A lie, and 4.5 kHz, for the horns that bring out the clang. The dip at 400 Hz keeps the two apart, so that the bottom doesn't cloud the clang. The lift at 800 Hz is the bark of the pick, and the cut at 10 kHz takes away the fizz of the drive.", "values": {"50Hz": 3, "120Hz": 2, "400Hz": -4, "500Hz": -2, "800Hz": 2, "4.5kHz": 3, "10kHz": -5, "VOL": 74}},
+    {"effect": "160-compressor", "why": "The simple compression from his own mixes, last, after the amp and the cabinet. The ratio comes down from 4 to 3 and the threshold is a little over its starting value of -22, so only the hard strokes are caught and the hit stays percussive.", "values": {"THRSHLD": -20, "RATIO": 3, "KNEE": "HARD", "VOL": 82}}
+  ],
+  "overflow": {"risk": "medium", "note": "An amp, an EQ and a compressor (MY GUESS). If the pedal shows PROCESS OVERFLOW, drop slot 3 first."},
+  "play": [
+    "Medium-thin pick (.73 mm), hard downstrokes near the bridge, and let the strings hit the frets a little. Half of the clang is made there (the spot and the force are our advice).",
+    "Slaughterhouse: slow and heavy. Let each note ring its full length and stop it dead before the next (our advice).",
+    "Masc: lock the stroke to the kick drum. The writer hears a nu-metal groove, so play short and percussive (our advice).",
+    "Practise with a drummer or with the drums of a record, not with a click, as the band does."
+  ],
+  "myBass": "Bridge pickup or both, tone knob fully open, fresh steel or cobalt strings. Tune all five strings a whole tone down to A, D, G, C and F (our reading), or take only the B string down to A. DIST is set for passive pickups. If yours are hot like his, turn it down to about 46.",
+  "tooMuddy": {"text": "Takes away the punch zone, where a low A gets woolly in a room. The weight at 50 Hz and the clang stay.", "slot": 2, "knob": "120Hz", "value": -2},
+  "tooThin": {"text": "More of the first overtone of the low A, which is where a bass speaker still gives you its weight.", "slot": 2, "knob": "50Hz", "value": 6},
+  "review": {"result": "PASS", "attempt": 3, "date": "2026-12-22", "scores": {"accuracy": 9, "specificity": 8, "usefulness": 8}, "objection": "The middle is taken out twice, but no source describes a scooped bass. Next to a harsh, tuned-down guitar the low A could lose its pitch and growl.", "weakest": "The combined cut of the middle in slots 1 and 2.", "changedAfter": "Wording only: the mid cut is marked as a guess, and the circuit described is the Traynor one."}
+}

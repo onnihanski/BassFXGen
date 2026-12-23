@@ -1,0 +1,45 @@
+{
+  "id": "synthwave",
+  "kind": "genre",
+  "name": "Synthwave pulse",
+  "goal": "A sawtooth synth bass played on strings: each note opens bright and closes dark, quick enough for sixteenth notes, with some grit and a light polysynth chorus on top.",
+  "status": "UNTESTED",
+  "patchName": "Night Saw",
+  "note": "UNTESTED. One note at a time, cleanly: a synth effect stumbles over chords and ringing strings. Turn Z-SYN's BALANCE down to get your own bass back.",
+  "references": [
+    {"song": "Nightcall", "artist": "Kavinsky", "year": 2010, "player": "Kavinsky (synth bass)"},
+    {"song": "A Real Hero", "artist": "College & Electric Youth", "year": 2010, "player": "David Grellier and Austin Garrick (synth bass)"}
+  ],
+  "sources": [
+    {"n": 1, "type": "article", "title": "How Kavinsky Created Nightcall (Reverb Machine, 2024)", "url": "https://reverbmachine.com/blog/how-kavinsky-created-nightcall/", "opened": "2026-12-21"},
+    {"n": 2, "type": "article", "title": "Drive Synth Sounds (Reverb Machine, 2025)", "url": "https://reverbmachine.com/blog/drive-synth-sounds/", "opened": "2026-12-21"},
+    {"n": 3, "type": "interview", "title": "The Track: Rhode & Brown on the making of Wave 200 (Future Music, MusicRadar, 2021)", "url": "https://www.musicradar.com/news/the-track-rhode-brown-wave-200", "opened": "2026-12-21"},
+    {"n": 4, "type": "engineer", "title": "Creating Usable Synth Bass (Dave Gale, Sound On Sound, 2021)", "url": "https://www.soundonsound.com/node/4923901", "opened": "2026-12-21"}
+  ],
+  "claims": [
+    {"label": "CONFIRMED", "text": "Reverb Machine's recreation of the Nightcall verse bass uses two sawtooth waves an octave apart, a filter set low and a filter envelope that falls for 2.5 seconds. The chorus bass gets a little drive for distortion.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "Its recreation of the A Real Hero bass uses a sawtooth and a square wave, a low filter with a decay of about half a second, an added saturation plug-in, a boost at 420 Hz and compression at the end.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "Rhode & Brown rebuilt the bassline of Wave 200, an Italo disco-inspired track, on a real Juno-106, and liked its chorus. They kept everything up to 120 Hz in mono, because the chorus spreads the sound, and cut some of the low end.", "sources": [3]},
+    {"label": "CONFIRMED", "text": "Dave Gale's recipe for a synth bass: a sawtooth sounds richer than a square wave, a low-pass filter takes the top away, and an envelope on that filter gives bite at the start of each note.", "sources": [4]},
+    {"label": "MY GUESS", "text": "Both Reverb Machine pages are recreations by ear with software. No opened page quotes the artists on the bass sound or says who played which synth part.", "sources": []},
+    {"label": "MY GUESS", "text": "The saw, filter and grit follow the Nightcall and A Real Hero recreations. Neither describes a chorus on the bass: that comes from Wave 200, so it is kept light.", "sources": []},
+    {"label": "MY GUESS", "text": "All settings, and how far Zoom's filter follows those numbers. Zoom gives FREQ, RANGE and DECAY no units.", "sources": []}
+  ],
+  "slots": [
+    {"effect": "160-compressor", "why": "Not part of the sound but of the playing: a synth has one level for every key, and an even signal should help Z-SYN follow each note. THRSHLD is well under its starting value of -22 (MY GUESS).", "values": {"THRSHLD": -30, "RATIO": 5, "KNEE": "HARD", "VOL": 84}},
+    {"effect": "z-synthesizer", "why": "The synth. Sources 1, 2 and 4 all use a sawtooth, in A Real Hero together with a square wave. FREQ stays low, and RANGE goes up from 8 to 11 so that the filter opens wide at the start of a note and then closes. RESO comes down from 18 to 9, so it doesn't whistle. DECAY comes down from 72 to 42 for the short fall of A Real Hero and for fast notes; try about 72 for the long fall of Nightcall. Zoom doesn't say which way is longer, so if it turns out the other way, put it in your pedal report. BALANCE 88 leaves some of your bass in for a firm bottom.", "values": {"FREQ": 2, "RANGE": 11, "DECAY": 42, "RESO": 9, "WAVE": "SAW", "TONE": 7, "BALANCE": 88, "VOL": 80}},
+    {"effect": "bass-ts-drive", "why": "The mild grit that both recreations add to the synth. GAIN is a third of its starting value of 74, and BALANCE comes down from 80 to 40 so that the clean synth keeps its bottom. TONE goes down from 57 to 50 to keep the saw from fizzing.", "values": {"GAIN": 25, "TONE": 50, "BALANCE": 40, "VOL": 80}},
+    {"effect": "bass-parametric-eq", "why": "The 420 Hz boost of the A Real Hero recreation, at the nearest step. It should bring out the low middle of the synth and of your own bass.", "values": {"FREQ": "400 Hz", "Q": 0.8, "GAIN": 3, "VOL": 78}},
+    {"effect": "bass-stereo-chorus", "why": "A light touch of the Juno's chorus. LOCUT 180 Hz keeps the bottom steady, in the spirit of Rhode & Brown, who kept everything up to 120 Hz in mono. DEPTH and MIX are far under their starting values of 75 and 76, because the two reference songs aren't known for a chorus on the bass.", "values": {"DEPTH": 45, "RATE": 22, "LOCUT": "180 Hz", "MIX": 38}}
+  ],
+  "overflow": {"risk": "high", "note": "Five effects, with a synth and a stereo chorus among them. If PROCESS OVERFLOW shows, take out the parametric EQ first, then the compressor (MY GUESS)."},
+  "play": [
+    "Play one note at a time and stop each before the next. Let the fretting hand mute the string, so the filter closes and opens again.",
+    "For the driving kind, pulse sixteenth notes on the root at 80 to 100 beats a minute (MY GUESS), alternating two fingers, with every note short. For the floating kind, raise Z-SYN's DECAY to about 72 and hold long notes until the filter closes.",
+    "Pluck near the neck, with the flesh of the finger and the same force every time; synth effects follow a round, clean note best (MY GUESS)."
+  ],
+  "myBass": "Use the neck pickup with the tone control half down, for a signal the synth can follow. Play it around the 5th to 12th fret and on the A and D strings first: the low B is likely to make it stumble (MY GUESS).",
+  "tooMuddy": {"text": "Takes out most of your own bass, which holds the low middle under the synth.", "slot": 2, "knob": "BALANCE", "value": 97},
+  "tooThin": {"text": "Lets more of your own bass through under the synth.", "slot": 2, "knob": "BALANCE", "value": 72},
+  "review": {"result": "PASS", "attempt": 2, "date": "2026-12-22", "scores": {"accuracy": 8, "specificity": 8, "usefulness": 8}, "objection": "The Nightcall verse bass is a resonant sweep, and this patch halves the resonance, so it sits closer to A Real Hero than to Nightcall.", "weakest": "BASS PARAMETRIC EQ: a 3 dB lift can't bring much synth back once the filter has closed; RESO 14 with a longer DECAY would come nearer to Nightcall.", "changedAfter": "Wording only: the EQ's reason is softened, and the tempo of the playing tip is marked MY GUESS."}
+}

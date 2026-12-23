@@ -1,0 +1,44 @@
+{
+  "id": "stadium-pop",
+  "kind": "genre",
+  "name": "Plectrum pulse for stadium pop",
+  "goal": "A picked pulse that lands exactly with the kick drum: a Precision through a clean Ampeg, level from note to note, with the front of the pick left open and no low boom behind it.",
+  "status": "UNTESTED",
+  "patchName": "Stadium Pulse",
+  "note": "UNTESTED. There is nothing to show off here. Judge it with a kick drum or a metronome running.",
+  "references": [
+    {"song": "Yellow", "artist": "Coldplay", "year": 2000, "player": "Guy Berryman"},
+    {"song": "In My Place", "artist": "Coldplay", "year": 2002, "player": "Guy Berryman"}
+  ],
+  "sources": [
+    {"n": 1, "type": "engineer", "title": "Ken Nelson: recording Coldplay's Parachutes (Sam Inglis, Sound On Sound, 2000)", "url": "https://www.soundonsound.com/people/ken-nelson-recording-coldplays-parachutes", "opened": "2026-12-21"},
+    {"n": 2, "type": "article", "title": "Guy Berryman on his role and on Yellow (Matt Owen, Guitar World, 2024)", "url": "https://www.guitarworld.com/artists/bassists/coldplay-guy-berryman-bassist-role", "opened": "2026-12-21"},
+    {"n": 3, "type": "article", "title": "Coldplay's own equipment list, January 2003 (E-Zine 7, edited by Debs Wild)", "url": "https://vivacoldplay.com/wp-content/uploads/2011/04/lista_equipament_coldplay.pdf", "opened": "2026-12-21"},
+    {"n": 4, "type": "engineer", "title": "Inside Track: Coldplay, Hymn for the Weekend (Paul Tingen, Sound On Sound, 2016)", "url": "https://www.soundonsound.com/techniques/inside-track-coldplay-hymn-weekend", "opened": "2026-12-21"}
+  ],
+  "claims": [
+    {"label": "CONFIRMED", "text": "The engineer and co-producer of Parachutes compressed the bass and some of the guitars, but not the drums.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "Yellow was played live, with guitars and the voice added later, but it took two or three versions, and the takes went through Pro Tools to get the feel right. In general the bass was often played again.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "Berryman sees his job as timing: each note must land in the same moment as the kick drum. He does not see himself as the one who brings colour.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "He plays Yellow with a pick, and still changes the angle of the pick in search of slightly better timing.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "In January 2003 the band listed two Fender Precisions, two Ampegs called Classic, two cabinets with one 15-inch speaker, one with eight tens, and a Tone Bender for Guy Berryman.", "sources": [3]},
+    {"label": "CONFIRMED", "text": "On a song of 2015 the bass cabinet had a microphone and the bass was taken direct as well. In the mix, one bass track had plug-in versions of an LA2 compressor and a Pultec EQ. Another was turned down by every kick drum, which this patch cannot do.", "sources": [4]},
+    {"label": "MY GUESS", "text": "That the Ampegs and the Precisions of 2003 were already on Yellow and In My Place. No opened source names his strings, says that In My Place was picked, or describes how his bass sounds, so the voicing is our own reading.", "sources": []},
+    {"label": "MY GUESS", "text": "That a tube SVT is close to the Ampegs on the list, and all settings.", "sources": []}
+  ],
+  "slots": [
+    {"effect": "ampg-svt", "why": "The Ampeg, clean: GAIN is under its starting value of 30. BASS goes a touch down, so that nothing hangs over from one note to the next. MID fills the note at 450 Hz, under the voice. BLEND 74 leaves some direct signal for the front of the pick.", "values": {"BASS": -1, "MID-FREQ": "450 Hz", "MID": 3, "TREBLE": 1, "GAIN": 24, "ULTRA": "OFF", "VOL": 73, "BLEND": 74}},
+    {"effect": "optical-compressor", "why": "Parachutes had compression on the bass, but nobody says which. The LA2 type is from one track of the song of 2015. DRIVE goes a step up from 7, so that every eighth note is the same size (MY GUESS). LO is a touch up, to hold the low end still.", "values": {"DRIVE": 8, "LO": 54, "HI": 50, "VOL": 59}},
+    {"effect": "high-eq", "why": "Only takes off finger noise and the ring of new strings, and leaves the pick alone (MY GUESS). It is last, so that it works on the amp and the direct sound alike. GAIN does nothing in LPF mode. The library's reggae pop tone closes the top much further, for a bass that is felt and not heard.", "values": {"TYPE": "LPF", "FREQ": "5.4 kHz", "GAIN": 0, "VOL": 82}}
+  ],
+  "overflow": {"risk": "medium", "note": "An amp, a compressor and a filter."},
+  "play": [
+    "Yellow: he looks for the angle of the pick. Keep one angle for a whole verse, and try the angle before the knobs. Straight eighth notes with down strokes are a good start (our advice).",
+    "Record a bar with a drum machine and look at the waves. Move your hand, not the grid (our advice).",
+    "In My Place: the same grip and the same angle at a slower tempo. Let each note stop exactly where the next one starts (our advice)."
+  ],
+  "myBass": "Neck pickup, tone knob nearly open: the timing needs the front of the pick. Roll it back only if the pick clicks. On Yellow, the low B is of use for a long last chorus (MY GUESS).",
+  "tooMuddy": {"text": "Less low end from the amp.", "slot": 1, "knob": "BASS", "value": -5},
+  "tooThin": {"text": "More low end from the amp.", "slot": 1, "knob": "BASS", "value": 7},
+  "review": {"result": "BLOCKED", "attempt": 4, "date": "2026-12-22", "scores": {"accuracy": 7, "specificity": 5, "usefulness": 7}, "objection": "The settings are a nearly neutral clean SVT with a compressor and a gentle low-pass, so the patch would suit almost any clean picked pop or rock.", "weakest": "The low end: BASS -1 on the amp with LO 54 on the compressor. The goal promises no boom, but no setting clearly delivers that.", "reason": "Failed four reviews. No source describes how his bass sounds, so the patch stayed generic."}
+}

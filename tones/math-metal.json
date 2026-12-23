@@ -1,0 +1,47 @@
+{
+  "id": "math-metal",
+  "kind": "genre",
+  "name": "Math metal, slap and string noise",
+  "goal": "A slapped growl where you hear the string hit the fret clearly on top of the note: the noise of a microphone next to the strings over a big, dry amp sound.",
+  "status": "UNTESTED",
+  "patchName": "String Mic",
+  "note": "UNTESTED. Slot 3 is the string microphone. It makes finger noise and fret noise louder too, so mute the strings that you don't play.",
+  "references": [
+    {"song": "Dig", "artist": "Mudvayne", "year": 2000, "player": "Ryan Martinie"},
+    {"song": "Not Falling", "artist": "Mudvayne", "year": 2002, "player": "Ryan Martinie"}
+  ],
+  "sources": [
+    {"n": 1, "type": "engineer", "title": "How I Got That Sound: Garth Richardson (Joe Matera, Sound On Sound, 2024)", "url": "https://www.soundonsound.com/techniques/how-got-sound-garth-richardson", "opened": "2026-12-21"},
+    {"n": 2, "type": "interview", "title": "Ryan Martinie on bass playing with Mudvayne (Chris Jisi, Bass Player 2003, Guitar World 2024)", "url": "https://guitarworld.com/features/ryan-martinie-on-bass-playing-with-mudvayne", "opened": "2026-12-21"},
+    {"n": 3, "type": "reference", "title": "Mudvayne, Ryan Martinie: bass gear, rig and equipment (UberProAudio)", "url": "https://www.uberproaudio.com/who-plays-what/363-mudvayne-ryan-martinie-bass-gear-rig-and-equipment", "opened": "2026-12-21"}
+  ],
+  "claims": [
+    {"label": "CONFIRMED", "text": "The producer Garth Richardson tells that the slapped bass sound of Dig took four days. Martinie tried all the amps of the studio. On the fourth day he began to slap the strings of a five-string Warwick, and that was the sound.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "The speakers were an Ampeg SVT cabinet, a Euphonic Audio cabinet and a Marshall cabinet, each with its own microphones and with thick foam between them. A Mesa Boogie bass head was one of the amps.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "One more microphone, an AKG C451, was on the strings themselves. In the mix Richardson asked for that microphone to be turned up.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "On the first album his five-string was tuned F#, B, F#, B, E. The tuning gave trouble with intonation. On the second album he mostly plays a four-string Warwick, tuned C, G, C, F.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "On the second album he plays Silenced and The Patient Mental with thumb and three fingers, sometimes with the little finger too. In other songs he hits the strings downward with his fingertips, by a flick of the wrist: over the neck for a thinner sound, between the neck and the front pickup for more punch.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "He plays the opening riff of Not Falling with downward plucks and strums back and forth, and hits the strings with the nail of his index finger.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "A gear site lists Warwick Thumb basses, an Ampeg SVT-4 Pro, a dbx 160 compressor, an SWR head for recording and DR Hi-Beam strings. It gives no dates and calls the list reported.", "sources": [3]},
+    {"label": "MY GUESS", "text": "The EXCITER in place of the string microphone. A microphone hears the strings in the air; the pedal can only lift what the pickup gives it.", "sources": []},
+    {"label": "MY GUESS", "text": "Zoom's SWR SM-400 model for the amp. The list names a smaller SWR head, used to drive a Mesa cabinet for recording, without dates. The pedal has no Mesa Boogie bass amp. It has an Ampeg SVT, and an SVT cabinet was used on Dig, so that would be a fair choice too.", "sources": []},
+    {"label": "MY GUESS", "text": "That the compressor on his list was used on these songs.", "sources": []},
+    {"label": "MY GUESS", "text": "All settings. No source gives any.", "sources": []}
+  ],
+  "slots": [
+    {"effect": "160-compressor", "why": "The dbx of his list, first. THRSHLD goes up from -22, so that it holds only the slap peaks and leaves the finger noise alone. The hard knee keeps the front of the slap clear.", "values": {"THRSHLD": -18, "RATIO": 4, "KNEE": "HARD", "VOL": 80}},
+    {"effect": "smr400", "why": "The amp, dry and big. MID goes up at 500 Hz, moved from 160 Hz, for the woody growl that a Warwick has by itself and your bass may not have; most slap sounds cut there, and this one must not. BASS comes down from 7.5, because fast low notes need room between them. GAIN comes down from 50, so that the slap stays clear. BLEND leaves a quarter of the plain bass for its attack.", "values": {"BASS": 3, "MID-FREQ": "500 Hz", "MID": 5, "TREBLE": 1, "GAIN": 38, "ENHANCE": 0, "VOL": 67, "BLEND": 74}},
+    {"effect": "exciter", "why": "The string microphone, turned up in the mix. TREBLE goes from 0 to 58, for the string on the fret. It is after the amp, so that the amp doesn't colour the added top. It brightens the amp sound too, which a real string microphone doesn't do.", "values": {"BASS": 0, "TREBLE": 58, "VOL": 80, "ON/OFF": "LATCH"}}
+  ],
+  "overflow": {"risk": "low", "note": "A compressor, one amp and a light effect (MY GUESS)."},
+  "play": [
+    "Dig: slap it. Hit the string with the side of your thumb at the end of the neck, and pop the higher notes with the index finger (how exactly he does it is not in the sources; this is our advice).",
+    "Keep the notes short and dry. Mute with the left hand at once after each note, because slot 3 makes every leftover sound loud (our advice).",
+    "Not Falling: hit the strings downward with loose fingertips, let them bounce off, and strum the riff back and forth with the nail of your index finger.",
+    "If the slaps jump out too much, take THRSHLD down to -22 (our advice)."
+  ],
+  "myBass": "Both pickups or the bridge pickup, tone knob open, fresh strings. Keep your five-string in its normal tuning and use the low B; his low F# is too slack for normal strings (our advice). He played Not Falling on a four-string with a low C: that is fret 1 of your B string. A low action helps the slap.",
+  "tooMuddy": {"text": "Less low end under the fast notes.", "slot": 2, "knob": "BASS", "value": -2},
+  "tooThin": {"text": "More of the woody middle under the click.", "slot": 2, "knob": "MID", "value": 8},
+  "review": {"result": "PASS", "attempt": 2, "date": "2026-12-22", "scores": {"accuracy": 8, "specificity": 8, "usefulness": 8}, "objection": "The amp is the least supported part. The Dig session documents an Ampeg SVT cabinet and a Mesa Boogie bass head, yet the patch uses an SWR model because of an undated gear list. The pedal has an SVT model that fits that evidence better.", "weakest": "Slot 2, the SMR400: a different SWR than the one on the list, and not tied to either song. AMPG SVT with MID 5 at 500 Hz and GAIN 36 would be closer to the session, but also closer to other tones here.", "changedAfter": "Only wording was softened after the review: the goal, the SWR guess and the reason for slot 3."}
+}

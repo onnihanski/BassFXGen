@@ -1,0 +1,45 @@
+{
+  "id": "sharp-prog",
+  "kind": "genre",
+  "name": "Angry 70s prog trio",
+  "goal": "Loud, sharp and dirty bass that fills half of a heavy trio: a Precision through a fuzz-wah that keeps its low end, with a hard, ringing top.",
+  "status": "UNTESTED",
+  "patchName": "Red Anger",
+  "note": "UNTESTED. Made to be loud. For the quiet parts of a long song, turn slot 2 off and play with your fingers.",
+  "references": [
+    {"song": "Red", "artist": "King Crimson", "year": 1974, "player": "John Wetton"},
+    {"song": "One More Red Nightmare", "artist": "King Crimson", "year": 1974, "player": "John Wetton"}
+  ],
+  "sources": [
+    {"n": 1, "type": "interview", "title": "John Wetton on playing bass with King Crimson, Asia and U.K. (Chris Jisi, Guitar World, 2024, interview from 2008)", "url": "https://guitarworld.com/features/john-wetton-king-crimson-interview", "opened": "2026-12-21"},
+    {"n": 2, "type": "interview", "title": "The Rhythm Section: UK (Ralph Denyer, Sound International, July 1978, copy on muzines)", "url": "https://www.muzines.co.uk/articles/uk/8643", "opened": "2026-12-21"},
+    {"n": 3, "type": "article", "title": "Pop 'N Hiss: King Crimson's Red (Vintage Guitar, 2023)", "url": "https://vintageguitar.com/55460/pop-n-hiss-king-crimsons-red", "opened": "2026-12-21"},
+    {"n": 4, "type": "article", "title": "King Crimson: Red (Sid Smith, Louder, 2024)", "url": "https://www.loudersound.com/features/king-crimson-red", "opened": "2026-12-21"}
+  ],
+  "claims": [
+    {"label": "CONFIRMED", "text": "His King Crimson sound came from his fingers, sometimes a pick, a 1961 Fender Precision, Rotosound strings, a Hiwatt amp and a cheap Italian pedal with wah and fuzz. He calls it quite sharp.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "He and Chris Squire admired the tone of Ace Kefford in the Move, which was like the bottom strings of a piano, and he says that this is what they were going after.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "Vintage Guitar hears the 1961 Precision with fuzz and wah on the album Red.", "sources": [3]},
+    {"label": "CONFIRMED", "text": "In 1978 he says that he has a particularly dirty sound, and that an angry sound has to be loud and distorted. His pedal is a Jen fuzz-wah, which he had used for about five years by then, and he likes that it gives the full fuzz without losing the low end.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "Usually he records direct, and in the studio sometimes with a mix of direct and amp. In 1978 his amp is a Marshall valve top with a 15-inch speaker, sometimes with a 4x12 cabinet too.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "On stage in this band his bass cabinet got louder with every gig, says Louder. Robert Fripp called the combined sound of him and the drummer a flying brick wall.", "sources": [4]},
+    {"label": "MY GUESS", "text": "That fuzz is on these two songs in this amount. Vintage Guitar speaks of the whole album.", "sources": []},
+    {"label": "MY GUESS", "text": "All settings, and the wah as a fixed peak. No opened source tells how he used the wah on the album Red.", "sources": []},
+    {"label": "MY GUESS", "text": "How much of that hard, ringing top he really had on the album Red, and that the Jen of 1978 is the cheap Italian pedal of those years.", "sources": []}
+  ],
+  "slots": [
+    {"effect": "bass-parametric-eq", "why": "The wah half of the pedal, left standing in one place (MY GUESS). It is a real, narrow peak, so that the fuzz after it barks at one pitch and does not buzz everywhere.", "values": {"FREQ": "800 Hz", "Q": 3, "GAIN": 8, "VOL": 72}},
+    {"effect": "bass-fuzz-smile", "why": "The fuzz half. GAIN is over its starting value of 43 for an angry sound. BALANCE goes from 100 to 48, because what he likes in his fuzz is that the low end stays: here it stays in the clean half. TONE is a little up from 70 for the sharpness.", "values": {"GAIN": 56, "TONE": 74, "BALANCE": 48, "VOL": 74}},
+    {"effect": "b-man100", "why": "A loud and mostly clean valve head for the Hiwatt he names (MY GUESS as a stand-in: the B2 FOUR has none). TREBLE goes from 63 to 82 for the ringing top, and BASS under its 50. GAIN comes down from 55, since the fuzz already makes the dirt. BLEND 72 leaves some of the fuzzed sound without the amp beside it, a little like his studio mix.", "values": {"BASS": 44, "MID-FREQ": "1.6 kHz", "MID": 66, "TREBLE": 82, "GAIN": 38, "DEEP": "OFF", "VOL": 54, "BLEND": 72}}
+  ],
+  "overflow": {"risk": "medium", "note": "An EQ, a fuzz and an amp. If PROCESS OVERFLOW shows, take out the EQ and turn MID on the amp to 80."},
+  "play": [
+    "Red: dig in with a pick near the bridge pickup, and hold every long note at full strength under the guitar (our advice; he says fingers, sometimes a pick).",
+    "One More Red Nightmare: use your fingers in the verses and leave the hardest strokes for the riff (our advice).",
+    "Let hard strokes make the fuzz bark, and play softly for a cleaner note. The amount of dirt is in the hand (our advice)."
+  ],
+  "myBass": "Neck pickup, which is nearest to the place of a Precision's, volume and tone fully open. Fresh roundwounds matter here, because the top of the sound comes from them. Damp the low B, or the fuzz will catch it.",
+  "tooMuddy": {"text": "Less low end from the amp, so that riffs stay clear.", "slot": 3, "knob": "BASS", "value": 34},
+  "tooThin": {"text": "Less fuzz and more of the plain note, which carries the low end.", "slot": 2, "knob": "BALANCE", "value": 36},
+  "review": {"result": "PASS", "attempt": 2, "date": "2026-12-22", "scores": {"accuracy": 8, "specificity": 8, "usefulness": 8}, "objection": "The signature sound rests on a guess: the only source that puts fuzz and wah on Red speaks of the whole album, and none describes a wah left in one place. The peak at 800 Hz also stays on when the fuzz is turned off.", "weakest": "Slot 1, the parked wah at 800 Hz with Q 3 and GAIN 8: it peaks the plain note that BALANCE 48 is meant to keep full. Q 1.5 with GAIN 5 and a little more fuzz would be safer.", "changedAfter": "Wording only: he aimed for the piano-like tone, the Jen being the Italian pedal is labelled a guess, the 4x12 is named, and the BLEND text is exact."}
+}

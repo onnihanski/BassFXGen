@@ -1,0 +1,45 @@
+{
+  "id": "dry-hook",
+  "kind": "genre",
+  "name": "Bone-dry rock disco",
+  "goal": "A hook made of a few short bass notes and the holes between them, with a stadium band holding back around it: tight at the bottom, scooped at 500 Hz, held level and completely dry.",
+  "status": "UNTESTED",
+  "patchName": "Steve Walks",
+  "note": "UNTESTED. No reverb on purpose; the rests do the work. Count the holes as carefully as the notes.",
+  "references": [
+    {"song": "Another One Bites the Dust", "artist": "Queen", "year": 1980, "player": "John Deacon"},
+    {"song": "Under Pressure", "artist": "Queen & David Bowie", "year": 1981, "player": "John Deacon"}
+  ],
+  "sources": [
+    {"n": 1, "type": "interview", "title": "Quotes on Another One Bites the Dust: Deacon 1982, Mack 2007 and 2011, Taylor 2009 (Queen Songs)", "url": "https://www.queensongs.info/quotes/queen/the-game/another-one-bites-the-dust", "opened": "2026-12-21"},
+    {"n": 2, "type": "rig rundown", "title": "Why Queen's John Deacon is a bass hero (Mike Brooks, MusicRadar, 2022)", "url": "https://www.musicradar.com/news/queen-john-deacon-bass-great", "opened": "2026-12-21"},
+    {"n": 3, "type": "article", "title": "Best bass riffs: Another One Bites the Dust (Samy Saemann, Bonedo, 2021, in German)", "url": "https://www.bonedo.de/artikel/die-besten-bass-riffs-in-tabs-und-noten-queen-another-one-bites-the-dust", "opened": "2026-12-21"},
+    {"n": 4, "type": "article", "title": "Best bass riffs: Under Pressure (Oliver Poschmann, Bonedo, 2022, in German)", "url": "https://www.bonedo.de/artikel/die-besten-bass-riffs-in-noten-und-tabs-queen-under-pressure", "opened": "2026-12-21"}
+  ],
+  "claims": [
+    {"label": "CONFIRMED", "text": "Deacon said in 1982 that he used a Music Man on Another One Bites the Dust, for quite a tight bass end.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "Roger Taylor says he filled the drums with blankets to make them as dead as he could, and producer Reinhold Mack says the idea was less is more.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "In the studio Deacon usually combined a direct signal with microphones on an Acoustic 301 cabinet and on a 4x12.", "sources": [2]},
+    {"label": "DISPUTED", "text": "Strings: he used Rotosound flatwounds through most of his career, now and then with a foam mute, but the same article says that Queen's 1980s songs called for brighter roundwounds, and that he used both by 1985.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "Bonedo's recipe for Another One Bites the Dust: very dry, punchy in the middle and strongly compressed, with a little more at 100 Hz, a cut around the honky 500 Hz and a slight one at 1 kHz. Play the downbeats short.", "sources": [3]},
+    {"label": "CONFIRMED", "text": "On Under Pressure he played with a pick and palm muting. Bonedo thinks a Precision with flatwounds is the likely bass, and recreates the sound with LA-2A-style compression, called light in its table and medium in its text, and slightly lowered mids on a tube amp simulation.", "sources": [4]},
+    {"label": "MY GUESS", "text": "The two songs were probably played on different basses and with different hands. They share the dry, short, squeezed hook, and that is what this patch is for.", "sources": []},
+    {"label": "MY GUESS", "text": "Which strings are on these two songs. The Bonedo sound settings are recreations by ear, not accounts from the studio.", "sources": []},
+    {"label": "MY GUESS", "text": "How much of the direct signal and of the microphones is on these songs, and all settings.", "sources": []}
+  ],
+  "slots": [
+    {"effect": "bass-graphic-eq", "why": "Bonedo's curve for Another One Bites the Dust on this pedal's bands: up at the lowest step above 100 Hz, down around 500 Hz and slightly down below 1 kHz. 4.5 kHz goes up a little for the bite of a Music Man on a passive bass (MY GUESS). 10 kHz at -1 only takes off some hiss; with roundwounds, -3 comes closer to flats.", "values": {"50Hz": 0, "120Hz": 3, "400Hz": -2, "500Hz": -5, "800Hz": -1, "4.5kHz": 2, "10kHz": -1, "VOL": 80}},
+    {"effect": "ac-370", "why": "The Acoustic he owned, as the miked cabinet beside the direct signal. BLEND 42 lets the direct sound lead, which keeps it tight. GAIN stays just under its starting value of 20, so it is clean, and the tone knobs are nearly flat, because the EQ before it does the shaping.", "values": {"BASS": 46, "MID-FREQ": "1.0 kHz", "MID": 50, "TREBLE": 52, "GAIN": 18, "BRIGHT": "OFF", "VOL": 50, "BLEND": 42}},
+    {"effect": "optical-compressor", "why": "An LA-2A-style squeeze between the two recipes, which ask for a lot on Another One Bites the Dust and light to medium on Under Pressure. DRIVE stays at its starting value of 7. LO comes a little under 50, so the bottom stays tight. It is last, so that direct and amp are held together.", "values": {"DRIVE": 7, "LO": 46, "HI": 52, "VOL": 58}}
+  ],
+  "overflow": {"risk": "low", "note": "An EQ, one amp and one compressor."},
+  "play": [
+    "Another One Bites the Dust: turn the compressor's DRIVE up to 9. Pluck firmly with two fingers near the bridge (MY GUESS), stop every downbeat short, and let nothing ring in the rests.",
+    "Under Pressure: turn DRIVE down to 4. Take a medium-hard pick, rest the side of the hand at the bridge, and strike every note alike. Match the compressor's VOL again after each change of DRIVE. Play the riff on the thicker strings for a fuller note.",
+    "Ask the drummer to stay dry, too. One splashy cymbal fills the holes this sound depends on (MY GUESS)."
+  ],
+  "myBass": "Bridge pickup, or both with the bridge one louder, for a Music Man's bite; both pickups evenly for the Precision song (MY GUESS). A strip of foam at the bridge suits both. The low B rings along easily, so rest your thumb on it.",
+  "tooMuddy": {"text": "Takes out the added thump.", "slot": 1, "knob": "120Hz", "value": 0},
+  "tooThin": {"text": "Gives back the low mids that the EQ takes away.", "slot": 1, "knob": "400Hz", "value": 1},
+  "review": {"result": "PASS", "attempt": 2, "date": "2026-12-22", "scores": {"accuracy": 8, "specificity": 8, "usefulness": 8}, "objection": "Bonedo contradicts itself on Under Pressure: its table calls the compression light and its text calls it medium. The low DRIVE for that song rests on the lighter reading.", "weakest": "500 Hz at -5 with cuts on both sides may leave the hook hollow in a band; a milder cut with 400 Hz left flat would keep more punch.", "changedAfter": "Wording only: both readings of the compression are named, and a tip on matching the volume was added."}
+}

@@ -1,0 +1,50 @@
+{
+  "id": "buzz-fretless",
+  "kind": "genre",
+  "name": "Jazz-rock fretless, buzz and voice",
+  "goal": "A fretless with a front: direct, not compressed and with no amp, clear enough for fast finger lines and high harmonics, soft enough to slide like a voice, and ready to buzz like a sitar when your left hand pulls the string.",
+  "status": "UNTESTED",
+  "patchName": "Sitar Buzz",
+  "note": "UNTESTED. Slot 3 is for a fretted bass; on a real fretless switch it off, and a clean boost and a small lift are left. The buzz comes from your left hand, not from a slot.",
+  "references": [
+    {"song": "Nuclear Burn", "artist": "Brand X", "year": 1976, "player": "Percy Jones"},
+    {"song": "Masques", "artist": "Brand X", "year": 1978, "player": "Percy Jones"}
+  ],
+  "sources": [
+    {"n": 1, "type": "interview", "title": "Interview with bassist Percy Jones (Bass Musician Magazine, 2022)", "url": "https://bassmusicianmagazine.com/2022/03/interview-with-bassist-percy-jones/", "opened": "2026-12-21"},
+    {"n": 2, "type": "interview", "title": "Percy Jones: I related to fretless right away (Guitar World, 2022)", "url": "https://www.guitarworld.com/features/percy-jones-pakt", "opened": "2026-12-21"},
+    {"n": 3, "type": "interview", "title": "Interview with Percy Jones (Trevor Raggatt, Wal Bass History, 2013)", "url": "https://walbasshistory.blogspot.com/2013/02/interview-with-percy-jones.html", "opened": "2026-12-21"},
+    {"n": 4, "type": "interview", "title": "An interview with Percy Jones (No Treble, 2010)", "url": "https://www.notreble.com/buzz/2010/11/30/an-interview-with-percy-jones/", "opened": "2026-12-21"}
+  ],
+  "claims": [
+    {"label": "CONFIRMED", "text": "In 1974 he bought a fretless Fender Precision for 200 pounds and stayed with fretless from then on. Later he played Wal basses, and an Ibanez five-string with only a piezo pickup.", "sources": [1, 2, 3]},
+    {"label": "CONFIRMED", "text": "Old passive Precisions gave little signal, so he built a preamp into the bass. It had no EQ and only made the signal stronger; it still had the classic P-bass sound.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "In the studio he always goes direct into the desk. Sometimes a miked amp is added, if the engineer wants it. He calls the Wal a very easy bass to record direct.", "sources": [3, 4]},
+    {"label": "CONFIRMED", "text": "It was hard to get much of the high middle out of the Precision; he blames the pickup and the cable. He suggested to Wal a filter that you can switch on, to lift the notes between 2 and 3 kHz, because a fretless needs more attack.", "sources": [3]},
+    {"label": "CONFIRMED", "text": "He pulls a string until it is almost off the fingerboard, for a buzz like a sitar; the lowest string rattles with it. He slides into notes as a singer does.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "He plucks with three fingers when he crosses to a higher string, and with two in turn on the way down. He goes higher with harmonics and not with a higher string.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "He doesn't like heavily compressed music.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "The title track of Masques is only bass and prepared piano.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "In the late 1970s he built his own analog effects.", "sources": [4]},
+    {"label": "CONFIRMED", "text": "He had two racks of effects at some time. He doesn't say when, or what was in them.", "sources": [1]},
+    {"label": "MY GUESS", "text": "That the Precision with the preamp is on Nuclear Burn, and perhaps on Masques. No source says which bass is on either song. He met Wal while he was in Brand X, but the sources give no year, so Masques could be a Wal.", "sources": []},
+    {"label": "MY GUESS", "text": "The lift at 2.5 kHz on these songs. It is the front that he wanted and couldn't get from the Precision, so this patch is probably brighter than the records.", "sources": []},
+    {"label": "MY GUESS", "text": "A booster pedal for his built-in preamp, and all settings. No source gives any. We left his own effects out.", "sources": []}
+  ],
+  "slots": [
+    {"effect": "rc-drive", "why": "The preamp that he built into the bass: no tone change, only a stronger signal. GAIN comes down from 58, so that it stays clean, and VOL goes up from 48. BASS and TREBLE stay in the middle. Your bass is passive too, so it helps in the same way: soft harmonics reach the next slots with enough level.", "values": {"GAIN": 20, "BASS": 50, "TREBLE": 50, "VOL": 62}},
+    {"effect": "bass-parametric-eq", "why": "The filter that he asked Wal for: a lift between 2 and 3 kHz, which gives a fretless note its front. Q is narrow enough to stay about there and leave the finger noise alone. It is before the fretless simulator, because he wanted it in the bass itself.", "values": {"FREQ": "2.5 kHz", "Q": 2, "GAIN": 3.5, "VOL": 79}},
+    {"effect": "fretless-simulator", "why": "The fretless neck for a fretted bass. COLOR goes up from 8, for a plain vowel. SENSE goes up from 11, so that harmonics and soft notes get it too (the numbers are MY GUESS). TONE stays where it starts, because the front of the note comes from slot 2.", "values": {"SENSE": 22, "COLOR": 9, "TONE": 37, "VOL": 80}}
+  ],
+  "overflow": {"risk": "low", "note": "A booster, a small special effect and an EQ (MY GUESS)."},
+  "play": [
+    "Slide into the note as a singer does, a little late and from below.",
+    "The buzz: on a fretless, pull a string sideways, for example the G string, while the note sounds, until it is almost off the fingerboard. On frets, press less hard just behind the fret, until it rattles a little (our advice).",
+    "Nuclear Burn: three fingers going up, two in turn coming down, light and even. There is no compressor to help you, so keep every stroke alike (the last part is our advice).",
+    "Masques: play alone, with space. Put natural harmonics at the 5th, 7th and 12th fret between the low notes (our advice)."
+  ],
+  "myBass": "P-type or neck pickup, tone knob open, roundwounds, low action. The low B is welcome here: he went to five strings to get lower, not higher.",
+  "tooMuddy": {"text": "Less low end before anything else hears it.", "slot": 1, "knob": "BASS", "value": 38},
+  "tooThin": {"text": "More body under the buzz, before anything else hears it.", "slot": 1, "knob": "BASS", "value": 66},
+  "review": {"result": "PASS", "attempt": 3, "date": "2026-12-22", "scores": {"accuracy": 8, "specificity": 8, "usefulness": 8}, "objection": "The patch is named Sitar Buzz, but nothing in it makes a buzz. On a real fretless, with slot 3 off, only a clean boost and a 3.5 dB lift remain, so most of the character depends on your left hand. The file says so openly.", "weakest": "The lift in slot 2 is small and sits before the fretless simulator, which softens the front of the note and may undo it. After the simulator, wider and at 4.5 dB, it would be safer.", "changedAfter": "Only wording was softened after the review: which string he pulls, and when he uses three fingers."}
+}
