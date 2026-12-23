@@ -6,10 +6,10 @@ The first 15 use cases are the original list; 15 more were added to reach 30.
 Every tone is UNTESTED until Onni has played it on the pedal.
 
 <!-- progress -->
-**Passed so far: 82 of 15 genres, 32 of 30 use cases.** Scores are accuracy/specificity/usefulness.
+**Passed so far: 83 of 15 genres, 32 of 30 use cases.** Scores are accuracy/specificity/usefulness.
 <!-- /progress -->
 
-## Genres (93)
+## Genres (94)
 
 | # | id | Tone | Goal | Status |
 | --- | --- | --- | --- | --- |
@@ -106,6 +106,7 @@ Every tone is UNTESTED until Onni has played it on the pedal.
 | 91 | alt-prog-metal | Alternative prog metal, own space | A thick, growling bass in low B that carries the song by itself: full clean lows, distortion you can shape by band, and a hard click with its shrill spot cut. | passed, UNTESTED (8/8/8) |
 | 92 | dubstep-rock | Dirty rave bass, riot rock | A bass that takes the place of a dirty rave synth: a filter that growls when you dig in, driven into a metal pedal, with a faint octave on top. | passed, UNTESTED (8/8/8) |
 | 93 | heavy-psych | Heavy psych with backwards echo | A thick, gritty bass through a fuzz and a loud valve head for long, hypnotic riffs, and a backwards echo for the quiet stretches between them. | passed, UNTESTED (8/8/8) |
+| 94 | afro-jazz | Balafon mute, Afro-jazz | A quick, muted finger tone that knocks like a wooden balafon: round but not deep, dry at the end of each note, and clear enough for fast lines on five strings. | passed, UNTESTED (8/8/8) |
 
 ## Use cases (41)
 
