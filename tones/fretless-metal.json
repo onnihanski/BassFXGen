@@ -1,0 +1,48 @@
+{
+  "id": "fretless-metal",
+  "kind": "genre",
+  "name": "Extreme metal fretless",
+  "goal": "A smeared, vocal fretless that can be heard between two metal guitars: notes that slide into each other, with grit under the clean note and a compressor that holds down a hard hand.",
+  "status": "UNTESTED",
+  "patchName": "Fretless Death",
+  "note": "UNTESTED. Slot 1 is for a fretted bass; switch it off on a real fretless. If you hear only drive and no vowel, turn GAIN of slot 3 down first.",
+  "references": [
+    {"song": "The Philosopher", "artist": "Death", "year": 1993, "player": "Steve DiGiorgio"},
+    {"song": "Sharpen Your Mind Tools", "artist": "Vintersorg", "year": 2004, "player": "Steve DiGiorgio"}
+  ],
+  "sources": [
+    {"n": 1, "type": "interview", "title": "Fretless Questions: Steve Di Giorgio (FretlessBass.com, 2007)", "url": "https://www.fretlessbass.com/?p=7286", "opened": "2026-12-21"},
+    {"n": 2, "type": "interview", "title": "Steve Di Giorgio on Testament, Death and Megadeth (Guitar World)", "url": "https://www.guitarworld.com/artists/bassists/steve-di-giorgio-testament-megadeth", "opened": "2026-12-21"},
+    {"n": 3, "type": "interview", "title": "Steve DiGiorgio on Brotherhood of the Snake (Freddy Villano, Guitar World, 2026, with quotes from 2017)", "url": "https://www.guitarworld.com/gear/bass-guitars/steve-digiorgio-testament-brotherhood-of-the-snake", "opened": "2026-12-21"},
+    {"n": 4, "type": "interview", "title": "Tulpa: an interview with Linus Klausenitzer (No Treble, 2023)", "url": "https://www.notreble.com/buzz/2023/10/12/tulpa-an-interview-with-linus-klausenitzer/", "opened": "2026-12-21"},
+    {"n": 5, "type": "interview", "title": "Quadvium: DiGiorgio and Jeroen Paul Thesseling (David E. Gehlke, Blabbermouth, 2025)", "url": "https://blabbermouth.net/features/steve-digiorgio-and-jeroen-paul-thesseling-bring-the-dual-fretless-bass-player-concept-to-life-in-quadvium", "opened": "2026-12-21"}
+  ],
+  "claims": [
+    {"label": "CONFIRMED", "text": "DiGiorgio built his first fretless himself. Guitar World says that it first appeared on Individual Thought Patterns, Death's album with The Philosopher, but also names an album of 1992 with Sadus. The bass is a copy of a P-bass with a fretless Jazz neck, passive Bartolini pickups and an added J pickup.", "sources": [1, 2]},
+    {"label": "CONFIRMED", "text": "Asked about his best recorded fretless parts, he points to the bass line after the guitar solo of The Philosopher, and to Sharpen Your Mind Tools. That one is a five-string Carvin, with what he calls a beautifully obnoxious fretless smear.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "He uses Rotosound roundwounds, on most of his basses with a high C string. He likes ebony fingerboards. He plays mostly with his fingers, sometimes with the thumb, and often with a pick.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "His tone has changed since then: he now gets a very un-fretless tone out of the instrument. This patch goes after the older sound.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "He calls himself a heavy hitter and a three-finger player. While recording Testament's album of 2016 he made his attack softer, to get an even wave; they called it self-compressing.", "sources": [3]},
+    {"label": "CONFIRMED", "text": "On Testament's album of 2016, with a fretted Rickenbacker, one direct signal stayed clean and another went through a Darkglass B7K for grit. He also likes to record with an EBS MultiComp.", "sources": [3]},
+    {"label": "CONFIRMED", "text": "Another fretless metal player, Linus Klausenitzer, says that a melody on the bass needs its mids to be heard. For the heavy sound he uses a Darkglass plugin, and little distortion besides it.", "sources": [4]},
+    {"label": "CONFIRMED", "text": "Thesseling, who plays fretless beside DiGiorgio, calls his style the more aggressive one.", "sources": [5]},
+    {"label": "MY GUESS", "text": "That the B7K and the MultiComp suit these two older songs. He names them for a fretted album of 2016. No source says what the bass went through in 1993 or 2004.", "sources": []},
+    {"label": "MY GUESS", "text": "Fingers on both songs, how much of the note stays clean, and all settings. No source gives any.", "sources": []}
+  ],
+  "slots": [
+    {"effect": "fretless-simulator", "why": "The fretless neck for a fretted bass. It is first, because it stands for the bass itself and must hear your own touch before the compressor evens it out. COLOR stays at its starting value of 8: this is the smear. TONE goes up from 37 for roundwounds, and SENSE from 11, so that fast, light notes sing too (the numbers are MY GUESS). It can't make real slides over the frets.", "values": {"SENSE": 20, "COLOR": 8, "TONE": 46, "VOL": 80}},
+    {"effect": "multiband-compressor", "why": "The EBS MultiComp, which Zoom models here. It holds the low band more than the high one, so that hard notes don't boom and the slides stay free on top. COMP comes down from 70, because the notes should still swell (the numbers are MY GUESS).", "values": {"COMP": 58, "LOTHR": 46, "HITHR": 60, "VOL": 30}},
+    {"effect": "dark-preamp", "why": "The Darkglass B7K, which Zoom models here. BLEND comes down from 50 and GAIN from 50, so that most of the note stays clean and the grit lies under it (the ratio is MY GUESS). LO-MID goes up for the voice of the fretless, which must be heard as a melody. TREBLE comes down, because the guitars and cymbals own that place.", "values": {"BASS": 45, "LO-MID": 66, "HI-MID": 56, "TREBLE": 42, "BLEND": 34, "GAIN": 40, "VOL": 67, "BOOST": "OFF"}}
+  ],
+  "overflow": {"risk": "medium", "note": "A special effect, a two-band compressor and a preamp (MY GUESS). If the pedal shows PROCESS OVERFLOW, drop slot 2."},
+  "play": [
+    "Three fingers, and don't hit too hard. He softens his own hand for the same reason: an even note.",
+    "Slide into the long notes from a half step or a whole step below, and shake them a little with the left hand (our advice).",
+    "The Philosopher: save the biggest slides for the line after the guitar solo.",
+    "Keep to single notes while the guitars play chords, and go up the neck when they leave a gap (our advice)."
+  ],
+  "myBass": "Bridge pickup, or both, tone knob open, roundwounds. The low B is good for the riffs, and the D and G strings above the 7th fret for the singing lines (our advice). He strings most of his basses the other way, with a high C.",
+  "tooMuddy": {"text": "Less low end under the riffs, so that the vowel comes forward.", "slot": 3, "knob": "BASS", "value": 30},
+  "tooThin": {"text": "More body in the voice of the note.", "slot": 3, "knob": "LO-MID", "value": 78},
+  "review": {"result": "PASS", "attempt": 2, "date": "2026-12-22", "scores": {"accuracy": 8, "specificity": 8, "usefulness": 8}, "objection": "The two effects that make it metal (B7K and MultiComp) come from an album of 2016 played on a fretted Rickenbacker, not from either reference song. So the patch is a reconstruction and not a documented fretless rig. The file says so openly.", "weakest": "Slot 3 puts nearly all the push in LO-MID 66. Two metal guitars are thick there too, so the vowel may be masked in a band. LO-MID 60 with HI-MID 64 would move the voice above them.", "changedAfter": "Only wording was made more exact after the review."}
+}
