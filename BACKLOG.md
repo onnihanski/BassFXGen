@@ -6,10 +6,10 @@ The first 15 use cases are the original list; 15 more were added to reach 30.
 Every tone is UNTESTED until Onni has played it on the pedal.
 
 <!-- progress -->
-**Passed so far: 102 of 15 genres, 35 of 30 use cases.** Scores are accuracy/specificity/usefulness.
+**Passed so far: 103 of 15 genres, 35 of 30 use cases.** Scores are accuracy/specificity/usefulness.
 <!-- /progress -->
 
-## Genres (113)
+## Genres (114)
 
 | # | id | Tone | Goal | Status |
 | --- | --- | --- | --- | --- |
@@ -126,6 +126,7 @@ Every tone is UNTESTED until Onni has played it on the pedal.
 | 111 | sludge-noise | Sludge noise, hot and clangy | A tuned-down bass that is huge at the bottom and clangs like scrap metal at the top: hot solid-state grit with a lot of high end, for slow, groovy riffs under a harsh guitar. | passed, UNTESTED (9/8/8) |
 | 112 | industrial-metal | Industrial metal, bass as the lead machine | A low, growling bass that leads the song over a drum machine: a metal pedal with the fizz rolled off, into an amp with lots of bass and high middle, and a direct signal beside it. | passed, UNTESTED (9/8/8) |
 | 113 | post-rock | Post-rock, the lonesome six-string bass | The bass plays the theme like a very low guitar: twangy and thin at the bottom, picked high up the neck, through a clean guitar amp with a slow tremolo and a spring reverb. | passed, UNTESTED (8/9/8) |
+| 114 | roots-rock | Roots rock, picked and muted fretless | A woody fretless note with a pick knock in front and a slide into it, through a big Ampeg turned low, for songs where the bass fills the gaps between the singers. | passed, UNTESTED (8/8/8) |
 
 ## Use cases (44)
 
