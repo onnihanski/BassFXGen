@@ -1,0 +1,50 @@
+{
+  "id": "dream-pop",
+  "kind": "genre",
+  "name": "Hypnotic dream-pop chorus bass",
+  "goal": "A bright, clear bass that carries a hazy song by repeating itself: a chorus that is always on and slowly moving, a trace of overdrive so that the notes have a dirty edge, and no reverb to hide in.",
+  "status": "UNTESTED",
+  "patchName": "Always Chorus",
+  "note": "UNTESTED. Switch slot 2 off to hear what the chorus does. She once left it out for a whole song, Stevie, so that is allowed too.",
+  "references": [
+    {"song": "Whiteout", "artist": "Warpaint", "year": 2016, "player": "Jenny Lee Lindberg"},
+    {"song": "Champion", "artist": "Warpaint", "year": 2022, "player": "Jenny Lee Lindberg"}
+  ],
+  "sources": [
+    {"n": 1, "type": "interview", "title": "Jenny Lee Lindberg: Deep Radiations (Jon D'Auria, Bass Magazine, 2023)", "url": "https://bassmagazine.com/issues/issue-11/jenny-lee-lindberg-deep-radiations/", "opened": "2026-12-21"},
+    {"n": 2, "type": "interview", "title": "Gear, Mood and Intention: Q+A with Warpaint's Jenny Lee Lindberg (She Shreds, about 2016)", "url": "https://sheshreds.com/?p=8487", "opened": "2026-12-21"},
+    {"n": 3, "type": "interview", "title": "Warpaint talk essential gear (Rod Brakes, MusicRadar, 2017)", "url": "https://www.musicradar.com/news/warpaint-talk-essential-gear-inspirational-players-and-borrowing-guitars-from-john-frusciante", "opened": "2026-12-21"},
+    {"n": 4, "type": "interview", "title": "Jennylee of Warpaint (Joel McIver, Guitar World, 2022)", "url": "https://www.guitarworld.com/features/jenny-lee-warpaint-radiate-like-this", "opened": "2026-12-21"}
+  ],
+  "claims": [
+    {"label": "CONFIRMED", "text": "Chorus is her default effect, and delay the other one she goes to. She left the chorus off on Stevie.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "Asked in an interview around Heads Up, the album with Whiteout, about trying effects for their guitars, she says that she always has the chorus on, and that she used only three pedals: the overdrive, the chorus, and a delay on one song. She didn't use the reverb.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "Theresa Wayman plays the bass on one song of Heads Up, and Lindberg a Fender Bass VI on a few.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "Her main bass is a 1978 Rickenbacker 4001.", "sources": [1, 3]},
+    {"label": "CONFIRMED", "text": "She plays mostly with a Rickenbacker.", "sources": [4]},
+    {"label": "CONFIRMED", "text": "She values the brightness and clarity of the Rickenbacker. Her strings are medium roundwounds.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "Her list has a Boss CE-2 chorus, a Way Huge Pork Loin overdrive, a Holy Grail reverb, a Boss octaver and delay and a Turbo Rat. The amps are a Fender Bassman and an Ampeg SVT-CL.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "On a few songs of Heads Up she played an old Kay hollowbody with flatwounds, which has a lot of sub to her.", "sources": [3]},
+    {"label": "CONFIRMED", "text": "She likes the bass of Jah Wobble, which is dirty and repetitive to her, and Bernard Edwards, whose playing is almost like percussion to her.", "sources": [3]},
+    {"label": "CONFIRMED", "text": "She avoids bass clichés and looks for unique, creative ways to do simple things.", "sources": [1]},
+    {"label": "MY GUESS", "text": "That the three pedals are what she used for bass on that album; the interview doesn't spell it out. Also that she is the one on bass on Whiteout, with which bass and which effects, and that chorus is on Champion. She doesn't go through these songs.", "sources": []},
+    {"label": "MY GUESS", "text": "Zoom's Mad Professor for the Pork Loin, because both are soft overdrives with a clean share, and Zoom's CH-1 for the CE-2. We leave the delay out, as it was for one song only.", "sources": []},
+    {"label": "MY GUESS", "text": "Pick or fingers. The sources we opened don't say it for these songs.", "sources": []},
+    {"label": "MY GUESS", "text": "All settings. No source gives any.", "sources": []}
+  ],
+  "slots": [
+    {"effect": "blueberry-drive", "why": "The dirty edge. The haze has to come from this and the chorus, as there is no reverb. GAIN comes down from 50 and BLEND from 100, so that about half stays clean and the line keeps its clarity. TONE goes up from 50 for the bright front of a Rickenbacker.", "values": {"GAIN": 30, "TONE": 60, "BLEND": 54, "VOL": 56}},
+    {"effect": "chorus-one", "why": "Her default. RATE comes down from 50, so that it drifts and doesn't wobble, and DEPTH and MIX go up from 50 and 42, so that you hear it on every note. It comes after the overdrive, so the dirt moves with it.", "values": {"DEPTH": 60, "RATE": 22, "TONE": 62, "MIX": 50}},
+    {"effect": "b-man100", "why": "Her Bassman, clean. GAIN comes down from 55, so that only slot 1 is dirty. The mids at 1.6 kHz and TREBLE 70 give a darker passive bass the clear ring of her Rickenbacker (MY GUESS).", "values": {"BASS": 52, "MID-FREQ": "1.6 kHz", "MID": 64, "TREBLE": 70, "GAIN": 26, "DEEP": "OFF", "VOL": 64, "BLEND": 100}}
+  ],
+  "overflow": {"risk": "low", "note": "A drive, a chorus and an amp (MY GUESS)."},
+  "play": [
+    "Find one short figure and stay on it. Change the length of the notes and not the notes themselves (our advice).",
+    "Whiteout: play it like percussion, short and light, and let the chorus fill the holes (our advice).",
+    "Champion: hold the notes longer, so that you hear the chorus turn (our advice)."
+  ],
+  "myBass": "Both pickups, tone knob fully open, roundwounds that aren't too old. For the Kay side of the album, close the tone knob halfway and turn slot 1 off. Go easy on the low B: a chorus makes very low notes sway.",
+  "tooMuddy": {"text": "Less chorus. This chorus has no low cut, so its sway is what blurs the low notes first.", "slot": 2, "knob": "MIX", "value": 28},
+  "tooThin": {"text": "Moves the lift from the ring down into the body of the note.", "slot": 3, "knob": "MID-FREQ", "value": "400 Hz"},
+  "review": {"result": "PASS", "attempt": 3, "date": "2026-12-22", "scores": {"accuracy": 8, "specificity": 8, "usefulness": 8}, "objection": "No source ties the chain to either reference song: Whiteout's effects and player and Champion's chorus are inferred from general statements, and the three-pedal answer was given to a question about their guitars. The file admits all of this as MY GUESS.", "weakest": "Slot 3, B-MAN100: MID-FREQ 1.6 kHz with MID 64 and TREBLE 70 comes on top of two raised TONE knobs, which may bring out fizz and string noise.", "changedAfter": "Only one guess was worded more exactly after the pass."}
+}
