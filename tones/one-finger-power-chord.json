@@ -1,0 +1,51 @@
+{
+  "id": "one-finger-power-chord",
+  "kind": "use-case",
+  "name": "Power chords from one finger",
+  "goal": "Fill a guitar's space in a duo with one finger: a second note a fourth above each note you play, fused into a power chord by a bass overdrive and a rude solid-state amp.",
+  "status": "UNTESTED",
+  "patchName": "Fourth Above",
+  "note": "UNTESTED. The chord is named after the added note, a fourth above your finger. For an E chord, play B. If you switch slot 1 off, move the riff back up a fourth.",
+  "references": [
+    {"song": "USA Is a Psycho", "artist": "Lightning Bolt", "year": 2019, "player": "Brian Gibson"},
+    {"song": "Air Conditioning", "artist": "Lightning Bolt", "year": 2019, "player": "Brian Gibson"}
+  ],
+  "sources": [
+    {"n": 1, "type": "interview", "title": "Lightning Bolt's Brian Gibson (Tzvi Gluckin, Premier Guitar, 2019)", "url": "https://www.premierguitar.com/artists/lightning-bolts-brian-gibson-blows-sh-t-up?page=2", "opened": "2026-12-21"},
+    {"n": 2, "type": "interview", "title": "Citadel of noise: inside Lightning Bolt (Greg Hyde, Clash, 2019)", "url": "https://www.clashmusic.com/features/citadel-of-noise-inside-lightning-bolt", "opened": "2026-12-21"},
+    {"n": 3, "type": "interview", "title": "The Brian Gibson interview: Lightning Bolt's low end (Mike Emiliani, Smart Bass Guitar, 2020)", "url": "https://smartbassguitar.com/the-brian-gibson-interview-lightning-bolts-low-end/", "opened": "2026-12-21"}
+  ],
+  "claims": [
+    {"label": "CONFIRMED", "text": "On the 2019 album Sonic Citadel he sets the Whammy pedal to its chords. He says that it makes a fourth and sounds like you're playing a power chord.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "The article names USA Is a Psycho and Air Conditioning as aggressive but structured songs of that album.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "On that album the bass goes through his pedals and an amp, straight into the desk. He calls it a pretty crazy sounding solid-state amp, which makes the record a little more aggressive.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "His chain on that album is a bass overdrive, then a super overdrive, into a solid-state preamp. He uses less pitch shifting there and plays the bass straighter, on purpose.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "His gear list has a Boss ODB-3, a Boss SD-1, a DigiTech Whammy and an Ashly BP41 preamp.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "In 2020 he gives the pedal order with the Whammy first, before the overdrives, with an octave pedal between them and a wah and a delay after them.", "sources": [3]},
+    {"label": "CONFIRMED", "text": "He recorded the bass lines twice on that album, one version for the left speaker and one for the right.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "He tunes in fifths and has thin banjo strings on the high positions of a five-string Music Man.", "sources": [1, 3]},
+    {"label": "MY GUESS", "text": "Which songs have the fourth. He says only that it is on the new record, so listen to the two songs for the attack and the weight.", "sources": []},
+    {"label": "MY GUESS", "text": "The chord's name. A fourth above the root is a fifth turned upside down, so the ear takes the upper note as the root. That is plain music theory, not from the sources.", "sources": []},
+    {"label": "MY GUESS", "text": "That the added note is above. He says only that the setting makes a fourth. A fourth below is the other reading: set SHIFT to -5, and the note you play is the root, with more mud.", "sources": []},
+    {"label": "MY GUESS", "text": "Leaving out the octave pedal, the wah and the delay. He says that he plays the bass straighter on this album, and an octave pedal can't follow two notes well.", "sources": []},
+    {"label": "MY GUESS", "text": "Zoom's 70s solid-state amp for his amp and preamp. No page describes how his are set. The super overdrive is left out, because the amp here gives the second dirty stage.", "sources": []},
+    {"label": "MY GUESS", "text": "All settings. He gives none.", "sources": []}
+  ],
+  "slots": [
+    {"effect": "bass-polyphonic-pitch-shifter", "why": "The Whammy's chord. SHIFT goes from 12 to 5, a fourth in half steps. WET goes up from 60 to come near DRY, because a power chord needs two notes of the same weight. TONE is a little under 90, so that the added note sits in the chord and not on top.", "values": {"SHIFT": 5, "TONE": 78, "WET": 74, "DRY": 80}},
+    {"effect": "bass-over-drive", "why": "His bass overdrive, a Boss ODB-3. It must come after the shifter: when both notes go through one drive together, they melt into one chord. GAIN goes up from 0 to 46, and no more, because two notes in a drive turn to mush sooner than one. BALANCE goes up from 50, so that little of the unfused pair is left.", "values": {"GAIN": 46, "TONE": 42, "BALANCE": 88, "VOL": 78}},
+    {"effect": "sun-cb", "why": "The rude solid-state amp. DIST at 30, under its starting value of 50, is the second stage of dirt after the drive. MID goes up from 67 for the guitar's range, and BASS comes down from 64 against the low growl that two notes make together.", "values": {"INPUT": "BRIGHT", "BASS": 46, "MID": 80, "TREBLE": 52, "DIST": 30, "HIBOOST": "OFF", "VOL": 52, "BLEND": 100}},
+    {"effect": "low-eq", "why": "A drive that gets two notes makes new ones below them. One is the root an octave down, which is welcome. The next is an octave lower still and only eats power, so this takes it away (our sum, not from the sources).", "values": {"TYPE": "HPF", "FREQ": "30 Hz", "GAIN": 0, "VOL": 82}}
+  ],
+  "overflow": {"risk": "medium", "note": "A shifter that follows chords, a drive, an amp and an EQ (MY GUESS). If the pedal says PROCESS OVERFLOW, leave the EQ out."},
+  "play": [
+    "Play from about the seventh fret up on the E string, or the twelfth on the low B. The B at the seventh fret of the E string gives a chord of E, and the root that the drive adds below it is then the low E of a bass, about 41 Hz. Lower down it gets weaker and is hard to hear (our sum).",
+    "One note at a time, and stop the other strings. A second string gives you four notes in the drive (our advice).",
+    "Hit evenly with your fingers and leave gaps. The chord is thick, so the holes make the riff (our advice). He says that he plays with four fingers.",
+    "Work your riff out a fourth lower than you hear it. On a bass in fourths, that is the same fret on the next lower string. It suits riffs on the A string from about the seventh fret up, on the D string from about the second fret up, and on the G string."
+  ],
+  "myBass": "Bridge pickup or both, tone knob mostly open. The fourth-lower notes of a riff on your A string are the same frets on the E string. Don't move a riff from the low frets of the E string to the low B: it falls below what the drive can use.",
+  "tooMuddy": {"text": "Less drive, so that the two notes fight less.", "slot": 2, "knob": "GAIN", "value": 30},
+  "tooThin": {"text": "More of the amp's low end, under the chord.", "slot": 3, "knob": "BASS", "value": 62},
+  "review": {"result": "PASS", "attempt": 2, "date": "2026-12-22", "scores": {"accuracy": 9, "specificity": 8, "usefulness": 8}, "objection": "Gibson credits his aggression on this album to two overdrives in series into a solid-state preamp, and in 2020 he says that the bass overdrive alone is too bassy. The patch drops the second overdrive and lets a guessed 70s amp model do its job. The file says so openly.", "weakest": "SUN CB at DIST 30 stands in for both the second overdrive and the solid-state amp, while a slot goes to a 30 Hz high-pass that adds little you can hear.", "changedAfter": "Two playing tips were worded more exactly after the pass (which frets on the D string; the added root gets weaker, not gone)."}
+}

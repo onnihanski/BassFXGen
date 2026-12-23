@@ -25,7 +25,7 @@
     {"label": "CONFIRMED", "text": "On the 2019 album he runs through the same pedals on all the songs, but uses less pitch shifting.", "sources": [2]},
     {"label": "CONFIRMED", "text": "The album Fantasy Empire was recorded without an amp, just the pedals into the desk. For the 2019 album he also used an amp.", "sources": [1]},
     {"label": "CONFIRMED", "text": "In 2019 he tunes in fifths, with thin banjo strings on the two high positions of a five-string Music Man. The early records had a four-string with one banjo string.", "sources": [1, 3]},
-    {"label": "CONFIRMED", "text": "He plays with all four fingers of his plucking hand.", "sources": [3]},
+    {"label": "CONFIRMED", "text": "He plays with all four fingers.", "sources": [3]},
     {"label": "MY GUESS", "text": "That his order from 2019 and 2020 is also the order on the 2003 record. No page says so, and he plays with his own tuning and strings, which this patch can't copy.", "sources": []},
     {"label": "MY GUESS", "text": "Leaving out the solid-state preamp, the wah and the delay. Four slots are already heavy, and no page says how his preamp, listed as an Ashly BP41, is set.", "sources": []},
     {"label": "MY GUESS", "text": "All settings. He gives none.", "sources": []}
@@ -38,7 +38,7 @@
   ],
   "overflow": {"risk": "high", "note": "A pitch shifter, an octaver and two drives. If PROCESS OVERFLOW shows, take out the last slot, then set slot 3 to GAIN 60 and TONE 50, because the last slot also gave the top."},
   "play": [
-    "Pluck hard with even finger strokes, one note at a time, and mute every string you don't play. He uses four fingers; two are enough. A pick is an option if the front of the note gets lost.",
+    "Pluck hard with even finger strokes, one note at a time, and mute every string you don't play. He says that he plays with all four fingers, which we take as the plucking hand; two are enough. A pick is an option if the front of the note gets lost.",
     "Play the riff from the A string up. The shifter follows higher notes more quickly than low ones (MY GUESS).",
     "Two pitch effects in a row glitch more easily than one, because the octaver follows an already shifted note (MY GUESS). Let each note settle.",
     "Save a copy of the patch without slots 1 and 2 right next to this one, for the verses. The jump up from plain bass is half of the effect."
