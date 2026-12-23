@@ -1,0 +1,50 @@
+{
+  "id": "tuareg-rock",
+  "kind": "genre",
+  "name": "Tuareg desert rock, dry fuzz with a body",
+  "goal": "A dry, raw bass that gives body to two galloping guitars: a clean short-scale thump kept whole in the middle, with a ragged old fuzz mixed in around it, and no echo or room at all.",
+  "status": "UNTESTED",
+  "patchName": "Desert Gallop",
+  "note": "UNTESTED. Try turning your bass down a little: an old fuzz of this type cleans up that way, and Zoom's may too.",
+  "references": [
+    {"song": "Imouhar", "artist": "Mdou Moctar", "year": 2024, "player": "Mikey Coltun"},
+    {"song": "Sousoume Tamacheq", "artist": "Mdou Moctar", "year": 2024, "player": "Mikey Coltun"}
+  ],
+  "sources": [
+    {"n": 1, "type": "interview", "title": "Mdou Moctar on channeling righteous fury and creating Funeral For Justice (Guitar.com, 2024)", "url": "https://guitar.com/features/interviews/mdou-moctar-mikey-coltun-interview-funeral-for-justice", "opened": "2026-12-21"},
+    {"n": 2, "type": "interview", "title": "Mdou Moctar's Funeral for Justice, with a gear list (Luke Ottenhof, Premier Guitar, 2024)", "url": "https://www.premierguitar.com/features/artist-features/mdou-moctars-funeral-of-justice", "opened": "2026-12-21"},
+    {"n": 3, "type": "interview", "title": "Mikey Coltun on starting before you're ready (Jefferey Silverstein, The Creative Independent, 2022)", "url": "https://thecreativeindependent.com/people/musician-mikey-coltun-on-starting-before-youre-ready/", "opened": "2026-12-21"},
+    {"n": 4, "type": "interview", "title": "Mdou Moctar on the recording and meaning of Afrique Victime (Nick Millevoi, Reverb, 2021)", "url": "https://reverb.com/news/mdou-moctar-on-the-recording-and-meaning-of-afrique-victime", "opened": "2026-12-21"},
+    {"n": 5, "type": "interview", "title": "Mdou Moctar, the shred star of the Sahara (Gabriel Szatan, Dazed, 2021)", "url": "https://www.dazeddigital.com/music/article/52767/1/mdou-moctar-the-shred-star-of-the-sahara-afrique-victime-matador-interview", "opened": "2026-12-21"}
+  ],
+  "claims": [
+    {"label": "CONFIRMED", "text": "He is the bassist and also the producer. On Funeral for Justice he recorded guitars and bass direct, as clean as possible, to send them through amps later. Then he added an Analog Man or a Union Tube & Transistor fuzz.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "On the album he mostly played a 1966 Fender Mustang, a short-scale bass. His strings are DR Fat-Beams, 45 to 105.", "sources": [1, 2]},
+    {"label": "CONFIRMED", "text": "The fuzzes on his list are an Analog Man Sun Face and a Union Sub Buzz. His studio amps were an Ampeg V4, an Ampeg B-15 and a Traynor 2x15 cabinet. A Boss OC-2, a Blumes drive and a phaser are on the list too, and we leave them out.", "sources": [1, 2]},
+    {"label": "CONFIRMED", "text": "The writer names Imouhar and Sousoume Tamacheq as examples of how the band locks together. The bass nips at the heels of the two guitarists and drives the pace with the drummer.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "Tuareg music traditionally has no bass. He wanted to add body to it with respect. He would take one of Mdou's guitar lines as the bass line, and then follow the chords of the rhythm guitar.", "sources": [3]},
+    {"label": "CONFIRMED", "text": "He describes a special triplet feel in this music.", "sources": [3]},
+    {"label": "CONFIRMED", "text": "The rhythm guitar never plays beat one but the second triplet, and the snare falls there too.", "sources": [4]},
+    {"label": "CONFIRMED", "text": "The band aims for a sound that is clean but raw. The writer calls the album before this one dry and powerful.", "sources": [5]},
+    {"label": "MY GUESS", "text": "The clean bass beside the fuzz. No source says how the two were mixed. No echo or room is our reading of dry and powerful.", "sources": []},
+    {"label": "MY GUESS", "text": "Pick or fingers. No source we opened says.", "sources": []},
+    {"label": "MY GUESS", "text": "That the fuzz is on the bass in these two songs. He tells of the fuzz right after he tells how guitars and bass were recorded, and doesn't name songs.", "sources": []},
+    {"label": "MY GUESS", "text": "Zoom's Fuzz Face for the Sun Face, which is a well-known copy of that circuit, and Zoom's B-15 for the amps.", "sources": []},
+    {"label": "MY GUESS", "text": "All settings. No source gives any.", "sources": []}
+  ],
+  "slots": [
+    {"effect": "bass-parametric-eq", "why": "The round body of a short-scale Mustang, which a long, passive headless bass lacks (MY GUESS). In front, so that the fuzz gets it too.", "values": {"FREQ": "160 Hz", "Q": 0.9, "GAIN": 3, "VOL": 78}},
+    {"effect": "bass-fuzz-smile", "why": "The Sun Face. GAIN is just under its 43. All the dirt comes from here. BALANCE comes down from 100 to 44, so more than half is the clean take that he recorded first. TONE comes down from 70, to stay under two bright guitars.", "values": {"GAIN": 40, "TONE": 58, "BALANCE": 44, "VOL": 78}},
+    {"effect": "fliptop", "why": "His B-15. GAIN stays at 30, so that the clean half stays clean. TREBLE comes down from 4, to keep the edge of the fuzz under the guitars. MID +7 lets the gallop be heard, and BASS comes down from 12 so that fast triplets don't blur. BLEND 100, because he recorded direct to send it through amps later.", "values": {"BRIGHT": "OFF", "TREBLE": 1, "MID": 7, "BASS": 5, "GAIN": 30, "ULTRA": "OFF", "VOL": 70, "BLEND": 100}}
+  ],
+  "overflow": {"risk": "low", "note": "An EQ, a fuzz and an amp (MY GUESS)."},
+  "play": [
+    "Feel each beat as three. Play on the beat yourself, and leave the second triplet to the guitar and the snare (our advice).",
+    "Imouhar and Sousoume Tamacheq: lock with the drummer and drive the pace together, close on the heels of the guitars. Repeat short figures (the figures are our advice).",
+    "Take one line of the guitar as your bass line, as he does, and then follow the chords."
+  ],
+  "myBass": "Neck pickup or both, tone knob half open. Your long neck sounds tighter than a Mustang, so pluck over the end of the fingerboard. Use the low B only as a long drone under the last verse (our advice).",
+  "tooMuddy": {"text": "Takes the added body away again before it reaches the fuzz.", "slot": 1, "knob": "GAIN", "value": -2},
+  "tooThin": {"text": "More of the clean take and less fuzz, which brings the lows back.", "slot": 2, "knob": "BALANCE", "value": 28},
+  "review": {"result": "PASS", "attempt": 2, "date": "2026-12-22", "scores": {"accuracy": 8, "specificity": 8, "usefulness": 8}, "objection": "The clean signal kept beside the fuzz is not in any source. He says only that he recorded clean and added a fuzz later.", "weakest": "With GAIN and TONE of the fuzz both under their starting values, the ragged old fuzz may come out too polite.", "changedAfter": "Wording only: the blend and the dry sound are marked as our guess, and nothing was found about pick or fingers."}
+}

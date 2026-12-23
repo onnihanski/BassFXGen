@@ -6,10 +6,10 @@ The first 15 use cases are the original list; 15 more were added to reach 30.
 Every tone is UNTESTED until Onni has played it on the pedal.
 
 <!-- progress -->
-**Passed so far: 91 of 15 genres, 32 of 30 use cases.** Scores are accuracy/specificity/usefulness.
+**Passed so far: 93 of 15 genres, 32 of 30 use cases.** Scores are accuracy/specificity/usefulness.
 <!-- /progress -->
 
-## Genres (101)
+## Genres (103)
 
 | # | id | Tone | Goal | Status |
 | --- | --- | --- | --- | --- |
@@ -114,6 +114,8 @@ Every tone is UNTESTED until Onni has played it on the pedal.
 | 99 | emo-rock | Emo anthem behind a wall of guitars | An even, big, picked bass that never jumps out and never disappears: a light drive in front of a big Fender amp, a studio compressor holding every note at the same height, and extra top that sounds too bright alone and right behind loud guitars. | passed, UNTESTED (9/8/8) |
 | 100 | flamenco | Flamenco bass played like a guitar | A picked bass that speaks as clearly as the guitar beside it: every accent stands out, quiet notes stay quiet, and fast runs an octave under the guitar never blur. | passed, UNTESTED (8/8/8) |
 | 101 | space-rock | Space rock, fuzz laid over a clean bass | Two basses in one: a clean, very low, rounded bass that carries chords, and a heavy fuzz with a low boost laid on top of it like a second take in a noisy basement. | passed, UNTESTED (8/8/8) |
+| 102 | acid-jazz | Acid jazz, fingers in the verse and slap in the chorus | One woody, thick, low-middle sound for both halves of a song: busy fingers sit deep in the verse, and the slap of the chorus stays just as thick, with a soft wide shimmer on the pops. | passed, UNTESTED (8/8/8) |
+| 103 | tuareg-rock | Tuareg desert rock, dry fuzz with a body | A dry, raw bass that gives body to two galloping guitars: a clean short-scale thump kept whole in the middle, with a ragged old fuzz mixed in around it, and no echo or room at all. | passed, UNTESTED (8/8/8) |
 
 ## Use cases (41)
 
