@@ -6,10 +6,10 @@ The first 15 use cases are the original list; 15 more were added to reach 30.
 Every tone is UNTESTED until Onni has played it on the pedal.
 
 <!-- progress -->
-**Passed so far: 79 of 15 genres, 32 of 30 use cases.** Scores are accuracy/specificity/usefulness.
+**Passed so far: 80 of 15 genres, 32 of 30 use cases.** Scores are accuracy/specificity/usefulness.
 <!-- /progress -->
 
-## Genres (90)
+## Genres (91)
 
 | # | id | Tone | Goal | Status |
 | --- | --- | --- | --- | --- |
@@ -103,6 +103,7 @@ Every tone is UNTESTED until Onni has played it on the pedal.
 | 88 | shoegaze | Shoegaze drive under a wall | An angry overdrive that never lets go of the low end, with a crisp top, so that a moving bass line holds up a wall of blurred guitars. | passed, UNTESTED (8/8/8) |
 | 89 | downtempo | French downtempo, bass on a guitar amp | A muted hollow-body bass through a guitar amp: mostly middle, a dry click in front, and only a little deep bass, for slow lounge grooves. | passed, UNTESTED (9/8/8) |
 | 90 | dub-pop | Three bass lines in one, dub-pop | A heavy, slow thumb line that also has to play the parts around it: a soft auto-wah that opens on each note and a slow chorus above the low end. | passed, UNTESTED (9/8/8) |
+| 91 | alt-prog-metal | Alternative prog metal, own space | A thick, growling bass in low B that carries the song by itself: full clean lows, distortion you can shape by band, and a hard click with its shrill spot cut. | passed, UNTESTED (8/8/8) |
 
 ## Use cases (41)
 
