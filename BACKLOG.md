@@ -6,10 +6,10 @@ The first 15 use cases are the original list; 15 more were added to reach 30.
 Every tone is UNTESTED until Onni has played it on the pedal.
 
 <!-- progress -->
-**Passed so far: 103 of 15 genres, 35 of 30 use cases.** Scores are accuracy/specificity/usefulness.
+**Passed so far: 104 of 15 genres, 35 of 30 use cases.** Scores are accuracy/specificity/usefulness.
 <!-- /progress -->
 
-## Genres (115)
+## Genres (116)
 
 | # | id | Tone | Goal | Status |
 | --- | --- | --- | --- | --- |
@@ -128,6 +128,7 @@ Every tone is UNTESTED until Onni has played it on the pedal.
 | 113 | post-rock | Post-rock, the lonesome six-string bass | The bass plays the theme like a very low guitar: twangy and thin at the bottom, picked high up the neck, through a clean guitar amp with a slow tremolo and a spring reverb. | passed, UNTESTED (8/9/8) |
 | 114 | roots-rock | Roots rock, picked and muted fretless | A woody fretless note with a pick knock in front and a slide into it, through a big Ampeg turned low, for songs where the bass fills the gaps between the singers. | passed, UNTESTED (8/8/8) |
 | 115 | mod-punk | Mod punk, melody with a low shadow | A bright, melodic bass that carries a trio next to a loud guitar: a P-type bass with Rotosound strings, direct and through an amp at once, with an octave you switch on under the big long notes. | BLOCKED: Four reviews, best 8/8/7. The sources give one studio detail, single low notes dropped into the track, that an octave pedal can only copy roughly, and no source says which notes they were. |
+| 116 | alt-metal | Alternative metal, two chains that comb | A very thick, angry distorted bass whose middle keeps moving: the sound of one bass split into two distorted chains, a deep one and one through a wah, that rub against each other. | passed, UNTESTED (8/8/8) |
 
 ## Use cases (44)
 
