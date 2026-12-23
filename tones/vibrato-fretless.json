@@ -1,0 +1,44 @@
+{
+  "id": "vibrato-fretless",
+  "kind": "genre",
+  "name": "Fretless with a seasick vibrato",
+  "goal": "A direct, fingered fretless line with a compressor and then a vibrato pedal: long, even notes that sway in pitch by themselves, with no amp and no chorus shimmer around them.",
+  "status": "UNTESTED",
+  "patchName": "Fretless Sway",
+  "note": "UNTESTED. If your bass is fretless, switch slot 2 off. Low notes sway much wider than high ones, so stay above the open A string (MY GUESS).",
+  "references": [
+    {"song": "Infidels", "artist": "Big Sir", "year": 2012, "player": "Juan Alderete"},
+    {"song": "Regions", "artist": "Big Sir", "year": 2012, "player": "Juan Alderete"}
+  ],
+  "sources": [
+    {"n": 1, "type": "rig rundown", "title": "Big Sir / Digital Gardens bass gear breakdown (Pedals and Effects, 2016)", "url": "https://www.pedalsandeffects.com/blog/2016/6/16/throwback-thursday-big-sirdigital-gardens-bass-gear-breakdown", "opened": "2026-12-21"},
+    {"n": 2, "type": "interview", "title": "Bassist redefined: an interview with Juan Alderete (Kevin Johnson, No Treble, 2012)", "url": "https://www.notreble.com/?p=23496", "opened": "2026-12-21"},
+    {"n": 3, "type": "interview", "title": "Talking pedals with Juan Alderete (Dan Orkin, Reverb News, 2014)", "url": "https://reverb.com/news/talking-pedals-with-juan-alderete-of-the-mars-volta-and-racer-x", "opened": "2026-12-21"}
+  ],
+  "claims": [
+    {"label": "CONFIRMED", "text": "On the original Infidels he plays a 1971 fretless Precision with his fingers, on the added Jazz pickup at the bridge only. The pedals are a Boss CS-2 compressor and then a Boss VB-2 vibrato, straight into the computer.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "On Regions he plays fretless with a vibrato pedal. He says in general that he likes vibrato better than chorus.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "He says that a vibrato like the VB-2 sounds far better, and different, on a fretless than on a fretted bass, and that fretless takes pedals better in general.", "sources": [3]},
+    {"label": "CONFIRMED", "text": "He uses the CS-2 also for what it does to the harmonics of other pedals.", "sources": [3]},
+    {"label": "CONFIRMED", "text": "In 2012 his main fretless, an old Fender with two kinds of pickup, had roundwound strings.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "His usual amp is an SVT, but the original Infidels has no amp. A later version of the song, Digital Gardens, does: it has another bass, a pick, fuzz and an SVT, so listen to the original.", "sources": [1, 2]},
+    {"label": "MY GUESS", "text": "That Regions was recorded in the same way as Infidels. It is on the same album.", "sources": []},
+    {"label": "MY GUESS", "text": "That THE VIBE comes close to a VB-2. It is another type of circuit. In our own model of it, a low note sways several times as wide as a high one, so the low strings may sound out of tune. The speed, the depth and all other settings are guesses too.", "sources": []}
+  ],
+  "slots": [
+    {"effect": "dynamic-compressor", "why": "The compressor pedal, first as in his chain. A vibrato needs a note that lasts, so SENSE goes a step up from 6. ATTACK stays at SLOW, to keep the start of the note. The model is of another make than his Boss (MY GUESS).", "values": {"SENSE": 7, "ATTACK": "SLOW", "TONE": 48, "VOL": 50}},
+    {"effect": "fretless-simulator", "why": "For a fretted bass only: it gives the note a swelling, vowel-like start. SENSE goes up from 11, so that a soft finger triggers it. COLOR comes down from 8, for less of a wah next to the sway (MY GUESS).", "values": {"SENSE": 18, "COLOR": 6, "TONE": 36, "VOL": 80}},
+    {"effect": "the-vibe", "why": "His vibrato pedal, second as in his chain, and the point of the tone. MODE at VIBRT leaves out the dry sound that CHORS would mix in. SPEED goes far down from 25, to about two sways in a second by our own model: slow is what makes it seasick. DEPTH is a little under its starting value of 60, because more than that would pull the lower notes out of tune. For a melody high up, raise it towards 78 (MY GUESS).", "values": {"SPEED": 12, "DEPTH": 52, "MODE": "VIBRT", "VOL": 80}},
+    {"effect": "1073-preamp", "why": "A clean desk preamp in the place of the computer interface, because Infidels has no amp (MY GUESS). GAIN is down from 50 to stay clean, and the EQ is flat. It is here for its BASS knob, which the other three slots do not have.", "values": {"GAIN": 30, "BASS-F": "220 Hz", "BASS": 0, "MID-F": "700 Hz", "MID": 0, "TRBL-F": "10 kHz", "TREBLE": 0, "VOL": 78}}
+  ],
+  "overflow": {"risk": "medium", "note": "A compressor, a simulator, a modulation effect and a preamp. If PROCESS OVERFLOW shows, take out the preamp."},
+  "play": [
+    "Use the fingers near the bridge, play long notes, and slide into them from a half step below. Stay above the open A string, and take the line up the neck.",
+    "Let the pedal do the vibrato and keep your left hand still. Two vibratos at once sound out of tune (our advice).",
+    "Leave space, and let each note last for at least two sways. Quick notes only sound wrong (our advice)."
+  ],
+  "myBass": "Bridge pickup alone, as he had it, tone knob at two thirds, and roundwounds. Play high up on the lower strings for the roundest tone, and leave the low B alone, since it would sway the most (MY GUESS).",
+  "tooMuddy": {"text": "Less from about 220 Hz down, with a real fretless and with the simulator alike.", "slot": 4, "knob": "BASS", "value": -10},
+  "tooThin": {"text": "More weight from about 220 Hz down. Adding a little neck pickup helps too.", "slot": 4, "knob": "BASS", "value": 10},
+  "review": {"result": "BLOCKED", "attempt": 4, "date": "2026-12-22", "scores": {"accuracy": 8, "specificity": 9, "usefulness": 7}, "objection": "The depth of the vibrato works against the tone's own advice. In the app's own model a note at the open A string sways nearly a semitone each way, yet the patch calls that register safe.", "weakest": "THE VIBE at DEPTH 52, together with the advice to stay above the open A string. DEPTH 35 and the notes from the seventh fret up would keep the pitch recognisable.", "reason": "Failed four reviews: usefulness stayed under 8. Nobody has heard how wide THE VIBE sways on the pedal, so its depth is a guess that needs a pedal test first."}
+}

@@ -9,7 +9,7 @@ Every tone is UNTESTED until Onni has played it on the pedal.
 **Passed so far: 68 of 15 genres, 32 of 30 use cases.** Scores are accuracy/specificity/usefulness.
 <!-- /progress -->
 
-## Genres (77)
+## Genres (78)
 
 | # | id | Tone | Goal | Status |
 | --- | --- | --- | --- | --- |
@@ -90,6 +90,7 @@ Every tone is UNTESTED until Onni has played it on the pedal.
 | 75 | feather-pick | Feather-light pick funk | Fast sixteenths with a loosely held pick on flatwounds: a small, exact point on each note with a pillow behind it, dry and even, and never hit hard. | passed, UNTESTED (8/8/8) |
 | 76 | retro-crunch | Flatwound crunch for retro rock | Flatwounds with the tone knob wide open, through a tube direct box and an old 50-watt Fender amp: mellow at the bottom, a little growl on top when you dig in, and a hard squeeze tucked under the finished sound. | passed, UNTESTED (8/8/8) |
 | 77 | detuned-chimes | Detuned chimes for drone jazz | Ringing harmonics on strings moved a quarter tone out of tune, grungy and ambient in equal parts: a bass that sounds like bells over a held cloud. | BLOCKED: Failed four reviews: usefulness stayed at 7. One patch could not be both the chime of the first song and the drone of the second. |
+| 78 | vibrato-fretless | Fretless with a seasick vibrato | A direct, fingered fretless line with a compressor and then a vibrato pedal: long, even notes that sway in pitch by themselves, with no amp and no chorus shimmer around them. | BLOCKED: Failed four reviews: usefulness stayed under 8. Nobody has heard how wide THE VIBE sways on the pedal, so its depth is a guess that needs a pedal test first. |
 
 ## Use cases (41)
 
