@@ -6,10 +6,10 @@ The first 15 use cases are the original list; 15 more were added to reach 30.
 Every tone is UNTESTED until Onni has played it on the pedal.
 
 <!-- progress -->
-**Passed so far: 101 of 15 genres, 35 of 30 use cases.** Scores are accuracy/specificity/usefulness.
+**Passed so far: 102 of 15 genres, 35 of 30 use cases.** Scores are accuracy/specificity/usefulness.
 <!-- /progress -->
 
-## Genres (112)
+## Genres (113)
 
 | # | id | Tone | Goal | Status |
 | --- | --- | --- | --- | --- |
@@ -125,6 +125,7 @@ Every tone is UNTESTED until Onni has played it on the pedal.
 | 110 | two-tone | 2-Tone, straight into the desk | A deep, tense ska bass that stands alone when everything else is muted: straight into a small mixing desk, a touch of compression, no amp, aimed at a Sly and Robbie bottom. | BLOCKED: The record is documented as a bass plugged straight into the desk, so there is little for the pedal to add: four versions were judged too close to other tones or too generic. |
 | 111 | sludge-noise | Sludge noise, hot and clangy | A tuned-down bass that is huge at the bottom and clangs like scrap metal at the top: hot solid-state grit with a lot of high end, for slow, groovy riffs under a harsh guitar. | passed, UNTESTED (9/8/8) |
 | 112 | industrial-metal | Industrial metal, bass as the lead machine | A low, growling bass that leads the song over a drum machine: a metal pedal with the fizz rolled off, into an amp with lots of bass and high middle, and a direct signal beside it. | passed, UNTESTED (9/8/8) |
+| 113 | post-rock | Post-rock, the lonesome six-string bass | The bass plays the theme like a very low guitar: twangy and thin at the bottom, picked high up the neck, through a clean guitar amp with a slow tremolo and a spring reverb. | passed, UNTESTED (8/9/8) |
 
 ## Use cases (44)
 
