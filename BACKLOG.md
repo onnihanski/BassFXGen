@@ -6,10 +6,10 @@ The first 15 use cases are the original list; 15 more were added to reach 30.
 Every tone is UNTESTED until Onni has played it on the pedal.
 
 <!-- progress -->
-**Passed so far: 75 of 15 genres, 32 of 30 use cases.** Scores are accuracy/specificity/usefulness.
+**Passed so far: 76 of 15 genres, 32 of 30 use cases.** Scores are accuracy/specificity/usefulness.
 <!-- /progress -->
 
-## Genres (86)
+## Genres (87)
 
 | # | id | Tone | Goal | Status |
 | --- | --- | --- | --- | --- |
@@ -99,6 +99,7 @@ Every tone is UNTESTED until Onni has played it on the pedal.
 | 84 | metalcore | Metalcore scoop with a pick | Breakdowns that hit from below but stay in front: an attacking, gritty preamp that keeps its low end, into a valve head with bass and treble up and the middle down, played with a pick on heavy strings. | passed, UNTESTED (9/8/8) |
 | 85 | cosmic-country | Alt-country with pick and sponge | Mid-tempo songs with acoustic guitars and six people playing live in one room: a boomy old bass with a pick and a sponge, short, woody and full, with a little space left for the others. | passed, UNTESTED (8/8/8) |
 | 86 | three-finger-metal | Three-finger melodic metal | Fast triplets with three fingers that cut like a pick: a compressed bass with punch in the mids and highs, into an EBS amp with a little growl, clear between drums and guitars. | passed, UNTESTED (8/8/8) |
+| 87 | sub-grunge | Detuned grunge with a low layer | Detuned riffs with thunder under them: a big valve amp that starts to break up, and a second, darker low layer beside it, with a little of the octave below, that you feel more than hear. | passed, UNTESTED (8/8/8) |
 
 ## Use cases (41)
 
