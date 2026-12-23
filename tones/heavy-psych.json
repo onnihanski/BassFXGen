@@ -1,0 +1,47 @@
+{
+  "id": "heavy-psych",
+  "kind": "genre",
+  "name": "Heavy psych with backwards echo",
+  "goal": "A thick, gritty bass through a fuzz and a loud valve head for long, hypnotic riffs, and a backwards echo for the quiet stretches between them.",
+  "status": "UNTESTED",
+  "patchName": "Doom Broom",
+  "note": "UNTESTED. For the quiet parts switch slot 2 off and slot 4 on, and swap them back when the riff comes in. Set TIME in slot 4 to a whole number of beats.",
+  "references": [
+    {"song": "Blood and Sand - Milk and Endless Waters", "artist": "All Them Witches", "year": 2015, "player": "Charles Michael Parks Jr."},
+    {"song": "El Centro", "artist": "All Them Witches", "year": 2015, "player": "Charles Michael Parks Jr."}
+  ],
+  "sources": [
+    {"n": 1, "type": "interview", "title": "Spellbinders: Ben McLeod and Charles Michael Parks Jr. of All Them Witches (David Von Bader, Premier Guitar, 2016)", "url": "https://www.premierguitar.com/artists/spellbinders-ben-mcleod-and-charles-michael-parks-jr-of-all-them-witches", "opened": "2026-12-21"},
+    {"n": 2, "type": "article", "title": "All Them Witches, Dying Surfer Meets His Maker: Through Open Passageways (JJ Koczan, The Obelisk, 2015)", "url": "https://theobelisk.net/obelisk/?p=59088", "opened": "2026-12-21"},
+    {"n": 3, "type": "rig rundown", "title": "Rig Rundown: All Them Witches (Chris Kies, Premier Guitar, 2026)", "url": "https://www.premierguitar.com/videos/rig-rundown/all-them-witches-2026", "opened": "2026-12-21"},
+    {"n": 4, "type": "article", "title": "All Them Witches Get Heavy on KEXP With a Wildly Modded Rickenbacker Bass (Jody Miller, No Treble, 2026)", "url": "https://www.notreble.com/buzz/2026/06/20/all-them-witches-get-heavy-on-kexp-with-a-wildly-modded-rickenbacker-bass/", "opened": "2026-12-21"}
+  ],
+  "claims": [
+    {"label": "CONFIRMED", "text": "In 2016 he plays a 1972 Rickenbacker 4001 with a horn cut off, turned over for a left-handed player. He says that a lot of his bass sound comes from its half-round strings, and he uses a .73 mm pick.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "His amp then is a Sovtek MIG 100H, a valve guitar head, into an 8x10 cabinet. He calls it really his sound, and a great bass amp with the bass rolled up. A Sovtek MIG 100 is back on stage in 2026.", "sources": [1, 3]},
+    {"label": "CONFIRMED", "text": "His main distortion in 2016 is a Tomkat Bender Fuzz, a clone of a Tone Bender. It took the place of a RAT, because it sounds good on guitar too. His fuzzes in 2026 are others.", "sources": [1, 3]},
+    {"label": "CONFIRMED", "text": "His favourite pedal in 2016 is a Red Panda Raster delay, above all its reverse setting. He says that it works well for a lot of his guitar parts, and that it shows up live on Call Me Star and Open Passageways. A reviewer calls the first soft and acoustic and the second acoustic-centred.", "sources": [1, 2]},
+    {"label": "CONFIRMED", "text": "Bass and guitar go through the same pedal board, with a switch for the amp.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "A reviewer of the album hears a rumbling bass on Blood and Sand, and calls El Centro a thickened shuffle of eight minutes. No Treble calls his sound of 2026 thick and gritty.", "sources": [2, 4]},
+    {"label": "MY GUESS", "text": "The reverse delay on bass is our idea. It comes from his guitar parts, not from a bass part we know of.", "sources": []},
+    {"label": "MY GUESS", "text": "That the fuzz and the Sovtek head are on these two songs. The interview describes his rig a few months after the album.", "sources": []},
+    {"label": "MY GUESS", "text": "The settings. The one direction that he gives is the bass of the amp turned up.", "sources": []}
+  ],
+  "slots": [
+    {"effect": "high-eq", "why": "The half-rounds, which are between round and flat strings: a little less ring, but the pick stays (MY GUESS for the amount).", "values": {"TYPE": "SHELF", "FREQ": "4.6 kHz", "GAIN": -3, "VOL": 80}},
+    {"effect": "voodoo-b-distortion", "why": "The fuzz, by Zoom's model of a Roger Mayer pedal for bass, because the pedal has no Tone Bender (MY GUESS). GAIN goes from 41 to 52 for the grit of a long riff. BLEND goes from 100 to 64, so that the low string keeps its rumble. TONE comes down a little from 46 for thick and not buzzy.", "values": {"GAIN": 52, "TONE": 40, "BLEND": 64, "VOL": 78}},
+    {"effect": "b-man100", "why": "Stands in for the Sovtek, a loud valve head of about the same power (MY GUESS). BASS goes from 50 to 80, as he turns the bass of his up. DEEP stays OFF, so the low end isn't lifted twice. GAIN is a little over 55, for a push and not a roar. BLEND stays at 100, as he names no direct line.", "values": {"BASS": 80, "MID-FREQ": "350 Hz", "MID": 60, "TREBLE": 58, "GAIN": 60, "DEEP": "OFF", "VOL": 46, "BLEND": 100}},
+    {"effect": "reverse-delay", "why": "His favourite pedal in reverse, for the quiet parts. REPEAT goes from 20 to 12, because a second backwards copy turns to fog. BALANCE goes from 50 to 34, so that the plain line leads.", "values": {"TIME": 1000, "MODE": "LONG", "REPEAT": 12, "BALANCE": 34}}
+  ],
+  "overflow": {"risk": "medium", "note": "A fuzz, an amp and a long delay."},
+  "play": [
+    "Pick, close to the neck, and let the notes ring into each other (our advice). Leave a beat before the riff, because you have two switches to press.",
+    "Blood and Sand: stay on the low riff and let it rumble. Change your touch before you change a note (our advice).",
+    "El Centro: keep the shuffle steady for minutes, and let the fuzz do the shouting (our advice).",
+    "For a quiet part of your own, use the backwards echo with one note per bar, so that it has room (our advice)."
+  ],
+  "myBass": "Both pickups, tone knob fully open. If you use new roundwounds, the shelf in slot 1 does the job of the half-rounds.",
+  "tooMuddy": {"text": "Less low end from the amp.", "slot": 3, "knob": "BASS", "value": 62},
+  "tooThin": {"text": "More of the plain bass beside the fuzz.", "slot": 2, "knob": "BLEND", "value": 46},
+  "review": {"result": "PASS", "attempt": 2, "date": "2026-12-22", "scores": {"accuracy": 8, "specificity": 8, "usefulness": 8}, "objection": "The backwards echo, which sets this tone apart, has no documented use on bass: he praises it for his guitar parts, on two other songs. The tone says so.", "weakest": "VOODOO-B DISTORTION as the stand-in for his Tone Bender clone. BASS FUZZ SMILE may be a closer relative.", "changedAfter": "Wording only: two claims brought closer to the source and one tip marked as our advice."}
+}
