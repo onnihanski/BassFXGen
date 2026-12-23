@@ -1,0 +1,47 @@
+{
+  "id": "dubstep-rock",
+  "kind": "genre",
+  "name": "Dirty rave bass, riot rock",
+  "goal": "A bass that takes the place of a dirty rave synth: a filter that growls when you dig in, driven into a metal pedal, with a faint octave on top.",
+  "status": "UNTESTED",
+  "patchName": "Rave Growl",
+  "note": "UNTESTED. Slot 2 follows your hand and growls once per hard note. Switch it off for verses and for everything that needs a steady note.",
+  "references": [
+    {"song": "Cleopatra", "artist": "Nova Twins", "year": 2022, "player": "Georgia South"},
+    {"song": "Antagonist", "artist": "Nova Twins", "year": 2022, "player": "Georgia South"}
+  ],
+  "sources": [
+    {"n": 1, "type": "interview", "title": "Reverberations: Nova Twins (Rod Brakes, BOSS Articles, 2026)", "url": "https://articles.boss.info/reverberations-nova-twins/", "opened": "2026-12-21"},
+    {"n": 2, "type": "interview", "title": "A Conversation with Georgia South of Nova Twins (Jeffrey McAlack, Source Audio, 2026)", "url": "https://sourceaudio.net/blogs/artists/a-conversation-with-georgia-south-of-nova-twins", "opened": "2026-12-21"},
+    {"n": 3, "type": "interview", "title": "Georgia South: Interstellar Grooves (Jon D'Auria, Bass Magazine, 2022)", "url": "https://bassmagazine.com/georgia-south-interstellar-grooves/", "opened": "2026-12-21"},
+    {"n": 4, "type": "interview", "title": "Nova Twins' Georgia South (Bass Player staff, Guitar World, 2021)", "url": "https://guitarworld.com/features/nova-twins-georgia-south-i-love-the-sound-of-heavy-electronic-music-and-dubstep-i-find-inspiration-in-how-the-bass-sits-in-those-songs", "opened": "2026-12-21"}
+  ],
+  "claims": [
+    {"label": "CONFIRMED", "text": "Her style comes from heavy electronic music and dubstep. She says it is as if she sings through the bass, because it moves around so much.", "sources": [4]},
+    {"label": "CONFIRMED", "text": "In the interviews of 2021 and 2022 her pedals are taped over and secret, and most of them are very cheap. She says it is the combination of effects that counts.", "sources": [3, 4]},
+    {"label": "CONFIRMED", "text": "For the album with these songs she wanted super electronic sounds, like a dirty rave synth bass, together with gnarly distortion.", "sources": [3]},
+    {"label": "CONFIRMED", "text": "She calls the Boss Metal Zone wicked on bass, in an interview of 2026 about later music. Her first Boss pedal was an ODB-3.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "Lately she sets a Boss pitch pedal to two octaves above and below, and mixes it with sounds from other pedals. That was years after these two songs.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "In 2026 an interview by Source Audio lists its pedals on her board, among them a C4 synth, an EQ2 and two taped-over filters. A ring that she moves by hand controls a sound like a race car that changes gear, widened with delay, and she plays an added stage intro of Cleopatra with it. That is later than the record.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "There are no synths on the album with these songs.", "sources": [3]},
+    {"label": "CONFIRMED", "text": "Her main bass is a passive Westone Thunder with .045 to .105 strings. An active one upsets her pedals. Her father taught her to get a fat tone with good technique, and pressed her fingers onto the strings to make them stronger.", "sources": [3, 4]},
+    {"label": "CONFIRMED", "text": "Her amps in 2022 were a Gallien-Krueger combo and a Marshall Valvestate guitar amp.", "sources": [3]},
+    {"label": "MY GUESS", "text": "The whole chain. She kept the board of these songs secret, so this is our own combination of a filter, an octave and a distortion. It is not her board, and it leaves her amps out.", "sources": []},
+    {"label": "MY GUESS", "text": "All settings. No source gives any.", "sources": []}
+  ],
+  "slots": [
+    {"effect": "bass-polyphonic-pitch-shifter", "why": "A faint octave above, as the second voice of a synth. No source puts an octave on these songs, only on her later board (MY GUESS). WET goes from 60 to 36 and TONE from 90 to 60, so that the filter leads. It is first, so that the filter and the distortion melt both notes together.", "values": {"SHIFT": 12, "TONE": 60, "WET": 36, "DRY": 84}},
+    {"effect": "auto-filter", "why": "The synth part: the filter opens on the front of each note and falls back, which gives one growl per note. SENSE goes from 8 to 6, so that a hard stroke opens it much more than a soft one. PEAK goes from 7 to 8 for the vowel. It is before the distortion, where it still feels how hard you play and where its peak makes the drive growl. DRY goes from 10 to 28, so that the low note stays under the sweep (all MY GUESS).", "values": {"MODE": "UP", "SENSE": 6, "PEAK": 8, "DRY": 28}},
+    {"effect": "bass-metal-drive", "why": "Zoom's model of the Boss Metal Zone, the pedal that she calls wicked on bass. That she used one on these songs is not known. GAIN goes from 67 to 74, so that the moving filter is heard as a growl. TONE comes down from 85 to 62, so that the fizz doesn't cover it. BALANCE goes from 100 to 72 to keep the filtered bass under the noise.", "values": {"GAIN": 74, "TONE": 62, "BALANCE": 72, "VOL": 46}}
+  ],
+  "overflow": {"risk": "medium", "note": "A polyphonic shifter is heavy, and the filter and the drive come on top. If the pedal says PROCESS OVERFLOW, drop slot 1."},
+  "play": [
+    "Pluck hard with the fingers, so that the filter opens. Stop every note with the fretting hand, so that it falls back before the next one (our advice).",
+    "Cleopatra: use slot 2 in the heavy riff, and leave it off in the verses (our advice).",
+    "Antagonist: leave short gaps between the notes of the riff. The gap is what makes the drop hit (our advice)."
+  ],
+  "myBass": "Both pickups, tone knob open. Your passive pickups suit this chain, as her passive Westone does. Use the low B for the drops: the octave above keeps it audible on small speakers.",
+  "tooMuddy": {"text": "Less of the undistorted sound under the drive.", "slot": 3, "knob": "BALANCE", "value": 86},
+  "tooThin": {"text": "More of the steady note beside the growl, so the bottom stays when the filter moves.", "slot": 2, "knob": "DRY", "value": 50},
+  "review": {"result": "PASS", "attempt": 3, "date": "2026-12-22", "scores": {"accuracy": 8, "specificity": 8, "usefulness": 8}, "objection": "The filter should growl, but SENSE is lowered from 8 to 6, so soft notes on a passive bass may barely open it.", "weakest": "AUTO FILTER at SENSE 6. If the growl does not come, turn SENSE back up to 8.", "changedAfter": "Wording only: the goal and the note now say that hard notes make the growl, and one claim about her 2026 board was softened."}
+}
