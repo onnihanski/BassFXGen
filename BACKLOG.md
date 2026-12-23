@@ -6,10 +6,10 @@ The first 15 use cases are the original list; 15 more were added to reach 30.
 Every tone is UNTESTED until Onni has played it on the pedal.
 
 <!-- progress -->
-**Passed so far: 99 of 15 genres, 35 of 30 use cases.** Scores are accuracy/specificity/usefulness.
+**Passed so far: 100 of 15 genres, 35 of 30 use cases.** Scores are accuracy/specificity/usefulness.
 <!-- /progress -->
 
-## Genres (110)
+## Genres (111)
 
 | # | id | Tone | Goal | Status |
 | --- | --- | --- | --- | --- |
@@ -123,6 +123,7 @@ Every tone is UNTESTED until Onni has played it on the pedal.
 | 108 | spacious-prog-metal | Spacious prog metal, double thumb | Low-tuned slap and riffs that growl and still have a clean bottom: a light optical compressor meant to keep most of the first hit, clean lows and distorted highs side by side, and no amp. | passed, UNTESTED (8/8/8) |
 | 109 | electro-rap-rock | Rap-rock under samples | A bass that glues loud guitars, a DJ and samples together from underneath: clean, valve amp and dirt at the same time, held to a narrow place so that everything else has space. | passed, UNTESTED (8/8/8) |
 | 110 | two-tone | 2-Tone, straight into the desk | A deep, tense ska bass that stands alone when everything else is muted: straight into a small mixing desk, a touch of compression, no amp, aimed at a Sly and Robbie bottom. | BLOCKED: The record is documented as a bass plugged straight into the desk, so there is little for the pedal to add: four versions were judged too close to other tones or too generic. |
+| 111 | sludge-noise | Sludge noise, hot and clangy | A tuned-down bass that is huge at the bottom and clangs like scrap metal at the top: hot solid-state grit with a lot of high end, for slow, groovy riffs under a harsh guitar. | passed, UNTESTED (9/8/8) |
 
 ## Use cases (44)
 
