@@ -1,0 +1,50 @@
+{
+  "id": "bass-and-voice",
+  "kind": "use-case",
+  "name": "One bass, one voice",
+  "goal": "Carry a whole ballad under a singer with nothing else playing: soft, dark chords and arpeggios high on the neck, through a small guitar-style amp in a small room.",
+  "status": "UNTESTED",
+  "patchName": "Bass And Voice",
+  "note": "UNTESTED. Turn the tone knob on your bass all the way down first; the patch counts on it. If you'd rather leave it open, set MODE in slot 2 to DARK.",
+  "references": [
+    {"song": "Haunted Love", "artist": "Tal Wilkenfeld", "year": 2019, "player": "Tal Wilkenfeld"},
+    {"song": "Under the Sun", "artist": "Tal Wilkenfeld", "year": 2019, "player": "Tal Wilkenfeld"}
+  ],
+  "sources": [
+    {"n": 1, "type": "interview", "title": "Tal Wilkenfeld: I'm a completely different bass player now (Chris Jisi, MusicRadar, 2019)", "url": "https://www.musicradar.com/news/tal-wilkenfeld-im-a-completely-different-bass-player-now-than-i-was-10-years-ago-when-i-was-in-jeff-becks-band-i-hadnt-even-been-playing-for-four-years", "opened": "2026-12-21"},
+    {"n": 2, "type": "interview", "title": "Tal Wilkenfeld: No Limits (Tessa Jeffers, Premier Guitar, 2016)", "url": "https://www.premierguitar.com/artists/tal-wilkenfeld-no-limits", "opened": "2026-12-21"},
+    {"n": 3, "type": "interview", "title": "Interview: Tal Wilkenfeld (Jason Verlinde, Fretboard Journal, 2019)", "url": "https://www.fretboardjournal.com/features/interview-tal-wilkenfeld/", "opened": "2026-12-21"},
+    {"n": 4, "type": "interview", "title": "Tal Wilkenfeld Talks Allman Bros, Bass, and Her Jackson Browne-Made Baritone (Carly Smith, Reverb News, 2017)", "url": "https://reverb.com/news/tal-wilkenfeld-talks-allman-bros-bass-and-her-jackson-browne-made-baritone", "opened": "2026-12-21"}
+  ],
+  "claims": [
+    {"label": "CONFIRMED", "text": "Haunted Love is only bass and voice.", "sources": [1, 2]},
+    {"label": "CONFIRMED", "text": "She played it on a Sadowsky five-string with flatwounds, tuned E to C with a high C, with a capo at the third fret. The tone knob was all the way down, and the bass went through a guitar amp.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "She plays the chords and arpeggios with her fingers, with close voicings and open strings, and thinks of it as playing a baritone nylon-string guitar under her own voice.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "That bass gets into the range of a baritone guitar but has a thicker sound, she says.", "sources": [4]},
+    {"label": "CONFIRMED", "text": "When she plays solo bass, usually on the Sadowsky, she uses a delay and a reverb from TC Electronic.", "sources": [4]},
+    {"label": "CONFIRMED", "text": "Under the Sun is played on an early 1960s Harmony H22 hollowbody. It opens with a bass intro and ends with a bass solo over strings, so it isn't a song for only bass and voice.", "sources": [1, 2]},
+    {"label": "CONFIRMED", "text": "She wanted the album to sound warm and analogue, and not to belong to a certain year. Passive basses suit that for her, and modern ones sound more hi-fi.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "Most of the rest of the album is on Jackson Browne's P-Basses.", "sources": [1, 3]},
+    {"label": "MY GUESS", "text": "Which guitar amp it was. The sources we opened don't name it. Zoom's jazz combo stands in, as the closest thing here to a dark, clean guitar amp.", "sources": []},
+    {"label": "MY GUESS", "text": "The reverb. She has one for solo bass; what the recording has isn't told.", "sources": []},
+    {"label": "MY GUESS", "text": "The low cut. Her capo and her tuning lift the whole bass, so the lowest open note is a G. On a bass in normal tuning the cut does a part of that job.", "sources": []},
+    {"label": "MY GUESS", "text": "Under the Sun is here for the warm hollowbody and the slow bass melody, not for the chords.", "sources": []},
+    {"label": "MY GUESS", "text": "All settings. No source gives any.", "sources": []}
+  ],
+  "slots": [
+    {"effect": "low-eq", "why": "Two or three low notes at once turn to mud. This makes room under the chords before the amp. GAIN goes from 6 to -3, and no lower, because nobody else holds the low end.", "values": {"TYPE": "SHELF", "FREQ": "120 Hz", "GAIN": -3, "VOL": 81}},
+    {"effect": "monotone", "why": "The guitar amp, left open: the tone knob of the bass has made it dark already, as on her recording. TREBLE goes up a little from 35 and MID from 68, because the voices of a chord have to be told apart there. BASS comes down from 50 with the same aim as slot 1. BLEND stays full, because all of her sound went through the amp.", "values": {"BASS": 44, "MID": 74, "TREBLE": 38, "PRESENC": 0, "MODE": "NORMAL", "VOL": 50, "BLEND": 100}},
+    {"effect": "room-reverb", "why": "A small room, because nothing else fills the silence. MIX comes far down from 60, so that you miss it when it is gone and don't hear it as an effect.", "values": {"PRE DLY": 6, "DECAY": 9, "MIX": 18, "TAIL": "OFF"}}
+  ],
+  "overflow": {"risk": "low", "note": "An EQ, a small amp and a small reverb (MY GUESS)."},
+  "play": [
+    "Bare fingertips, near the end of the neck. Thumb on the low note and fingers on the upper ones, like a nylon-string guitar (our advice).",
+    "Play the chords from about the fifth fret up, and use an open E or A as the root when the key allows. Open roots sound a little lighter here than you are used to. A capo helps, if you have one that fits your neck (our advice).",
+    "Haunted Love: play the chord on its own first, then sing. Leave gaps where the voice breathes (our advice).",
+    "Under the Sun: one line alone, slow, with space around each note (our advice)."
+  ],
+  "myBass": "Neck pickup, tone knob all the way down, flatwounds or old strings. Your five-string has a low B and not her high C, so stay on the upper four strings.",
+  "tooMuddy": {"text": "A deeper cut under the chords.", "slot": 1, "knob": "GAIN", "value": -7},
+  "tooThin": {"text": "Gives the weight back, for single notes or a bass that sounds small.", "slot": 1, "knob": "GAIN", "value": 1},
+  "review": {"result": "PASS", "attempt": 2, "date": "2026-12-22", "scores": {"accuracy": 9, "specificity": 8, "usefulness": 8}, "objection": "The core is MONOTONE close to its starting settings, and the jazz-walking tone already uses that amp with nearly the same knobs and a small reverb. The full BLEND, the low cut and the chord brief drawn from a documented recording keep it a separate tone, but only just.", "weakest": "Slot 1, the shelf at 120 Hz: it takes level from the roots, which nobody else covers, while the mud of close chords sits more around 150 to 300 Hz."}
+}

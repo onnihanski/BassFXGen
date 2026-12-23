@@ -6,10 +6,10 @@ The first 15 use cases are the original list; 15 more were added to reach 30.
 Every tone is UNTESTED until Onni has played it on the pedal.
 
 <!-- progress -->
-**Passed so far: 95 of 15 genres, 34 of 30 use cases.** Scores are accuracy/specificity/usefulness.
+**Passed so far: 96 of 15 genres, 35 of 30 use cases.** Scores are accuracy/specificity/usefulness.
 <!-- /progress -->
 
-## Genres (105)
+## Genres (106)
 
 | # | id | Tone | Goal | Status |
 | --- | --- | --- | --- | --- |
@@ -118,8 +118,9 @@ Every tone is UNTESTED until Onni has played it on the pedal.
 | 103 | tuareg-rock | Tuareg desert rock, dry fuzz with a body | A dry, raw bass that gives body to two galloping guitars: a clean short-scale thump kept whole in the middle, with a ragged old fuzz mixed in around it, and no echo or room at all. | passed, UNTESTED (8/8/8) |
 | 104 | heavy-post-punk | Heavy post-punk, one clean and one hot | A battering, dirty bass that is as loud as the guitars and still hits like a drum: a hot, broken-up preamp into a Fender amp that is giving way, and some clean signal kept beside both. | passed, UNTESTED (9/8/8) |
 | 105 | dream-pop | Hypnotic dream-pop chorus bass | A bright, clear bass that carries a hazy song by repeating itself: a chorus that is always on and slowly moving, a trace of overdrive so that the notes have a dirty edge, and no reverb to hide in. | passed, UNTESTED (8/8/8) |
+| 106 | art-jazz-rock | Art jazz-rock, sticky fretless | A thick, buoyant fretless sound that sticks to the notes like caramel but keeps every pitch clear, for busy lines that a singer can sing over: a fretless, darker strings and a big Ampeg. | passed, UNTESTED (9/8/8) |
 
-## Use cases (43)
+## Use cases (44)
 
 | # | id | Tone | Goal | Status |
 | --- | --- | --- | --- | --- |
@@ -166,3 +167,4 @@ Every tone is UNTESTED until Onni has played it on the pedal.
 | 41 | twelve-string | Twelve strings from one bass | For a ringing riff with space around it: each note comes with a pair of octave strings that are not quite in tune with each other, like a twelve-string bass. | passed, UNTESTED (8/8/8) |
 | 42 | one-finger-power-chord | Power chords from one finger | Fill a guitar's space in a duo with one finger: a second note a fourth above each note you play, fused into a power chord by a bass overdrive and a rude solid-state amp. | passed, UNTESTED (9/8/8) |
 | 43 | double-thumb | Double-thumb slap, straight in | Keep fast thumb triplets readable when the bass plays alone: fresh strings, straight into a preamp, with the click of the string itself added on top and nothing that squeezes the notes. | passed, UNTESTED (8/8/8) |
+| 44 | bass-and-voice | One bass, one voice | Carry a whole ballad under a singer with nothing else playing: soft, dark chords and arpeggios high on the neck, through a small guitar-style amp in a small room. | passed, UNTESTED (9/8/8) |

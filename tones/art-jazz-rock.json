@@ -1,0 +1,52 @@
+{
+  "id": "art-jazz-rock",
+  "kind": "genre",
+  "name": "Art jazz-rock, sticky fretless",
+  "goal": "A thick, buoyant fretless sound that sticks to the notes like caramel but keeps every pitch clear, for busy lines that a singer can sing over: a fretless, darker strings and a big Ampeg.",
+  "status": "UNTESTED",
+  "patchName": "Caramel Shoe",
+  "note": "UNTESTED. If your bass is fretless, take slot 2 out. She wants thickness and clarity at once, so judge it with a voice or a melody on top.",
+  "references": [
+    {"song": "Good Lava", "artist": "Esperanza Spalding", "year": 2016, "player": "Esperanza Spalding"},
+    {"song": "Judas", "artist": "Esperanza Spalding", "year": 2016, "player": "Esperanza Spalding"}
+  ],
+  "sources": [
+    {"n": 1, "type": "interview", "title": "Esperanza Spalding: Soul Mining (Freddy Villano, Premier Guitar, 2016)", "url": "https://www.premierguitar.com/artists/esperanza-spalding-soul-mining", "opened": "2026-12-21"},
+    {"n": 2, "type": "interview", "title": "Girl Gone Bad: Esperanza Spalding (James Volpe Rotondi, Premier Guitar, 2012)", "url": "https://www.premierguitar.com/artists/girl-gone-bad-esperanza-spalding", "opened": "2026-12-21"},
+    {"n": 3, "type": "interview", "title": "Esperanza Spalding: Emily's D+Evolution (E. E. Bradman, Guitar World, 2025)", "url": "https://www.guitarworld.com/artists/bassists/esperanza-spalding-emilys-devolution", "opened": "2026-12-21"},
+    {"n": 4, "type": "interview", "title": "Cover story: The Philosophy and Tools of Esperanza Spalding's D+Evolution (She Shreds, 2016)", "url": "https://sheshreds.com/?p=7732", "opened": "2026-12-21"}
+  ],
+  "claims": [
+    {"label": "CONFIRMED", "text": "The bass on the album Emily's D+Evolution went through an Ampeg SVT-4 PRO. She wanted a tacky sound, buoyant and thick but with clarity, and compares it to caramel on a shoe.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "Her basses in 2016 are a five-string fretless by Simon Propert with a Bartolini pickup of the Music Man Stingray type, and a fretless Fender Jaco Pastorius Jazz Bass. The strings listed are Fender stainless steel flatwounds, .055 to .105, without a word on which bass they are for.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "The article calls the video of Good Lava a showcase for the five-string.", "sources": [1]},
+    {"label": "DISPUTED", "text": "In 2016 she says that Judas started as a bass line and that the song grew around it. To Guitar World she says that only Rest in Pleasure was written on the bass, and the rest on the piano.", "sources": [1, 3]},
+    {"label": "CONFIRMED", "text": "She plays a five-string on the 2016 tour.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "The band played the songs live in the studio for invited guests.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "Four years earlier a writer hears a loaded attack in the lower middle in her fretless playing.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "The character of the album, Emily, plays bass guitar because she is loud. The acoustic bass is Spalding's own thing.", "sources": [3]},
+    {"label": "CONFIRMED", "text": "When the piano parts moved to the bass, she shaped the lilt and the attack of each note.", "sources": [3]},
+    {"label": "CONFIRMED", "text": "She thinks about how thick each note is, its tone and its attack. She started on five strings because that was the bass she was given.", "sources": [4]},
+    {"label": "MY GUESS", "text": "Which of the two basses is on the recordings of Good Lava and Judas, and that they have flatwounds. The strings are only in her gear list.", "sources": []},
+    {"label": "MY GUESS", "text": "Zoom's Ampeg SVT for her SVT-4 PRO. They are different amps of one family, and the older one breaks up more easily.", "sources": []},
+    {"label": "MY GUESS", "text": "Zoom's fretless simulator and the EQ stand in for a fretless neck and flatwound strings.", "sources": []},
+    {"label": "MY GUESS", "text": "No compressor. The sources we opened don't mention one.", "sources": []},
+    {"label": "MY GUESS", "text": "All settings. No source gives any.", "sources": []}
+  ],
+  "slots": [
+    {"effect": "bass-graphic-eq", "why": "Turns roundwounds towards steel flatwounds: the string noise at the top goes, and 4.5 kHz stays where it is for clarity. The small lift at 400 and 500 Hz is the loaded lower middle that a writer heard in 2012. It is first, so that slot 2 gets a rounder note.", "values": {"50Hz": 0, "120Hz": 1, "400Hz": 2, "500Hz": 1, "800Hz": 1, "4.5kHz": 0, "10kHz": -6, "VOL": 80}},
+    {"effect": "fretless-simulator", "why": "The fretless neck. SENSE goes up from 11, because a low value reacts only to hard notes and this has to work on every stroke of a busy line. COLOR comes down from 8, so that the notes swell a little but don't meow, because she wants clarity. TONE comes down from 37 for flatwounds.", "values": {"SENSE": 15, "COLOR": 5, "TONE": 28, "VOL": 80}},
+    {"effect": "ampg-svt", "why": "The Ampeg. GAIN goes up a little from 30, so that the tubes thicken the note; that is the sticky part. Your hardest strokes may growl (MY GUESS). MID goes up at 800 Hz, moved from 220 Hz, so that you hear the pitch of each note.", "values": {"BASS": 2, "MID-FREQ": "800 Hz", "MID": 5, "TREBLE": 1, "GAIN": 35, "ULTRA": "OFF", "VOL": 68, "BLEND": 100}}
+  ],
+  "overflow": {"risk": "medium", "note": "An EQ, a fretless simulator and a tube amp (MY GUESS). If the pedal says PROCESS OVERFLOW, leave slot 1 out and close the tone knob a little."},
+  "play": [
+    "Fingers, over the neck pickup or between the pickups. Hold each note right up to the next one, but don't let them overlap (where and how is our advice).",
+    "Slide into the long notes from a fret below, and shake them slowly. On a fretted bass that does half of the work (our advice).",
+    "Judas: play it as a melody that carries the song. Learn to say or sing something else over it, as she does (our advice).",
+    "Good Lava: hit harder, and let the amp thicken it."
+  ],
+  "myBass": "Both pickups, tone knob about half (our choice, not her setup). She played a five-string on the 2016 tour too, so use the low B, but only for short notes.",
+  "tooMuddy": {"text": "Takes back the lower middle, which is the first thing to cloud a busy line.", "slot": 1, "knob": "400Hz", "value": -2},
+  "tooThin": {"text": "More low end from the amp, under the same clear middle.", "slot": 3, "knob": "BASS", "value": 6},
+  "review": {"result": "PASS", "attempt": 3, "date": "2026-12-22", "scores": {"accuracy": 9, "specificity": 8, "usefulness": 8}, "objection": "The top end is darkened twice (10kHz -6 in slot 1, then FRETLESS SIMULATOR TONE 28), which works against the clarity she asked for, and the recipe relies on the lift of the amp at 800 Hz to win it back. The core also leans on a fretless simulator whose swell on fast lines nobody has heard.", "weakest": "FRETLESS SIMULATOR TONE 28 on top of the 10 kHz cut: it probably takes away some of the clarity that slot 1 leaves alone."}
+}
