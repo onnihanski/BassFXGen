@@ -6,10 +6,10 @@ The first 15 use cases are the original list; 15 more were added to reach 30.
 Every tone is UNTESTED until Onni has played it on the pedal.
 
 <!-- progress -->
-**Passed so far: 104 of 15 genres, 35 of 30 use cases.** Scores are accuracy/specificity/usefulness.
+**Passed so far: 105 of 15 genres, 35 of 30 use cases.** Scores are accuracy/specificity/usefulness.
 <!-- /progress -->
 
-## Genres (116)
+## Genres (118)
 
 | # | id | Tone | Goal | Status |
 | --- | --- | --- | --- | --- |
@@ -129,6 +129,8 @@ Every tone is UNTESTED until Onni has played it on the pedal.
 | 114 | roots-rock | Roots rock, picked and muted fretless | A woody fretless note with a pick knock in front and a slide into it, through a big Ampeg turned low, for songs where the bass fills the gaps between the singers. | passed, UNTESTED (8/8/8) |
 | 115 | mod-punk | Mod punk, melody with a low shadow | A bright, melodic bass that carries a trio next to a loud guitar: a P-type bass with Rotosound strings, direct and through an amp at once, with an octave you switch on under the big long notes. | BLOCKED: Four reviews, best 8/8/7. The sources give one studio detail, single low notes dropped into the track, that an octave pedal can only copy roughly, and no source says which notes they were. |
 | 116 | alt-metal | Alternative metal, two chains that comb | A very thick, angry distorted bass whose middle keeps moving: the sound of one bass split into two distorted chains, a deep one and one through a wah, that rub against each other. | passed, UNTESTED (8/8/8) |
+| 117 | math-metal | Math metal, slap and string noise | A slapped growl where you hear the string hit the fret clearly on top of the note: the noise of a microphone next to the strings over a big, dry amp sound. | passed, UNTESTED (8/8/8) |
+| 118 | loop-duo | Loop rock duo, singing bass lead | A bass line in the place of a singer: filtered with a vocal peak, a little overdriven, with an echo behind it, and all of it lifted an octave by the shifter at the end of the chain. | BLOCKED: Four reviews, best 8/9/7. The idea needs a filter and a peak that move together, a drive, an echo and a shifter, so there is no slot left for a simple rescue tweak or for the looper of the pedal. |
 
 ## Use cases (44)
 

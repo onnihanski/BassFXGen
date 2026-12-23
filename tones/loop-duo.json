@@ -1,0 +1,54 @@
+{
+  "id": "loop-duo",
+  "kind": "genre",
+  "name": "Loop rock duo, singing bass lead",
+  "goal": "A bass line in the place of a singer: filtered with a vocal peak, a little overdriven, with an echo behind it, and all of it lifted an octave by the shifter at the end of the chain.",
+  "status": "UNTESTED",
+  "patchName": "Bass Sings",
+  "note": "UNTESTED. Slot 5 is the chorus switch: off for the verse, on for the lift. All slots are full, so the part under it needs a separate looper or a second player.",
+  "references": [
+    {"song": "Point Breeze", "artist": "El Ten Eleven", "year": 2015, "player": "Kristian Dunn"},
+    {"song": "Meta Metta", "artist": "El Ten Eleven", "year": 2022, "player": "Kristian Dunn"}
+  ],
+  "sources": [
+    {"n": 1, "type": "interview", "title": "Video premiere: El Ten Eleven's Point Breeze (No Treble, 2015)", "url": "https://www.notreble.com/buzz/2015/10/23/video-premiere-el-ten-elevens-point-breeze/", "opened": "2026-12-21"},
+    {"n": 2, "type": "rig rundown", "title": "Rig Rundown: El Ten Eleven (Chris Kies, Premier Guitar, 2022)", "url": "https://www.premierguitar.com/videos/rig-rundown/el-ten-eleven", "opened": "2026-12-21"},
+    {"n": 3, "type": "interview", "title": "El Ten Eleven's Kristian Dunn: I'm not even a guitar player (Alex Lynham, Guitar World, 2020)", "url": "https://www.guitarworld.com/features/el-ten-elevens-kristian-dunn-im-not-even-a-guitar-player-im-a-bass-player-im-faking-my-way-through-it", "opened": "2026-12-21"},
+    {"n": 4, "type": "interview", "title": "Revelations through Tautology with Kristian Dunn (Michael Whiteside, Fecking Bahamas, 2020)", "url": "https://feckingbahamas.com/?p=16333", "opened": "2026-12-21"}
+  ],
+  "claims": [
+    {"label": "CONFIRMED", "text": "On Point Breeze he starts on a six-string bass, loops the intro, and then changes to a fretless Wal, a MK2. He says that its low-pass filter is useful, most of all in the chorus, where he uses the Whammy pedal.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "His chain in 2015, as he remembers it: an A/B switch, a tuner, two drives, a detune pedal, the Strymon TimeLine delay, a looper, the Bass Whammy, a second looper. So the Whammy is after the delay.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "He couldn't play the song without loop pedals, or with five more musicians.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "On Meta Metta he plays a Wal Mk1 of 1988. The filter of its bridge pickup was at about 4, with a Marshall Guv'nor for the drive.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "That Wal has hybrid flatwounds, because roundwounds wore the fingerboard down.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "The amp is a small Gallien-Krueger MB Fusion 800 with one GK 115 cabinet. In 2022 the treble is turned up.", "sources": [1, 2]},
+    {"label": "CONFIRMED", "text": "The Bass Whammy is his main pitch shifter. For the all-bass album Tautology he used an old Marshall Guv'nor and was surprised by it.", "sources": [3]},
+    {"label": "CONFIRMED", "text": "On Tautology many sounds that people take for keyboard or guitar are bass.", "sources": [3]},
+    {"label": "CONFIRMED", "text": "In 2022 the Whammy is still between two loopers, so that he can move whole loops by an octave or into another key.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "He says that he does the work of three, four or five musicians.", "sources": [4]},
+    {"label": "MY GUESS", "text": "That the Whammy goes an octave up in the chorus of Point Breeze. He names no interval for this song; an octave is one of the moves that he uses it for.", "sources": []},
+    {"label": "MY GUESS", "text": "The filter of the Wal as two slots: a low-pass, and a peak just under its corner. The place and the size of the peak are ours.", "sources": []},
+    {"label": "MY GUESS", "text": "The drive on Point Breeze. The Guv'nor is named for Meta Metta only; in 2015 he had an Emerson Em Drive and a Boss Blues Driver, and he doesn't say that one is on here. Zoom's Tube Screamer model stands in for them all.", "sources": []},
+    {"label": "MY GUESS", "text": "That the bass takes the place of a singer. The band has no singer, and that is how we hear Point Breeze. Meta Metta is a groove: it supports only slots 1 to 3, the filter and the drive.", "sources": []},
+    {"label": "MY GUESS", "text": "All settings but the filter at about 4 are ours. No source gives any for the pedals.", "sources": []}
+  ],
+  "slots": [
+    {"effect": "high-eq", "why": "The low-pass filter of the Wal, turned down. It is first, because on his bass it sits before every pedal: the drive then gets a round note and no string noise. GAIN does nothing in LPF mode.", "values": {"TYPE": "LPF", "FREQ": "2.0 kHz", "GAIN": 0, "VOL": 82}},
+    {"effect": "bass-parametric-eq", "why": "The peak that a Wal filter has at its corner. It is narrow, so that the note gets a vowel, like a voice. Without it slot 1 is only a dark tone knob. VOL comes down to pay for the peak.", "values": {"FREQ": "1.6 kHz", "Q": 3, "GAIN": 6, "VOL": 74}},
+    {"effect": "bass-ts-drive", "why": "The drive. GAIN comes down from 74, so that long notes hold and sing but don't fizz. TONE is a little over 57, to give back some front after slot 1.", "values": {"GAIN": 48, "TONE": 62, "BALANCE": 70, "VOL": 80}},
+    {"effect": "delay", "why": "It stands in for the TimeLine, set clean (our choice). It is before the shifter as in his chain, so the echoes are lifted together with the note. MIX comes well down from 70. About 420 ms fits a middle tempo; set it by ear to the song.", "values": {"TIME": 420, "MODE": "SHORT", "REPEAT": 32, "MIX": 26}},
+    {"effect": "bass-polyphonic-pitch-shifter", "why": "The Whammy in the chorus. It is the polyphonic one, because the delay sends it several notes at once. WET goes up from 60 and DRY down from 80, so that the high voice leads and the played note is only a shadow. TONE comes down from 90 to keep the high note warm.", "values": {"SHIFT": 12, "TONE": 62, "WET": 78, "DRY": 34}}
+  ],
+  "overflow": {"risk": "high", "note": "A polyphonic shifter with a delay is heavy (MY GUESS). If the pedal shows PROCESS OVERFLOW, take slot 4 out first. If that is not enough, put BASS MONO PITCH SHIFTER in slot 5 (SHIFT 12, FINE 0, TONE 6, BALANCE 70): without the echoes it gets one note at a time."},
+  "play": [
+    "Record the plain part in a separate looper, with all slots off, or let a second bass play it. Then play the melody over it. Without another looper, take the delay out of slot 4 and put the pedal's MONO LOOPER last in the chain.",
+    "Play high on the neck, from the 7th fret up, and let the notes touch each other. Slide into the long ones as on a fretless (our advice).",
+    "Point Breeze: verse with slot 5 off, chorus with slot 5 on. The filter stays on all the time.",
+    "Meta Metta: switch slots 4 and 5 off, and turn GAIN of slot 3 up to 60. The sources name only the filter and the drive for that groove."
+  ],
+  "myBass": "Bridge pickup or both, tone knob open, because slot 1 is the tone knob here. Use the D and G strings for the lead; the low B is for the loop under it, with all slots off.",
+  "tooMuddy": {"text": "Opens the filter, so that the front of the note comes back. For fast notes, turn MIX of slot 4 down to 14 as well.", "slot": 1, "knob": "FREQ", "value": "3.2 kHz"},
+  "tooThin": {"text": "More of the clean note under the drive, in verse and chorus. In the chorus you can also turn DRY of slot 5 up to 60.", "slot": 3, "knob": "BALANCE", "value": 50},
+  "review": {"result": "BLOCKED", "attempt": 4, "date": "2026-12-22", "scores": {"accuracy": 7, "specificity": 9, "usefulness": 7}, "objection": "Two confirmed claims about Point Breeze did not match the interview closely enough, and the too-muddy tweak breaks the main idea: it opens the low-pass filter and leaves the vocal peak where it was.", "weakest": "The Wal filter made of two slots. The corner and the peak must move together, and one knob cannot do that.", "reason": "Four reviews, best 8/9/7. The idea needs a filter and a peak that move together, a drive, an echo and a shifter, so there is no slot left for a simple rescue tweak or for the looper of the pedal."}
+}
