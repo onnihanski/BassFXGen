@@ -1,0 +1,57 @@
+{
+  "id": "industrial-metal",
+  "kind": "genre",
+  "name": "Industrial metal, bass as the lead machine",
+  "goal": "A low, growling bass that leads the song over a drum machine: a metal pedal with the fizz rolled off, into an amp with lots of bass and high middle, and a direct signal beside it.",
+  "status": "UNTESTED",
+  "patchName": "Lead Machine",
+  "note": "UNTESTED. The drive is meant to be dark. If it sounds dull alone, try it with a drum machine or a guitar before you turn TONE up.",
+  "references": [
+    {"song": "Like Rats", "artist": "Godflesh", "year": 1989, "player": "G. C. Green"},
+    {"song": "Christbait Rising", "artist": "Godflesh", "year": 1989, "player": "G. C. Green"}
+  ],
+  "sources": [
+    {"n": 1, "type": "rig rundown", "title": "Godflesh's gear, as told by Justin Broadrick on 29 June 1998 (godflesh.com)", "url": "https://godflesh.com/articles/gear.html", "opened": "2026-12-21"},
+    {"n": 2, "type": "interview", "title": "Justin Broadrick on Godflesh and Decay (Henry Yates, Guitar World, 2026)", "url": "https://www.guitarworld.com/artists/guitarists/justin-broadrick-godflesh-decay", "opened": "2026-12-21"},
+    {"n": 3, "type": "interview", "title": "Justin Broadrick: my life in 10 songs (Rich Hobson, Louder, 2022)", "url": "https://www.loudersound.com/features/godfleshs-justin-broadrick-my-life-in-10-songs", "opened": "2026-12-21"},
+    {"n": 4, "type": "article", "title": "The story of Godflesh (Jonathan Selzer, Metal Hammer, 2023)", "url": "https://www.loudersound.com/features/the-story-of-godflesh", "opened": "2026-12-21"},
+    {"n": 5, "type": "article", "title": "Godflesh in Guitar Magazine, summer 1994 (godflesh.com)", "url": "https://godflesh.com/articles/int6.html", "opened": "2026-12-21"},
+    {"n": 6, "type": "reference", "title": "Streetcleaner (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Streetcleaner", "opened": "2026-12-21"},
+    {"n": 7, "type": "reference", "title": "Songs of Love and Hate (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Songs_of_Love_and_Hate_(Godflesh_album)", "opened": "2026-12-21"}
+  ],
+  "claims": [
+    {"label": "CONFIRMED", "text": "In 1998 Justin Broadrick, the guitarist, describes Ben Green's rig: a Fender Jazz Bass with active pickups into an old Boss Heavy Metal pedal. The distortion is rolled off, so that it is never fizzy.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "The amp's EQ is extreme, with loads of high middle and bass.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "On recordings it was a Laney head and cabinet. On stage a big Trace Elliot stack worked better.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "The sound of the microphone on the cabinet is blended with a direct signal, on stage and in the studio.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "Broadrick says that the bass in Godflesh sounds as it does because of JJ Burnel's bass on the first album of the Stranglers, where it was the lead instrument.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "He wanted to tune everything down as far as possible.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "He describes Like Rats with low-tuned guitar and bass, and a drum machine that is layered and tuned down.", "sources": [3]},
+    {"label": "CONFIRMED", "text": "He says that they wanted guitar and bass so low that they could barely play them.", "sources": [4]},
+    {"label": "DISPUTED", "text": "The tuning. In 1998 Broadrick says that it has been C sharp for years, except for the extra tracks on Streetcleaner (Tiny Tears and the rest), which were at B. Most of the new album was at B, too. An article of 1994 has guitar and bass \"down to Cs\". No source gives the tuning song by song.", "sources": [1, 5]},
+    {"label": "CONFIRMED", "text": "The page on Streetcleaner (1989), the album of both songs, tells of an overdriven bass, and of drums and bass that are louder than usual. For Christbait Rising it quotes the critic Luca Cimarusti, who hears Broadrick and Green lay down impossibly heavy riffs over the drum machine.", "sources": [6]},
+    {"label": "CONFIRMED", "text": "A review of the album of 1996 says that his bass grinds with great prominence.", "sources": [7]},
+    {"label": "MY GUESS", "text": "That the pedal, the EQ and the blend of 1998 are also the sound of these two songs, nine years earlier. No source gives the gear of either song.", "sources": []},
+    {"label": "MY GUESS", "text": "Where the direct signal was taken from, before or after the pedal. No source says.", "sources": []},
+    {"label": "MY GUESS", "text": "Zoom's model of the Boss Metal Zone for the older Boss Heavy Metal pedal. The two are different circuits; the pedal has only this one from Boss's metal line.", "sources": []},
+    {"label": "MY GUESS", "text": "Zoom's Trace Elliot for the Laney of the recordings. The pedal has no Laney, and the Trace Elliot is what he used on stage.", "sources": []},
+    {"label": "MY GUESS", "text": "Which frequency he meant by high middle, and whether he plays with a pick or with his fingers.", "sources": []},
+    {"label": "MY GUESS", "text": "All settings. No source gives any.", "sources": []}
+  ],
+  "slots": [
+    {"effect": "bass-metal-drive", "why": "The Boss metal pedal with the fizz rolled off. TONE goes far down from 85 for exactly that. GAIN comes down from 67, so that a low string growls and doesn't turn into a buzz. BALANCE goes down from 100 to 70, so that the note itself stays under the dirt. That works like a clean direct signal beside the pedal (MY GUESS).", "values": {"GAIN": 58, "TONE": 30, "BALANCE": 70, "VOL": 50}},
+    {"effect": "te400smx", "why": "The Trace Elliot of his live rig, with the extreme EQ that Broadrick tells of. BASS goes up from 0.5 to 8 and MID from 1.5 to 7, for the loads of bass and high middle. SHAPE stays OFF, because it would cut the middle that he wants. TREBLE comes down from 5.5 to 0, so that the fizz doesn't come back. GAIN is a little over its 20, for an amp that works hard. BLEND 74 is the blend of cabinet and direct signal; here the direct part is the sound that comes out of slot 1.", "values": {"STYLE": "FINGER", "BASS": 8, "MID": 7, "TREBLE": 0, "GAIN": 30, "SHAPE": "OFF", "VOL": 56, "BLEND": 74}},
+    {"effect": "bass-parametric-eq", "why": "The upper part of his middle. We don't know where the one MID knob of the amp works, so this smaller lift makes sure that the growl is also up in the high middle, at 1.6 kHz (the frequency is MY GUESS). Q goes up a little from 1.0, so that the lift is narrow and doesn't bring back the fizz over 2 kHz that TONE took away. It comes last, so that it lifts the growl of the drive and of the amp.", "values": {"FREQ": "1.6 kHz", "Q": 1.2, "GAIN": 4, "VOL": 78}}
+  ],
+  "overflow": {"risk": "medium", "note": "A drive, an amp and an EQ (MY GUESS). If the pedal shows PROCESS OVERFLOW, drop slot 3 and raise MID in slot 2."},
+  "play": [
+    "Play like a machine: the same force on every note, right on the drum machine, with no fills (our advice).",
+    "Use a pick or strong fingers near the bridge. A pick makes the growl harder (our advice).",
+    "Like Rats: slow and heavy. Hold each note until the next one starts (our advice).",
+    "Turn the guitar down in the mix. In this band the bass is a lead instrument."
+  ],
+  "myBass": "You can stay in standard tuning. C sharp, the second fret of your B string, is our best reading for these two songs. Your open B is right for the extra tracks of the album, such as Tiny Tears. Bridge pickup or both, tone knob open. With passive pickups raise GAIN in slot 1 to about 66 if the growl is thin.",
+  "tooMuddy": {"text": "Less of the lows from the amp. The growl and the high middle keep the lead.", "slot": 2, "knob": "BASS", "value": 3},
+  "tooThin": {"text": "More of the plain note under the dirt, and with it more weight from the low string.", "slot": 1, "knob": "BALANCE", "value": 54},
+  "review": {"result": "PASS", "attempt": 4, "date": "2026-12-22", "scores": {"accuracy": 9, "specificity": 8, "usefulness": 8}, "objection": "The rig facts come from one letter of 1998 by the guitarist and are applied to two songs of 1989, through a Metal Zone model for an older Boss pedal and a Trace Elliot for the Laney of the recordings.", "weakest": "Slot 3, the lift at 1.6 kHz: it only covers for the unknown centre of the MID knob in slot 2.", "changedAfter": "Wording only: most of the album of 1998 was at B."}
+}
