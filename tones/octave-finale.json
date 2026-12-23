@@ -1,0 +1,46 @@
+{
+  "id": "octave-finale",
+  "kind": "genre",
+  "name": "Gospel pop octave finale",
+  "goal": "Busy pop fills that grow to the end of a song: a bright, hi-fi bass with an octave pedal under it and a synth line stuck to it, as if a keyboard doubled the part.",
+  "status": "UNTESTED",
+  "patchName": "Octave Choir",
+  "note": "UNTESTED. One note at a time, high on the E and A strings, or the octave and the synth lose the note. Keep it for the last chorus and the fade.",
+  "references": [
+    {"song": "Like a Prayer", "artist": "Madonna", "year": 1989, "player": "Guy Pratt"},
+    {"song": "Earth Song", "artist": "Michael Jackson", "year": 1995, "player": "Guy Pratt"}
+  ],
+  "sources": [
+    {"n": 1, "type": "interview", "title": "Session legend Guy Pratt (Nick Wells, Guitar World, 2025)", "url": "https://www.guitarworld.com/artists/bassists/guy-pratt-david-gilmour-pink-floyd-madonna", "opened": "2026-12-21"},
+    {"n": 2, "type": "article", "title": "Like a Prayer: the bass riff (Thomas Meinlschmidt, Bonedo, 2024, in German)", "url": "https://www.bonedo.de/artikel/die-besten-bass-riffs-in-noten-und-tabs-madonnaguy-pratt-like-a-prayer/", "opened": "2026-12-21"},
+    {"n": 3, "type": "article", "title": "Madonna: Like a Prayer (Andy Price, MusicRadar, 2026)", "url": "https://www.musicradar.com/artists/madonna-like-a-prayer-repub", "opened": "2026-12-21"}
+  ],
+  "claims": [
+    {"label": "CONFIRMED", "text": "He calls the bass of Like a Prayer a massive octave-pedal freakout, like a punk Pino Palladino.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "Bonedo names the pedal, a Boss OC-2, and the bass, a four-string Spector with EMG pickups in P and J form, clear and transparent.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "He used Spectors with Madonna. Now he finds them a bit hi-fi.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "The bass line is doubled by a keyboard. MusicRadar calls it a Minimoog, there to double the oomph, and Bonedo a programmed keyboard bass that asks for very tight timing.", "sources": [2, 3]},
+    {"label": "CONFIRMED", "text": "Madonna kept calling for more, and by the fade he had run out of licks.", "sources": [3]},
+    {"label": "CONFIRMED", "text": "Earth Song was another octave-pedal thing. He says that he basically stole its line from Bad.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "Left-hand vibrato and shakes, which are quick slides between two frets, are part of the sound. Bonedo starts at the 10th fret of the E string and not at the 5th of the A string, because it is fuller.", "sources": [2]},
+    {"label": "MY GUESS", "text": "That one patch can stand for both the bass and the doubled keyboard. On the record they were two parts.", "sources": []},
+    {"label": "MY GUESS", "text": "That Earth Song had the same bass, pedal model or a doubled synth. He only names an octave pedal for it.", "sources": []},
+    {"label": "MY GUESS", "text": "All settings. No source gives any, and none names an amp, so there is no amp here.", "sources": []}
+  ],
+  "slots": [
+    {"effect": "bass-analog-octaver", "why": "The Boss-style octave. DRY goes up from 86 and OCT1 a little down from 65: the licks are the lead and the octave is their shadow. OCT2 and MOD go to 0, as one steady octave down is enough under fast fills.", "values": {"OCT1": 60, "OCT2": 0, "MOD": 0, "DRY": 94}},
+    {"effect": "z-synthesizer", "why": "The doubled Minimoog. BALANCE goes from 80 to 26, so that it thickens the bass and does not replace it. RESO comes down from 18 and RANGE from 8, because it should not quack, and DECAY from 72, so that it is gone before the next note of a fast lick.", "values": {"FREQ": 4, "RANGE": 5, "DECAY": 38, "RESO": 4, "WAVE": "SAW", "TONE": 5, "BALANCE": 26, "VOL": 80}},
+    {"effect": "high-eq", "why": "The clear, hi-fi top of active EMG pickups, which your passive ones don't have (MY GUESS). It comes last, on the bass and the synth. VOL is under 80 because the boost adds level.", "values": {"TYPE": "SHELF", "FREQ": "3.6 kHz", "GAIN": 5, "VOL": 74}}
+  ],
+  "overflow": {"risk": "medium", "note": "An octaver and a synth that both follow the note. If PROCESS OVERFLOW shows, take out HIGH EQ and open your tone knob (MY GUESS)."},
+  "play": [
+    "Like a Prayer: start sparse, and add one more fill each time round, as if someone were calling for more. Leave the busiest ones for the fade.",
+    "Slide quickly between two frets and back on long notes, and add a slow vibrato with the left hand.",
+    "One note at a time, and lift each finger cleanly before the next. The octave and the synth both follow a single note and stumble over two. The synth hears the octave too: if it jumps or stutters, turn OCT1 down (MY GUESS).",
+    "Earth Song: long notes first and the fills only between the lines of the voice (our advice)."
+  ],
+  "myBass": "Both pickups, tone knob fully open. Fingers near the bridge pickup for a clear note. Start at the 10th fret of the E string, as Bonedo does, and leave the low B out: the octave below it is only rumble (MY GUESS).",
+  "tooMuddy": {"text": "Less octave, which is the heaviest part of the sound.", "slot": 1, "knob": "OCT1", "value": 46},
+  "tooThin": {"text": "More of the synth, which was there for the oomph.", "slot": 2, "knob": "BALANCE", "value": 40},
+  "review": {"result": "PASS", "attempt": 1, "date": "2026-12-22", "scores": {"accuracy": 8, "specificity": 8, "usefulness": 8}, "objection": "The synth comes after the octaver, so it has to follow a mix of the note and its octave during fast fills and may jump.", "weakest": "Z-SYNTHESIZER at BALANCE 26 with TONE 5: the doubled keyboard may hardly be heard, and it is what separates this patch from the plain octave tone. BALANCE 34 with TONE 6 would be clearer.", "changedAfter": "Wording only: the goal no longer calls the synth thin, the slide tip follows the source, and a tip warns that the synth hears the octave."}
+}

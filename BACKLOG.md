@@ -6,10 +6,10 @@ The first 15 use cases are the original list; 15 more were added to reach 30.
 Every tone is UNTESTED until Onni has played it on the pedal.
 
 <!-- progress -->
-**Passed so far: 69 of 15 genres, 32 of 30 use cases.** Scores are accuracy/specificity/usefulness.
+**Passed so far: 70 of 15 genres, 32 of 30 use cases.** Scores are accuracy/specificity/usefulness.
 <!-- /progress -->
 
-## Genres (80)
+## Genres (81)
 
 | # | id | Tone | Goal | Status |
 | --- | --- | --- | --- | --- |
@@ -93,6 +93,7 @@ Every tone is UNTESTED until Onni has played it on the pedal.
 | 78 | vibrato-fretless | Fretless with a seasick vibrato | A direct, fingered fretless line with a compressor and then a vibrato pedal: long, even notes that sway in pitch by themselves, with no amp and no chorus shimmer around them. | BLOCKED: Failed four reviews: usefulness stayed under 8. Nobody has heard how wide THE VIBE sways on the pedal, so its depth is a guess that needs a pedal test first. |
 | 79 | stadium-pop | Plectrum pulse for stadium pop | A picked pulse that lands exactly with the kick drum: a Precision through a clean Ampeg, level from note to note, with the front of the pick left open and no low boom behind it. | BLOCKED: Failed four reviews. No source describes how his bass sounds, so the patch stayed generic. |
 | 80 | soft-pick-punk | Soft nylon pick for fast punk | Fast triplet punk lines with a thin nylon pick and a very light hand: round and even, carried by the middle and not by the click or the low end, so that the guitars and the voice sound bigger. | passed, UNTESTED (8/8/8) |
+| 81 | octave-finale | Gospel pop octave finale | Busy pop fills that grow to the end of a song: a bright, hi-fi bass with an octave pedal under it and a synth line stuck to it, as if a keyboard doubled the part. | passed, UNTESTED (8/8/8) |
 
 ## Use cases (41)
 
