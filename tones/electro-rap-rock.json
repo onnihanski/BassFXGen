@@ -1,0 +1,48 @@
+{
+  "id": "electro-rap-rock",
+  "kind": "genre",
+  "name": "Rap-rock under samples",
+  "goal": "A bass that glues loud guitars, a DJ and samples together from underneath: clean, valve amp and dirt at the same time, held to a narrow place so that everything else has space.",
+  "status": "UNTESTED",
+  "patchName": "Three Signals",
+  "note": "UNTESTED. Fingers in the verse, pick in the chorus: that change is the only switch you need. VOL in slot 1 makes the whole patch louder and dirtier, the verse too.",
+  "references": [
+    {"song": "Faint", "artist": "Linkin Park", "year": 2003, "player": "Dave Farrell"},
+    {"song": "Somewhere I Belong", "artist": "Linkin Park", "year": 2003, "player": "Dave Farrell"}
+  ],
+  "sources": [
+    {"n": 1, "type": "interview", "title": "How Dave \"Phoenix\" Farrell found his sound with Linkin Park (Jon D'Auria, Guitar World, 2024, from a talk in 2014)", "url": "https://guitarworld.com/artists/bassists/how-dave-phoenix-farrell-found-his-sound-with-linkin-park", "opened": "2026-12-21"},
+    {"n": 2, "type": "rig rundown", "title": "Linkin Park Rig Rundown (Chris Kies, Premier Guitar, 2025)", "url": "https://www.premierguitar.com/videos/rig-rundown/linkin-park", "opened": "2026-12-21"},
+    {"n": 3, "type": "interview", "title": "Linkin Park: Meteora cover story (James Hickie, Kerrang!, 2023)", "url": "https://www.kerrang.com/linkin-park-meteora-mike-shinoda-brad-delson-dave-farrell-nu-metal-numb-lost-interview-cover-story", "opened": "2026-12-21"}
+  ],
+  "claims": [
+    {"label": "CONFIRMED", "text": "Meteora, the album with both songs, was his first studio album with the band. There were six people, with a DJ, electronics and two vocalists, so they needed space for all that, he says.", "sources": [3]},
+    {"label": "CONFIRMED", "text": "His main bass in 2025 is a Fender Custom Shop Precision. He plays his first StingRay, an orange one, on Somewhere I Belong and Faint.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "On stage in 2025 three signals go to the mixing desk: a model of an Ampeg SVT, a model of a Marshall JMP-1 preamp, and a clean direct one. There are models of Ampeg 4x10 cabinets too.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "In the studio he blends the direct signal with a miked amp, and he always loves the classic SVT sound there.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "He uses fingers and pick about half and half: often fingers for verses and bridges, a pick for the choruses, for more growl and to cut through.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "Live he plays mostly on the E and A strings.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "For thick or dirty tones he tries different pedals, and some sound good only in the studio.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "His strings are Hybrid Slinkys, .045 to .105, and his picks .88 mm.", "sources": [2]},
+    {"label": "MY GUESS", "text": "That the sound of 2003 was built like the three signals of 2025. No source we opened describes the bass sound of Meteora itself.", "sources": []},
+    {"label": "MY GUESS", "text": "That the Marshall signal is the dirty one. The article only names it. Zoom's MXR M80 in its distortion channel stands in, because it is a preamp with its own EQ and a clean share. The pedal has no JMP-1.", "sources": []},
+    {"label": "MY GUESS", "text": "How the three signals fit in a row of effects. BLEND in slot 1 carries clean bass past the dirt. The amp then gets the mix of both, and what passes it still has some dirt in it, so no signal here is as clean as his direct one.", "sources": []},
+    {"label": "MY GUESS", "text": "All settings. No source gives any.", "sources": []}
+  ],
+  "slots": [
+    {"effect": "di-plus-preamp", "why": "The dirty preamp signal and the clean one together. BLEND 42 lets more than half pass clean, so that the bass leads and the dirt is a layer on it. COLOR is OFF, because its scoop would empty the middle where the pick growls, and MID goes up for the same reason. TREBLE comes down a little against fizz.", "values": {"BASS": 48, "MID": 62, "TREBLE": 46, "COLOR": "OFF", "CHANNEL": "DIST", "BLEND": 42, "GAIN": 38, "VOL": 62}},
+    {"effect": "ampg-svt", "why": "The SVT. GAIN goes up a little from 30 for warmth. MID goes up at 800 Hz, moved from 220 Hz, so that the pick growls there and the low middle stays free for the guitars. BLEND 76 keeps some of slot 1 out of the amp.", "values": {"BASS": 0, "MID-FREQ": "800 Hz", "MID": 3, "TREBLE": 0, "GAIN": 36, "ULTRA": "OFF", "VOL": 68, "BLEND": 76}},
+    {"effect": "bass-graphic-eq", "why": "The narrow place. 50 Hz comes down for the kick and the low samples, 400 Hz for the guitars and 10 kHz for the scratches and the hats. 120 Hz goes up, because that is where the bass has to be alone. It is last, so that it shapes all three signals.", "values": {"50Hz": -2, "120Hz": 2, "400Hz": -4, "500Hz": -2, "800Hz": 0, "4.5kHz": 1, "10kHz": -5, "VOL": 81}}
+  ],
+  "overflow": {"risk": "medium", "note": "A distortion, a valve amp and an EQ (MY GUESS)."},
+  "play": [
+    "Verse with fingers, chorus with the pick. Play the verse quietly and the chorus evenly (our advice). Keep the pick in your hand while you play with your fingers, as he does.",
+    "Stay mostly on the E and A strings, as he does live, and end each note where the guitars end it (the second part is our advice).",
+    "Faint: it is fast. Play small strokes and let the drums push you (our advice).",
+    "Somewhere I Belong: leave the quiet parts to the samples and come in with full notes (our advice)."
+  ],
+  "myBass": "Bridge pickup or both, tone knob mostly open, steel strings. Check the tuning of each song before you play along: his basses are tuned lower for some songs, and your low B gives you those notes without retuning.",
+  "tooMuddy": {"text": "A deeper gap where the guitars are.", "slot": 3, "knob": "400Hz", "value": -7},
+  "tooThin": {"text": "Gives the bottom back, when there are no low samples.", "slot": 3, "knob": "50Hz", "value": 2},
+  "review": {"result": "PASS", "attempt": 3, "date": "2026-12-22", "scores": {"accuracy": 8, "specificity": 8, "usefulness": 8}, "objection": "The three-signal design comes from a stage rig of 2025 and is applied to recordings of 2003, and in a row of effects the clean and dirty signals go through the SVT together, so it is not a real three-way split. The file labels both points as MY GUESS.", "weakest": "The too-thin tweak at 50 Hz: small speakers barely play it and it competes with the kick, while the likelier cause of thinness is the cut at 400 Hz.", "changedAfter": "Only wording was softened after the pass: he uses fingers for the verses often, not always."}
+}

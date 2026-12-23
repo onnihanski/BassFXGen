@@ -6,10 +6,10 @@ The first 15 use cases are the original list; 15 more were added to reach 30.
 Every tone is UNTESTED until Onni has played it on the pedal.
 
 <!-- progress -->
-**Passed so far: 98 of 15 genres, 35 of 30 use cases.** Scores are accuracy/specificity/usefulness.
+**Passed so far: 99 of 15 genres, 35 of 30 use cases.** Scores are accuracy/specificity/usefulness.
 <!-- /progress -->
 
-## Genres (108)
+## Genres (109)
 
 | # | id | Tone | Goal | Status |
 | --- | --- | --- | --- | --- |
@@ -121,6 +121,7 @@ Every tone is UNTESTED until Onni has played it on the pedal.
 | 106 | art-jazz-rock | Art jazz-rock, sticky fretless | A thick, buoyant fretless sound that sticks to the notes like caramel but keeps every pitch clear, for busy lines that a singer can sing over: a fretless, darker strings and a big Ampeg. | passed, UNTESTED (9/8/8) |
 | 107 | new-orleans-funk | New Orleans funk, dull strings | A fat, dead-stringed bass that leaves holes on purpose: half of it straight into the desk, half through a Fender Bassman on the edge, with a hollow knock in the middle of each note. | passed, UNTESTED (9/8/8) |
 | 108 | spacious-prog-metal | Spacious prog metal, double thumb | Low-tuned slap and riffs that growl and still have a clean bottom: a light optical compressor meant to keep most of the first hit, clean lows and distorted highs side by side, and no amp. | passed, UNTESTED (8/8/8) |
+| 109 | electro-rap-rock | Rap-rock under samples | A bass that glues loud guitars, a DJ and samples together from underneath: clean, valve amp and dirt at the same time, held to a narrow place so that everything else has space. | passed, UNTESTED (8/8/8) |
 
 ## Use cases (44)
 
