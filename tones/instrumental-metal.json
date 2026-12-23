@@ -1,0 +1,48 @@
+{
+  "id": "instrumental-metal",
+  "kind": "genre",
+  "name": "Instrumental metal, fuzz into distortion",
+  "goal": "The bass as the loudest voice of a trio with no singer: a thick fuzz fed into a tighter, brighter distortion, so that the top is torn and gritty while clean lows and a clear note stay underneath.",
+  "status": "UNTESTED",
+  "patchName": "Fuzz To Rat",
+  "note": "UNTESTED. Start with slot 1 off to hear the distortion alone, then add the fuzz for the big parts.",
+  "references": [
+    {"song": "Geneva", "artist": "Russian Circles", "year": 2009, "player": "Brian Cook"},
+    {"song": "Mota", "artist": "Russian Circles", "year": 2016, "player": "Brian Cook"}
+  ],
+  "sources": [
+    {"n": 1, "type": "rig rundown", "title": "Russian Circles: The Memorial Sessions (Jordan Wagner, Premier Guitar, 2013)", "url": "https://www.premierguitar.com/artists/russian-circles-the-memorial-sessions?page=3", "opened": "2026-12-21"},
+    {"n": 2, "type": "interview", "title": "In Search Of Tone: Brian Cook Of Russian Circles & SUMAC (Josh Schneider, The Sleeping Shaman, 2021)", "url": "https://thesleepingshaman.com/interviews/search-tone-brian-cook/", "opened": "2026-12-21"},
+    {"n": 3, "type": "interview", "title": "Brian Cook: From Torment to Glory (Jon D'Auria, EarthQuaker Devices, 2022)", "url": "https://www.earthquakerdevices.com/blog-posts/brian-cook-from-torment-to-glory", "opened": "2026-12-21"},
+    {"n": 4, "type": "article", "title": "Russian Circles: Geneva, a review (Peter Woodburn, Redefine, 2009)", "url": "https://redefinemag.net/2009/russian-circles-geneva-album-review", "opened": "2026-12-21"},
+    {"n": 5, "type": "article", "title": "Russian Circles: Guidance, a review (Luke Morton, Louder, 2016)", "url": "https://www.loudersound.com/reviews/russian-circles-guidance-album-review-1", "opened": "2026-12-21"}
+  ],
+  "claims": [
+    {"label": "CONFIRMED", "text": "In 2021 his main bass pedals were a Fuzzrocious Rat Tail, which is a RAT clone, a Darkglass Alpha Omega Ultra, and for fuzz a Dwarfcraft Eau Claire Thunder. He likens that one to a Russian Big Muff.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "In 2022 he told that he had lately turned his order around and put the fuzz before the distortion, because it can sound way cooler there.", "sources": [3]},
+    {"label": "CONFIRMED", "text": "On his studio pedalboard for the album Memorial in 2013 there were eight fuzzes and distortions, with a Rat Tail, a Swollen Pickle and the Eau Claire Thunder among them. A Tym Big Bottom split off the mids and highs, so that the pedals left his lows whole.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "The amp for the album Memorial was a 300-watt Verellen Meat Smoke into an old Ampeg 8x10. The cabinet had a low microphone and a second one for mids and highs.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "The aluminium neck of his newer bass is so much brighter and more articulate to him.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "He finds the bass break in Geneva satisfying: nothing fancy or difficult, but it works. In Mota the bass has a high melody while a Moog Taurus plays the root notes.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "A reviewer hears the bass on Geneva as louder than the drums, in a grimy, industrial barrage. Another hears stabbing bass lines in Mota.", "sources": [4, 5]},
+    {"label": "MY GUESS", "text": "Fuzz before distortion on these two records. He speaks of it in 2022, and both songs are older.", "sources": []},
+    {"label": "MY GUESS", "text": "Which pedals are on the two songs. No source says, and Geneva is older than all the boards described.", "sources": []},
+    {"label": "MY GUESS", "text": "Zoom's Big Muff for the fuzz. The Eau Claire Thunder isn't on this pedal, and his own comparison points to the Muff.", "sources": []},
+    {"label": "MY GUESS", "text": "All settings. No source gives any.", "sources": []}
+  ],
+  "slots": [
+    {"effect": "new-york-muff-fuzz", "why": "The fuzz, first, as he has it now. SUSTAIN comes down from 70 because the next pedal adds its own dirt. BALANCE comes down from 100 to about half, so that as much clean bass as fuzz goes on to the next pedal. This is where the clean lows come from.", "values": {"SUSTAIN": 52, "TONE": 62, "BALANCE": 48, "VOL": 62}},
+    {"effect": "squeak-distortion", "why": "Zoom's RAT for the Rat Tail. It bites into the fuzz and tightens it. GAIN comes down from 47. FILTER on a RAT cuts more treble the higher it is, so 42 instead of 60 should open the top, if it works like the original's knob (MY GUESS). DRY 50 lets the mix of clean bass and fuzz pass beside it in full range. That is only a loose stand-in for his splitter, which sends just the mids and highs to the pedals.", "values": {"GAIN": 34, "FILTER": 42, "VOL": 68, "DRY": 50}},
+    {"effect": "ampg-svt", "why": "The big valve amp and the Ampeg cabinet. MID +6 at 1.6 kHz stands in for the hard, clear note of the aluminium neck. GAIN is under 30, so that the amp doesn't add a third layer of dirt.", "values": {"BASS": 4, "MID-FREQ": "1.6 kHz", "MID": 6, "TREBLE": 3, "GAIN": 24, "ULTRA": "OFF", "VOL": 70, "BLEND": 100}}
+  ],
+  "overflow": {"risk": "low", "note": "Two drives and an amp."},
+  "play": [
+    "Hit hard and evenly, and stop every note cleanly. Fuzz fills each gap that you leave (our advice). No source we opened says if he uses a pick.",
+    "Geneva: wait for the bass break and play it simply. The sound does the work.",
+    "Mota: play the melody high on the neck. He has a bass synth for the roots, so let another instrument or a loop hold them, and play single notes: two notes at once turn to noise in two drives (our advice)."
+  ],
+  "myBass": "Bridge pickup or both, tone knob open, fresh strings. The low B turns to noise in two drives, so use it for long single notes.",
+  "tooMuddy": {"text": "Less fuzz going into the distortion, so the low notes get their edges back.", "slot": 1, "knob": "SUSTAIN", "value": 28},
+  "tooThin": {"text": "More of the signal from before the distortion, where half is clean bass, so the lows come back.", "slot": 2, "knob": "DRY", "value": 68},
+  "review": {"result": "PASS", "attempt": 2, "date": "2026-12-22", "scores": {"accuracy": 9, "specificity": 8, "usefulness": 8}, "objection": "The patch puts together his pedal order of 2022 and the amp of 2013, so it is not a documented chain for Geneva or Mota. The fuzz is only half mixed in, so the effect of fuzz into distortion may be milder than the name promises.", "weakest": "BALANCE 48 on the fuzz sends its clean half into the distortion too, so only the part that passes through DRY stays clean.", "changedAfter": "Wording only: the pedal list of 2013 now names the Eau Claire Thunder too."}
+}

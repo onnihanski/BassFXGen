@@ -6,10 +6,10 @@ The first 15 use cases are the original list; 15 more were added to reach 30.
 Every tone is UNTESTED until Onni has played it on the pedal.
 
 <!-- progress -->
-**Passed so far: 87 of 15 genres, 32 of 30 use cases.** Scores are accuracy/specificity/usefulness.
+**Passed so far: 88 of 15 genres, 32 of 30 use cases.** Scores are accuracy/specificity/usefulness.
 <!-- /progress -->
 
-## Genres (97)
+## Genres (98)
 
 | # | id | Tone | Goal | Status |
 | --- | --- | --- | --- | --- |
@@ -110,6 +110,7 @@ Every tone is UNTESTED until Onni has played it on the pedal.
 | 95 | filter-soul | Neo-soul with flats and a loud filter | A round flatwound Precision line for neo-soul, with an envelope filter that sits heavily in the mix: it says a round wow and not a sharp quack, and you still hear the note under it. | passed, UNTESTED (9/8/8) |
 | 96 | sunny-rock | Sunny soft rock, very old strings | A dark, warm and round fingerstyle bass on very old strings, straight into the desk, with a soft layer of distortion that thickens every note, and as many holes as notes. | passed, UNTESTED (8/8/8) |
 | 97 | post-metal | Post-metal, pitch-shifter chorus | A melodic bass high above heavy guitars: a cold doubled shimmer that comes from two slightly different pitches and not from a chorus, with a long echo behind it and the low end kept out of the blur. | passed, UNTESTED (8/8/8) |
+| 98 | instrumental-metal | Instrumental metal, fuzz into distortion | The bass as the loudest voice of a trio with no singer: a thick fuzz fed into a tighter, brighter distortion, so that the top is torn and gritty while clean lows and a clear note stay underneath. | passed, UNTESTED (9/8/8) |
 
 ## Use cases (41)
 
