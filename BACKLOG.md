@@ -6,10 +6,10 @@ The first 15 use cases are the original list; 15 more were added to reach 30.
 Every tone is UNTESTED until Onni has played it on the pedal.
 
 <!-- progress -->
-**Passed so far: 106 of 15 genres, 35 of 30 use cases.** Scores are accuracy/specificity/usefulness.
+**Passed so far: 107 of 15 genres, 35 of 30 use cases.** Scores are accuracy/specificity/usefulness.
 <!-- /progress -->
 
-## Genres (119)
+## Genres (120)
 
 | # | id | Tone | Goal | Status |
 | --- | --- | --- | --- | --- |
@@ -132,6 +132,7 @@ Every tone is UNTESTED until Onni has played it on the pedal.
 | 117 | math-metal | Math metal, slap and string noise | A slapped growl where you hear the string hit the fret clearly on top of the note: the noise of a microphone next to the strings over a big, dry amp sound. | passed, UNTESTED (8/8/8) |
 | 118 | loop-duo | Loop rock duo, singing bass lead | A bass line in the place of a singer: filtered with a vocal peak, a little overdriven, with an echo behind it, and all of it lifted an octave by the shifter at the end of the chain. | BLOCKED: Four reviews, best 8/9/7. The idea needs a filter and a peak that move together, a drive, an echo and a shifter, so there is no slot left for a simple rescue tweak or for the looper of the pedal. |
 | 119 | fretless-metal | Extreme metal fretless | A smeared, vocal fretless that can be heard between two metal guitars: notes that slide into each other, with grit under the clean note and a compressor that holds down a hard hand. | passed, UNTESTED (8/8/8) |
+| 120 | epic-prog | Epic prog metal, round until you dig in | A resonant six-string prog bass that is round when you play softly and gets a fiery overtone when you play hard, clear enough for fast lines in unison with a guitar and for a bass break alone. | passed, UNTESTED (8/8/8) |
 
 ## Use cases (44)
 
