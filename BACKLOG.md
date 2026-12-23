@@ -6,7 +6,7 @@ The first 15 use cases are the original list; 15 more were added to reach 30.
 Every tone is UNTESTED until Onni has played it on the pedal.
 
 <!-- progress -->
-**Passed so far: 95 of 15 genres, 33 of 30 use cases.** Scores are accuracy/specificity/usefulness.
+**Passed so far: 95 of 15 genres, 34 of 30 use cases.** Scores are accuracy/specificity/usefulness.
 <!-- /progress -->
 
 ## Genres (105)
@@ -119,7 +119,7 @@ Every tone is UNTESTED until Onni has played it on the pedal.
 | 104 | heavy-post-punk | Heavy post-punk, one clean and one hot | A battering, dirty bass that is as loud as the guitars and still hits like a drum: a hot, broken-up preamp into a Fender amp that is giving way, and some clean signal kept beside both. | passed, UNTESTED (9/8/8) |
 | 105 | dream-pop | Hypnotic dream-pop chorus bass | A bright, clear bass that carries a hazy song by repeating itself: a chorus that is always on and slowly moving, a trace of overdrive so that the notes have a dirty edge, and no reverb to hide in. | passed, UNTESTED (8/8/8) |
 
-## Use cases (42)
+## Use cases (43)
 
 | # | id | Tone | Goal | Status |
 | --- | --- | --- | --- | --- |
@@ -165,3 +165,4 @@ Every tone is UNTESTED until Onni has played it on the pedal.
 | 40 | loop-riff | Looped pop riff | A two-bar bass riff that sounds a little fake on purpose: short, rubbery and all middle, driven slightly, with a shimmer on it. It is the hook of the verse, and it stops when the chorus comes. | passed, UNTESTED (8/8/8) |
 | 41 | twelve-string | Twelve strings from one bass | For a ringing riff with space around it: each note comes with a pair of octave strings that are not quite in tune with each other, like a twelve-string bass. | passed, UNTESTED (8/8/8) |
 | 42 | one-finger-power-chord | Power chords from one finger | Fill a guitar's space in a duo with one finger: a second note a fourth above each note you play, fused into a power chord by a bass overdrive and a rude solid-state amp. | passed, UNTESTED (9/8/8) |
+| 43 | double-thumb | Double-thumb slap, straight in | Keep fast thumb triplets readable when the bass plays alone: fresh strings, straight into a preamp, with the click of the string itself added on top and nothing that squeezes the notes. | passed, UNTESTED (8/8/8) |
