@@ -6,10 +6,10 @@ The first 15 use cases are the original list; 15 more were added to reach 30.
 Every tone is UNTESTED until Onni has played it on the pedal.
 
 <!-- progress -->
-**Passed so far: 107 of 15 genres, 35 of 30 use cases.** Scores are accuracy/specificity/usefulness.
+**Passed so far: 108 of 15 genres, 35 of 30 use cases.** Scores are accuracy/specificity/usefulness.
 <!-- /progress -->
 
-## Genres (121)
+## Genres (122)
 
 | # | id | Tone | Goal | Status |
 | --- | --- | --- | --- | --- |
@@ -134,6 +134,7 @@ Every tone is UNTESTED until Onni has played it on the pedal.
 | 119 | fretless-metal | Extreme metal fretless | A smeared, vocal fretless that can be heard between two metal guitars: notes that slide into each other, with grit under the clean note and a compressor that holds down a hard hand. | passed, UNTESTED (8/8/8) |
 | 120 | epic-prog | Epic prog metal, round until you dig in | A resonant six-string prog bass that is round when you play softly and gets a fiery overtone when you play hard, clear enough for fast lines in unison with a guitar and for a bass break alone. | passed, UNTESTED (8/8/8) |
 | 121 | canterbury | Canterbury fuzz bass, riff and solo | A scouring fuzz bass that stands up to an electric organ in the riff, and one switch that lifts the same sound an octave, for solos that people take for a guitar. | BLOCKED: Four reviews, best 8/7/8 and 7/9/8. The settings held up at the end, but a quote was used in the wrong place, and the rules allow no fifth review. |
+| 122 | buzz-fretless | Jazz-rock fretless, buzz and voice | A fretless with a front: direct, not compressed and with no amp, clear enough for fast finger lines and high harmonics, soft enough to slide like a voice, and ready to buzz like a sitar when your left hand pulls the string. | passed, UNTESTED (8/8/8) |
 
 ## Use cases (44)
 
