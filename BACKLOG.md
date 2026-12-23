@@ -6,10 +6,10 @@ The first 15 use cases are the original list; 15 more were added to reach 30.
 Every tone is UNTESTED until Onni has played it on the pedal.
 
 <!-- progress -->
-**Passed so far: 77 of 15 genres, 32 of 30 use cases.** Scores are accuracy/specificity/usefulness.
+**Passed so far: 78 of 15 genres, 32 of 30 use cases.** Scores are accuracy/specificity/usefulness.
 <!-- /progress -->
 
-## Genres (88)
+## Genres (89)
 
 | # | id | Tone | Goal | Status |
 | --- | --- | --- | --- | --- |
@@ -101,6 +101,7 @@ Every tone is UNTESTED until Onni has played it on the pedal.
 | 86 | three-finger-metal | Three-finger melodic metal | Fast triplets with three fingers that cut like a pick: a compressed bass with punch in the mids and highs, into an EBS amp with a little growl, clear between drums and guitars. | passed, UNTESTED (8/8/8) |
 | 87 | sub-grunge | Detuned grunge with a low layer | Detuned riffs with thunder under them: a big valve amp that starts to break up, and a second, darker low layer beside it, with a little of the octave below, that you feel more than hear. | passed, UNTESTED (8/8/8) |
 | 88 | shoegaze | Shoegaze drive under a wall | An angry overdrive that never lets go of the low end, with a crisp top, so that a moving bass line holds up a wall of blurred guitars. | passed, UNTESTED (8/8/8) |
+| 89 | downtempo | French downtempo, bass on a guitar amp | A muted hollow-body bass through a guitar amp: mostly middle, a dry click in front, and only a little deep bass, for slow lounge grooves. | passed, UNTESTED (9/8/8) |
 
 ## Use cases (41)
 
