@@ -1,0 +1,46 @@
+{
+  "id": "space-rock",
+  "kind": "genre",
+  "name": "Space rock, fuzz laid over a clean bass",
+  "goal": "Two basses in one: a clean, very low, rounded bass that carries chords, and a heavy fuzz with a low boost laid on top of it like a second take in a noisy basement.",
+  "status": "UNTESTED",
+  "patchName": "Fuzz Funeral",
+  "note": "UNTESTED. The interviewer hears fuzzed-out bass all through Lost Meaning and in the intro of Fear of Being Fixed. For a clean part switch slots 1 and 2 off together, because they are one pedal.",
+  "references": [
+    {"song": "Lost Meaning", "artist": "Cloakroom", "year": 2022, "player": "Bobby Markos"},
+    {"song": "Fear of Being Fixed", "artist": "Cloakroom", "year": 2022, "player": "Bobby Markos"}
+  ],
+  "sources": [
+    {"n": 1, "type": "interview", "title": "Cloakroom's Bobby Markos on Dissolution Wave's glued headstocks and strategic fuzz (Gregory Adams, Gut Feeling, 2022)", "url": "https://buttondown.com/GutFeeling/archive/cloakrooms-bobby-markos-on-dissolution-waves", "opened": "2026-12-21"},
+    {"n": 2, "type": "interview", "title": "Cloakroom Unveil 'Natural Unnatural' Approach to Shoegaze (Mike Hranica, CLRVYNT, 2016)", "url": "https://clrvynt.com/cloakroom-interview/", "opened": "2026-12-21"},
+    {"n": 3, "type": "article", "title": "Cloakroom: Dissolution Wave, a review (Phil, Sonic Abuse, 2022)", "url": "https://sonicabuse.com/cloakroom-dissolution-wave-cd-review/", "opened": "2026-12-21"},
+    {"n": 4, "type": "article", "title": "Cloakroom: Dissolution Wave, a review (Richard Murray, The Sleeping Shaman, 2022)", "url": "https://thesleepingshaman.com/reviews/cloakroom-dissolution-wave/", "opened": "2026-12-21"}
+  ],
+  "claims": [
+    {"label": "CONFIRMED", "text": "On Dissolution Wave he would track everything clean first. Then the fuzz was overdubbed, down in the basement in front of the bass cabinet, to catch its presence and noise.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "The fuzz of these two songs is a custom pedal called the Fuzz Funeral. It is like a Big Muff with a bass boost, and he used it with his 1974 Gibson Ripper.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "For these two songs he thinks the amp was the studio's Orange head, into an Ampeg 8x10. He also used an Acoustic 370 a lot on the album.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "In 2016 he said that he plays a lot of chords, with a heavy fuzz and an amp that can make really low, rounded tones.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "One reviewer hears a churning bass that holds the listener in place in Lost Meaning. Another hears Fear of Being Fixed as tuned down, coiling into a dense mass.", "sources": [3, 4]},
+    {"label": "MY GUESS", "text": "Zoom's Big Muff and a separate low boost for the Fuzz Funeral.", "sources": []},
+    {"label": "MY GUESS", "text": "Zoom's Acoustic 370 for the amp, because there is no Orange on this pedal.", "sources": []},
+    {"label": "MY GUESS", "text": "Pick or fingers, and which strings. We found nothing about either.", "sources": []},
+    {"label": "MY GUESS", "text": "How much clean bass is heard beside the fuzz in the mix, and all settings.", "sources": []}
+  ],
+  "slots": [
+    {"effect": "new-york-muff-fuzz", "why": "The second take. SUSTAIN stays high, near its 70, because the fuzz is a heavy one. BALANCE comes down from 100 to 50: half is the clean take, half the fuzz over it. TONE comes down from 55, so that it growls under the guitars and doesn't hiss over them.", "values": {"SUSTAIN": 72, "TONE": 44, "BALANCE": 50, "VOL": 62}},
+    {"effect": "low-eq", "why": "The bass boost of his pedal, which a Big Muff doesn't have. It comes after the fuzz, so that it adds weight and no more distortion. It lifts the clean half as well, so it is only 3, half of its starting value.", "values": {"TYPE": "SHELF", "FREQ": "80 Hz", "GAIN": 3, "VOL": 80}},
+    {"effect": "ac-370", "why": "The amp he used a lot. BASS stays at 50, because slot 2 has the low boost. GAIN is under its 20 and TREBLE goes down from 50 for a clean, rounded sound. MID goes up at 500 Hz, where a Big Muff is hollow and where the upper notes of a chord are.", "values": {"BASS": 50, "MID-FREQ": "500 Hz", "MID": 62, "TREBLE": 36, "GAIN": 16, "BRIGHT": "OFF", "VOL": 50, "BLEND": 100}},
+    {"effect": "room-reverb", "why": "The basement around the cabinet. It is low in the mix, so you notice it mostly when a note stops.", "values": {"PRE DLY": 8, "DECAY": 12, "MIX": 16, "TAIL": "OFF"}}
+  ],
+  "overflow": {"risk": "medium", "note": "A fuzz, an amp and a reverb (MY GUESS). If the pedal says PROCESS OVERFLOW, leave the reverb out."},
+  "play": [
+    "Play chords of two notes, a root and the fifth or octave above it. With the fuzz on, leave out thirds, because they turn to noise (our advice).",
+    "Lost Meaning: keep the riff churning. Let the notes run into each other, and hit no harder on the loud parts (our advice).",
+    "Fear of Being Fixed: the interviewer singles out the fuzzed bass of the intro, so start with everything on. Stay slow, and let each note grow into the next (our advice)."
+  ],
+  "myBass": "Both pickups, tone knob half open. One reviewer hears a song as tuned down. Your low B should reach those notes without retuning (MY GUESS). Play the roots there one at a time, and chords from the A string up.",
+  "tooMuddy": {"text": "Takes the added low end away and leaves the fuzz as it is.", "slot": 2, "knob": "GAIN", "value": 0},
+  "tooThin": {"text": "More of the clean take, which has the real lows.", "slot": 1, "knob": "BALANCE", "value": 36},
+  "review": {"result": "PASS", "attempt": 2, "date": "2026-12-22", "scores": {"accuracy": 8, "specificity": 8, "usefulness": 8}, "objection": "He overdubbed the fuzz in front of the cabinet to catch its presence and noise, but two knobs in the patch make it darker.", "weakest": "TREBLE 36 on the amp comes on top of TONE 44 on the fuzz, so there are two cuts of the top in a row.", "changedAfter": "Wording only: the note says who hears the fuzz where, and that nothing was found about pick or strings."}
+}

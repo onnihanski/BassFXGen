@@ -1,0 +1,51 @@
+{
+  "id": "flamenco",
+  "kind": "genre",
+  "name": "Flamenco bass played like a guitar",
+  "goal": "A picked bass that speaks as clearly as the guitar beside it: every accent stands out, quiet notes stay quiet, and fast runs an octave under the guitar never blur.",
+  "status": "UNTESTED",
+  "patchName": "Octave Below",
+  "note": "UNTESTED. There is no compressor on purpose: loud and soft are up to your hand. Turn the volume down before the first hard accent.",
+  "references": [
+    {"song": "Monasterio de sal", "artist": "Paco de Lucía", "year": 1981, "player": "Carles Benavent"},
+    {"song": "Don", "artist": "Carles Benavent", "year": 2011, "player": "Carles Benavent"}
+  ],
+  "sources": [
+    {"n": 1, "type": "interview", "title": "Carles Benavent, the interview (Expoflamenco, in Spanish)", "url": "https://expoflamenco.com/revista/?p=75380", "opened": "2026-12-21"},
+    {"n": 2, "type": "interview", "title": "Carles Benavent: Jazz, Flamenco and Blues (Bruce Lindsay, All About Jazz, 2013)", "url": "https://www.allaboutjazz.com/carles-benavent-jazz-flamenco-and-blues-carles-benavent-by-bruce-lindsay.php", "opened": "2026-12-21"},
+    {"n": 3, "type": "interview", "title": "Carles Benavent: Always be ready for what's to come (Alberto Valle, The New Barcelona Post, 2026, machine-translated)", "url": "https://www.thenewbarcelonapost.com/en/carles-benavent-always-ready-for-what-comes/", "opened": "2026-12-21"},
+    {"n": 4, "type": "article", "title": "Carles Benavent: Un, Dos, Tres..., a review (Bruce Lindsay, All About Jazz, 2013)", "url": "https://www.allaboutjazz.com/un-dos-tres-carles-benavent-bebyne-records-review-by-bruce-lindsay", "opened": "2026-12-21"}
+  ],
+  "claims": [
+    {"label": "CONFIRMED", "text": "He plays with a pick, and he copied guitarists more than bassists, so his bass came out like a guitar.", "sources": [1, 2, 3]},
+    {"label": "CONFIRMED", "text": "He learned by copying Eric Clapton and Jimi Hendrix.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "He says that the pick gives a special clarity, and that a different sound came out when the two blended.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "He played some of Paco's phrases with him, an octave lower.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "Accents always have to be clear in flamenco, he says: you can't miss a single one.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "Monasterio de sal grew out of a duet of bass and guitar, one of the first things the two played together.", "sources": [1, 3]},
+    {"label": "CONFIRMED", "text": "The interviewer describes the pick together with the fingers of the right hand, and a left hand that changes between chords and single notes.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "His basses since 2003 are made to order: a short neck, narrow mandolin frets and five strings with a high C instead of a low B. People tell him that it sounds like a fretless.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "To him that bass is very dynamic, and that is very important for flamenco.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "Don has no guitar beside the bass, only Roger Blàvia's drums and percussion. A reviewer hears it as a bouncy and vibrant tribute to the percussionist Don Alias.", "sources": [4]},
+    {"label": "CONFIRMED", "text": "He took the frets off after hearing Jaco Pastorius, and went back to frets when he added the fifth string.", "sources": [2]},
+    {"label": "MY GUESS", "text": "What he played in 1981. No source gives the years of these changes, so it may have been a fretless.", "sources": []},
+    {"label": "MY GUESS", "text": "That the made-to-order five-string is on Don. The album is from 2011 in one source and from 2013 in a review by the same writer. Both are after he got the first of them.", "sources": []},
+    {"label": "MY GUESS", "text": "No amp, effect or string is named in any of the sources, so the whole chain is our own way to the sound he describes.", "sources": []}
+  ],
+  "slots": [
+    {"effect": "low-eq", "why": "A short-scale bass with a high C and no low B has less weight at the bottom (MY GUESS). This filter takes the deepest thump off your longer strings, so that fast runs stay light.", "values": {"TYPE": "HPF", "FREQ": "60 Hz", "GAIN": 0, "VOL": 84}},
+    {"effect": "ebh360", "why": "A clean amp for the clear attack. DRIVE goes from 20 to 0 and there is no compressor, so that accents stay as big as you play them. MID +3 lifts the note itself. TREBLE +2 only adds a little air to the pick, as it works very high up on the original amp (MY GUESS for Zoom's knob), and BRIGHT stays at its 30. BASS comes down from 2.5, because the line is a melody.", "values": {"BASS": 0, "MID": 3, "TREBLE": 2, "BRIGHT": 30, "DRIVE": 0, "VOL": 60, "CHARA": "OFF", "BLEND": 100}},
+    {"effect": "bass-parametric-eq", "why": "The singing upper middle that people take for a fretless (MY GUESS). It is also where the front of a picked note is, so fast runs keep their edges. That it leaves room for the body of the guitar is MY GUESS too. Q 0.7 keeps it wide, so that no single note jumps out.", "values": {"FREQ": "1.0 kHz", "Q": 0.7, "GAIN": 4, "VOL": 76}},
+    {"effect": "room-reverb", "why": "A small, hard room, as if the two of you sat close together. MIX comes far down from 60 and DECAY from 10, so that the runs don't blur.", "values": {"PRE DLY": 4, "DECAY": 7, "MIX": 18, "TAIL": "OFF"}}
+  ],
+  "overflow": {"risk": "low", "note": "Two EQs, a clean amp and a small room."},
+  "play": [
+    "Hold the pick loosely and play near the bridge. Dig in only on the accents of the rhythm, and let everything else be half as loud (our advice).",
+    "Monasterio de sal: play it as a conversation. Answer the guitar, leave gaps, and take its phrase an octave lower when you play together.",
+    "Don: only drums and percussion play beside you here, so you fill the room of the guitar too. Keep it bouncy. Use the pick for lines, and add two fingers for chords on the high strings (our advice)."
+  ],
+  "myBass": "Bridge pickup with a little of the neck one, tone knob nearly open. Use your upper four strings; the low B stays silent. Playing higher up the neck gives a tighter, more guitar-like note (our advice).",
+  "tooMuddy": {"text": "Less low end from the amp, where the E and A strings pile up beside a guitar.", "slot": 2, "knob": "BASS", "value": -4},
+  "tooThin": {"text": "Moves the same boost down into the body of the notes, where your upper strings have it.", "slot": 3, "knob": "FREQ", "value": "500 Hz"},
+  "review": {"result": "PASS", "attempt": 3, "date": "2026-12-22", "scores": {"accuracy": 8, "specificity": 8, "usefulness": 8}, "objection": "A high-pass, a clean amp, a lift at 1 kHz and a small room would suit other clean picked melodies too. No source names his amp or EQ, so the link to flamenco is in the pick, the missing compressor and the playing advice.", "weakest": "That 1 kHz is what makes people hear a fretless is a guess. That voice may sit lower, around 600 to 800 Hz.", "changedAfter": "Wording only: the claim about the bottom of his bass is marked as a guess, and the advice on where to play is less exact."}
+}
