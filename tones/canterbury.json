@@ -1,0 +1,56 @@
+{
+  "id": "canterbury",
+  "kind": "genre",
+  "name": "Canterbury fuzz bass, riff and solo",
+  "goal": "A scouring fuzz bass that stands up to an electric organ in the riff, and one switch that lifts the same sound an octave, for solos that people take for a guitar.",
+  "status": "UNTESTED",
+  "patchName": "Double Speed",
+  "note": "UNTESTED. Slot 1 is the solo switch: off for riffs, on for the high lead. One note at a time, or the shifter stumbles.",
+  "references": [
+    {"song": "Hibou, Anemone and Bear", "artist": "Soft Machine", "year": 1969, "player": "Hugh Hopper"},
+    {"song": "Hopper Tunity Box", "artist": "Hugh Hopper", "year": 1977, "player": "Hugh Hopper"}
+  ],
+  "sources": [
+    {"n": 1, "type": "interview", "title": "An interview with Hugh Hopper (Beppe Colli, Clouds and Clocks, 1999)", "url": "https://cloudsandclocks.net/hhopper_interview99/", "opened": "2026-12-21"},
+    {"n": 2, "type": "interview", "title": "Roy Babbington on Soft Machine (Andrew Jones, DownBeat, 2018)", "url": "https://downbeat.com/news/detail/bassist-roy-babbington-soft-machine", "opened": "2026-12-21"},
+    {"n": 3, "type": "reference", "title": "Hopper Tunity Box (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Hopper_Tunity_Box", "opened": "2026-12-21"},
+    {"n": 4, "type": "interview", "title": "Hugh Hopper (Mark Bloch, New York, 1998)", "url": "https://disco-robertwyatt.com/images/Robert/interviews/Panmodern_1998/index.htm", "opened": "2026-12-21"},
+    {"n": 5, "type": "article", "title": "Fricke's Picks: The Soft Machinist (David Fricke, Rolling Stone)", "url": "https://www.rollingstone.com/music/music-news/frickes-picks-the-soft-machinist-64574/", "opened": "2026-12-21"},
+    {"n": 6, "type": "reference", "title": "Hugh Hopper, Soft Machine Two fuzz (Basschat, player forum, 2013)", "url": "https://www.basschat.co.uk/topic/203192-hugh-hopper-soft-machine-two-fuzz/", "opened": "2026-12-21"},
+    {"n": 7, "type": "reference", "title": "Soft Machine style fuzz (TalkBass, player forum, 2014)", "url": "https://www.talkbass.com/threads/soft-machine-style-fuzz.849477/", "opened": "2026-12-21"}
+  ],
+  "claims": [
+    {"label": "CONFIRMED", "text": "Hopper first used fuzz because the organist, Mike Ratledge, suggested it for the second Soft Machine album, Volume Two of 1969. The bass parts in Ratledge's pieces had to stand up to the keyboards.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "The early band played through big Marshall amps, with fuzz bass and fuzz organ.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "In his first band he played with a pick. He gave it up for his fingers around the time of the third album, so after Hibou, Anemone and Bear.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "Ratledge wanted a strong melody or a counter-line to his organ. Hopper says that fuzz gives a much more powerful and more linear sound, and that the bass lines were mostly riffs.", "sources": [4]},
+    {"label": "CONFIRMED", "text": "Rolling Stone calls his fuzz tone scouring and his sound brutally distinctive.", "sources": [5]},
+    {"label": "CONFIRMED", "text": "On Hopper Tunity Box, what sounds like guitar solos and themes is bass, recorded and then speeded up to double speed. He says that there is almost no guitar on the record. He built it up from the bass, played to a click.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "In the title track recorders play the theme. The riff under it is electric organ, electric piano and two tracks of bass. After that a double-speed fuzz bass plays.", "sources": [3]},
+    {"label": "CONFIRMED", "text": "Roy Babbington, who took his place in the band, says that Hopper was one of the first bass guitarists with a personality that you recognize, and that Hopper's effects on the bass were always important to him, Babbington.", "sources": [2]},
+    {"label": "DISPUTED", "text": "Which fuzz box he used. On two player forums some players name a Shaftesbury Duo Fuzz, a relative of the Super Fuzz, and one says that Hopper confirmed it in an interview that is no longer online. Two others guess a Tone Bender.", "sources": [6, 7]},
+    {"label": "DISPUTED", "text": "The sound of the record. Players on a forum hear the fuzz there as direct, or as clean and fuzz mixed. In a French TV film of Hibou, Anemone and Bear one of them sees a P-bass, a fuzz and a Marshall head with a 4x12 cabinet. We haven't seen the film.", "sources": [7]},
+    {"label": "MY GUESS", "text": "Zoom's BASS OCTAVE FUZZ for it. The Super Fuzz family adds an octave above, and this is the only fuzz of the pedal that does so.", "sources": []},
+    {"label": "MY GUESS", "text": "The P-bass on the record. It is only seen in the TV film. No source names his strings.", "sources": []},
+    {"label": "MY GUESS", "text": "Zoom's Bassman model for the Marshall. The pedal has no Marshall, and this is its big valve head.", "sources": []},
+    {"label": "MY GUESS", "text": "The octave up in place of double speed. Double tape speed also makes the notes twice as fast and shorter; the pedal can only move the pitch.", "sources": []},
+    {"label": "MY GUESS", "text": "That the fuzz is on the record of Hibou, Anemone and Bear too. The interview names it for the pieces that Ratledge wrote for that album, not for one song. All settings are ours too.", "sources": []}
+  ],
+  "slots": [
+    {"effect": "bass-mono-pitch-shifter", "why": "Double speed: one octave up. SHIFT goes from -12 to 12 and BALANCE from 50 to 100, because on tape the low note was gone too. It is before the fuzz, so that the fuzz makes one clean, singing buzz of it. TONE comes down a little from 7, to keep the lifted note round.", "values": {"SHIFT": 12, "FINE": 0, "TONE": 6, "BALANCE": 100}},
+    {"effect": "bass-octave-fuzz", "why": "It stands in for the fuzz that Ratledge suggested. FUZZ goes up from 34 and DRY down from 48, so that the fuzz leads and the plain note only keeps the pitch of the riff clear. BOOST comes down from 73, for less spitting on hard notes. TONE is a little under its 50, because the octave above the note makes enough edge by itself.", "values": {"BOOST": 62, "TONE": 42, "FUZZ": 62, "DRY": 34}},
+    {"effect": "bass-parametric-eq", "why": "The place where an organ and a fuzz bass meet. A broad lift there keeps the bass as loud as the keys, for the ear, without more low end (the frequency is MY GUESS). It is after the fuzz, so that it lifts the finished sound.", "values": {"FREQ": "630 Hz", "Q": 0.8, "GAIN": 5, "VOL": 76}},
+    {"effect": "b-man100", "why": "The big valve head. GAIN is well under its 55, so that the fuzz makes the dirt and the amp doesn't blur the low riffs. TREBLE comes down from 63, because a stack of 12-inch speakers rounds the fuzz off. BASS is a little up from 50, for what the fuzz takes away. MID is a little up at 800 Hz, moved from 250 Hz, just over the lift of slot 3.", "values": {"BASS": 54, "MID-FREQ": "800 Hz", "MID": 62, "TREBLE": 52, "GAIN": 40, "DEEP": "OFF", "VOL": 56, "BLEND": 100}}
+  ],
+  "overflow": {"risk": "medium", "note": "A shifter, a fuzz, an EQ and an amp (MY GUESS). If the pedal shows PROCESS OVERFLOW, remove slot 1 and play the solos high on the neck."},
+  "play": [
+    "Hibou, Anemone and Bear: slot 1 off, and use a pick, as he did in those years. Play the riff exactly together with the keyboard, so that the two become one sound (our advice).",
+    "Let every note sound until the next one, as on an organ, and play one note at a time (our advice).",
+    "Hopper Tunity Box: fingers, and slot 1 off for the riff. For the solo step on slot 1, play in the middle of the neck and play quick notes: on tape everything was twice as fast. If the solo is thin, turn TONE of slot 1 down to 4 (our advice).",
+    "Mute the strings that you don't play. A fuzz makes every small noise loud."
+  ],
+  "myBass": "P-type or neck pickup, tone knob half closed, which makes the fuzz sing. Fingers rest on the low B when you don't use it.",
+  "tooMuddy": {"text": "Less bottom under the thick fuzz.", "slot": 4, "knob": "BASS", "value": 40},
+  "tooThin": {"text": "More bottom under the fuzz, for a band without a second low instrument.", "slot": 4, "knob": "BASS", "value": 68},
+  "review": {"result": "BLOCKED", "attempt": 4, "date": "2026-12-22", "scores": {"accuracy": 7, "specificity": 9, "usefulness": 8}, "objection": "A confirmed claim joins two remarks that do not belong together: Hopper said that the bass lines were mostly riffs about the later band, not about the fuzz parts of 1969, and the riff half of the tone leans on it.", "weakest": "Slot 3 and the amp both lift nearly the same middle, 630 and 800 Hz, which risks a nasal fuzz.", "reason": "Four reviews, best 8/7/8 and 7/9/8. The settings held up at the end, but a quote was used in the wrong place, and the rules allow no fifth review."}
+}
