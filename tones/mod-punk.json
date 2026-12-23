@@ -1,0 +1,54 @@
+{
+  "id": "mod-punk",
+  "kind": "genre",
+  "name": "Mod punk, melody with a low shadow",
+  "goal": "A bright, melodic bass that carries a trio next to a loud guitar: a P-type bass with Rotosound strings, direct and through an amp at once, with an octave you switch on under the big long notes.",
+  "status": "UNTESTED",
+  "patchName": "Eton Rifles",
+  "note": "UNTESTED. Slot 1 is a footswitch effect: on for the long notes of The Eton Rifles, off for Tube Station. It follows best from the open A string up; on the low E it can wobble.",
+  "references": [
+    {"song": "The Eton Rifles", "artist": "The Jam", "year": 1979, "player": "Bruce Foxton"},
+    {"song": "Down in the Tube Station at Midnight", "artist": "The Jam", "year": 1978, "player": "Bruce Foxton"}
+  ],
+  "sources": [
+    {"n": 1, "type": "engineer", "title": "Classic Tracks: The Jam 'The Eton Rifles' (Richard Buskin, Sound On Sound, 2007)", "url": "https://www.soundonsound.com/techniques/classic-tracks-jam-eton-rifles", "opened": "2026-12-21"},
+    {"n": 2, "type": "interview", "title": "Bruce Foxton of The Jam (Henry Yates, Guitar World, 2023)", "url": "https://guitarworld.com/features/bruce-foxton-from-the-jam", "opened": "2026-12-21"},
+    {"n": 3, "type": "interview", "title": "Bruce Foxton of The Jam's 11 career-defining songs (Rich Chamberlain, MusicRadar, 2023)", "url": "https://www.musicradar.com/news/bruce-foxton-of-the-jams-11-career-defining-songs-start-isnt-exactly-the-same-as-taxman-otherwise-im-sure-paul-mccartney-would-have-thought-about-suing-us", "opened": "2026-12-21"},
+    {"n": 4, "type": "interview", "title": "How The Jam's Town Called Malice became a bass classic (Tom Poak, Guitar World, 2023)", "url": "https://guitarworld.com/features/how-the-jams-town-called-malice-turned-a-cheeky-motown-steal-into-a-bona-fide-bass-classic", "opened": "2026-12-21"},
+    {"n": 5, "type": "reference", "title": "The Kit (Kevin Lock, The Jam information site)", "url": "https://thejam.org.uk/home/the-other-stuff/the-kit", "opened": "2026-12-21"},
+    {"n": 6, "type": "interview", "title": "Bruce Foxton's top 5 tips for bassists (MusicRadar, 2016)", "url": "https://www.musicradar.com/news/guitars/bruce-foxtons-top-5-tips-for-bassists-640075", "opened": "2026-12-21"}
+  ],
+  "claims": [
+    {"label": "CONFIRMED", "text": "In the time of The Eton Rifles (1979) the bass was recorded both direct and through an amp.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "The producer, Vic Coppersmith-Heaven, says that by then they had moved into a stage of doubling up the bass. Foxton played his live take and then came into the control room to drop subsonic notes into the track. That gave a depth that one hard-hitting take didn't always have.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "In the same period they sometimes overdubbed the whole bass, or only the notes that lacked impact.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "The producer says that it wasn't easy to get the sound out of the band's Rickenbackers, Paul Weller's guitar and Foxton's bass, because they hit them so hard. It was so more in the early days than later.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "Around All Mod Cons, the album of Tube Station, Foxton changed from the Rickenbacker to a Fender Precision and stayed with it. He says that it has a more punchy bottom end.", "sources": [2, 3, 4]},
+    {"label": "CONFIRMED", "text": "He has used Rotosound strings from the first day. He likes the top end that they give him, because his melodic lines need clarity. The gear list has the strings too, and calls the Precision the bass he used most in The Jam.", "sources": [4, 5]},
+    {"label": "CONFIRMED", "text": "A gear list of the band gives him a 100-watt Marshall with cabinets of four 12-inch speakers, without years. It also lists an Epiphone Rivoli, used in the studio for a more conventional bass sound.", "sources": [5]},
+    {"label": "CONFIRMED", "text": "Later he used Ashdown or Marshall for years, and Ampeg for a while.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "He didn't want to play only the root notes, but to put some melody into the songs.", "sources": [6]},
+    {"label": "MY GUESS", "text": "That the bass on both songs is the Precision. He says that he stayed with it after All Mod Cons. But the article about The Eton Rifles names only the Rickenbacker, when it tells how the band was recorded in general, and the Rivoli was also used in the studio.", "sources": []},
+    {"label": "MY GUESS", "text": "That his Rotosounds were roundwounds.", "sources": []},
+    {"label": "MY GUESS", "text": "Which notes were the subsonic ones, whether they are on this song, and that an octave below is the right way to copy them. No source puts them on Tube Station.", "sources": []},
+    {"label": "MY GUESS", "text": "How much direct sound and how much amp. The source gives no ratio; we took half and half.", "sources": []},
+    {"label": "MY GUESS", "text": "Zoom's Bassman model for the Marshall. The pedal has no Marshall.", "sources": []},
+    {"label": "MY GUESS", "text": "That he played these songs with a pick. The sources we opened don't say.", "sources": []},
+    {"label": "MY GUESS", "text": "All settings. No source gives any.", "sources": []}
+  ],
+  "slots": [
+    {"effect": "bass-analog-octaver", "why": "The subsonic notes. He dropped them in one by one, so step on this slot only where a note should be bigger. OCT1 comes well down from 65, so that it is weight under the note and not a second bass. OCT2, two octaves down, is at 0, because one octave is depth enough. DRY is full, so your bright strings go on untouched. It is first, because an octaver follows a plain bass best.", "values": {"OCT1": 32, "OCT2": 0, "MOD": 0, "DRY": 100}},
+    {"effect": "b-man100", "why": "The loud amp, mixed with the direct bass, because both were recorded (half and half is MY GUESS). BASS goes up a little from 50 for the punchy bottom end that he changed to the Precision for; it also fills the low E, where the octave is weak. MID-FREQ moves from 250 to 630 Hz and MID goes up from 55, so that the melody is heard next to a loud guitar. TREBLE goes up from 63 for the clear top end that he wants from his strings. GAIN comes down from 55, so that only hard strokes bark.", "values": {"BASS": 56, "MID-FREQ": "630 Hz", "MID": 68, "TREBLE": 72, "GAIN": 42, "DEEP": "OFF", "VOL": 56, "BLEND": 50}}
+  ],
+  "overflow": {"risk": "low", "note": "One octaver and one amp (MY GUESS)."},
+  "play": [
+    "Pick, hard and even, between the pickup and the bridge (our advice).",
+    "Tube Station: switch slot 1 off. Keep the line running and play it as a tune, not as root notes (our advice).",
+    "The Eton Rifles: switch slot 1 on for the long notes, hit them hard and hold them. Switch it off again for the moving parts (our advice).",
+    "One note at a time. An octaver stumbles over two notes at once."
+  ],
+  "myBass": "P-type or neck pickup, tone knob open. Roundwounds that still ring help (our advice). Stay off the low B here: the octave under it is far too low for the pedal to follow and for a speaker to play.",
+  "tooMuddy": {"text": "Much less octave, for a room that booms by itself.", "slot": 1, "knob": "OCT1", "value": 15},
+  "tooThin": {"text": "More body from the amp under the bright middle.", "slot": 2, "knob": "BASS", "value": 70},
+  "review": {"result": "BLOCKED", "attempt": 4, "date": "2026-12-22", "scores": {"accuracy": 8, "specificity": 8, "usefulness": 7}, "objection": "The octave, the only thing that sets this patch apart, is tied to long notes in The Eton Rifles, but no source describes long bass notes there. With the octave off, as the patch asks for Tube Station, one of the two songs is only a half-blended Bassman.", "weakest": "The too-muddy tweak lowered the octave, so it did nothing when slot 1 is off. Slot 2 BASS 42 would work in both states.", "reason": "Four reviews, best 8/8/7. The sources give one studio detail, single low notes dropped into the track, that an octave pedal can only copy roughly, and no source says which notes they were."}
+}
