@@ -1,0 +1,46 @@
+{
+  "id": "gospel",
+  "kind": "genre",
+  "name": "Modern gospel, deep and polished",
+  "goal": "A very deep but clear bass for church grooves in flat keys: weight at 100 Hz, soft finger noise in the upper middle, and a fine top that lets runs and chords speak.",
+  "status": "UNTESTED",
+  "patchName": "Sunday Deep",
+  "note": "UNTESTED. The low boost is large. On small speakers or headphones turn GAIN in slot 2 down first, before you turn the volume down.",
+  "references": [
+    {"song": "We Don't Need No Bass", "artist": "Andrew Gouché", "year": 2015, "player": "Andrew Gouché"},
+    {"song": "Secret Place", "artist": "Andrew Gouché with Fred Hammond", "year": 2015, "player": "Andrew Gouché"}
+  ],
+  "sources": [
+    {"n": 1, "type": "interview", "title": "Groove Clinic: An Interview with Andrew Gouche (Ryan Madora, No Treble, 2012)", "url": "https://www.notreble.com/buzz/2012/05/03/groove-clinic-an-interview-with-andrew-gouche/", "opened": "2026-12-21"},
+    {"n": 2, "type": "interview", "title": "Out Front: An Interview with Andrew Gouché (Kevin Johnson, No Treble, 2015)", "url": "https://www.notreble.com/buzz/2015/06/18/out-front-an-interview-with-andrew-gouche/", "opened": "2026-12-21"},
+    {"n": 3, "type": "interview", "title": "Andrew Gouche on Chaka Khan and Prince (Jon D'Auria, Guitar World, 2026, from Bass Player, 2013)", "url": "https://www.guitarworld.com/artists/bassists/andrew-gouche-chaka-khan-prince", "opened": "2026-12-21"},
+    {"n": 4, "type": "article", "title": "Blessed Assurance: Andrew Gouché's Farewell To Joel Smith (E.E. Bradman, Bass Magazine)", "url": "https://bassmagazine.com/issues/issue-1/blessed-assurance-andrew-gouches-farewell-to-joel-smith/", "opened": "2026-12-21"}
+  ],
+  "claims": [
+    {"label": "CONFIRMED", "text": "For his signature MTD bass he names three points: a boost of the bass at 100, a mid scoop from 1 to 3k and a boost at 6k for treble.", "sources": [1]},
+    {"label": "CONFIRMED", "text": "He says that his tone is one of the main reasons why Prince called him, and that Prince had never heard bass as deep.", "sources": [3]},
+    {"label": "CONFIRMED", "text": "He tunes a whole step down, to D. His friend Joel Smith, another gospel bassist, tuned to E flat, and he wanted to go lower. Many gospel songs are in flat keys like E flat, A flat and B flat.", "sources": [1, 4]},
+    {"label": "CONFIRMED", "text": "Most of his solo album is on a six-string MTD, and he also names his four-string for We Don't Need No Bass. Its title comes from churches where he was told that a bass was not needed.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "Secret Place is by Fred Hammond, who is a guest on it. He kept some of the keyboards and drums of a live recording from 2003 and recorded everything else again.", "sources": [2]},
+    {"label": "CONFIRMED", "text": "He is self-taught and learned in church. He wants to groove and be funky, even at 160 beats a minute.", "sources": [1, 2]},
+    {"label": "MY GUESS", "text": "The sizes, the widths and the shape of the three moves. He gives places, not amounts.", "sources": []},
+    {"label": "MY GUESS", "text": "That the two songs have this setting. He gives the three points for his signature bass, in 2012, and names no song.", "sources": []},
+    {"label": "MY GUESS", "text": "The compressor. No source names one, nor an amp for these songs, so the patch has no amp model.", "sources": []}
+  ],
+  "slots": [
+    {"effect": "multiband-compressor", "why": "Holds low drops and high runs at one level, each in its own band (MY GUESS). COMP is low so that a soft ghost note stays soft. It comes before the boosts, so that they don't push it.", "values": {"COMP": 34, "LOTHR": 36, "HITHR": 52, "VOL": 40}},
+    {"effect": "bass-parametric-eq", "why": "His boost of the bass at 100. A low Q makes it wide. The lowest notes get their weight mostly from the overtone near 100 Hz, and the ground note itself is lifted only a little. VOL is down to make room for it.", "values": {"FREQ": "100 Hz", "Q": 0.8, "GAIN": 5, "VOL": 74}},
+    {"effect": "bass-parametric-eq", "why": "His mid scoop from 1 to 3k, centred between the two. It softens the clack of fingers and frets in fast runs, and leaves some room for the consonants of the singers (MY GUESS for the reason).", "values": {"FREQ": "2.0 kHz", "Q": 1, "GAIN": -5, "VOL": 80}},
+    {"effect": "bass-parametric-eq", "why": "His boost at 6k, at the nearest step of the pedal. A peak and not a shelf, so that the lift lands at 6 kHz and not in the hiss above it (MY GUESS). It brings back the fine front of the string after the scoop.", "values": {"FREQ": "6.3 kHz", "Q": 1, "GAIN": 5, "VOL": 78}}
+  ],
+  "overflow": {"risk": "low", "note": "A compressor and three EQ bands."},
+  "play": [
+    "Fingers over the neck pickup for the groove, closer to the bridge for a run (our advice). End the run early enough to land on the one.",
+    "Secret Place: long notes and few of them. Drop to the low string only when the choir lifts (our advice).",
+    "We Don't Need No Bass: learn the melody high on the neck first, then find it again on the lowest strings. The idea comes from him: he works out on four strings what he first plays on six."
+  ],
+  "myBass": "Your five strings reach low B, so you don't have to tune down for E flat or D. If you like the slack feel, try the whole bass a half step down. Both pickups, tone knob fully open, fresh strings.",
+  "tooMuddy": {"text": "Less of the boost at 100 Hz, for a boomy hall.", "slot": 2, "knob": "GAIN", "value": 2},
+  "tooThin": {"text": "Less scoop, so that the notes come forward in a loud band.", "slot": 3, "knob": "GAIN", "value": -2},
+  "review": {"result": "PASS", "attempt": 2, "date": "2026-12-22", "scores": {"accuracy": 8, "specificity": 8, "usefulness": 8}, "objection": "The boost at 100 Hz lifts the ground note of a low D by only about 1 dB. The weight of the lowest notes comes from their overtone, which is modest for a tone sold as very deep.", "weakest": "The mid scoop at Q 1: it is a dip at 2 kHz and hardly touches 1 and 3 kHz. Q 0.7 would cover the range that he names better.", "changedAfter": "Wording only: the reason for slot 2 corrected, and two playing tips marked or reworded."}
+}

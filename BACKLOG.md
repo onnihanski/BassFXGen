@@ -6,7 +6,7 @@ The first 15 use cases are the original list; 15 more were added to reach 30.
 Every tone is UNTESTED until Onni has played it on the pedal.
 
 <!-- progress -->
-**Passed so far: 83 of 15 genres, 32 of 30 use cases.** Scores are accuracy/specificity/usefulness.
+**Passed so far: 84 of 15 genres, 32 of 30 use cases.** Scores are accuracy/specificity/usefulness.
 <!-- /progress -->
 
 ## Genres (94)
@@ -25,7 +25,7 @@ Every tone is UNTESTED until Onni has played it on the pedal.
 | 10 | indie | Post-punk high line | Melodic pick lines high on the D and G strings that carry the hook, with analogue chorus and a very short echo to thicken them. | passed, UNTESTED (8/9/8) |
 | 11 | synthwave | Synthwave pulse | A sawtooth synth bass played on strings: each note opens bright and closes dark, quick enough for sixteenth notes, with some grit and a light polysynth chorus on top. | passed, UNTESTED (8/8/8) |
 | 12 | hip-hop | Neo-soul drag | Thick, muted, behind-the-beat low end from flatwounds through a small miked Ampeg only: round at the front, almost no top, squeezed gently afterwards. | passed, UNTESTED (8/8/8) |
-| 13 | gospel | Modern gospel | Clean, polished extended-range tone for runs, chords and low-B drops. | todo |
+| 13 | gospel | Modern gospel, deep and polished | A very deep but clear bass for church grooves in flat keys: weight at 100 Hz, soft finger noise in the upper middle, and a fine top that lets runs and chords speak. | passed, UNTESTED (8/8/8) |
 | 14 | disco | Disco chuck | Fat, chunky low notes with a nail click on the front, from a finger used like a pick, straight into the desk. The patch keeps it clean and punchy; your muting makes it short. | passed, UNTESTED (8/8/8) |
 | 15 | grunge | Grunge ripper | Warm, fuzzy, thumpy pick bass that fills out a clean guitar in the verse and still punches through the wall of guitars in the chorus, without changing the patch. | passed, UNTESTED (8/8/8) |
 | 16 | blues | Soul-blues combo | Soft-edged but clear valve-combo thump for late-60s electric blues, slow or funky: mostly the direct sound of a flatwound Jazz Bass, with a little small valve amp behind it, dry enough to groove. | BLOCKED: Failed four reviews. The sources disagree on how much amp is on the record, so more amp and less amp were each rejected in turn. |
