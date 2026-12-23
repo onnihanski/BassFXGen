@@ -9,7 +9,7 @@ Every tone is UNTESTED until Onni has played it on the pedal.
 **Passed so far: 68 of 15 genres, 32 of 30 use cases.** Scores are accuracy/specificity/usefulness.
 <!-- /progress -->
 
-## Genres (78)
+## Genres (79)
 
 | # | id | Tone | Goal | Status |
 | --- | --- | --- | --- | --- |
@@ -91,6 +91,7 @@ Every tone is UNTESTED until Onni has played it on the pedal.
 | 76 | retro-crunch | Flatwound crunch for retro rock | Flatwounds with the tone knob wide open, through a tube direct box and an old 50-watt Fender amp: mellow at the bottom, a little growl on top when you dig in, and a hard squeeze tucked under the finished sound. | passed, UNTESTED (8/8/8) |
 | 77 | detuned-chimes | Detuned chimes for drone jazz | Ringing harmonics on strings moved a quarter tone out of tune, grungy and ambient in equal parts: a bass that sounds like bells over a held cloud. | BLOCKED: Failed four reviews: usefulness stayed at 7. One patch could not be both the chime of the first song and the drone of the second. |
 | 78 | vibrato-fretless | Fretless with a seasick vibrato | A direct, fingered fretless line with a compressor and then a vibrato pedal: long, even notes that sway in pitch by themselves, with no amp and no chorus shimmer around them. | BLOCKED: Failed four reviews: usefulness stayed under 8. Nobody has heard how wide THE VIBE sways on the pedal, so its depth is a guess that needs a pedal test first. |
+| 79 | stadium-pop | Plectrum pulse for stadium pop | A picked pulse that lands exactly with the kick drum: a Precision through a clean Ampeg, level from note to note, with the front of the pick left open and no low boom behind it. | BLOCKED: Failed four reviews. No source describes how his bass sounds, so the patch stayed generic. |
 
 ## Use cases (41)
 
