@@ -6,10 +6,10 @@ The first 15 use cases are the original list; 15 more were added to reach 30.
 Every tone is UNTESTED until Onni has played it on the pedal.
 
 <!-- progress -->
-**Passed so far: 93 of 15 genres, 32 of 30 use cases.** Scores are accuracy/specificity/usefulness.
+**Passed so far: 94 of 15 genres, 32 of 30 use cases.** Scores are accuracy/specificity/usefulness.
 <!-- /progress -->
 
-## Genres (103)
+## Genres (104)
 
 | # | id | Tone | Goal | Status |
 | --- | --- | --- | --- | --- |
@@ -116,6 +116,7 @@ Every tone is UNTESTED until Onni has played it on the pedal.
 | 101 | space-rock | Space rock, fuzz laid over a clean bass | Two basses in one: a clean, very low, rounded bass that carries chords, and a heavy fuzz with a low boost laid on top of it like a second take in a noisy basement. | passed, UNTESTED (8/8/8) |
 | 102 | acid-jazz | Acid jazz, fingers in the verse and slap in the chorus | One woody, thick, low-middle sound for both halves of a song: busy fingers sit deep in the verse, and the slap of the chorus stays just as thick, with a soft wide shimmer on the pops. | passed, UNTESTED (8/8/8) |
 | 103 | tuareg-rock | Tuareg desert rock, dry fuzz with a body | A dry, raw bass that gives body to two galloping guitars: a clean short-scale thump kept whole in the middle, with a ragged old fuzz mixed in around it, and no echo or room at all. | passed, UNTESTED (8/8/8) |
+| 104 | heavy-post-punk | Heavy post-punk, one clean and one hot | A battering, dirty bass that is as loud as the guitars and still hits like a drum: a hot, broken-up preamp into a Fender amp that is giving way, and some clean signal kept beside both. | passed, UNTESTED (9/8/8) |
 
 ## Use cases (41)
 
