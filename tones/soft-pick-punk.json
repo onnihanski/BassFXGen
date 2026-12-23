@@ -1,0 +1,45 @@
+{
+  "id": "soft-pick-punk",
+  "kind": "genre",
+  "name": "Soft nylon pick for fast punk",
+  "goal": "Fast triplet punk lines with a thin nylon pick and a very light hand: round and even, carried by the middle and not by the click or the low end, so that the guitars and the voice sound bigger.",
+  "status": "UNTESTED",
+  "patchName": "Soft Punk",
+  "note": "UNTESTED. Turn the bass up and your hand down. If you play hard, the patch turns muddy and the pitch goes sharp.",
+  "references": [
+    {"song": "The Decline", "artist": "NOFX", "year": 1999, "player": "Fat Mike"},
+    {"song": "The Idiots Are Taking Over", "artist": "NOFX", "year": 2003, "player": "Fat Mike"},
+    {"song": "The Big Drag", "artist": "NOFX", "year": 2021, "player": "Fat Mike"}
+  ],
+  "sources": [
+    {"n": 1, "type": "interview", "title": "Fat Mike of NOFX (Gregory Adams, Guitar World, 2022)", "url": "https://www.guitarworld.com/features/fat-mike-nofx-double-album", "opened": "2026-12-21"},
+    {"n": 2, "type": "interview", "title": "Fat Mike: I'll throw in a cool bassline every now and again (Jonathan Horsley, MusicRadar, 2021)", "url": "https://musicradar.com/news/fat-mike-interview-ill-throw-in-a-cool-bassline-every-now-and-again-but-i-want-to-be-known-for-songwriting-and-how-authentic-we-are", "opened": "2026-12-21"},
+    {"n": 3, "type": "interview", "title": "Fat Mike plays his favourite bass riffs (Chad Childers, Loudwire, 2021)", "url": "https://loudwire.com/nofx-fat-mike-plays-favorite-bass-riffs/", "opened": "2026-12-21"}
+  ],
+  "claims": [
+    {"label": "CONFIRMED", "text": "He uses a nylon pick of 0.60 mm, and says that a thin pick is the better one for bass. A thick one tires the thumb and makes you go sharp.", "sources": [1, 2]},
+    {"label": "CONFIRMED", "text": "He plays fast but very softly. He wants a round, even tone, because that makes the guitars and the voice sound better.", "sources": [2, 3]},
+    {"label": "CONFIRMED", "text": "His stage bass is a used Danelectro, not changed in any way, which he said in 2022 he had played for 15 years. The bridge is a block of wood that cannot even be intonated. When the producer Bob Rock asked about his tone, he pointed to the soft pick and the playing.", "sources": [1, 2]},
+    {"label": "CONFIRMED", "text": "For most of his career he had a Mesa/Boogie amp. Now he thinks that it is an Ampeg, and is not sure.", "sources": [1, 2]},
+    {"label": "CONFIRMED", "text": "On The Big Drag the bass never lands where you feel safe: it is always roaming.", "sources": [1, 2]},
+    {"label": "CONFIRMED", "text": "On The Decline and The Idiots Are Taking Over he uses what Loudwire calls a circular triplet style. His favourite new riff of 2021, Doors and Fours, is a slow, grimy one instead.", "sources": [3]},
+    {"label": "CONFIRMED", "text": "For reggae and jazz parts he plays with his fingers.", "sources": [1]},
+    {"label": "MY GUESS", "text": "How his bass was recorded. No opened source tells. By his own count the Danelectro came about 2007, so it was probably not on The Decline or The Idiots Are Taking Over. The patch follows the tone and the touch that he describes, not one recording.", "sources": []},
+    {"label": "MY GUESS", "text": "All settings, and that a push in the middle suits this light touch. He credits the bass, the pick and the playing, not an EQ.", "sources": []}
+  ],
+  "slots": [
+    {"effect": "dynamic-compressor", "why": "Rounds the front of each stroke and keeps fast notes even (MY GUESS, no source names a compressor). SENSE is a step under 6, because more would bring up string noise and blur the fast lines. His evenness comes from the hand first.", "values": {"SENSE": 5, "ATTACK": "FAST", "TONE": 46, "VOL": 54}},
+    {"effect": "high-eq", "why": "Makes the click of the pick smaller but keeps it, since the triplets need a clear start (MY GUESS). It is before the amp, so that the amp gets a rounder note.", "values": {"TYPE": "SHELF", "FREQ": "5.0 kHz", "GAIN": -4, "VOL": 82}},
+    {"effect": "fliptop", "why": "An Ampeg, since that is his best guess too; the small one, because it is rounder than the SVT, and nearly clean. MID goes from 0 to 7, the main move: a softly played line must be heard between two guitars without the click. BASS goes from 12 down to 2, or fast triplets run together.", "values": {"BRIGHT": "OFF", "TREBLE": 2, "MID": 7, "BASS": 2, "GAIN": 28, "ULTRA": "OFF", "VOL": 68, "BLEND": 100}}
+  ],
+  "overflow": {"risk": "low", "note": "A compressor, a filter and an amp."},
+  "play": [
+    "Hold a thin nylon pick loosely and brush the string. If you can hear plastic, you hit too hard.",
+    "The Big Drag: keep moving, and be slow to settle on the root (our reading of what he says).",
+    "The Decline: practise the triplets slowly with the same soft stroke, and let only the speed grow, not the force (our advice)."
+  ],
+  "myBass": "Both pickups, tone knob at two thirds. Low action helps, because the hand is light. Rest the palm on the low B.",
+  "tooMuddy": {"text": "Less low end from the amp, so that the triplets come apart.", "slot": 3, "knob": "BASS", "value": -3},
+  "tooThin": {"text": "More low end from the amp, for slower songs such as Doors and Fours.", "slot": 3, "knob": "BASS", "value": 6},
+  "review": {"result": "PASS", "attempt": 3, "date": "2026-12-22", "scores": {"accuracy": 8, "specificity": 8, "usefulness": 8}, "objection": "No source gives a compressor, an EQ or a recording chain for this player, so the core sound leans on guesses, though the file says so openly.", "weakest": "HIGH EQ as a 5.0 kHz shelf at -4: it may sit above much of the click of a nylon pick on passive pickups, and so do little. A shelf at 3.2 kHz with -3 might reach the click itself.", "changedAfter": "Wording only: the circular triplet style is named by Loudwire, not by him; the answer to Bob Rock names the pick and the playing."}
+}
